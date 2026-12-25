@@ -387,6 +387,7 @@ onsite_err_not_onsite	Este agente não atende no local. Confirme o ID do agente 
 onsite_err_too_many	Você já tem 5 pedidos em aberto. Conclua ou cancele um primeiro.
 onsite_err_state	Esta etapa não é mais possível. A página agora mostra em que ponto está o serviço.
 onsite_err_fields	Preencha todos os campos.
+onsite_err_amount	O serviço de pagamento não aceita este valor. Já fomos avisados e entraremos em contato sobre o orçamento.
 onsite_err_pay_off	Os pagamentos de ajuda no local ainda não estão abertos. Tente novamente mais tarde.
 onsite_err_generic	Não deu certo. Tente novamente em alguns minutos.
 onsite_no_shop_yet	Ainda sem loja, ou não está nesta lista
@@ -424,7 +425,8 @@ onsite_paid	Pagamento recebido. O agente foi avisado para seguir com o serviço.
 onsite_paying	Pagamento recebido. Confirmando…
 onsite_pay_failed	O pagamento não foi concluído, então nenhum valor foi cobrado. Você pode tentar de novo com outro cartão ou forma de pagamento.
 agent_err_link	Este link não abre um serviço. Talvez tenha sido substituído por um mais novo: use o link do e-mail mais recente da Gotigin.
-agent_err_quote	Confira os valores: nenhum pode ser menor que 0, o total deve ser de pelo menos ₹100 e o suporte de no máximo 45 dias.
+agent_err_quote2	Confira os valores: nenhum pode ser menor que 0, o total deve ser maior que 0 e o suporte de no máximo 45 dias.
+agent_err_over_max	O total está acima de {max}. Combine um preço menor com o cliente ou peça à Gotigin que permita um valor maior para este serviço.
 agent_st_requested	Converse com o cliente, combine o preço e envie seu orçamento.
 agent_st_quoted	Orçamento enviado. A Gotigin está verificando; até lá você ainda pode alterá-lo.
 agent_st_approved	A Gotigin aprovou seu orçamento. Espere o cliente pagar antes de começar.
@@ -470,6 +472,7 @@ agent_loading	Abrindo o serviço…
 agent_customer	Cliente
 agent_quote_heading	Seu orçamento
 agent_quote_hint	Informe o preço combinado com o cliente, sem impostos. A Paddle adiciona os impostos quando o cliente paga. A Gotigin verifica o orçamento antes que o cliente o veja.
+agent_quote_max	O total pode ser de no máximo {max} sem impostos, com o deslocamento incluído.
 agent_work_rupees	Serviço (₹)
 agent_travel_rupees	Deslocamento (₹)
 agent_other_rupees	Outros custos (₹)

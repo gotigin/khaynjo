@@ -387,6 +387,7 @@ onsite_err_not_onsite	Tämä edustaja ei tee paikan päällä tehtäviä töitä
 onsite_err_too_many	Sinulla on jo 5 avointa pyyntöä. Saata yksi loppuun tai peru se ensin.
 onsite_err_state	Tämä vaihe ei ole enää mahdollinen. Sivulla näkyy nyt, missä vaiheessa työ on.
 onsite_err_fields	Täytä kaikki kentät.
+onsite_err_amount	Maksupalvelu ei voi vastaanottaa tätä summaa. Olemme saaneet siitä tiedon ja otamme sinuun yhteyttä hintatarjouksesta.
 onsite_err_pay_off	Paikan päällä annettavan avun maksut eivät ole vielä käytössä. Yritä myöhemmin uudelleen.
 onsite_err_generic	Se ei onnistunut. Yritä uudelleen muutaman minuutin kuluttua.
 onsite_no_shop_yet	Ei vielä kauppaa, tai se ei ole tässä luettelossa
@@ -424,7 +425,8 @@ onsite_paid	Maksu vastaanotettu. Edustajalle on ilmoitettu, että työn voi aloi
 onsite_paying	Maksu vastaanotettu. Vahvistetaan…
 onsite_pay_failed	Maksu ei mennyt läpi, joten rahaa ei veloitettu. Voit yrittää uudelleen toisella kortilla tai maksutavalla.
 agent_err_link	Tämä linkki ei avaa mitään työtä. Se on ehkä korvattu uudemmalla: käytä Gotiginin viimeisimmän sähköpostin linkkiä.
-agent_err_quote	Tarkista summat: mikään ei saa olla alle 0, yhteissumman on oltava vähintään ₹100 ja tuen enintään 45 päivää.
+agent_err_quote2	Tarkista summat: mikään ei saa olla alle 0, yhteissumman on oltava yli 0 ja tuen enintään 45 päivää.
+agent_err_over_max	Yhteissumma on yli {max}. Sovi asiakkaan kanssa alempi hinta tai pyydä Gotiginia sallimaan tälle työlle suurempi summa.
 agent_st_requested	Keskustele asiakkaan kanssa, sopikaa hinta ja lähetä tarjouksesi.
 agent_st_quoted	Tarjous lähetetty. Gotigin tarkistaa sitä; voit vielä muuttaa sitä siihen asti.
 agent_st_approved	Gotigin hyväksyi tarjouksesi. Odota, että asiakas maksaa, ennen kuin aloitat.
@@ -470,6 +472,7 @@ agent_loading	Avataan työtä…
 agent_customer	Asiakas
 agent_quote_heading	Tarjouksesi
 agent_quote_hint	Kirjoita asiakkaan kanssa sopimasi hinta ilman veroa. Paddle lisää veron, kun asiakas maksaa. Gotigin tarkistaa tarjouksen ennen kuin asiakas näkee sen.
+agent_quote_max	Yhteissumma saa olla ilman veroa enintään {max}, matkat mukaan lukien.
 agent_work_rupees	Työ (₹)
 agent_travel_rupees	Matkat (₹)
 agent_other_rupees	Muut kulut (₹)

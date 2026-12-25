@@ -387,6 +387,7 @@ onsite_err_not_onsite	Tento zástupce nepřijímá zakázky na místě. Ověřte
 onsite_err_too_many	Už máte 5 otevřených žádostí. Nejdřív jednu dokončete nebo zrušte.
 onsite_err_state	Tento krok už není možný. Stránka teď ukazuje, v jakém stavu zakázka je.
 onsite_err_fields	Vyplňte všechna pole.
+onsite_err_amount	Platební služba tuto částku nemůže přijmout. Byli jsme o tom informováni a ohledně nabídky se vám ozveme.
 onsite_err_pay_off	Platby za pomoc na místě zatím nejsou spuštěny. Zkuste to později.
 onsite_err_generic	Nepodařilo se to. Zkuste to znovu za pár minut.
 onsite_no_shop_yet	Zatím žádný obchod, nebo není v seznamu
@@ -424,7 +425,8 @@ onsite_paid	Platba přijata. Zástupce dostal pokyn, aby začal.
 onsite_paying	Platba přijata. Potvrzujeme…
 onsite_pay_failed	Platba neproběhla, žádné peníze nebyly strženy. Můžete to zkusit znovu s jinou kartou nebo jiným způsobem platby.
 agent_err_link	Tento odkaz neotevírá žádnou zakázku. Možná byl nahrazen novějším: použijte odkaz z nejnovějšího e-mailu od Gotigin.
-agent_err_quote	Zkontrolujte částky: žádná nesmí být pod 0, celkem musí být alespoň ₹100 a podpora nejvýše 45 dní.
+agent_err_quote2	Zkontrolujte částky: žádná nesmí být pod 0, celkem musí být více než 0 a podpora nejvýše 45 dní.
+agent_err_over_max	Celková částka je vyšší než {max}. Dohodněte se se zákazníkem na nižší ceně, nebo požádejte Gotigin, aby pro tuto zakázku povolil vyšší částku.
 agent_st_requested	Domluvte se se zákazníkem na ceně a pošlete svou nabídku.
 agent_st_quoted	Nabídka odeslána. Gotigin ji kontroluje; do té doby ji ještě můžete změnit.
 agent_st_approved	Gotigin vaši nabídku schválil. S prací začněte, až zákazník zaplatí.
@@ -470,6 +472,7 @@ agent_loading	Otevíráme zakázku…
 agent_customer	Zákazník
 agent_quote_heading	Vaše nabídka
 agent_quote_hint	Zadejte cenu bez daně, na které jste se se zákazníkem dohodli. Paddle připočte daň při platbě. Gotigin nabídku zkontroluje, než ji zákazník uvidí.
+agent_quote_max	Celkem může být nejvýše {max} bez daně, včetně cestovného.
 agent_work_rupees	Práce (₹)
 agent_travel_rupees	Cesta (₹)
 agent_other_rupees	Ostatní náklady (₹)

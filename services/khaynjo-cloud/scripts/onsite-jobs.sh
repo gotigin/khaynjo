@@ -7,6 +7,8 @@
 #   ./scripts/onsite-jobs.sh approve <ref> [plan]        let the customer see and pay the quote;
 #        a plan here is this job's own (else the agent's, else the default)
 #   ./scripts/onsite-jobs.sh send-back <ref> <note>      ask the agent for a new quote
+#   ./scripts/onsite-jobs.sh max <ref> <rupees> [note]   allow this job more than the usual
+#        ₹10,000 before tax (only Gotigin can; 0 = back to the usual)
 #   ./scripts/onsite-jobs.sh paid <ref> <part> <reference>       record a part paid to the agent
 #   ./scripts/onsite-jobs.sh recovered <ref> <part> <reference>  record money got back from a no-show agent
 #   ./scripts/onsite-jobs.sh resume <ref> <note>         close a complaint, the agent's parts go on
@@ -40,7 +42,7 @@
 set -euo pipefail
 
 API="${KHAYNJO_CLOUD_API:-https://api.khaynjo.com}"
-usage() { sed -n '2,39p' "$0"; exit 2; }
+usage() { sed -n '2,41p' "$0"; exit 2; }
 [[ $# -ge 1 ]] || usage
 [[ "$1" == "-h" || "$1" == "--help" ]] && usage
 : "${KHAYNJO_OPS_TOKEN:?set KHAYNJO_OPS_TOKEN}"
@@ -71,6 +73,9 @@ case "$cmd" in
     call GET "/v1/ops/onsite/jobs/$(ref_of "${1:-}")" ;;
   approve)
     call POST "/v1/ops/onsite/jobs/$(ref_of "${1:-}")/approve" "$(jq -n --arg p "${2:-}" '{plan:$p}')" ;;
+  max)
+    [[ $# -ge 2 && "$2" =~ ^[0-9]+$ ]] || usage
+    call POST "/v1/ops/onsite/jobs/$(ref_of "$1")/max" "$(jq -n --argjson m "$2" --arg n "${3:-}" '{max_inr:$m,note:$n}')" ;;
   plan)
     [[ $# -ge 1 ]] || usage
     call POST "/v1/ops/onsite/agents/$1/plan" "$(jq -n --arg p "${2:-}" '{plan:$p}')" ;;

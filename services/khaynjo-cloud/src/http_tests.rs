@@ -3623,6 +3623,8 @@ async fn onsite_job(api: &Api, who: &str, agent: &str) -> (String, String, Strin
     // The first link went by mail; ops can make a new one (and the old stops).
     let link = api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/agent-link"), None).await;
     let token = link["agent_link"].as_str().unwrap().split("#t=").nth(1).unwrap().to_string();
+    // The tests quote ₹12,000: above the usual ₹10,000, so Gotigin allows it.
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/max"), Some(json!({ "max_inr": 12_000, "note": "two visits" }))).await;
     (id, job_ref, token)
 }
 
@@ -3923,6 +3925,80 @@ async fn pg_onsite_payment_plan_per_agent_and_job() {
     let ops = api.ops_ok("GET", &format!("/v1/ops/onsite/jobs/{job_ref2}"), None).await;
     assert_eq!(ops["job"]["payouts"].as_array().unwrap().len(), 1);
     assert_eq!(ops["job"]["payout_plan"], "100@running+10");
+}
+
+/// No price range on quotes (owner, 2026-12-25): any total above 0 can be
+/// quoted and approved. If Paddle will not charge the amount, the customer
+/// is told so plainly (not "try again") and support is told to act.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_onsite_any_amount_and_paddle_refusing_it() {
+    use axum::response::IntoResponse;
+    let app = axum::Router::new().route(
+        "/transactions",
+        axum::routing::post(|| async {
+            (
+                axum::http::StatusCode::BAD_REQUEST,
+                axum::Json(json!({ "error": { "type": "request_error", "code": "bad_request", "detail": "Invalid request.", "errors": [{ "field": "items[0].price.unit_price.amount", "message": "amount too low" }] } })),
+            )
+                .into_response()
+        }),
+    );
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let paddle = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    let mut env = paddle_with_dummy_keys(&paddle);
+    env.push(("PADDLE_ONSITE_PRODUCT_ID", "pro_01onsitetestproduct000000"));
+    let api = &Api::start(&env).await;
+    let customer = someone("onsite-amount");
+    let customer = customer.as_str();
+    let agent = onsite_agent(api, "support").await;
+
+    // A total of 0 is not a quote; ₹1 is. The most is ₹10,000 before tax
+    // (owner), unless Gotigin allows more for the job.
+    let (_, job_ref0, token) = onsite_job(api, customer, &agent).await;
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref0}/max"), Some(json!({ "max_inr": 0 }))).await;
+    let seen = api.ok_as("POST", "/v1/onsite/agent/view", "unused:x@example.test", Some(json!({ "token": token }))).await;
+    assert_eq!(seen["job"]["rules"]["max_total_paise"], 1_000_000, "the agent sees the most: {seen}");
+    refused(
+        "a total of 0",
+        api.send("POST", "/v1/onsite/agent/quote", None, Some(json!({ "token": token, "work_paise": 0, "support_days": 0 }))).await,
+        400,
+        "quote_invalid",
+    );
+    for paise in [100_i64, 1_000_000] {
+        let (status, text) = api
+            .send("POST", "/v1/onsite/agent/quote", None, Some(json!({ "token": token, "work_paise": paise, "support_days": 0 })))
+            .await;
+        assert_eq!(status, 200, "{paise}: {text}");
+    }
+    refused(
+        "₹1 above ₹10,000, travel included",
+        api.send("POST", "/v1/onsite/agent/quote", None, Some(json!({ "token": token, "work_paise": 900_000, "travel_paise": 100_100, "support_days": 0 }))).await,
+        400,
+        "quote_over_max",
+    );
+    refused("a maximum from the agent's side", api.send("POST", &format!("/v1/ops/onsite/jobs/{job_ref0}/max"), None, Some(json!({ "max_inr": 50_000 }))).await, 401, "unauthorized");
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref0}/max"), Some(json!({ "max_inr": 15_000, "note": "far village" }))).await;
+    let (status, text) = api.send("POST", "/v1/onsite/agent/quote", None, Some(json!({ "token": token, "work_paise": 1_500_000, "support_days": 0 }))).await;
+    assert_eq!(status, 200, "Gotigin allowed ₹15,000 for this job: {text}");
+    // Lowered again before approval: the quote above it cannot be approved.
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref0}/max"), Some(json!({ "max_inr": 0 }))).await;
+    refused("approving above the maximum", api.ops("POST", &format!("/v1/ops/onsite/jobs/{job_ref0}/approve"), Some(json!({}))).await, 400, "quote_over_max");
+    let (id, job_ref, token) = onsite_job(api, customer, &agent).await;
+    let (status, text) = api.send("POST", "/v1/onsite/agent/quote", None, Some(json!({ "token": token, "work_paise": 100, "support_days": 0 }))).await;
+    assert_eq!(status, 200, "{text}");
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/approve"), Some(json!({}))).await;
+    refused(
+        "Paddle will not charge the amount",
+        api.send("POST", &format!("/v1/onsite/jobs/{id}/checkout"), Some(customer), Some(json!({}))).await,
+        422,
+        "amount_not_payable",
+    );
+    let ops = api.ops_ok("GET", &format!("/v1/ops/onsite/jobs/{job_ref}"), None).await;
+    assert_eq!(ops["job"]["status"], "approved", "still waiting for a payment: {ops}");
+    let kinds: Vec<&str> = ops["job"]["events"].as_array().unwrap().iter().map(|e| e["kind"].as_str().unwrap()).collect();
+    assert!(kinds.contains(&"amount_not_payable"), "{kinds:?}");
 }
 
 /// A Paddle payment of an onsite job arrives by webhook: it pays the job

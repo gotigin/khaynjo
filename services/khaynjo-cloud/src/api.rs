@@ -97,7 +97,7 @@ pub mod code {
     pub const JOB_STATE: &str = "job_state";
     /// The agent id names an agent who does not take onsite jobs.
     pub const AGENT_NOT_ONSITE: &str = "agent_not_onsite";
-    /// The quote's amounts are missing, negative or out of range.
+    /// The quote's amounts are missing or negative, or the total is 0.
     pub const QUOTE_INVALID: &str = "quote_invalid";
     /// The agent's private link is unknown or was replaced.
     pub const AGENT_LINK_INVALID: &str = "agent_link_invalid";
@@ -105,6 +105,12 @@ pub mod code {
     pub const PAYOUT_NOT_DUE: &str = "payout_not_due";
     /// The account has as many open onsite jobs as it may.
     pub const TOO_MANY_JOBS: &str = "too_many_jobs";
+    /// The payment service refused to charge this job's amount; support
+    /// has been told.
+    pub const AMOUNT_NOT_PAYABLE: &str = "amount_not_payable";
+    /// The quote's total is above the job's maximum (₹10,000 unless
+    /// Gotigin allowed more).
+    pub const QUOTE_OVER_MAX: &str = "quote_over_max";
 
     /// Every code there is (the README lists the same set; a test compares).
     #[cfg(test)]
@@ -161,6 +167,8 @@ pub mod code {
         AGENT_LINK_INVALID,
         PAYOUT_NOT_DUE,
         TOO_MANY_JOBS,
+        AMOUNT_NOT_PAYABLE,
+        QUOTE_OVER_MAX,
     ];
 }
 

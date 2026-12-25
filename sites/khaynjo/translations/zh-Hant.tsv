@@ -387,6 +387,7 @@ onsite_err_not_onsite	這位專員不承接到店服務。請向對方確認專�
 onsite_err_too_many	您已有 5 個進行中的申請。請先完成或取消其中一個。
 onsite_err_state	此步驟已無法執行。頁面現在會顯示工作目前的進度。
 onsite_err_fields	請填寫所有欄位。
+onsite_err_amount	付款服務無法受理此金額。我們已收到通知，並會就報價與您聯絡。
 onsite_err_pay_off	到店協助的付款功能尚未開放。請稍後再試。
 onsite_err_generic	操作未成功。請幾分鐘後再試。
 onsite_no_shop_yet	還沒有商店，或不在此清單中
@@ -424,7 +425,8 @@ onsite_paid	已收到付款。已通知專員開始工作。
 onsite_paying	已收到付款。正在確認…
 onsite_pay_failed	付款未成功，因此沒有扣款。您可以改用其他卡片或付款方式再試一次。
 agent_err_link	此連結無法開啟任何工作。它可能已被新的連結取代：請使用 Gotigin 最新電子郵件中的連結。
-agent_err_quote	請檢查金額：任何一項都不能低於 0，總計至少 ₹100，協助最多 45 天。
+agent_err_quote2	請檢查金額：任何一項都不能低於 0，總計必須大於 0，協助最多 45 天。
+agent_err_over_max	總計超過 {max}。請與客戶商定較低的價格，或請 Gotigin 為這項工作提高上限。
 agent_st_requested	請與客戶溝通、談妥價格，然後送出您的報價。
 agent_st_quoted	報價已送出。Gotigin 正在審核；在此之前您仍可修改。
 agent_st_approved	Gotigin 已核准您的報價。請等客戶付款後再開始。
@@ -470,6 +472,7 @@ agent_loading	正在開啟工作…
 agent_customer	客戶
 agent_quote_heading	您的報價
 agent_quote_hint	請填寫與客戶談妥的未稅價格。客戶付款時，Paddle 會加上稅金。Gotigin 會在客戶看到報價前先行審核。
+agent_quote_max	未稅總計最多為 {max}（含交通費）。
 agent_work_rupees	工作 (₹)
 agent_travel_rupees	交通 (₹)
 agent_other_rupees	其他費用 (₹)

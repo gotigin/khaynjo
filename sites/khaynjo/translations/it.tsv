@@ -387,6 +387,7 @@ onsite_err_not_onsite	Questo agente non accetta lavori in loco. Verifica il codi
 onsite_err_too_many	Hai già 5 richieste aperte. Completane o annullane una prima.
 onsite_err_state	Questo passaggio non è più possibile. La pagina ora mostra a che punto è il lavoro.
 onsite_err_fields	Compila tutti i campi.
+onsite_err_amount	Il servizio di pagamento non può accettare questo importo. Siamo stati avvisati e ti contatteremo in merito al preventivo.
 onsite_err_pay_off	I pagamenti per l'assistenza in loco non sono ancora attivi. Riprova più tardi.
 onsite_err_generic	Non è andato a buon fine. Riprova tra qualche minuto.
 onsite_no_shop_yet	Nessun negozio ancora, oppure non è in questo elenco
@@ -424,7 +425,8 @@ onsite_paid	Pagamento ricevuto. L'agente è stato avvisato di procedere.
 onsite_paying	Pagamento ricevuto. Conferma in corso…
 onsite_pay_failed	Il pagamento non è andato a buon fine, quindi non è stato addebitato nulla. Puoi riprovare con un'altra carta o un altro metodo.
 agent_err_link	Questo link non apre un lavoro. Potrebbe essere stato sostituito da uno più recente: usa il link nell'ultima email di Gotigin.
-agent_err_quote	Controlla gli importi: nessuno può essere inferiore a 0, il totale deve essere almeno ₹100 e l'assistenza al massimo 45 giorni.
+agent_err_quote2	Controlla gli importi: nessuno può essere inferiore a 0, il totale deve essere superiore a 0 e l'assistenza al massimo 45 giorni.
+agent_err_over_max	Il totale supera {max}. Concorda un prezzo più basso con il cliente oppure chiedi a Gotigin di autorizzare un importo maggiore per questo lavoro.
 agent_st_requested	Parla con il cliente, concordate il prezzo e invia il tuo preventivo.
 agent_st_quoted	Preventivo inviato. Gotigin lo sta verificando; fino ad allora puoi ancora modificarlo.
 agent_st_approved	Gotigin ha approvato il tuo preventivo. Attendi che il cliente paghi prima di iniziare.
@@ -470,6 +472,7 @@ agent_loading	Apertura del lavoro…
 agent_customer	Cliente
 agent_quote_heading	Il tuo preventivo
 agent_quote_hint	Inserisci il prezzo concordato con il cliente, tasse escluse. Paddle aggiunge le tasse quando il cliente paga. Gotigin verifica il preventivo prima che il cliente lo veda.
+agent_quote_max	Il totale può essere al massimo di {max} tasse escluse, viaggio compreso.
 agent_work_rupees	Lavoro (₹)
 agent_travel_rupees	Viaggio (₹)
 agent_other_rupees	Altri costi (₹)

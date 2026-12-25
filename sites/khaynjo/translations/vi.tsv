@@ -387,6 +387,7 @@ onsite_err_not_onsite	Đại lý này không nhận việc tại chỗ. Hãy ki�
 onsite_err_too_many	Bạn đã có 5 yêu cầu đang mở. Hãy hoàn tất hoặc hủy một yêu cầu trước.
 onsite_err_state	Bước này không còn thực hiện được. Trang hiện cho thấy công việc đang ở đâu.
 onsite_err_fields	Vui lòng điền đầy đủ mọi ô.
+onsite_err_amount	Dịch vụ thanh toán không thể nhận số tiền này. Chúng tôi đã được thông báo và sẽ liên hệ với bạn về báo giá.
 onsite_err_pay_off	Chưa mở thanh toán cho hỗ trợ tại chỗ. Vui lòng thử lại sau.
 onsite_err_generic	Không thực hiện được. Vui lòng thử lại sau vài phút.
 onsite_no_shop_yet	Chưa có cửa hàng, hoặc không có trong danh sách này
@@ -424,7 +425,8 @@ onsite_paid	Đã nhận thanh toán. Đại lý đã được báo để bắt �
 onsite_paying	Đã nhận thanh toán. Đang xác nhận…
 onsite_pay_failed	Thanh toán không thành công nên không có khoản tiền nào bị trừ. Bạn có thể thử lại bằng thẻ hoặc phương thức khác.
 agent_err_link	Liên kết này không mở được công việc nào. Có thể nó đã được thay bằng liên kết mới: hãy dùng liên kết trong email mới nhất của Gotigin.
-agent_err_quote	Kiểm tra các số tiền: không khoản nào được dưới 0, tổng phải ít nhất ₹100, và hỗ trợ tối đa 45 ngày.
+agent_err_quote2	Kiểm tra các số tiền: không khoản nào được dưới 0, tổng phải lớn hơn 0, và hỗ trợ tối đa 45 ngày.
+agent_err_over_max	Tổng đang cao hơn {max}. Hãy thỏa thuận mức giá thấp hơn với khách hàng, hoặc đề nghị Gotigin cho phép mức cao hơn cho công việc này.
 agent_st_requested	Trao đổi với khách hàng, thống nhất giá và gửi báo giá của bạn.
 agent_st_quoted	Đã gửi báo giá. Gotigin đang kiểm tra; trước đó bạn vẫn có thể sửa.
 agent_st_approved	Gotigin đã duyệt báo giá của bạn. Hãy chờ khách hàng thanh toán rồi mới bắt đầu.
@@ -470,6 +472,7 @@ agent_loading	Đang mở công việc…
 agent_customer	Khách hàng
 agent_quote_heading	Báo giá của bạn
 agent_quote_hint	Nhập giá đã thỏa thuận với khách hàng, trước thuế. Paddle cộng thuế khi khách hàng thanh toán. Gotigin kiểm tra báo giá trước khi khách hàng nhìn thấy.
+agent_quote_max	Tổng trước thuế tối đa là {max}, đã gồm chi phí đi lại.
 agent_work_rupees	Công việc (₹)
 agent_travel_rupees	Đi lại (₹)
 agent_other_rupees	Chi phí khác (₹)

@@ -387,6 +387,7 @@ onsite_err_not_onsite	Bu temsilci yerinde iş almıyor. Temsilci kimliğini kend
 onsite_err_too_many	Zaten 5 açık talebiniz var. Önce birini tamamlayın veya iptal edin.
 onsite_err_state	Bu adım artık mümkün değil. Sayfa şimdi işin hangi aşamada olduğunu gösteriyor.
 onsite_err_fields	Tüm alanları doldurun.
+onsite_err_amount	Ödeme hizmeti bu tutarı kabul edemiyor. Bize bildirildi; fiyat teklifiyle ilgili sizinle iletişime geçeceğiz.
 onsite_err_pay_off	Yerinde yardım için ödemeler henüz açık değil. Daha sonra tekrar deneyin.
 onsite_err_generic	Bu işlem olmadı. Birkaç dakika sonra tekrar deneyin.
 onsite_no_shop_yet	Henüz mağaza yok veya bu listede değil
@@ -424,7 +425,8 @@ onsite_paid	Ödeme alındı. Temsilciye işe başlaması bildirildi.
 onsite_paying	Ödeme alındı. Onaylanıyor…
 onsite_pay_failed	Ödeme gerçekleşmedi, hiç para çekilmedi. Başka bir kart veya yöntemle tekrar deneyebilirsiniz.
 agent_err_link	Bu bağlantı bir iş açmıyor. Daha yeni bir bağlantıyla değiştirilmiş olabilir: Gotigin'in son e-postasındaki bağlantıyı kullanın.
-agent_err_quote	Tutarları kontrol edin: hiçbiri 0'ın altında olamaz, toplam en az ₹100 ve destek en fazla 45 gün olmalıdır.
+agent_err_quote2	Tutarları kontrol edin: hiçbiri 0'ın altında olamaz, toplam 0'dan büyük ve destek en fazla 45 gün olmalıdır.
+agent_err_over_max	Toplam {max} tutarını aşıyor. Müşteriyle daha düşük bir fiyat üzerinde anlaşın veya Gotigin'den bu iş için daha yüksek bir tutara izin vermesini isteyin.
 agent_st_requested	Müşteriyle konuşun, fiyatta anlaşın ve teklifinizi gönderin.
 agent_st_quoted	Teklif gönderildi. Gotigin kontrol ediyor; o zamana kadar teklifi değiştirebilirsiniz.
 agent_st_approved	Gotigin teklifinizi onayladı. Başlamadan önce müşterinin ödeme yapmasını bekleyin.
@@ -470,6 +472,7 @@ agent_loading	İş açılıyor…
 agent_customer	Müşteri
 agent_quote_heading	Teklifiniz
 agent_quote_hint	Müşteriyle anlaştığınız fiyatı vergi hariç yazın. Vergiyi müşteri öderken Paddle ekler. Gotigin teklifi müşteri görmeden önce kontrol eder.
+agent_quote_max	Toplam, yol masrafı dahil, vergi hariç en fazla {max} olabilir.
 agent_work_rupees	İşçilik (₹)
 agent_travel_rupees	Yol (₹)
 agent_other_rupees	Diğer masraflar (₹)

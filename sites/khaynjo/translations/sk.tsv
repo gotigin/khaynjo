@@ -387,6 +387,7 @@ onsite_err_not_onsite	Tento agent neprijíma zákazky na mieste. Overte si s ní
 onsite_err_too_many	Už máte 5 otvorených žiadostí. Najprv jednu dokončite alebo zrušte.
 onsite_err_state	Tento krok už nie je možný. Stránka teraz ukazuje, kde sa zákazka nachádza.
 onsite_err_fields	Vyplňte všetky polia.
+onsite_err_amount	Platobná služba nemôže prijať túto sumu. Dostali sme o tom správu a ozveme sa vám ohľadom cenovej ponuky.
 onsite_err_pay_off	Platby za pomoc na mieste ešte nie sú spustené. Skúste to neskôr.
 onsite_err_generic	Nepodarilo sa to. Skúste to znova o niekoľko minút.
 onsite_no_shop_yet	Zatiaľ žiadny obchod alebo nie je v zozname
@@ -424,7 +425,8 @@ onsite_paid	Platba prijatá. Agent dostal pokyn pokračovať.
 onsite_paying	Platba prijatá. Potvrdzuje sa…
 onsite_pay_failed	Platba neprešla, takže sa nestrhli žiadne peniaze. Môžete to skúsiť znova s inou kartou alebo spôsobom platby.
 agent_err_link	Tento odkaz neotvára žiadnu zákazku. Mohol ho nahradiť novší: použite odkaz z posledného e-mailu od Gotigin.
-agent_err_quote	Skontrolujte sumy: žiadna nesmie byť pod 0, celková suma musí byť aspoň ₹100 a podpora najviac 45 dní.
+agent_err_quote2	Skontrolujte sumy: žiadna nesmie byť pod 0, celková suma musí byť vyššia ako 0 a podpora najviac 45 dní.
+agent_err_over_max	Celková suma je vyššia ako {max}. Dohodnite sa so zákazníkom na nižšej cene alebo požiadajte Gotigin, aby pre túto zákazku povolil viac.
 agent_st_requested	Dohodnite sa so zákazníkom na cene a pošlite cenovú ponuku.
 agent_st_quoted	Ponuka odoslaná. Gotigin ju kontroluje; dovtedy ju ešte môžete zmeniť.
 agent_st_approved	Gotigin schválil vašu ponuku. Pred začatím počkajte, kým zákazník zaplatí.
@@ -470,6 +472,7 @@ agent_loading	Otvára sa zákazka…
 agent_customer	Zákazník
 agent_quote_heading	Vaša cenová ponuka
 agent_quote_hint	Zadajte cenu dohodnutú so zákazníkom, bez dane. Paddle pripočíta daň pri platbe zákazníka. Gotigin ponuku skontroluje skôr, než ju zákazník uvidí.
+agent_quote_max	Celková suma môže byť najviac {max} bez dane, vrátane cestovného.
 agent_work_rupees	Práca (₹)
 agent_travel_rupees	Cestovné (₹)
 agent_other_rupees	Ostatné náklady (₹)

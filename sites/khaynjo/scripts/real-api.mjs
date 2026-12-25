@@ -719,6 +719,26 @@ async function onsiteCycle() {
 
     await page.goto(agentUrl);
     await waitIn(page, () => document.getElementById("agent-job")?.hidden === false, 80);
+    // The most a quote may be: ₹10,000 before tax, unless Gotigin allows more.
+    const maxHint = await page.evaluate(() => document.getElementById("agent-max")?.textContent || "");
+    assert("onsite: agent sees the ₹10,000 maximum", /10,000/.test(maxHint), maxHint);
+    await page.evaluate(() => {
+      const e = document.getElementById("agent-work");
+      e.value = "12000";
+      e.dispatchEvent(new Event("input", { bubbles: true }));
+      document.getElementById("agent-support-days").value = "30";
+    });
+    const over = await page.evaluate(() => document.getElementById("agent-preview")?.textContent || "");
+    assert("onsite: a total above the maximum is named before sending", /above .*10,000/.test(over), over);
+    await page.evaluate(() => document.getElementById("form-agent-quote").requestSubmit());
+    await waitIn(page, () => document.getElementById("auth-error")?.hidden === false, 40);
+    assert("onsite: over the maximum, nothing is sent", /ask Gotigin to allow more/.test(await page.evaluate(() => document.getElementById("auth-error")?.textContent || "")));
+    await shot(page, "onsite-04a-agent-over-max");
+    const allowed = await opsScript("max", ref, "12000", "two visits, far shop");
+    assert("onsite: only Gotigin allows more for this job (script)", allowed.code === 0, allowed.out.slice(0, 200));
+    await page.goto("about:blank");
+    await page.goto(agentUrl);
+    await waitIn(page, () => /12,000/.test(document.getElementById("agent-max")?.textContent || ""), 80);
     const seen = await page.evaluate(() => ({
       customer: document.getElementById("agent-customer")?.textContent || "",
       needs: document.getElementById("agent-needs")?.textContent || "",

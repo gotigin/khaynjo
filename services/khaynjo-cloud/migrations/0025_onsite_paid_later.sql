@@ -7,6 +7,10 @@
 -- The plan the job was approved with ("50@running+20,50@running+45").
 ALTER TABLE onsite_jobs ADD COLUMN payout_plan TEXT;
 
+-- The most this job may cost before tax, when Gotigin allowed more than
+-- the usual maximum (ONSITE_MAX_TOTAL_INR) for it.
+ALTER TABLE onsite_jobs ADD COLUMN max_total_paise BIGINT CHECK (max_total_paise > 0);
+
 -- What each part waits for: the payment ('paid') or "the shop is running"
 -- ('running'), and how many days after that.
 ALTER TABLE onsite_job_payouts

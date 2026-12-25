@@ -387,6 +387,7 @@ onsite_err_not_onsite	Ten agent nie przyjmuje zleceń na miejscu. Sprawdź u nie
 onsite_err_too_many	Masz już 5 otwartych zgłoszeń. Najpierw zakończ lub anuluj jedno z nich.
 onsite_err_state	Ten krok nie jest już możliwy. Strona pokazuje teraz, na jakim etapie jest zlecenie.
 onsite_err_fields	Wypełnij wszystkie pola.
+onsite_err_amount	Usługa płatności nie może przyjąć tej kwoty. Otrzymaliśmy już informację i skontaktujemy się w sprawie wyceny.
 onsite_err_pay_off	Płatności za pomoc na miejscu nie są jeszcze dostępne. Spróbuj ponownie później.
 onsite_err_generic	Nie udało się. Spróbuj ponownie za kilka minut.
 onsite_no_shop_yet	Nie mam jeszcze lokalu lub nie ma go na liście
@@ -424,7 +425,8 @@ onsite_paid	Płatność otrzymana. Agent dostał informację, że może zaczyna�
 onsite_paying	Płatność otrzymana. Potwierdzamy…
 onsite_pay_failed	Płatność nie przeszła, więc nie pobrano żadnych pieniędzy. Możesz spróbować ponownie inną kartą lub metodą.
 agent_err_link	Ten link nie otwiera zlecenia. Mógł zostać zastąpiony nowszym: użyj linku z najnowszego e-maila od Gotigin.
-agent_err_quote	Sprawdź kwoty: żadna nie może być mniejsza niż 0, suma musi wynosić co najmniej ₹100, a wsparcie najwyżej 45 dni.
+agent_err_quote2	Sprawdź kwoty: żadna nie może być mniejsza niż 0, suma musi wynosić więcej niż 0, a wsparcie najwyżej 45 dni.
+agent_err_over_max	Suma przekracza {max}. Uzgodnij z klientem niższą cenę lub poproś Gotigin o dopuszczenie wyższej kwoty dla tego zlecenia.
 agent_st_requested	Porozmawiaj z klientem, uzgodnij cenę i wyślij wycenę.
 agent_st_quoted	Wycena wysłana. Gotigin ją sprawdza; do tego czasu możesz ją jeszcze zmienić.
 agent_st_approved	Gotigin zatwierdził Twoją wycenę. Zanim zaczniesz, poczekaj, aż klient zapłaci.
@@ -470,6 +472,7 @@ agent_loading	Otwieramy zlecenie…
 agent_customer	Klient
 agent_quote_heading	Twoja wycena
 agent_quote_hint	Wpisz cenę netto uzgodnioną z klientem. Paddle doliczy podatek, gdy klient będzie płacić. Gotigin sprawdza wycenę, zanim zobaczy ją klient.
+agent_quote_max	Suma może wynosić najwyżej {max} netto, wliczając dojazd.
 agent_work_rupees	Praca (₹)
 agent_travel_rupees	Dojazd (₹)
 agent_other_rupees	Inne koszty (₹)

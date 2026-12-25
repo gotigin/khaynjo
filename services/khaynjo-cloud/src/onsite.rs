@@ -100,11 +100,11 @@ pub struct Settings {
     /// Days after the agent marked the work done before a customer who
     /// said nothing counts as "the shop is running".
     pub auto_running_days: i64,
+    /// The most a quote may total before tax, in paise (owner, 2026-12-25:
+    /// ₹10,000, travel included). Gotigin may allow more for one job.
+    pub max_total_paise: i64,
     /// Whether a refund also gives back Gotigin's share of the held parts.
     pub refund_gotigin_share: bool,
-    /// The least and most a job may cost before tax, in paise.
-    pub min_total_paise: i64,
-    pub max_total_paise: i64,
     /// The agent's page on the website (the private link is this + `#t=`).
     pub agent_url: String,
 }
@@ -114,11 +114,10 @@ impl Default for Settings {
         Self {
             share_bps: 2_500,
             plan: Plan::owners_default(),
+            max_total_paise: 10_000_00,
             max_support_days: 45,
             auto_running_days: 7,
             refund_gotigin_share: false,
-            min_total_paise: 100_00,
-            max_total_paise: 10_00_000_00,
             agent_url: "https://khaynjo.com/agent-job".into(),
         }
     }
@@ -156,13 +155,12 @@ impl Settings {
             share_bps: int("ONSITE_GOTIGIN_SHARE_BPS", d.share_bps.into(), 0, 9_000) as i32,
             plan,
             max_support_days: int("ONSITE_MAX_SUPPORT_DAYS", d.max_support_days, 0, 365),
+            max_total_paise: int("ONSITE_MAX_TOTAL_INR", d.max_total_paise / 100, 1, 1_00_00_000) * 100,
             auto_running_days: int("ONSITE_AUTO_RUNNING_DAYS", d.auto_running_days, 1, 90),
             refund_gotigin_share: matches!(
                 lookup("ONSITE_REFUND_GOTIGIN_SHARE").unwrap_or_default().trim(),
                 "1" | "true" | "yes" | "on"
             ),
-            min_total_paise: d.min_total_paise,
-            max_total_paise: d.max_total_paise,
             agent_url: lookup("ONSITE_AGENT_URL")
                 .map(|v| v.trim().trim_end_matches('/').to_string())
                 .filter(|v| v.starts_with("http"))
@@ -329,8 +327,11 @@ pub fn check_support_days(s: &Settings, days: i64) -> Result<i32, String> {
     Ok(days as i32)
 }
 
-/// A quote's lines: each 0 or more, total within the settings' range.
-pub fn check_quote(s: &Settings, work: i64, travel: i64, other: i64) -> Result<i64, String> {
+/// A quote's lines: each 0 or more, and a total above 0. No minimum
+/// beyond that (owner, 2026-12-25); if Paddle cannot charge an amount, the
+/// checkout says so (`amount_not_payable`). The most is the job's maximum
+/// (`job_max`), checked by the caller.
+pub fn check_quote(work: i64, travel: i64, other: i64) -> Result<i64, String> {
     if work < 0 || travel < 0 || other < 0 {
         return Err("quote lines cannot be negative".into());
     }
@@ -338,11 +339,8 @@ pub fn check_quote(s: &Settings, work: i64, travel: i64, other: i64) -> Result<i
         .checked_add(travel)
         .and_then(|t| t.checked_add(other))
         .ok_or("quote total too large")?;
-    if total < s.min_total_paise || total > s.max_total_paise {
-        return Err(format!(
-            "the total must be between {} and {} paise",
-            s.min_total_paise, s.max_total_paise
-        ));
+    if total <= 0 {
+        return Err("the total must be above 0".into());
     }
     Ok(total)
 }
@@ -433,6 +431,8 @@ pub struct Job {
     pub other_paise: Option<i64>,
     pub total_paise: Option<i64>,
     pub support_days: Option<i32>,
+    /// Gotigin allowed this job more than the usual maximum.
+    pub max_total_paise: Option<i64>,
     pub quote_note: String,
     pub quoted_at: Option<DateTime<Utc>>,
     pub gotigin_share_bps: Option<i32>,
@@ -525,6 +525,7 @@ fn job_from(r: &sqlx::postgres::PgRow) -> Job {
         other_paise: r.get("other_paise"),
         total_paise: r.get("total_paise"),
         support_days: r.get("support_days"),
+        max_total_paise: r.get("max_total_paise"),
         quote_note: r.get("quote_note"),
         quoted_at: r.get("quoted_at"),
         gotigin_share_bps: r.get("gotigin_share_bps"),
@@ -828,10 +829,9 @@ fn agent_json(job: &Job, payouts: &[Payout], s: &Settings, now: DateTime<Utc>) -
         "rules": {
             "share_percent": f64::from(s.share_bps) / 100.0,
             "payout_plan": job_plan(job, s).to_string(),
+            "max_total_paise": job_max(job, s),
             "max_support_days": s.max_support_days,
             "auto_running_days": s.auto_running_days,
-            "min_total_paise": s.min_total_paise,
-            "max_total_paise": s.max_total_paise,
         },
     })
 }
@@ -945,6 +945,7 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/v1/ops/onsite/jobs", get(ops_list))
         .route("/v1/ops/onsite/jobs/{job_ref}", get(ops_get))
         .route("/v1/ops/onsite/jobs/{job_ref}/approve", post(ops_approve))
+        .route("/v1/ops/onsite/jobs/{job_ref}/max", post(ops_job_max))
         .route("/v1/ops/onsite/jobs/{job_ref}/send-back", post(ops_send_back))
         .route("/v1/ops/onsite/jobs/{job_ref}/payouts/{part}/paid", post(ops_payout_paid))
         .route("/v1/ops/onsite/jobs/{job_ref}/payouts/{part}/recovered", post(ops_payout_recovered))
@@ -1163,8 +1164,14 @@ async fn customer_list(State(state): State<Arc<AppState>>, headers: HeaderMap) -
 }
 
 /// What the customer page says about how jobs work.
+/// The most this job's quote may total before tax.
+pub fn job_max(job: &Job, s: &Settings) -> i64 {
+    job.max_total_paise.unwrap_or(s.max_total_paise)
+}
+
 fn rules_json(s: &Settings) -> Value {
     json!({
+        "max_total_paise": s.max_total_paise,
         "default_payout_plan": s.plan.to_string(),
         "max_support_days": s.max_support_days,
         "auto_running_days": s.auto_running_days,
@@ -1350,7 +1357,31 @@ async fn customer_checkout(
                 }))
                 .into_response()
             }
-            Err(why) => {
+            Err(PaddleErr::Refused(why)) => {
+                // Paddle answered and would not charge this amount (a 4xx):
+                // trying again will not help, so support is told to change
+                // the quote with the agent.
+                tracing::error!(%why, job = %job.job_ref, "onsite job: Paddle refused the amount");
+                let _ = log_event(&state.pool, job.job_id, "payment", "amount_not_payable", &why.chars().take(500).collect::<String>()).await;
+                mail_support(
+                    &state,
+                    &format!("[action] onsite job {}: Paddle refused the amount {}", job.job_ref, rupees(total)),
+                    &format!(
+                        "The customer pressed Pay on onsite job {} ({} before tax) and Paddle would not create the payment.\n\n\
+Paddle said: {why}\n\nSpeak to the customer and the agent, then send the quote back (onsite-jobs.sh send-back {} <note>) for an amount Paddle takes.\n",
+                        job.job_ref,
+                        rupees(total),
+                        job.job_ref,
+                    ),
+                )
+                .await;
+                api::refuse(
+                    StatusCode::UNPROCESSABLE_ENTITY,
+                    code::AMOUNT_NOT_PAYABLE,
+                    "the payment service cannot take this amount; support has been told and will contact you",
+                )
+            }
+            Err(PaddleErr::Unavailable(why)) => {
                 tracing::error!(%why, job = %job.job_ref, "onsite job: Paddle transaction not made");
                 api::refuse(StatusCode::BAD_GATEWAY, code::GATEWAY, "the payment provider did not answer; try again")
             }
@@ -1361,10 +1392,19 @@ async fn customer_checkout(
 /// A Paddle transaction for the job's total: Gotigin sells "Khaynjo setup
 /// and onsite support", one item, tax added by Paddle. Its custom_data
 /// names the job, so the webhook and the confirm find it.
-async fn paddle_transaction(cfg: &BillingConfig, account: &crate::db::Account, job: &Job) -> Result<String, String> {
-    let api_key = cfg.paddle_api_key.as_deref().ok_or("no PADDLE_API_KEY")?;
-    let product_id = cfg.paddle_onsite_product_id.as_deref().ok_or("no PADDLE_ONSITE_PRODUCT_ID")?;
-    let total = job.total_paise.ok_or("job has no total")?;
+enum PaddleErr {
+    /// Paddle answered 4xx (other than auth / rate limits): it will not
+    /// charge this; trying again does not help.
+    Refused(String),
+    /// No answer, a 5xx, or our own setup is missing.
+    Unavailable(String),
+}
+
+async fn paddle_transaction(cfg: &BillingConfig, account: &crate::db::Account, job: &Job) -> Result<String, PaddleErr> {
+    let un = |m: &str| PaddleErr::Unavailable(m.to_string());
+    let api_key = cfg.paddle_api_key.as_deref().ok_or_else(|| un("no PADDLE_API_KEY"))?;
+    let product_id = cfg.paddle_onsite_product_id.as_deref().ok_or_else(|| un("no PADDLE_ONSITE_PRODUCT_ID"))?;
+    let total = job.total_paise.ok_or_else(|| un("job has no total"))?;
     let client = reqwest::Client::new();
     let mut body = json!({
         "items": [{
@@ -1402,17 +1442,19 @@ async fn paddle_transaction(cfg: &BillingConfig, account: &crate::db::Account, j
         .json(&body)
         .send()
         .await
-        .map_err(|e| format!("paddle request failed: {e}"))?;
+        .map_err(|e| PaddleErr::Unavailable(format!("paddle request failed: {e}")))?;
     let status = res.status();
-    let got: Value = res.json().await.map_err(|e| format!("paddle decode failed: {e}"))?;
+    let got: Value = res.json().await.map_err(|e| PaddleErr::Unavailable(format!("paddle decode failed: {e}")))?;
     if !status.is_success() {
-        return Err(format!("paddle transaction error {status}: {got}"));
+        let why = format!("paddle transaction error {status}: {got}");
+        let ours = matches!(status.as_u16(), 401 | 403 | 404 | 408 | 429);
+        return Err(if status.is_client_error() && !ours { PaddleErr::Refused(why) } else { PaddleErr::Unavailable(why) });
     }
     got.pointer("/data/id")
         .and_then(Value::as_str)
         .filter(|id| paddle::is_transaction_id(id))
         .map(str::to_string)
-        .ok_or_else(|| "paddle response missing data.id".into())
+        .ok_or_else(|| PaddleErr::Unavailable("paddle response missing data.id".into()))
 }
 
 #[derive(Deserialize)]
@@ -1862,10 +1904,18 @@ async fn agent_quote(State(state): State<Arc<AppState>>, ApiJson(body): ApiJson<
         return job_state("the quote can be changed only before Gotigin approves it");
     }
     let (work, travel, other) = (body.work_paise.unwrap_or(0), body.travel_paise.unwrap_or(0), body.other_paise.unwrap_or(0));
-    let total = match check_quote(&state.onsite, work, travel, other) {
+    let total = match check_quote(work, travel, other) {
         Ok(t) => t,
         Err(why) => return api::refuse(StatusCode::BAD_REQUEST, code::QUOTE_INVALID, &why),
     };
+    let max = job_max(&job, &state.onsite);
+    if total > max {
+        return api::refuse(
+            StatusCode::BAD_REQUEST,
+            code::QUOTE_OVER_MAX,
+            &format!("the total may be at most {} before tax for this job", rupees(max)),
+        );
+    }
     let support_days = match body.support_days.map(|d| check_support_days(&state.onsite, d)) {
         Some(Ok(d)) => d,
         Some(Err(why)) => return api::refuse(StatusCode::BAD_REQUEST, code::QUOTE_INVALID, &why),
@@ -2109,6 +2159,13 @@ async fn ops_approve(
     let note = body.note.unwrap_or_default();
     let s = &state.onsite;
     let Some(total) = job.total_paise else { return job_state("the job has no quote yet") };
+    if total > job_max(&job, s) {
+        return api::refuse(
+            StatusCode::BAD_REQUEST,
+            code::QUOTE_OVER_MAX,
+            &format!("the quote is above this job's maximum of {}; allow more first (max) or send it back", rupees(job_max(&job, s))),
+        );
+    }
     let (g, a) = split(total, s.share_bps);
     let sets = format!(
         ", approved_at = now(), gotigin_share_bps = {}, gotigin_paise = {g}, agent_paise = {a}",
@@ -2764,6 +2821,56 @@ async fn ops_pause(
 }
 
 #[derive(Deserialize)]
+struct MaxBody {
+    /// Rupees before tax; 0 or missing = back to the usual maximum.
+    #[serde(default)]
+    max_inr: Option<i64>,
+    #[serde(default)]
+    note: Option<String>,
+}
+
+/// Allow one job more (or less) than the usual maximum, before it is
+/// approved. Only Gotigin can; the agent's page then shows the new most.
+async fn ops_job_max(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    Path(job_ref): Path<String>,
+    ApiJson(body): ApiJson<MaxBody>,
+) -> Response {
+    let job = match ops_job(&state, &headers, &job_ref).await {
+        Ok(j) => j,
+        Err(r) => return r,
+    };
+    let max = match body.max_inr {
+        None | Some(0) => None,
+        Some(r) if (1..=1_00_00_000).contains(&r) => Some(r * 100),
+        Some(_) => return bad("max_inr: rupees from 1 to 1,00,00,000 (0 = the usual maximum)"),
+    };
+    let n = sqlx::query(
+        "UPDATE onsite_jobs SET max_total_paise = $2, updated_at = now() WHERE job_id = $1 AND status IN ('requested', 'quoted')",
+    )
+    .bind(job.job_id)
+    .bind(max)
+    .execute(&state.pool)
+    .await;
+    match n {
+        Ok(r) if r.rows_affected() == 1 => {}
+        Ok(_) => return job_state("the maximum can change only before the quote is approved"),
+        Err(e) => return api::internal("set a job's maximum", e),
+    }
+    let shown = rupees(max.unwrap_or(state.onsite.max_total_paise));
+    let _ = log_event(&state.pool, job.job_id, "gotigin", "max_changed", &format!("{shown} {}", body.note.unwrap_or_default())).await;
+    mail(
+        &state.mail,
+        Some(&job.agent_email),
+        &format!("Onsite job {}: the quote may now be up to {shown}", job.job_ref),
+        &format!("Gotigin set the most job {} may cost to {shown} before tax. Open your private page to quote.\n", job.job_ref),
+    )
+    .await;
+    ops_reply(&state, job.job_id).await
+}
+
+#[derive(Deserialize)]
 struct PlanBody {
     /// Empty: back to the default plan.
     #[serde(default)]
@@ -2996,16 +3103,20 @@ mod tests {
         assert_eq!(s.share_bps, 2_500);
         // Owner, 2026-12-25: nothing at the start, 50% on day 20, 50% on day 45.
         assert_eq!(s.plan.to_string(), "50@running+20,50@running+45");
+        // Owner, 2026-12-25: a quote may total at most ₹10,000 before tax.
+        assert_eq!(s.max_total_paise, 10_000_00);
         let s = Settings::from_lookup(|k| match k {
             "ONSITE_GOTIGIN_SHARE_BPS" => Some("2000".into()),
             "ONSITE_PAYOUT_PLAN" => Some("25@running,75@running+30".into()),
             "ONSITE_MAX_SUPPORT_DAYS" => Some("30".into()),
+            "ONSITE_MAX_TOTAL_INR" => Some("25000".into()),
             "ONSITE_REFUND_GOTIGIN_SHARE" => Some("1".into()),
             "ONSITE_AGENT_URL" => Some("http://127.0.0.1:8012/agent-job/".into()),
             _ => None,
         });
         assert_eq!(s.share_bps, 2_000);
         assert_eq!(s.plan.bps(), vec![2_500, 7_500]);
+        assert_eq!(s.max_total_paise, 25_000_00);
         assert_eq!(s.max_support_days, 30);
         assert!(s.refund_gotigin_share);
         assert_eq!(s.agent_url, "http://127.0.0.1:8012/agent-job");
@@ -3016,11 +3127,14 @@ mod tests {
 
     #[test]
     fn quotes_are_checked() {
-        let s = Settings::default();
-        assert_eq!(check_quote(&s, 9_000_00, 2_000_00, 1_000_00), Ok(12_000_00));
-        assert!(check_quote(&s, -1, 0, 0).is_err());
-        assert!(check_quote(&s, 0, 0, 0).is_err());
-        assert!(check_quote(&s, i64::MAX, 1, 0).is_err());
+        assert_eq!(check_quote(9_000_00, 2_000_00, 1_000_00), Ok(12_000_00));
+        // No price range (owner): small and very large totals are the
+        // customer's and the agent's to agree, and Gotigin's to approve.
+        assert_eq!(check_quote(50, 0, 0), Ok(50));
+        assert_eq!(check_quote(50_00_00_000_00, 0, 0), Ok(50_00_00_000_00));
+        assert!(check_quote(-1, 0, 0).is_err());
+        assert!(check_quote(0, 0, 0).is_err());
+        assert!(check_quote(i64::MAX, 1, 0).is_err());
     }
 
     #[test]

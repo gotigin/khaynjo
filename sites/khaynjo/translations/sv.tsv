@@ -387,6 +387,7 @@ onsite_err_not_onsite	Den här representanten tar inte uppdrag på plats. Kontro
 onsite_err_too_many	Du har redan 5 öppna förfrågningar. Slutför eller avbryt en först.
 onsite_err_state	Det här steget går inte längre. Sidan visar nu var uppdraget står.
 onsite_err_fields	Fyll i alla fält.
+onsite_err_amount	Betaltjänsten kan inte ta emot det här beloppet. Vi har fått besked och kontaktar dig om offerten.
 onsite_err_pay_off	Betalning för hjälp på plats är inte öppen än. Försök igen senare.
 onsite_err_generic	Det fungerade inte. Försök igen om några minuter.
 onsite_no_shop_yet	Ingen butik än, eller inte i den här listan
@@ -424,7 +425,8 @@ onsite_paid	Betalningen har tagits emot. Representanten har fått klartecken.
 onsite_paying	Betalningen har tagits emot. Bekräftar…
 onsite_pay_failed	Betalningen gick inte igenom, så inga pengar har dragits. Du kan försöka igen med ett annat kort eller en annan betalningsmetod.
 agent_err_link	Den här länken öppnar inget uppdrag. Den kan ha ersatts av en nyare: använd länken i det senaste mejlet från Gotigin.
-agent_err_quote	Kontrollera beloppen: inget får vara under 0, totalen måste vara minst ₹100 och supporten högst 45 dagar.
+agent_err_quote2	Kontrollera beloppen: inget får vara under 0, totalen måste vara över 0 och supporten högst 45 dagar.
+agent_err_over_max	Totalen överstiger {max}. Kom överens om ett lägre pris med kunden, eller be Gotigin att tillåta ett högre belopp för det här jobbet.
 agent_st_requested	Prata med kunden, kom överens om priset och skicka din offert.
 agent_st_quoted	Offerten har skickats. Gotigin granskar den; fram till dess kan du fortfarande ändra den.
 agent_st_approved	Gotigin har godkänt din offert. Vänta tills kunden har betalat innan du börjar.
@@ -470,6 +472,7 @@ agent_loading	Öppnar uppdraget…
 agent_customer	Kund
 agent_quote_heading	Din offert
 agent_quote_hint	Ange priset du har kommit överens om med kunden, exkl. skatt. Paddle lägger till skatten när kunden betalar. Gotigin granskar offerten innan kunden ser den.
+agent_quote_max	Totalen får vara högst {max} exkl. skatt, inklusive resor.
 agent_work_rupees	Arbete (₹)
 agent_travel_rupees	Resa (₹)
 agent_other_rupees	Övriga kostnader (₹)

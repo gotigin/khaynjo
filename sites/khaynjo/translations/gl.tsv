@@ -387,6 +387,7 @@ onsite_err_not_onsite	Este axente non fai traballos presenciais. Comproba con el
 onsite_err_too_many	Xa tes 5 solicitudes abertas. Remata ou cancela unha primeiro.
 onsite_err_state	Este paso xa non é posible. A páxina mostra agora en que punto está o traballo.
 onsite_err_fields	Enche todos os campos.
+onsite_err_amount	O servizo de pagamento non pode aceptar este importe. Xa recibimos o aviso e poñerémonos en contacto contigo sobre o orzamento.
 onsite_err_pay_off	Os pagamentos da axuda presencial aínda non están dispoñibles. Téntao de novo máis tarde.
 onsite_err_generic	Non funcionou. Téntao de novo dentro duns minutos.
 onsite_no_shop_yet	Aínda sen tenda, ou non está nesta lista
@@ -424,7 +425,8 @@ onsite_paid	Pagamento recibido. Avisouse ao axente para que comece.
 onsite_paying	Pagamento recibido. Confirmando…
 onsite_pay_failed	O pagamento non se completou, así que non se cobrou nada. Podes tentalo de novo con outra tarxeta ou outro método.
 agent_err_link	Esta ligazón non abre ningún traballo. Pode que fose substituída por unha máis recente: usa a ligazón do último correo de Gotigin.
-agent_err_quote	Revisa os importes: ningún pode ser inferior a 0, o total debe ser de polo menos ₹100 e a asistencia de 45 días como máximo.
+agent_err_quote2	Revisa os importes: ningún pode ser inferior a 0, o total debe ser superior a 0 e a asistencia de 45 días como máximo.
+agent_err_over_max	O total supera {max}. Acorda un prezo máis baixo co cliente ou pídelle a Gotigin que autorice un importe maior para este traballo.
 agent_st_requested	Fala co cliente, acordade o prezo e envía o teu orzamento.
 agent_st_quoted	Orzamento enviado. Gotigin está a revisalo; ata entón aínda podes cambialo.
 agent_st_approved	Gotigin aprobou o teu orzamento. Agarda a que o cliente pague antes de comezar.
@@ -470,6 +472,7 @@ agent_loading	Abrindo o traballo…
 agent_customer	Cliente
 agent_quote_heading	O teu orzamento
 agent_quote_hint	Escribe o prezo que acordaches co cliente, sen impostos. Paddle engade os impostos cando o cliente paga. Gotigin revisa o orzamento antes de que o vexa o cliente.
+agent_quote_max	O total pode ser como máximo de {max} sen impostos, desprazamento incluído.
 agent_work_rupees	Traballo (₹)
 agent_travel_rupees	Desprazamento (₹)
 agent_other_rupees	Outros gastos (₹)

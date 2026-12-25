@@ -387,6 +387,7 @@ onsite_err_not_onsite	Acest agent nu preia lucrări la fața locului. Verifică 
 onsite_err_too_many	Ai deja 5 cereri deschise. Finalizează sau anulează mai întâi una dintre ele.
 onsite_err_state	Acest pas nu mai este posibil. Pagina arată acum în ce stadiu este lucrarea.
 onsite_err_fields	Completează toate câmpurile.
+onsite_err_amount	Serviciul de plată nu poate accepta această sumă. Am fost anunțați și te vom contacta în legătură cu oferta de preț.
 onsite_err_pay_off	Plățile pentru ajutorul la fața locului nu sunt încă disponibile. Încearcă din nou mai târziu.
 onsite_err_generic	Nu a funcționat. Încearcă din nou peste câteva minute.
 onsite_no_shop_yet	Încă niciun magazin sau nu este în această listă
@@ -424,7 +425,8 @@ onsite_paid	Plată primită. Agentul a fost anunțat să înceapă.
 onsite_paying	Plată primită. Se confirmă…
 onsite_pay_failed	Plata nu a trecut, deci nu s-au luat bani. Poți încerca din nou cu alt card sau altă metodă.
 agent_err_link	Acest link nu deschide nicio lucrare. Poate a fost înlocuit de unul mai nou: folosește linkul din cel mai recent e-mail de la Gotigin.
-agent_err_quote	Verifică sumele: niciuna nu poate fi sub 0, totalul trebuie să fie de cel puțin ₹100, iar asistența de cel mult 45 de zile.
+agent_err_quote2	Verifică sumele: niciuna nu poate fi sub 0, totalul trebuie să fie mai mare decât 0, iar asistența de cel mult 45 de zile.
+agent_err_over_max	Totalul depășește {max}. Stabiliți cu clientul un preț mai mic sau cereți-i firmei Gotigin să permită mai mult pentru această lucrare.
 agent_st_requested	Vorbește cu clientul, stabiliți prețul și trimite oferta.
 agent_st_quoted	Ofertă trimisă. Gotigin o verifică; până atunci o mai poți modifica.
 agent_st_approved	Gotigin ți-a aprobat oferta. Așteaptă ca clientul să plătească înainte să începi.
@@ -470,6 +472,7 @@ agent_loading	Se deschide lucrarea…
 agent_customer	Client
 agent_quote_heading	Oferta ta
 agent_quote_hint	Scrie prețul stabilit cu clientul, fără taxe. Paddle adaugă taxele când plătește clientul. Gotigin verifică oferta înainte ca clientul să o vadă.
+agent_quote_max	Totalul poate fi de cel mult {max} fără taxe, deplasarea inclusă.
 agent_work_rupees	Manoperă (₹)
 agent_travel_rupees	Deplasare (₹)
 agent_other_rupees	Alte costuri (₹)

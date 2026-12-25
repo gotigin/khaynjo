@@ -389,6 +389,7 @@ take `X-Ops-Token` (`scripts/onsite-jobs.sh` wraps them).
 | GET | `/v1/ops/onsite/jobs?status=open\|due\|<status>` | ops | list (`due` = a part owed to an agent now) |
 | GET | `/v1/ops/onsite/jobs/{ref}` | ops | everything, with parts and events |
 | POST | `/v1/ops/onsite/jobs/{ref}/approve` · `send-back {note}` | ops | release the quote to the customer (`{note?, plan?}`: a plan here is this job's own), or back to the agent |
+| POST | `/v1/ops/onsite/jobs/{ref}/max` | ops | `{max_inr, note?}`: allow this job more (or less) than the usual maximum, before approval; 0 = the usual one |
 | POST | `/v1/ops/onsite/jobs/{ref}/payouts/{part}/due` | ops | `{due_at: "now"\|RFC 3339, note?}`: pay a part earlier or later, as agreed with the agent |
 | POST | `/v1/ops/onsite/jobs/{ref}/payouts/{part}/paid` · `recovered` | ops | `{reference}` of the bank / UPI payment (to, or back from, the agent) |
 | POST | `/v1/ops/onsite/jobs/{ref}/resume` | ops | `{note}`: close a complaint, held parts go on |
@@ -509,10 +510,12 @@ the client gets `internal` or `gateway`.
 | `job_not_found` | 404 | onsite job: no job with that id on this account (ops: no job with that reference) |
 | `job_state` | 409 | onsite job: the job is not at a step where that can be done (e.g. paying before Gotigin approved the quote) |
 | `agent_not_onsite` | 400 | onsite job: the agent id names a sales-only agent; onsite jobs need a support agent |
-| `quote_invalid` | 400 | onsite job: a quote line is negative, or the total is outside the allowed range |
+| `quote_invalid` | 400 | onsite job: a quote line is negative, or the total is 0 |
 | `agent_link_invalid` | 404 | onsite job: the agent's private link is unknown or was replaced by a newer one |
 | `payout_not_due` | 409 | ops: that part of the agent's pay is not due yet, is held by a complaint, or was paid already |
 | `too_many_jobs` | 409 | onsite job: the account already has 5 open jobs |
+| `quote_over_max` | 400 | onsite job: the quote's total is above the job's maximum (`ONSITE_MAX_TOTAL_INR`, ₹10,000, unless support allowed more for the job) |
+| `amount_not_payable` | 422 | onsite job: Paddle refused to charge the approved amount; support is mailed and changes the quote with the agent |
 
 ## AWS deploy
 

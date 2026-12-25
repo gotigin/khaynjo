@@ -387,6 +387,7 @@ onsite_err_not_onsite	この担当者は出張作業を受け付けていませ�
 onsite_err_too_many	未完了の依頼がすでに5件あります。先にいずれかを完了するか取り消してください。
 onsite_err_state	この操作はもう行えません。現在の作業状況はページに表示されています。
 onsite_err_fields	すべての項目を入力してください。
+onsite_err_amount	決済サービスでこの金額を受け付けることができません。当社に通知されましたので、見積もりについてご連絡いたします。
 onsite_err_pay_off	出張サポートのお支払いはまだ受け付けていません。しばらくしてからもう一度お試しください。
 onsite_err_generic	うまくいきませんでした。数分後にもう一度お試しください。
 onsite_no_shop_yet	店舗がまだない、またはこの一覧にない
@@ -424,7 +425,8 @@ onsite_paid	お支払いを受け付けました。担当者に作業開始を�
 onsite_paying	お支払いを受け付けました。確認しています…
 onsite_pay_failed	お支払いが完了しなかったため、料金は請求されていません。別のカードや支払い方法でもう一度お試しください。
 agent_err_link	このリンクでは作業を開けません。新しいリンクに置き換えられた可能性があります。Gotigin からの最新のメールにあるリンクをご利用ください。
-agent_err_quote	金額をご確認ください：0 未満の項目は入力できず、合計は ₹100 以上、サポートは最大 45 日です。
+agent_err_quote2	金額をご確認ください：0 未満の項目は入力できず、合計は 0 より大きく、サポートは最大 45 日です。
+agent_err_over_max	合計が{max}を超えています。お客様とより低い価格で合意するか、この案件の上限引き上げをGotiginに依頼してください。
 agent_st_requested	お客様と相談して価格を決め、見積もりを送信してください。
 agent_st_quoted	見積もりを送信しました。Gotigin が確認中です。確認が終わるまでは変更できます。
 agent_st_approved	Gotigin が見積もりを承認しました。お客様の支払いが済むまで作業を始めないでください。
@@ -470,6 +472,7 @@ agent_loading	作業を開いています…
 agent_customer	お客様
 agent_quote_heading	あなたの見積もり
 agent_quote_hint	お客様と合意した税抜価格を入力してください。税金はお客様の支払い時に Paddle が加算します。お客様に表示される前に Gotigin が見積もりを確認します。
+agent_quote_max	合計は税抜で{max}までです（交通費を含みます）。
 agent_work_rupees	作業費（₹）
 agent_travel_rupees	交通費（₹）
 agent_other_rupees	その他の費用（₹）
