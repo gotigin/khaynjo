@@ -2425,3 +2425,10 @@ fn soft_keyboard_up() -> &'static std::sync::atomic::AtomicBool {
     static UP: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
     &UP
 }
+
+/// Frame on which the Cancel / NC / Move box just opened is scrolled into
+/// view, and how many frames it may still wait for the box to be drawn.
+fn line_action_reveal_frame() -> &'static Mutex<Option<(NextFrame, u8)>> {
+    static FRAME: OnceLock<Mutex<Option<(NextFrame, u8)>>> = OnceLock::new();
+    FRAME.get_or_init(|| Mutex::new(None))
+}

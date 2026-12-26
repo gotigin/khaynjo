@@ -4103,6 +4103,46 @@ impl App {
             self.ui.text_input(cx, id).set_text(cx, "");
         }
         self.sync_chrome(cx);
+        // The box sits under the order actions, often below the fold on a
+        // phone: bring it into view once it is drawn, or the tap looks dead.
+        *line_action_reveal_frame().lock().unwrap() = Some((cx.new_next_frame(), 4));
+    }
+
+    /// Scroll the Order desk so the open Cancel / NC / Move box shows whole
+    /// (its top first when it is taller than the screen). Tries again on the
+    /// next frames while the box is not drawn yet.
+    fn reveal_line_action_panel(&mut self, cx: &mut Cx, left: u8) {
+        *line_action_reveal_frame().lock().unwrap() = None;
+        if app_state().lock().unwrap().line_action.is_none() {
+            return;
+        }
+        let scroll = self.ui.view(cx, ids!(pos_scroll));
+        let view = scroll.area().rect(cx);
+        let panel = self.ui.view(cx, ids!(line_action_panel)).area().rect(cx);
+        if view.size.y <= 1.0 || panel.size.y <= 1.0 {
+            if left > 0 {
+                *line_action_reveal_frame().lock().unwrap() = Some((cx.new_next_frame(), left - 1));
+            }
+            return;
+        }
+        let y = scroll.get_scroll_pos().y;
+        let seen = scroll.get_scroll_view_visible().y.max(view.size.y);
+        let max_y = (scroll.get_scroll_view_total().y - seen).max(0.0);
+        const MARGIN: f64 = 12.0;
+        let top = panel.pos.y - view.pos.y + y;
+        let bottom = top + panel.size.y;
+        let want = if top < y + MARGIN || panel.size.y + 2.0 * MARGIN > seen {
+            top - MARGIN
+        } else if bottom > y + seen - MARGIN {
+            bottom - seen + MARGIN
+        } else {
+            y
+        }
+        .clamp(0.0, max_y);
+        if (want - y).abs() > 0.5 {
+            scroll.set_scroll_pos(cx, dvec2(scroll.get_scroll_pos().x, want));
+            scroll.redraw(cx);
+        }
     }
 
     fn paint_business_day_chrome(&mut self, cx: &mut Cx) {
