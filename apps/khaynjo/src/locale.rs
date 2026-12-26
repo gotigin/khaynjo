@@ -1260,6 +1260,7 @@ fn en(key: &str) -> String {
         "backup_auto" => "Backed up automatically every day · last {when} · the last 14 days are kept in {dir}.",
         "backup_auto_none" => "Backed up automatically every day — the first one runs in a moment.",
         "backup_copy_to" => "Copies also go to {dir}.",
+        "backup_store_note" => "This is the Microsoft Store app: uninstalling it deletes this shop and its backups from this computer. To keep a copy elsewhere, use Also copy backups to a folder…",
         "backup_copy_btn" => "Also copy backups to a folder…",
         "setup_files_title" => "Shop setup file",
         "setup_files_help" => "Move a shop's setup between devices without signing in to it: menu, prices, photos, tables, staff (never their PINs) and settings. Never bills or payments.",

@@ -320,7 +320,10 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             // whether the second copy works.
             let st = app_state().lock().unwrap();
             let text = st.store.as_ref().map(|store| {
-                let dir = store.auto_backup_dir().display().to_string();
+                // The Store (MSIX) build: Windows keeps the app's new files
+                // in the package's own folder, removed on uninstall.
+                let packaged = store_package::packaged();
+                let dir = store_package::real_path(&store.auto_backup_dir()).display().to_string();
                 let mut text = match store.last_backup_at().ok().flatten() {
                     Some(at) => {
                         let when = st.fiscal.format_datetime(&at);
@@ -328,6 +331,9 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     }
                     None => st.t("backup_auto_none"),
                 };
+                if packaged {
+                    text.push_str(&format!(" {}", st.t("backup_store_note")));
+                }
                 if let Ok(Some(extra)) = store.backup_copy_dir() {
                     text.push_str(&format!(" {}", st.t("backup_copy_to").replace("{dir}", &extra.display().to_string())));
                 }

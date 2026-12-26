@@ -55,6 +55,7 @@ pub mod receipt_raster;
 pub mod schemes;
 pub mod snack;
 pub mod startup;
+pub mod store_package;
 pub mod store;
 pub mod suggest;
 #[doc(hidden)]
