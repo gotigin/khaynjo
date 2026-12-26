@@ -34,14 +34,14 @@ the Khaynjo project.
 
 | Agent | Branch | Work | State |
 |---|---|---|---|
-| Cursor | `cursor/site-smoke-wait-delete-card` | Site smoke waits for the delete card before reading shops | PR opening |
+| Cursor | `cursor/site-smoke-wait-delete-card` (PR 87) | Site smoke waits for the delete card before reading shops | PR open, smoke 121 passed |
 
 Add a row before you start; remove it once the PR is merged.
 
 ## Next
 
-1. Owner merges the site-smoke wait PR, and PR 86 if it is still open
-   (this note already records PR 85).
+1. Owner merges PR 87 (site smoke wait). PR 86 is an older handover
+   note; this branch already records PR 85.
 2. Owner's single final test of the production app (store builds on real
    devices): Play install over 1.0.10 on a real phone, Google sign-in, Back
    on real phones, setup file save/load in the installed MSIX, "Start with
