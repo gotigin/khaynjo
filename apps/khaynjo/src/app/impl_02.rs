@@ -320,10 +320,11 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             // whether the second copy works.
             let st = app_state().lock().unwrap();
             let text = st.store.as_ref().map(|store| {
-                // The Store (MSIX) build: Windows keeps the app's new files
-                // in the package's own folder, removed on uninstall.
-                let packaged = store_package::packaged();
-                let dir = store_package::real_path(&store.auto_backup_dir()).display().to_string();
+                // The Store (MSIX) build may keep the shop in the package's
+                // own folder, which an uninstall removes (store_package.rs).
+                let kept = store_package::where_kept(&store.auto_backup_dir());
+                let removed_on_uninstall = kept.removed_on_uninstall;
+                let dir = kept.path.display().to_string();
                 let mut text = match store.last_backup_at().ok().flatten() {
                     Some(at) => {
                         let when = st.fiscal.format_datetime(&at);
@@ -331,7 +332,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     }
                     None => st.t("backup_auto_none"),
                 };
-                if packaged {
+                if removed_on_uninstall {
                     text.push_str(&format!(" {}", st.t("backup_store_note")));
                 }
                 if let Ok(Some(extra)) = store.backup_copy_dir() {
