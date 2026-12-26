@@ -1,42 +1,55 @@
-//! The Microsoft Store (MSIX) build on Windows keeps the files it makes in
-//! the user's AppData in a folder of its own, while the app still sees the
-//! normal path (Microsoft: "newly created files and folders in the user's
-//! AppData folder are written to a private per-user, per-app location; but
-//! merged at runtime to appear in the real AppData location", Windows 10
-//! 1903 and later). That private folder is
-//! `%LOCALAPPDATA%\Packages\<package family name>\LocalCache\Roaming\…` (or
-//! `…\LocalCache\Local\…`), and Windows deletes it when the app is
-//! uninstalled. Settings → Backup shows that folder, so an owner who opens it
-//! in File Explorer finds the backups.
+//! The Microsoft Store (MSIX) build on Windows: where its files really are.
+//!
+//! Microsoft (Windows 10 1903 and later): "newly created files and folders in
+//! the user's AppData folder are written to a private per-user, per-app
+//! location; but merged at runtime to appear in the real AppData location."
+//! That private folder is `%LOCALAPPDATA%\Packages\<package family
+//! name>\LocalCache\Roaming\…` (or `…\LocalCache\Local\…`), and Windows
+//! deletes it when the app is uninstalled.
+//!
+//! Seen on Windows 10 19045 (owner's final test, 2026-12-26): when the app's
+//! folder (`%APPDATA%\com.khaynjo`) already existed from an installer (MSI)
+//! copy, the Store app kept writing there, backups included, and nothing went
+//! to LocalCache. So the app looks in its private folder: if the path is
+//! there, that is where it is (and an uninstall removes it); otherwise it is
+//! in the normal folder and stays after an uninstall.
 
 use std::path::{Path, PathBuf};
 
-/// Running from an MSIX package (Microsoft Store or sideloaded).
-pub fn packaged() -> bool {
-    #[cfg(windows)]
-    {
-        win::family_name().is_some()
-    }
-    #[cfg(not(windows))]
-    {
-        false
-    }
+/// Where a file or folder of the app really is.
+pub struct Kept {
+    pub path: PathBuf,
+    /// In the Store package's own folder: an uninstall deletes it.
+    pub removed_on_uninstall: bool,
 }
 
-/// Where Windows really keeps a file the packaged app made under AppData.
-/// Any other path (or an unpackaged build) is returned as it is.
-pub fn real_path(path: &Path) -> PathBuf {
+/// Where Windows really keeps `path` (a file or folder under AppData that the
+/// app uses). Any other path, or a build that is not the Store package, is
+/// returned as it is.
+pub fn where_kept(path: &Path) -> Kept {
     #[cfg(windows)]
     {
         if let Some(family) = win::family_name() {
             let roaming = std::env::var_os("APPDATA").map(PathBuf::from);
             let local = std::env::var_os("LOCALAPPDATA").map(PathBuf::from);
             if let Some(local) = local {
-                return package_cache_path(path, roaming.as_deref(), &local, &family);
+                let private = package_cache_path(path, roaming.as_deref(), &local, &family);
+                // The package's folder is not redirected, so this asks the
+                // disk itself, not the merged view the app sees elsewhere.
+                return pick(path, private, |p| p.exists());
             }
         }
     }
-    path.to_path_buf()
+    Kept { path: path.to_path_buf(), removed_on_uninstall: false }
+}
+
+/// The private copy when it exists, else the normal path.
+pub fn pick(path: &Path, private: PathBuf, exists: impl Fn(&Path) -> bool) -> Kept {
+    if private != path && exists(&private) {
+        Kept { path: private, removed_on_uninstall: true }
+    } else {
+        Kept { path: path.to_path_buf(), removed_on_uninstall: false }
+    }
 }
 
 /// `path` under `roaming` (or `local`) mapped into the package's LocalCache.
@@ -93,7 +106,7 @@ mod win {
 
 #[cfg(test)]
 mod tests {
-    use super::package_cache_path;
+    use super::{package_cache_path, pick};
     use std::path::{Path, PathBuf};
 
     const FAMILY: &str = "MearajBhagad.Khaynjo_abc123";
@@ -150,5 +163,22 @@ mod tests {
             );
             assert_eq!(got, Path::new(p));
         }
+    }
+
+    #[test]
+    fn private_copy_wins_only_when_it_is_there() {
+        let normal = win_path("/Users/Ann/AppData/Roaming/com.khaynjo/servers/x/backups");
+        let private = win_path("/Users/Ann/AppData/Local/Packages/F/LocalCache/Roaming/com.khaynjo/servers/x/backups");
+        // Fresh Store install: Windows made the folder in the package.
+        let k = pick(&normal, private.clone(), |_| true);
+        assert_eq!(k.path, private);
+        assert!(k.removed_on_uninstall);
+        // The folder already existed from an installer copy: it stays there.
+        let k = pick(&normal, private, |_| false);
+        assert_eq!(k.path, normal);
+        assert!(!k.removed_on_uninstall);
+        // A folder outside AppData maps to itself: never "removed".
+        let k = pick(&normal, normal.clone(), |_| true);
+        assert!(!k.removed_on_uninstall);
     }
 }
