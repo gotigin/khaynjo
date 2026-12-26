@@ -52,6 +52,7 @@ Cursor; Cursor has stopped.
 | Claude | `claude/project-thread-r4lb0r` | Took over; reviewed Cursor's work; this note | Waiting for the owner's final test |
 | Claude | `claude/project-thread-8w835r` | Owner's final Windows test (test-signed MSIX in `Z:\khaynjo-wack\final-test-1.0.11`); PR 91: Store build shows the real backup folder (`…\Packages\MearajBhagad.Khaynjo_661bt7pvxaxg0\LocalCache\…`) and says uninstall removes the shop | Windows test going on; store packages to be rebuilt after PR 91 and the Counter-tab order fix |
 
+| Claude | `claude/project-thread-swkfs5` | Android part of the 1.0.11 final test on the owner's vivo (Android 15). PR 95: Cancel/NC/Move box scrolls into view on a phone; release builds in a git worktree keep Google sign-in. Passed: install, Counter/Takeaway/Delivery orders and order actions, cash payment, Back gesture, setup file save/load on Android, Google lock-screen sign-in (build from PR 95), cloud shop list. Not done: install over the Play copy (Play live is 1.0.8, Google-signed: needs a Play testing track); PINs-back restore (the only cloud shop has no plan); SMS bill (the phone's SMS Gateway, 2026-12-20 build, freezes in the background so pairing fails). Found: on Android, after Continue in the Google page, the page hangs until the person switches back to Khaynjo (Android freezes the app, so its sign-in listener cannot answer) | PR 95 open |
 Add a row before you start; remove it once the PR is merged.
 
 ## Next
