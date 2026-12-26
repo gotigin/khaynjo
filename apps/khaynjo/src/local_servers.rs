@@ -349,6 +349,7 @@ pub fn delete_local_server(base: &Path, server_id: &str) -> Result<(), String> {
     save_registry(base, &reg)?;
     let dir = servers_root(base).join(server_id);
     if dir.exists() {
+        crate::shop_lock::release(&dir);
         fs::remove_dir_all(&dir).map_err(|e| e.to_string())?;
     }
     Ok(())
