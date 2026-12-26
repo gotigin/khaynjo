@@ -610,6 +610,9 @@ pub fn sign_in_with_provider(
     // No way to the provider (offline, blocked): say so now, not after the
     // whole wait with a browser page that never loaded.
     reachable(authorize)?;
+    // Held until this returns: the code exchange below runs before the
+    // person is back in the app too.
+    let _hold = crate::cloud_auth::BrowserHold::start();
     open(&authorize_url(authorize, provider, client_id, &redirect_uri, &state, &challenge))?;
     let deadline = Instant::now() + PROVIDER_WAIT;
     let query = read_redirect(&listener, cancel, deadline)?;
@@ -690,6 +693,7 @@ fn sign_in_via_firebase(
     let continue_uri = firebase_loopback_uri(provider, port);
     let (auth_uri, session_id) = create_auth_uri(provider, &continue_uri)?;
     let state = state_of(&auth_uri).ok_or_else(|| "Sign-in did not finish. Try again.".to_string())?;
+    let _hold = crate::cloud_auth::BrowserHold::start();
     open(&auth_uri)?;
     let deadline = Instant::now() + PROVIDER_WAIT;
     let query = read_redirect_any(&listeners, cancel, deadline)?;

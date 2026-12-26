@@ -150,6 +150,13 @@ else
   echo "Inserted writeContentUri into $JAVA"
 fi
 
+if grep -q 'public void holdForBrowser' "$JAVA"; then
+  echo "Android browser-hold bridge already present."
+else
+  insert_snippet "$ROOT/patches/makepad/MakepadActivity-browser-hold.java"
+  echo "Inserted holdForBrowser into $JAVA"
+fi
+
 PRINT_MARK='    // Kumkaj: PrintManager + Bluetooth SPP + USB host ESC/POS.'
 # The block we inserted runs from the marker to the needle. It is current
 # only when it equals the snippet; any other copy is replaced below. (The
@@ -235,6 +242,28 @@ if [[ -f "$COMPILE_RS" ]] && ! grep -qF 'KumkajSlipLayout.java' "$COMPILE_RS"; t
   echo "Registered KumkajSlipLayout.java in $COMPILE_RS"
 else
   echo "cargo-makepad already compiles KumkajSlipLayout.java."
+fi
+
+# Keeps the app from being frozen while a sign-in page is open in the
+# browser (holdForBrowser): its job service, compiled with the activity and
+# declared in the app's AndroidManifest.xml.template.
+HOLD_SRC="$ROOT/patches/makepad/KumkajBrowserHoldJob.java"
+HOLD_DST="$JAVA_DIR/KumkajBrowserHoldJob.java"
+if [[ ! -f "$HOLD_DST" ]] || ! cmp -s "$HOLD_SRC" "$HOLD_DST"; then
+  cp -f "$HOLD_SRC" "$HOLD_DST"
+  echo "Installed KumkajBrowserHoldJob.java into $JAVA_DIR"
+else
+  echo "KumkajBrowserHoldJob.java already current."
+fi
+if [[ -f "$COMPILE_RS" ]] && ! grep -qF 'KumkajBrowserHoldJob.java' "$COMPILE_RS"; then
+  perl -0pi -e 's/(        makepad_java_classes_dir\.join\("MakepadActivity\.java"\),\n)/$1        \/\/ Keeps the app unfrozen while a sign-in page is open in the browser.\n        makepad_java_classes_dir.join("KumkajBrowserHoldJob.java"),\n/' "$COMPILE_RS"
+  if ! grep -qF 'KumkajBrowserHoldJob.java' "$COMPILE_RS"; then
+    echo "MakepadActivity.java compile.rs entry not found in $COMPILE_RS" >&2
+    exit 1
+  fi
+  echo "Registered KumkajBrowserHoldJob.java in $COMPILE_RS"
+else
+  echo "cargo-makepad already compiles KumkajBrowserHoldJob.java."
 fi
 
 # Soft-keyboard height on API 26–29. Under adjustNothing WindowManager never
