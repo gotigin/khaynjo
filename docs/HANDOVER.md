@@ -4,8 +4,8 @@ Read this first; update it when you stop. Rules for this note are in
 [`AGENTS.md`](../AGENTS.md). Keep it short: current state only, history is in git.
 No costs, margins or profit here (see AGENTS.md, Confidential).
 
-Last updated: 2026-12-26 12:56 IST, by Cursor. The owner is handing this
-work to Claude. Cursor is stopping.
+Last updated: 2026-12-26 13:25 IST, by Claude. Claude has taken over from
+Cursor; Cursor has stopped.
 
 ## Where things stand
 
@@ -32,6 +32,14 @@ work to Claude. Cursor is stopping.
 - 2026-12-26 audit: cloud unit 86 passed; cloud Postgres 154 passed on
   a fresh throwaway database; site rebuilt; real-API smoke 121 passed
   after PR 87.
+- 2026-12-26 Claude's review of everything merged since PR 70 (PR 71
+  onsite quote maximum + migration 0026, PRs 73–88): no bug found. Only
+  notes and two test scripts changed after d72b96a (checked with
+  `git diff d72b96a f17433d`), so the store packages still match the code.
+  Claude re-ran on f17433d: cloud unit 86, cloud Postgres 154 (fresh
+  database), `product-cert.sh khaynjo --tier=fast` PASS, site ↔ real API
+  smoke 121. Site words for the quote maximum are in all 110 packs, none
+  left in English, `{max}` kept in every one.
 - Agent work that must finish before the owner's test is done. The app
   is not production ready and is not live. Next is the owner's final
   test on real devices.
@@ -40,8 +48,7 @@ work to Claude. Cursor is stopping.
 
 | Agent | Branch | Work | State |
 |---|---|---|---|
-| Cursor | `cursor/handover-to-claude` | This note, then stop | In progress |
-| Claude | — | Take over from this note | Waiting for the owner |
+| Claude | `claude/project-thread-r4lb0r` | Took over; reviewed Cursor's work; this note | Waiting for the owner's final test |
 
 Add a row before you start; remove it once the PR is merged.
 
