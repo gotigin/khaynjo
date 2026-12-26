@@ -48,7 +48,8 @@ Cursor; Cursor has stopped.
 
 | Agent | Branch | Work | State |
 |---|---|---|---|
-| Claude | `claude/project-thread-ubqd3b` | Order actions box (Cancel, NC, Split, Split evenly, Fire course, Hold, Move/merge) on Counter, Takeaway and Delivery, not only Table; Drafts empty text; kitchen ticket line in the text inventory | PR open into `pre-production` |
+| Claude | `claude/project-thread-ubqd3b` | Order actions box (Print bill, Cancel, NC, Split, Split evenly, Fire course, Hold, Move/merge) on Counter, Takeaway and Delivery, not only Table; Drafts empty text; kitchen ticket line in the text inventory | PR open into `pre-production` |
+| Claude | `claude/project-thread-r4lb0r` | Took over; reviewed Cursor's work; this note | Waiting for the owner's final test |
 
 Add a row before you start; remove it once the PR is merged.
 
