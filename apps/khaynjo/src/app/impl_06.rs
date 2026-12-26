@@ -1,4 +1,13 @@
 impl App {
+    /// The books this device keeps (the Server's own shop), to back up every
+    /// day; `None` on an extra till.
+    fn books_to_back_up(st: &AppState) -> Option<std::path::PathBuf> {
+        st.device_role
+            .is_host()
+            .then(|| st.store.as_ref().map(|s| s.db_path().to_path_buf()))
+            .flatten()
+    }
+
     /// Resolve Team type-or-pick text to one active person.
     /// Prefer id → unique username → lock_label → unique display name.
     /// Never guess among duplicate names (that mistargeted rights/PIN).
@@ -1589,7 +1598,7 @@ impl App {
 
         // First-run Owner PIN setup (Server shop UX).
         if !owner_setup_complete {
-            let result = (|| -> Result<Option<PendingCloudLink>, String> {
+            let result = (|| -> Result<(Option<PendingCloudLink>, Option<std::path::PathBuf>), String> {
                 let mut st = app_state().lock().unwrap();
                 let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                 let member = store.complete_owner_setup(&pin)?;
@@ -1608,11 +1617,16 @@ impl App {
                 st.nav_back.push(Screen::DeviceSetup);
                 st.screen = Screen::Onboard;
                 st.status = st.t("owner_ready");
-                Ok(held)
+                Ok((held, Self::books_to_back_up(&st)))
             })();
             match result {
-                Ok(held) => {
+                Ok((held, backups)) => {
                     log!("Kumkaj owner setup ok");
+                    // A new shop is backed up from its first day, as after
+                    // an unlock: it may stay open for days without one.
+                    if let Some(books) = backups {
+                        start_auto_backups(books);
+                    }
                     self.schedule_deferred_reload_all(cx);
                     self.link_held_sign_in(cx, held);
                 }
@@ -1633,7 +1647,7 @@ impl App {
         // 0000. Reuse the first-run setup flow to get a real Owner PIN before
         // the till opens.
         if pin_reset {
-            let result = (|| -> Result<Option<PendingCloudLink>, String> {
+            let result = (|| -> Result<(Option<PendingCloudLink>, Option<std::path::PathBuf>), String> {
                 let mut st = app_state().lock().unwrap();
                 let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                 let member = store.complete_pin_reset(&pin)?;
@@ -1646,11 +1660,14 @@ impl App {
                 st.failed_unlocks = 0;
                 st.screen = unlocked_home_from(&mut st);
                 st.status = format!("New Owner PIN set — welcome back, {}", member.lock_label_in(&st.locale.language));
-                Ok(held)
+                Ok((held, Self::books_to_back_up(&st)))
             })();
             match result {
-                Ok(held) => {
+                Ok((held, backups)) => {
                     log!("Kumkaj owner PIN reset ok");
+                    if let Some(books) = backups {
+                        start_auto_backups(books);
+                    }
                     self.schedule_deferred_reload_all(cx);
                     self.link_held_sign_in(cx, held);
                 }
@@ -1896,11 +1913,7 @@ impl App {
                         }
                     // The books live here: back them up every day (started
                     // below, once this guard is gone).
-                    let backups = st
-                        .device_role
-                        .is_host()
-                        .then(|| st.store.as_ref().map(|s| s.db_path().to_path_buf()))
-                        .flatten();
+                    let backups = Self::books_to_back_up(&st);
                     Ok((backups, held))
                 }
                 Ok(None) => {
