@@ -80,12 +80,21 @@ fn main() {
     }
     // Google's Desktop client as Google Cloud downloads it, in the repo's
     // git-ignored `local/`. Release builds only: a development build has no
-    // Google sign-in.
-    let google_json = manifest_dir.join("../../local").join(GOOGLE_CLIENT_JSON);
-    println!("cargo:rerun-if-changed={}", google_json.display());
+    // Google sign-in. A git worktree has its own empty `local/`, so the main
+    // checkout's is tried too: a store build made in a worktree lost
+    // "Continue with Google" without a word (2026-12-26).
+    let google_jsons = google_client_paths(&manifest_dir);
+    for path in &google_jsons {
+        println!("cargo:rerun-if-changed={}", path.display());
+    }
     if kumkaj_env == "production" {
-        if let Ok(text) = fs::read_to_string(&google_json) {
-            read_google_client(&text, &mut vars);
+        match google_jsons.iter().find_map(|p| fs::read_to_string(p).ok()) {
+            Some(text) => read_google_client(&text, &mut vars),
+            None if !vars.contains_key("KHAYNJO_OAUTH_GOOGLE_CLIENT_ID") => println!(
+                "cargo:warning=No local/{GOOGLE_CLIENT_JSON} (looked in {}) — this release build has no \"Continue with Google\"",
+                google_jsons.iter().map(|p| p.display().to_string()).collect::<Vec<_>>().join(", ")
+            ),
+            None => {}
         }
     }
 
@@ -286,3 +295,23 @@ fn bake_translations(manifest_dir: &Path) {
 }
 
 include!("../../scripts/windows/win_resources.rs");
+
+/// Where Google's client JSON may be: this checkout's `local/`, then, when
+/// this checkout is a git worktree (`.git` is a file naming
+/// `<main>/.git/worktrees/<name>`), the main checkout's `local/`.
+fn google_client_paths(manifest_dir: &Path) -> Vec<std::path::PathBuf> {
+    let root = manifest_dir.join("../..");
+    let mut paths = vec![root.join("local").join(GOOGLE_CLIENT_JSON)];
+    let main_root = fs::read_to_string(root.join(".git")).ok().and_then(|text| {
+        let gitdir = text.lines().find_map(|l| l.strip_prefix("gitdir:"))?.trim().to_string();
+        let gitdir = Path::new(&gitdir);
+        let gitdir = if gitdir.is_absolute() { gitdir.to_path_buf() } else { root.join(gitdir) };
+        // <main>/.git/worktrees/<name> → <main>
+        let dot_git = gitdir.parent()?.parent()?;
+        (dot_git.file_name()? == ".git").then(|| dot_git.parent().map(Path::to_path_buf))?
+    });
+    if let Some(main) = main_root {
+        paths.push(main.join("local").join(GOOGLE_CLIENT_JSON));
+    }
+    paths
+}
