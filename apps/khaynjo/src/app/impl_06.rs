@@ -1470,6 +1470,15 @@ impl App {
                             phone::Follow::OpenTable(table_id) => {
                                 open_table = Some(table_id);
                             }
+                            phone::Follow::Counter(edit) => {
+                                st.cart.apply_counter_edit(&edit);
+                                if let domain::CounterEdit::ToTable(table_id) = edit {
+                                    st.active_counter_draft_id = None;
+                                    st.split_mode = false;
+                                    st.split_pick.clear();
+                                    open_table = Some(table_id);
+                                }
+                            }
                             phone::Follow::Sale => {
                                 if let Ok(sale) = serde_json::from_value::<Sale>(reply) {
                                     said = Some(st.shown(&format!("Billed {} · {}", sale.invoice_no, answer.done)));
@@ -4073,12 +4082,14 @@ impl App {
                 st.status = format!("{} is waiting to send — it can be changed once the kitchen has it", line.name);
                 return;
             }
-            // Counter-only KOT (no table): nothing in running_lines to cancel.
-            if line.running_line_id.is_empty() || line.running_line_id == "counter" {
+            // An order with no table acts on its sent lines too (the shop
+            // device keeps the record); only a line no KOT carried is out.
+            if !st.line_takes_action(&line) {
                 st.status = st.t("cancel_needs_table");
                 return;
             }
-            st.line_action = Some((line.running_line_id.clone(), action));
+            let key = st.cart_line_key(index);
+            st.line_action = Some((key, action));
             st.line_cooked = false;
             st.move_panel_open = false;
             st.status = line.name.clone();

@@ -1427,6 +1427,169 @@ impl AppState {
         Ok(Acted::Here(text))
     }
 
+    /// An order with no table (Counter / Takeaway / Delivery) is open on the
+    /// Order desk with something on it — it gets the same order actions as
+    /// a table's (split, fire, hold, cancel / NC, move to a table).
+    fn counter_order_open(&self) -> bool {
+        self.selected_table_id.is_none() && self.screen == Screen::Pos && !self.cart.lines.is_empty()
+    }
+
+    /// How a ticket line is named by Split / the line panel: its running
+    /// line on a table; its place on the ticket with no table (a counter
+    /// order's sent lines share their KOT's marker, so that names none).
+    fn cart_line_key(&self, index: usize) -> String {
+        if self.selected_table_id.is_none() {
+            format!("#{index}")
+        } else {
+            self.cart
+                .lines
+                .get(index)
+                .map(|l| l.running_line_id.clone())
+                .unwrap_or_default()
+        }
+    }
+
+    /// The ticket line `key` ([`Self::cart_line_key`]) names, if still there.
+    fn cart_line_index(&self, key: &str) -> Option<usize> {
+        if let Some(n) = key.strip_prefix('#') {
+            return n.parse::<usize>().ok().filter(|i| *i < self.cart.lines.len());
+        }
+        if key.is_empty() {
+            return None;
+        }
+        self.cart.lines.iter().position(|l| l.running_line_id == key)
+    }
+
+    /// A sent ticket line that Cancel / NC / Move can act on: on a table, one
+    /// the Server's running order holds; with no table, one whose KOT the
+    /// shop device has (not still on its way from this tablet).
+    fn line_takes_action(&self, line: &CartLine) -> bool {
+        if !line.is_sent() || line.kot_id == QUEUED_KOT {
+            return false;
+        }
+        self.selected_table_id.is_none()
+            || (!line.running_line_id.is_empty()
+                && line.running_line_id != "counter"
+                && !line.running_line_id.starts_with(QUEUED_LINE))
+    }
+
+    /// Run a change to an order with no table where the books are, then
+    /// make it on this till's cart (which holds the order until payment).
+    /// A paired tablet changes its cart once the Server agrees.
+    fn counter_action(
+        &mut self,
+        action: net::RunningAction,
+        edit: CounterEdit,
+        approval_pin: &str,
+        done: &str,
+    ) -> Result<Acted, String> {
+        let follow = phone::Follow::Counter(edit.clone());
+        let acted = self.table_action(action, approval_pin, done, follow)?;
+        if matches!(acted, Acted::Here(_)) {
+            self.cart.apply_counter_edit(&edit);
+            if let CounterEdit::ToTable(table_id) = &edit {
+                self.active_counter_draft_id = None;
+                self.split_mode = false;
+                self.split_pick.clear();
+                self.selected_table_id = Some(table_id.clone());
+                self.load_table_cart(table_id)?;
+            }
+        }
+        Ok(acted)
+    }
+
+    /// Park `cart` as a new draft — a separate bill split off an order with
+    /// no table. It is paid on its own from Drafts, as a companion table is.
+    fn park_counter_cart(&mut self, cart: Cart) -> Result<(), String> {
+        let snap = CounterDeskSnapshot {
+            cart,
+            selected_customer_id: None,
+            customer_label: String::new(),
+        };
+        let actor = self.actor()?;
+        if self.device_role == DeviceRole::Client {
+            let req = net::RemoteParkCounterDraftRequest { id: None, snapshot: snap };
+            self.lan_job(
+                "/counter_draft",
+                &req,
+                self.t("split_bill"),
+                self.t("split_counter_done"),
+                phone::Follow::Refresh,
+                false,
+            )?;
+            return Ok(());
+        }
+        let store = self.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
+        store.park_counter_draft_from_snapshot(None, snap, &actor)?;
+        Ok(())
+    }
+
+    /// Split an order with no table: each of `groups` (ticket line indexes)
+    /// goes to a separate bill in Drafts; the rest stays on this ticket.
+    fn split_counter_groups(&mut self, groups: &[Vec<usize>]) -> Result<usize, String> {
+        let taken: Vec<usize> = groups.iter().flatten().copied().collect();
+        if taken.is_empty() {
+            return Err(self.t("split_pick_some"));
+        }
+        if taken.len() >= self.cart.lines.len() {
+            return Err(self.t("split_keep_one"));
+        }
+        let before = self.cart.clone();
+        let bills: Vec<Cart> = groups
+            .iter()
+            .filter(|g| !g.is_empty())
+            .map(|g| before.clone().split_off_lines(g))
+            .collect();
+        let _ = self.cart.split_off_lines(&taken);
+        for (n, bill) in bills.iter().enumerate() {
+            if let Err(e) = self.park_counter_cart(bill.clone()) {
+                if n == 0 {
+                    self.cart = before;
+                }
+                return Err(e);
+            }
+        }
+        self.split_mode = false;
+        self.split_pick.clear();
+        self.open_cart_line = None;
+        if self.device_role == DeviceRole::Client {
+            self.pull_from_server();
+        } else {
+            let _ = self.refresh_counter_drafts();
+        }
+        Ok(bills.len())
+    }
+
+    /// Split bill → Make separate bill, with no table: the picked dishes
+    /// go to a separate bill in Drafts.
+    fn split_counter_picked(&mut self) -> Result<String, String> {
+        let picks: Vec<usize> = self
+            .split_pick
+            .iter()
+            .filter_map(|k| self.cart_line_index(k))
+            .collect();
+        self.split_counter_groups(&[picks])?;
+        Ok(self.t("split_counter_done"))
+    }
+
+    /// Split evenly, with no table: as a table does, dish by dish over the
+    /// bills (up to 8) — this ticket keeps the first share, the others go
+    /// to Drafts.
+    fn split_counter_evenly(&mut self) -> Result<String, String> {
+        let count = self.cart.lines.len();
+        let n = count.clamp(2, 8);
+        if count < n {
+            return Err("Need at least as many items as guests to split evenly".into());
+        }
+        let groups: Vec<Vec<usize>> = (1..n)
+            .map(|g| (0..count).filter(|i| i % n == g).collect())
+            .collect();
+        let made = self.split_counter_groups(&groups)?;
+        Ok(self
+            .t("split_evenly_counter_done")
+            .replace("{n}", &(made + 1).to_string()))
+    }
+
     /// Floor area of the table open on the Order desk ("" = counter / no
     /// area), for area prices.
     fn current_area(&self) -> String {

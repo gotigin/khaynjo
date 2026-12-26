@@ -524,7 +524,7 @@ new_party_kind_supplier_ph	Loại đối tác mới (nhà cung cấp)
 next_order	Đơn tiếp theo (xóa quầy)
 nav_drafts	Bản nháp
 park_draft	Tạm gác bản nháp
-drafts_help	Các đơn tại quầy bạn tạm gác giữa chừng — chưa vào sổ sách cho đến khi «Nhận thanh toán». Chạm một thẻ để làm tiếp ở «Đơn»; «Bỏ bản nháp» sẽ xóa bản nháp. «Chốt ngày» không xóa các đơn này.
+drafts_help	Các đơn tại quầy bạn tạm gác giữa chừng — chưa vào sổ sách cho đến khi «Nhận thanh toán». Ở «Đơn hàng» («Quầy», «Mang đi» hoặc «Giao hàng»), «Tạm gác bản nháp» đưa giỏ đang mở vào đây, «Tách hóa đơn» cũng vậy. Chạm một thẻ để làm tiếp ở «Đơn hàng»; «Bỏ bản nháp» sẽ xóa bản nháp. «Chốt ngày» không xóa các đơn này.
 drafts_park_nothing	Không có gì để tạm gác — hãy thêm món vào giỏ
 drafts_park_counter_only	«Tạm gác bản nháp» chỉ dùng cho đơn tại quầy — hãy rời đơn của bàn hoặc dùng «Sàn»
 drafts_parked	Đã gác vào «Bản nháp» — quầy đã trống
@@ -532,7 +532,7 @@ drafts_discard	Bỏ bản nháp
 drafts_discarded	Đã bỏ bản nháp
 drafts_gone	Bản nháp đó không còn trong danh sách
 drafts_closed	Bản nháp đó đã được thanh toán hoặc đã bị bỏ
-drafts_empty	Chưa có bản nháp. Ở «Quầy», thêm món rồi chạm «Tạm gác bản nháp».
+drafts_empty	Chưa có bản nháp.
 drafts_card_kind	Nháp
 drafts_card_no_lines	Chưa có dòng nào
 drafts_card_lines	dòng
@@ -1087,6 +1087,12 @@ servers_found_pick	Chạm vào cửa hàng bạn muốn kết nối.
 server_host_selected	Đang dùng {host} — nhập mã ghép, rồi Ghép ngay.
 print_bill	In hóa đơn
 table_actions	Thao tác bàn
+order_actions	Thao tác đơn hàng
+fire_nothing_held	Chưa có món nào được giữ — chạm «Giữ» trên một món trước, rồi «Gửi món» sẽ gửi nó đi
+hold_already_sent	Món này đã ở trong bếp — hãy hủy món thay vì giữ
+split_keep_one	Để lại ít nhất một món trên hóa đơn này
+split_counter_done	Đã tạo hóa đơn riêng — nằm trong «Bản nháp»; chạm vào đó để nhận thanh toán
+split_evenly_counter_done	Đã chia thành {n} hóa đơn — các hóa đơn còn lại nằm trong «Bản nháp»
 move_merge_table	Chuyển / gộp bàn
 move_help	Chuyển đơn của bàn này sang bàn trống, hoặc gộp vào bàn đang dùng.
 move_target_ph	Tên bàn (vd. D5, P2)

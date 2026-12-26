@@ -524,7 +524,7 @@ new_party_kind_supplier_ph	Type de nouvelle partie (fournisseur)
 next_order	Prochaine commande (vider le comptoir)
 nav_drafts	Brouillons
 park_draft	Mettre en attente
-drafts_help	Commandes de comptoir mises en attente en cours de saisie : elles n'entrent pas dans les livres avant «Encaisser». Appuyez sur une carte pour la reprendre dans «Commande» ; «Abandonner le brouillon» supprime le brouillon. «Clôture du jour» ne les efface pas.
+drafts_help	Commandes de comptoir mises en attente en cours de saisie : elles n'entrent pas dans les livres avant «Encaisser». Dans «Commandes» («Comptoir», «À emporter» ou «Livraison»), «Mettre en attente» place ici le panier ouvert, tout comme «Partager l'addition». Appuyez sur une carte pour la reprendre dans «Commandes» ; «Abandonner le brouillon» supprime le brouillon. «Clôture du jour» ne les efface pas.
 drafts_park_nothing	Rien à mettre en attente : ajoutez des articles au panier
 drafts_park_counter_only	«Mettre en attente» ne sert qu'aux commandes de comptoir : quittez la commande de table ou utilisez «Salle»
 drafts_parked	Mis en attente dans «Brouillons» : le comptoir est libre
@@ -532,7 +532,7 @@ drafts_discard	Abandonner le brouillon
 drafts_discarded	Brouillon abandonné
 drafts_gone	Ce brouillon n'est plus dans la liste
 drafts_closed	Ce brouillon a déjà été encaissé ou abandonné
-drafts_empty	Pas encore de brouillon. Dans «Comptoir», ajoutez des plats et appuyez sur «Mettre en attente».
+drafts_empty	Pas encore de brouillon.
 drafts_card_kind	Brouillon
 drafts_card_no_lines	Aucun article
 drafts_card_lines	articles
@@ -1087,6 +1087,12 @@ servers_found_pick	Touchez le magasin auquel vous voulez vous connecter.
 server_host_selected	Utilisation de {host} — saisissez le code d'appairage, puis Appairer maintenant.
 print_bill	Imprimer l'addition
 table_actions	Actions de table
+order_actions	Actions de commande
+fire_nothing_held	Rien n'est en attente — appuyez d'abord sur «Mettre en attente» sur un plat, puis «Envoyer le service» l'envoie
+hold_already_sent	Ce plat est déjà en cuisine — annulez-le plutôt
+split_keep_one	Laissez au moins un plat sur cette addition
+split_counter_done	Addition séparée créée — elle est dans «Brouillons» ; appuyez dessus là-bas pour l'encaisser
+split_evenly_counter_done	Partagé en {n} additions — les autres sont dans «Brouillons»
 move_merge_table	Déplacer / fusionner
 move_help	Déplacez la commande de cette table vers une table libre, ou fusionnez-la avec une table en cours.
 move_target_ph	Nom de table (ex. D5, P2)

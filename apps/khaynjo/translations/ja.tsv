@@ -524,7 +524,7 @@ new_party_kind_supplier_ph	新規取引先の種類（仕入先）
 next_order	次の注文（受付をクリア）
 nav_drafts	下書き
 park_draft	下書きに保留
-drafts_help	カウンターで途中のまま保留にした注文です。「支払いを受ける」するまで帳簿には入りません。カードをタップすると「注文」で再開できます。「下書きを破棄」で下書きを削除します。「日次締め」では消えません。
+drafts_help	カウンターで途中のまま保留にした注文です。「支払いを受ける」するまで帳簿には入りません。「注文」（「カウンター」「テイクアウト」「デリバリー」）で「下書きに保留」をタップすると、開いている注文がここに入ります。「会計を分ける」でも同じです。カードをタップすると「注文」で再開できます。「下書きを破棄」で下書きを削除します。「日次締め」では消えません。
 drafts_park_nothing	保留するものがありません — カートに品目を追加してください
 drafts_park_counter_only	「下書きに保留」はカウンター注文専用です — テーブル注文を閉じるか、「フロア」を使ってください
 drafts_parked	「下書き」に保留しました — カウンターは空です
@@ -532,7 +532,7 @@ drafts_discard	下書きを破棄
 drafts_discarded	下書きを破棄しました
 drafts_gone	その下書きはもう一覧にありません
 drafts_closed	その下書きは支払い済みか、破棄済みです
-drafts_empty	下書きはまだありません。「カウンター」で料理を追加し、「下書きに保留」をタップしてください。
+drafts_empty	下書きはまだありません。
 drafts_card_kind	下書き
 drafts_card_no_lines	品目なし
 drafts_card_lines	品目
@@ -1087,6 +1087,12 @@ servers_found_pick	接続したい店をタップしてください。
 server_host_selected	{host} を使用中 — ペアリングコードを入力し、「今すぐペア」をタップ。
 print_bill	伝票を印刷
 table_actions	テーブル操作
+order_actions	注文操作
+fire_nothing_held	ホールド中の料理がありません — 先に料理の「ホールド」をタップすると、「コースを出す」で送信されます
+hold_already_sent	その料理はすでにキッチンに送られています — 代わりにキャンセルしてください
+split_keep_one	この会計に少なくとも1品は残してください
+split_counter_done	別会計を作成しました — 「下書き」にあります。そこでタップして支払いを受けてください
+split_evenly_counter_done	{n}件の会計に分割しました — 残りは「下書き」にあります
 move_merge_table	テーブル移動・結合
 move_help	この卓の注文を空き卓へ移すか、利用中の卓に結合します。
 move_target_ph	卓名（例 D5、P2）

@@ -239,6 +239,32 @@ pub enum RunningAction {
         line_id: String,
         station_id: String,
     },
+    /// Cancel sent dishes of an order with no table (Counter / Takeaway /
+    /// Delivery): the till's lines with the quantity to cancel. One cancel
+    /// slip per kitchen, named by `place`.
+    CounterCancel {
+        lines: Vec<crate::domain::RunningLine>,
+        reason: String,
+        #[serde(default)]
+        prepared: bool,
+        place: String,
+    },
+    /// NC (or charge again) on a dish of an order with no table.
+    CounterComplimentary {
+        line: crate::domain::RunningLine,
+        on: bool,
+        #[serde(default)]
+        reason: String,
+        place: String,
+    },
+    /// An order with no table — or one dish of it — goes to a table.
+    CounterToTable {
+        table_id: String,
+        lines: Vec<crate::domain::CartLine>,
+        mode: crate::store::CounterSeat,
+        #[serde(default)]
+        draft_id: Option<String>,
+    },
 }
 
 impl RunningAction {
@@ -270,6 +296,13 @@ impl RunningAction {
             Self::ClearWaiterCall { .. } => "Clear waiter call",
             Self::SetLinePricing { .. } => "Change price",
             Self::SetLineStation { .. } => "Choose kitchen",
+            Self::CounterCancel { lines, .. } if lines.len() > 1 => "Cancel marked",
+            Self::CounterCancel { .. } => "Cancel item",
+            Self::CounterComplimentary { on: true, .. } => "Complimentary item",
+            Self::CounterComplimentary { on: false, .. } => "Charge again",
+            Self::CounterToTable { mode: crate::store::CounterSeat::Move, .. } => "Move table",
+            Self::CounterToTable { mode: crate::store::CounterSeat::Merge, .. } => "Merge tables",
+            Self::CounterToTable { .. } => "Move item",
         }
     }
 }
@@ -1808,6 +1841,18 @@ pub fn apply_running_action(
                 text,
                 kots: Vec::new(),
             })
+        }
+        RunningAction::CounterCancel { lines, reason, prepared, place } => {
+            let kots = store.cancel_counter_lines(lines, reason, *prepared, place, actor, approval_pin)?;
+            Ok(RunningDone { text: None, kots })
+        }
+        RunningAction::CounterComplimentary { line, on, reason, place } => {
+            store.set_counter_line_complimentary(line, *on, reason, place, actor, approval_pin)?;
+            Ok(RunningDone::none())
+        }
+        RunningAction::CounterToTable { table_id, lines, mode, draft_id } => {
+            store.counter_order_to_table(table_id, lines, *mode, draft_id.as_deref(), actor, approval_pin)?;
+            Ok(RunningDone::none())
         }
         RunningAction::Complimentary { line_id, on, reason } => {
             store.set_running_line_complimentary(line_id, *on, reason, actor, approval_pin)?;

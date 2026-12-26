@@ -2557,6 +2557,24 @@ pub fn menu_price_error(price: Money) -> Option<String> {
 }
 
 impl CartLine {
+    /// This till line as a running line (no id, no order): what a bill, a
+    /// cancel slip or an NC record of an order with no table carries.
+    pub fn to_bill_line(&self) -> RunningLine {
+        RunningLine {
+            kot_id: self.kot_id.clone(),
+            product_id: self.product_id.clone(),
+            name: self.name.clone(),
+            unit_price_paise: self.unit_price.paise(),
+            line_total_paise: self.line_total_override.map(|m| m.paise()).unwrap_or(-1),
+            qty_milli: self.qty_milli,
+            unit_label: self.unit_label.clone(),
+            note: self.kitchen_note(),
+            complimentary: self.complimentary,
+            station_id: self.station_id.clone(),
+            ..RunningLine::default()
+        }
+    }
+
     fn sync_qty_from_milli(&mut self) {
         self.qty = milli_to_whole_qty(self.qty_milli);
     }
@@ -2673,6 +2691,132 @@ pub struct Cart {
     pub bill_printed: bool,
 }
 
+/// One till line of an order with no table, as a change for it names it:
+/// where it was, and enough to find it again if the ticket moved meanwhile
+/// (a paired tablet hears back from the shop device a moment later).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CounterLinePick {
+    pub index: usize,
+    pub product_id: String,
+    pub kot_id: String,
+    /// How much of the line the change takes (thousandths).
+    pub qty_milli: i64,
+}
+
+/// A change to an order with no table that the shop device agreed to —
+/// applied to the till's own cart (it holds the order until payment).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum CounterEdit {
+    /// Sent dishes cancelled, or moved to a table: off the ticket.
+    Drop(Vec<CounterLinePick>),
+    /// A dish made complimentary (NC), or charged again.
+    Nc { pick: CounterLinePick, on: bool },
+    /// The whole order now lives on this table.
+    ToTable(String),
+}
+
+impl Cart {
+    /// The pick for line `index`, taking `qty_milli` of it (`None` = all).
+    pub fn counter_pick(&self, index: usize, qty_milli: Option<i64>) -> Option<CounterLinePick> {
+        let line = self.lines.get(index)?;
+        Some(CounterLinePick {
+            index,
+            product_id: line.product_id.clone(),
+            kot_id: line.kot_id.clone(),
+            qty_milli: qty_milli.unwrap_or(line.qty_milli).min(line.qty_milli),
+        })
+    }
+
+    /// Where `pick` is now: its own index while that line is still the same
+    /// dish on the same KOT, else the first line that is.
+    pub fn find_counter_pick(&self, pick: &CounterLinePick) -> Option<usize> {
+        let same = |l: &CartLine| l.product_id == pick.product_id && l.kot_id == pick.kot_id;
+        if self.lines.get(pick.index).is_some_and(same) {
+            return Some(pick.index);
+        }
+        self.lines.iter().position(same)
+    }
+
+    /// Apply a change the shop device agreed to. [`CounterEdit::ToTable`]
+    /// is the caller's (it opens the table); here it empties the ticket.
+    pub fn apply_counter_edit(&mut self, edit: &CounterEdit) {
+        match edit {
+            CounterEdit::Drop(picks) => {
+                let mut found: Vec<(usize, i64)> = Vec::new();
+                for pick in picks {
+                    // Two picks never land on one line twice.
+                    let at = self
+                        .lines
+                        .iter()
+                        .enumerate()
+                        .filter(|(i, l)| {
+                            l.product_id == pick.product_id
+                                && l.kot_id == pick.kot_id
+                                && !found.iter().any(|(f, _)| f == i)
+                        })
+                        .map(|(i, _)| i)
+                        .min_by_key(|i| (*i != pick.index, *i));
+                    if let Some(i) = at {
+                        found.push((i, pick.qty_milli));
+                    }
+                }
+                found.sort_by_key(|(i, _)| std::cmp::Reverse(*i));
+                for (i, qty) in found {
+                    let line = &mut self.lines[i];
+                    if qty >= line.qty_milli {
+                        self.lines.remove(i);
+                    } else {
+                        line.qty_milli -= qty;
+                        line.line_total_override = None;
+                        line.sync_qty_from_milli();
+                    }
+                }
+                self.charge_total = None;
+            }
+            CounterEdit::Nc { pick, on } => {
+                if let Some(i) = self.find_counter_pick(pick) {
+                    self.lines[i].complimentary = *on;
+                    self.lines[i].line_total_override = None;
+                    self.charge_total = None;
+                }
+            }
+            CounterEdit::ToTable(_) => {
+                self.lines.clear();
+                self.charge_total = None;
+                self.discount = None;
+                self.bill_printed = false;
+            }
+        }
+    }
+
+    /// Take lines `picks` (indexes) off this ticket into a new one — the
+    /// separate bill of an order with no table. The rest stays here.
+    pub fn split_off_lines(&mut self, picks: &[usize]) -> Cart {
+        let mut taken = Cart {
+            lines: Vec::new(),
+            charge_total: None,
+            order_type: self.order_type,
+            money_lane: self.money_lane,
+            discount: None,
+            delivery_by: self.delivery_by.clone(),
+            scheme_notes: Vec::new(),
+            bill_printed: false,
+        };
+        let mut keep = Vec::new();
+        for (i, line) in std::mem::take(&mut self.lines).into_iter().enumerate() {
+            if picks.contains(&i) {
+                taken.lines.push(line);
+            } else {
+                keep.push(line);
+            }
+        }
+        self.lines = keep;
+        self.charge_total = None;
+        self.bill_printed = false;
+        taken
+    }
+}
+
 /// How much off the bill.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum DiscountKind {
@@ -2731,19 +2875,7 @@ impl Cart {
         self.lines
             .iter()
             .filter(|l| l.qty_milli > 0)
-            .map(|l| RunningLine {
-                kot_id: l.kot_id.clone(),
-                product_id: l.product_id.clone(),
-                name: l.name.clone(),
-                unit_price_paise: l.unit_price.paise(),
-                line_total_paise: l.line_total_override.map(|m| m.paise()).unwrap_or(-1),
-                qty_milli: l.qty_milli,
-                unit_label: l.unit_label.clone(),
-                note: l.kitchen_note(),
-                complimentary: l.complimentary,
-                station_id: l.station_id.clone(),
-                ..RunningLine::default()
-            })
+            .map(CartLine::to_bill_line)
             .collect()
     }
 
@@ -4850,6 +4982,42 @@ pub struct CounterDraft {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A change the shop device agreed to finds its line even after the
+    /// ticket moved, and a split takes exactly the picked lines.
+    #[test]
+    fn counter_edits_and_splits_keep_the_right_lines() {
+        let tea = Product::new_basic(new_id(), "Tea", Money::from_rupees(10));
+        let dosa = Product::new_basic(new_id(), "Dosa", Money::from_rupees(80));
+        let mut cart = Cart::default();
+        cart.add_or_bump(&tea);
+        cart.add_or_bump(&tea);
+        cart.add_or_bump(&dosa);
+        cart.mark_new_lines_sent("k1");
+        let tea_pick = cart.counter_pick(0, Some(1000)).unwrap();
+        let dosa_pick = cart.counter_pick(1, None).unwrap();
+        // A line ahead of it went meanwhile: the pick still finds Dosa.
+        let mut moved = cart.clone();
+        moved.lines.remove(0);
+        moved.apply_counter_edit(&CounterEdit::Nc { pick: dosa_pick.clone(), on: true });
+        assert!(moved.lines[0].complimentary);
+        cart.apply_counter_edit(&CounterEdit::Drop(vec![tea_pick]));
+        assert_eq!(cart.lines[0].qty_milli, 1000);
+        cart.apply_counter_edit(&CounterEdit::Drop(vec![dosa_pick]));
+        assert_eq!(cart.lines.len(), 1);
+        let mut cart = Cart::default();
+        cart.add_or_bump(&tea);
+        cart.add_or_bump(&dosa);
+        cart.bill_printed = true;
+        let bill = cart.split_off_lines(&[1]);
+        assert_eq!(bill.lines.len(), 1);
+        assert_eq!(bill.lines[0].name, "Dosa");
+        assert_eq!(cart.lines.len(), 1);
+        assert_eq!(cart.lines[0].name, "Tea");
+        assert!(!cart.bill_printed && !bill.bill_printed);
+        cart.apply_counter_edit(&CounterEdit::ToTable("t".into()));
+        assert!(cart.lines.is_empty());
+    }
 
     /// A ticket's dish is its count and its name, in every way the store
     /// has written one. An x inside the name is never the count's mark:

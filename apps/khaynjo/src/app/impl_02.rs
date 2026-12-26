@@ -2202,13 +2202,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     .cart
                     .lines
                     .iter()
-                    .filter(|l| {
-                        l.cancel_pick
-                            && l.is_sent()
-                            && !l.running_line_id.is_empty()
-                            && l.running_line_id != "counter"
-                            && !l.running_line_id.starts_with(QUEUED_LINE)
-                    })
+                    .filter(|l| l.cancel_pick && st.line_takes_action(l))
                     .count();
                 let base = st.t("batch_cancel");
                 let label = if n > 0 {
@@ -2777,7 +2771,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     parts.push(format!("{}: {}", st.t("tip_not_sale"), st.money(Money(tip))));
                 }
                 let line_nc = st.line_action.as_ref().and_then(|(id, _)| {
-                    st.cart.lines.iter().find(|l| &l.running_line_id == id).map(|l| l.complimentary)
+                    st.cart_line_index(id).and_then(|i| st.cart.lines.get(i)).map(|l| l.complimentary)
                 });
                 // Bill / move only once the kitchen has something for this
                 // table — before that there is nothing to bill or move.
@@ -2794,7 +2788,12 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 )
             };
             let t = |k: &str| locale::t(&lang, k);
-            self.ui.view(cx, ids!(table_actions_wrap)).set_visible(cx, table_open);
+            // An order with no table gets the same order actions (owner,
+            // 2026-12-26: "It was never the idea to restrict it to the table
+            // only"). Only Call waiter needs a table.
+            let counter_open = app_state().lock().unwrap().counter_order_open();
+            let actions_open = table_open || counter_open;
+            self.ui.view(cx, ids!(table_actions_wrap)).set_visible(cx, actions_open);
             self.sync_order_sections(cx);
             {
                 let st = app_state().lock().unwrap();
@@ -2806,10 +2805,17 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 let may_print_bill =
                     session_may_print_bill(st.session.as_ref(), bill_printed);
                 let may_settle = session_may_settle(st.session.as_ref());
-                let splitting = table_open && st.split_mode && may_settle;
+                let splitting = actions_open && st.split_mode && may_settle;
+                // Print bill sits in the order actions box on every tab, as it
+                // does for a table (owner, 2026-12-26).
+                let may_print_here = if table_open {
+                    may_print_bill
+                } else {
+                    session_may_print_bill(st.session.as_ref(), st.cart.bill_printed)
+                };
                 self.ui
                     .button(cx, ids!(print_bill_btn))
-                    .set_visible(cx, table_open && may_print_bill);
+                    .set_visible(cx, actions_open && may_print_here);
                 // Punch → Send KOT → Print bill: once every dish reached the
                 // kitchen (not still queued on this tablet) and the bill is
                 // not out yet, the bill sits under Send KOT. A reprint stays
@@ -2821,9 +2827,9 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                         .iter()
                         .all(|l| l.is_sent() && l.kot_id != QUEUED_KOT);
                 // An order with no table (Counter / Takeaway / Delivery) takes
-                // the same step (owner, 2026-11-15). It has no Table actions,
-                // so once its bill is out the same button prints it again —
-                // for those with the Reprint right, as a table's reprint.
+                // the same step (owner, 2026-11-15). Once its bill is out the
+                // same button prints it again — for those with the Reprint
+                // right, as a table's reprint.
                 let counter_open = st.selected_table_id.is_none()
                     && st.screen == Screen::Pos
                     && !st.cart.lines.is_empty();
@@ -2837,10 +2843,12 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 // Split / bill actions are counter work — hide when Settle Denied.
                 self.ui
                     .button(cx, ids!(table_split_btn))
-                    .set_visible(cx, table_open && may_settle);
+                    .set_visible(cx, actions_open && may_settle);
                 self.ui
                     .button(cx, ids!(split_evenly_btn))
-                    .set_visible(cx, table_open && may_settle);
+                    .set_visible(cx, actions_open && may_settle);
+                // A waiter call lights a table's tile on Floor: no table, no call.
+                self.ui.button(cx, ids!(waiter_call_btn)).set_visible(cx, table_open);
                 self.ui.button(cx, ids!(table_split_btn)).set_text(cx, &st.t("split_bill"));
                 self.ui.button(cx, ids!(split_evenly_btn)).set_text(cx, &st.t("split_evenly"));
                 self.ui.button(cx, ids!(fire_course_btn)).set_text(cx, &st.t("fire_course"));

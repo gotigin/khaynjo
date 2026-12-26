@@ -223,7 +223,7 @@ struct CartList {
 
 impl Widget for CartList {
     fn draw_walk(&mut self, cx: &mut Cx2d, scope: &mut Scope, walk: Walk) -> DrawStep {
-        let (lines, products, stations, currency, fiscal, lang, open_line, kot_heads, split_pick, qty_busy) = {
+        let (lines, products, stations, currency, fiscal, lang, open_line, kot_heads, split_pick, qty_busy, no_table) = {
             let st = app_state().lock().unwrap();
             let split_pick = if st.split_mode && st.screen == Screen::Pos { st.split_pick.clone() } else { Vec::new() };
             let lines = if st.screen == Screen::Sales {
@@ -242,6 +242,9 @@ impl Widget for CartList {
                 st.kot_heads.clone(),
                 split_pick,
                 st.cart_qty_busy,
+                // An order with no table on the Order desk (Counter /
+                // Takeaway / Delivery): its lines are named by place.
+                st.screen == Screen::Pos && st.selected_table_id.is_none(),
             )
         };
         let count = lines.len();
@@ -400,7 +403,12 @@ impl Widget for CartList {
                             actual.format_localized(&currency, &fiscal)
                         ));
                     }
-                    if !line.running_line_id.is_empty() && split_pick.contains(&line.running_line_id) {
+                    let split_key = if no_table {
+                        format!("#{item_id}")
+                    } else {
+                        line.running_line_id.clone()
+                    };
+                    if !split_key.is_empty() && split_pick.contains(&split_key) {
                         meta = format!("→ {} · {meta}", locale::t(&lang, "split_marked"));
                     }
                     // Sent or not is the group header's job; NC is the line's.
@@ -475,11 +483,14 @@ impl Widget for CartList {
                     item.view(cx, ids!(mod_row)).set_visible(cx, !mods.is_empty());
                     // Sent to the kitchen: no ± (quantity changes only by a
                     // reasoned Cancel). Real table lines have a running id;
-                    // counter-only KOTs use "counter" and cannot cancel here.
+                    // an order with no table cancels its sent lines too, once
+                    // the shop device has their KOT (not still on its way).
                     let has_running = line.is_sent()
-                        && !line.running_line_id.is_empty()
-                        && line.running_line_id != "counter"
-                        && !line.running_line_id.starts_with(QUEUED_LINE);
+                        && line.kot_id != QUEUED_KOT
+                        && (no_table
+                            || (!line.running_line_id.is_empty()
+                                && line.running_line_id != "counter"
+                                && !line.running_line_id.starts_with(QUEUED_LINE)));
                     let on_table = has_running;
                     let unsent = !line.is_sent();
                     let sent = line.is_sent();

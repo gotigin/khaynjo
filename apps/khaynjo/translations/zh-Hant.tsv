@@ -524,7 +524,7 @@ new_party_kind_supplier_ph	新往來方類型（供應商）
 next_order	下一單（清空櫃檯）
 nav_drafts	草稿
 park_draft	存為草稿
-drafts_help	櫃檯上做到一半先擱下的訂單 — 在「收款」之前不入帳。點卡片可在「訂單」繼續；「捨棄草稿」會刪除草稿。「日結」不會清除這些草稿。
+drafts_help	櫃檯上做到一半先擱下的訂單 — 在「收款」之前不入帳。在「訂單」（「櫃檯」、「外帶」或「外送」）點「存為草稿」會把當前購物車放到這裡，「分單」也一樣。點卡片可在「訂單」繼續；「捨棄草稿」會刪除草稿。「日結」不會清除這些草稿。
 drafts_park_nothing	沒有可擱置的內容 — 請先往購物車加入項目
 drafts_park_counter_only	「存為草稿」只用於櫃檯訂單 — 請離開桌臺訂單，或使用「樓面」
 drafts_parked	已存入「草稿」 — 櫃檯已清空
@@ -532,7 +532,7 @@ drafts_discard	捨棄草稿
 drafts_discarded	草稿已捨棄
 drafts_gone	該草稿已不在清單中
 drafts_closed	該草稿已付款或已捨棄
-drafts_empty	還沒有草稿。在「櫃檯」加入菜品，然後點「存為草稿」。
+drafts_empty	還沒有草稿。
 drafts_card_kind	草稿
 drafts_card_no_lines	無項目
 drafts_card_lines	項
@@ -1087,6 +1087,12 @@ servers_found_pick	點按要連接的店鋪。
 server_host_selected	正在使用 {host} — 輸入配對碼，然後點立即配對。
 print_bill	打印帳單
 table_actions	桌臺操作
+order_actions	訂單操作
+fire_nothing_held	沒有暫緩的菜 — 先在菜品上點「暫緩」，再點「上菜」送出
+hold_already_sent	這道菜已經送到廚房了 — 請改為取消
+split_keep_one	這張帳單上至少要留一道菜
+split_counter_done	已生成單獨帳單 — 在「草稿」裡；到那裡點它即可收款
+split_evenly_counter_done	已拆成 {n} 張帳單 — 其餘的在「草稿」裡
 move_merge_table	換桌 / 並桌
 move_help	把本桌訂單移到空桌，或併入進行中的桌。
 move_target_ph	桌名（如 D5、P2）
