@@ -461,7 +461,7 @@ fn read_redirect_any(listeners: &[TcpListener], cancel: &AtomicBool, deadline: I
     }
 }
 
-const DONE_PAGE: &str = "<!doctype html><meta charset=utf-8><title>Khaynjo</title>\
+const DONE_PAGE: &str = "<!doctype html><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Khaynjo</title>\
 <body style=\"font-family:system-ui,sans-serif;padding:3rem;text-align:center;color:#260B08\">\
 <h1>Khaynjo</h1><p>Signed in. You can close this tab and go back to Khaynjo.</p>";
 

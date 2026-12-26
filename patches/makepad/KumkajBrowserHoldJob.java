@@ -41,10 +41,19 @@ public class KumkajBrowserHoldJob extends JobService {
                 return;
             }
             ComponentName self = new ComponentName(context, KumkajBrowserHoldJob.class);
+            // A job that asks for no network leaves the app cut off from the
+            // internet while it is not on screen: the code exchange and the
+            // account calls right after the page answered failed with "Can't
+            // reach Khaynjo Cloud" (vivo, Android 15). Any network will do.
             if (Build.VERSION.SDK_INT >= 31) {
-                js.schedule(new JobInfo.Builder(EXPEDITED_ID, self).setExpedited(true).build());
+                js.schedule(new JobInfo.Builder(EXPEDITED_ID, self)
+                        .setExpedited(true)
+                        .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                        .build());
             }
-            js.schedule(new JobInfo.Builder(REGULAR_ID, self).setOverrideDeadline(0).build());
+            js.schedule(new JobInfo.Builder(REGULAR_ID, self)
+                    .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                    .build());
         } catch (Throwable e) {
             Log.e(TAG, "KumkajBrowserHoldJob.hold failed", e);
         }
