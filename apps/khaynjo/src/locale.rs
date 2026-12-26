@@ -967,6 +967,7 @@ fn en(key: &str) -> String {
         "choose_server" => "Choose a server",
         "choose_server_hint" => "Open an existing server, or create one for another business.",
         "create_new_server" => "Create new server",
+        "shop_open_elsewhere" => "This shop is already open in another Khaynjo window on this computer. Use that window, or close it and try again.",
         "open_server" => "Open",
         "new_server_name_ph" => "New server name (optional)",
         "server_remove_pin_ph" => "Owner PIN to remove a server",

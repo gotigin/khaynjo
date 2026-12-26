@@ -387,6 +387,13 @@ impl App {
                 st.device_role != DeviceRole::Server,
             )
         };
+        // Another copy of the app on this computer has this shop open.
+        let dir = local_servers::server_db_path(&base, server_id);
+        if let Some(dir) = dir.parent()
+            && shop_lock::claim(dir).is_err()
+        {
+            return Err(app_t("shop_open_elsewhere"));
+        }
         server_existing_job(base, server_id.to_string(), switching_in);
         self.paint_role_open_busy_chrome(cx);
         Ok(())
@@ -416,6 +423,10 @@ impl App {
             let old = st.store.take();
             let other_books = Self::is_other_books(old.as_ref(), &store);
             let open_path = store.db_path().to_path_buf();
+            // A shop made here a moment ago: hold it for this window.
+            if let Some(dir) = open_path.parent() {
+                let _ = shop_lock::claim(dir);
+            }
             st.store = Some(store);
             st.picking_server = false;
             let _ = st.refresh_local_servers();
@@ -481,6 +492,10 @@ impl App {
             let old = st.store.take();
             let other_books = Self::is_other_books(old.as_ref(), &store);
             let open_path = store.db_path().to_path_buf();
+            // A shop made here a moment ago: hold it for this window.
+            if let Some(dir) = open_path.parent() {
+                let _ = shop_lock::claim(dir);
+            }
             st.store = Some(store);
             st.picking_server = false;
             let _ = st.refresh_local_servers();
@@ -760,6 +775,7 @@ impl App {
         // away from the shop that was open. They kept running on it, and a
         // later Remove of that shop did not stop them first.
         retarget_background_workers_for_books(None);
+        shop_lock::release_all();
         let resume = store.client_resume_ok().unwrap_or(false);
         let phone_path = resume.then(|| store.db_path().to_path_buf());
         let (old, msg, screen) = {
