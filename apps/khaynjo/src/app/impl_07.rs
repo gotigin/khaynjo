@@ -15,6 +15,159 @@ fn confirm_line_action(&mut self, cx: &mut Cx) {
                 .as_ref()
                 .map(|s| s.kot_auto_print())
                 .unwrap_or(true);
+            if st.selected_table_id.is_none() {
+                // An order with no table: the shop device keeps the record
+                // and prints the slip; this till's cart follows.
+                let place = st.t(st.cart.order_type.as_str());
+                let (request, edit, done, name_hint) = match action {
+                    LineAction::CancelBatch => {
+                        let picks: Vec<usize> = st
+                            .cart
+                            .lines
+                            .iter()
+                            .enumerate()
+                            .filter(|(_, l)| l.cancel_pick && st.line_takes_action(l))
+                            .map(|(i, _)| i)
+                            .collect();
+                        if picks.is_empty() {
+                            return Err(st.t("batch_cancel_none"));
+                        }
+                        let n = picks.len();
+                        let lines: Vec<_> =
+                            picks.iter().map(|i| st.cart.lines[*i].to_bill_line()).collect();
+                        let mut kitchens: Vec<String> = Vec::new();
+                        for l in &lines {
+                            let name = st
+                                .stations
+                                .iter()
+                                .find(|s| s.id == l.station_id)
+                                .map(|s| s.name.clone())
+                                .unwrap_or_else(|| st.t("kot_unassigned"));
+                            if !kitchens.contains(&name) {
+                                kitchens.push(name);
+                            }
+                        }
+                        let done = if auto_print {
+                            st.t("batch_cancel_ok")
+                                .replace("{n}", &n.to_string())
+                                .replace("{slips}", &kitchens.len().to_string())
+                                .replace("{kitchens}", &kitchens.join(", "))
+                        } else {
+                            st.t("batch_cancel_ok_noprint").replace("{n}", &n.to_string())
+                        };
+                        let edit = CounterEdit::Drop(
+                            picks.iter().filter_map(|i| st.cart.counter_pick(*i, None)).collect(),
+                        );
+                        (
+                            net::RunningAction::CounterCancel {
+                                lines,
+                                reason: reason.trim().to_string(),
+                                prepared: st.line_cooked,
+                                place,
+                            },
+                            edit,
+                            done,
+                            format!("{n} dishes"),
+                        )
+                    }
+                    _ => {
+                        let index = st
+                            .cart_line_index(&line_id)
+                            .filter(|i| st.cart.lines.get(*i).is_some_and(|l| st.line_takes_action(l)))
+                            .ok_or_else(|| "That item is no longer on the order".to_string())?;
+                        let line = st.cart.lines[index].clone();
+                        match action {
+                            LineAction::Cancel => {
+                                let qty_milli = match qty_text.trim() {
+                                    "" => line.qty_milli,
+                                    typed => parse_qty_to_milli(typed)?,
+                                };
+                                if qty_milli <= 0 || qty_milli > line.qty_milli {
+                                    return Err("Cancel between 1 and the quantity sent".into());
+                                }
+                                let mut sent = line.to_bill_line();
+                                sent.qty_milli = qty_milli;
+                                let done = if auto_print {
+                                    format!("{} cancelled — the kitchen gets a cancel slip", line.name)
+                                } else {
+                                    format!(
+                                        "{} cancelled — on the Kitchen screen; KOT auto-print is off, so no cancel slip",
+                                        line.name
+                                    )
+                                };
+                                (
+                                    net::RunningAction::CounterCancel {
+                                        lines: vec![sent],
+                                        reason: reason.trim().to_string(),
+                                        prepared: st.line_cooked,
+                                        place,
+                                    },
+                                    CounterEdit::Drop(
+                                        st.cart.counter_pick(index, Some(qty_milli)).into_iter().collect(),
+                                    ),
+                                    done,
+                                    line.name.clone(),
+                                )
+                            }
+                            LineAction::Complimentary => {
+                                let on = !line.complimentary;
+                                let done = if on {
+                                    format!("{} is complimentary (NC)", line.name)
+                                } else {
+                                    format!("{} charged again", line.name)
+                                };
+                                let pick = st
+                                    .cart
+                                    .counter_pick(index, None)
+                                    .ok_or_else(|| "That item is no longer on the order".to_string())?;
+                                (
+                                    net::RunningAction::CounterComplimentary {
+                                        line: line.to_bill_line(),
+                                        on,
+                                        reason: reason.trim().to_string(),
+                                        place,
+                                    },
+                                    CounterEdit::Nc { pick, on },
+                                    done,
+                                    line.name.clone(),
+                                )
+                            }
+                            LineAction::Move => {
+                                let to = st
+                                    .tables
+                                    .iter()
+                                    .find(|t| t.name.trim().eq_ignore_ascii_case(target.trim()))
+                                    .map(|t| t.id.clone())
+                                    .ok_or_else(|| format!("No table named \"{}\"", target.trim()))?;
+                                (
+                                    net::RunningAction::CounterToTable {
+                                        table_id: to,
+                                        lines: vec![line.clone()],
+                                        mode: store::CounterSeat::Line,
+                                        draft_id: None,
+                                    },
+                                    CounterEdit::Drop(
+                                        st.cart.counter_pick(index, None).into_iter().collect(),
+                                    ),
+                                    format!("{} moved to {}", line.name, target.trim()),
+                                    line.name.clone(),
+                                )
+                            }
+                            LineAction::CancelBatch => unreachable!(),
+                        }
+                    }
+                };
+                let acted = st.counter_action(request, edit, &pin, &done)?;
+                for line in &mut st.cart.lines {
+                    line.cancel_pick = false;
+                }
+                st.line_action = None;
+                st.open_cart_line = None;
+                return Ok(match acted {
+                    Acted::Here(_) => done,
+                    Acted::Sent => format!("{name_hint} — sending…"),
+                });
+            }
             let (request, done, name_hint) = match action {
                 LineAction::CancelBatch => {
                     let ids: Vec<String> = st
@@ -454,6 +607,33 @@ fn confirm_line_action(&mut self, cx: &mut Cx) {
         let pin = self.ui.text_input(cx, ids!(move_pin_input)).text();
         let result = (|| -> Result<String, String> {
             let mut st = app_state().lock().unwrap();
+            if st.selected_table_id.is_none() {
+                // An order with no table sits down: Move here to a free
+                // table, Merge into it onto a running one's bill.
+                let to = st
+                    .tables
+                    .iter()
+                    .find(|t| t.name.trim().eq_ignore_ascii_case(target.trim()))
+                    .map(|t| t.id.clone())
+                    .ok_or_else(|| format!("No table named \"{}\"", target.trim()))?;
+                let done = if merge {
+                    format!("Merged into {}", target.trim())
+                } else {
+                    format!("Moved to {}", target.trim())
+                };
+                let action = net::RunningAction::CounterToTable {
+                    table_id: to.clone(),
+                    lines: st.cart.lines.clone(),
+                    mode: if merge { store::CounterSeat::Merge } else { store::CounterSeat::Move },
+                    draft_id: st.active_counter_draft_id.clone(),
+                };
+                let acted = st.counter_action(action, CounterEdit::ToTable(to), &pin, &done)?;
+                st.move_panel_open = false;
+                return Ok(match acted {
+                    Acted::Here(_) => done,
+                    Acted::Sent => format!("{} — sending…", target.trim()),
+                });
+            }
             let from = st
                 .selected_table_id
                 .clone()
@@ -669,8 +849,9 @@ fn confirm_line_action(&mut self, cx: &mut Cx) {
         let note = {
             let mut st = app_state().lock().unwrap();
             if st.split_mode && st.screen == Screen::Pos {
-                // Splitting: the tap picks the line for the separate bill.
-                let id = st.cart.lines.get(index).map(|l| l.running_line_id.clone()).unwrap_or_default();
+                // Splitting: the tap picks the line for the separate bill
+                // (with no table any line, sent or not, can go).
+                let id = if index < st.cart.lines.len() { st.cart_line_key(index) } else { String::new() };
                 if id.is_empty() {
                     Some(st.t("split_send_first"))
                 } else {
@@ -708,6 +889,9 @@ fn confirm_line_action(&mut self, cx: &mut Cx) {
     fn make_split_bill(&mut self, cx: &mut Cx) {
         let result = (|| -> Result<String, String> {
             let mut st = app_state().lock().unwrap();
+            if st.selected_table_id.is_none() {
+                return st.split_counter_picked();
+            }
             let picked = st.split_pick.clone();
             if picked.is_empty() {
                 return Err(st.t("split_pick_some"));

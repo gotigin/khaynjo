@@ -95,7 +95,7 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
             let table_open = st.selected_table_id.is_some()
                 && st.screen == Screen::Pos
                 && st.cart.lines.iter().any(|l| l.is_sent());
-            (table_open, st.move_panel_open)
+            (table_open || st.counter_order_open(), st.move_panel_open)
         };
         let show = table_open && move_open;
         self.ui.view(cx, ids!(table_move_panel)).set_visible(cx, show);
@@ -112,10 +112,8 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
         let (action, cooked, line_nc) = {
             let st = app_state().lock().unwrap();
             let line_nc = st.line_action.as_ref().and_then(|(id, _)| {
-                st.cart
-                    .lines
-                    .iter()
-                    .find(|l| &l.running_line_id == id)
+                st.cart_line_index(id)
+                    .and_then(|i| st.cart.lines.get(i))
                     .map(|l| l.complimentary)
             });
             (
@@ -350,7 +348,7 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
                 && st.screen == Screen::Pos
                 && st.cart.lines.iter().any(|l| l.is_sent());
             let may_settle = session_may_settle(st.session.as_ref());
-            table_open && st.split_mode && may_settle
+            (table_open || st.counter_order_open()) && st.split_mode && may_settle
         };
         self.ui.view(cx, ids!(split_bar)).set_visible(cx, show);
     }
@@ -1524,7 +1522,10 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
     fn sync_order_sections(&mut self, cx: &mut Cx) {
         let open = app_state().lock().unwrap().order_sections_open.clone();
         let is_open = |key: &str| open.iter().any(|k| k == key);
-        let lang = app_state().lock().unwrap().locale.language.clone();
+        let (lang, no_table) = {
+            let st = app_state().lock().unwrap();
+            (st.locale.language.clone(), st.selected_table_id.is_none())
+        };
         let s = |k: &str| locale::t(&lang, k);
         let animating = accordion_anims().lock().unwrap();
         let open = is_open("table_actions");
@@ -1533,7 +1534,8 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
         } else {
             ACCORDION_MARK_CLOSED
         };
-        let caption = s("table_actions").to_uppercase();
+        // Same actions with no table; only the heading says so.
+        let caption = s(if no_table { "order_actions" } else { "table_actions" }).to_uppercase();
         self.ui
             .button(cx, ids!(table_actions_hdr))
             .set_text(cx, &format!("{mark}  {caption}"));

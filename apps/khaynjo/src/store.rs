@@ -191,6 +191,7 @@ pub use ops::{
     StockTransferFile, WaiterCall, WaitlistEntry,
 };
 use running::natural_key;
+pub use running::CounterSeat;
 
 /// Loyalty / wallet / voucher debit applied in the same unit of work as the
 /// sale write (see [`Store::write_sale`]). Empty = no redeem.

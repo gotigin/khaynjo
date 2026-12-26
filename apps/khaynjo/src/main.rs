@@ -26,7 +26,7 @@ use kumkaj_khaynjo::{
 use snack::SnackKind;
 
 use domain::{
-    new_id, AttachmentEntity, Cart, CartLine, CounterDeskSnapshot, Customer, DiningTable, KotStatus,
+    new_id, AttachmentEntity, Cart, CartLine, CounterDeskSnapshot, CounterEdit, Customer, DiningTable, KotStatus,
     Money, MoneyLane, MoneyMoveKind, OrderType, PayMethod, Product, Sale, SaleRevision,
     StaffFeatures, StaffMember, StaffRole, VenueMode,
 };
@@ -127,6 +127,7 @@ include!("app/setup_file_ui.rs");
 include!("helpers_image.rs");
 include!("app/chevrons.rs");
 include!("app/counter_drafts.rs");
+include!("app/send_kot.rs");
 include!("app/match_event.rs");
 include!("smoke_script.rs");
 include!("app/main_impl.rs");

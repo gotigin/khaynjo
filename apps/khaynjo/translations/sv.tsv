@@ -524,7 +524,7 @@ new_party_kind_supplier_ph	Ny parttyp (leverantör)
 next_order	Nästa beställning (clear desk)
 nav_drafts	Utkast
 park_draft	Parkera utkast
-drafts_help	Beställningar vid disken som du har parkerat halvvägs — de bokförs inte förrän «Ta betalt». Tryck på ett kort för att fortsätta i «Beställning»; «Släng utkast» tar bort utkastet. «Dagsavslut» rensar inte dessa.
+drafts_help	Beställningar vid disken som du har parkerat halvvägs — de bokförs inte förrän «Ta betalt». I «Beställning» («Disk», «Avhämtning» eller «Leverans») lägger «Parkera utkast» den öppna beställningen här, och det gör även «Delad räkning». Tryck på ett kort för att fortsätta i «Beställning»; «Släng utkast» tar bort utkastet. «Dagsavslut» rensar inte dessa.
 drafts_park_nothing	Inget att parkera — lägg till artiklar i varukorgen
 drafts_park_counter_only	«Parkera utkast» gäller bara beställningar vid disken — lämna bordsbeställningen eller använd «Sal»
 drafts_parked	Parkerat i «Utkast» — disken är tom
@@ -532,7 +532,7 @@ drafts_discard	Släng utkast
 drafts_discarded	Utkastet slängt
 drafts_gone	Det utkastet finns inte längre i listan
 drafts_closed	Det utkastet är redan betalt eller slängt
-drafts_empty	Inga utkast än. Lägg till rätter i «Disk» och tryck på «Parkera utkast».
+drafts_empty	Inga utkast än.
 drafts_card_kind	Utkast
 drafts_card_no_lines	Inga rader
 drafts_card_lines	rader
@@ -1086,6 +1086,12 @@ servers_found_pick	Tryck på butiken du vill ansluta till.
 server_host_selected	Använd {host} — ange kopplingskoden och sedan Koppla nu.
 print_bill	Skriv ut räkningen
 table_actions	Bordåtgärder
+order_actions	Beställningsåtgärder
+fire_nothing_held	Inget är parkerat — tryck först på «Parkera» på en rätt, sedan skickar «Eldkurs» den
+hold_already_sent	Den rätten är redan hos köket — avbryt den i stället
+split_keep_one	Lämna minst en rätt på den här räkningen
+split_counter_done	Separat räkning skapad — den ligger i «Utkast»; tryck på den där för att ta betalt
+split_evenly_counter_done	Delad i {n} räkningar — de andra ligger i «Utkast»
 move_merge_table	Flytta / slå samman bord
 move_help	Flytta detta bords beställning till ett ledigt bord, eller slå samman den med en pågående.
 move_target_ph	Bordnamn (t.ex. D5, P2)

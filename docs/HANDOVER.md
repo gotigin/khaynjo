@@ -4,7 +4,7 @@ Read this first; update it when you stop. Rules for this note are in
 [`AGENTS.md`](../AGENTS.md). Keep it short: current state only, history is in git.
 No costs, margins or profit here (see AGENTS.md, Confidential).
 
-Last updated: 2026-12-26 13:25 IST, by Claude. Claude has taken over from
+Last updated: 2026-12-26 15:30 IST, by Claude. Claude has taken over from
 Cursor; Cursor has stopped.
 
 ## Where things stand
@@ -48,7 +48,7 @@ Cursor; Cursor has stopped.
 
 | Agent | Branch | Work | State |
 |---|---|---|---|
-| Claude | `claude/project-thread-r4lb0r` | Took over; reviewed Cursor's work; this note | Waiting for the owner's final test |
+| Claude | `claude/project-thread-ubqd3b` | Order actions box (Cancel, NC, Split, Split evenly, Fire course, Hold, Move/merge) on Counter, Takeaway and Delivery, not only Table; Drafts empty text; kitchen ticket line in the text inventory | PR open into `pre-production` |
 
 Add a row before you start; remove it once the PR is merged.
 
@@ -75,9 +75,10 @@ Add a row before you start; remove it once the PR is merged.
 4. Before release, the owner still has to: give the live Paddle API key
    customer read + write permission (email prefill), refund read + write
    for onsite jobs, and turn on MFA for their AWS IAM user.
-5. After this release: AUR package. Known leftover, not blocking: empty
-   Drafts still says how to park a draft, and the text inventory flags
-   that line and the kitchen ticket summary.
+5. After the order-actions PR merges, the 1.0.11 Play bundle, MSIX and
+   MSI must be REBUILT (app code changed after d72b96a) and WACK and the
+   store cert run again before the owner's final test continues.
+6. After this release: AUR package.
 
 ## For Claude
 
