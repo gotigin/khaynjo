@@ -93,6 +93,21 @@ async function waitIn(page, fn, tries = 50) {
   return false;
 }
 
+/** The delete card is painted: shop list and keep-days are filled, and a
+ * fresh sign-in shows the form. `#form-delete` is in the page from the
+ * start, so waiting on that alone reads the card too early. */
+async function waitDeleteForm(page) {
+  return waitIn(
+    page,
+    () =>
+      document.getElementById("card-delete")?.hidden === false &&
+      document.getElementById("form-delete")?.hidden === false &&
+      (document.getElementById("del-shops")?.textContent || "").includes("Delete Me Shop") &&
+      document.querySelectorAll("#del-keep-days option").length > 0,
+    80,
+  );
+}
+
 async function click(page, selector) {
   await page.evaluate((sel) => {
     const el = document.querySelector(sel);
@@ -434,7 +449,7 @@ async function deletionCycle() {
     });
     assert("deletion: owner's shop registered", shop.status === 200 || shop.status === 201, `${shop.status}`);
     await page.goto(`${SITE}/account/delete`);
-    const formShown = await waitIn(page, () => document.getElementById("form-delete")?.hidden === false, 80);
+    const formShown = await waitDeleteForm(page);
     assert("deletion: the delete form shows for a fresh sign-in", formShown);
     const before = await page.evaluate(() => ({
       shops: document.getElementById("del-shops")?.textContent || "",
@@ -454,7 +469,7 @@ async function deletionCycle() {
       document.getElementById("del-confirm").value = "delete";
       document.getElementById("btn-delete").click();
     });
-    await sleep(500);
+    await waitIn(page, () => /DELETE/.test(document.getElementById("auth-error")?.textContent || ""), 40);
     await shot(page, "1-delete-form");
     const refused = await page.evaluate(() => ({
       err: document.getElementById("auth-error")?.textContent || "",
@@ -542,7 +557,7 @@ async function deletionCycle() {
     // Delete again, keep 7 days; a new account with another email uses the
     // recovery code and chooses Delete it now.
     await page.goto(`${SITE}/account/delete`);
-    await waitIn(page, () => document.getElementById("form-delete")?.hidden === false, 80);
+    await waitDeleteForm(page);
     await page.evaluate(() => {
       document.querySelector('input[name="del-keep"][value="keep"]').click();
       const sel = document.getElementById("del-keep-days");
