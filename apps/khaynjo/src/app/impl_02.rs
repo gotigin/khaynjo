@@ -2800,9 +2800,16 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     session_may_print_bill(st.session.as_ref(), bill_printed);
                 let may_settle = session_may_settle(st.session.as_ref());
                 let splitting = actions_open && st.split_mode && may_settle;
+                // Print bill sits in the order actions box on every tab, as it
+                // does for a table (owner, 2026-12-26).
+                let may_print_here = if table_open {
+                    may_print_bill
+                } else {
+                    session_may_print_bill(st.session.as_ref(), st.cart.bill_printed)
+                };
                 self.ui
                     .button(cx, ids!(print_bill_btn))
-                    .set_visible(cx, table_open && may_print_bill);
+                    .set_visible(cx, actions_open && may_print_here);
                 // Punch → Send KOT → Print bill: once every dish reached the
                 // kitchen (not still queued on this tablet) and the bill is
                 // not out yet, the bill sits under Send KOT. A reprint stays
@@ -2814,9 +2821,9 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                         .iter()
                         .all(|l| l.is_sent() && l.kot_id != QUEUED_KOT);
                 // An order with no table (Counter / Takeaway / Delivery) takes
-                // the same step (owner, 2026-11-15). It has no Table actions,
-                // so once its bill is out the same button prints it again —
-                // for those with the Reprint right, as a table's reprint.
+                // the same step (owner, 2026-11-15). Once its bill is out the
+                // same button prints it again — for those with the Reprint
+                // right, as a table's reprint.
                 let counter_open = st.selected_table_id.is_none()
                     && st.screen == Screen::Pos
                     && !st.cart.lines.is_empty();
