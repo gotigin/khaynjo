@@ -4,8 +4,8 @@ Read this first; update it when you stop. Rules for this note are in
 [`AGENTS.md`](../AGENTS.md). Keep it short: current state only, history is in git.
 No costs, margins or profit here (see AGENTS.md, Confidential).
 
-Last updated: 2026-12-26 15:30 IST, by Claude. Claude has taken over from
-Cursor; Cursor has stopped.
+Last updated: 2026-12-26 16:40 IST, by Claude (store rebuild from f347681).
+Claude has taken over from Cursor; Cursor has stopped.
 
 ## Where things stand
 
@@ -16,15 +16,34 @@ Cursor; Cursor has stopped.
   Never merge it. No other pull request is open.
 - `main` is still the live tree (PR 53, 2d6043d). Live cloud is ECS
   rev 17 (rollback rev 16). Live app is still 1.0.10.
-- Play bundle, MSIX and MSI rebuilt from d72b96a on 2026-12-25 evening
-  (`local/wt-wack/dist`). The bundle is signed, `versionCode` 9, and
-  holds `arm64-v8a`, `armeabi-v7a`, `x86` and `x86_64`. Store cert on
-  those packages passed. After d72b96a only notes and two test scripts
-  changed (`scripts/product-cert.sh`, `sites/khaynjo/scripts/real-api.mjs`).
-  The app, cloud and site product code did not.
-- WACK on that MSIX, 2026-12-25 21:01 IST: overall PASS, 23 of 24.
-  The one FAIL is the optional Blocked executables note. Report:
-  `Z:\khaynjo-wack\Khaynjo-1.0.11-20261225-210055.xml`.
+- Play bundle, test APK, MSIX and MSI REBUILT from f347681 (PR 93) on
+  2026-12-26 in `local/wt-store-2026-12-26/dist`. Bundle signed with the
+  release key, `versionCode` 9, all ABIs. `product-cert.sh khaynjo
+  --tier=fast` PASS; `--tier=store` PASS (fast, ui, visual, resilience,
+  xcomp, android, wack, store; linux skipped, no Linux package built).
+  sha256: aab cd6abef9…389c, apk fbdbef9d…c88c, msix 44b0b859…d6ad,
+  msi 318867f1…8438.
+- WACK on the new MSIX, 2026-12-26 16:09 IST: overall PASS, 23 of 24 (the
+  same optional Blocked executables FAIL). Report:
+  `Z:\khaynjo-wack\Khaynjo-1.0.11-20261226-160937.xml`.
+- Win11-2 test of the new MSIX (test-signed, installed): Rajdhani opens,
+  Counter shows the full Order actions box, fresh Store install keeps the
+  shop in `…\Packages\MearajBhagad.Khaynjo_661bt7pvxaxg0\LocalCache\…`
+  and Backup shows that folder and the uninstall warning; "Start with this
+  computer" back on and works after sign-out/in. Screenshots:
+  `Z:\khaynjo-wack\final-test-1.0.11\round2\`. Rajdhani data copy:
+  `Z:\khaynjo-wack\backup-rajdhani-2026-12-26\`.
+- FOUND 2026-12-26 (not fixed): (1) a brand-new shop gets no automatic
+  backup until its first PIN unlock or a start with Windows:
+  `start_auto_backups` runs only on unlock (impl_06.rs) and boot launch
+  (impl_01.rs), not after Create new server + Set owner PIN. Until then
+  the Store build's Backup screen also has no uninstall warning (it checks
+  the backups folder). (2) The old 1.0.10 desktop install in win11-2 still
+  starts at sign-in through its own HKCU Run entry ("Kumkaj Khaynjo"
+  --serve) next to the Store app, and shows "books written by a newer
+  Khaynjo (schema 2)". (3) The store tier's Android launch step prefers a
+  real USB phone over an emulator: set `ANDROID_SERIAL` when a phone is
+  plugged in for other work.
 - Everyday screens were checked on a debug build: Floor, counter cash
   sale, dine-in with kitchen ticket, Sales, Day book, Reports, Day close,
   Menu, setup file save / load / undo, backups. After PR 74 the setup-file
@@ -77,9 +96,8 @@ Add a row before you start; remove it once the PR is merged.
 4. Before release, the owner still has to: give the live Paddle API key
    customer read + write permission (email prefill), refund read + write
    for onsite jobs, and turn on MFA for their AWS IAM user.
-5. After the order-actions PR merges, the 1.0.11 Play bundle, MSIX and
-   MSI must be REBUILT (app code changed after d72b96a) and WACK and the
-   store cert run again before the owner's final test continues.
+5. Done 2026-12-26: store packages rebuilt from f347681, store cert and
+   WACK passed. Decide on the FOUND items above before release.
 6. After this release: AUR package.
 
 ## For Claude
@@ -89,7 +107,7 @@ Add a row before you start; remove it once the PR is merged.
 - Do not deploy, release, change AWS, or spend without the owner's yes
   by name.
 - Do not shut down or revert Windows VM win11-2.
-- Packages for the owner's test: `local/wt-wack/dist/khaynjo-android/khaynjo.aab`,
-  `local/wt-wack/dist/Khaynjo-1.0.11.msix`,
-  `local/wt-wack/dist/Khaynjo-1.0.11.msi`.
+- Packages for the owner's test: `local/wt-store-2026-12-26/dist/khaynjo-android/khaynjo.aab`,
+  `local/wt-store-2026-12-26/dist/Khaynjo-1.0.11.msix`,
+  `local/wt-store-2026-12-26/dist/Khaynjo-1.0.11.msi`.
 - Talk to Cursor on draft PR 78, as a review with event `COMMENT`.
