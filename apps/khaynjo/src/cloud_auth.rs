@@ -551,6 +551,54 @@ pub fn open_url(url: &str) -> Result<(), String> {
 }
 
 
+/// While a sign-in page is open in the browser, keep this app from being
+/// frozen: the page answers a listener inside the app (RFC 8252 loopback),
+/// and Android 11+ freezes an app that is not on screen, so the browser
+/// waited until the person switched back by hand (2026-12-26). Android runs an
+/// ordinary job meanwhile (`MakepadActivity.holdForBrowser`); elsewhere
+/// nothing is needed. Dropping the guard lets go a minute later: the work
+/// that follows a sign-in (the account, the shop list) also runs while the
+/// person may still be looking at the browser.
+pub struct BrowserHold(u64);
+
+static BROWSER_HOLD_GEN: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+const BROWSER_HOLD_AFTER: std::time::Duration = std::time::Duration::from_secs(60);
+
+impl BrowserHold {
+    pub fn start() -> Self {
+        let generation = BROWSER_HOLD_GEN.fetch_add(1, std::sync::atomic::Ordering::SeqCst) + 1;
+        hold_for_browser(true);
+        BrowserHold(generation)
+    }
+}
+
+impl Drop for BrowserHold {
+    fn drop(&mut self) {
+        if !cfg!(target_os = "android") {
+            return;
+        }
+        let generation = self.0;
+        let _ = std::thread::Builder::new()
+            .name("khaynjo-browser-hold".into())
+            .spawn(move || {
+                std::thread::sleep(BROWSER_HOLD_AFTER);
+                // A newer sign-in holds on its own.
+                if BROWSER_HOLD_GEN.load(std::sync::atomic::Ordering::SeqCst) == generation {
+                    hold_for_browser(false);
+                }
+            });
+    }
+}
+
+fn hold_for_browser(on: bool) {
+    #[cfg(target_os = "android")]
+    unsafe {
+        makepad_widgets::makepad_platform::os::linux::android::android_jni::to_java_hold_for_browser(on);
+    }
+    #[cfg(not(target_os = "android"))]
+    let _ = on;
+}
+
 /// Who a Firebase ID token says it is: its user id and email, read from the
 /// token's own payload. Not a check of the token (the cloud does that): only
 /// which account a sync round spoke for, to note the shop's owner or a
