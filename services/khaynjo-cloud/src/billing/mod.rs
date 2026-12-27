@@ -5,7 +5,8 @@
 
 mod config;
 mod mock;
-mod paddle;
+pub(crate) mod paddle;
+pub mod paddle_ips;
 mod webhooks;
 
 pub use config::{BillingConfig, BillingMode, Provider};
@@ -48,6 +49,9 @@ pub struct BillingPublicConfig {
     pub default_provider: &'static str,
     pub paddle_client_token: Option<String>,
     pub paddle_env: Option<&'static str>,
+    /// The signed-in account's Paddle customer (`ctm_…`) from its latest paid
+    /// Paddle checkout, for Paddle.js `pwCustomer`; `None` before a payment.
+    pub paddle_customer_id: Option<String>,
 }
 
 #[derive(Debug, Serialize)]
@@ -156,7 +160,7 @@ impl From<sqlx::Error> for BillingError {
     }
 }
 
-pub fn public_config(cfg: &BillingConfig) -> BillingPublicConfig {
+pub fn public_config(cfg: &BillingConfig, paddle_customer_id: Option<String>) -> BillingPublicConfig {
     BillingPublicConfig {
         enabled: cfg.enabled,
         mode: cfg.mode.as_str(),
@@ -168,6 +172,7 @@ pub fn public_config(cfg: &BillingConfig) -> BillingPublicConfig {
         } else {
             None
         },
+        paddle_customer_id: paddle_customer_id.filter(|_| cfg.paddle_ready()),
     }
 }
 
@@ -807,6 +812,14 @@ pub async fn activate_subscription(
         return Ok(Activation::AlreadyActive);
     }
 
+    // Who paid, in Paddle's words (`pwCustomer` on the account page).
+    if provider == Provider::Paddle {
+        let txn = payload.get("data").filter(|d| d.is_object()).unwrap_or(&payload);
+        if let Some(customer) = txn.get("customer_id").and_then(|v| v.as_str()).filter(|c| paddle::is_customer_id(c)) {
+            db::set_checkout_paddle_customer(&mut tx, checkout_id, customer).await?;
+        }
+    }
+
     let superseded = Superseded {
         provider,
         checkout_id,
@@ -949,13 +962,13 @@ async fn resolve_agent_attribution(
         )),
         (Some(_), None) => Err(BillingError::refused(
             code::AGENT_ROLE_NOT_ALLOWED,
-            "agent_id needs a purchase_role (sales, support, or sales_and_support)",
+            "agent_id needs a purchase_role (sales)",
         )),
         (Some(agent_id), Some(role_s)) => {
             let role = crate::agents::PurchaseRole::parse(role_s).ok_or_else(|| {
                 BillingError::refused(
                     code::AGENT_ROLE_NOT_ALLOWED,
-                    "purchase_role must be sales, support, or sales_and_support",
+                    "purchase_role must be sales",
                 )
             })?;
             let agent = db::active_agent_by_public_id(pool, agent_id)
@@ -977,7 +990,9 @@ async fn resolve_agent_attribution(
                 return Err(BillingError::refused(
                     code::AGENT_ROLE_NOT_ALLOWED,
                     if already {
-                        "this shop already has live cloud: only Support may be chosen (when the agent allows it)"
+                        "this shop already has live cloud: no agent purchase role is offered"
+                    } else if role != crate::agents::PurchaseRole::Sales {
+                        "only the sales purchase role is offered (onsite support is quoted per job)"
                     } else {
                         "that purchase role is not offered by this agent"
                     },

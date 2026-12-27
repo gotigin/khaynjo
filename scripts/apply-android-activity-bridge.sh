@@ -12,6 +12,59 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "$ROOT/scripts/android-env.sh"
 resolve_makepad_root
 JAVA="$MAKEPAD_ROOT/tools/cargo_makepad/src/android/java/dev/makepad/android/MakepadActivity.java"
+
+# The cargo-makepad files Kumkaj edits (snippets + android-activity-bridge.patch).
+# Keep in step with FILES in make-android-bridge-patch.sh.
+BRIDGE_FILES=(
+  tools/cargo_makepad/src/android/compile.rs
+  tools/cargo_makepad/src/android/java/dev/makepad/android/MakepadActivity.java
+  tools/cargo_makepad/src/android/mod.rs
+  tools/cargo_makepad/src/android/sdk.rs
+  tools/cargo_makepad/src/wasm/compile.rs
+)
+
+# A tree bridged by an older version of this script (or edited by hand) can
+# be stuck: a snippet whose marker the old patch had renamed is never
+# refreshed, and the patch neither applies nor reverses. That is how a Play
+# build once shipped without openUrl (in-app sign-in on Android) and with
+# targetSdk 35 while the checkout said 36. So: build what these files must
+# be from MAKEPAD_ROOT's own pristine HEAD in a scratch copy, and if the live
+# files differ, put the expected ones in place (the old ones are kept under
+# the git-ignored local/). Every Kumkaj edit to these files comes from this
+# script, so nothing of value is lost. Skipped inside that scratch run.
+if [[ -z "${KUMKAJ_BRIDGE_INNER:-}" && "${KUMKAJ_BRIDGE_NO_PATCH:-}" != "1" ]] \
+  && git -C "$MAKEPAD_ROOT" rev-parse -q --verify HEAD >/dev/null 2>&1; then
+  EXP="$(mktemp -d)"
+  trap 'rm -rf "$EXP"' EXIT
+  for f in "${BRIDGE_FILES[@]}"; do
+    mkdir -p "$EXP/$(dirname "$f")"
+    git -C "$MAKEPAD_ROOT" show "HEAD:$f" > "$EXP/$f"
+  done
+  mkdir -p "$EXP/tools/cargo_makepad/src/android/res/values"
+  if ! KUMKAJ_BRIDGE_INNER=1 MAKEPAD_ROOT="$EXP" bash "$0" >"$EXP/inner.log" 2>&1; then
+    cat "$EXP/inner.log" >&2
+    echo "error: the Android bridge does not apply to a pristine cargo-makepad at $(git -C "$MAKEPAD_ROOT" rev-parse --short HEAD)." >&2
+    echo "  Is $MAKEPAD_ROOT at the MAKEPAD_REV in scripts/setup-makepad.sh?" >&2
+    exit 1
+  fi
+  STALE=()
+  for f in "${BRIDGE_FILES[@]}"; do
+    # Pristine (as fetched) is fine: the steps below bridge it as usual.
+    if ! cmp -s "$EXP/$f" "$MAKEPAD_ROOT/$f" \
+      && ! git -C "$MAKEPAD_ROOT" diff --quiet HEAD -- "$f"; then
+      STALE+=("$f")
+    fi
+  done
+  if [[ ${#STALE[@]} -gt 0 ]]; then
+    KEEP="$ROOT/local/makepad-full-before-bridge-$(date +%Y-%m-%d-%H%M%S)"
+    for f in "${STALE[@]}"; do
+      mkdir -p "$KEEP/$(dirname "$f")"
+      cp -f "$MAKEPAD_ROOT/$f" "$KEEP/$f"
+      cp -f "$EXP/$f" "$MAKEPAD_ROOT/$f"
+      echo "Brought $f up to date (old copy in ${KEEP#"$ROOT"/})"
+    done
+  fi
+fi
 if [[ ! -f "$JAVA" ]]; then
   echo "MakepadActivity.java not found under $MAKEPAD_ROOT" >&2
   exit 1
@@ -95,6 +148,13 @@ if grep -q 'public boolean writeContentUri' "$JAVA"; then
 else
   insert_snippet "$ROOT/patches/makepad/MakepadActivity-write.java"
   echo "Inserted writeContentUri into $JAVA"
+fi
+
+if grep -q 'public void holdForBrowser' "$JAVA"; then
+  echo "Android browser-hold bridge already present."
+else
+  insert_snippet "$ROOT/patches/makepad/MakepadActivity-browser-hold.java"
+  echo "Inserted holdForBrowser into $JAVA"
 fi
 
 PRINT_MARK='    // Kumkaj: PrintManager + Bluetooth SPP + USB host ESC/POS.'
@@ -184,6 +244,28 @@ else
   echo "cargo-makepad already compiles KumkajSlipLayout.java."
 fi
 
+# Keeps the app from being frozen while a sign-in page is open in the
+# browser (holdForBrowser): its job service, compiled with the activity and
+# declared in the app's AndroidManifest.xml.template.
+HOLD_SRC="$ROOT/patches/makepad/KumkajBrowserHoldJob.java"
+HOLD_DST="$JAVA_DIR/KumkajBrowserHoldJob.java"
+if [[ ! -f "$HOLD_DST" ]] || ! cmp -s "$HOLD_SRC" "$HOLD_DST"; then
+  cp -f "$HOLD_SRC" "$HOLD_DST"
+  echo "Installed KumkajBrowserHoldJob.java into $JAVA_DIR"
+else
+  echo "KumkajBrowserHoldJob.java already current."
+fi
+if [[ -f "$COMPILE_RS" ]] && ! grep -qF 'KumkajBrowserHoldJob.java' "$COMPILE_RS"; then
+  perl -0pi -e 's/(        makepad_java_classes_dir\.join\("MakepadActivity\.java"\),\n)/$1        \/\/ Keeps the app unfrozen while a sign-in page is open in the browser.\n        makepad_java_classes_dir.join("KumkajBrowserHoldJob.java"),\n/' "$COMPILE_RS"
+  if ! grep -qF 'KumkajBrowserHoldJob.java' "$COMPILE_RS"; then
+    echo "MakepadActivity.java compile.rs entry not found in $COMPILE_RS" >&2
+    exit 1
+  fi
+  echo "Registered KumkajBrowserHoldJob.java in $COMPILE_RS"
+else
+  echo "cargo-makepad already compiles KumkajBrowserHoldJob.java."
+fi
+
 # Soft-keyboard height on API 26–29. Under adjustNothing WindowManager never
 # folds the IME into this window's visible frame (vf = cf), so
 # MakepadImeInsets measured 0 and native code never got DidShow. Measured on
@@ -248,7 +330,7 @@ elif patch -p1 -d "$MAKEPAD_ROOT" --dry-run -s -f < "$BRIDGE_PATCH" >/dev/null 2
   echo "Applied patches/makepad/android-activity-bridge.patch to $CM_TOOL"
 else
   echo "error: android-activity-bridge.patch neither applies nor is already applied in $MAKEPAD_ROOT." >&2
-  echo "  The tree was edited by hand or by an older version of this script. Reset the two files and run again:" >&2
-  echo "  git -C $MAKEPAD_ROOT checkout -- tools/cargo_makepad/src/android/compile.rs tools/cargo_makepad/src/android/java/dev/makepad/android/MakepadActivity.java" >&2
+  echo "  The tree was edited by hand or by an older version of this script. Reset these files and run again:" >&2
+  echo "  git -C $MAKEPAD_ROOT checkout -- ${BRIDGE_FILES[*]}" >&2
   exit 1
 fi

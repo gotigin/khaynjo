@@ -191,6 +191,18 @@ settings_sec_bill	Format addition et KOT
 settings_sec_selling	Schémas et ventes
 bill_kot_tab_bill	Addition
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	Envoyée sur WhatsApp en PDF sur des pages A4 ; une longue addition continue sur d'autres pages. Tant que vous ne la modifiez pas ici, elle reste identique à l'addition.
+wa_format_reset_done	L'addition WhatsApp est de nouveau identique à l'addition
+bill_kot_tab_sms	SMS
+sms_bill_default	Merci de votre visite chez {shop}. Addition {bill_no}, total {total}, {date}.
+sms_format_note	Envoyé par SMS depuis le téléphone SMS de la boutique au numéro du client. Écrivez votre propre texte ou gardez celui-ci ; touchez un champ pour l'ajouter.
+sms_format_ph	Votre texte du SMS d'addition
+sms_count_line	Chaque addition utilise {n} SMS : {used} caractères, un SMS en contient {per}.
+sms_no_gateway	Aucun téléphone SMS n'est encore associé. Associez-le dans Paramètres → SMS ; la caisse pourra alors cocher SMS.
+sms_format_reset_done	Le SMS d'addition reprend le texte tout prêt
+sms_send_bill	Envoyer un SMS
+sms_bill_waits	le SMS d'addition attend : le téléphone SMS ne répond pas
 settings_sec_alerts	Alertes
 alerts_help	Durée d'affichage des messages d'état pour vous (cette connexion).
 snack_secs_ph	Secondes (3–60, par défaut 10)
@@ -336,6 +348,7 @@ device_use_q	Comment cet appareil sera-t-il utilisé ?
 choose_server	Choisir un serveur
 choose_server_hint	Cet appareil a déjà des serveurs. Ouvrez-en un, ou créez un nouveau serveur pour une autre entreprise.
 create_new_server	Créer un nouveau serveur
+shop_open_elsewhere	Cette boutique est déjà ouverte dans une autre fenêtre Khaynjo sur cet ordinateur. Utilisez cette fenêtre, ou fermez-la et réessayez.
 open_server	Ouvrir
 new_server_name_ph	Nom du nouveau serveur (facultatif)
 server_remove_pin_ph	Code Propriétaire pour supprimer
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Type de nouvelle partie (fournisseur)
 next_order	Prochaine commande (vider le comptoir)
 nav_drafts	Brouillons
 park_draft	Mettre en attente
-drafts_help	Commandes de comptoir mises en attente en cours de saisie : elles n'entrent pas dans les livres avant «Encaisser». Appuyez sur une carte pour la reprendre dans «Commande» ; «Abandonner le brouillon» supprime le brouillon. «Clôture du jour» ne les efface pas.
+drafts_help	Commandes de comptoir mises en attente en cours de saisie : elles n'entrent pas dans les livres avant «Encaisser». Dans «Commandes» («Comptoir», «À emporter» ou «Livraison»), «Mettre en attente» place ici le panier ouvert, tout comme «Partager l'addition». Appuyez sur une carte pour la reprendre dans «Commandes» ; «Abandonner le brouillon» supprime le brouillon. «Clôture du jour» ne les efface pas.
 drafts_park_nothing	Rien à mettre en attente : ajoutez des articles au panier
 drafts_park_counter_only	«Mettre en attente» ne sert qu'aux commandes de comptoir : quittez la commande de table ou utilisez «Salle»
 drafts_parked	Mis en attente dans «Brouillons» : le comptoir est libre
@@ -520,7 +533,7 @@ drafts_discard	Abandonner le brouillon
 drafts_discarded	Brouillon abandonné
 drafts_gone	Ce brouillon n'est plus dans la liste
 drafts_closed	Ce brouillon a déjà été encaissé ou abandonné
-drafts_empty	Pas encore de brouillon. Dans «Comptoir», ajoutez des plats et appuyez sur «Mettre en attente».
+drafts_empty	Pas encore de brouillon.
 drafts_card_kind	Brouillon
 drafts_card_no_lines	Aucun article
 drafts_card_lines	articles
@@ -599,11 +612,13 @@ floor_zoom_auto	Auto
 backup_auto	Sauvegarde automatique chaque jour · dernière {when} · les 14 derniers jours sont gardés dans {dir}.
 backup_auto_none	Sauvegarde automatique chaque jour — la première se fait dans un instant.
 backup_copy_to	Des copies vont aussi dans {dir}.
+backup_store_note	Ceci est l'application Microsoft Store : la désinstaller supprime ce commerce et ses sauvegardes de cet ordinateur. Pour garder une copie ailleurs, utilisez « Copier aussi les sauvegardes dans un dossier… ».
 backup_copy_btn	Copier aussi les sauvegardes dans un dossier…
 autostart_off	Démarrer avec cet ordinateur
 autostart_on	Démarre avec cet ordinateur ✓ — touchez pour arrêter
 autostart_done_on	L'app s'ouvre désormais au démarrage de cet ordinateur — le serveur revient après une coupure.
 autostart_done_off	L'ordinateur n'ouvre plus l'app au démarrage.
+autostart_off_in_windows	Windows a désactivé cette option. Activez Khaynjo dans Applications de démarrage.
 device_forgotten	La boutique a oublié cet appareil — associez-le de nouveau avec le code actuel. Les commandes en attente sont conservées.
 lan_offline	Hors ligne
 forget_device	Oublier
@@ -791,12 +806,19 @@ cloud_sending_code	Envoi du code…
 cloud_code_sent	Code envoyé au {phone}. Saisissez-le ci-dessous.
 cloud_continue_with	Continuer avec {provider}
 cloud_finish_in_browser	Terminez la connexion avec {provider} dans votre navigateur…
+cloud_browser_wait_left	L'attente s'arrête dans {time}.
+cloud_open_page_again	Rouvrir la page
 cloud_shop	Boutique cloud
+cloud_shop_on_web	Achetez ou renouvelez Khaynjo Cloud sur khaynjo.com
 cloud_sign_out	Se déconnecter
 cloud_signed_out	Déconnexion effectuée. Cette boutique ne se synchronise plus depuis cet appareil ; sa copie dans le cloud est conservée.
 cloud_sign_out_shop_device	Déconnectez la boutique sur l'appareil de la boutique
 cloud_sign_out_owner_only	Seul le propriétaire peut déconnecter cette boutique du cloud Khaynjo
 cloud_sign_out_nothing	Cette boutique n'est pas connectée au cloud Khaynjo
+cloud_delete_or_restore	Supprimer ou restaurer le compte
+cloud_delete_or_restore_help	Ouvre khaynjo.com/account/delete, où vous pouvez supprimer votre compte Khaynjo et ses données cloud, ou récupérer un compte que vous avez supprimé. La boutique sur cet appareil reste.
+cloud_delete_opening	Ouverture de la page du compte dans votre navigateur…
+cloud_restore_deleted_first	Cette boutique était sur un compte Khaynjo avec votre e-mail, que vous avez supprimé, et ses données cloud sont conservées. Rien n’a été modifié ici. Pour l’utiliser avec {user}, appuyez sur {button}, connectez-vous là-bas avec {user} et choisissez « Restaurer ma boutique ». Puis reconnectez-vous ici.
 unmark	Démarquer
 update_my_password	Changer mon mot de passe
 update_my_pin	Changer mon PIN
@@ -1066,6 +1088,12 @@ servers_found_pick	Touchez le magasin auquel vous voulez vous connecter.
 server_host_selected	Utilisation de {host} — saisissez le code d'appairage, puis Appairer maintenant.
 print_bill	Imprimer l'addition
 table_actions	Actions de table
+order_actions	Actions de commande
+fire_nothing_held	Rien n'est en attente — appuyez d'abord sur «Mettre en attente» sur un plat, puis «Envoyer le service» l'envoie
+hold_already_sent	Ce plat est déjà en cuisine — annulez-le plutôt
+split_keep_one	Laissez au moins un plat sur cette addition
+split_counter_done	Addition séparée créée — elle est dans «Brouillons» ; appuyez dessus là-bas pour l'encaisser
+split_evenly_counter_done	Partagé en {n} additions — les autres sont dans «Brouillons»
 move_merge_table	Déplacer / fusionner
 move_help	Déplacez la commande de cette table vers une table libre, ou fusionnez-la avec une table en cours.
 move_target_ph	Nom de table (ex. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Cette boutique n’a pas de forfait cloud, donc le clo
 msg_cloud_restore_ended	Le forfait cloud de cette boutique est terminé, ses données ne peuvent donc plus être téléchargées. Renouvelez-le dans la Boutique cloud, puis réessayez.
 msg_cloud_restore_support_only	Le forfait de cette boutique comprend seulement l’assistance, donc le cloud ne conserve aucune de ses données.
 msg_cloud_restore_failed	Le téléchargement s’est arrêté avant la fin ({why}). Rien n’a été gardé sur cet appareil et les données de la boutique sont en sécurité dans le cloud. Réessayez.
-msg_cloud_restore_done	La boutique est revenue de Khaynjo Cloud : {n} modification(s) téléchargée(s). Définissez un PIN propriétaire pour l’ouvrir.
+msg_cloud_restore_done	Le commerce est revenu de Khaynjo Cloud : {n} modification(s) téléchargée(s). Saisissez votre PIN propriétaire, ou choisissez-en un nouveau, pour l'ouvrir.
 msg_cloud_restore_other_device	Cette boutique est encore ouverte sur un autre appareil. Tant que cet appareil ne s’arrête pas, celui-ci reçoit seulement ses modifications.
 msg_cloud_restore_downloading	Téléchargement de la boutique depuis Khaynjo Cloud…
 msg_cloud_restore_has_books	Cette boutique a déjà ses propres comptes ici, donc une autre boutique ne peut pas y être restaurée.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Appareils et données
 settings_grp_cloud	Messages et cloud
 settings_side_menu	Barre latérale : écrans affichés et leur ordre
 settings_side_menu_title	Barre latérale
+act_setup_loaded	Fichier de configuration chargé
+act_setup_undone	Import de configuration annulé
+setup_files_title	Fichier de configuration du commerce
+setup_files_help	Transférer la configuration d'un commerce entre appareils sans s'y connecter : menu, prix, photos, tables, personnel (jamais leurs PIN) et réglages. Jamais de factures ni de paiements.
+setup_save_btn	Enregistrer la configuration dans un fichier…
+setup_help_btn	Envoyer une copie pour aide à la configuration…
+setup_load_btn	Charger un fichier de configuration…
+setup_undo_btn	Annuler le dernier import de configuration
+setup_changes_btn	Enregistrer mes modifications dans un fichier…
+setup_open_copy	Ouvrir une copie de configuration…
+setup_copy_banner	Ceci est une copie de configuration de {shop}. Elle ne prend aucune facture et ne va jamais dans le cloud. Faites les modifications, puis enregistrez-les dans un fichier et envoyez-le au commerce.
+setup_review_title	Vérifier ce que le fichier change
+setup_review_from	De {who}, créé le {when}. Marquées ✓ : {n} sur {m} modifications.
+setup_review_before	Ce fichier a déjà été chargé ici.
+setup_review_open_orders	Des commandes sont ouvertes : les taux de taxe ne changent qu'une fois celles-ci clôturées.
+setup_review_tap	Les lignes avec ✓ seront appliquées : touchez une ligne pour ajouter ou retirer son ✓. Une ligne avec ? demande de quoi il s'agit : touchez-la pour choisir.
+setup_yes_off	Touchez ici pour accepter les modifications marquées ⚠ (argent, taxes, droits)
+setup_yes_on	✓ Vous acceptez les modifications marquées ⚠ (argent, taxes, droits)
+setup_apply	Appliquer les modifications marquées ({n})
+setup_line_add	ajouter
+setup_line_remove	retirer
+setup_line_new	ajouter comme nouveau
+setup_line_same	identique à « {name} »
+setup_line_conflict	modifié ici aussi : votre valeur reste sauf si vous la marquez ✓
+setup_val_changed	modifié
+setup_val_photo	nouvelle photo
+setup_val_empty	vide
+setup_val_on	activé
+setup_val_off	désactivé
+setup_applied	Configuration chargée ({n} modifications). Pour annuler : Réglages → Sauvegarde → Annuler le dernier import de configuration.
+setup_saved	Fichier de configuration enregistré.
+setup_save_failed	Impossible d'enregistrer le fichier de configuration.
+setup_nothing	Rien dans ce fichier ne modifie ce commerce.
+setup_undone	Import de configuration annulé : {n} rétablis, {k} conservés car modifiés depuis.
+setup_first_summary	Charger la configuration de « {shop} » préparée par {who} ? Elle apporte {n} modifications à ce nouveau commerce : {what}. Le personnel recevra ses PIN de votre part plus tard.
+setup_load_it	Charger
+setup_copy_opened	Copie de configuration de {shop} ouverte. Choisissez un PIN pour elle, faites les modifications, puis enregistrez-les dans un fichier dans Réglages → Sauvegarde.
+setup_copy_name	{shop} (copie de configuration)
+setup_kind_unit	Unité
+setup_kind_conversion	Conversion d'unités
+setup_kind_tax_rate	Taux de taxe
+setup_kind_station	Poste de cuisine
+setup_kind_category	Catégorie
+setup_kind_area	Zone
+setup_kind_table	Table
+setup_kind_offer	Offre
+setup_kind_dish	Plat
+setup_kind_staff	Personnel
+setup_kind_customer	Client
+setup_kind_setting	Réglage du commerce
+setup_field_name	nom
+setup_field_price	prix
+setup_field_photo	photo
+setup_field_category	catégorie
+setup_field_station	poste de cuisine
+setup_field_tax	taxe
+setup_field_aliases	autres noms
+setup_field_available	disponible
+setup_field_role	rôle
+setup_field_rights	droits
+setup_field_phone	téléphone
+setup_field_note	note
+setup_field_active	activé ou non
+setup_field_recipe	recette
+setup_field_stock	suivi du stock
+setup_field_order	ordre
+setup_field_area	zone
+setup_field_rate	taux
+setup_field_details	détails
+setup_set_bill	format de facture
+setup_set_kot	bons de cuisine
+setup_set_tax	taxe
+setup_set_pay	paiements
+setup_set_shop	nom et logo du commerce
+setup_set_screens	écrans et barre latérale
+setup_set_other	autres réglages
+pin_hint_old_or_new	Votre PIN propriétaire est revenu du cloud : saisissez-le ou choisissez-en un nouveau
+msg_setup_photo_damaged	Une photo du fichier de configuration est endommagée. Redemandez le fichier.
+msg_setup_copy_no_tills	Une copie de configuration ne peut pas avoir de caisses supplémentaires.
+msg_setup_copy_no_cloud	Une copie de configuration reste sur cet appareil et ne va jamais dans le cloud.
+msg_setup_open_orders	Terminez d'abord les commandes ouvertes : les taux de taxe ne peuvent pas changer tant que des commandes sont ouvertes.
+msg_xtill_load_setup_file	Charger un fichier de configuration
+msg_setup_not_copy	Seule une copie de configuration peut enregistrer ses modifications dans un fichier.
+msg_xtill_save_setup_file	Enregistrer un fichier de configuration
+msg_setup_needs_yes	Certaines modifications demandent d'abord votre accord séparé.
+msg_setup_wrong_shop	Ces modifications ont été faites pour un autre commerce.
+msg_setup_is_copy	Ce fichier est la copie d'un commerce pour aide à la configuration. Ouvrez-le comme copie de configuration sur l'appareil d'un assistant.
+msg_setup_undone_already	Cet import a déjà été annulé.
+msg_setup_copy_no_bills	Ceci est une copie de configuration : elle ne peut pas prendre de factures. Enregistrez vos modifications dans un fichier et envoyez-le au commerce.
+msg_setup_not_setup	Ce n'est pas un fichier de configuration Khaynjo.
+msg_setup_unknown_kind	Ce fichier de configuration contient quelque chose que ce Khaynjo ne connaît pas. Mettez d'abord l'application à jour.
+msg_setup_damaged	Ce fichier de configuration est endommagé ou incomplet. Redemandez-le.
+msg_setup_newer	Ce fichier de configuration a été créé par un Khaynjo plus récent. Mettez d'abord l'application à jour.
+msg_setup_not_fresh	Ce commerce a déjà des factures, il ne peut donc pas être chargé comme nouveau commerce.
+msg_xtill_undo_setup_import	Annuler un import de configuration
+msg_setup_nothing_to_apply	Rien à appliquer

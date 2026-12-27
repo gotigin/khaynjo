@@ -193,6 +193,7 @@ shop_cart_empty_hint	Your cart is empty. Choose live cloud storage (GB).
 shop_checkout	Zur Kasse
 shop_clear	Leeren
 shop_checkout_next	Die Kasse geht auf Ihrer Kontoseite weiter, wo sich das Zahlungsfenster öffnet.
+pay_gst_hint	Sie kaufen für ein GST-registriertes Unternehmen? Wählen Sie im Zahlungsfenster, eine Steuernummer hinzuzufügen, und geben Sie Ihre GSTIN ein. Paddle, das unseren Clouddienst in unserem Auftrag verkauft und abrechnet, setzt dann Ihren Firmennamen und Ihre GSTIN auf die Rechnung. Vergessen? Schreiben Sie mit Ihrer GSTIN an support@gotigin.com, und wir ergänzen sie auf dieser Rechnung.
 shop_state_checking	Wir prüfen, ob Sie angemeldet sind…
 shop_state_sign_in	Melden Sie sich zum Kaufen mit dem Khaynjo-Konto an, das die App Ihres Geschäfts nutzt (in der App: Einstellungen → Khaynjo-Konto).
 shop_sign_in	Zum Kaufen anmelden
@@ -324,3 +325,162 @@ plan_custom_blurb	Agreed storage and terms. Quote may be below the self-serve mi
 lang_search_placeholder	{n} Sprachen durchsuchen…
 lang_search_label	Sprachen durchsuchen
 lang_no_match	Keine passende Sprache
+del_page_title	Konto löschen — Khaynjo
+del_heading	Ihr Khaynjo-Konto löschen
+del_lede	Melden Sie sich an, um Ihr Konto zu löschen oder ein gelöschtes Konto zurückzuholen.
+del_done_heading	Ihr Konto ist gelöscht
+del_code_save	Ihr Wiederherstellungscode. Er wird nur einmal angezeigt (wir haben ihn auch per E-Mail geschickt, falls das Konto eine E-Mail hatte). Bewahren Sie ihn sicher auf:
+del_copy	Kopieren
+del_finish	Löschen abschließen
+del_unfinished_text	Sie haben das Konto dieser Anmeldung gelöscht, aber die Anmeldung selbst wurde nicht entfernt. Tippen Sie auf „Löschen abschließen“, um sie zu entfernen.
+del_kept_heading	Ihr gelöschtes Konto
+del_kept_fresh	Für einen Neuanfang tun Sie nichts: Dieses neue Konto bleibt leer, und die aufbewahrten Daten werden trotzdem an ihrem Datum gelöscht.
+del_code_heading	Haben Sie einen Wiederherstellungscode?
+del_code_hint	Wenn Sie ein Konto gelöscht haben und dessen E-Mail nicht mehr haben, geben Sie den Wiederherstellungscode ein, der Ihnen angezeigt wurde.
+del_code_label	Wiederherstellungscode
+del_code_find	Suchen
+del_card_heading	Dieses Konto löschen
+del_what_intro	Was passiert:
+del_what_signin	Das Konto wird sofort gelöscht. Sie können sich nicht mehr damit anmelden.
+del_what_sync	Ihre Läden werden nicht mehr in der Cloud gesichert, und andere Geräte synchronisieren nicht mehr darüber.
+del_what_device	Der Laden auf Ihren eigenen Geräten bleibt, mit allen Verkäufen. Sie können ihn ohne Konto weiter nutzen.
+del_what_payments	Die Belege Ihrer Zahlungen bewahren wir auf, wie es das Steuerrecht verlangt.
+del_what_paid	Noch verbleibende bezahlte Cloud-Zeit bleibt bis zu ihrem Ende bei ihrem Laden. Sie können sie zurückholen, indem Sie ein Konto mit derselben E-Mail anlegen, oder mit dem Wiederherstellungscode.
+del_choice_legend	Cloud-Daten Ihrer Läden (Verkäufe, Menü, Fotos, Personal, Kunden)
+del_purge_now	Jetzt löschen
+del_choice_keep	Gesperrt aufbewahren, damit ich sie zurückholen kann
+del_keep_for	Aufbewahren für
+del_no_email	Diese Anmeldung hat keine bestätigte E-Mail. Um zurückzukommen, brauchen Sie den Wiederherstellungscode, der nach dem Löschen angezeigt wird: Bewahren Sie ihn sicher auf.
+del_err_sign_in_again	Melden Sie sich kurz vor dem Löschen erneut an, um zu bestätigen, dass Sie es sind.
+del_sign_in_again	Erneut anmelden
+del_type_delete	Geben Sie DELETE ein, um zu bestätigen
+del_button	Mein Konto löschen
+del_link_hint	Löschen Sie Ihr Konto und seine Cloud-Daten. Der Laden auf Ihren eigenen Geräten bleibt.
+del_link	Konto löschen…
+del_copied	Kopiert.
+del_err_keep_too_long	Die Daten können nur bis zum Ende Ihres letzten bezahlten Jahres aufbewahrt werden, ohne ein solches 30 Tage.
+del_err_not_found	Für diese E-Mail oder diesen Wiederherstellungscode wird nichts aufbewahrt.
+del_err_generic	Die Cloud konnte das gerade nicht ausführen. Versuchen Sie es gleich noch einmal.
+del_kept_until	Sie haben am {deleted} ein Konto gelöscht. Die Cloud-Daten seiner Läden werden bis {until} aufbewahrt.
+del_kept_paid_only	Sie haben am {deleted} ein Konto gelöscht. Seine Cloud-Daten sind weg, aber es ist noch bezahlte Cloud-Zeit übrig.
+del_shop_unnamed	Laden
+del_shop_paid	{name}: bezahlt bis {date}
+del_restore	Meinen Laden wiederherstellen
+del_restored	Wiederhergestellt. Ihr Laden ist wieder auf diesem Konto. Öffnen Sie die App auf dem Gerät des Ladens und melden Sie sich mit diesem Konto an, um ihn zu synchronisieren.
+del_restored_paid	Wiederhergestellt. Die bezahlte Cloud-Zeit ist wieder auf diesem Konto. Öffnen Sie die App auf dem Gerät des Ladens und melden Sie sich mit diesem Konto an: Der Laden füllt die Cloud wieder.
+del_purge_confirm	Erneut tippen, um endgültig zu löschen
+del_purged	Gelöscht. Nur Zahlungsbelege und eventuell verbleibende bezahlte Zeit werden aufbewahrt.
+del_shops_intro	Läden auf diesem Konto:
+del_keep_until_paid	Bis mein bezahltes Jahr endet ({date})
+del_keep_days	{n} Tage
+del_keep_note	Gesperrt aufbewahrt bis {date}, danach endgültig gelöscht. Um sie zurückzuholen, legen Sie ein Konto mit derselben E-Mail an und bestätigen es, oder nutzen Sie den Wiederherstellungscode.
+del_button_keep	Mein Konto löschen, Daten behalten
+del_err_type_delete	Geben Sie DELETE (in Großbuchstaben) ein, um zu bestätigen.
+del_done_kept	Die Cloud-Daten Ihrer Läden werden gesperrt bis {date} aufbewahrt. Danach werden sie endgültig gelöscht.
+del_done_now	Die Cloud-Daten Ihrer Läden sind gelöscht.
+del_done_paid	Bezahlte Cloud-Zeit läuft bis {date}. Bis dahin können Sie sie für denselben Laden zurückholen.
+del_done_device	Der Laden auf Ihren eigenen Geräten bleibt unberührt.
+del_signin_removed	Ihr Konto und seine Anmeldung sind gelöscht.
+del_signin_left	Ihr Konto ist geschlossen, aber seine Anmeldung konnte nicht entfernt werden. Melden Sie sich auf dieser Seite erneut an und tippen Sie auf „Löschen abschließen“.
+del_sign_in_now	Melden Sie sich jetzt erneut an, um mit dem Löschen fortzufahren.
+onsite_err_not_onsite	Dieser Partner übernimmt keine Einsätze vor Ort. Bitte prüfen Sie die Partner-ID mit ihm.
+onsite_err_too_many	Sie haben bereits 5 offene Anfragen. Schließen Sie zuerst eine ab oder stornieren Sie sie.
+onsite_err_state	Dieser Schritt ist nicht mehr möglich. Die Seite zeigt jetzt den aktuellen Stand des Auftrags.
+onsite_err_fields	Bitte füllen Sie alle Felder aus.
+onsite_err_amount	Der Zahlungsdienst kann diesen Betrag nicht annehmen. Wir wurden informiert und melden uns wegen des Angebots bei Ihnen.
+onsite_err_pay_off	Zahlungen für Hilfe vor Ort sind noch nicht möglich. Bitte versuchen Sie es später erneut.
+onsite_err_generic	Das hat nicht geklappt. Bitte versuchen Sie es in ein paar Minuten erneut.
+onsite_no_shop_yet	Noch kein Geschäft oder nicht in dieser Liste
+onsite_sent	Anfrage gesendet. Der Partner erhält eine E-Mail und schickt Ihnen hier ein Angebot.
+onsite_st_requested	Wir warten auf das Angebot von {agent}.
+onsite_st_quoted	{agent} hat ein Angebot gesendet. Gotigin prüft es.
+onsite_st_approved	Ihr Angebot ist bereit. Bezahlen Sie Gotigin, um den Auftrag zu bestätigen.
+onsite_st_paid	Bezahlt. {agent} kommt vorbei und erledigt die Arbeit.
+onsite_st_done	{agent} meldet die Arbeit als erledigt. Läuft Ihr Geschäft? Wenn Sie bis {date} nicht antworten, gehen wir davon aus, dass es läuft.
+onsite_st_running	Ihr Geschäft läuft. Unterstützung durch {agent} bis {date}.
+onsite_st_complaint	Wir haben Ihre Beschwerde erhalten. Noch offene Zahlungen an den Partner sind gestoppt, und wir melden uns bei Ihnen.
+onsite_st_refunded	Abgeschlossen mit einer Erstattung von {amount} netto (die Steuer darauf wird ebenfalls erstattet).
+onsite_st_closed	Abgeschlossen.
+onsite_st_cancelled	Storniert.
+onsite_st_declined	{agent} konnte diesen Auftrag nicht übernehmen. Es wurde nichts bezahlt.
+onsite_job_ref	Auftrag {ref}
+onsite_note	Hinweis: {note}
+onsite_pay	{amount} + Steuer bezahlen
+onsite_running	Mein Geschäft läuft
+onsite_requote	Neues Angebot anfordern
+onsite_cancel	Anfrage stornieren
+onsite_complain	Ich bin nicht zufrieden
+onsite_pay_rule4	Sie bezahlen Gotigin, nicht den Partner. Wenn Sie nicht zufrieden sind, erhalten Sie den Teil zurück, der noch nicht an den Partner gezahlt wurde. Kommt der Partner gar nicht, schicken wir einen anderen Partner oder erstatten alles.
+pay_gst_hint_onsite	Kaufen Sie für ein GST-registriertes Unternehmen? Wählen Sie im Zahlungsfenster, eine Steuernummer hinzuzufügen, und geben Sie Ihre GSTIN ein.
+onsite_q_work	Arbeit
+onsite_q_travel	Anfahrt
+onsite_q_other	Sonstige Kosten
+onsite_q_total	Gesamt netto
+onsite_q_support	Inklusive {days} Tage Unterstützung, nachdem Ihr Geschäft läuft.
+onsite_complain_what	Was ist schiefgelaufen?
+onsite_complain_rule2	Noch offene Zahlungen an den Partner werden sofort gestoppt, und wir prüfen den Fall. Wenn wir erstatten, erhalten Sie den Teil zurück, der noch nicht an den Partner gezahlt wurde: derzeit {amount} netto. Ist der Partner nie gekommen, schicken wir einen anderen Partner oder erstatten alles.
+onsite_complain_send	Beschwerde senden
+onsite_complain_done	Beschwerde gesendet. Wir melden uns bei Ihnen.
+onsite_paid	Zahlung erhalten. Der Partner wurde informiert und kann loslegen.
+onsite_paying	Zahlung erhalten. Wird bestätigt…
+onsite_pay_failed	Die Zahlung ist nicht durchgegangen, es wurde kein Geld abgebucht. Sie können es mit einer anderen Karte oder Zahlungsart erneut versuchen.
+agent_err_link	Dieser Link öffnet keinen Auftrag. Möglicherweise wurde er durch einen neueren ersetzt: Verwenden Sie den Link aus der neuesten E-Mail von Gotigin.
+agent_err_quote2	Prüfen Sie die Beträge: Keiner darf unter 0 liegen, die Summe muss über 0 liegen und die Unterstützung höchstens 45 Tage.
+agent_err_over_max	Die Summe liegt über {max}. Vereinbaren Sie mit dem Kunden einen niedrigeren Preis oder bitten Sie Gotigin, für diesen Auftrag mehr zuzulassen.
+agent_st_requested	Sprechen Sie mit dem Kunden, vereinbaren Sie den Preis und senden Sie Ihr Angebot.
+agent_st_quoted	Angebot gesendet. Gotigin prüft es; bis dahin können Sie es noch ändern.
+agent_st_approved	Gotigin hat Ihr Angebot genehmigt. Warten Sie mit dem Beginn, bis der Kunde bezahlt hat.
+agent_st_paid	Der Kunde hat Gotigin bezahlt. Sie können mit der Arbeit beginnen.
+agent_st_done	Arbeit als erledigt markiert. Wir warten, bis der Kunde bestätigt, dass das Geschäft läuft.
+agent_st_running	Das Geschäft läuft. Die Unterstützung läuft bis zum Ende der Unterstützungstage.
+agent_st_complaint	Der Kunde hat sich beschwert. Ihre noch offenen Zahlungen sind zurückgehalten, während Gotigin den Fall prüft.
+agent_st_refunded	Abgeschlossen mit einer Erstattung an den Kunden.
+agent_st_closed	Abgeschlossen: Alle Teile sind bezahlt.
+agent_st_cancelled	Der Kunde hat diese Anfrage storniert.
+agent_st_declined	Sie haben diesen Auftrag abgelehnt.
+agent_preview	Gesamt {total} netto. Gotigin behält {share}% ({gotigin}). Sie erhalten {agent} in Teilzahlungen.
+agent_part_1	wenn der Kunde bezahlt hat
+agent_part_2	wenn das Geschäft läuft
+agent_part_after	{days} Tage nachdem das Geschäft läuft, ohne offene Beschwerde
+agent_part_paid_days	{days} Tage nachdem der Kunde bezahlt hat
+agent_ps_due	jetzt fällig
+agent_ps_waiting	noch nicht fällig
+agent_ps_due_on	fällig am {date}
+agent_ps_held	zurückgehalten (Beschwerde)
+agent_ps_paid	bezahlt
+agent_ps_refunded	an den Kunden erstattet
+agent_ps_reclaim	an Gotigin zurückzuzahlen
+agent_ps_recovered	zurückgezahlt
+agent_part_line	{percent} % · {amount} · {when}
+agent_pay_total	Gesamt {total} netto. Gotigin behält {share}%. Sie erhalten {agent}.
+agent_quote_sent	Angebot an Gotigin gesendet.
+agent_done_sent	Vielen Dank. Der Kunde wurde um Bestätigung gebeten.
+onsite_heading	Hilfe vor Ort durch einen Partner
+onsite_hint	Ein Partner kann in Ihr Geschäft kommen, alles einrichten, Ihre Speisekarte und Vorlagen einpflegen und Ihnen danach weiterhelfen. Den Preis vereinbaren Sie mit dem Partner. Sie bezahlen Gotigin, nie den Partner, und Gotigin zahlt den Partner in Teilen: Wenn Sie nicht zufrieden sind, erhalten Sie den Teil zurück, der noch nicht an den Partner gezahlt wurde.
+onsite_ask	Einen Partner um Hilfe bitten
+onsite_your_name	Ihr Name
+onsite_phone	Telefonnummer für den Partner
+onsite_place	Adresse des Geschäfts
+onsite_shop	Welches Geschäft
+onsite_needs	Wobei brauchen Sie Hilfe?
+onsite_share_hint	Nur der genannte Partner und Gotigin sehen diese Angaben.
+onsite_send	Anfrage senden
+agent_page_title	Einsatz vor Ort — Khaynjo
+agent_heading	Ihr Einsatz vor Ort
+agent_lede	Diese private Seite ist für den im Auftrag genannten Partner. Geben Sie den Link nicht weiter.
+agent_loading	Auftrag wird geöffnet…
+agent_customer	Kunde
+agent_quote_heading	Ihr Angebot
+agent_quote_hint	Tragen Sie den mit dem Kunden vereinbarten Nettopreis ein. Paddle schlägt die Steuer bei der Zahlung auf. Gotigin prüft das Angebot, bevor der Kunde es sieht.
+agent_quote_max	Die Summe darf netto höchstens {max} betragen, Fahrtkosten inbegriffen.
+agent_work_rupees	Arbeit (₹)
+agent_travel_rupees	Anfahrt (₹)
+agent_other_rupees	Sonstige Kosten (₹)
+agent_support_days	Enthaltene Unterstützungstage
+agent_note	Hinweis für den Kunden und Gotigin (optional)
+agent_send_quote	Angebot senden
+agent_decline	Ich kann diesen Auftrag nicht übernehmen
+agent_pay_heading	Was Sie erhalten
+agent_done_heading	Nach dem Besuch
+agent_done_hint	Wenn die Arbeit erledigt ist, klicken Sie auf „Arbeit erledigt“. Der Kunde wird gebeten zu bestätigen, dass das Geschäft läuft.
+agent_done	Arbeit erledigt

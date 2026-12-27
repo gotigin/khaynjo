@@ -191,6 +191,18 @@ settings_sec_bill	Fiş ve KOT biçimi
 settings_sec_selling	Şemalar ve satışlar
 bill_kot_tab_bill	Hesap
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	WhatsApp'ta A4 sayfalarda PDF olarak gönderilir; uzun hesap sonraki sayfalarda devam eder. Burada değiştirene kadar hesapla aynı kalır.
+wa_format_reset_done	WhatsApp hesabı yine hesapla aynı
+bill_kot_tab_sms	SMS
+sms_bill_default	{shop} ziyaretiniz için teşekkürler. Hesap {bill_no}, toplam {total}, {date}.
+sms_format_note	Mağazanın SMS telefonundan müşterinin numarasına kısa mesaj olarak gönderilir. Kendi metninizi yazın veya bunu bırakın; eklemek için bir alana dokunun.
+sms_format_ph	Hesap SMS metniniz
+sms_count_line	Her hesap {n} SMS kullanır: {used} karakter, bir SMS {per} alır.
+sms_no_gateway	Henüz eşlenmiş SMS telefonu yok. Ayarlar → SMS bölümünden eşleyin; sonra kasa SMS'i işaretleyebilir.
+sms_format_reset_done	Hesap SMS'i yine hazır metni kullanıyor
+sms_send_bill	SMS gönder
+sms_bill_waits	hesap SMS'i bekliyor: SMS telefonu yanıt vermiyor
 settings_sec_alerts	Uyarılar
 alerts_help	Durum mesajlarının sizin için ekranda kalma süresi (bu giriş).
 snack_secs_ph	Saniye (3–60, varsayılan 10)
@@ -336,6 +348,7 @@ device_use_q	Bu cihaz nasıl kullanılacak?
 choose_server	Sunucu seç
 choose_server_hint	Bu cihazda zaten sunucular var. Birini açın veya başka bir işletme için yeni sunucu oluşturun.
 create_new_server	Yeni sunucu oluştur
+shop_open_elsewhere	Bu dükkan bu bilgisayarda başka bir Khaynjo penceresinde zaten açık. O pencereyi kullanın ya da kapatıp yeniden deneyin.
 open_server	Aç
 new_server_name_ph	Yeni sunucu adı (isteğe bağlı)
 server_remove_pin_ph	Kaldırmak için Sahip PIN
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Yeni taraf türü (tedarikçi)
 next_order	Sonraki sipariş (masayı temizle)
 nav_drafts	Taslaklar
 park_draft	Taslağa al
-drafts_help	Tezgahta yarıda bırakıp beklettiğiniz siparişler — «Ödeme al» yapılana kadar defterlere girmez. Bir karta dokunursanız «Sipariş» ekranında kaldığı yerden devam eder; «Taslağı sil» taslağı siler. «Gün kapanışı» bunları temizlemez.
+drafts_help	Tezgahta yarıda bırakıp beklettiğiniz siparişler — «Ödeme al» yapılana kadar defterlere girmez. «Sipariş» ekranında («Tezgah», «Paket» veya «Teslimat») «Taslağa al» açık sepeti buraya koyar; «Hesabı böl» de öyle. Bir karta dokunursanız «Sipariş» ekranında kaldığı yerden devam eder; «Taslağı sil» taslağı siler. «Gün kapanışı» bunları temizlemez.
 drafts_park_nothing	Bekletilecek bir şey yok — sepete ürün ekleyin
 drafts_park_counter_only	«Taslağa al» yalnızca tezgah siparişleri içindir — masa siparişinden çıkın veya «Salon» ekranını kullanın
 drafts_parked	«Taslaklar» bölümüne alındı — tezgah boş
@@ -520,7 +533,7 @@ drafts_discard	Taslağı sil
 drafts_discarded	Taslak silindi
 drafts_gone	O taslak artık listede yok
 drafts_closed	O taslağın ödemesi zaten alındı veya taslak silindi
-drafts_empty	Henüz taslak yok. «Tezgah» ekranında yemek ekleyin ve «Taslağa al» düğmesine dokunun.
+drafts_empty	Henüz taslak yok.
 drafts_card_kind	Taslak
 drafts_card_no_lines	Kalem yok
 drafts_card_lines	kalem
@@ -599,11 +612,13 @@ floor_zoom_auto	Otomatik
 backup_auto	Her gün otomatik yedek · son {when} · son 14 gün {dir} içinde tutulur.
 backup_auto_none	Her gün otomatik yedek — ilki birazdan alınır.
 backup_copy_to	Kopyalar {dir} konumuna da gider.
+backup_store_note	Bu Microsoft Store uygulamasıdır: kaldırırsanız bu dükkan ve yedekleri bu bilgisayardan silinir. Başka bir yerde kopya tutmak için Yedekleri bir klasöre de kopyala… seçeneğini kullanın.
 backup_copy_btn	Yedekleri bir klasöre de kopyala…
 autostart_off	Bu bilgisayarla birlikte başlat
 autostart_on	Bu bilgisayarla başlıyor ✓ — durdurmak için dokunun
 autostart_done_on	Uygulama artık bilgisayar açılınca başlar — elektrik kesintisinden sonra sunucu geri gelir.
 autostart_done_off	Bilgisayar açılışta artık uygulamayı başlatmaz.
+autostart_off_in_windows	Windows bunu kapattı. Başlangıç uygulamalarında Khaynjo'yu açın.
 device_forgotten	Dükkan bu cihazı unuttu — dükkanın güncel koduyla yeniden eşleştirin. Bekleyen siparişler korunur.
 lan_offline	Çevrimdışı
 forget_device	Unut
@@ -791,12 +806,19 @@ cloud_sending_code	Kod gönderiliyor…
 cloud_code_sent	Kod {phone} numarasına gönderildi. Aşağıya girin.
 cloud_continue_with	{provider} ile devam et
 cloud_finish_in_browser	{provider} ile oturum açmayı tarayıcınızda tamamlayın…
+cloud_browser_wait_left	Bekleme {time} içinde sona erecek.
+cloud_open_page_again	Sayfayı yeniden aç
 cloud_shop	Bulut mağazası
+cloud_shop_on_web	Khaynjo Cloud'u khaynjo.com üzerinden satın alın veya yenileyin
 cloud_sign_out	Çıkış yap
 cloud_signed_out	Çıkış yapıldı. Bu mağaza artık bu cihazdan senkronize edilmiyor; buluttaki kopyası korunuyor.
 cloud_sign_out_shop_device	Dükkanın oturumunu dükkan cihazında kapatın
 cloud_sign_out_owner_only	Bu dükkanın Khaynjo bulutundaki oturumunu yalnızca Sahip kapatabilir
 cloud_sign_out_nothing	Bu dükkan Khaynjo bulutunda oturum açmamış
+cloud_delete_or_restore	Hesabı sil veya geri yükle
+cloud_delete_or_restore_help	khaynjo.com/account/delete adresini açar; burada Khaynjo hesabınızı ve bulut verilerini silebilir veya sildiğiniz bir hesabı geri alabilirsiniz. Bu cihazdaki dükkan kalır.
+cloud_delete_opening	Hesap sayfası tarayıcınızda açılıyor…
+cloud_restore_deleted_first	Bu dükkan, e-postanızla açılmış ve sizin sildiğiniz bir Khaynjo hesabındaydı; bulut verileri saklanıyor. Burada hiçbir şey değiştirilmedi. {user} ile kullanmak için {button} düğmesine basın, orada {user} ile oturum açın ve «Dükkanımı geri yükle»yi seçin. Sonra burada yeniden oturum açın.
 unmark	İşareti kaldır
 update_my_password	Parolamı güncelle
 update_my_pin	PIN'imi güncelle
@@ -1066,6 +1088,12 @@ servers_found_pick	Bağlanmak istediğiniz dükkâna dokunun.
 server_host_selected	{host} kullanılıyor — eşleştirme kodunu girin, sonra Şimdi eşleştir.
 print_bill	Hesabı yazdır
 table_actions	Masa işlemleri
+order_actions	Sipariş işlemleri
+fire_nothing_held	Bekletilen bir şey yok — önce bir yemekte «Beklet»e dokunun, sonra «Kursu gönder» onu gönderir
+hold_already_sent	Bu yemek zaten mutfakta — onun yerine iptal edin
+split_keep_one	Bu hesapta en az bir yemek bırakın
+split_counter_done	Ayrı hesap yapıldı — «Taslaklar» içinde; ödemesini almak için orada ona dokunun
+split_evenly_counter_done	{n} hesaba bölündü — diğerleri «Taslaklar» içinde
 move_merge_table	Masa taşı / birleştir
 move_help	Bu masanın siparişini boş masaya taşıyın ya da açık bir masayla birleştirin.
 move_target_ph	Masa adı (ör. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Bu mağazanın bulut planı yok, bu yüzden bulutta hi
 msg_cloud_restore_ended	Bu mağazanın bulut planı bitti, bu yüzden verileri artık indirilemez. Bulut mağazasında yenileyin ve tekrar deneyin.
 msg_cloud_restore_support_only	Bu mağazanın planı yalnızca destek içeriyor, bu yüzden bulutta hiçbir verisi tutulmuyor.
 msg_cloud_restore_failed	İndirme bitmeden durdu ({why}). Bu cihazda hiçbir şey tutulmadı ve mağazanın verileri bulutta güvende. Tekrar deneyin.
-msg_cloud_restore_done	Mağaza Khaynjo Cloud'dan geri geldi: {n} değişiklik indirildi. Açmak için bir Sahip PIN'i belirleyin.
+msg_cloud_restore_done	Mağaza Khaynjo Cloud'dan geri geldi: {n} değişiklik indirildi. Açmak için Sahip PIN'inizi girin veya yeni bir tane seçin.
 msg_cloud_restore_other_device	Bu mağaza hâlâ başka bir cihazda açık. O cihaz durana kadar bu cihaz yalnızca onun değişikliklerini alır.
 msg_cloud_restore_downloading	Mağaza Khaynjo Cloud'dan indiriliyor…
 msg_cloud_restore_has_books	Bu mağazanın burada zaten kendi defterleri var, bu yüzden içine başka bir mağaza geri yüklenemez.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Cihazlar ve veriler
 settings_grp_cloud	Mesajlar ve bulut
 settings_side_menu	Kenar çubuğu: hangi ekranlar görünür ve sıraları
 settings_side_menu_title	Kenar çubuğu
+act_setup_loaded	Kurulum dosyası yüklendi
+act_setup_undone	Kurulum içe aktarması geri alındı
+setup_files_title	Mağaza kurulum dosyası
+setup_files_help	Bir mağazanın kurulumunu, mağazada oturum açmadan cihazlar arasında taşıyın: menü, fiyatlar, fotoğraflar, masalar, personel (PIN'leri asla) ve ayarlar. Hesaplar veya ödemeler asla taşınmaz.
+setup_save_btn	Mağaza kurulumunu dosya olarak kaydet…
+setup_help_btn	Kurulum yardımı için kopya gönder…
+setup_load_btn	Kurulum dosyası yükle…
+setup_undo_btn	Son kurulum içe aktarmasını geri al
+setup_changes_btn	Değişikliklerimi dosya olarak kaydet…
+setup_open_copy	Kurulum kopyası aç…
+setup_copy_banner	Bu, {shop} mağazasının kurulum kopyası. Hesap almaz ve asla buluta gitmez. Değişiklikleri yapın, sonra bunları dosya olarak kaydedip mağazaya gönderin.
+setup_review_title	Dosyanın neyi değiştirdiğini kontrol edin
+setup_review_from	{who} tarafından, {when} hazırlandı. ✓ işaretli: {m} değişiklikten {n}.
+setup_review_before	Bu dosya daha önce burada yüklendi.
+setup_review_open_orders	Bazı siparişler açık: vergi oranları ancak bunlar kapatıldıktan sonra değişir.
+setup_review_tap	✓ olan satırlar uygulanır: ✓ eklemek veya kaldırmak için satıra dokunun. ? olan bir satır hangisinin kastedildiğini sorar: seçmek için ona dokunun.
+setup_yes_off	⚠ işaretli değişiklikleri (para, vergiler, yetkiler) onaylamak için buraya dokunun
+setup_yes_on	✓ ⚠ işaretli değişiklikleri (para, vergiler, yetkiler) onayladınız
+setup_apply	İşaretli değişiklikleri uygula ({n})
+setup_line_add	ekle
+setup_line_remove	kaldır
+setup_line_new	yeni olarak ekle
+setup_line_same	“{name}” ile aynı
+setup_line_conflict	burada da değişti: ✓ işaretlemezseniz sizinki kalır
+setup_val_changed	değişti
+setup_val_photo	yeni fotoğraf
+setup_val_empty	boş
+setup_val_on	açık
+setup_val_off	kapalı
+setup_applied	Kurulum yüklendi ({n} değişiklik). Geri almak için: Ayarlar → Yedek → Son kurulum içe aktarmasını geri al.
+setup_saved	Kurulum dosyası kaydedildi.
+setup_save_failed	Kurulum dosyası kaydedilemedi.
+setup_nothing	Bu dosyada bu mağazayı değiştiren bir şey yok.
+setup_undone	Kurulum içe aktarması geri alındı: {n} geri kondu, {k} o zamandan beri değiştiği için korundu.
+setup_first_summary	{who} tarafından hazırlanan “{shop}” kurulumu yüklensin mi? Bu yeni mağazada {n} değişiklik yapar: {what}. Personel PIN'lerini daha sonra sizden alır.
+setup_load_it	Yükle
+setup_copy_opened	{shop} kurulum kopyası açıldı. Bunun için bir PIN seçin, değişiklikleri yapın, sonra bunları Ayarlar → Yedek bölümünde dosya olarak kaydedin.
+setup_copy_name	{shop} (kurulum kopyası)
+setup_kind_unit	Birim
+setup_kind_conversion	Birim dönüşümü
+setup_kind_tax_rate	Vergi oranı
+setup_kind_station	Mutfak istasyonu
+setup_kind_category	Kategori
+setup_kind_area	Bölüm
+setup_kind_table	Masa
+setup_kind_offer	Kampanya
+setup_kind_dish	Yemek
+setup_kind_staff	Personel
+setup_kind_customer	Müşteri
+setup_kind_setting	Mağaza ayarı
+setup_field_name	ad
+setup_field_price	fiyat
+setup_field_photo	fotoğraf
+setup_field_category	kategori
+setup_field_station	mutfak istasyonu
+setup_field_tax	vergi
+setup_field_aliases	diğer adlar
+setup_field_available	mevcut
+setup_field_role	rol
+setup_field_rights	yetkiler
+setup_field_phone	telefon
+setup_field_note	not
+setup_field_active	açık veya kapalı
+setup_field_recipe	tarif
+setup_field_stock	stok takibi
+setup_field_order	sıra
+setup_field_area	bölüm
+setup_field_rate	oran
+setup_field_details	ayrıntılar
+setup_set_bill	hesap düzeni
+setup_set_kot	mutfak fişleri
+setup_set_tax	vergi
+setup_set_pay	ödemeler
+setup_set_shop	mağaza adı ve logosu
+setup_set_screens	ekranlar ve kenar çubuğu
+setup_set_other	diğer ayarlar
+pin_hint_old_or_new	Sahip PIN'iniz buluttan geri geldi: girin veya yeni bir tane seçin
+msg_setup_photo_damaged	Kurulum dosyasındaki bir fotoğraf bozuk. Dosyayı yeniden isteyin.
+msg_setup_copy_no_tills	Kurulum kopyasında ek kasa olamaz.
+msg_setup_copy_no_cloud	Kurulum kopyası bu cihazda kalır ve asla buluta gitmez.
+msg_setup_open_orders	Önce açık siparişleri bitirin: siparişler açıkken vergi oranları değişemez.
+msg_xtill_load_setup_file	Kurulum dosyası yükle
+msg_setup_not_copy	Değişikliklerini dosya olarak yalnızca bir kurulum kopyası kaydedebilir.
+msg_xtill_save_setup_file	Kurulum dosyası kaydet
+msg_setup_needs_yes	Bazı değişiklikler önce ayrıca onayınızı gerektiriyor.
+msg_setup_wrong_shop	Bu değişiklikler başka bir mağaza için yapılmış.
+msg_setup_is_copy	Bu dosya, kurulum yardımı için bir mağaza kopyası. Yardımcının cihazında kurulum kopyası olarak açın.
+msg_setup_undone_already	Bu içe aktarma zaten geri alındı.
+msg_setup_copy_no_bills	Bu bir kurulum kopyası: hesap alamaz. Değişikliklerinizi dosya olarak kaydedip mağazaya gönderin.
+msg_setup_not_setup	Bu bir Khaynjo kurulum dosyası değil.
+msg_setup_unknown_kind	Bu kurulum dosyasında bu Khaynjo'nun tanımadığı bir şey var. Önce uygulamayı güncelleyin.
+msg_setup_damaged	Bu kurulum dosyası bozuk veya eksik. Yeniden isteyin.
+msg_setup_newer	Bu kurulum dosyası daha yeni bir Khaynjo ile hazırlanmış. Önce uygulamayı güncelleyin.
+msg_setup_not_fresh	Bu mağazada zaten hesaplar var, bu yüzden yeni mağaza olarak yüklenemez.
+msg_xtill_undo_setup_import	Kurulum içe aktarmasını geri al
+msg_setup_nothing_to_apply	Uygulanacak bir şey yok

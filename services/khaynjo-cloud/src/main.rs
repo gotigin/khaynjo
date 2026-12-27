@@ -2,6 +2,7 @@
 //! Own Postgres; clients never talk to the DB. Firebase Auth: `khaynjo-2b2a2`.
 //! Paddle ops: Chrome profile **MEARAJ (Gotigin)**.
 
+mod account_delete;
 mod agents;
 mod api;
 mod auth;
@@ -13,7 +14,10 @@ mod entitlement;
 mod house;
 mod mail;
 mod photos;
+mod pin_seal;
 mod pricing;
+mod onsite;
+mod renewal;
 mod routes;
 mod sync;
 mod usage;
@@ -48,6 +52,8 @@ pub struct AppState {
     pub house: house::HouseAccounts,
     /// Where shops' photos are kept (`PHOTO_BUCKET` or `PHOTO_DIR`).
     pub photos: photos::PhotoStore,
+    /// Onsite agent jobs: Gotigin's share, the agent's parts, support days.
+    pub onsite: onsite::Settings,
 }
 
 #[tokio::main]
@@ -85,6 +91,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             providers = ?billing_cfg.enabled_providers(),
             "billing enabled"
         );
+        match &billing_cfg.paddle_ips {
+            Some(ips) => tracing::info!(list = ips.url(), "Paddle webhooks taken only from Paddle's listed addresses"),
+            None => tracing::warn!("Paddle webhook sender check off (PADDLE_WEBHOOK_IP_CHECK=0): the signature alone decides"),
+        }
     } else {
         tracing::info!("billing disabled (set BILLING_ENABLED=1 for sandbox/live checkout)");
     }
@@ -112,12 +122,25 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     }
 
+    // Reminders are claimed as they go out, so the loop runs only when mail
+    // really goes: with mail off, a reminder would be marked sent unsent.
+    if mail.enabled {
+        tokio::spawn(renewal::run(pool.clone(), mail.clone()));
+        tracing::info!("renewal reminders on (30, 7 and 1 days before a paid year ends)");
+    }
+
     let ops_token = std::env::var("KHAYNJO_OPS_TOKEN")
         .ok()
         .map(|s| s.trim().to_string())
         .filter(|s| !s.is_empty());
     if ops_token.is_some() {
         tracing::info!("ops routes enabled (KHAYNJO_OPS_TOKEN set)");
+    }
+
+    if pin_seal::enabled() {
+        tracing::info!("staff PIN backup on (PIN_SEAL_KEY set)");
+    } else {
+        tracing::warn!("PIN_SEAL_KEY not set: staff PINs are not kept; a restored shop sets them again");
     }
 
     let connect = whatsapp::Connect::from_env();
@@ -148,14 +171,22 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         connect,
         house,
         photos,
+        onsite: onsite::Settings::from_env(),
     });
+
+    // Deleted accounts: kept data is purged on its day, and what is left
+    // for a paid year goes when the year ends.
+    tokio::spawn(account_delete::run(state.clone()));
+    // Onsite jobs: "running" after a silent customer, due parts to support.
+    tokio::spawn(onsite::run(state.clone()));
 
     let app = app(state).layer(cors);
 
     let addr: SocketAddr = format!("{host}:{port}").parse()?;
     tracing::info!(%addr, product = "khaynjo", "khaynjo-cloud listening");
     let listener = tokio::net::TcpListener::bind(addr).await?;
-    axum::serve(listener, app)
+    // The connection's own address, for the Paddle webhook's sender check.
+    axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>())
         .with_graceful_shutdown(shutdown_signal())
         .await?;
     Ok(())
@@ -166,11 +197,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 fn app(state: Arc<AppState>) -> Router {
     Router::new()
         .merge(routes::router())
+        .merge(account_delete::router())
         .merge(sync::router())
         .merge(photos::router())
         .merge(clear::router())
         .merge(view::router())
         .merge(whatsapp::router())
+        .merge(onsite::router())
         // Even "no such route" answers in the contract's refusal body.
         .fallback(api::no_such_route)
         .method_not_allowed_fallback(api::method_not_allowed)

@@ -77,18 +77,30 @@ fn parse_pay_methods_csv(csv: &str) -> Vec<String> {
 /// inside one already open on this connection — a device's LAN request
 /// runs whole as one — it is a savepoint, so the inner work still rolls
 /// back as a whole. Dropped without [`Tx::commit`] it rolls back.
+///
+/// A unit that opens the transaction first takes its turn at the books
+/// ([`crate::write_turns`]): writers from every connection in the app go in
+/// arrival order instead of racing in SQLite's busy wait.
 pub(crate) struct Tx<'a> {
     conn: &'a Connection,
     nested: bool,
     open: bool,
+    // Dropped after the commit or rollback in `Drop` — the next writer
+    // starts only once this one is out.
+    _turn: Option<crate::write_turns::Turn>,
 }
 
 impl<'a> Tx<'a> {
     fn begin(conn: &'a Connection) -> Result<Self, String> {
         let nested = !conn.is_autocommit();
+        let turn = if nested {
+            None
+        } else {
+            crate::write_turns::take(conn.path().unwrap_or_default(), crate::write_turns::MAX_TURN_WAIT)
+        };
         conn.execute_batch(if nested { "SAVEPOINT kumkaj_unit" } else { "BEGIN IMMEDIATE" })
             .map_err(|e| e.to_string())?;
-        Ok(Self { conn, nested, open: true })
+        Ok(Self { conn, nested, open: true, _turn: turn })
     }
 
     pub(crate) fn commit(mut self) -> rusqlite::Result<()> {
@@ -135,6 +147,8 @@ fn migrated_paths() -> &'static crate::locks::Mutex<std::collections::HashSet<Pa
 /// pre-migrate snapshot, and tests. Never reuse a number, never open a
 /// newer schema by "pinning down", never delete a client's books to
 /// "fix" an upgrade. See `apps/khaynjo/docs/DATA_COMPAT.md`.
+/// Why a message waiting in a restored backup was not sent.
+pub const RESTORED_NOT_SENT: &str = "Not sent: the books were restored from a backup";
 pub const SCHEMA_VERSION: i64 = 2;
 
 #[path = "store_running.rs"]
@@ -149,6 +163,8 @@ mod stock_sync;
 mod sync_money;
 #[path = "store_rows.rs"]
 mod rows;
+#[path = "store_setup.rs"]
+pub mod setup;
 pub use rows::{ROW_DEL, ROW_PUT};
 #[path = "store_photos.rs"]
 mod photos;
@@ -164,6 +180,8 @@ mod whatsapp;
 pub mod till_customer;
 #[path = "store_sms.rs"]
 mod sms;
+#[path = "store_sms_bill.rs"]
+pub mod sms_bill;
 #[path = "store_counter_drafts.rs"]
 mod store_counter_drafts;
 pub use recipes::{milli_as_typed, recipe_as_typed, LowStock, RecipeLine, DEFAULT_REORDER_AT};
@@ -173,6 +191,7 @@ pub use ops::{
     StockTransferFile, WaiterCall, WaitlistEntry,
 };
 use running::natural_key;
+pub use running::CounterSeat;
 
 /// Loyalty / wallet / voucher debit applied in the same unit of work as the
 /// sale write (see [`Store::write_sale`]). Empty = no redeem.
@@ -347,6 +366,14 @@ pub const SHOP_PREF_KEYS: &[&str] = &[
     // Customers who said no to WhatsApp bills (ids, comma-separated), so a
     // counter device does not offer them the Yes/No either.
     "whatsapp_no_parties",
+    // The shop's WhatsApp bill format, so a counter device's Settings
+    // shows it (the shop device draws and sends the bill).
+    "whatsapp_slip_format",
+    // A gateway phone is paired with the shop device, so a counter device
+    // offers the SMS tick; the shop device queues the SMS.
+    "sms_bills",
+    // The shop's bill SMS text, for a counter device's Settings.
+    "sms_bill_text",
 ];
 
 impl Store {
@@ -1552,6 +1579,14 @@ impl Store {
         Ok(())
     }
 
+    /// A restore brought the Owner's PIN back from the cloud, and the Owner
+    /// has not opened the shop yet: the old PIN works, or a new one may be
+    /// chosen ([`Self::complete_owner_setup`] takes either).
+    pub fn owner_pin_came_back(&self) -> bool {
+        !self.owner_setup_complete().unwrap_or(true)
+            && self.meta_get(rows::META_OWNER_PIN_BACK).ok().flatten().is_some_and(|v| v == "1")
+    }
+
     pub fn owner_setup_complete(&self) -> Result<bool, String> {
         Ok(self
             .meta_get("owner_setup_complete")?
@@ -1632,6 +1667,7 @@ impl Store {
             )
             .map_err(|e| e.to_string())?;
         self.meta_set("owner_setup_complete", "1")?;
+        self.meta_set(rows::META_OWNER_PIN_BACK, "")?;
         self.meta_set("onboarding_complete", "0")?;
         self.meta_set("pin_reset_required", "0")?;
         self.ensure_server_pairing_code()?;
@@ -2905,6 +2941,7 @@ impl Store {
         out.insert("kot_auto_print".into(), flag(self.kot_auto_print()));
         out.insert("pay_methods".into(), Some(self.pay_methods_csv()?));
         out.insert("whatsapp_bills".into(), flag(self.whatsapp_cache().connected));
+        out.insert("sms_bills".into(), flag(crate::sms_gateway::load_pair(&self.path).is_some()));
         out.insert("whatsapp_no_parties".into(), Some(self.whatsapp_no_parties()?.join(",")));
         Ok(out)
     }
@@ -6430,6 +6467,9 @@ impl Store {
         if !actor.is_owner() {
             return Err("Only the Owner can change extra tills".into());
         }
+        if allowed && self.is_setup_copy() {
+            return Err(setup::MSG_COPY_NO_TILLS.into());
+        }
         self.meta_set("extra_tills_allowed", if allowed { "1" } else { "0" })
     }
 
@@ -9234,6 +9274,9 @@ impl Store {
             parts,
             redeem,
         } = sale;
+        if self.is_setup_copy() {
+            return Err(setup::MSG_COPY_NO_BILLS.into());
+        }
         if !self.can_finalize_on_device()? {
             return Err("Client is not paired to a Server — connect first".into());
         }
@@ -10922,6 +10965,21 @@ impl Store {
         Ok(())
     }
 
+    /// The reply already saved for this request, now with what did not
+    /// print. Written once the order is in and the paper tried, so it is a
+    /// second write for the request: its own short unit, and not flushed to
+    /// disk on its own (the next write's flush carries it). A power cut in
+    /// that moment loses only the note about the paper, never the order or
+    /// its reply record.
+    pub fn add_paper_to_lan_reply(&self, request_id: &str, device_id: &str, status: u16, body: &str) -> Result<(), String> {
+        self.conn
+            .execute_batch("PRAGMA synchronous = NORMAL")
+            .map_err(|e| e.to_string())?;
+        let saved = self.in_transaction(|| self.save_lan_reply(request_id, device_id, status, body));
+        let restored = self.conn.execute_batch("PRAGMA synchronous = FULL").map_err(|e| e.to_string());
+        saved.and(restored)
+    }
+
     // ------------------------------------------------------------- LAN: phone
 
     /// Keep a write for the Server; it goes in `seq` order.
@@ -12196,7 +12254,8 @@ impl Store {
         let n = self
             .conn
             .execute(
-                "UPDATE staff SET active = 0 WHERE id = ?1 AND role != 'owner'",
+                // A removed person's PIN goes with them, here and in the cloud.
+                "UPDATE staff SET active = 0, pin_hash = '' WHERE id = ?1 AND role != 'owner'",
                 params![staff_id],
             )
             .map_err(|e| e.to_string())?;
@@ -14290,7 +14349,31 @@ impl Store {
         }
         // What the backup holds may be an older build's schema.
         migrated_paths().lock().unwrap().remove(dest);
-        Self::open_path(dest)
+        let store = Self::open_path(dest)?;
+        store.hold_messages_after_restore()?;
+        Ok(store)
+    }
+
+    /// Restored books never send what was waiting in the backup. The device
+    /// that made it kept running and most likely sent those messages, and
+    /// nothing here can tell which: a customer must never get the same bill
+    /// twice. Waiting SMS and messages are marked not sent, with the reason,
+    /// and bills due on WhatsApp are dropped.
+    /// Returns how many were held.
+    pub fn hold_messages_after_restore(&self) -> Result<usize, String> {
+        let held = self
+            .conn
+            .execute(
+                "UPDATE notify_outbox SET status = 'failed', last_error = ?1
+                 WHERE lower(status) IN ('', 'queued', 'submitting', 'pending', 'uploading')",
+                params![RESTORED_NOT_SENT],
+            )
+            .map_err(|e| e.to_string())?;
+        let due = self
+            .conn
+            .execute("DELETE FROM meta WHERE key LIKE 'wa_bill_due:%'", [])
+            .map_err(|e| e.to_string())?;
+        Ok(held + due)
     }
 
     /// Open the DB under Makepad's app data directory (`Cx::get_data_dir`,
@@ -15132,7 +15215,11 @@ pub fn free_space_bytes(path: &Path) -> Option<u64> {
         if unsafe { libc::statvfs(c_path.as_ptr(), &mut stat) } != 0 {
             return None;
         }
-        Some(stat.f_bavail.saturating_mul(stat.f_frsize))
+        // Both fields are 32-bit on 32-bit Android (armv7, x86): widen
+        // first, or the build fails there and a big disk overflows.
+        #[allow(clippy::useless_conversion)]
+        let (avail, frsize) = (u64::from(stat.f_bavail), u64::from(stat.f_frsize));
+        Some(avail.saturating_mul(frsize))
     }
     #[cfg(windows)]
     {
@@ -15455,6 +15542,58 @@ mod tests {
             0x9c, 0x63, 0x60, 0x60, 0x60, 0x00, 0x00, 0x00, 0x04, 0x00, 0x01, 0xf6, 0x17, 0x38,
             0x55, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82,
         ]
+    }
+
+    /// Ten tablets and the counter writing at once on a disk slow to flush
+    /// (each unit of work holds the books ~80 ms): every write gets in, in
+    /// turn — none is told "database is locked" after the busy wait, though
+    /// all of them together take longer than that wait.
+    #[test]
+    fn slow_writers_on_many_connections_all_get_their_turn() {
+        let home = crate::test_dirs::run_root().join(format!("kumkaj-turns-{}", new_id()));
+        fs::create_dir_all(&home).unwrap();
+        let path = home.join("books.sqlite3");
+        drop(Store::open_path(&path).unwrap());
+        const WRITERS: usize = 11;
+        const EACH: usize = 6;
+        let failures = std::thread::scope(|s| {
+            let handles: Vec<_> = (0..WRITERS)
+                .map(|w| {
+                    let path = &path;
+                    s.spawn(move || {
+                        let store = Store::open_path(path).unwrap();
+                        let mut failed = Vec::new();
+                        for i in 0..EACH {
+                            let done = store.in_transaction(|| {
+                                store
+                                    .conn
+                                    .execute(
+                                        "INSERT INTO meta(key, value) VALUES(?1, 'x')",
+                                        params![format!("turn-{w}-{i}")],
+                                    )
+                                    .map_err(|e| e.to_string())?;
+                                std::thread::sleep(std::time::Duration::from_millis(80));
+                                Ok(())
+                            });
+                            if let Err(e) = done {
+                                failed.push(format!("writer {w} unit {i}: {e}"));
+                            }
+                        }
+                        failed
+                    })
+                })
+                .collect();
+            handles.into_iter().flat_map(|h| h.join().unwrap()).collect::<Vec<_>>()
+        });
+        assert!(failures.is_empty(), "{failures:?}");
+        let store = Store::open_path(&path).unwrap();
+        let written: i64 = store
+            .conn
+            .query_row("SELECT COUNT(*) FROM meta WHERE key LIKE 'turn-%'", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(written as usize, WRITERS * EACH);
+        drop(store);
+        let _ = fs::remove_dir_all(home);
     }
 
     /// Every backup on the one device that holds the books is lost with
@@ -19280,6 +19419,36 @@ mod tests {
         }
         let _ = std::fs::remove_file(path.with_extension("sqlite3-wal"));
         let _ = std::fs::remove_file(path.with_extension("sqlite3-shm"));
+    }
+
+    /// The device that made a backup kept running and most likely sent what
+    /// was waiting in it: a restore never sends those again.
+    #[test]
+    fn a_restore_never_sends_what_was_waiting_in_the_backup() {
+        let path = temp_db();
+        let backup = path.with_extension("backup.sqlite3");
+        let fresh = path.with_extension("restored.sqlite3");
+        {
+            let store = Store::open_path(&path).unwrap();
+            let waiting = crate::notify::queue_sms_message("+919800000001", "Bill 1", "e_bill_sms");
+            store.queue_notify(&waiting).unwrap();
+            let mut sent = crate::notify::queue_sms_message("+919800000002", "Bill 2", "e_bill_sms");
+            sent.status = "submitted".into();
+            store.queue_notify(&sent).unwrap();
+            store.meta_set("wa_bill_due:sale-1", "2026-12-24T10:00:00+05:30").unwrap();
+            store.backup_to(&backup).unwrap();
+        }
+        let restored = Store::restore_from_to_path(&backup, &fresh).unwrap();
+        let rows = restored.list_notify_outbox(10).unwrap();
+        let by_to = |to: &str| rows.iter().find(|r| r.to_addr.ends_with(to)).unwrap().clone();
+        let held = by_to("01");
+        assert_eq!(held.status, "failed", "a waiting SMS is not sent again");
+        assert_eq!(held.last_error, RESTORED_NOT_SENT);
+        assert_eq!(by_to("02").status, "submitted", "sent history stays as it was");
+        assert_eq!(restored.take_due_whatsapp_bill().unwrap(), None, "no WhatsApp bill goes again");
+        for f in [&path, &backup, &fresh] {
+            let _ = std::fs::remove_file(f);
+        }
     }
 
     #[test]

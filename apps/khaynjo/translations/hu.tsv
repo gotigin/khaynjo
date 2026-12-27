@@ -191,6 +191,18 @@ settings_sec_bill	Számla és KOT formátum
 settings_sec_selling	Sémák és értékesítés
 bill_kot_tab_bill	Számla
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	WhatsAppon PDF-ként megy A4-es oldalakon; a hosszú számla további oldalakon folytatódik. Amíg itt meg nem változtatod, ugyanaz marad, mint a számla.
+wa_format_reset_done	A WhatsApp-számla újra ugyanaz, mint a számla
+bill_kot_tab_sms	SMS
+sms_bill_default	Köszönjük, hogy meglátogatta: {shop}. Számla {bill_no}, összesen {total}, {date}.
+sms_format_note	Szöveges üzenetként megy az üzlet SMS-telefonjáról a vendég számára. Írja meg a saját szövegét, vagy hagyja ezt; koppintson egy mezőre a hozzáadáshoz.
+sms_format_ph	A számla SMS szövege
+sms_count_line	Minden számla {n} SMS-t használ: {used} karakter, egy SMS-be {per} fér.
+sms_no_gateway	Még nincs párosított SMS-telefon. Párosítsa a Beállítások → SMS alatt; utána a pult bejelölheti az SMS-t.
+sms_format_reset_done	A számla SMS újra a kész szöveget használja
+sms_send_bill	SMS küldése
+sms_bill_waits	a számla SMS vár: az SMS-telefon nem válaszol
 settings_sec_alerts	Figyelmeztetések
 alerts_help	Mennyi ideig maradnak az állapotüzenetek a képernyőn az Ön számára (ez a bejelentkezés).
 snack_secs_ph	Másodpercek (3–60, alapértelmezett 10)
@@ -336,6 +348,7 @@ device_use_q	Hogyan fogják használni ezt a készüléket?
 choose_server	Válasszon egy szervert
 choose_server_hint	Nyisson meg egy meglévő szervert, vagy hozzon létre egyet egy másik vállalkozás számára.
 create_new_server	Új szerver létrehozása
+shop_open_elsewhere	Ez az üzlet már meg van nyitva egy másik Khaynjo ablakban ezen a számítógépen. Használja azt az ablakot, vagy zárja be, és próbálja újra.
 open_server	Nyissa meg
 new_server_name_ph	Új szervernév (nem kötelező)
 server_remove_pin_ph	Tulajdonos PIN a szerver eltávolításához
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Új fél típusa (Szállító)
 next_order	Következő rendelés (pult ürítése)
 nav_drafts	Piszkozatok
 park_draft	Félretétel piszkozatként
-drafts_help	A pultnál félbehagyott, félretett rendelések — a könyvelésbe csak ezután kerülnek: «Fogadja el a fizetést». Koppintson egy kártyára a folytatáshoz itt: «Éttermi rendelés»; a piszkozatot ez törli: «Piszkozat elvetése». Ezeket nem törli: «Nap vége».
+drafts_help	A pultnál félbehagyott, félretett rendelések — a könyvelésbe csak ezután kerülnek: «Fogadja el a fizetést». Itt: «Rendelés» («Pult», «Elvihető» vagy «Szállítás») ez ide teszi a nyitott kosarat: «Félretétel piszkozatként», és ez is: «Számla bontása». Koppintson egy kártyára a folytatáshoz itt: «Rendelés»; a piszkozatot ez törli: «Piszkozat elvetése». Ezeket nem törli: «Nap vége».
 drafts_park_nothing	Nincs mit félretenni — tegyen tételeket a kosárba
 drafts_park_counter_only	Csak pultos rendelésekhez való: «Félretétel piszkozatként» — lépjen ki az asztali rendelésből, vagy használja ezt: «Ebédlő»
 drafts_parked	Félretéve ide: «Piszkozatok» — a pult szabad
@@ -520,7 +533,7 @@ drafts_discard	Piszkozat elvetése
 drafts_discarded	Piszkozat elvetve
 drafts_gone	Ez a piszkozat már nincs a listán
 drafts_closed	Ezt a piszkozatot már kifizették vagy elvetették
-drafts_empty	Még nincs piszkozat. Itt: «Pult» adjon hozzá ételeket, majd koppintson erre: «Félretétel piszkozatként».
+drafts_empty	Még nincs piszkozat.
 drafts_card_kind	Piszkozat
 drafts_card_no_lines	Nincs tétel
 drafts_card_lines	tétel
@@ -599,11 +612,13 @@ floor_zoom_auto	Auto
 backup_auto	Automatikus biztonsági mentés minden nap · utolsó {when} · az utolsó 14 nap a {dir} mappában tárolódik.
 backup_auto_none	Automatikus biztonsági mentés minden nap – az első pillanatok alatt lefut.
 backup_copy_to	A másolatok a {dir} címre is mennek.
+backup_store_note	Ez a Microsoft Store-alkalmazás: eltávolításakor ez az üzlet és a biztonsági másolatai törlődnek erről a számítógépről. Ha máshol is szeretne másolatot tartani, használja a „Másoljon biztonsági másolatot egy mappába is…” lehetőséget.
 backup_copy_btn	Másoljon biztonsági másolatot egy mappába is…
 autostart_off	Kezdje ezzel a számítógéppel
 autostart_on	Ezzel a számítógéppel kezdődik ✓ – érintse meg a leállításhoz
 autostart_done_on	Ez a számítógép most megnyitja az alkalmazást, amikor elindul – az üzlet szervere áramszünet után újra működik.
 autostart_done_off	Ez a számítógép már nem nyitja meg az alkalmazást, amikor elindul.
+autostart_off_in_windows	A Windows ezt kikapcsolta. Kapcsolja be a Khaynjót az Indítási alkalmazásokban.
 device_forgotten	Az üzlet elfelejtette ezt az eszközt – párosítsa újra az üzlet aktuális kódjával. A rá váró rendeléseket megtartják.
 lan_offline	A bolt szervere nem elérhető
 forget_device	Felejtsd el
@@ -791,12 +806,19 @@ cloud_sending_code	Kód küldése…
 cloud_code_sent	Kód elküldve ide: {phone}. Írja be alább.
 cloud_continue_with	Folytatás ezzel: {provider}
 cloud_finish_in_browser	Fejezze be a bejelentkezést ({provider}) a böngészőben…
+cloud_browser_wait_left	A várakozás {time} múlva leáll.
+cloud_open_page_again	Oldal újbóli megnyitása
 cloud_shop	Felhőbolt
+cloud_shop_on_web	Khaynjo Cloud vásárlása vagy megújítása: khaynjo.com
 cloud_sign_out	Kijelentkezés
 cloud_signed_out	Kijelentkezve. Ez a bolt már nem szinkronizál erről az eszközről; a felhőben lévő másolata megmarad.
 cloud_sign_out_shop_device	Jelentkeztesse ki a boltot a bolt eszközén
 cloud_sign_out_owner_only	Csak a Tulajdonos jelentkeztetheti ki ezt a boltot a Khaynjo-felhőből
 cloud_sign_out_nothing	Ez a bolt nincs bejelentkezve a Khaynjo-felhőbe
+cloud_delete_or_restore	Fiók törlése vagy visszaállítása
+cloud_delete_or_restore_help	Megnyitja a khaynjo.com/account/delete oldalt, ahol törölheti Khaynjo-fiókját és annak felhőadatait, vagy visszaszerezhet egy törölt fiókot. Az ezen az eszközön lévő bolt megmarad.
+cloud_delete_opening	A fiók oldala megnyílik a böngészőben…
+cloud_restore_deleted_first	Ez a bolt egy olyan, az Ön e-mail-címéhez tartozó Khaynjo-fiókon volt, amelyet Ön törölt, és a felhőadatait megőriztük. Itt semmi sem változott. Ha a(z) {user} fiókkal szeretné használni, nyomja meg a(z) {button} gombot, ott jelentkezzen be ezzel: {user}, és válassza a Boltom visszaállítása lehetőséget. Ezután jelentkezzen be itt újra.
 unmark	Törölje a jelölést
 update_my_password	Frissítse a jelszavamat
 update_my_pin	Frissítse a bejelentkezésemet
@@ -1066,6 +1088,12 @@ servers_found_pick	Koppintson arra az üzletre, amelyhez csatlakozni szeretne.
 server_host_selected	A {host} használatával — írja be a párosítási kódot, majd a Párosítás most.
 print_bill	Számla nyomtatása
 table_actions	Az ebédlőasztal műveletei
+order_actions	A rendelés műveletei
+fire_nothing_held	Nincs semmi visszatartva — előbb koppintson egy ételnél erre: «Tartsa ki a konyhából», majd ez elküldi: «Tanfolyam küldése a konyhába»
+hold_already_sent	Ez az étel már a konyhán van — inkább mondja le
+split_keep_one	Hagyjon legalább egy ételt ezen a számlán
+split_counter_done	A külön számla elkészült — itt található: «Piszkozatok»; ott koppintson rá a fizetés fogadásához
+split_evenly_counter_done	{n} számlára bontva — a többi itt van: «Piszkozatok»
 move_merge_table	Az étkezőasztal áthelyezése/egyesítése
 move_help	Helyezze át ennek az asztalnak a rendelését egy üres asztalra, vagy egyesítse egy futó asztallal.
 move_target_ph	Az étkezőasztal neve (pl. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Ennek a boltnak nincs felhőcsomagja, így a felhőben
 msg_cloud_restore_ended	Ennek a boltnak a felhőcsomagja lejárt, így az adatai már nem tölthetők le. Hosszabbítsa meg a Felhőboltban, és próbálja újra.
 msg_cloud_restore_support_only	Ennek a boltnak a csomagja csak támogatást tartalmaz, így a felhőben nincsenek adatai.
 msg_cloud_restore_failed	A letöltés a vége előtt leállt ({why}). Ezen az eszközön semmi sem maradt, a bolt adatai biztonságban vannak a felhőben. Próbálja újra.
-msg_cloud_restore_done	A bolt visszatért a Khaynjo Cloudból: {n} módosítás letöltve. A megnyitáshoz állítson be tulajdonosi PIN-kódot.
+msg_cloud_restore_done	A bolt visszatért a Khaynjo Cloudból: {n} módosítás letöltve. A megnyitáshoz adja meg a tulajdonosi PIN-kódját, vagy válasszon újat.
 msg_cloud_restore_other_device	Ez a bolt még nyitva van egy másik eszközön. Amíg az az eszköz le nem áll, ez csak a módosításait kapja meg.
 msg_cloud_restore_downloading	A bolt letöltése a Khaynjo Cloudból…
 msg_cloud_restore_has_books	Ennek a boltnak már saját könyvei vannak itt, így más bolt nem állítható vissza bele.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Eszközök és adatok
 settings_grp_cloud	Üzenetek és felhő
 settings_side_menu	Oldalsáv: mely képernyők látszanak, és milyen sorrendben
 settings_side_menu_title	Oldalsáv
+act_setup_loaded	Beállítási fájl betöltve
+act_setup_undone	Beállítás-importálás visszavonva
+setup_files_title	Bolt beállítási fájlja
+setup_files_help	Egy bolt beállításainak átvitele eszközök között, a boltba való bejelentkezés nélkül: menü, árak, fotók, asztalok, személyzet (PIN-kódjaik soha) és beállítások. Számlák és fizetések soha.
+setup_save_btn	Bolt beállításainak mentése fájlba…
+setup_help_btn	Másolat küldése beállítási segítséghez…
+setup_load_btn	Beállítási fájl betöltése…
+setup_undo_btn	Utolsó beállítás-importálás visszavonása
+setup_changes_btn	Módosításaim mentése fájlba…
+setup_open_copy	Beállítási másolat megnyitása…
+setup_copy_banner	Ez {shop} beállítási másolata. Nem vesz fel számlát, és soha nem kerül a felhőbe. Végezze el a módosításokat, mentse őket fájlba, és küldje el a boltnak.
+setup_review_title	Nézze meg, mit módosít a fájl
+setup_review_from	Küldő: {who}, készült: {when}. ✓ jelölve: {n} / {m} módosítás.
+setup_review_before	Ezt a fájlt már betöltötték itt korábban.
+setup_review_open_orders	Vannak nyitott rendelések: az adókulcsok csak lezárásuk után változnak.
+setup_review_tap	A ✓ jelű sorok lesznek alkalmazva: koppintson egy sorra a ✓ hozzáadásához vagy eltávolításához. A ? jelű sor megkérdezi, melyikre gondol: koppintson rá a választáshoz.
+setup_yes_off	Koppintson ide, hogy elfogadja a ⚠ jelű módosításokat (pénz, adók, jogok)
+setup_yes_on	✓ Elfogadja a ⚠ jelű módosításokat (pénz, adók, jogok)
+setup_apply	Jelölt módosítások alkalmazása ({n})
+setup_line_add	hozzáadás
+setup_line_remove	eltávolítás
+setup_line_new	hozzáadás újként
+setup_line_same	ugyanaz, mint „{name}”
+setup_line_conflict	itt is módosult: az Öné marad, hacsak nem jelöli ✓-vel
+setup_val_changed	módosult
+setup_val_photo	új fotó
+setup_val_empty	üres
+setup_val_on	be
+setup_val_off	ki
+setup_applied	Beállítás betöltve ({n} módosítás). Visszavonás: Beállítások → Biztonsági mentés → Utolsó beállítás-importálás visszavonása.
+setup_saved	Beállítási fájl mentve.
+setup_save_failed	Nem sikerült menteni a beállítási fájlt.
+setup_nothing	A fájlban semmi sem módosítja ezt a boltot.
+setup_undone	Beállítás-importálás visszavonva: {n} visszaállítva, {k} megtartva, mert azóta módosultak.
+setup_first_summary	Betölti „{shop}” beállításait, amelyeket {who} készített? {n} módosítást végez ebben az új boltban: {what}. A személyzet később Öntől kapja meg a PIN-kódját.
+setup_load_it	Betöltés
+setup_copy_opened	{shop} beállítási másolata megnyitva. Válasszon hozzá PIN-kódot, végezze el a módosításokat, majd mentse őket fájlba itt: Beállítások → Biztonsági mentés.
+setup_copy_name	{shop} (beállítási másolat)
+setup_kind_unit	Mértékegység
+setup_kind_conversion	Mértékegység-átváltás
+setup_kind_tax_rate	Adókulcs
+setup_kind_station	Konyhai állomás
+setup_kind_category	Kategória
+setup_kind_area	Terület
+setup_kind_table	Asztal
+setup_kind_offer	Ajánlat
+setup_kind_dish	Étel
+setup_kind_staff	Személyzet
+setup_kind_customer	Vendég
+setup_kind_setting	Bolt beállítása
+setup_field_name	név
+setup_field_price	ár
+setup_field_photo	fotó
+setup_field_category	kategória
+setup_field_station	konyhai állomás
+setup_field_tax	adó
+setup_field_aliases	más nevek
+setup_field_available	elérhető
+setup_field_role	szerep
+setup_field_rights	jogok
+setup_field_phone	telefon
+setup_field_note	megjegyzés
+setup_field_active	be vagy ki
+setup_field_recipe	recept
+setup_field_stock	készletkövetés
+setup_field_order	sorrend
+setup_field_area	terület
+setup_field_rate	kulcs
+setup_field_details	részletek
+setup_set_bill	számlaformátum
+setup_set_kot	konyhai jegyek
+setup_set_tax	adó
+setup_set_pay	fizetések
+setup_set_shop	bolt neve és logója
+setup_set_screens	képernyők és oldalsáv
+setup_set_other	egyéb beállítások
+pin_hint_old_or_new	A tulajdonosi PIN-kódja visszajött a felhőből: adja meg, vagy válasszon újat
+msg_setup_photo_damaged	A beállítási fájl egyik fotója sérült. Kérje el újra a fájlt.
+msg_setup_copy_no_tills	A beállítási másolatnak nem lehetnek további kasszái.
+msg_setup_copy_no_cloud	A beállítási másolat ezen az eszközön marad, és soha nem kerül a felhőbe.
+msg_setup_open_orders	Előbb zárja le a nyitott rendeléseket: az adókulcsok nem változhatnak, amíg rendelések nyitva vannak.
+msg_xtill_load_setup_file	Beállítási fájl betöltése
+msg_setup_not_copy	Csak beállítási másolat mentheti fájlba a módosításait.
+msg_xtill_save_setup_file	Beállítási fájl mentése
+msg_setup_needs_yes	Néhány módosításhoz előbb külön igen kell Öntől.
+msg_setup_wrong_shop	Ezek a módosítások egy másik bolthoz készültek.
+msg_setup_is_copy	Ez a fájl egy bolt másolata beállítási segítséghez. Nyissa meg beállítási másolatként a segítő eszközén.
+msg_setup_undone_already	Ezt az importálást már visszavonták.
+msg_setup_copy_no_bills	Ez egy beállítási másolat: nem vehet fel számlát. Mentse a módosításait fájlba, és küldje el a boltnak.
+msg_setup_not_setup	Ez nem Khaynjo beállítási fájl.
+msg_setup_unknown_kind	Ez a beállítási fájl olyasmit tartalmaz, amit ez a Khaynjo nem ismer. Előbb frissítse az alkalmazást.
+msg_setup_damaged	Ez a beállítási fájl sérült vagy hiányos. Kérje el újra.
+msg_setup_newer	Ezt a beállítási fájlt egy újabb Khaynjo készítette. Előbb frissítse az alkalmazást.
+msg_setup_not_fresh	Ebben a boltban már vannak számlák, ezért nem tölthető be új boltként.
+msg_xtill_undo_setup_import	Beállítás-importálás visszavonása
+msg_setup_nothing_to_apply	Nincs mit alkalmazni

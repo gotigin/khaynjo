@@ -93,6 +93,21 @@ async function waitIn(page, fn, tries = 50) {
   return false;
 }
 
+/** The delete card is painted: shop list and keep-days are filled, and a
+ * fresh sign-in shows the form. `#form-delete` is in the page from the
+ * start, so waiting on that alone reads the card too early. */
+async function waitDeleteForm(page) {
+  return waitIn(
+    page,
+    () =>
+      document.getElementById("card-delete")?.hidden === false &&
+      document.getElementById("form-delete")?.hidden === false &&
+      (document.getElementById("del-shops")?.textContent || "").includes("Delete Me Shop") &&
+      document.querySelectorAll("#del-keep-days option").length > 0,
+    80,
+  );
+}
+
 async function click(page, selector) {
   await page.evaluate((sel) => {
     const el = document.querySelector(sel);
@@ -131,7 +146,8 @@ async function lookUpAgent(page, agentId) {
   return agentUi(page);
 }
 
-/** /shop: the Books id field, the painted cart and what the tab keeps. */
+/** /shop: the shop it would pay for (its "Shop id" line), the painted cart
+ * and what the tab keeps. */
 async function shopFieldAndCart(page) {
   return page.evaluate(() => {
     let stored = 0;
@@ -148,7 +164,7 @@ async function shopFieldAndCart(page) {
       kept = "?";
     }
     return {
-      books: String(document.getElementById("shop-books-id")?.value || ""),
+      books: String(document.querySelector("#shop-catalog .shop-id-line code")?.textContent || ""),
       rows: document.querySelectorAll("#shop-cart-lines .shop-cart-row").length,
       kept,
       stored,
@@ -156,7 +172,7 @@ async function shopFieldAndCart(page) {
   });
 }
 
-/** /shop: put live cloud (10 GB / 2.5 Mbps) in the cart for the field's shop. */
+/** /shop: put live cloud (10 GB) in the cart for the page's shop. */
 async function addLiveCloud(page) {
   await page.evaluate(() => {
     const add = [...document.querySelectorAll("#shop-catalog .btn-primary")].find((b) =>
@@ -251,8 +267,19 @@ async function withBrowser(run) {
       await page.close().catch(() => {});
     }
   } finally {
+    const exited =
+      chrome.exitCode !== null || chrome.signalCode !== null
+        ? Promise.resolve()
+        : new Promise((resolve) => chrome.once("exit", resolve));
     chrome.kill("SIGKILL");
-    fs.rmSync(profile, { recursive: true, force: true });
+    await exited;
+    // Chromium's helper processes can still be writing the profile for a
+    // moment; a leftover temp folder must not fail the run.
+    try {
+      fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+    } catch (err) {
+      console.warn(`could not remove ${profile}: ${err.code || err}`);
+    }
     if (chrome.exitCode === null && stderr.includes("error")) {
       console.error(stderr.slice(0, 500));
     }
@@ -337,6 +364,559 @@ async function waitJson(url, tries) {
   throw new Error(`never ready: ${url}`);
 }
 
+
+// --- Deleting an account and coming back (/account/delete) ---------------
+
+/** Marks an Auth Emulator user's email as confirmed (admin call). */
+async function emuVerify(uid) {
+  const res = await fetch(
+    `${AUTH_EMU}/identitytoolkit.googleapis.com/v1/projects/khaynjo-2b2a2/accounts:update`,
+    {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: "Bearer owner" },
+      body: JSON.stringify({ localId: uid, emailVerified: true }),
+    }
+  );
+  return res.ok;
+}
+
+/** Signs whoever is signed in out, then registers `em` on the page. With
+ * `verify`, the email is confirmed and the page's token refreshed. */
+async function freshAccount(page, em, pw, verify) {
+  await page.goto(`${SITE}/account/delete`);
+  await waitIn(page, () => typeof window.__SITE_REGISTER_EMAIL__ === "function", 80);
+  await page.evaluate(async () => {
+    try {
+      await window.__SITE_AUTH__.signOut();
+    } catch {}
+  });
+  const made = await page.evaluate(
+    async (e, p) => {
+      try {
+        const cred = await window.__SITE_REGISTER_EMAIL__(e, p);
+        return { ok: true, uid: cred.user.uid };
+      } catch (err) {
+        return { ok: false, err: String(err?.message || err) };
+      }
+    },
+    em,
+    pw
+  );
+  if (!made.ok) return made;
+  if (verify) {
+    made.verified = await emuVerify(made.uid);
+  }
+  made.token = await page.evaluate(async () => {
+    const u = window.__SITE_AUTH__.currentUser;
+    await u.reload();
+    return u.getIdToken(true);
+  });
+  await page.goto(`${SITE}/account/delete`);
+  await sleep(1200);
+  return made;
+}
+
+/** SHOTS=<dir>: full-page screenshots of the deletion steps, to look at. */
+async function shot(page, name) {
+  if (!process.env.SHOTS) return;
+  const { contentSize } = await page.send("Page.getLayoutMetrics");
+  const shotImg = await page.send("Page.captureScreenshot", {
+    format: "png",
+    captureBeyondViewport: true,
+    clip: { x: 0, y: 0, width: contentSize.width, height: contentSize.height, scale: 1 },
+  });
+  const { writeFileSync } = await import("node:fs");
+  writeFileSync(`${process.env.SHOTS}/${name}.png`, Buffer.from(shotImg.data, "base64"));
+}
+
+async function claimState(token, booksId) {
+  const r = await api("GET", `/v1/sync/books/${booksId}/claim`, { token });
+  return r.json?.state || `${r.status}`;
+}
+
+async function deletionCycle() {
+  const tag = Date.now();
+  const pw = "Test-pass-1234!";
+  const ownerEmail = `realapi-del-${tag}@example.test`;
+  const strangerEmail = `realapi-other-${tag}@example.test`;
+  const shopC = randomUUID();
+  await withBrowser(async ({ page, errors }) => {
+    const owner = await freshAccount(page, ownerEmail, pw, true);
+    assert("deletion: owner account made and confirmed", owner.ok && owner.verified, owner.err || "");
+    const shop = await api("POST", "/v1/sync/books", {
+      token: owner.token,
+      body: { books_id: shopC, display_name: "Delete Me Shop" },
+    });
+    assert("deletion: owner's shop registered", shop.status === 200 || shop.status === 201, `${shop.status}`);
+    await page.goto(`${SITE}/account/delete`);
+    const formShown = await waitDeleteForm(page);
+    assert("deletion: the delete form shows for a fresh sign-in", formShown);
+    const before = await page.evaluate(() => ({
+      shops: document.getElementById("del-shops")?.textContent || "",
+      price: /₹|INR|price|buy/i.test(document.body.innerText),
+      options: [...document.querySelectorAll("#del-keep-days option")].map((o) => o.value),
+    }));
+    assert("deletion: the page lists the shop", before.shops.includes("Delete Me Shop"), before.shops);
+    assert("deletion: the page shows no price or purchase", !before.price);
+    assert("deletion: unpaid account may keep up to 30 days", before.options.at(-1) === "30", before.options.join(","));
+
+    // Typing anything but DELETE is refused.
+    await page.evaluate(() => {
+      document.querySelector('input[name="del-keep"][value="keep"]').click();
+      const sel = document.getElementById("del-keep-days");
+      sel.value = "30";
+      sel.dispatchEvent(new Event("change"));
+      document.getElementById("del-confirm").value = "delete";
+      document.getElementById("btn-delete").click();
+    });
+    await waitIn(page, () => /DELETE/.test(document.getElementById("auth-error")?.textContent || ""), 40);
+    await shot(page, "1-delete-form");
+    const refused = await page.evaluate(() => ({
+      err: document.getElementById("auth-error")?.textContent || "",
+      done: document.getElementById("card-deleted")?.hidden === false,
+    }));
+    assert("deletion: lower-case 'delete' does not delete", !refused.done && /DELETE/.test(refused.err), refused.err);
+
+    await page.evaluate(() => {
+      document.getElementById("del-confirm").value = "DELETE";
+      document.getElementById("btn-delete").click();
+    });
+    const done = await waitIn(page, () => document.getElementById("card-deleted")?.hidden === false, 100);
+    await sleep(1500);
+    const after = await page.evaluate(() => ({
+      summary: document.getElementById("deleted-summary")?.textContent || "",
+      code: document.getElementById("deleted-code")?.textContent || "",
+      ok: document.getElementById("auth-ok")?.textContent || "",
+      user: !!window.__SITE_AUTH__.currentUser,
+    }));
+    assert("deletion: the done card shows", done, JSON.stringify(after));
+    await shot(page, "2-deleted");
+    assert("deletion: recovery code shown once", /^[A-Z0-9-]{16,19}$/.test(after.code.trim()), after.code);
+    assert("deletion: the sign-in itself is removed", /sign-in are deleted/i.test(after.ok) && !after.user, after.ok);
+    const oldLogin = await page.evaluate(
+      async (e, p) => {
+        try {
+          await window.__SITE_SIGN_IN_EMAIL__(e, p);
+          return "signed in";
+        } catch (err) {
+          return String(err?.code || err);
+        }
+      },
+      ownerEmail,
+      pw
+    );
+    assert("deletion: the old password no longer signs in", oldLogin !== "signed in", oldLogin);
+    const oldToken = await api("GET", "/v1/me/deletion", { token: owner.token });
+    assert("deletion: the old token reaches nothing of the shop", (await claimState(owner.token, shopC)) !== "yours", `${oldToken.status}`);
+
+    // A stranger with a confirmed email sees nothing and cannot claim it.
+    const stranger = await freshAccount(page, strangerEmail, pw, true);
+    const strangerView = await page.evaluate(() => document.getElementById("card-kept")?.hidden !== false);
+    assert("deletion: a stranger sees no kept account", stranger.ok && strangerView);
+    assert("deletion: a stranger's claim on the shop is refused", (await claimState(stranger.token, shopC)) === "taken");
+    const strangerRestore = await api("POST", "/v1/me/deleted/find", {
+      token: stranger.token,
+      body: { recovery_code: "AAAA-BBBB-CCCC-DDDD" },
+    });
+    assert("deletion: a guessed recovery code finds nothing", strangerRestore.status === 404, `${strangerRestore.status}`);
+
+    // Same email, not yet confirmed: nothing shows either.
+    const unconfirmed = await freshAccount(page, ownerEmail, pw, false);
+    const unconfirmedView = await page.evaluate(() => document.getElementById("card-kept")?.hidden !== false);
+    assert("deletion: same email unconfirmed sees nothing", unconfirmed.ok && unconfirmedView, unconfirmed.err || "");
+    assert("deletion: unconfirmed claim refused", (await claimState(unconfirmed.token, shopC)) === "taken");
+
+    // Confirmed now: the kept account shows with Restore / Delete it now.
+    await emuVerify(unconfirmed.uid);
+    const back = await page.evaluate(async () => {
+      const u = window.__SITE_AUTH__.currentUser;
+      await u.reload();
+      return u.getIdToken(true);
+    });
+    await page.goto(`${SITE}/account/delete`);
+    const keptShown = await waitIn(page, () => document.getElementById("card-kept")?.hidden === false, 100);
+    const keptText = await page.evaluate(() => document.getElementById("kept-list")?.textContent || "");
+    await shot(page, "3-kept");
+    assert("deletion: returning owner sees the kept shop", keptShown && keptText.includes("Delete Me Shop"), keptText);
+    assert("deletion: the app may relink only after restoring", (await claimState(back, shopC)) === "kept_for_you");
+    await page.evaluate(() => {
+      const btn = [...document.querySelectorAll("#kept-list .btn-primary")][0];
+      btn.click();
+    });
+    await sleep(2000);
+    const restored = await page.evaluate(() => ({
+      ok: document.getElementById("auth-ok")?.textContent || "",
+      kept: document.getElementById("card-kept")?.hidden !== false,
+    }));
+    assert("deletion: Restore my shop says restored", /Restored/.test(restored.ok) && restored.kept, JSON.stringify(restored));
+    assert("deletion: the shop is this account's again", (await claimState(back, shopC)) === "yours");
+    const list = await api("GET", "/v1/sync/books", { token: back });
+    assert("deletion: restored shop listed for the app", JSON.stringify(list.json || "").includes(shopC), `${list.status}`);
+    assert("deletion: stranger still refused after restore", (await claimState(stranger.token, shopC)) === "taken");
+
+    // Delete again, keep 7 days; a new account with another email uses the
+    // recovery code and chooses Delete it now.
+    await page.goto(`${SITE}/account/delete`);
+    await waitDeleteForm(page);
+    await page.evaluate(() => {
+      document.querySelector('input[name="del-keep"][value="keep"]').click();
+      const sel = document.getElementById("del-keep-days");
+      sel.value = "7";
+      sel.dispatchEvent(new Event("change"));
+      document.getElementById("del-confirm").value = "DELETE";
+      document.getElementById("btn-delete").click();
+    });
+    await waitIn(page, () => document.getElementById("card-deleted")?.hidden === false, 100);
+    await sleep(1500);
+    const code2 = (await page.evaluate(() => document.getElementById("deleted-code")?.textContent || "")).trim();
+    assert("deletion: second deletion gives a new code", code2.length >= 16 && code2 !== after.code.trim(), code2);
+    const other = await freshAccount(page, `realapi-code-${tag}@example.test`, pw, true);
+    await page.evaluate((c) => {
+      document.getElementById("del-recovery-code").value = c.toLowerCase().replace(/-/g, " ");
+      document.querySelector("#form-recovery-code button[type=submit]").click();
+    }, code2);
+    const found = await waitIn(page, () => document.getElementById("card-kept")?.hidden === false, 100);
+    assert("deletion: the recovery code (any case, spaces) finds the kept account", found && other.ok);
+    await page.evaluate(() => document.querySelector("#kept-list .btn-ghost").click());
+    await sleep(300);
+    const armed = await page.evaluate(() => document.querySelector("#kept-list .btn-ghost")?.textContent || "");
+    assert("deletion: Delete it now asks a second time", /again/i.test(armed), armed);
+    await page.evaluate(() => document.querySelector("#kept-list .btn-ghost").click());
+    await sleep(2000);
+    await shot(page, "4-purged");
+    const purged = await page.evaluate(() => document.getElementById("auth-ok")?.textContent || "");
+    assert("deletion: Delete it now deletes for good", /Deleted\./.test(purged), purged);
+    assert("deletion: the purged shop id is free again", (await claimState(other.token, shopC)) === "free");
+    const reuse = await api("POST", "/v1/me/deleted/find", { token: other.token, body: { recovery_code: code2 } });
+    assert("deletion: the code finds nothing once deleted", reuse.status === 404, `${reuse.status}`);
+
+    const scriptErrors = errors.filter(
+      (e) => e && !/favicon|ResizeObserver|Failed to load resource|status of 40[0-9]/i.test(e)
+    );
+    assert("deletion: no page script errors", scriptErrors.length === 0, scriptErrors.slice(0, 3).join(" | "));
+  });
+}
+
+// --- Onsite agent jobs (/account card + /agent-job page + ops script) ------
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../..");
+
+/** Support's tool, scripts/onsite-jobs.sh, against this API. */
+function opsScript(...args) {
+  return new Promise((resolve) => {
+    const child = spawn(path.join(ROOT, "services/khaynjo-cloud/scripts/onsite-jobs.sh"), args, {
+      env: { ...process.env, KHAYNJO_CLOUD_API: API, KHAYNJO_OPS_TOKEN: OPS_TOKEN },
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    let out = "";
+    child.stdout.on("data", (d) => (out += d));
+    child.stderr.on("data", (d) => (out += d));
+    child.on("exit", (code) => {
+      let json = null;
+      try {
+        json = JSON.parse(out.replace(/error: HTTP \d+\s*$/, ""));
+      } catch {}
+      resolve({ code, out, json });
+    });
+  });
+}
+
+/** The customer's job cards on /account, as they read them. */
+async function onsiteCards(page) {
+  return page.evaluate(() => ({
+    shown: document.getElementById("card-onsite")?.hidden === false,
+    error: (() => {
+      const e = document.getElementById("auth-error");
+      return e && !e.hidden ? e.textContent || "" : "";
+    })(),
+    cards: [...document.querySelectorAll("#onsite-list .onsite-job")].map((c) => ({
+      text: (c.textContent || "").replace(/\s+/g, " ").trim(),
+      buttons: [...c.querySelectorAll("button")].map((b) => (b.textContent || "").trim()),
+    })),
+  }));
+}
+
+async function clickCardButton(page, label) {
+  return page.evaluate((l) => {
+    const b = [...document.querySelectorAll("#onsite-list .onsite-job button")].find((x) =>
+      (x.textContent || "").trim().startsWith(l)
+    );
+    if (!b) return false;
+    b.click();
+    return true;
+  }, label);
+}
+
+async function setWidth(page, width) {
+  await page.send("Emulation.setDeviceMetricsOverride", {
+    width,
+    height: width < 600 ? 844 : 900,
+    deviceScaleFactor: 1,
+    mobile: width < 600,
+  });
+}
+
+async function onsiteCycle() {
+  if (!OPS_TOKEN) {
+    pass("onsite: skipped (no OPS_TOKEN)");
+    return;
+  }
+  const tag = Date.now();
+  const pw = "Test-pass-1234!";
+  const helper = `ag_onsite_${tag}`;
+  const seller = `ag_sales_${tag}`;
+  for (const [id, type] of [
+    [helper, "support"],
+    [seller, "sales"],
+  ]) {
+    const made = await opsCall("POST", "/v1/ops/agents", {
+      agent_id: id,
+      login_email: `${id}@example.test`,
+      display_name: type === "support" ? "Asha Onsite" : "Sales Only",
+      agent_type: type,
+    });
+    assert(`onsite: ${type} agent made`, made.status === 200 || made.status === 201, JSON.stringify(made.json));
+  }
+  await withBrowser(async ({ page, errors }) => {
+    const owner = await freshAccount(page, `realapi-onsite-${tag}@example.test`, pw, true);
+    assert("onsite: customer account made", owner.ok && owner.verified, owner.err || "");
+    await page.goto(`${SITE}/account`);
+    const shown = await waitIn(page, () => document.getElementById("card-onsite")?.hidden === false, 80);
+    assert("onsite: /account shows the onsite help card", shown);
+    await shot(page, "onsite-01-card");
+
+    const fillForm = async (agentId) => {
+      await page.evaluate((id) => {
+        document.getElementById("btn-onsite-new")?.click();
+        const set = (k, v) => {
+          const e = document.getElementById(k);
+          e.value = v;
+          e.dispatchEvent(new Event("input", { bubbles: true }));
+        };
+        set("onsite-agent-id", id);
+        set("onsite-name", "Ravi Kumar");
+        set("onsite-phone", "+91 98765 43210");
+        set("onsite-place", "Shop 4, Station Road, Pune");
+        set("onsite-needs", "Set up the menu, two printers and train three waiters.");
+      }, agentId);
+      await shot(page, "onsite-02-form");
+      await page.evaluate(() => document.getElementById("form-onsite").requestSubmit());
+    };
+
+    await fillForm(seller);
+    await waitIn(page, () => {
+      const e = document.getElementById("auth-error");
+      return e && !e.hidden && e.textContent.length > 0;
+    });
+    let ui = await onsiteCards(page);
+    assert("onsite: a sales-only agent is refused in words", /does not take onsite jobs/.test(ui.error) && ui.cards.length === 0, JSON.stringify(ui));
+
+    await fillForm(helper);
+    await waitIn(page, () => document.querySelectorAll("#onsite-list .onsite-job").length === 1, 80);
+    ui = await onsiteCards(page);
+    assert(
+      "onsite: request sent, card waits for the quote",
+      ui.cards.length === 1 && /Asha Onsite/.test(ui.cards[0].text) && ui.cards[0].buttons.includes("Cancel request"),
+      JSON.stringify(ui.cards)
+    );
+    await shot(page, "onsite-03-requested");
+
+    const mine = await api("GET", "/v1/onsite/jobs", { token: owner.token });
+    const job = mine.json?.jobs?.[0];
+    assert("onsite: customer list hides Gotigin's share", job && !("gotigin_paise" in job) && !("agent_paise" in job), JSON.stringify(job));
+    const ref = job?.job_ref || "";
+
+    // The agent's private link (support makes a new one with the script).
+    const linkRes = await opsScript("agent-link", ref);
+    const token = /#t=([0-9a-f]{64})/.exec(linkRes.json?.agent_link || "")?.[1] || "";
+    assert("onsite: ops script gives a new agent link", linkRes.code === 0 && token.length === 64, linkRes.out.slice(0, 200));
+    const agentUrl = `${SITE}/agent-job/#t=${token}`;
+
+    await page.goto(agentUrl);
+    await waitIn(page, () => document.getElementById("agent-job")?.hidden === false, 80);
+    // The most a quote may be: ₹10,000 before tax, unless Gotigin allows more.
+    const maxHint = await page.evaluate(() => document.getElementById("agent-max")?.textContent || "");
+    assert("onsite: agent sees the ₹10,000 maximum", /10,000/.test(maxHint), maxHint);
+    await page.evaluate(() => {
+      const e = document.getElementById("agent-work");
+      e.value = "12000";
+      e.dispatchEvent(new Event("input", { bubbles: true }));
+      document.getElementById("agent-support-days").value = "30";
+    });
+    const over = await page.evaluate(() => document.getElementById("agent-preview")?.textContent || "");
+    assert("onsite: a total above the maximum is named before sending", /above .*10,000/.test(over), over);
+    await page.evaluate(() => document.getElementById("form-agent-quote").requestSubmit());
+    await waitIn(page, () => document.getElementById("auth-error")?.hidden === false, 40);
+    assert("onsite: over the maximum, nothing is sent", /ask Gotigin to allow more/.test(await page.evaluate(() => document.getElementById("auth-error")?.textContent || "")));
+    await shot(page, "onsite-04a-agent-over-max");
+    const allowed = await opsScript("max", ref, "12000", "two visits, far shop");
+    assert("onsite: only Gotigin allows more for this job (script)", allowed.code === 0, allowed.out.slice(0, 200));
+    await page.goto("about:blank");
+    await page.goto(agentUrl);
+    await waitIn(page, () => /12,000/.test(document.getElementById("agent-max")?.textContent || ""), 80);
+    const seen = await page.evaluate(() => ({
+      customer: document.getElementById("agent-customer")?.textContent || "",
+      needs: document.getElementById("agent-needs")?.textContent || "",
+      quote: document.getElementById("agent-quote-card")?.hidden === false,
+    }));
+    assert("onsite: agent page shows the customer's request", /Ravi Kumar/.test(seen.customer) && /two printers/.test(seen.needs) && seen.quote, JSON.stringify(seen));
+    await page.evaluate(() => {
+      const set = (k, v) => {
+        const e = document.getElementById(k);
+        e.value = v;
+        e.dispatchEvent(new Event("input", { bubbles: true }));
+      };
+      set("agent-work", "9000");
+      set("agent-travel", "2000");
+      set("agent-other", "1000");
+      set("agent-support-days", "30");
+      set("agent-note", "Two visits.");
+    });
+    const preview = await page.evaluate(() => (document.getElementById("agent-preview")?.textContent || "").replace(/\s+/g, " "));
+    assert("onsite: agent sees what they will receive before sending", /12,000/.test(preview) && /9,000/.test(preview) && /3,000/.test(preview), preview);
+    await shot(page, "onsite-04-agent-quote");
+    await setWidth(page, 390);
+    await shot(page, "onsite-04-agent-quote-phone");
+    await setWidth(page, 1280);
+    await page.evaluate(() => document.getElementById("form-agent-quote").requestSubmit());
+    // Until Gotigin approves it the agent may still change the quote.
+    await waitIn(page, () => /Quote sent/.test(document.getElementById("auth-ok")?.textContent || ""), 80);
+    assert(
+      "onsite: quote sent, the agent is told so",
+      await page.evaluate(() => document.getElementById("auth-ok")?.hidden === false && /Quote sent/.test(document.getElementById("auth-ok").textContent))
+    );
+    await shot(page, "onsite-04b-agent-quote-sent");
+
+    // Before approval the customer sees no price.
+    await page.goto(`${SITE}/account`);
+    await waitIn(page, () => document.querySelectorAll("#onsite-list .onsite-job").length === 1, 80);
+    ui = await onsiteCards(page);
+    assert("onsite: no price before Gotigin approves", !/12,000/.test(ui.cards[0]?.text || "") && !ui.cards[0]?.buttons.some((b) => b.startsWith("Pay")), JSON.stringify(ui.cards));
+
+    const approved = await opsScript("approve", ref);
+    assert("onsite: ops script approves the quote", approved.code === 0 && approved.json?.job?.status === "approved", approved.out.slice(0, 300));
+
+    await page.goto(`${SITE}/account`);
+    await waitIn(page, () => document.querySelectorAll("#onsite-list .onsite-job button").length > 1, 80);
+    ui = await onsiteCards(page);
+    assert(
+      "onsite: approved quote shows lines, support days and Pay",
+      /9,000/.test(ui.cards[0]?.text) && /2,000/.test(ui.cards[0]?.text) && /30 days/.test(ui.cards[0]?.text) && ui.cards[0]?.buttons.some((b) => /^Pay .*12,000/.test(b)),
+      JSON.stringify(ui.cards)
+    );
+    assert(
+      "onsite: customer is told the refund rule, never the agent's days or percentages",
+      /part not yet paid to the agent/.test(ui.cards[0]?.text || "") && !/20 days|45 days|50%|25%/.test(ui.cards[0]?.text || ""),
+      ui.cards[0]?.text
+    );
+    await shot(page, "onsite-05-quote");
+    await setWidth(page, 390);
+    await shot(page, "onsite-05-quote-phone");
+    await setWidth(page, 1280);
+
+    assert("onsite: Pay clicked", await clickCardButton(page, "Pay"));
+    await waitIn(page, () => ![...document.querySelectorAll("#onsite-list button")].some((b) => b.textContent.trim().startsWith("Pay")), 80);
+    ui = await onsiteCards(page);
+    assert("onsite: paid (mock), agent told to go ahead", ui.cards[0] && !ui.cards[0].buttons.some((b) => b.startsWith("Pay")), JSON.stringify(ui));
+    await shot(page, "onsite-06-paid");
+
+    await page.goto(agentUrl);
+    await waitIn(page, () => document.getElementById("agent-pay-card")?.hidden === false, 80);
+    const pay = await page.evaluate(() => ({
+      total: document.getElementById("agent-pay-total")?.textContent || "",
+      parts: [...document.querySelectorAll("#agent-parts li")].map((l) => (l.textContent || "").trim()),
+      done: document.getElementById("agent-done-card")?.hidden === false,
+    }));
+    assert(
+      "onsite: agent sees ₹9,000 in two parts with their days (default plan)",
+      /9,000/.test(pay.total) && pay.parts.length === 2 && /20 days after the shop is running/.test(pay.parts[0]) && /45 days/.test(pay.parts[1]) && pay.done,
+      JSON.stringify(pay)
+    );
+    await shot(page, "onsite-07-agent-paid");
+
+    // Nothing is due to the agent at payment.
+    const listDue = await opsScript("list", "due");
+    assert("onsite: nothing due to the agent at payment", !(listDue.json?.jobs || []).some((j) => j.job_ref === ref), listDue.out.slice(0, 300));
+    const early = await opsScript("paid", ref, "1", "UTR-EARLY");
+    assert("onsite: part 1 cannot be paid before the shop runs", early.code !== 0 && /payout_not_due/.test(early.out), early.out.slice(0, 200));
+
+    await page.evaluate(() => {
+      document.getElementById("agent-done-note").value = "Menu and printers done.";
+      document.getElementById("btn-agent-done").click();
+    });
+    await waitIn(page, () => document.getElementById("agent-done-card")?.hidden === true, 80);
+
+    await page.goto(`${SITE}/account`);
+    await waitIn(page, () => [...document.querySelectorAll("#onsite-list button")].some((b) => b.textContent.trim() === "My shop is running"), 80);
+    assert("onsite: customer confirms the shop is running", await clickCardButton(page, "My shop is running"));
+    await waitIn(page, () => ![...document.querySelectorAll("#onsite-list button")].some((b) => b.textContent.trim() === "My shop is running"), 80);
+    ui = await onsiteCards(page);
+    assert("onsite: support period shown, complaint possible", /Support from/.test(ui.cards[0]?.text || "") && ui.cards[0].buttons.includes("I'm not satisfied"), JSON.stringify(ui.cards));
+    await shot(page, "onsite-08-running");
+
+    // The agent now sees the day each part falls due.
+    await page.goto(agentUrl);
+    await waitIn(page, () => document.querySelectorAll("#agent-parts li").length === 2, 80);
+    const dueParts = await page.evaluate(() => [...document.querySelectorAll("#agent-parts li")].map((l) => (l.textContent || "").trim()));
+    assert("onsite: agent sees each part's due day", dueParts.every((t) => /due on \w+/.test(t)), JSON.stringify(dueParts));
+    await shot(page, "onsite-08b-agent-due-days");
+
+    // Gotigin and the agent agree to pay part 1 now: support moves its day.
+    const moved = await opsScript("due", ref, "1", "now", "agreed by phone");
+    assert("onsite: ops script moves part 1 to today", moved.code === 0, moved.out.slice(0, 300));
+    const paid1 = await opsScript("paid", ref, "1", "UTR-TEST-1");
+    assert("onsite: ops script records part 1 paid", paid1.code === 0, paid1.out.slice(0, 300));
+    const early2 = await opsScript("paid", ref, "2", "UTR-EARLY-2");
+    assert("onsite: part 2 cannot be paid before its day", early2.code !== 0 && /payout_not_due/.test(early2.out), early2.out.slice(0, 200));
+    await page.goto(`${SITE}/account`);
+    await waitIn(page, () => [...document.querySelectorAll("#onsite-list button")].some((b) => b.textContent.trim() === "I'm not satisfied"), 80);
+
+    await clickCardButton(page, "I'm not satisfied");
+    const rule = await page.evaluate(() => document.querySelector(".onsite-complaint")?.textContent || "");
+    assert("onsite: complaint form says what can come back (₹4,500)", /4,500/.test(rule), rule);
+    await shot(page, "onsite-09-complaint");
+    await page.evaluate(() => {
+      const f = document.querySelector(".onsite-complaint");
+      f.querySelector("textarea").value = "The second printer still does not print.";
+      f.requestSubmit();
+    });
+    await waitIn(page, () => !document.querySelector(".onsite-complaint"), 80);
+
+    const shown2 = await opsScript("show", ref);
+    const held = (shown2.json?.job?.payouts || shown2.json?.payouts || []).filter((p) => p.status === "held").length;
+    assert("onsite: complaint holds the agent's unpaid part", held === 1, shown2.out.slice(0, 400));
+    const refund = await opsScript("refund", ref, "Printer never fixed.");
+    assert("onsite: ops script refunds only the unpaid parts", refund.code === 0 && /450000/.test(refund.out), refund.out.slice(0, 400));
+
+    await page.goto(`${SITE}/account`);
+    await waitIn(page, () => /refund/i.test(document.querySelector("#onsite-list .onsite-job")?.textContent || ""), 80);
+    ui = await onsiteCards(page);
+    assert("onsite: customer sees the refund, no more buttons", /4,500/.test(ui.cards[0]?.text || "") && ui.cards[0].buttons.length === 0, JSON.stringify(ui.cards));
+    await shot(page, "onsite-10-refunded");
+
+    // Another language, phone width.
+    await page.evaluate(() => localStorage.setItem("gotigin.site.lang", "hi"));
+    await page.goto(`${SITE}/account`);
+    await setWidth(page, 390);
+    await waitIn(page, () => document.documentElement.lang === "hi" && /[\u0900-\u097F]/.test(document.getElementById("onsite-heading")?.textContent || ""), 80);
+    assert("onsite: card is in Hindi", /[\u0900-\u097F]/.test(await page.evaluate(() => document.getElementById("onsite-heading")?.textContent || "")));
+    await shot(page, "onsite-11-hindi-phone");
+    await page.goto(agentUrl);
+    await waitIn(page, () => /[\u0900-\u097F]/.test(document.getElementById("agent-job-heading")?.textContent || ""), 80);
+    await shot(page, "onsite-12-agent-hindi-phone");
+    await page.evaluate(() => localStorage.removeItem("gotigin.site.lang"));
+
+    // A link that was replaced or typed wrong.
+    await page.goto("about:blank");
+    await page.goto(`${SITE}/agent-job/#t=${"0".repeat(64)}`);
+    await waitIn(page, () => document.getElementById("auth-error")?.hidden === false, 80);
+    assert("onsite: a wrong agent link says so", await page.evaluate(() => document.getElementById("auth-error")?.hidden === false));
+
+    const scriptErrors = errors.filter((e) => e && !/favicon|ResizeObserver|status of 40\d|Failed to load resource/i.test(e));
+    assert("onsite: no page script errors", scriptErrors.length === 0, scriptErrors.slice(0, 3).join(" | "));
+  });
+}
+
 async function main() {
   const health = await api("GET", "/healthz");
   assert("API healthz", health.status === 200 && health.json?.ok === true, JSON.stringify(health.json));
@@ -395,40 +975,30 @@ async function main() {
     await page.goto(`${SITE}/shop?books=${booksUpper}`);
     await sleep(600);
     const shopState = await page.evaluate(() => {
-      const field = document.getElementById("shop-books-id");
       return {
-        booksValue: field ? String(field.value || "") : "",
+        booksValue: String(document.querySelector("#shop-catalog .shop-id-line code")?.textContent || ""),
         href: location.href,
         hasCheckout: !!document.getElementById("shop-checkout"),
         catalogKids: document.getElementById("shop-catalog")?.children?.length || 0,
       };
     });
     assert(
-      "shop opens with books id from ?books= (capitals ok)",
+      "shop pays for the shop sent in ?books= (capitals ok)",
       shopState.booksValue.toLowerCase() === booksId.toLowerCase(),
       `field=${shopState.booksValue}`
     );
     assert("shop strips books= from the address", !shopState.href.includes("books="), shopState.href);
     assert("shop paints catalog and cart chrome", shopState.catalogKids >= 1 && shopState.hasCheckout);
     // The id is kept for the tab, not read again from an address: a reload
-    // keeps it; a field the owner emptied stays empty after a reload.
+    // keeps it.
     await page.goto(`${SITE}/shop`);
     await sleep(500);
     const reloaded = await shopFieldAndCart(page);
     assert("a reload keeps the tab's Books id", reloaded.books.toLowerCase() === booksId, JSON.stringify(reloaded));
-    await page.evaluate(() => {
-      const field = document.getElementById("shop-books-id");
-      field.value = "";
-      field.dispatchEvent(new Event("input", { bubbles: true }));
-    });
-    await page.goto(`${SITE}/shop`);
-    await sleep(500);
-    const emptied = await shopFieldAndCart(page);
-    assert("an emptied Books id stays empty after a reload", emptied.books === "" && emptied.kept === "", JSON.stringify(emptied));
     await page.goto(`${SITE}/shop?books=${booksId}`);
     await sleep(500);
 
-    // Add live cloud (defaults 10 GB / 2.5 Mbps) and Checkout that line.
+    // Add live cloud (default 10 GB) and Checkout that line.
     await page.evaluate(() => {
       const btns = [...document.querySelectorAll("#shop-catalog .btn-primary")];
       const add = btns.find((b) => /add to cart/i.test(b.textContent || ""));
@@ -453,6 +1023,11 @@ async function main() {
     // with an agent or without one.
     const gateShown = await waitIn(page, () => document.getElementById("card-agent")?.hidden === false, 80);
     assert("checkout stops at the optional agent step", gateShown);
+    const gateOnTop = await page.evaluate(() => {
+      const card = document.getElementById("card-agent");
+      return !!card && card.parentElement?.firstElementChild === card;
+    });
+    assert("the agent step is the first card on the page", gateOnTop);
     const nobody = await lookUpAgent(page, `ag_nobody_${Date.now()}`);
     assert(
       "an unknown agent id is refused, no role offered",
@@ -471,27 +1046,70 @@ async function main() {
         });
         assert(`ops makes a ${agentType} agent`, made.status === 200 || made.status === 201, `${made.status} ${JSON.stringify(made.json)}`);
       }
-      // A shop's first purchase: the roles follow the agent's type.
+      // A shop's first purchase: only Sales is offered, to agents whose type
+      // includes sales. Onsite support is quoted per job (CLOUD_PLANS.md
+      // §2.4), so a support agent has no purchase role at all.
       for (const [agentType, want] of [
         ["sales", ["Sales"]],
-        ["support", ["Support"]],
-        ["sales_and_support", ["Sales", "Support", "Sales & Support"]],
+        ["support", []],
+        ["sales_and_support", ["Sales"]],
       ]) {
         const ui = await lookUpAgent(page, agents[agentType]);
-        assert(`first purchase: a ${agentType} agent offers ${want.join(" / ")}`, JSON.stringify(ui.chips) === JSON.stringify(want), JSON.stringify(ui));
-      }
-      // Several roles: none is picked for the owner.
-      await click(page, "#btn-agent-continue");
-      await sleep(500);
-      const unpicked = await agentUi(page);
-      assert("going on without picking a role is refused", unpicked.shown && /choose how/i.test(unpicked.status), JSON.stringify(unpicked));
-      await page.evaluate(() => {
-        const chip = [...document.querySelectorAll("#agent-role-chips .agent-role-chip")].find(
-          (c) => (c.textContent || "").trim() === "Sales & Support"
+        assert(
+          `first purchase: a ${agentType} agent offers ${want.join(" / ") || "no role"}`,
+          JSON.stringify(ui.chips) === JSON.stringify(want) &&
+            (want.length > 0 || /no purchase role/i.test(ui.status)),
+          JSON.stringify(ui)
         );
-        if (!chip) throw new Error("no Sales & Support chip");
-        chip.click();
+      }
+      // The one role is picked for the owner.
+      const picked = await page.evaluate(() =>
+        [...document.querySelectorAll("#agent-role-chips .agent-role-chip")].map((c) => c.getAttribute("aria-pressed"))
+      );
+      assert("the only role (Sales) is already picked", JSON.stringify(picked) === JSON.stringify(["true"]), JSON.stringify(picked));
+
+      // A page opened before the change still sends Support: the cloud
+      // refuses it and the page says so in plain words, nothing is paid.
+      await page.evaluate(() => {
+        const real = window.fetch;
+        window.__oldPageFetch = real;
+        window.fetch = (url, init) => {
+          if (String(url).includes("/v1/billing/checkout") && init && typeof init.body === "string") {
+            const body = JSON.parse(init.body);
+            if (body.purchase_role) body.purchase_role = "support";
+            init = { ...init, body: JSON.stringify(body) };
+          }
+          return real(url, init);
+        };
       });
+      await click(page, "#btn-agent-continue");
+      const oldPage = await waitIn(
+        page,
+        () => /no purchase role available/i.test(document.getElementById("auth-error")?.textContent || ""),
+        80
+      );
+      const oldPageText = await page.evaluate(() => document.getElementById("auth-error")?.textContent || "");
+      assert("an old page sending Support is told the agent has no purchase role", oldPage, oldPageText);
+      await page.evaluate(() => {
+        window.fetch = window.__oldPageFetch;
+      });
+      const stillUnpaid = await api("GET", `/v1/sync/books/${booksId}/status`, { token: tokenA });
+      assert(
+        "the refused Support checkout paid nothing",
+        stillUnpaid.json?.entitlement?.plan_id !== "live_cloud",
+        JSON.stringify(stillUnpaid.json?.entitlement || {})
+      );
+
+      // Start again from the shop page and pay with the Sales role.
+      await page.goto(`${SITE}/shop?books=${booksId}`);
+      await sleep(600);
+      const hasLine = await page.evaluate(() => document.querySelectorAll("#shop-cart-lines .shop-cart-row").length);
+      if (!hasLine) await addLiveCloud(page);
+      await page.evaluate(() => document.querySelector("#shop-cart-lines .btn-primary")?.click());
+      const gateAgain = await waitIn(page, () => document.getElementById("card-agent")?.hidden === false, 80);
+      assert("the agent step comes back after the refusal", gateAgain);
+      const ss = await lookUpAgent(page, agents.sales_and_support);
+      assert("the sales & support agent offers Sales", JSON.stringify(ss.chips) === JSON.stringify(["Sales"]), JSON.stringify(ss));
       await click(page, "#btn-agent-continue");
     } else {
       console.log("SKIP agent roles and commission (OPS_TOKEN not set)");
@@ -530,7 +1148,7 @@ async function main() {
       status.status === 200 && ent.plan_id === "live_cloud" && ent.state === "live",
       JSON.stringify(ent)
     );
-    assert("entitlement is 10 GB / 2.5 Mbps", ent.quota_gb === 10 && Number(ent.speed_mbps) === 2.5, JSON.stringify(ent));
+    assert("entitlement is 10 GB", ent.quota_gb === 10, JSON.stringify(ent));
     assert("messaging_allowed is true", status.json?.messaging_allowed === true, JSON.stringify(status.json));
 
     // The account page lists this shop with its own plan, and a Buy or
@@ -552,28 +1170,30 @@ async function main() {
     const ours = shopsUi.rows.find((r) => r.href.toLowerCase() === `/shop?books=${booksId}`);
     assert(
       "the paid shop shows its own plan and until date",
-      ours && /Live cloud · 10 GB · 2\.5 Mbps · until \d{4}-\d{2}-\d{2}/.test(ours.text) && /Buy or renew cloud/.test(ours.text),
+      ours && /Live cloud · 10 GB · until \d{4}-\d{2}-\d{2}/.test(ours.text) && /Buy or renew cloud/.test(ours.text),
       JSON.stringify(shopsUi)
     );
     assert("no account-wide plan line is shown", !shopsUi.planRow);
 
     if (OPS_TOKEN) {
-      // Gotigin owes the agent 20 % of the price for sales & support.
+      // Gotigin owes the agent 10 % of the price for the sale, and only
+      // that one row was written (the refused Support checkout wrote none).
       const owed = await opsCall("GET", "/v1/ops/commissions?limit=500");
-      const entry = (owed.json?.entries || []).find((e) => e.books_id === booksId);
+      const mine = (owed.json?.entries || []).filter((e) => e.books_id === booksId);
+      const entry = mine[0];
       assert(
-        "commission: the sales & support agent is owed 20 % of ₹10,000.05",
-        entry &&
+        "commission: the agent is owed 10 % of ₹5,000 for Sales, one row",
+        mine.length === 1 &&
           entry.agent_id === agents.sales_and_support &&
-          entry.purchase_role === "sales_and_support" &&
-          entry.rate_bps === 2000 &&
-          entry.selling_price_paise === 1000005 &&
-          entry.owed_paise === 200001,
-        JSON.stringify(entry || owed.json)
+          entry.purchase_role === "sales" &&
+          entry.rate_bps === 1000 &&
+          entry.selling_price_paise === 500000 &&
+          entry.owed_paise === 50000,
+        JSON.stringify(mine.length ? mine : owed.json)
       );
 
-      // The same shop again (a renewal): a sales agent has no role left, a
-      // sales & support agent only Support — and the API refuses the rest.
+      // The same shop again (a renewal): no agent has a role left, and the
+      // API refuses Sales and Support alike.
       await page.goto(`${SITE}/shop?books=${booksId}`);
       await sleep(600);
       await addLiveCloud(page);
@@ -587,24 +1207,30 @@ async function main() {
         JSON.stringify(sales)
       );
       const both = await lookUpAgent(page, agents.sales_and_support);
-      assert("renewal: a sales & support agent offers Support only", JSON.stringify(both.chips) === JSON.stringify(["Support"]), JSON.stringify(both));
-      const forced = await api("POST", "/v1/billing/checkout", {
-        token: tokenA,
-        body: {
-          plan_id: "live_cloud",
-          books_id: booksId,
-          quota_gb: 10,
-          speed_mbps: 2.5,
-          provider: "mock",
-          agent_id: agents.sales_and_support,
-          purchase_role: "sales",
-        },
-      });
       assert(
-        "renewal: the API refuses a role the agent no longer has",
-        forced.status === 400 && forced.json?.code === "agent_role_not_allowed",
-        `${forced.status} ${JSON.stringify(forced.json)}`
+        "renewal: a sales & support agent has no role for this shop",
+        both.chips.length === 0 && /no purchase role/i.test(both.status),
+        JSON.stringify(both)
       );
+      for (const role of ["sales", "support"]) {
+        const forced = await api("POST", "/v1/billing/checkout", {
+          token: tokenA,
+          body: {
+            plan_id: "live_cloud",
+            books_id: booksId,
+            quota_gb: 10,
+            speed_mbps: 2.5,
+            provider: "mock",
+            agent_id: agents.sales_and_support,
+            purchase_role: role,
+          },
+        });
+        assert(
+          `renewal: the API refuses the ${role} role`,
+          forced.status === 400 && forced.json?.code === "agent_role_not_allowed",
+          `${forced.status} ${JSON.stringify(forced.json)}`
+        );
+      }
       await click(page, "#btn-agent-skip");
       await sleep(2000);
       const renewed = await page.evaluate(() => {
@@ -618,59 +1244,54 @@ async function main() {
       assert("a renewal without an agent is paid and leaves the cart", renewed === 0, String(renewed));
     }
 
-    // Unknown shop id: add to cart on shop, checkout, expect refusal; cart keeps the line.
+    // A shop id that is not this account's (never created in the app, or
+    // another account's): nobody can buy a year for it. The shop page says so
+    // and pays for one of the account's own shops instead; the API refuses a
+    // checkout for it all the same.
     const ghost = randomUUID();
     await page.goto(`${SITE}/shop?books=${ghost}`);
-    await sleep(500);
-    await page.evaluate(() => {
-      const add = [...document.querySelectorAll("#shop-catalog .btn-primary")].find((b) =>
-        /add to cart/i.test(b.textContent || "")
-      );
-      add.click();
-    });
-    await sleep(200);
-    await page.evaluate(() => {
-      document.querySelector("#shop-cart-lines .btn-primary")?.click();
-    });
-    const ghostGate = await waitIn(page, () => document.getElementById("card-agent")?.hidden === false, 80);
-    assert("unknown shop: the agent step comes first", ghostGate);
-    await click(page, "#btn-agent-skip");
-    await sleep(2000);
-    const ghostUi = await page.evaluate(() => {
-      const err =
-        document.getElementById("auth-error")?.textContent ||
-        document.getElementById("billing-status")?.textContent ||
-        "";
-      let cartLen = 0;
-      try {
-        const v = JSON.parse(localStorage.getItem("kumkaj.cloud.cart.khaynjo.v4") || "[]");
-        if (Array.isArray(v)) cartLen = v.length;
-      } catch {
-        /* ignore */
-      }
-      return { err, cartLen };
-    });
+    await sleep(800);
+    const ghostUi = await page.evaluate(() => ({
+      text: document.getElementById("shop-catalog")?.textContent || "",
+      paysFor: document.querySelector("#shop-catalog .shop-id-line code")?.textContent || "",
+    }));
     assert(
-      "unknown shop id checkout fails with a visible error",
-      ghostUi.err.trim().length > 0,
+      "unknown shop: the shop page says it is not linked to this account",
+      /not linked to this account/.test(ghostUi.text),
       JSON.stringify(ghostUi)
     );
     assert(
-      "the refusal says why: the shop is not linked to the cloud",
-      /not linked to the cloud yet/.test(ghostUi.err),
+      "unknown shop: the page does not pay for it",
+      ghostUi.paysFor.toLowerCase() !== ghost,
       JSON.stringify(ghostUi)
     );
-    // Line stays when refused (account page should not remove it on refusal).
-    assert("refused checkout keeps the cart line", ghostUi.cartLen >= 1, JSON.stringify(ghostUi));
+    const ghostBuy = await api("POST", "/v1/billing/checkout", {
+      token: tokenA,
+      body: { plan_id: "live_cloud", books_id: ghost, quota_gb: 10, provider: "mock" },
+    });
+    assert(
+      "unknown shop: the API refuses its checkout",
+      ghostBuy.status >= 400,
+      `${ghostBuy.status} ${JSON.stringify(ghostBuy.json)}`
+    );
 
-    // Sign out from the shop page's own menu: the Books id and the cart go,
-    // and a reload does not bring them back.
+    // Sign out from the shop page's own menu: the shop and the cart go, and
+    // a reload does not bring them back.
     await page.goto(`${SITE}/shop`);
     await sleep(800);
+    // The tab still holds the id it was sent, so the owner picks their shop.
+    await page.evaluate((id) => {
+      const pick = document.getElementById("shop-books-pick");
+      if (!pick || pick.tagName !== "SELECT") throw new Error("no shop picker");
+      pick.value = id;
+      pick.dispatchEvent(new Event("change", { bubbles: true }));
+    }, booksId);
+    await sleep(300);
+    await addLiveCloud(page);
     const beforeOut = await shopFieldAndCart(page);
     assert(
-      "before sign-out the shop shows the tab's Books id and the cart",
-      beforeOut.books === ghost && beforeOut.rows >= 1,
+      "before sign-out the shop shows the account's shop and the cart",
+      beforeOut.books.toLowerCase() === booksId && beforeOut.rows >= 1,
       JSON.stringify(beforeOut)
     );
     const avatar = await waitIn(page, () => !!document.querySelector(".site-auth-avatar"), 80);
@@ -735,13 +1356,20 @@ async function main() {
 
     // Sign out on the account page: the shop page shows no Books id and no
     // cart afterwards, also after a reload.
-    await page.goto(`${SITE}/shop?books=${booksId}`);
-    await sleep(600);
+    // Account B's own shop, made the way the app does.
+    const booksB = randomUUID();
+    const ensuredB = await api("POST", "/v1/sync/books", {
+      token: registeredB.token,
+      body: { books_id: booksB, display_name: "Real-API Smoke Shop B" },
+    });
+    assert("register account B's shop", ensuredB.status === 200 || ensuredB.status === 201, String(ensuredB.status));
+    await page.goto(`${SITE}/shop?books=${booksB}`);
+    await sleep(800);
     await addLiveCloud(page);
     const beforeAcctOut = await shopFieldAndCart(page);
     assert(
-      "account B has a Books id and a cart line on the shop",
-      beforeAcctOut.books.toLowerCase() === booksId && beforeAcctOut.rows === 1,
+      "account B has its shop and a cart line on the shop page",
+      beforeAcctOut.books.toLowerCase() === booksB && beforeAcctOut.rows === 1,
       JSON.stringify(beforeAcctOut)
     );
     await page.goto(`${SITE}/account`);
@@ -782,6 +1410,9 @@ async function main() {
     );
     assert("no page script errors", scriptErrors.length === 0, scriptErrors.slice(0, 3).join(" | "));
   });
+
+  await deletionCycle();
+  await onsiteCycle();
 
   if (failed) {
     console.log(`REAL-API SITE RUN FAILED (${passed} passed, ${failed} failed)`);

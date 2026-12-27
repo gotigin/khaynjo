@@ -27,6 +27,49 @@ source of truth, no invented product shape. See
 
 ---
 
+## 0. Khaynjo on 2026-12-24 — read this first
+
+The rest of this document was written on 2026-12-07 and kept as history.
+For Khaynjo, this section wins where they differ. Checked on
+`pre-production` (a9b6f5e) plus open PR 61; the release order is in
+[`RELEASE_1_0_11.md`](RELEASE_1_0_11.md).
+
+**Live and done since the 2026-12-07 tables below**
+
+| Was | Now |
+|---|---|
+| Cloud "not deployed, live billing off" (§1, C1, C6) | Live on AWS ECS since 2026-12-20, live Paddle billing since 2026-12-21 (prepaid year per shop, ₹5,000 for 10 GB + ₹300 per extra GB). Task definition rev 17, image from `main` 2d6043d |
+| C2 one real payment end to end | Done 2026-12-22: a ₹0 live purchase with a 100% code, webhook delivered first try |
+| M1 / A9 real SIM | Passed 2026-12-20 (Local SMS, paired phone) |
+| M2 WhatsApp through Connect | Built and live 2026-12-21; a real number is connected. Left: Meta's approval of `khaynjo_bill`, then one real test bill |
+| Decision 14 (relink a shop to another account) | Decided: one shop, one account; a second account never takes over a shop (PR 44) |
+| W4 two tags for one shop | The tag is gone from the header; the full shop id is in Settings → Khaynjo account (PR 46) |
+| A4 WACK on real Windows | Passed twice in the owner's Windows 10 VM on 1.0.11 (2026-12-23) |
+| A6 version | 1.0.11 / Play code 9 is set |
+| S1 grievance details | In the privacy page |
+| Social sign-in | Google, Microsoft and GitHub in the app (PRs 14-16, 30, 54) |
+
+**Open before the 1.0.11 store builds**
+
+| Item | Who | State |
+|---|---|---|
+| Account deletion in the app and on the web (Play requires it: accounts are created in-app) | Agent | **Done (PR 64):** Settings → Khaynjo account → Delete or restore account, khaynjo.com/account/delete, cloud migration 0023 |
+| Privacy page covers WhatsApp and SMS bills, deletion and what is kept | Agent | **Done** (PRs 62, 64) |
+| Play / Microsoft listing texts, 1.0.11 notes, Data safety answers | Agent | **Done** (PR 62; re-read on a54d72c) |
+| A restored backup re-sends bill SMS still queued in it (old item 51) | Agent | **Done (PR 63):** a restore marks waiting messages not sent and drops due WhatsApp bills |
+| C8 database backups, deletion protection, alarms | Agent | **Done 2026-12-24** (owner's yes each step): 7-day automated backups on all four RDS; deletion protection turned on (no restart); alarm `khaynjo-cloud-api-down` emails support@gotigin.com (tested). Check: `services/khaynjo-cloud/scripts/check-cloud-safety.sh`. Optional, not done: `s3:ListBucket` on the photo bucket for the deletion purge |
+| Offer the Play build to 32-bit phones | Agent | **Done (PR 62):** `package-android.sh` builds every ABI by default; the store tier checks for `armeabi-v7a` |
+| Android launch check | Agent via owner's PC | No emulator in the cloud container; the owner's PC has KVM |
+| Setup file save/load on Android and MSIX; Windows startup toggle; upgrade over 1.0.10 on a phone | Owner | The one final test |
+| Live Paddle key: customer read + write (buyer's email filled in) | Owner | Can wait; nothing breaks without it |
+| MFA on the AWS IAM user | Owner | Open |
+
+**Can wait:** AUR (`pkgver=1.0.6`, no `v*` tags), L1 native reads, the
+site's WhatsApp number and `LAN_PILOT_PASSED`, decisions 10-12 and 15-18,
+the three sibling apps (A7-A10, C5, D1-D3, S9).
+
+---
+
 ## 1. Where each product stands
 
 | | Khaynjo (restaurant) | Moklanjo (courier) | Kirano (grocery) | Tabiyat (pharmacy) |
@@ -301,6 +344,10 @@ Five sites, each its own Makepad crate and its own Firebase project.
 | **G7 — messaging complete** | M2 and M3 decided and built (WhatsApp through Connect; Cloud SMS) — each depends on decisions 4–6 and on Wadhu | Decide, Ext, Agent |
 
 ## 5. "Production ready" means, per product
+
+Work is gathered on the `pre-production` branch and merged into `main` only when
+the owner calls it production ready; the checklist for that merge is in
+[`BRANCHES.md`](BRANCHES.md).
 
 A product is production ready when every line is true for it:
 

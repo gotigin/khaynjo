@@ -191,6 +191,18 @@ settings_sec_bill	Formáid Bill & "KOT"
 settings_sec_selling	Scéimeanna & díolacháin
 bill_kot_tab_bill	Bille
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	Seoltar ar WhatsApp é mar PDF ar leathanaigh A4; leanann bille fada ar aghaidh ar thuilleadh leathanach. Go dtí go n-athraíonn tú anseo é, fanann sé mar an gcéanna leis an mbille.
+wa_format_reset_done	Tá bille WhatsApp mar an gcéanna leis an mbille arís
+bill_kot_tab_sms	SMS
+sms_bill_default	Go raibh maith agat as cuairt a thabhairt ar {shop}. Bille {bill_no}, iomlán {total}, {date}.
+sms_format_note	Seoltar é mar theachtaireacht téacs ó fhón SMS an tsiopa chuig uimhir an chustaiméara. Scríobh do théacs féin nó coinnigh an ceann seo; tapáil réimse chun é a chur leis.
+sms_format_ph	Téacs SMS do bhille
+sms_count_line	Úsáideann gach bille {n} SMS: {used} carachtar, coinníonn SMS amháin {per}.
+sms_no_gateway	Níl aon fhón SMS péireáilte fós. Péireáil é i Socruithe → SMS; ansin is féidir leis an gcuntar SMS a thiceáil.
+sms_format_reset_done	Úsáideann SMS an bhille an téacs réamhdhéanta arís
+sms_send_bill	Seol SMS
+sms_bill_waits	tá SMS an bhille ag fanacht: níl an fón SMS ag freagairt
 settings_sec_alerts	Foláirimh
 alerts_help	Cé chomh fada agus a fhanann teachtaireachtaí stádais ar an scáileán duit (an logáil isteach seo).
 snack_secs_ph	Soicindí (3 -60, réamhshocrú 10)
@@ -336,6 +348,7 @@ device_use_q	Conas a úsáidfear an gléas seo?
 choose_server	Roghnaigh freastalaí
 choose_server_hint	Oscail freastalaí atá ann cheana, nó cruthaigh ceann do ghnó eile.
 create_new_server	Cruthaigh freastalaí nua
+shop_open_elsewhere	Tá an siopa seo oscailte cheana i bhfuinneog eile de Khaynjo ar an ríomhaire seo. Úsáid an fhuinneog sin, nó dún í agus bain triail eile as.
 open_server	Oscail
 new_server_name_ph	Ainm freastalaí nua (roghnach)
 server_remove_pin_ph	PIN úinéara chun freastalaí a bhaint
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Cineál páirtí nua (Soláthraí)
 next_order	An chéad ordú eile (deasc glan)
 nav_drafts	Dréachtaí
 park_draft	Sábháil mar dhréacht
-drafts_help	Orduithe neamhchríochnaithe ón gcuntar a chuir tú ar leataobh — ní théann siad sna leabhair go dtí «Glac íocaíocht». Tapáil cárta chun leanúint ar aghaidh in «Ordú»; scriosann «Scrios dréacht» an dréacht. Ní ghlanann «Dún an lae» iad.
+drafts_help	Orduithe neamhchríochnaithe ón gcuntar a chuir tú ar leataobh — ní théann siad sna leabhair go dtí «Glac íocaíocht». In «Ordú» («Cuntar», «Beir leat» nó «Seachadadh»), cuireann «Sábháil mar dhréacht» an t-ordú oscailte anseo, agus déanann «Roinn an bille» an rud céanna. Tapáil cárta chun leanúint ar aghaidh in «Ordú»; scriosann «Scrios dréacht» an dréacht. Ní ghlanann «Dún an lae» iad.
 drafts_park_nothing	Níl aon rud le cur ar leataobh — cuir míreanna sa chiseán
 drafts_park_counter_only	Is d'orduithe ag an gcuntar amháin «Sábháil mar dhréacht» — fág ordú an bhoird, nó úsáid «Halla»
 drafts_parked	Sábháilte in «Dréachtaí» — tá an cuntar folamh anois
@@ -520,7 +533,7 @@ drafts_discard	Scrios dréacht
 drafts_discarded	Scriosadh an dréacht
 drafts_gone	Níl an dréacht sin ar an liosta a thuilleadh
 drafts_closed	Íocadh nó scriosadh an dréacht sin cheana féin
-drafts_empty	Níl aon dréachtaí fós. In «Cuntar», cuir miasa leis agus tapáil «Sábháil mar dhréacht».
+drafts_empty	Níl aon dréachtaí fós.
 drafts_card_kind	Dréacht
 drafts_card_no_lines	Gan línte
 drafts_card_lines	línte
@@ -599,11 +612,13 @@ floor_zoom_auto	Auto
 backup_auto	Tá cúltaca uathoibríoch déanta gach lá · {when} deireanach · coinnítear na 14 lá deireanacha i {dir}.
 backup_auto_none	Cúltaca déanta go huathoibríoch gach lá — rithfidh an chéad cheann i gceann nóiméad.
 backup_copy_to	Téann cóipeanna freisin go {dir}.
+backup_store_note	Seo í aip an Microsoft Store: má dhíshuiteálann tú í, scriosfar an siopa seo agus a chóipeanna cúltaca ón ríomhaire seo. Chun cóip a choinneáil áit éigin eile, úsáid "Cóipeáil cóipeanna cúltaca freisin chuig fillteán…".
 backup_copy_btn	Cóipeáil cóipeanna cúltaca freisin chuig fillteán…
 autostart_off	Tosaigh leis an ríomhaire seo
 autostart_on	Tosaíonn le ríomhaire seo ✓ — sconna chun stad a chur air
 autostart_done_on	Osclaíonn an ríomhaire seo an aip anois nuair a thosaíonn sé — tá freastalaí an tsiopa ar ais tar éis gearradh cumhachta.
 autostart_done_off	Ní osclaíonn an ríomhaire seo an aip níos mó nuair a thosaíonn sé.
+autostart_off_in_windows	Tá sé seo múchta ag Windows. Cas Khaynjo air in aipeanna tosaithe.
 device_forgotten	Rinne an siopa dearmad ar an bhfeiste seo — péireáil é arís leis an gcód reatha atá ag an siopa. Coinnítear na horduithe atá ag fanacht air.
 lan_offline	Freastalaí siopa nach féidir a bhaint amach
 forget_device	Gloine formhéadúcháin
@@ -791,12 +806,19 @@ cloud_sending_code	Cód á sheoladh…
 cloud_code_sent	Seoladh an cód chuig {phone}. Cuir isteach thíos é.
 cloud_continue_with	Lean ar aghaidh le {provider}
 cloud_finish_in_browser	Críochnaigh síniú isteach le {provider} i do bhrabhsálaí…
+cloud_browser_wait_left	Stopfaidh an fanacht i gceann {time}.
+cloud_open_page_again	Oscail an leathanach arís
 cloud_shop	Siopa néil
+cloud_shop_on_web	Ceannaigh nó athnuaigh Khaynjo Cloud ar khaynjo.com
 cloud_sign_out	Logáil amach
 cloud_signed_out	Logáilte amach. Ní shioncrónaítear an siopa seo ón ngléas seo a thuilleadh; coinnítear a chóip sa scamall.
 cloud_sign_out_shop_device	Logáil an siopa amach ar an ngléas siopa
 cloud_sign_out_owner_only	Ní féidir ach leis an Úinéir an siopa seo a logáil amach as scamall Khaynjo
 cloud_sign_out_nothing	Níl an siopa seo sínithe isteach i scamall Khaynjo
+cloud_delete_or_restore	Scrios nó athchóirigh an cuntas
+cloud_delete_or_restore_help	Osclaíonn sé khaynjo.com/account/delete, áit ar féidir leat do chuntas Khaynjo agus a shonraí scamaill a scriosadh, nó cuntas a scrios tú a fháil ar ais. Fanann an siopa ar an ngléas seo.
+cloud_delete_opening	Leathanach an chuntais á oscailt i do bhrabhsálaí…
+cloud_restore_deleted_first	Bhí an siopa seo ar chuntas Khaynjo le do ríomhphost a scrios tú, agus coinnítear a shonraí scamaill. Níor athraíodh aon rud anseo. Chun é a úsáid le {user}, brúigh {button}, sínigh isteach ansin le {user} agus roghnaigh Athchóirigh mo shiopa. Ansin sínigh isteach anseo arís.
 unmark	Bain an marc
 update_my_password	Nuashonraigh mo phasfhocal
 update_my_pin	Nuashonraigh mo shíniú isteach
@@ -1066,6 +1088,12 @@ servers_found_pick	Buaigh ar an siopa ar mhaith leat a nascadh.
 server_host_selected	Ag úsáid {host} — cuir isteach an cód péireála, ansin Péireáil anois.
 print_bill	Clóigh an bille
 table_actions	Gníomhaíochtaí tábla
+order_actions	Gníomhaíochtaí ordaithe
+fire_nothing_held	Níl aon rud á choinneáil — tapáil «Coinnigh» ar mhias ar dtús, ansin seolann «Cúrsa tine» é
+hold_already_sent	Tá an mhias sin sa chistin cheana — cealaigh í ina ionad sin
+split_keep_one	Fág mias amháin ar a laghad ar an mbille seo
+split_counter_done	Rinneadh bille ar leith — tá sé in «Dréachtaí»; tapáil ansin é chun an íocaíocht a ghlacadh
+split_evenly_counter_done	Roinnte ina {n} bille — tá na cinn eile in «Dréachtaí»
 move_merge_table	Bog / comhcheangail tábla
 move_help	Bog ord an tábla seo chuig tábla saor, nó déan é a chomhcheangal le tábla atá ag rith.
 move_target_ph	Ainm an tábla (m.sh. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Níl plean scamaill ag an siopa seo, mar sin níl aon 
 msg_cloud_restore_ended	Tá plean scamaill an tsiopa seo thart, mar sin ní féidir a shonraí a íoslódáil a thuilleadh. Athnuaigh é sa Siopa scamaill agus bain triail eile as.
 msg_cloud_restore_support_only	Tacaíocht amháin atá i bplean an tsiopa seo, mar sin níl aon sonraí dá chuid sa scamall.
 msg_cloud_restore_failed	Stop an íoslódáil sular chríochnaigh sí ({why}). Níor coinníodh aon rud ar an ngléas seo agus tá sonraí an tsiopa slán sa scamall. Bain triail eile as.
-msg_cloud_restore_done	Tá an siopa ar ais ó Khaynjo Cloud: íoslódáladh {n} athrú. Socraigh PIN Úinéara chun é a oscailt.
+msg_cloud_restore_done	Tá an siopa ar ais ó Khaynjo Cloud: íoslódáladh {n} athrú. Cuir isteach do PIN Úinéara, nó roghnaigh ceann nua, chun é a oscailt.
 msg_cloud_restore_other_device	Tá an siopa seo fós oscailte ar ghléas eile. Go dtí go stopann an gléas sin, ní fhaigheann an ceann seo ach a athruithe.
 msg_cloud_restore_downloading	Ag íoslódáil an tsiopa ó Khaynjo Cloud…
 msg_cloud_restore_has_books	Tá a leabhair féin ag an siopa seo anseo cheana, mar sin ní féidir siopa eile a athchóiriú isteach ann.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Gléasanna agus sonraí
 settings_grp_cloud	Teachtaireachtaí agus néal
 settings_side_menu	Barra taoibh: na scáileáin a thaispeántar, agus a n-ord
 settings_side_menu_title	Barra taoibh
+act_setup_loaded	Comhad socraithe lódáilte
+act_setup_undone	Allmhairiú socraithe cealaithe
+setup_files_title	Comhad socraithe an tsiopa
+setup_files_help	Aistrigh socrú siopa idir gléasanna gan síniú isteach ann: biachlár, praghsanna, grianghraif, táblaí, foireann (riamh a bPINanna) agus socruithe. Riamh billí ná íocaíochtaí.
+setup_save_btn	Sábháil socrú an tsiopa mar chomhad…
+setup_help_btn	Seol cóip le haghaidh cabhrach leis an socrú…
+setup_load_btn	Lódáil comhad socraithe…
+setup_undo_btn	Cealaigh an t-allmhairiú socraithe deireanach
+setup_changes_btn	Sábháil m'athruithe mar chomhad…
+setup_open_copy	Oscail cóip socraithe…
+setup_copy_banner	Is cóip socraithe de {shop} í seo. Ní ghlacann sí billí agus ní théann sí chuig an scamall riamh. Déan na hathruithe, sábháil iad mar chomhad agus seol chuig an siopa é.
+setup_review_title	Seiceáil cad a athraíonn an comhad
+setup_review_from	Ó {who}, déanta {when}. Marcáilte le ✓: {n} as {m} athrú.
+setup_review_before	Lódáladh an comhad seo anseo cheana.
+setup_review_open_orders	Tá roinnt orduithe oscailte: ní athraíonn rátaí cánach go dtí go ndúnfar iad.
+setup_review_tap	Cuirfear línte le ✓ i bhfeidhm: tapáil líne chun a ✓ a chur leis nó a bhaint. Fiafraíonn líne le ? cé acu atá i gceist: tapáil í chun roghnú.
+setup_yes_off	Tapáil anseo chun aontú leis na hathruithe marcáilte le ⚠ (airgead, cánacha, cearta)
+setup_yes_on	✓ Aontaíonn tú leis na hathruithe marcáilte le ⚠ (airgead, cánacha, cearta)
+setup_apply	Cuir na hathruithe marcáilte i bhfeidhm ({n})
+setup_line_add	cuir leis
+setup_line_remove	bain
+setup_line_new	cuir leis mar nua
+setup_line_same	mar an gcéanna le “{name}”
+setup_line_conflict	athraithe anseo freisin: fanann do cheann féin mura marcálann tú le ✓ é
+setup_val_changed	athraithe
+setup_val_photo	grianghraf nua
+setup_val_empty	folamh
+setup_val_on	air
+setup_val_off	as
+setup_applied	Socrú lódáilte ({n} athrú). Chun é a chealú: Socruithe → Cúltaca → Cealaigh an t-allmhairiú socraithe deireanach.
+setup_saved	Comhad socraithe sábháilte.
+setup_save_failed	Níorbh fhéidir an comhad socraithe a shábháil.
+setup_nothing	Níl aon rud sa chomhad seo a athraíonn an siopa seo.
+setup_undone	Allmhairiú socraithe cealaithe: {n} curtha ar ais, {k} coinnithe toisc gur athraíodh iad ó shin.
+setup_first_summary	Lódáil socrú “{shop}” a d'ullmhaigh {who}? Déanann sé {n} athrú sa siopa nua seo: {what}. Gheobhaidh an fhoireann a bPINanna uait níos déanaí.
+setup_load_it	Lódáil é
+setup_copy_opened	Osclaíodh cóip socraithe de {shop}. Roghnaigh PIN di, déan na hathruithe, ansin sábháil iad mar chomhad i Socruithe → Cúltaca.
+setup_copy_name	{shop} (cóip socraithe)
+setup_kind_unit	Aonad
+setup_kind_conversion	Tiontú aonad
+setup_kind_tax_rate	Ráta cánach
+setup_kind_station	Stáisiún cistine
+setup_kind_category	Catagóir
+setup_kind_area	Limistéar
+setup_kind_table	Tábla
+setup_kind_offer	Tairiscint
+setup_kind_dish	Mias
+setup_kind_staff	Ball foirne
+setup_kind_customer	Custaiméir
+setup_kind_setting	Socrú siopa
+setup_field_name	ainm
+setup_field_price	praghas
+setup_field_photo	grianghraf
+setup_field_category	catagóir
+setup_field_station	stáisiún cistine
+setup_field_tax	cáin
+setup_field_aliases	ainmneacha eile
+setup_field_available	ar fáil
+setup_field_role	ról
+setup_field_rights	cearta
+setup_field_phone	fón
+setup_field_note	nóta
+setup_field_active	air nó as
+setup_field_recipe	oideas
+setup_field_stock	rianú stoic
+setup_field_order	ord
+setup_field_area	limistéar
+setup_field_rate	ráta
+setup_field_details	sonraí
+setup_set_bill	formáid an bhille
+setup_set_kot	ticéid chistine
+setup_set_tax	cáin
+setup_set_pay	íocaíochtaí
+setup_set_shop	ainm agus lógó an tsiopa
+setup_set_screens	scáileáin agus barra taoibh
+setup_set_other	socruithe eile
+pin_hint_old_or_new	Tháinig do PIN Úinéara ar ais ón scamall: cuir isteach é, nó roghnaigh ceann nua
+msg_setup_photo_damaged	Tá grianghraf sa chomhad socraithe damáistithe. Iarr an comhad arís.
+msg_setup_copy_no_tills	Ní féidir scipéid bhreise a bheith ag cóip socraithe.
+msg_setup_copy_no_cloud	Fanann cóip socraithe ar an ngléas seo agus ní théann sí chuig an scamall riamh.
+msg_setup_open_orders	Críochnaigh na horduithe oscailte ar dtús: ní féidir rátaí cánach a athrú fad atá orduithe oscailte.
+msg_xtill_load_setup_file	Lódáil comhad socraithe
+msg_setup_not_copy	Ní féidir ach le cóip socraithe a hathruithe a shábháil mar chomhad.
+msg_xtill_save_setup_file	Sábháil comhad socraithe
+msg_setup_needs_yes	Teastaíonn do thoiliú ar leith ó roinnt athruithe ar dtús.
+msg_setup_wrong_shop	Rinneadh na hathruithe seo do shiopa eile.
+msg_setup_is_copy	Is cóip de shiopa é an comhad seo le haghaidh cabhrach leis an socrú. Oscail é mar chóip socraithe ar ghléas an chúntóra.
+msg_setup_undone_already	Cealaíodh an t-allmhairiú seo cheana.
+msg_setup_copy_no_bills	Is cóip socraithe í seo: ní féidir léi billí a ghlacadh. Sábháil d'athruithe mar chomhad agus seol chuig an siopa é.
+msg_setup_not_setup	Ní comhad socraithe Khaynjo é seo.
+msg_setup_unknown_kind	Tá rud éigin sa chomhad socraithe seo nach n-aithníonn an Khaynjo seo. Nuashonraigh an aip ar dtús.
+msg_setup_damaged	Tá an comhad socraithe seo damáistithe nó neamhiomlán. Iarr arís é.
+msg_setup_newer	Rinne Khaynjo níos nuaí an comhad socraithe seo. Nuashonraigh an aip ar dtús.
+msg_setup_not_fresh	Tá billí ag an siopa seo cheana, mar sin ní féidir é a lódáil mar shiopa nua.
+msg_xtill_undo_setup_import	Cealaigh allmhairiú socraithe
+msg_setup_nothing_to_apply	Níl aon rud le cur i bhfeidhm

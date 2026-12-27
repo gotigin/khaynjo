@@ -2,6 +2,10 @@
 
 Commands and paths below are from the **workspace root** (parent of `docs/`).
 
+**Branches:** [BRANCHES.md](BRANCHES.md) — new work branches from `pre-production`
+and its pull request goes into `pre-production`; `main` only takes it when the owner
+calls the app production ready. Live deploys and releases come from `main`.
+
 **Testing:** [TESTING.md](TESTING.md) — tests protect product intent; never gut
 requirements (tax, auth, payments, …) to force a green check. Cursor rule
 `.cursor/rules/tests-serve-product.mdc` always applies.
@@ -1531,6 +1535,13 @@ the Store runs the same checks on every upload. Two steps:
 | Application manifest: `asInvoker`, Windows 10/11 `supportedOS`, PerMonitorV2 | UAC, OS-version, high-DPI tests | `scripts/windows/win_resources.rs` via each `apps/<app>/build.rs` (`windres`) |
 | Version info (CompanyName, ProductName, File/ProductVersion, OriginalFilename) and the icon | file-version / branding checks, Explorer | same; version from `Cargo.toml`, name from `KUMKAJ_APP_LABEL`, icon `resources/icon.ico` |
 | MSIX: Identity + Publisher CN, `runFullTrust`, `Windows.Desktop` MinVersion 10.x, every logo present, BlockMap, no `.pdb` | package sanity, manifest resources, branding | `scripts/build-msix.sh` / `scripts/msix/pack_msix.sh` |
+| MSIX, the Desktop Bridge test list ([Microsoft](https://learn.microsoft.com/windows/uwp/debug-test-perf/windows-desktop-bridge-app-tests)), 2026-12-23: Version revision 0; no `DesktopApplicationPath`; manifest well-formed; no special-use capabilities (`enterpriseAuthentication`, `sharedUserCertificates`, `documentsLibrary`); manifest strings present, trimmed, within length; no `ms-resource:` without `resources.pri`; every image readable, under 204,800 bytes, the unscaled size its slot needs, not one flat colour; no `Registry.dat` / drivers; every PE file in the package matches the manifest architecture; no banned files or private keys (`.pfx` `.snk` `.p12` `.pvk`); no debug runtime imports; notes for the optional tests (unsigned PE files, archives holding executables, `CreateProcessW`) | App capabilities, App manifest resources, Package compliance, Platform appropriate files, Windows security features, Debug configuration, Package sanity | `scripts/windows/wack-precheck.sh` |
+
+**What only Windows can check** (run-wack.ps1 on a Windows 10/11 machine or VM, and
+Partner Center): the package installs, launches and closes without a crash or hang
+(Crashes and hangs), the signature and install flow, Supported API on managed binaries
+(none here), Windows Runtime metadata (no `.winmd` here), and whatever the Store adds
+after upload.
 
 **2. On Windows (before a Store submission)** — copy `dist/` and `scripts/windows/` to
 the Windows machine (or share the workspace folder with it), open
@@ -1541,6 +1552,12 @@ an **elevated** PowerShell and run:
 .\scripts\windows\run-wack.ps1 -Package Z:\dist\Khaynjo-1.0.10.msi    # sideload path
 .\scripts\windows\run-wack.ps1 -Cleanup                               # remove the test cert
 ```
+
+In a VM with a host shared folder, put `wack-in-vm.ps1`, `run-wack.ps1`, the
+`.msix` (and `winsdksetup.exe` if the kit is not installed yet) in that folder
+and run `wack-in-vm.ps1` with PowerShell: it asks for admin, installs the kit
+if missing, runs the test on a local copy, and writes `wack-in-vm.log` and the
+report XML back into the shared folder.
 
 Needs the Windows SDK components *Windows App Certification Kit* and *Signing
 Tools for Desktop Apps*. For an `.msix` the script reads the Publisher from

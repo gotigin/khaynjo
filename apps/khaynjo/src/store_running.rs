@@ -20,6 +20,18 @@ use crate::domain::{
 use chrono::Local;
 use rusqlite::{params, Connection, OptionalExtension};
 
+/// What the target table must be when an order with no table goes to one
+/// ([`Store::counter_order_to_table`]).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub enum CounterSeat {
+    /// The whole order, to a free table (Move here).
+    Move,
+    /// The whole order, onto a running table's bill (Merge into it).
+    Merge,
+    /// One dish, to any table (the dish's Move).
+    Line,
+}
+
 /// Sort key that puts `D2` before `D10` (owners number tables, not spell them).
 pub(crate) fn natural_key(name: &str) -> Vec<(String, u64)> {
     let mut out = Vec::new();
@@ -1811,6 +1823,315 @@ impl Store {
         Ok(())
     }
 
+    // —— Orders with no table (Counter, Takeaway, Delivery) ——
+    //
+    // Such an order lives in the till's cart until it is paid (it has no
+    // running order). What a table's order gets from its running lines —
+    // cancel after KOT with a kitchen slip, NC, moving to a table — is
+    // written here so the books, the kitchen and the reports see it the
+    // same way. Cancelled and NC dishes are kept as running lines on a
+    // closed record order with no table, so "Cancelled after KOT" and
+    // "Complimentary (NC)" count them like a table's.
+
+    /// A closed order with no table that only holds cancel / NC records.
+    fn counter_record_order(&self, actor: &StaffMember) -> Result<String, String> {
+        let id = new_id();
+        let now = Local::now().to_rfc3339();
+        self.conn
+            .execute(
+                "INSERT INTO running_orders(id, table_id, status, opened_at, opened_by, closed_at)
+                 VALUES(?1, '', 'closed', ?2, ?3, ?2)",
+                params![id, now, actor.name],
+            )
+            .map_err(|e| e.to_string())?;
+        Ok(id)
+    }
+
+    /// Cancel dishes of an order with no table that the kitchen already
+    /// has. `lines` are the till's lines with the quantity to cancel; `place`
+    /// names the order on the slip ("Counter", "Takeaway"). One cancel slip
+    /// per kitchen. Returns the slips' KOT ids, for printing.
+    pub fn cancel_counter_lines(
+        &self,
+        lines: &[RunningLine],
+        reason: &str,
+        prepared: bool,
+        place: &str,
+        actor: &StaffMember,
+        approval_pin: Option<&str>,
+    ) -> Result<Vec<String>, String> {
+        self.assert_server_writer("Cancel an item")?;
+        let reason = reason.trim();
+        if reason.is_empty() {
+            return Err("Say why it is cancelled (e.g. guest changed mind, out of stock)".into());
+        }
+        if lines.is_empty() {
+            return Err("Pick an item first".into());
+        }
+        if lines.iter().any(|l| l.qty_milli <= 0 || l.kot_id.trim().is_empty()) {
+            return Err("Cancel between 1 and the quantity sent".into());
+        }
+        let approver = self.check_right(actor, Right::CancelSentItem, approval_pin)?;
+        let approved_by = approver.as_ref().map(|a| a.name.clone()).unwrap_or_default();
+        let now = Local::now().to_rfc3339();
+        self.in_transaction(|| {
+            let order_id = self.counter_record_order(actor)?;
+            let mut by_station: Vec<(String, Vec<String>)> = Vec::new();
+            for (seq, line) in lines.iter().enumerate() {
+                self.insert_running_line(
+                    &RunningLine {
+                        id: new_id(),
+                        order_id: order_id.clone(),
+                        cancelled: true,
+                        complimentary: false,
+                        reason: reason.to_string(),
+                        prepared,
+                        changed_by: actor.name.clone(),
+                        approved_by: approved_by.clone(),
+                        created_at: now.clone(),
+                        created_by: actor.name.clone(),
+                        held: false,
+                        ..line.clone()
+                    },
+                    seq as i64,
+                )?;
+                let qty = crate::domain::format_qty_display(
+                    line.qty_milli,
+                    crate::domain::milli_to_whole_qty(line.qty_milli),
+                    &line.unit_label,
+                );
+                let item = format!("{qty} {}", line.name);
+                let station = line.station_id.trim().to_string();
+                match by_station.iter_mut().find(|(s, _)| *s == station) {
+                    Some((_, items)) => items.push(item.clone()),
+                    None => by_station.push((station, vec![item.clone()])),
+                }
+                self.audit(
+                    actor,
+                    "kot.cancel_item",
+                    &format!(
+                        "{item} · {place} · {reason} · {} · approved by {}",
+                        if prepared {
+                            "already cooked (wastage)"
+                        } else {
+                            "not cooked"
+                        },
+                        if approved_by.is_empty() {
+                            actor.name.as_str()
+                        } else {
+                            approved_by.as_str()
+                        }
+                    ),
+                )?;
+            }
+            let mut kots = Vec::new();
+            for (station, items) in &by_station {
+                kots.push(self.insert_kot(
+                    &format!("{place} · CANCEL {} — {reason}", items.join(", ")),
+                    (station, "", ""),
+                    0,
+                    "cancel",
+                    actor,
+                )?);
+            }
+            Ok(kots)
+        })
+    }
+
+    /// Make a dish of an order with no table complimentary (NC), or charge
+    /// it again. The till marks its own line; this checks the right, keeps
+    /// the record for the NC report and the audit.
+    pub fn set_counter_line_complimentary(
+        &self,
+        line: &RunningLine,
+        on: bool,
+        reason: &str,
+        place: &str,
+        actor: &StaffMember,
+        approval_pin: Option<&str>,
+    ) -> Result<(), String> {
+        self.assert_server_writer("Change a bill")?;
+        let reason = reason.trim();
+        if on && reason.is_empty() {
+            return Err("Say why it is complimentary (e.g. owner's guest, late food)".into());
+        }
+        let approver = self.check_right(actor, Right::Complimentary, approval_pin)?;
+        let approved_by = approver.map(|a| a.name).unwrap_or_default();
+        self.in_transaction(|| {
+            if on {
+                let order_id = self.counter_record_order(actor)?;
+                self.insert_running_line(
+                    &RunningLine {
+                        id: new_id(),
+                        order_id,
+                        cancelled: false,
+                        complimentary: true,
+                        reason: reason.to_string(),
+                        changed_by: actor.name.clone(),
+                        approved_by: approved_by.clone(),
+                        created_at: Local::now().to_rfc3339(),
+                        created_by: actor.name.clone(),
+                        held: false,
+                        ..line.clone()
+                    },
+                    0,
+                )?;
+            } else {
+                // Charged again: the NC record goes, as a table line's flag would.
+                self.conn
+                    .execute(
+                        "DELETE FROM running_lines WHERE id = (
+                             SELECT l.id FROM running_lines l
+                               JOIN running_orders o ON o.id = l.order_id
+                              WHERE o.table_id = '' AND o.status = 'closed'
+                                AND l.complimentary = 1 AND l.cancelled = 0
+                                AND l.kot_id = ?1 AND l.product_id = ?2
+                              ORDER BY l.created_at DESC LIMIT 1)",
+                        params![line.kot_id, line.product_id],
+                    )
+                    .map_err(|e| e.to_string())?;
+            }
+            self.audit(
+                actor,
+                if on { "bill.complimentary" } else { "bill.charge_again" },
+                &format!(
+                    "{} · {place} · {} · value {}{}",
+                    line.name,
+                    reason,
+                    crate::locale::format_money(line.value_paise(), &self.locale_settings()?.currency),
+                    if approved_by.is_empty() {
+                        String::new()
+                    } else {
+                        format!(" · approved by {approved_by}")
+                    }
+                ),
+            )?;
+            Ok(())
+        })
+    }
+
+    /// An order with no table goes to a table (the guests sat down, or one
+    /// dish belongs to a table). `mode` says what the target must be, as
+    /// Move / merge does for a table: [`CounterSeat::Move`] needs a free
+    /// table, [`CounterSeat::Merge`] a running one, [`CounterSeat::Line`]
+    /// (one dish) either. Sent dishes keep their KOT; new ones wait on the
+    /// table for Send KOT. A whole order's kitchen tickets follow it, and
+    /// its parked draft (if it was one) closes.
+    pub fn counter_order_to_table(
+        &self,
+        table_id: &str,
+        lines: &[crate::domain::CartLine],
+        mode: CounterSeat,
+        draft_id: Option<&str>,
+        actor: &StaffMember,
+        approval_pin: Option<&str>,
+    ) -> Result<(), String> {
+        self.assert_server_writer("Move items")?;
+        self.check_right(actor, Right::MoveTable, approval_pin)?;
+        let lines: Vec<_> = lines.iter().filter(|l| l.qty_milli > 0).collect();
+        if lines.is_empty() {
+            return Err("Pick the items to move".into());
+        }
+        if let Some(l) = lines.iter().find(|l| l.is_sent() && l.kot_id == "queued") {
+            return Err(format!("{} is waiting to send — it can be changed once the kitchen has it", l.name));
+        }
+        let label = self.table_label(table_id)?;
+        if label.is_empty() {
+            return Err("Table not found".into());
+        }
+        let busy = self.running_order(table_id)?;
+        match mode {
+            CounterSeat::Move if busy.is_some() => {
+                return Err("That table is running — use Merge into it to join two tables".into());
+            }
+            CounterSeat::Merge if busy.is_none() => {
+                return Err(
+                    "That table is free — use Move here, or Merge into it on a running table".into(),
+                );
+            }
+            _ => {}
+        }
+        self.in_transaction(|| {
+            let order_id = self.ensure_running_order(table_id, actor)?;
+            let now = Local::now().to_rfc3339();
+            let mut kot_ids: Vec<String> = Vec::new();
+            for line in lines.iter().filter(|l| l.is_sent()) {
+                let seq = self.next_line_seq(&order_id)?;
+                let applied = line.applied_total().paise();
+                let actual = line.actual_total().paise();
+                self.insert_running_line(
+                    &RunningLine {
+                        id: new_id(),
+                        order_id: order_id.clone(),
+                        kot_id: line.kot_id.clone(),
+                        product_id: line.product_id.clone(),
+                        name: line.name.clone(),
+                        unit_price_paise: line.unit_price.paise(),
+                        line_total_paise: if line.complimentary || applied == actual {
+                            -1
+                        } else {
+                            applied
+                        },
+                        qty_milli: line.qty_milli,
+                        unit_label: line.unit_label.clone(),
+                        note: line.kitchen_note(),
+                        complimentary: line.complimentary,
+                        created_at: now.clone(),
+                        created_by: actor.name.clone(),
+                        station_id: line.station_id.clone(),
+                        ..Default::default()
+                    },
+                    seq,
+                )?;
+                if !kot_ids.contains(&line.kot_id) {
+                    kot_ids.push(line.kot_id.clone());
+                }
+            }
+            let unsent: Vec<crate::domain::CartLine> =
+                lines.iter().filter(|l| !l.is_sent()).map(|l| (*l).clone()).collect();
+            if !unsent.is_empty() {
+                self.seat_unsent_lines(table_id, &unsent, actor)?;
+            }
+            if mode != CounterSeat::Line {
+                // The kitchen sees the table on the order's tickets now.
+                for kot in &kot_ids {
+                    self.conn
+                        .execute(
+                            "UPDATE kot_tickets SET table_id = ?2, order_id = ?3
+                              WHERE id = ?1 AND COALESCE(order_id, '') = ''",
+                            params![kot, table_id, order_id],
+                        )
+                        .map_err(|e| e.to_string())?;
+                }
+            }
+            // More on the bill: a printed bill needs printing again.
+            self.conn
+                .execute(
+                    "UPDATE running_orders SET status = 'running', printed_at = '' WHERE id = ?1",
+                    params![order_id],
+                )
+                .map_err(|e| e.to_string())?;
+            if busy.is_some() {
+                self.conn
+                    .execute(
+                        "UPDATE tables_dining SET status = ?2 WHERE id = ?1",
+                        params![table_id, TableStatus::Occupied.as_str()],
+                    )
+                    .map_err(|e| e.to_string())?;
+            }
+            if let Some(id) = draft_id.filter(|id| !id.trim().is_empty()) {
+                // Already gone is fine: the order is on the table either way.
+                let _ = self.discard_counter_draft(id, actor);
+            }
+            self.audit(
+                actor,
+                if mode == CounterSeat::Line { "table.move_items" } else { "table.move" },
+                &format!("{} item(s) · no table → {label}", lines.len()),
+            )?;
+            Ok(())
+        })
+    }
+
     /// Move some sent lines to another table's order (guest moved, wrong
     /// table punched). The kitchen tickets stay as they were.
     pub fn move_running_lines(
@@ -3566,6 +3887,86 @@ mod tests {
         assert!(text.contains("CANCEL") && text.contains("Thali"), "{text}");
         let report = s.cancellations_and_nc_text().unwrap();
         assert!(report.contains("Guest changed mind") && report.contains("cooked"), "{report}");
+    }
+
+    /// An order with no table gets what a table's order gets (owner,
+    /// 2026-12-26): cancel after KOT with a slip and a record, NC and
+    /// charge again, and going to a table with its KOTs.
+    #[test]
+    fn an_order_with_no_table_cancels_gives_free_and_sits_down() {
+        use crate::domain::{CounterEdit, OrderType};
+        use crate::store::CounterSeat;
+        let shop = shop();
+        let s = &shop.store;
+        let mut cart = Cart::default();
+        cart.set_order_type(OrderType::Takeaway);
+        cart.add_or_bump(&shop.thali);
+        cart.add_or_bump(&shop.thali);
+        cart.add_or_bump(&shop.chaas);
+        let kots = s.send_kot(&cart.to_kot_draft().unwrap(), None, &shop.cashier).unwrap();
+        cart.mark_new_lines_sent(&kots[0]);
+        let thali = cart.lines.iter().position(|l| l.name == "Thali").unwrap();
+        let chaas = cart.lines.iter().position(|l| l.name == "Chaas").unwrap();
+
+        // Cancel one Thali: a reason, the right (a cashier needs approval).
+        let mut one = cart.lines[thali].to_bill_line();
+        one.qty_milli = 1000;
+        assert!(s.cancel_counter_lines(&[one.clone()], "", false, "Takeaway", &shop.owner, None).is_err());
+        let err = s
+            .cancel_counter_lines(&[one.clone()], "Changed mind", false, "Takeaway", &shop.cashier, None)
+            .unwrap_err();
+        assert!(err.contains("approval"), "{err}");
+        let slips = s
+            .cancel_counter_lines(&[one], "Changed mind", true, "Takeaway", &shop.cashier, Some("9999"))
+            .unwrap();
+        assert_eq!(slips.len(), 1);
+        let text = s.format_kot_text(&slips[0]).unwrap();
+        assert!(text.contains("CANCEL") && text.contains("Thali") && text.contains("Takeaway"), "{text}");
+        cart.apply_counter_edit(&CounterEdit::Drop(cart.counter_pick(thali, Some(1000)).into_iter().collect()));
+        assert_eq!(cart.lines[thali].qty_milli, 1000, "one Thali left on the ticket");
+        let report = s.cancellations_and_nc_text().unwrap();
+        assert!(report.contains("Cancelled after KOT: 1") && report.contains("Changed mind"), "{report}");
+        assert!(s.list_running_orders().unwrap().is_empty(), "the record is no open order");
+
+        // NC the Chaas, then charge it again.
+        let chaas_line = cart.lines[chaas].to_bill_line();
+        assert!(s
+            .set_counter_line_complimentary(&chaas_line, true, "Regular", "Takeaway", &shop.waiter, Some("9999"))
+            .is_err(), "a waiter may not give food away");
+        s.set_counter_line_complimentary(&chaas_line, true, "Regular", "Takeaway", &shop.owner, None)
+            .unwrap();
+        assert!(s.cancellations_and_nc_text().unwrap().contains("Complimentary (NC): 1"));
+        s.set_counter_line_complimentary(&chaas_line, false, "", "Takeaway", &shop.owner, None)
+            .unwrap();
+        assert!(s.cancellations_and_nc_text().unwrap().contains("Complimentary (NC): 0"));
+
+        // Sit down: Move needs a free table, Merge a running one.
+        shop.kot("D2", &[(&shop.chaas, 1)]);
+        let d1 = shop.table("D1");
+        let d2 = shop.table("D2");
+        assert!(s
+            .counter_order_to_table(&d2.id, &cart.lines, CounterSeat::Move, None, &shop.owner, None)
+            .is_err());
+        assert!(s
+            .counter_order_to_table(&d1.id, &cart.lines, CounterSeat::Merge, None, &shop.owner, None)
+            .is_err());
+        s.counter_order_to_table(&d1.id, &cart.lines, CounterSeat::Move, None, &shop.owner, None)
+            .unwrap();
+        let order = s.running_order(&d1.id).unwrap().unwrap();
+        assert_eq!(order.live_lines().count(), 2);
+        assert!(order.lines.iter().all(|l| l.kot_id == kots[0]), "sent dishes keep their KOT");
+        let kot_table: String = s
+            .conn
+            .query_row("SELECT table_id FROM kot_tickets WHERE id = ?1", rusqlite::params![kots[0]], |r| r.get(0))
+            .unwrap();
+        assert_eq!(kot_table, d1.id, "the kitchen sees the table");
+        assert_eq!(shop.table("D1").running_total_paise, Money::from_rupees(230).paise());
+        // And a whole order merges onto a running table's bill.
+        let mut more = Cart::default();
+        more.add_or_bump(&shop.thali);
+        s.counter_order_to_table(&d2.id, &more.lines, CounterSeat::Merge, None, &shop.owner, None)
+            .unwrap();
+        assert_eq!(shop.table("D2").running_total_paise, Money::from_rupees(230).paise());
     }
 
     #[test]

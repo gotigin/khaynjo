@@ -191,6 +191,18 @@ settings_sec_bill	बिल & KOT प्रारूप च
 settings_sec_selling	योजनाएं ते बिक्री
 bill_kot_tab_bill	बिल
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	WhatsApp पर A4 सफें पर PDF बनाइयै भेजेआ जंदा ऐ; लम्मा बिल होर सफें पर चली जंदा ऐ। जिच्चर तुस इत्थै नेईं बदलदे, एह् बिल आंगर गै रौंह्दा ऐ।
+wa_format_reset_done	WhatsApp बिल फ्ही बिल आंगर गै होई गेआ
+bill_kot_tab_sms	SMS
+sms_bill_default	{shop} औने आस्तै धन्नवाद। बिल {bill_no}, कुल {total}, {date}।
+sms_format_note	दुकान दे SMS फोन थमां ग्राहक दे नंबर पर टैक्स्ट संदेश बनाइयै भेजेआ जंदा ऐ। अपना टैक्स्ट लिखो जां एह्दा गै रक्खो; जोड़ने आस्तै कोई फील्ड दबाओ।
+sms_format_ph	तुंदा बिल SMS टैक्स्ट
+sms_count_line	हर बिल च {n} SMS लगदे न: {used} अक्खर, इक SMS च {per} औंदे न।
+sms_no_gateway	हाली तगर कोई SMS फोन नेईं जोड़ेआ गेदा। सैटिंग → SMS च जोड़ो; फ्ही काउंटर SMS चुनी सकदा ऐ।
+sms_format_reset_done	बिल SMS फ्ही तेआर टैक्स्ट बरतदा ऐ
+sms_send_bill	SMS भेजो
+sms_bill_waits	बिल SMS रुकेआ ऐ: SMS फोन जवाब नेईं दिंदा
 settings_sec_alerts	अलर्ट दे
 alerts_help	स्टेटस संदेश तुंदे आस्तै स्क्रीन पर किन्नी देर रौंह्दे न (इस लॉगिन)।
 snack_secs_ph	सेकंड (3-60, डिफ़ॉल्ट 10) ऐ।
@@ -336,6 +348,7 @@ device_use_q	इस उपकरण दा इस्तेमाल किस �
 choose_server	इक सर्वर चुनो
 choose_server_hint	इक मौजूदा सर्वर खोह् ल्लो, जां कुसै होर कारोबार आस्तै इक बनाओ.
 create_new_server	नमां सर्वर बनाओ
+shop_open_elsewhere	एह् दुकान इस कंप्यूटर उप्पर दूई Khaynjo खिड़की च पैह्लें गै खु'ल्ली दी ऐ। उसै खिड़की दा इस्तेमाल करो, जां उसी बंद करियै फ्ही कोशश करो।
 open_server	खुला
 new_server_name_ph	नमां सर्वर दा नांऽ (वैकल्पिक)
 server_remove_pin_ph	मालिक PIN किसी सर्वर गी हटाने लेई
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	नए ग्राहक या आपूर्त�
 next_order	अगला आर्डर (साफ डेस्क)
 nav_drafts	ड्राफ्ट
 park_draft	ड्राफ्ट च रक्खो
-drafts_help	काउंटर दे ओह् अधूरे ऑर्डर जेह्ड़े तुसें बिच्च गै रोकी रक्खे न — «भुगतान ले» होने तगर एह् बही च नेईं जंदे। कार्ड टैप करो तां ओह् «रेस्टोरेंट दा ऑर्डर» पर फ्ही खु'ल्ली जाग; «ड्राफ्ट हटाओ» कन्नै ड्राफ्ट हटी जंदा ऐ। «दिन बंद करो» कन्नै एह् साफ नेईं होंदे।
+drafts_help	काउंटर दे ओह् अधूरे ऑर्डर जेह्ड़े तुसें बिच्च गै रोकी रक्खे न — «भुगतान ले» होने तगर एह् बही च नेईं जंदे। «ऑर्डर» («काउंटर», «टेकअवे» जां «डिलीवरी») पर «ड्राफ्ट च रक्खो» खु'ल्ले ऑर्डर गी इत्थें रक्खी दिंदा ऐ, ते «बंटवारा बिल» बी। कार्ड टैप करो तां ओह् «ऑर्डर» पर फ्ही खु'ल्ली जाग; «ड्राफ्ट हटाओ» कन्नै ड्राफ्ट हटी जंदा ऐ। «दिन बंद करो» कन्नै एह् साफ नेईं होंदे।
 drafts_park_nothing	रक्खने लेई किश नेईं — कार्ट च आइटम जोड़ो
 drafts_park_counter_only	«ड्राफ्ट च रक्खो» सिर्फ काउंटर दे ऑर्डर लेई ऐ — टेबल दा ऑर्डर छोड़ो जां «डाइनिंग हॉल» बरतो
 drafts_parked	«ड्राफ्ट» च रक्खी दित्ता — काउंटर खाली ऐ
@@ -520,7 +533,7 @@ drafts_discard	ड्राफ्ट हटाओ
 drafts_discarded	ड्राफ्ट हटाई दित्ता
 drafts_gone	ओह् ड्राफ्ट हून सूची च नेईं ऐ
 drafts_closed	उस ड्राफ्ट दा भुगतान होई चुके दा ऐ जां ओह् हटाई दित्ता गेदा ऐ
-drafts_empty	अजें कोई ड्राफ्ट नेईं। «काउंटर» पर व्यंजन जोड़ो ते «ड्राफ्ट च रक्खो» टैप करो।
+drafts_empty	अजें कोई ड्राफ्ट नेईं।
 drafts_card_kind	ड्राफ्ट
 drafts_card_no_lines	कोई आइटम नेईं
 drafts_card_lines	आइटम
@@ -599,11 +612,13 @@ floor_zoom_auto	ऑटो
 backup_auto	हर रोज स्वचालित रूप कन्नै बैकअप लैता जंदा ऐ · पिछले {when} · पिछले 14 दिनें गी {dir} च रक्खेआ जंदा ऐ।
 backup_auto_none	हर रोज स्वतः बैकअप लैता जंदा ऐ — पैह्ला इक पल च चलदा ऐ।
 backup_copy_to	प्रतियां बी {dir} च जांदे न।
+backup_store_note	एह् Microsoft Store आह्ली ऐप ऐ: इसगी अनइंस्टॉल करने कन्नै एह् दुकान ते इसदे बैकअप इस कंप्यूटर थमां मिटी जंदे न। कुसै होर थाह्र कॉपी रक्खने लेई "बैकअप गी बी इक फोल्डर च कॉपी करो..." बरतो।
 backup_copy_btn	बैकअप गी बी इक फोल्डर च कॉपी करो...
 autostart_off	इस कंप्यूटर कन्नै शुरू करो
 autostart_on	इस कंप्यूटर कन्नै शुरू होंदा ऐ ✓ — रुकने लेई टैप करो
 autostart_done_on	एह् कंप्यूटर हून शुरू होने पर ऐप खोह् लदा ऐ — बिजली कटौती दे बाद दुकान दा सर्वर वापस आई गेदा ऐ।
 autostart_done_off	एह् कंप्यूटर शुरू होने पर ऐप नेईं खोह् लदा ऐ।
+autostart_off_in_windows	Windows ने एह् बंद करी ओड़ेआ ऐ। स्टार्टअप ऐप च Khaynjo चालू करो।
 device_forgotten	दुकान इस डिवाइस गी भुल्ली गेई — इसगी दुकान दे मौजूदा कोड कन्नै फिरी जोड़ी देओ। इस पर इंतजार करदे आर्डर रखे जांदे न।
 lan_offline	दुकान सर्वर अप्राप्य
 forget_device	भूल जाओ
@@ -791,12 +806,19 @@ cloud_sending_code	कोड भेजेआ जा करदा ऐ...
 cloud_code_sent	{phone} पर कोड भेजेआ गेआ। हेठ पाओ।
 cloud_continue_with	{provider} कन्नै जारी रक्खो
 cloud_finish_in_browser	अपने ब्राउज़र च {provider} कन्नै साइन इन पूरा करो...
+cloud_browser_wait_left	{time} च इंतजार बंद होई जाग।
+cloud_open_page_again	पन्ना फ्ही खोलो
 cloud_shop	क्लाउड दुकान
+cloud_shop_on_web	khaynjo.com उप्पर Khaynjo Cloud खरीदो जां रिन्यू करो
 cloud_sign_out	साइन आउट
 cloud_signed_out	साइन आउट होई गेआ। हून एह् हट्टी इस डिवाइस थमां सिंक नेईं होंदी; क्लाउड च इसदी कापी रक्खी दी ऐ।
 cloud_sign_out_shop_device	दुकान दे डिवाइस पर दुकान साइन आउट करो
 cloud_sign_out_owner_only	सिर्फ मालिक गै इस दुकान गी खैंजो क्लाउड थमां साइन आउट करी सकदा ऐ
 cloud_sign_out_nothing	एह् दुकान खैंजो क्लाउड च साइन इन नेईं ऐ
+cloud_delete_or_restore	खाता मिटाओ जां बहाल करो
+cloud_delete_or_restore_help	khaynjo.com/account/delete खोह्‌लदा ऐ, जित्थें तुस अपना Khaynjo खाता ते उसदा क्लाउड डेटा मिटाई सकदे ओ, जां मिटाए दा खाता वापस हासल करी सकदे ओ। इस उपकरण पर दुकान बनी रौह्‌ग।
+cloud_delete_opening	तुंदे ब्राउज़र च खाते दा सफा खुल्ला करदा ऐ…
+cloud_restore_deleted_first	एह् दुकान तुंदे ईमेल आह्‌ले इक Khaynjo खाते पर ही जेह्‌ड़ा तुसें मिटाई दित्ता, ते उसदा क्लाउड डेटा रक्खेआ गेदा ऐ। इत्थें किश नेईं बदलेआ। इसगी {user} कन्नै बरतने लेई {button} दबाओ, उत्थें {user} कन्नै साइन इन करो ते «मेरी दुकान बहाल करो» चुनो। फ्ही इत्थें दबारा साइन इन करो।
 unmark	अनमार्क
 update_my_password	मेरा पासवर्ड अपडेट करो
 update_my_pin	मेरा साइन-इन अपडेट करो
@@ -1066,6 +1088,12 @@ servers_found_pick	जिस दुकान कन्नै तुस कने
 server_host_selected	{host} दा उपयोग करदे होई — जोड़ी कोड दर्ज करो, फिर हून जोड़ी करो।
 print_bill	बिल छापें
 table_actions	डाइनिंग टेबल एक्शन्स
+order_actions	ऑर्डर एक्शन्स
+fire_nothing_held	किश बी रोकेआ नेईं गेआ — पैह्ले कुसै व्यंजन पर «रोको» टैप करो, फ्ही «रसोई च कोर्स भेजना» उसगी भेजग
+hold_already_sent	ओह् व्यंजन पैह्ले गै रसोई च ऐ — उसदे बजाय उसगी रद्द करो
+split_keep_one	इस बिल पर घट्टो-घट्ट इक व्यंजन रक्खो
+split_counter_done	बक्खरा बिल बनी गेआ — ओह् «ड्राफ्ट» च ऐ; भुगतान लैने आस्तै उत्थें उसगी टैप करो
+split_evenly_counter_done	{n} बिलें च बंडेआ गेआ — बाकी «ड्राफ्ट» च न
 move_merge_table	डाइनिंग टेबल ले जाओ / मर्ज करो
 move_help	इस टेबल दे आर्डर गी खाली टेबल पर लेई जाओ, जां इसगी चलने आह् ले च मर्ज करो।
 move_target_ph	डाइनिंग टेबल दा नांऽ (जैसे डी 5, पी 2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	इस हट्टी दा कोई क्ला�
 msg_cloud_restore_ended	इस हट्टी दा क्लाउड प्लान खत्म होई गेआ, इस लेई इसदा डेटा हुन डाउनलोड नेईं होई सकदा। क्लाउड दुकान च इसगी नमां करो, फ्ही कोशश करो।
 msg_cloud_restore_support_only	इस हट्टी दा प्लान सिर्फ सहायता दा ऐ, इस लेई क्लाउड च इसदा कोई डेटा नेईं ऐ।
 msg_cloud_restore_failed	डाउनलोड पूरा होने थमां पैह्‌लें रुकी गेआ ({why})। इस डिवाइस पर किश नेईं रक्खेआ गेआ ते हट्टी दा डेटा क्लाउड च सुरक्षत ऐ। फ्ही कोशश करो।
-msg_cloud_restore_done	हट्टी खैंजो क्लाउड थमां वापस आई गेई: {n} बदलाव डाउनलोड होए। इसगी खोह्‌लने आस्तै मालक पिन सेट करो।
+msg_cloud_restore_done	हट्टी खैंजो क्लाउड थमां वापस आई गेई: {n} बदलाव डाउनलोड होए। इसगी खोह्‌लने आस्तै अपना मालक PIN दर्ज करो, जां नमां चुनो।
 msg_cloud_restore_other_device	एह् हट्टी हून बी दूए डिवाइस पर खु'ल्ली दी ऐ। जिच्चर ओह् डिवाइस बंद नेईं होंदा, एह् डिवाइस सिर्फ उसदे बदलाव लैग।
 msg_cloud_restore_downloading	खैंजो क्लाउड थमां हट्टी डाउनलोड होआ करदी ऐ…
 msg_cloud_restore_has_books	इस हट्टी दा अपना हिसाब इत्थें पैह्‌लें गै ऐ, इस लेई इस च दूई हट्टी वापस नेईं आह्‌नी जाई सकदी।
@@ -2515,3 +2543,99 @@ settings_grp_devices	डिवाइस ते डेटा
 settings_grp_cloud	सनेहे ते क्लाउड
 settings_side_menu	साइडबार: केहड़ी स्क्रीनां दस्सनियां न, ते उंदा क्रम
 settings_side_menu_title	साइडबार
+act_setup_loaded	सेटअप फाइल लोड होई गेई
+act_setup_undone	सेटअप इंपोर्ट वापस लेई लेआ
+setup_files_title	हट्टी दी सेटअप फाइल
+setup_files_help	हट्टी च साइन इन कीते बगैर उसदा सेटअप इक डिवाइस थमां दूए डिवाइस पर लेई जाओ: मेनू, कीमतां, फोटो, टेबल, स्टाफ (उंदे PIN कदें नेईं) ते सेटिंग्स। बिल जां भुगतान कदें नेईं।
+setup_save_btn	हट्टी दा सेटअप फाइल दे रूप च सेव करो…
+setup_help_btn	सेटअप च मदद आस्तै कॉपी भेजो…
+setup_load_btn	सेटअप फाइल लोड करो…
+setup_undo_btn	पिछला सेटअप इंपोर्ट वापस लैओ
+setup_changes_btn	मेरे बदलाव फाइल दे रूप च सेव करो…
+setup_open_copy	सेटअप कॉपी खोह्‌लो…
+setup_copy_banner	एह् {shop} दी सेटअप कॉपी ऐ। एह् बिल नेईं बनांदी ते कदें बी क्लाउड च नेईं जंदी। बदलाव करो, फ्ही उनेंगी फाइल दे रूप च सेव करियै हट्टी गी भेजो।
+setup_review_title	दिक्खो फाइल केह् बदलदी ऐ
+setup_review_from	{who} पासेआ, {when} बनाई गेई। ✓ लग्गे दे: {m} चा {n} बदलाव।
+setup_review_before	एह् फाइल इत्थें पैह्‌लें बी लोड होई ही।
+setup_review_open_orders	किश आर्डर खु’ल्ले न: कर दरां उंदे बंद होने परैंत गै बदलङन।
+setup_review_tap	✓ आह्‌लियां लाइनां लागू होङन: कुसै लाइन पर टैप करियै उसदा ✓ लाओ जां हटाओ। ? आह्‌ली लाइन पुछदी ऐ जे केह्‌ड़ी गल्ल ऐ: चुनने आस्तै उस पर टैप करो।
+setup_yes_off	⚠ आह्‌ले बदलावें (पैसा, कर, अधिकार) कन्नै सहमत होने आस्तै इत्थें टैप करो
+setup_yes_on	✓ तुस ⚠ आह्‌ले बदलावें (पैसा, कर, अधिकार) कन्नै सहमत ओ
+setup_apply	चुने दे बदलाव लागू करो ({n})
+setup_line_add	जोड़ो
+setup_line_remove	हटाओ
+setup_line_new	नमें दे रूप च जोड़ो
+setup_line_same	“{name}” आंगर गै
+setup_line_conflict	इत्थें बी बदलेआ: तुंदा रौह्‌ग जिच्चर तुस इसगी ✓ नेईं लांदे
+setup_val_changed	बदलेआ
+setup_val_photo	नमीं फोटो
+setup_val_empty	खाली
+setup_val_on	चालू
+setup_val_off	बंद
+setup_applied	सेटअप लोड होई गेआ ({n} बदलाव)। वापस लैने आस्तै: सेटिंग्स → बैकअप → पिछला सेटअप इंपोर्ट वापस लैओ।
+setup_saved	सेटअप फाइल सेव होई गेई।
+setup_save_failed	सेटअप फाइल सेव नेईं होई सकी।
+setup_nothing	इस फाइल च कोई चीज इस हट्टी गी नेईं बदलदी।
+setup_undone	सेटअप इंपोर्ट वापस लेई लेआ: {n} पैह्‌लें आंगर कीते, {k} रक्खे की जे ओह् उसदे बाद बदली गे हे।
+setup_first_summary	{who} दा तैयार कीता दा “{shop}” दा सेटअप लोड करना ऐ? एह् इस नमीं हट्टी च {n} बदलाव करदा ऐ: {what}। स्टाफ गी उंदे PIN बाद च तुंदे कोला मिलङन।
+setup_load_it	लोड करो
+setup_copy_opened	{shop} दी सेटअप कॉपी खु’ल्ली गेई। इसदे आस्तै इक PIN चुनो, बदलाव करो, फ्ही उनेंगी सेटिंग्स → बैकअप च फाइल दे रूप च सेव करो।
+setup_copy_name	{shop} (सेटअप कॉपी)
+setup_kind_unit	इकाई
+setup_kind_conversion	इकाई बदलना
+setup_kind_tax_rate	कर दर
+setup_kind_station	किचन स्टेशन
+setup_kind_category	श्रेणी
+setup_kind_area	इलाका
+setup_kind_table	टेबल
+setup_kind_offer	ऑफर
+setup_kind_dish	पकवान
+setup_kind_staff	स्टाफ
+setup_kind_customer	ग्राहक
+setup_kind_setting	हट्टी दी सेटिंग
+setup_field_name	नां
+setup_field_price	कीमत
+setup_field_photo	फोटो
+setup_field_category	श्रेणी
+setup_field_station	किचन स्टेशन
+setup_field_tax	कर
+setup_field_aliases	होर नां
+setup_field_available	उपलब्ध
+setup_field_role	भूमिका
+setup_field_rights	अधिकार
+setup_field_phone	फोन
+setup_field_note	नोट
+setup_field_active	चालू जां बंद
+setup_field_recipe	रेसिपी
+setup_field_stock	स्टॉक दा हिसाब
+setup_field_order	क्रम
+setup_field_area	इलाका
+setup_field_rate	दर
+setup_field_details	ब्यौरा
+setup_set_bill	बिल दा फॉर्मेट
+setup_set_kot	किचन टिकट
+setup_set_tax	कर
+setup_set_pay	भुगतान
+setup_set_shop	हट्टी दा नां ते लोगो
+setup_set_screens	स्क्रीनां ते साइडबार
+setup_set_other	होर सेटिंग्स
+pin_hint_old_or_new	तुंदा मालक PIN क्लाउड थमां वापस आई गेआ: उसगी दर्ज करो, जां नमां चुनो
+msg_setup_photo_damaged	सेटअप फाइल च इक फोटो खराब ऐ। फाइल फ्ही मंगो।
+msg_setup_copy_no_tills	सेटअप कॉपी च होर टिल नेईं होई सकदे।
+msg_setup_copy_no_cloud	सेटअप कॉपी इस्सै डिवाइस पर रौंह्‌दी ऐ ते कदें बी क्लाउड च नेईं जंदी।
+msg_setup_open_orders	पैह्‌लें खु’ल्ले दे आर्डर पूरे करो: जिच्चर आर्डर खु’ल्ले न, कर दरां नेईं बदली सकदियां।
+msg_xtill_load_setup_file	सेटअप फाइल लोड करना
+msg_setup_not_copy	सिर्फ सेटअप कॉपी गै अपने बदलाव फाइल दे रूप च सेव करी सकदी ऐ।
+msg_xtill_save_setup_file	सेटअप फाइल सेव करना
+msg_setup_needs_yes	किश बदलावें आस्तै पैह्‌लें तुंदी बक्खरी हां चाहिदी ऐ।
+msg_setup_wrong_shop	एह् बदलाव कुसै होर हट्टी आस्तै बनाए गे हे।
+msg_setup_is_copy	एह् फाइल सेटअप च मदद आस्तै हट्टी दी कॉपी ऐ। इसगी मददगार दे डिवाइस पर सेटअप कॉपी दे रूप च खोह्‌लो।
+msg_setup_undone_already	एह् इंपोर्ट पैह्‌लें गै वापस लेई लेआ गेआ ऐ।
+msg_setup_copy_no_bills	एह् सेटअप कॉपी ऐ: एह् बिल नेईं बनाई सकदी। अपने बदलाव फाइल दे रूप च सेव करियै हट्टी गी भेजो।
+msg_setup_not_setup	एह् Khaynjo दी सेटअप फाइल नेईं ऐ।
+msg_setup_unknown_kind	इस सेटअप फाइल च किश ऐसा ऐ जेह्‌ड़ा एह् Khaynjo नेईं जानदा। पैह्‌लें ऐप अपडेट करो।
+msg_setup_damaged	एह् सेटअप फाइल खराब जां अधूरी ऐ। इसगी फ्ही मंगो।
+msg_setup_newer	एह् सेटअप फाइल नमें Khaynjo कन्नै बनाई गेई ऐ। पैह्‌लें ऐप अपडेट करो।
+msg_setup_not_fresh	इस हट्टी च पैह्‌लें गै बिल न, इस करी एह् नमीं हट्टी दे रूप च लोड नेईं होई सकदी।
+msg_xtill_undo_setup_import	सेटअप इंपोर्ट वापस लैना
+msg_setup_nothing_to_apply	लागू करने आस्तै किश नेईं

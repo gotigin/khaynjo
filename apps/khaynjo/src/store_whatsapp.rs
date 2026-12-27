@@ -6,12 +6,22 @@
 use super::Store;
 use crate::domain::{new_id, StaffMember};
 use crate::notify::NotifyOutboxRow;
+use crate::print_share::BillSlipFormat;
 use crate::wa_connect::{self, BillReady, WaCache};
 use chrono::Local;
 use rusqlite::{params, OptionalExtension};
 
 /// The shop's [`WaCache`] in its books' meta.
 const META_CACHE: &str = "whatsapp_connect";
+/// The shop's own WhatsApp bill format (a [`BillSlipFormat`] as JSON).
+/// Empty or missing: the WhatsApp bill is the Bill format laid on a page,
+/// as every shop's was before it had its own (user, 2026-12-24).
+pub const META_WA_FORMAT: &str = "whatsapp_slip_format";
+/// This device's till: send bills on WhatsApp ("1") or not ("0"); the
+/// last choice stays. Never leaves the device (each till keeps its own,
+/// user 2026-12-24), so it is not a shop setting the cloud or a setup file
+/// carries. Missing: on, as every till was before the choice was kept.
+const META_TILL_WA: &str = "till_whatsapp_bill";
 /// Meta key prefix of a bill waiting to go on WhatsApp (value: when queued).
 const WA_BILL_DUE: &str = "wa_bill_due:";
 /// Outbox channel of a bill sent on WhatsApp (the same as before Connect,
@@ -40,6 +50,63 @@ impl Store {
         } else {
             self.whatsapp_cache().connected
         }
+    }
+
+    /// This till sends bills on WhatsApp (its last choice; on until changed).
+    pub fn till_whatsapp_bill(&self) -> bool {
+        !matches!(self.meta_get(META_TILL_WA).ok().flatten().as_deref(), Some("0"))
+    }
+
+    /// Keep this till's WhatsApp choice for the next bills. Any device: it
+    /// is this device's own, like its screen layout.
+    pub fn set_till_whatsapp_bill(&self, on: bool) -> Result<(), String> {
+        self.meta_set(META_TILL_WA, if on { "1" } else { "0" })
+    }
+
+    /// Whether the shop saved a WhatsApp bill format of its own (else the
+    /// WhatsApp bill follows the Bill format).
+    pub fn whatsapp_bill_format_own(&self) -> bool {
+        self.meta_get(META_WA_FORMAT)
+            .ok()
+            .flatten()
+            .is_some_and(|raw| !raw.trim().is_empty())
+    }
+
+    /// The format a bill sent on WhatsApp is drawn with, always across a
+    /// page (A4), never a printer roll: the shop's own WhatsApp format, or
+    /// until it has one, its Bill format laid on the page. UPI and the logo
+    /// picture are the shop's (one of each, set on the Bill tab).
+    pub fn whatsapp_bill_format(&self) -> Result<BillSlipFormat, String> {
+        let bill = self.bill_slip_format()?;
+        let raw = self.meta_get(META_WA_FORMAT)?.unwrap_or_default();
+        if raw.trim().is_empty() {
+            return Ok(crate::print_share::bill_pdf_format(&bill));
+        }
+        let mut own = BillSlipFormat::parse(&raw);
+        own.upi_vpa = bill.upi_vpa;
+        own.upi_payee = bill.upi_payee;
+        own.logo_image = bill.logo_image;
+        Ok(crate::print_share::bill_pdf_format(&own.clamped()))
+    }
+
+    /// Save the WhatsApp bill format (`None`: back to following the Bill
+    /// format). Its own address, FSSAI and footer lines go with it; UPI
+    /// stays the shop's. Shop device only.
+    pub fn set_whatsapp_bill_format(&self, fmt: Option<&BillSlipFormat>) -> Result<(), String> {
+        self.assert_server_writer("Change the bill format")?;
+        let value = match fmt {
+            Some(fmt) => {
+                let mut fmt = crate::print_share::bill_pdf_format(&fmt.clone().clamped());
+                fmt.upi_vpa.clear();
+                fmt.upi_payee.clear();
+                fmt.logo_image = None;
+                fmt.to_json()
+            }
+            // Empty, not deleted: the cloud and the counter devices carry
+            // a change of value, never a removed key.
+            None => String::new(),
+        };
+        self.meta_set(META_WA_FORMAT, &value)
     }
 
     pub fn set_whatsapp_cache(&self, cache: &WaCache) -> Result<(), String> {
@@ -268,9 +335,12 @@ impl Store {
             return Err("This bill was already sent on WhatsApp".into());
         }
 
-        // The shop's own bill (Settings → Bill format, or the default one),
+        // The shop's WhatsApp bill (Settings → Bill & KOT format →
+        // WhatsApp; until it has one, its Bill format, or the default one),
         // drawn as its preview and Bill printer draw it, on A4 pages.
-        let fmt = crate::print_share::bill_pdf_format(&self.bill_slip_format().unwrap_or_default());
+        let fmt = self
+            .whatsapp_bill_format()
+            .unwrap_or_else(|_| crate::print_share::bill_pdf_format(&BillSlipFormat::default()));
         let receipt = self.format_receipt_text_as(sale_id, &fmt)?;
         let base = crate::print_share::printers().format_for(crate::print_share::RouteKey::Bill);
         let pdf = crate::print_share::bill_pdf(&receipt, &fmt, &base);
@@ -349,6 +419,164 @@ mod tests {
         let dir = crate::test_dirs::run_root().join(format!("khaynjo-wa-{n}"));
         std::fs::create_dir_all(&dir).unwrap();
         (Store::open_path(&dir.join("books.sqlite3")).unwrap(), dir)
+    }
+
+    use crate::domain::{Cart, Money, PayMethod, Product, StaffRole};
+
+    fn owner(store: &Store) -> StaffMember {
+        store.list_staff().unwrap().into_iter().next().unwrap()
+    }
+
+    /// A paid bill of `n` dishes (some with Hindi names) for a customer.
+    fn paid_bill(store: &Store, n: usize, customer: Option<&str>) -> String {
+        let names = ["Paneer Tikka", "दाल मखनी", "Butter Naan", "जीरा राइस", "Masala Chai", "Gulab Jamun"];
+        let mut cart = Cart::default();
+        for i in 0..n {
+            let name = if n > names.len() { format!("{} {}", names[i % names.len()], i + 1) } else { names[i].to_string() };
+            let dish = Product::new_basic(new_id(), &name, Money::from_rupees(40 + (i as i64 % 7) * 15));
+            store.upsert_product(&dish).unwrap();
+            cart.add_or_bump(&dish);
+            if i % 3 == 0 {
+                cart.add_or_bump(&dish);
+            }
+        }
+        let draft = cart.to_sale_draft().unwrap();
+        store
+            .finalize_sale(&draft, PayMethod::Cash, None, customer, &owner(store))
+            .unwrap()
+            .id
+    }
+
+    /// The WhatsApp bill has its own format (user, 2026-12-24): until the
+    /// shop saves one it is the Bill format on a page, as before; once
+    /// saved, a change to one never changes the other; "Reset" makes it
+    /// follow the bill again. UPI stays the shop's one.
+    #[test]
+    fn the_whatsapp_bill_follows_the_bill_until_it_has_its_own_format() {
+        let (store, _dir) = shop();
+        store.apply_entity_template("khaynjo_restaurant").unwrap();
+        let mut bill = store.bill_slip_format().unwrap();
+        bill.footer = "Thanks, visit again".into();
+        bill.content_width_mm = 80;
+        store.set_bill_slip_format(&bill).unwrap();
+        assert!(!store.whatsapp_bill_format_own());
+        let follows = store.whatsapp_bill_format().unwrap();
+        assert_eq!(follows, crate::print_share::bill_pdf_format(&store.bill_slip_format().unwrap()));
+        assert_eq!(follows.shown_content_width_mm(), 210, "never a printer roll");
+
+        let mut own = follows.clone();
+        own.footer = "Order again on WhatsApp".into();
+        own.title = "YOUR BILL".into();
+        let actor = owner(&store);
+        store
+            .apply_books_op(
+                crate::books_op::BooksOp::SetWhatsAppFormat {
+                    styles: own.to_json(),
+                    upi_vpa: None,
+                    upi_payee: None,
+                },
+                &actor,
+            )
+            .unwrap();
+        assert!(store.whatsapp_bill_format_own());
+        // The printed bill keeps its own footer and roll width.
+        let printed = store.bill_slip_format().unwrap();
+        assert_eq!(printed.footer, "Thanks, visit again");
+        assert_eq!(printed.shown_content_width_mm(), 80);
+        // A later change to the printed bill leaves the WhatsApp one alone.
+        let mut printed = printed;
+        printed.footer = "Printed only".into();
+        printed.upi_vpa = "rani@upi".into();
+        store.set_bill_slip_format(&printed).unwrap();
+        let wa = store.whatsapp_bill_format().unwrap();
+        assert_eq!(wa.footer, "Order again on WhatsApp");
+        assert_eq!(wa.title, "YOUR BILL");
+        assert_eq!(wa.upi_vpa, "rani@upi", "one UPI for the shop");
+        // The bill text sent is drawn with it.
+        let party = store.add_customer_kind("Ravi", "98765 43210", "Customer").unwrap();
+        let sale = paid_bill(&store, 3, Some(&party.id));
+        let text = store.format_receipt_text_as(&sale, &wa).unwrap();
+        assert!(text.contains("Order again on WhatsApp"), "{text}");
+        assert!(!text.contains("Printed only"), "{text}");
+
+        // Reset: the WhatsApp bill is the bill again.
+        store
+            .apply_books_op(
+                crate::books_op::BooksOp::SetWhatsAppFormat {
+                    styles: String::new(),
+                    upi_vpa: None,
+                    upi_payee: None,
+                },
+                &actor,
+            )
+            .unwrap();
+        assert!(!store.whatsapp_bill_format_own());
+        assert_eq!(store.whatsapp_bill_format().unwrap().footer, "Printed only");
+    }
+
+    /// Only the Owner changes UPI, from the WhatsApp tab too.
+    #[test]
+    fn only_the_owner_changes_upi_from_the_whatsapp_tab() {
+        let (store, _dir) = shop();
+        store.apply_entity_template("khaynjo_restaurant").unwrap();
+        let actor = owner(&store);
+        let id = store.add_staff("Asha", StaffRole::Manager, "", "4321", &actor).unwrap();
+        let manager = store.list_staff().unwrap().into_iter().find(|m| m.id == id).unwrap();
+        let fmt = store.whatsapp_bill_format().unwrap();
+        let op = |vpa: &str| crate::books_op::BooksOp::SetWhatsAppFormat {
+            styles: fmt.to_json(),
+            upi_vpa: Some(vpa.into()),
+            upi_payee: None,
+        };
+        if manager.can_access_settings() {
+            assert!(store.apply_books_op(op("thief@upi"), &manager).is_err());
+        }
+        assert_eq!(store.upi_vpa().unwrap(), "");
+        store.apply_books_op(op("rani@upi"), &actor).unwrap();
+        assert_eq!(store.upi_vpa().unwrap(), "rani@upi");
+        assert_eq!(store.whatsapp_bill_format().unwrap().upi_vpa, "rani@upi");
+    }
+
+    /// Each till keeps its own WhatsApp tick, on until someone unticks it.
+    #[test]
+    fn the_till_keeps_its_whatsapp_choice() {
+        let (store, dir) = shop();
+        assert!(store.till_whatsapp_bill(), "on, as every till was before");
+        store.set_till_whatsapp_bill(false).unwrap();
+        drop(store);
+        let store = Store::open_path(&dir.join("books.sqlite3")).unwrap();
+        assert!(!store.till_whatsapp_bill(), "kept after a restart");
+        store.set_till_whatsapp_bill(true).unwrap();
+        assert!(store.till_whatsapp_bill());
+    }
+
+    /// Sample PDFs of the WhatsApp bill (a short and a 90-dish bill) for a
+    /// person to look at: `KHAYNJO_WA_SAMPLES=<dir> cargo test …
+    /// write_whatsapp_bill_samples -- --ignored`.
+    #[test]
+    #[ignore]
+    fn write_whatsapp_bill_samples() {
+        let out = PathBuf::from(std::env::var("KHAYNJO_WA_SAMPLES").expect("KHAYNJO_WA_SAMPLES"));
+        std::fs::create_dir_all(&out).unwrap();
+        let (store, _dir) = shop();
+        store.apply_entity_template("khaynjo_restaurant").unwrap();
+        store.set_venue_title("Radhe Bhojanalaya").unwrap();
+        let mut bill = store.bill_slip_format().unwrap();
+        bill.header = "12 MG Road, Pune | +91 98765 43210".into();
+        bill.content_width_mm = 80;
+        store.set_bill_slip_format(&bill).unwrap();
+        let mut wa = store.whatsapp_bill_format().unwrap();
+        wa.footer = "Thank you! Order again on WhatsApp".into();
+        store.set_whatsapp_bill_format(Some(&wa)).unwrap();
+        let wa = store.whatsapp_bill_format().unwrap();
+        let party = store.add_customer_kind("Ravi Kumar", "98765 43210", "Customer").unwrap();
+        let base = crate::print_share::PrintFormat::standard_portrait();
+        for (name, n) in [("whatsapp-bill-short.pdf", 4), ("whatsapp-bill-long-90-items.pdf", 90)] {
+            let sale = paid_bill(&store, n, Some(&party.id));
+            let text = store.format_receipt_text_as(&sale, &wa).unwrap();
+            let pdf = crate::print_share::bill_pdf(&text, &wa, &base);
+            std::fs::write(out.join(name), pdf).unwrap();
+        }
     }
 
     #[test]

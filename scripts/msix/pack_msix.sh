@@ -142,8 +142,9 @@ cat >"$STAGE/AppxManifest.xml" <<EOF
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-  IgnorableNamespaces="uap uap10 rescap">
+  IgnorableNamespaces="uap uap10 desktop rescap">
   <Identity Name="${N_ESC}" Publisher="${P_ESC}" Version="${VER}" ProcessorArchitecture="x64" />
   <Properties>
     <DisplayName>${D_ESC}</DisplayName>
@@ -178,6 +179,18 @@ cat >"$STAGE/AppxManifest.xml" <<EOF
         <uap:DefaultTile Wide310x150Logo="Assets\\Wide310x150Logo.png" ShortName="${D_ESC}" />
         <uap:SplashScreen Image="Assets\\SplashScreen.png" BackgroundColor="transparent" />
       </uap:VisualElements>
+      <Extensions>
+        <!-- "Start with this computer": a packaged app's writes to the HKCU
+             Run key land in its private registry copy, which Windows never
+             reads at sign-in. The app turns this task on and off instead
+             (apps/khaynjo/src/startup.rs, STARTUP_TASK_ID). -->
+        <desktop:Extension Category="windows.startupTask"
+          Executable="${E_ESC}"
+          EntryPoint="Windows.FullTrustApplication"
+          uap10:Parameters="--serve">
+          <desktop:StartupTask TaskId="KhaynjoStartup" Enabled="false" DisplayName="${D_ESC}" />
+        </desktop:Extension>
+      </Extensions>
     </Application>
   </Applications>
 </Package>

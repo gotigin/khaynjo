@@ -191,6 +191,18 @@ settings_sec_bill	د بل او KOT بڼه
 settings_sec_selling	سکیمونه او پلور
 bill_kot_tab_bill	بل
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	په WhatsApp کې د A4 پاڼو پر PDF په توګه لېږل کېږي؛ اوږد بل نورو پاڼو ته ځي. تر هغه چې دلته یې بدل نه کړئ، د بل په څېر پاتې کېږي.
+wa_format_reset_done	د WhatsApp بل بیا د بل په څېر دی
+bill_kot_tab_sms	SMS
+sms_bill_default	د {shop} د لیدو مننه. بل {bill_no}، ټول {total}، {date}.
+sms_format_note	د پلورنځي له SMS تلیفون څخه د پېرودونکي شمېرې ته د متني پیغام په توګه لېږل کېږي. خپل متن ولیکئ یا همدا وساتئ؛ د زیاتولو لپاره یوه برخه ووهئ.
+sms_format_ph	ستاسو د بل SMS متن
+sms_count_line	هر بل {n} SMS کاروي: {used} توري، یو SMS {per} نیسي.
+sms_no_gateway	تر اوسه هېڅ SMS تلیفون نه دی نښلول شوی. په ترتیبات ← SMS کې یې ونښلوئ؛ بیا کاونټر SMS ټاکلی شي.
+sms_format_reset_done	د بل SMS بیا چمتو متن کاروي
+sms_send_bill	SMS ولېږئ
+sms_bill_waits	د بل SMS انتظار باسي: SMS تلیفون ځواب نه ورکوي
 settings_sec_alerts	خبرتیاوې
 alerts_help	څومره وخت د وضعیت پیغامونه ستاسو لپاره په سکرین کې پاتې کیږي (دا ننوتنه).
 snack_secs_ph	ثانیې (3-60، ډیفالټ 10)
@@ -336,6 +348,7 @@ device_use_q	دا وسیله به څنګه وکارول شي؟
 choose_server	یو سرور غوره کړئ
 choose_server_hint	یو موجود سرور خلاص کړئ، یا د بل سوداګرۍ لپاره یو جوړ کړئ.
 create_new_server	نوی سرور جوړ کړئ
+shop_open_elsewhere	دا دوکان دمخه په همدې کمپیوټر کې د Khaynjo په بله کړکۍ کې خلاص دی. هغه کړکۍ وکاروئ، یا یې وتړئ او بیا هڅه وکړئ.
 open_server	خلاص
 new_server_name_ph	د نوي سرور نوم (اختیاري)
 server_remove_pin_ph	د سرور لرې کولو لپاره د مالک PIN
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	د نوي ګوند ډول (سپارونکی)
 next_order	بل امر (واضح میز)
 nav_drafts	مسودې
 park_draft	د مسودې په توګه خوندي کول
-drafts_help	دا هغه نیمګړي فرمایشونه دي چې تاسو د شمیرې څخه جلا کړي دي. دا تر هغه وخته پورې په حسابونو کې نه شاملېږي چې تاسو «تادیه واخلئ» ته ټېپ وکړئ. د لارې دوام لپاره په کارت ټېپ وکړئ «فرمایش»؛ «مسوده حذف کړئ» مسوده پاکوي. «د ورځې بند» دا نه پاکوي.
+drafts_help	دا هغه نیمګړي فرمایشونه دي چې تاسو په کاونټر کې په نیمایي کې جلا ساتلي دي. دا تر هغه وخته پورې په حسابونو کې نه شاملېږي چې تاسو «تادیه واخلئ» ته ټپ وکړئ. په «فرمایش» («کاونټر»، «اخستل» یا «تحویلي») کې «د مسودې په توګه خوندي کول» خلاص فرمایش دلته راولي، او «بیل وویشئ» هم همداسې کوي. د دوام لپاره په کارت ټپ وکړئ، په «فرمایش» کې به پرانیستل شي؛ «مسوده حذف کړئ» مسوده پاکوي. «د ورځې بند» دا نه پاکوي.
 drafts_park_nothing	د مسودې په توګه د خوندي کولو لپاره هیڅ نشته — توکي په کارت کې اضافه کړئ
 drafts_park_counter_only	«د مسودې په توګه خوندي کول» یوازې د کاونټر څخه اخیستل شویو فرمایشونو لپاره دی — د میز فرمایش پریږدئ، یا «تالار» وکاروئ
 drafts_parked	په «مسودې» کې خوندي شو — اوس کانټر خالي دی
@@ -520,7 +533,7 @@ drafts_discard	مسوده حذف کړئ
 drafts_discarded	مسوده حذف شوه
 drafts_gone	هغه مسوده نور په لیست کې نشته
 drafts_closed	هغه مسوده مخکې له مخکې ورکړل شوې وه یا حذف شوې وه
-drafts_empty	تر اوسه هیڅ مسوده نشته. په «کاونټر» کې خوړو اضافه کړئ او بیا «د مسودې په توګه خوندي کول» ته ټپ وکړئ.
+drafts_empty	تر اوسه هیڅ مسوده نشته.
 drafts_card_kind	مسوده
 drafts_card_no_lines	هیڅ توکي نشته
 drafts_card_lines	توکي
@@ -599,11 +612,13 @@ floor_zoom_auto	اتومات
 backup_auto	په اتوماتيک ډول بیک اپ کیږي · وروستی {when} · وروستۍ 14 ورځې په {dir} کې ساتل کیږي.
 backup_auto_none	هره ورځ په اتوماتيک ډول بیک اپ کیږي - لومړی په یوه شیبه کې چلیږي.
 backup_copy_to	کاپي هم {dir} ته ځي.
+backup_store_note	دا د Microsoft Store اپلیکیشن دی: که یې لرې کړئ، دا دوکان او د هغه بیک اپونه له دې کمپیوټر څخه پاکېږي. د دې لپاره چې بل ځای کې کاپي وساتئ، یو فولډر ته بیک اپ هم کاپي کړئ ... وکاروئ.
 backup_copy_btn	یو فولډر ته بیک اپ هم کاپي کړئ ...
 autostart_off	د دې کمپیوټر سره پیل کړئ
 autostart_on	د دې کمپیوټر سره پیل کیږي ✓ — د ودرولو لپاره ټایپ کړئ
 autostart_done_on	کیشن خلاصوي کله چې پیل شي - د پلورنځي سرور د بریښنا قطع کیدو وروسته بیرته راځي.
 autostart_done_off	دا کمپیوټر نور اپلیکیشن نه خلاصوي کله چې پیل شي.
+autostart_off_in_windows	Windows دا بند کړی دی. په پیل اپونو کې Khaynjo چالان کړئ.
 device_forgotten	ړه - دا بیا د هټۍ اوسني کوډ سره یوځای کړئ. په دې انتظار کې سپارښتنې ساتل کیږي.
 lan_offline	د پلورنځي سرور د السرسي وړ نه دی
 forget_device	هېرول
@@ -791,12 +806,19 @@ cloud_sending_code	کوډ لیږل کیږي…
 cloud_code_sent	کوډ {phone} ته ولېږل شو. لاندې یې ولیکئ.
 cloud_continue_with	د {provider} سره ادامه
 cloud_finish_in_browser	په خپل براوزر کې د {provider} سره ننوتل بشپړ کړئ…
+cloud_browser_wait_left	انتظار به په {time} کې ودریږي.
+cloud_open_page_again	پاڼه بیا پرانیزئ
 cloud_shop	د کلاوډ پلورنځی
+cloud_shop_on_web	په khaynjo.com باندې Khaynjo Cloud واخلئ یا یې نوی کړئ
 cloud_sign_out	وتل
 cloud_signed_out	ووتلئ. دا هټۍ نور له دې وسیلې څخه همغږي نه کېږي؛ په کلاوډ کې یې کاپي خوندي پاتې کېږي.
 cloud_sign_out_shop_device	د هټۍ وتل د هټۍ په وسیله کې وکړئ
 cloud_sign_out_owner_only	یوازې مالک کولی شي دا هټۍ د Khaynjo له کلاوډ څخه وباسي
 cloud_sign_out_nothing	دا هټۍ د Khaynjo کلاوډ ته نه ده ننوتې
+cloud_delete_or_restore	حساب ړنګول یا بېرته راوړل
+cloud_delete_or_restore_help	khaynjo.com/account/delete پرانیزي، چېرې چې تاسو خپل د Khaynjo حساب او د هغه کلاوډ معلومات ړنګولی شئ، یا ړنګ شوی حساب بېرته ترلاسه کولی شئ. په دې وسیله کې هټۍ پاتې کېږي.
+cloud_delete_opening	د حساب پاڼه ستاسو په براوزر کې پرانیستل کېږي…
+cloud_restore_deleted_first	دا هټۍ ستاسو د برېښنالیک سره په یو د Khaynjo حساب کې وه چې تاسو ړنګ کړ، او د هغې کلاوډ معلومات ساتل شوي. دلته هېڅ نه دي بدل شوي. د {user} سره د کارولو لپاره {button} کېکاږئ، هلته د {user} سره ننوځئ او «زما هټۍ بېرته راوړئ» وټاکئ. بیا دلته بیا ننوځئ.
 unmark	بې نښه
 update_my_password	زما پټنوم تازه کړئ
 update_my_pin	زما السلیک تازه کړئ
@@ -1066,6 +1088,12 @@ servers_found_pick	هغه هټۍ ټایپ کړئ چې تاسو غواړئ ورس
 server_host_selected	د {host} په کارولو سره - د جوړه کولو کوډ دننه کړئ، بیا اوس جوړه کړئ.
 print_bill	بل چاپ کړئ
 table_actions	جدول کړنې
+order_actions	د فرمایش کړنې
+fire_nothing_held	هیڅ شی نه دی نیول شوی — لومړی په یوه خواړه «نیول» ټپ کړئ، بیا «د اور وژنې کورس» یې لېږي
+hold_already_sent	دا خواړه لا دمخه پخلنځي ته تللي — پر ځای یې لغوه کړئ
+split_keep_one	په دې بیل کې لږ تر لږه یو خواړه پرېږدئ
+split_counter_done	جلا بیل جوړ شو — په «مسودې» کې دی؛ د تادیې اخیستلو لپاره هلته پرې ټپ وکړئ
+split_evenly_counter_done	په {n} بیلونو ووېشل شو — نور په «مسودې» کې دي
 move_merge_table	میز ته حرکت / یوځای کول
 move_help	د دې میز ترتیب وړیا میز ته واستوئ، یا یې په چلونکي کې یوځای کړئ.
 move_target_ph	د جدول نوم (لکه P2 ،D5)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	دا هټۍ کلاوډ پلان نه لري، نو ک�
 msg_cloud_restore_ended	د دې هټۍ کلاوډ پلان پای ته رسېدلی، نو معلومات یې نور نه شي ښکته کېدای. په کلاوډ پلورنځي کې یې نوی کړئ، بیا هڅه وکړئ.
 msg_cloud_restore_support_only	د دې هټۍ پلان یوازې ملاتړ دی، نو کلاوډ یې هېڅ معلومات نه ساتي.
 msg_cloud_restore_failed	ښکته کول له بشپړېدو مخکې ودرېدل ({why}). په دې وسیله کې هېڅ ونه ساتل شول او د هټۍ معلومات په کلاوډ کې خوندي دي. بیا هڅه وکړئ.
-msg_cloud_restore_done	هټۍ له Khaynjo کلاوډ څخه بېرته راغله: {n} بدلونونه ښکته شول. د پرانیستلو لپاره د مالک PIN وټاکئ.
+msg_cloud_restore_done	هټۍ له Khaynjo Cloud څخه بېرته راغله: {n} بدلونونه ښکته شول. د پرانیستلو لپاره خپل د مالک PIN ولیکئ، یا نوی وټاکئ.
 msg_cloud_restore_other_device	دا هټۍ لا هم په بله وسیله کې پرانیستې ده. تر څو چې هغه وسیله ودرېږي، دا یوازې د هغې بدلونونه ترلاسه کوي.
 msg_cloud_restore_downloading	له Khaynjo کلاوډ څخه هټۍ ښکته کېږي…
 msg_cloud_restore_has_books	د دې هټۍ خپل کتابونه له مخکې دلته شته، نو په دې کې بله هټۍ نه شي بېرته راوړل کېدای.
@@ -2515,3 +2543,99 @@ settings_grp_devices	وسایل او معلومات
 settings_grp_cloud	پیغامونه او ورېځ
 settings_side_menu	اړخ پټه: کومې پردې ښکاري، او د هغوی ترتیب
 settings_side_menu_title	اړخ پټه
+act_setup_loaded	د تنظیم فایل پورته شو
+act_setup_undone	د تنظیم راوړل بېرته واخیستل شول
+setup_files_title	د هټۍ د تنظیم فایل
+setup_files_help	د هټۍ تنظیم له یوې وسیلې بلې ته یوسئ پرته له دې چې ورته ننوځئ: مینو، بیې، انځورونه، میزونه، کارکوونکي (هېڅکله یې PIN نه) او ترتیبات. هېڅکله بلونه یا تادیات نه.
+setup_save_btn	د هټۍ تنظیم د فایل په توګه خوندي کړئ…
+setup_help_btn	د تنظیم د مرستې لپاره یوه کاپي ولېږئ…
+setup_load_btn	د تنظیم فایل پورته کړئ…
+setup_undo_btn	وروستی د تنظیم راوړل بېرته واخلئ
+setup_changes_btn	زما بدلونونه د فایل په توګه خوندي کړئ…
+setup_open_copy	د تنظیم کاپي پرانیزئ…
+setup_copy_banner	دا د {shop} د تنظیم کاپي ده. بلونه نه اخلي او هېڅکله کلاوډ ته نه ځي. بدلونونه وکړئ، بیا یې د فایل په توګه خوندي کړئ او هټۍ ته یې ولېږئ.
+setup_review_title	وګورئ چې فایل څه بدلوي
+setup_review_from	له {who} څخه، په {when} جوړ شوی. ✓ نښه شوي: له {m} بدلونونو {n}.
+setup_review_before	دا فایل مخکې هم دلته پورته شوی و.
+setup_review_open_orders	ځینې امرونه خلاص دي: د مالیې نرخونه یوازې د هغوی له تړلو وروسته بدلېږي.
+setup_review_tap	د ✓ لرونکې کرښې به پلي شي: د ✓ اضافه کولو یا لرې کولو لپاره پر کرښه ټک وکړئ. د ? لرونکې کرښه پوښتي چې کوم یو مراد دی: د ټاکلو لپاره پرې ټک وکړئ.
+setup_yes_off	د ⚠ نښه شویو بدلونونو (پیسې، مالیې، حقونه) سره د موافقې لپاره دلته ټک وکړئ
+setup_yes_on	✓ تاسو د ⚠ نښه شویو بدلونونو (پیسې، مالیې، حقونه) سره موافق یاست
+setup_apply	نښه شوي بدلونونه پلي کړئ ({n})
+setup_line_add	اضافه کړئ
+setup_line_remove	لرې کړئ
+setup_line_new	د نوي په توګه اضافه کړئ
+setup_line_same	لکه “{name}”
+setup_line_conflict	دلته هم بدل شوی: ستاسو پاتې کېږي مګر دا چې ✓ ورته کړئ
+setup_val_changed	بدل شوی
+setup_val_photo	نوی انځور
+setup_val_empty	خالي
+setup_val_on	چالان
+setup_val_off	بند
+setup_applied	تنظیم پورته شو ({n} بدلونونه). د بېرته اخیستلو لپاره: ترتیبات → بیک اپ → وروستی د تنظیم راوړل بېرته واخلئ.
+setup_saved	د تنظیم فایل خوندي شو.
+setup_save_failed	د تنظیم فایل خوندي نه شو.
+setup_nothing	په دې فایل کې هېڅ شی دا هټۍ نه بدلوي.
+setup_undone	د تنظیم راوړل بېرته واخیستل شول: {n} بېرته راوګرځېدل، {k} وساتل شول ځکه چې له هغه وروسته بدل شوي.
+setup_first_summary	د “{shop}” تنظیم چې {who} چمتو کړی پورته کړئ؟ دا په دې نوې هټۍ کې {n} بدلونونه کوي: {what}. کارکوونکي به خپل PIN وروسته له تاسو واخلي.
+setup_load_it	پورته یې کړئ
+setup_copy_opened	د {shop} د تنظیم کاپي پرانیستل شوه. ورته یو PIN وټاکئ، بدلونونه وکړئ، بیا یې په ترتیبات → بیک اپ کې د فایل په توګه خوندي کړئ.
+setup_copy_name	{shop} (د تنظیم کاپي)
+setup_kind_unit	واحد
+setup_kind_conversion	د واحد اړونه
+setup_kind_tax_rate	د مالیې نرخ
+setup_kind_station	د پخلنځي سټیشن
+setup_kind_category	کټګوري
+setup_kind_area	ساحه
+setup_kind_table	مېز
+setup_kind_offer	وړاندیز
+setup_kind_dish	خواړه
+setup_kind_staff	کارکوونکي
+setup_kind_customer	پیرودونکی
+setup_kind_setting	د هټۍ ترتیب
+setup_field_name	نوم
+setup_field_price	بیه
+setup_field_photo	انځور
+setup_field_category	کټګوري
+setup_field_station	د پخلنځي سټیشن
+setup_field_tax	مالیه
+setup_field_aliases	نور نومونه
+setup_field_available	شته
+setup_field_role	رول
+setup_field_rights	حقونه
+setup_field_phone	تلیفون
+setup_field_note	یادښت
+setup_field_active	چالان یا بند
+setup_field_recipe	ترکیب
+setup_field_stock	د ذخیرې څارنه
+setup_field_order	ترتیب
+setup_field_area	ساحه
+setup_field_rate	نرخ
+setup_field_details	جزئیات
+setup_set_bill	د بل بڼه
+setup_set_kot	د پخلنځي ټکټونه
+setup_set_tax	مالیه
+setup_set_pay	تادیات
+setup_set_shop	د هټۍ نوم او لوګو
+setup_set_screens	پردې او اړخ پټه
+setup_set_other	نور ترتیبات
+pin_hint_old_or_new	ستاسو د مالک PIN له کلاوډ څخه بېرته راغی: ولیکئ یې، یا نوی وټاکئ
+msg_setup_photo_damaged	د تنظیم په فایل کې یو انځور خراب دی. فایل بیا وغواړئ.
+msg_setup_copy_no_tills	د تنظیم کاپي اضافي ټیلونه نه شي لرلی.
+msg_setup_copy_no_cloud	د تنظیم کاپي په دې وسیله پاتې کېږي او هېڅکله کلاوډ ته نه ځي.
+msg_setup_open_orders	لومړی خلاص امرونه پای ته ورسوئ: د مالیې نرخونه نه شي بدلېدای تر هغه چې امرونه خلاص وي.
+msg_xtill_load_setup_file	د تنظیم فایل پورته کول
+msg_setup_not_copy	یوازې د تنظیم کاپي کولی شي خپل بدلونونه د فایل په توګه خوندي کړي.
+msg_xtill_save_setup_file	د تنظیم فایل خوندي کول
+msg_setup_needs_yes	ځینې بدلونونه لومړی ستاسو جلا هو ته اړتیا لري.
+msg_setup_wrong_shop	دا بدلونونه د بلې هټۍ لپاره جوړ شوي وو.
+msg_setup_is_copy	دا فایل د تنظیم د مرستې لپاره د یوې هټۍ کاپي ده. د مرستندوی په وسیله یې د تنظیم کاپي په توګه پرانیزئ.
+msg_setup_undone_already	دا راوړل مخکې بېرته اخیستل شوي.
+msg_setup_copy_no_bills	دا د تنظیم کاپي ده: بلونه نه شي اخیستلی. بدلونونه د فایل په توګه خوندي کړئ او هټۍ ته یې ولېږئ.
+msg_setup_not_setup	دا د Khaynjo د تنظیم فایل نه دی.
+msg_setup_unknown_kind	په دې د تنظیم فایل کې داسې څه دي چې دا Khaynjo یې نه پېژني. لومړی اپ تازه کړئ.
+msg_setup_damaged	دا د تنظیم فایل خراب یا نیمګړی دی. بیا یې وغواړئ.
+msg_setup_newer	دا د تنظیم فایل د Khaynjo په نوې نسخه جوړ شوی. لومړی اپ تازه کړئ.
+msg_setup_not_fresh	دا هټۍ دمخه بلونه لري، نو د نوې هټۍ په توګه نه شي پورته کېدای.
+msg_xtill_undo_setup_import	د تنظیم راوړل بېرته اخیستل
+msg_setup_nothing_to_apply	د پلي کولو لپاره هېڅ نشته

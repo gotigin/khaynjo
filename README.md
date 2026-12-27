@@ -9,6 +9,13 @@ desktop/Android app (`apps/khaynjo`), the product website
 
 Makepad 2 is vendored via `./scripts/setup-makepad.sh` (not committed).
 
+## Branches
+
+New work goes on a branch from **`pre-production`**, and its pull request goes
+into `pre-production`. `main` is what is live; it gets `pre-production` only when
+the owner calls the app production ready. Live deploys and app releases come
+from `main`. Read [`docs/BRANCHES.md`](docs/BRANCHES.md) before starting.
+
 ## Quick start
 
 ```bash

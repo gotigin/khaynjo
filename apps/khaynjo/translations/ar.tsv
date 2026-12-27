@@ -191,6 +191,18 @@ settings_sec_bill	تنسيق الفاتورة وKOT
 settings_sec_selling	الأنظمة والمبيعات
 bill_kot_tab_bill	فاتورة
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	يُرسل عبر WhatsApp كملف PDF على صفحات A4؛ وتستمر الفاتورة الطويلة على صفحات أخرى. يبقى مثل الفاتورة إلى أن تغيّره هنا.
+wa_format_reset_done	فاتورة WhatsApp مطابقة للفاتورة مرة أخرى
+bill_kot_tab_sms	SMS
+sms_bill_default	شكرًا لزيارتك {shop}. الفاتورة {bill_no}، الإجمالي {total}، {date}.
+sms_format_note	تُرسل كرسالة نصية من هاتف SMS الخاص بالمتجر إلى رقم العميل. اكتب نصك الخاص أو احتفظ بهذا النص؛ اضغط على حقل لإضافته.
+sms_format_ph	نص رسالة SMS للفاتورة
+sms_count_line	كل فاتورة تستخدم {n} رسالة SMS: {used} حرفًا، والرسالة الواحدة تتسع لـ {per}.
+sms_no_gateway	لم يُقرن أي هاتف SMS بعد. اقرنه من الإعدادات ← SMS؛ ثم يمكن للكاشير تحديد SMS.
+sms_format_reset_done	رسالة الفاتورة تستخدم النص الجاهز مرة أخرى
+sms_send_bill	إرسال SMS
+sms_bill_waits	رسالة الفاتورة تنتظر: هاتف SMS لا يستجيب
 settings_sec_alerts	التنبيهات
 alerts_help	كم تبقى رسائل الحالة على الشاشة لك (لهذا الدخول).
 snack_secs_ph	ثوانٍ (3–60، الافتراضي 10)
@@ -336,6 +348,7 @@ device_use_q	كيف سيُستخدم هذا الجهاز؟
 choose_server	اختر خادماً
 choose_server_hint	هذا الجهاز لديه خوادم بالفعل. افتح واحداً أو أنشئ خادماً جديداً لنشاط آخر.
 create_new_server	إنشاء خادم جديد
+shop_open_elsewhere	هذا المتجر مفتوح بالفعل في نافذة Khaynjo أخرى على هذا الكمبيوتر. استخدم تلك النافذة، أو أغلقها وحاول مرة أخرى.
 open_server	فتح
 new_server_name_ph	اسم الخادم الجديد (اختياري)
 server_remove_pin_ph	رمز المالك للإزالة
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	نوع الطرف الجديد (مورّد)
 next_order	الطلب التالي (امسح المكتب)
 nav_drafts	المسودات
 park_draft	تعليق كمسودة
-drafts_help	طلبات الكاونتر التي أوقفتها في منتصفها — لا تدخل الدفاتر إلا بعد «خذ الدفع». اضغط بطاقة لمتابعتها في «طلب»؛ «تجاهل المسودة» يحذف المسودة. «إقفال اليوم» لا يمسحها.
+drafts_help	طلبات الكاونتر المفتوحة التي أوقفتها في منتصفها — لا تدخل الدفاتر إلا بعد «خذ الدفع». في «الطلبات» («كاونتر» أو «سفري» أو «التوصيل») يضع «تعليق كمسودة» السلة المفتوحة هنا، وكذلك «تقسيم الفاتورة». اضغط بطاقة لمتابعتها في «الطلبات»؛ «تجاهل المسودة» يحذف المسودة. «إقفال اليوم» لا يمسحها.
 drafts_park_nothing	لا شيء لتعليقه — أضف عناصر إلى السلة
 drafts_park_counter_only	«تعليق كمسودة» لطلبات الكاونتر فقط — اخرج من طلب الطاولة أو استخدم «الصالة»
 drafts_parked	تم التعليق في «المسودات» — الكاونتر فارغ
@@ -520,7 +533,7 @@ drafts_discard	تجاهل المسودة
 drafts_discarded	تم تجاهل المسودة
 drafts_gone	هذه المسودة لم تعد في القائمة
 drafts_closed	هذه المسودة دُفعت أو تم تجاهلها من قبل
-drafts_empty	لا توجد مسودات بعد. في «كاونتر» أضف الأطباق واضغط «تعليق كمسودة».
+drafts_empty	لا توجد مسودات بعد.
 drafts_card_kind	مسودة
 drafts_card_no_lines	لا عناصر
 drafts_card_lines	عناصر
@@ -599,11 +612,13 @@ floor_zoom_auto	تلقائي
 backup_auto	نسخ احتياطي تلقائي يوميًا · الأخير {when} · تُحفظ آخر 14 يومًا في {dir}.
 backup_auto_none	نسخ احتياطي تلقائي يوميًا — الأول بعد لحظات.
 backup_copy_to	تذهب نسخ أيضًا إلى {dir}.
+backup_store_note	هذا تطبيق Microsoft Store: إلغاء تثبيته يحذف هذا المتجر ونسخه الاحتياطية من هذا الكمبيوتر. للاحتفاظ بنسخة في مكان آخر، استخدم «انسخ النسخ الاحتياطية إلى مجلد أيضًا…».
 backup_copy_btn	انسخ النسخ الاحتياطية إلى مجلد أيضًا…
 autostart_off	ابدأ مع هذا الحاسوب
 autostart_on	يبدأ مع هذا الحاسوب ✓ — اضغط للإيقاف
 autostart_done_on	يفتح التطبيق الآن عند تشغيل هذا الحاسوب — يعود الخادم بعد انقطاع الكهرباء.
 autostart_done_off	لم يعد الحاسوب يفتح التطبيق عند التشغيل.
+autostart_off_in_windows	أوقف Windows هذا. شغّل Khaynjo في تطبيقات بدء التشغيل.
 device_forgotten	نسي المتجر هذا الجهاز — أقرنه مجددًا بالرمز الحالي. الطلبات المنتظرة محفوظة.
 lan_offline	غير متصل
 forget_device	انسَ
@@ -791,12 +806,19 @@ cloud_sending_code	جارٍ إرسال الرمز…
 cloud_code_sent	أُرسل الرمز إلى {phone}. أدخله أدناه.
 cloud_continue_with	المتابعة باستخدام {provider}
 cloud_finish_in_browser	أكمل تسجيل الدخول باستخدام {provider} في متصفحك…
+cloud_browser_wait_left	ينتهي الانتظار خلال {time}.
+cloud_open_page_again	افتح الصفحة مرة أخرى
 cloud_shop	المتجر السحابي
+cloud_shop_on_web	اشترِ Khaynjo Cloud أو جدّده على khaynjo.com
 cloud_sign_out	تسجيل الخروج
 cloud_signed_out	تم تسجيل الخروج. لم يعد هذا المتجر يتزامن من هذا الجهاز؛ ونسخته في السحابة محفوظة.
 cloud_sign_out_shop_device	سجّل خروج المتجر على جهاز المتجر
 cloud_sign_out_owner_only	المالك وحده يستطيع تسجيل خروج هذا المتجر من سحابة Khaynjo
 cloud_sign_out_nothing	هذا المتجر لم يسجّل الدخول إلى سحابة Khaynjo
+cloud_delete_or_restore	حذف الحساب أو استعادته
+cloud_delete_or_restore_help	يفتح khaynjo.com/account/delete، حيث يمكنك حذف حسابك في Khaynjo وبياناته في السحابة، أو استعادة حساب حذفته. يبقى المتجر على هذا الجهاز.
+cloud_delete_opening	جارٍ فتح صفحة الحساب في المتصفح…
+cloud_restore_deleted_first	كان هذا المتجر على حساب Khaynjo ببريدك الإلكتروني وقد حذفته، وبياناته في السحابة محفوظة. لم يتغير شيء هنا. لاستخدامه مع {user}، اضغط {button}، وسجّل الدخول هناك بـ {user} واختر «استعد متجري». ثم سجّل الدخول هنا مرة أخرى.
 unmark	إلغاء التعليم
 update_my_password	غيّر كلمة مروري
 update_my_pin	غيّر رمزي
@@ -1066,6 +1088,12 @@ servers_found_pick	انقر على المحل الذي تريد الاتصال �
 server_host_selected	باستخدام {host} — أدخل رمز الاقتران ثم اضغط اقتران الآن.
 print_bill	طباعة الفاتورة
 table_actions	إجراءات الطاولة
+order_actions	إجراءات الطلب
+fire_nothing_held	لا يوجد شيء موقوف — اضغط «إيقاف» على طبق أولًا، ثم يرسله «أرسل الطبق»
+hold_already_sent	هذا الطبق عند المطبخ بالفعل — ألغِه بدلًا من ذلك
+split_keep_one	اترك طبقًا واحدًا على الأقل في هذه الفاتورة
+split_counter_done	تم إنشاء فاتورة منفصلة — إنها في «المسودات»؛ اضغطها هناك لأخذ الدفع
+split_evenly_counter_done	تم التقسيم إلى {n} فواتير — البقية في «المسودات»
 move_merge_table	نقل / دمج الطاولة
 move_help	انقل طلب هذه الطاولة إلى طاولة شاغرة، أو ادمجه مع طاولة جارية.
 move_target_ph	اسم الطاولة (مثل D5، P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	ليس لهذا المتجر خطة سحابية، ل�
 msg_cloud_restore_ended	انتهت الخطة السحابية لهذا المتجر، لذا لم يعد بالإمكان تنزيل بياناته. جدّدها في المتجر السحابي، ثم حاول مرة أخرى.
 msg_cloud_restore_support_only	خطة هذا المتجر للدعم فقط، لذا لا تحتفظ السحابة بأي من بياناته.
 msg_cloud_restore_failed	توقف التنزيل قبل أن يكتمل ({why}). لم يُحفظ شيء على هذا الجهاز وبيانات المتجر آمنة في السحابة. حاول مرة أخرى.
-msg_cloud_restore_done	عاد المتجر من سحابة Khaynjo: تم تنزيل {n} تغيير. عيّن رمز PIN للمالك لفتحه.
+msg_cloud_restore_done	عاد المتجر من سحابة Khaynjo: تم تنزيل {n} تغيير. أدخل رمز PIN للمالك، أو اختر رمزًا جديدًا، لفتحه.
 msg_cloud_restore_other_device	هذا المتجر لا يزال مفتوحًا على جهاز آخر. إلى أن يتوقف ذلك الجهاز، يتلقى هذا الجهاز تغييراته فقط.
 msg_cloud_restore_downloading	جارٍ تنزيل المتجر من سحابة Khaynjo…
 msg_cloud_restore_has_books	لهذا المتجر دفاتره الخاصة هنا بالفعل، لذا لا يمكن استعادة متجر آخر فيه.
@@ -2515,3 +2543,99 @@ settings_grp_devices	الأجهزة والبيانات
 settings_grp_cloud	الرسائل والسحابة
 settings_side_menu	الشريط الجانبي: الشاشات التي تظهر وترتيبها
 settings_side_menu_title	الشريط الجانبي
+act_setup_loaded	تم تحميل ملف الإعداد
+act_setup_undone	تم التراجع عن استيراد الإعداد
+setup_files_title	ملف إعداد المتجر
+setup_files_help	انقل إعداد المتجر بين الأجهزة دون تسجيل الدخول إليه: القائمة والأسعار والصور والطاولات والموظفون (دون رموز PIN الخاصة بهم أبدًا) والإعدادات. لا يشمل الفواتير أو المدفوعات أبدًا.
+setup_save_btn	احفظ إعداد المتجر كملف…
+setup_help_btn	أرسل نسخة للمساعدة في الإعداد…
+setup_load_btn	حمّل ملف إعداد…
+setup_undo_btn	تراجع عن آخر استيراد للإعداد
+setup_changes_btn	احفظ تغييراتي كملف…
+setup_open_copy	افتح نسخة إعداد…
+setup_copy_banner	هذه نسخة إعداد من {shop}. لا تأخذ فواتير ولا تذهب إلى السحابة أبدًا. أجرِ التغييرات، ثم احفظها كملف وأرسله إلى المتجر.
+setup_review_title	تحقق مما يغيّره الملف
+setup_review_from	من {who}، أُنشئ {when}. المعلَّم بـ ✓: {n} من {m} تغيير.
+setup_review_before	تم تحميل هذا الملف هنا من قبل.
+setup_review_open_orders	بعض الطلبات مفتوحة: لا تتغير نسب الضريبة إلا بعد إغلاقها.
+setup_review_tap	ستُطبَّق الأسطر التي عليها ✓: اضغط على سطر لإضافة ✓ أو إزالتها. السطر الذي عليه ? يسأل عن المقصود: اضغط عليه للاختيار.
+setup_yes_off	اضغط هنا للموافقة على التغييرات المعلَّمة بـ ⚠ (المال، الضرائب، الصلاحيات)
+setup_yes_on	✓ أنت توافق على التغييرات المعلَّمة بـ ⚠ (المال، الضرائب، الصلاحيات)
+setup_apply	طبّق التغييرات المعلَّمة ({n})
+setup_line_add	إضافة
+setup_line_remove	إزالة
+setup_line_new	إضافة كجديد
+setup_line_same	مثل “{name}”
+setup_line_conflict	تغيّر هنا أيضًا: يبقى ما لديك ما لم تعلّمه بـ ✓
+setup_val_changed	تغيّر
+setup_val_photo	صورة جديدة
+setup_val_empty	فارغ
+setup_val_on	مفعّل
+setup_val_off	متوقف
+setup_applied	تم تحميل الإعداد ({n} تغيير). للتراجع: الإعدادات → نسخة احتياطية → تراجع عن آخر استيراد للإعداد.
+setup_saved	تم حفظ ملف الإعداد.
+setup_save_failed	تعذّر حفظ ملف الإعداد.
+setup_nothing	لا شيء في هذا الملف يغيّر هذا المتجر.
+setup_undone	تم التراجع عن استيراد الإعداد: أُعيد {n}، وبقي {k} لأنها تغيّرت منذ ذلك الحين.
+setup_first_summary	تحميل إعداد “{shop}” الذي أعدّه {who}؟ سيُجري {n} تغيير في هذا المتجر الجديد: {what}. يحصل الموظفون على رموز PIN منك لاحقًا.
+setup_load_it	حمّله
+setup_copy_opened	تم فتح نسخة إعداد {shop}. اختر رمز PIN لها، وأجرِ التغييرات، ثم احفظها كملف في الإعدادات → نسخة احتياطية.
+setup_copy_name	{shop} (نسخة إعداد)
+setup_kind_unit	وحدة
+setup_kind_conversion	تحويل الوحدات
+setup_kind_tax_rate	نسبة الضريبة
+setup_kind_station	محطة مطبخ
+setup_kind_category	فئة
+setup_kind_area	منطقة
+setup_kind_table	طاولة
+setup_kind_offer	عرض
+setup_kind_dish	طبق
+setup_kind_staff	موظف
+setup_kind_customer	عميل
+setup_kind_setting	إعداد المتجر
+setup_field_name	الاسم
+setup_field_price	السعر
+setup_field_photo	الصورة
+setup_field_category	الفئة
+setup_field_station	محطة المطبخ
+setup_field_tax	الضريبة
+setup_field_aliases	أسماء أخرى
+setup_field_available	متوفر
+setup_field_role	الدور
+setup_field_rights	الصلاحيات
+setup_field_phone	الهاتف
+setup_field_note	ملاحظة
+setup_field_active	مفعّل أو متوقف
+setup_field_recipe	الوصفة
+setup_field_stock	تتبع المخزون
+setup_field_order	الترتيب
+setup_field_area	المنطقة
+setup_field_rate	النسبة
+setup_field_details	التفاصيل
+setup_set_bill	تنسيق الفاتورة
+setup_set_kot	تذاكر المطبخ
+setup_set_tax	الضريبة
+setup_set_pay	المدفوعات
+setup_set_shop	اسم المتجر والشعار
+setup_set_screens	الشاشات والشريط الجانبي
+setup_set_other	إعدادات أخرى
+pin_hint_old_or_new	عاد رمز PIN للمالك من السحابة: أدخله، أو اختر رمزًا جديدًا
+msg_setup_photo_damaged	صورة في ملف الإعداد تالفة. اطلب الملف مرة أخرى.
+msg_setup_copy_no_tills	لا يمكن أن تحتوي نسخة الإعداد على كاونترات إضافية.
+msg_setup_copy_no_cloud	تبقى نسخة الإعداد على هذا الجهاز ولا تذهب إلى السحابة أبدًا.
+msg_setup_open_orders	أنهِ الطلبات المفتوحة أولًا: لا يمكن تغيير نسب الضريبة والطلبات مفتوحة.
+msg_xtill_load_setup_file	تحميل ملف إعداد
+msg_setup_not_copy	نسخة الإعداد فقط يمكنها حفظ تغييراتها كملف.
+msg_xtill_save_setup_file	حفظ ملف إعداد
+msg_setup_needs_yes	بعض التغييرات تحتاج موافقتك المنفصلة أولًا.
+msg_setup_wrong_shop	هذه التغييرات أُجريت لمتجر آخر.
+msg_setup_is_copy	هذا الملف نسخة متجر للمساعدة في الإعداد. افتحه كنسخة إعداد على جهاز المساعد.
+msg_setup_undone_already	تم التراجع عن هذا الاستيراد من قبل.
+msg_setup_copy_no_bills	هذه نسخة إعداد: لا يمكنها أخذ فواتير. احفظ تغييراتك كملف وأرسله إلى المتجر.
+msg_setup_not_setup	هذا ليس ملف إعداد Khaynjo.
+msg_setup_unknown_kind	يحتوي ملف الإعداد هذا على شيء لا يعرفه Khaynjo هذا. حدّث التطبيق أولًا.
+msg_setup_damaged	ملف الإعداد هذا تالف أو غير مكتمل. اطلبه مرة أخرى.
+msg_setup_newer	أُنشئ ملف الإعداد هذا بإصدار أحدث من Khaynjo. حدّث التطبيق أولًا.
+msg_setup_not_fresh	هذا المتجر لديه فواتير بالفعل، لذا لا يمكن تحميله كمتجر جديد.
+msg_xtill_undo_setup_import	التراجع عن استيراد إعداد
+msg_setup_nothing_to_apply	لا شيء لتطبيقه

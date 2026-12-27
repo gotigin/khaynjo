@@ -191,6 +191,18 @@ settings_sec_bill	Oblik računa i KOT-a
 settings_sec_selling	Akcije i prodaja
 bill_kot_tab_bill	Račun
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	Šalje se na WhatsApp kao PDF na A4 stranicama; dug račun nastavlja se na još stranica. Dok ga ovdje ne promijenite, ostaje isti kao račun.
+wa_format_reset_done	WhatsApp račun je ponovo isti kao račun
+bill_kot_tab_sms	SMS
+sms_bill_default	Hvala na posjeti {shop}. Račun {bill_no}, ukupno {total}, {date}.
+sms_format_note	Šalje se kao SMS poruka sa SMS telefona radnje na broj kupca. Napišite svoj tekst ili zadržite ovaj; dodirnite polje da ga dodate.
+sms_format_ph	Vaš tekst SMS-a za račun
+sms_count_line	Svaki račun koristi {n} SMS: {used} znakova, jedan SMS prima {per}.
+sms_no_gateway	Još nije uparen nijedan SMS telefon. Uparite ga u Postavke → SMS; tada kasa može označiti SMS.
+sms_format_reset_done	SMS za račun ponovo koristi gotov tekst
+sms_send_bill	Pošalji SMS
+sms_bill_waits	SMS za račun čeka: SMS telefon se ne javlja
 settings_sec_alerts	Upozorenja
 alerts_help	Koliko dugo poruke statusa ostaju na ekranu za vas (ova prijava).
 snack_secs_ph	Sekunde (3–60, zadato 10)
@@ -336,6 +348,7 @@ device_use_q	Kako će se ovaj uređaj koristiti?
 choose_server	Odaberite Server
 choose_server_hint	Otvorite postojeći Server ili napravite jedan za drugi posao.
 create_new_server	Napravi novi Server
+shop_open_elsewhere	Ova radnja je već otvorena u drugom Khaynjo prozoru na ovom računaru. Koristite taj prozor ili ga zatvorite i pokušajte ponovo.
 open_server	Otvori
 new_server_name_ph	Ime novog Servera (nije obavezno)
 server_remove_pin_ph	PIN vlasnika za uklanjanje Servera
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Vrsta nove stranke (dobavljač)
 next_order	Sljedeća narudžba (očisti pult)
 nav_drafts	Nacrti
 park_draft	Odloži nacrt
-drafts_help	Narudžbe sa šanka koje ste odložili na pola — u knjige ulaze tek nakon «Naplati». Dodirnite karticu da nastavite u «Narudžba»; «Odbaci nacrt» briše nacrt. «Zaključenje dana» ih ne briše.
+drafts_help	Narudžbe sa šanka koje ste odložili na pola — u knjige ulaze tek nakon «Naplati». U «Narudžba» («Šank», «Za ponijeti» ili «Dostava») «Odloži nacrt» stavlja otvorenu korpu ovdje, kao i «Razdvoji račun». Dodirnite karticu da nastavite u «Narudžba»; «Odbaci nacrt» briše nacrt. «Zaključenje dana» ih ne briše.
 drafts_park_nothing	Nema šta da se odloži — dodajte stavke u korpu
 drafts_park_counter_only	«Odloži nacrt» važi samo za narudžbe sa šanka — izađite iz narudžbe stola ili koristite «Sala»
 drafts_parked	Odloženo u «Nacrti» — šank je slobodan
@@ -520,7 +533,7 @@ drafts_discard	Odbaci nacrt
 drafts_discarded	Nacrt odbačen
 drafts_gone	Taj nacrt više nije na spisku
 drafts_closed	Taj nacrt je već plaćen ili odbačen
-drafts_empty	Još nema nacrta. U «Šank» dodajte jela i dodirnite «Odloži nacrt».
+drafts_empty	Još nema nacrta.
 drafts_card_kind	Nacrt
 drafts_card_no_lines	Nema stavki
 drafts_card_lines	stavki
@@ -599,11 +612,13 @@ floor_zoom_auto	Auto
 backup_auto	Rezervna kopija svaki dan · zadnja {when} · zadnjih 14 dana čuva se u {dir}.
 backup_auto_none	Rezervna kopija svaki dan — prva kreće za trenutak.
 backup_copy_to	Kopije idu i u {dir}.
+backup_store_note	Ovo je Microsoft Store aplikacija: njenom deinstalacijom brišu se ova radnja i njene rezervne kopije s ovog računara. Da sačuvate kopiju negdje drugo, koristite „Kopiraj rezervne kopije i u fasciklu…“.
 backup_copy_btn	Kopiraj rezervne kopije i u fasciklu…
 autostart_off	Pokreni s ovim računarom
 autostart_on	Pokreće se s ovim računarom ✓ — dodirnite da zaustavite
 autostart_done_on	Ovaj računar sada otvara aplikaciju kad se uključi — server lokala se vraća nakon nestanka struje.
 autostart_done_off	Ovaj računar više ne otvara aplikaciju kad se uključi.
+autostart_off_in_windows	Windows je ovo isključio. Uključite Khaynjo u aplikacijama pri pokretanju.
 device_forgotten	Lokal je zaboravio ovaj uređaj — uparite ga opet trenutnim kodom lokala. Narudžbe koje čekaju na njemu ostaju.
 lan_offline	Server lokala nedostupan
 forget_device	Zaboravi
@@ -791,12 +806,19 @@ cloud_sending_code	Slanje koda…
 cloud_code_sent	Kod poslan na {phone}. Unesite ga ispod.
 cloud_continue_with	Nastavi putem {provider}
 cloud_finish_in_browser	Završite prijavu putem {provider} u pregledniku…
+cloud_browser_wait_left	Čekanje prestaje za {time}.
+cloud_open_page_again	Ponovo otvori stranicu
 cloud_shop	Prodavnica u oblaku
+cloud_shop_on_web	Kupite ili obnovite Khaynjo Cloud na khaynjo.com
 cloud_sign_out	Odjavi se
 cloud_signed_out	Odjavljeni ste. Ova radnja se više ne sinhronizuje s ovog uređaja; njena kopija u oblaku ostaje sačuvana.
 cloud_sign_out_shop_device	Odjavite lokal na uređaju lokala
 cloud_sign_out_owner_only	Samo Vlasnik može odjaviti ovaj lokal iz Khaynjo oblaka
 cloud_sign_out_nothing	Ovaj lokal nije prijavljen na Khaynjo oblak
+cloud_delete_or_restore	Obriši ili vrati račun
+cloud_delete_or_restore_help	Otvara khaynjo.com/account/delete, gdje možete obrisati svoj Khaynjo račun i njegove podatke u oblaku, ili vratiti račun koji ste obrisali. Lokal na ovom uređaju ostaje.
+cloud_delete_opening	Otvaram stranicu računa u pregledniku…
+cloud_restore_deleted_first	Ovaj lokal je bio na Khaynjo računu s vašom e-poštom koji ste obrisali, a njegovi podaci u oblaku su sačuvani. Ovdje ništa nije promijenjeno. Da ga koristite s {user}, pritisnite {button}, tamo se prijavite s {user} i odaberite Vrati moj lokal. Zatim se ovdje ponovo prijavite.
 unmark	Makni oznaku
 update_my_password	Ažuriraj moju lozinku
 update_my_pin	Ažuriraj moju prijavu
@@ -1066,6 +1088,12 @@ servers_found_pick	Dodirnite lokal na koji se želite spojiti.
 server_host_selected	Koristi se {host} — unesite kod uparivanja, pa Upari sada.
 print_bill	Odštampaj račun
 table_actions	Radnje stola
+order_actions	Radnje narudžbe
+fire_nothing_held	Ništa nije zadržano — prvo dodirnite «Zadrži» na jelu, pa ga «Pošalji hod» šalje
+hold_already_sent	To jelo je već u kuhinji — umjesto toga ga otkažite
+split_keep_one	Ostavite barem jedno jelo na ovom računu
+split_counter_done	Zaseban račun napravljen — nalazi se u «Nacrti»; dodirnite ga tamo da ga naplatite
+split_evenly_counter_done	Podijeljeno na {n} računa — ostali su u «Nacrti»
 move_merge_table	Premjesti / spoji sto
 move_help	Premjestite narudžbu ovog stola na slobodan sto ili je spojite s onim koji je u toku.
 move_target_ph	Ime stola (npr. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Ova radnja nema paket u oblaku, pa oblak nema nikakve 
 msg_cloud_restore_ended	Paket u oblaku ove radnje je istekao, pa se njeni podaci više ne mogu preuzeti. Obnovite ga u radnji u oblaku i pokušajte ponovo.
 msg_cloud_restore_support_only	Paket ove radnje uključuje samo podršku, pa oblak nema nikakve njene podatke.
 msg_cloud_restore_failed	Preuzimanje se zaustavilo prije kraja ({why}). Na ovom uređaju ništa nije zadržano, a podaci radnje su sigurni u oblaku. Pokušajte ponovo.
-msg_cloud_restore_done	Radnja se vratila iz Khaynjo Clouda: preuzeto promjena: {n}. Postavite PIN vlasnika da biste je otvorili.
+msg_cloud_restore_done	Radnja se vratila iz Khaynjo Clouda: preuzeto promjena: {n}. Unesite svoj PIN vlasnika ili izaberite novi da biste je otvorili.
 msg_cloud_restore_other_device	Ova radnja je još otvorena na drugom uređaju. Dok se taj uređaj ne zaustavi, ovaj samo prima njegove promjene.
 msg_cloud_restore_downloading	Preuzimanje radnje iz Khaynjo Clouda…
 msg_cloud_restore_has_books	Ova radnja ovdje već ima vlastite knjige, pa se u nju ne može vratiti druga radnja.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Uređaji i podaci
 settings_grp_cloud	Poruke i oblak
 settings_side_menu	Bočna traka: koji se ekrani prikazuju i njihov redoslijed
 settings_side_menu_title	Bočna traka
+act_setup_loaded	Datoteka s postavkama učitana
+act_setup_undone	Uvoz postavki poništen
+setup_files_title	Datoteka s postavkama radnje
+setup_files_help	Prenesite postavke radnje između uređaja bez prijave u nju: meni, cijene, fotografije, stolovi, osoblje (nikad njihovi PIN-ovi) i podešavanja. Nikad računi ni plaćanja.
+setup_save_btn	Sačuvaj postavke radnje kao datoteku…
+setup_help_btn	Pošalji kopiju za pomoć s postavkama…
+setup_load_btn	Učitaj datoteku s postavkama…
+setup_undo_btn	Poništi zadnji uvoz postavki
+setup_changes_btn	Sačuvaj moje promjene kao datoteku…
+setup_open_copy	Otvori kopiju za postavke…
+setup_copy_banner	Ovo je kopija za postavke radnje {shop}. Ne izdaje račune i nikad ne ide u oblak. Napravite promjene, zatim ih sačuvajte kao datoteku i pošaljite je radnji.
+setup_review_title	Provjerite šta datoteka mijenja
+setup_review_from	Od {who}, napravljeno {when}. Označeno ✓: {n} od {m} promjena.
+setup_review_before	Ova datoteka je već ranije učitana ovdje.
+setup_review_open_orders	Neke narudžbe su otvorene: poreske stope se mijenjaju tek kad se one zatvore.
+setup_review_tap	Redovi sa ✓ će se primijeniti: dodirnite red da dodate ili uklonite njegov ✓. Red sa ? pita na koji se misli: dodirnite ga da izaberete.
+setup_yes_off	Dodirnite ovdje da pristanete na promjene označene sa ⚠ (novac, porezi, prava)
+setup_yes_on	✓ Pristajete na promjene označene sa ⚠ (novac, porezi, prava)
+setup_apply	Primijeni označene promjene ({n})
+setup_line_add	dodaj
+setup_line_remove	ukloni
+setup_line_new	dodaj kao novo
+setup_line_same	isto kao „{name}“
+setup_line_conflict	promijenjeno i ovdje: vaše ostaje osim ako ga označite sa ✓
+setup_val_changed	promijenjeno
+setup_val_photo	nova fotografija
+setup_val_empty	prazno
+setup_val_on	uključeno
+setup_val_off	isključeno
+setup_applied	Postavke učitane ({n} promjena). Za poništavanje: Podešavanja → Rezervna kopija → Poništi zadnji uvoz postavki.
+setup_saved	Datoteka s postavkama sačuvana.
+setup_save_failed	Datoteku s postavkama nije moguće sačuvati.
+setup_nothing	Ništa u ovoj datoteci ne mijenja ovu radnju.
+setup_undone	Uvoz postavki poništen: {n} vraćeno, {k} zadržano jer su se u međuvremenu promijenili.
+setup_first_summary	Učitati postavke radnje „{shop}“ koje je pripremio/la {who}? To pravi {n} promjena u ovoj novoj radnji: {what}. Osoblje će kasnije dobiti svoje PIN-ove od vas.
+setup_load_it	Učitaj
+setup_copy_opened	Kopija za postavke radnje {shop} je otvorena. Izaberite PIN za nju, napravite promjene, zatim ih sačuvajte kao datoteku u Podešavanja → Rezervna kopija.
+setup_copy_name	{shop} (kopija za postavke)
+setup_kind_unit	Jedinica
+setup_kind_conversion	Pretvaranje jedinica
+setup_kind_tax_rate	Poreska stopa
+setup_kind_station	Kuhinjska stanica
+setup_kind_category	Kategorija
+setup_kind_area	Zona
+setup_kind_table	Sto
+setup_kind_offer	Ponuda
+setup_kind_dish	Jelo
+setup_kind_staff	Osoblje
+setup_kind_customer	Kupac
+setup_kind_setting	Podešavanje radnje
+setup_field_name	naziv
+setup_field_price	cijena
+setup_field_photo	fotografija
+setup_field_category	kategorija
+setup_field_station	kuhinjska stanica
+setup_field_tax	porez
+setup_field_aliases	drugi nazivi
+setup_field_available	dostupno
+setup_field_role	uloga
+setup_field_rights	prava
+setup_field_phone	telefon
+setup_field_note	napomena
+setup_field_active	uključeno ili isključeno
+setup_field_recipe	recept
+setup_field_stock	praćenje zalihe
+setup_field_order	redoslijed
+setup_field_area	zona
+setup_field_rate	stopa
+setup_field_details	detalji
+setup_set_bill	izgled računa
+setup_set_kot	kuhinjski listići
+setup_set_tax	porez
+setup_set_pay	plaćanja
+setup_set_shop	naziv i logo radnje
+setup_set_screens	ekrani i bočna traka
+setup_set_other	ostala podešavanja
+pin_hint_old_or_new	Vaš PIN vlasnika vratio se iz oblaka: unesite ga ili izaberite novi
+msg_setup_photo_damaged	Fotografija u datoteci s postavkama je oštećena. Zatražite datoteku ponovo.
+msg_setup_copy_no_tills	Kopija za postavke ne može imati dodatne kase.
+msg_setup_copy_no_cloud	Kopija za postavke ostaje na ovom uređaju i nikad ne ide u oblak.
+msg_setup_open_orders	Prvo završite otvorene narudžbe: poreske stope se ne mogu mijenjati dok su narudžbe otvorene.
+msg_xtill_load_setup_file	Učitavanje datoteke s postavkama
+msg_setup_not_copy	Samo kopija za postavke može sačuvati svoje promjene kao datoteku.
+msg_xtill_save_setup_file	Čuvanje datoteke s postavkama
+msg_setup_needs_yes	Za neke promjene prvo je potreban vaš poseban pristanak.
+msg_setup_wrong_shop	Ove promjene su napravljene za drugu radnju.
+msg_setup_is_copy	Ova datoteka je kopija radnje za pomoć s postavkama. Otvorite je kao kopiju za postavke na uređaju pomoćnika.
+msg_setup_undone_already	Ovaj uvoz je već poništen.
+msg_setup_copy_no_bills	Ovo je kopija za postavke: ne može izdavati račune. Sačuvajte svoje promjene kao datoteku i pošaljite je radnji.
+msg_setup_not_setup	Ovo nije Khaynjo datoteka s postavkama.
+msg_setup_unknown_kind	Ova datoteka s postavkama sadrži nešto što ovaj Khaynjo ne poznaje. Prvo ažurirajte aplikaciju.
+msg_setup_damaged	Ova datoteka s postavkama je oštećena ili nepotpuna. Zatražite je ponovo.
+msg_setup_newer	Ovu datoteku s postavkama napravio je noviji Khaynjo. Prvo ažurirajte aplikaciju.
+msg_setup_not_fresh	Ova radnja već ima račune, pa se ne može učitati kao nova radnja.
+msg_xtill_undo_setup_import	Poništavanje uvoza postavki
+msg_setup_nothing_to_apply	Nema ništa za primijeniti

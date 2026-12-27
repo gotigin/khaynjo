@@ -191,6 +191,18 @@ settings_sec_bill	Formát účtu a KOT
 settings_sec_selling	Schémata a prodej
 bill_kot_tab_bill	Účet
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	Posílá se přes WhatsApp jako PDF na stránkách A4; dlouhý účet pokračuje na dalších stránkách. Dokud ho zde nezměníte, zůstává stejný jako účet.
+wa_format_reset_done	Účet na WhatsApp je opět stejný jako účet
+bill_kot_tab_sms	SMS
+sms_bill_default	Děkujeme za návštěvu {shop}. Účet {bill_no}, celkem {total}, {date}.
+sms_format_note	Posílá se jako textová zpráva z SMS telefonu obchodu na číslo zákazníka. Napište vlastní text nebo ponechte tento; klepnutím na pole ho přidáte.
+sms_format_ph	Váš text SMS s účtem
+sms_count_line	Každý účet zabere {n} SMS: {used} znaků, jedna SMS pojme {per}.
+sms_no_gateway	Zatím není spárován žádný SMS telefon. Spárujte ho v Nastavení → SMS; pak může pokladna zaškrtnout SMS.
+sms_format_reset_done	SMS s účtem opět používá připravený text
+sms_send_bill	Poslat SMS
+sms_bill_waits	SMS s účtem čeká: SMS telefon neodpovídá
 settings_sec_alerts	Upozornění
 alerts_help	Jak dlouho zůstávají stavové zprávy na obrazovce (toto přihlášení).
 snack_secs_ph	Sekundy (3–60, výchozí 10)
@@ -336,6 +348,7 @@ device_use_q	Jak bude toto zařízení používáno?
 choose_server	Vyberte server
 choose_server_hint	Otevřete existující server nebo jej vytvořte pro jinou firmu.
 create_new_server	Vytvořit nový server
+shop_open_elsewhere	Tento obchod je už otevřený v jiném okně Khaynjo na tomto počítači. Použijte to okno, nebo ho zavřete a zkuste to znovu.
 open_server	Otevřít
 new_server_name_ph	Nový název serveru (volitelné)
 server_remove_pin_ph	Vlastník PIN pro odebrání serveru
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Nový druh zákazníka nebo dodavatele (dodavatel)
 next_order	Další objednávka (čistý stůl)
 nav_drafts	Koncepty
 park_draft	Odložit koncept
-drafts_help	Objednávky u pultu, které jste odložili v půli — do knih se dostanou až po «Přijměte platbu». Klepnutím na kartu v ní pokračujete v části «Objednávka»; «Zahodit koncept» koncept odstraní. «Uzávěrka dne» je nevymaže.
+drafts_help	Objednávky u pultu, které jste odložili v půli — do knih se dostanou až po «Přijměte platbu». V části «Objednávky» («Pult», «Jídlo s sebou» nebo «Doručení») «Odložit koncept» přesune otevřený košík sem, stejně jako «Rozdělit účet». Klepnutím na kartu v ní pokračujete v části «Objednávky»; «Zahodit koncept» koncept odstraní. «Uzávěrka dne» je nevymaže.
 drafts_park_nothing	Není co odložit — přidejte položky do košíku
 drafts_park_counter_only	«Odložit koncept» je jen pro objednávky u pultu — opusťte objednávku stolu nebo použijte «Jídelna»
 drafts_parked	Odloženo do «Koncepty» — pult je volný
@@ -520,7 +533,7 @@ drafts_discard	Zahodit koncept
 drafts_discarded	Koncept zahozen
 drafts_gone	Tento koncept už v seznamu není
 drafts_closed	Tento koncept už byl zaplacen nebo zahozen
-drafts_empty	Zatím žádné koncepty. V části «Pult» přidejte jídla a klepněte na «Odložit koncept».
+drafts_empty	Zatím žádné koncepty.
 drafts_card_kind	Koncept
 drafts_card_no_lines	Žádné položky
 drafts_card_lines	položek
@@ -599,11 +612,13 @@ floor_zoom_auto	Auto
 backup_auto	Automaticky zálohováno každý den · posledních {when} · posledních 14 dní je uloženo v {dir}.
 backup_auto_none	Automaticky zálohováno každý den – první se spustí během okamžiku.
 backup_copy_to	Kopie také jdou do {dir}.
+backup_store_note	Toto je aplikace z Microsoft Store: její odinstalace smaže tento obchod a jeho zálohy z tohoto počítače. Chcete-li mít kopii jinde, použijte „Také zkopírovat zálohy do složky…“.
 backup_copy_btn	Také zkopírovat zálohy do složky…
 autostart_off	Začněte s tímto počítačem
 autostart_on	Spustí se s tímto počítačem ✓ – klepnutím zastavíte
 autostart_done_on	Tento počítač nyní otevře aplikaci při svém spuštění – server obchodu je po výpadku proudu zpět.
 autostart_done_off	Tento počítač již při spuštění aplikaci neotevře.
+autostart_off_in_windows	Windows tuto možnost vypnul. Zapněte Khaynjo v aplikacích po spuštění.
 device_forgotten	Obchod toto zařízení zapomněl — spárujte jej znovu s aktuálním kódem obchodu. Objednávky, které na něj čekají, jsou zachovány.
 lan_offline	Server obchodu je nedostupný
 forget_device	Zapomeňte
@@ -791,12 +806,19 @@ cloud_sending_code	Odesílání kódu…
 cloud_code_sent	Kód odeslán na {phone}. Zadejte ho níže.
 cloud_continue_with	Pokračovat přes {provider}
 cloud_finish_in_browser	Dokončete přihlášení přes {provider} v prohlížeči…
+cloud_browser_wait_left	Čekání skončí za {time}.
+cloud_open_page_again	Znovu otevřít stránku
 cloud_shop	Cloudový obchod
+cloud_shop_on_web	Kupte nebo obnovte Khaynjo Cloud na khaynjo.com
 cloud_sign_out	Odhlásit se
 cloud_signed_out	Jste odhlášeni. Tento obchod se už z tohoto zařízení nesynchronizuje; jeho kopie v cloudu zůstává zachována.
 cloud_sign_out_shop_device	Odhlaste obchod na zařízení obchodu
 cloud_sign_out_owner_only	Odhlásit tento obchod z Khaynjo cloudu může pouze vlastník
 cloud_sign_out_nothing	Tento obchod není přihlášen ke Khaynjo cloudu
+cloud_delete_or_restore	Smazat nebo obnovit účet
+cloud_delete_or_restore_help	Otevře khaynjo.com/account/delete, kde můžete smazat svůj Khaynjo účet a jeho data v cloudu, nebo získat zpět smazaný účet. Obchod na tomto zařízení zůstane.
+cloud_delete_opening	Otevírám stránku účtu v prohlížeči…
+cloud_restore_deleted_first	Tento obchod byl na Khaynjo účtu s vaším e-mailem, který jste smazali, a jeho data v cloudu jsou uchována. Nic se tu nezměnilo. Chcete-li ho používat s {user}, stiskněte {button}, přihlaste se tam jako {user} a zvolte Obnovit můj obchod. Pak se sem znovu přihlaste.
 unmark	Zrušit označení
 update_my_password	Aktualizujte mé heslo
 update_my_pin	Aktualizujte mé přihlášení
@@ -1066,6 +1088,12 @@ servers_found_pick	Klepněte na obchod, ke kterému se chcete připojit.
 server_host_selected	Pomocí {host} — zadejte párovací kód a poté Spárovat nyní.
 print_bill	Vytisknout účet
 table_actions	Akce jídelního stolu
+order_actions	Akce objednávky
+fire_nothing_held	Nic není drženo — nejprve u jídla klepněte na «Drž se z kuchyně», pak ho «Pošlete kurz do kuchyně» odešle
+hold_already_sent	To jídlo už je v kuchyni — místo toho ho zrušte
+split_keep_one	Nechte na tomto účtu alespoň jedno jídlo
+split_counter_done	Samostatný účet vytvořen — je v části «Koncepty»; klepnutím na něj tam přijmete platbu
+split_evenly_counter_done	Rozděleno na účty: {n} — ostatní jsou v části «Koncepty»
 move_merge_table	Přesunout / sloučit jídelní stůl
 move_help	Přesuňte objednávku tohoto jídelního stolu na volný jídelní stůl nebo jej slučte do běžícího.
 move_target_ph	Název jídelního stolu (např. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Tento obchod nemá cloudový tarif, takže cloud nemá
 msg_cloud_restore_ended	Cloudový tarif tohoto obchodu skončil, takže jeho data už nelze stáhnout. Prodlužte ho v cloudovém obchodě a zkuste to znovu.
 msg_cloud_restore_support_only	Tarif tohoto obchodu zahrnuje jen podporu, takže cloud nemá žádná jeho data.
 msg_cloud_restore_failed	Stahování se zastavilo před dokončením ({why}). Na tomto zařízení nic nezůstalo a data obchodu jsou v cloudu v bezpečí. Zkuste to znovu.
-msg_cloud_restore_done	Obchod je zpět z Khaynjo Cloud: staženo změn: {n}. Nastavte PIN majitele, abyste ho otevřeli.
+msg_cloud_restore_done	Obchod je zpět z Khaynjo Cloud: staženo změn: {n}. Zadejte svůj PIN vlastníka, nebo zvolte nový, abyste ho otevřeli.
 msg_cloud_restore_other_device	Tento obchod je stále otevřený na jiném zařízení. Dokud se to zařízení nezastaví, toto jen přijímá jeho změny.
 msg_cloud_restore_downloading	Stahování obchodu z Khaynjo Cloud…
 msg_cloud_restore_has_books	Tento obchod tu už má vlastní účetní knihy, takže do něj nelze obnovit jiný obchod.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Zařízení a data
 settings_grp_cloud	Zprávy a cloud
 settings_side_menu	Postranní panel: které obrazovky se zobrazí a jejich pořadí
 settings_side_menu_title	Postranní panel
+act_setup_loaded	Soubor nastavení načten
+act_setup_undone	Import nastavení vrácen zpět
+setup_files_title	Soubor nastavení obchodu
+setup_files_help	Přeneste nastavení obchodu mezi zařízeními bez přihlášení: menu, ceny, fotky, stoly, zaměstnance (nikdy jejich PIN) a nastavení. Nikdy účty ani platby.
+setup_save_btn	Uložit nastavení obchodu jako soubor…
+setup_help_btn	Poslat kopii pro pomoc s nastavením…
+setup_load_btn	Načíst soubor nastavení…
+setup_undo_btn	Vrátit poslední import nastavení
+setup_changes_btn	Uložit mé změny jako soubor…
+setup_open_copy	Otevřít kopii nastavení…
+setup_copy_banner	Toto je kopie nastavení obchodu {shop}. Nevystavuje účty a nikdy nejde do cloudu. Proveďte změny, uložte je jako soubor a pošlete ho obchodu.
+setup_review_title	Zkontrolujte, co soubor mění
+setup_review_from	Od {who}, vytvořeno {when}. Označeno ✓: {n} z {m} změn.
+setup_review_before	Tento soubor zde už byl jednou načten.
+setup_review_open_orders	Některé objednávky jsou otevřené: daňové sazby se změní až po jejich uzavření.
+setup_review_tap	Řádky s ✓ budou použity: klepnutím na řádek přidáte nebo odeberete jeho ✓. Řádek s ? se ptá, co je myšleno: klepnutím vyberte.
+setup_yes_off	Klepnutím sem souhlasíte se změnami označenými ⚠ (peníze, daně, práva)
+setup_yes_on	✓ Souhlasíte se změnami označenými ⚠ (peníze, daně, práva)
+setup_apply	Použít označené změny ({n})
+setup_line_add	přidat
+setup_line_remove	odebrat
+setup_line_new	přidat jako nové
+setup_line_same	stejné jako „{name}“
+setup_line_conflict	změněno i zde: vaše zůstane, pokud ho neoznačíte ✓
+setup_val_changed	změněno
+setup_val_photo	nová fotka
+setup_val_empty	prázdné
+setup_val_on	zapnuto
+setup_val_off	vypnuto
+setup_applied	Nastavení načteno ({n} změn). Vrácení: Nastavení → Zálohování → Vrátit poslední import nastavení.
+setup_saved	Soubor nastavení uložen.
+setup_save_failed	Soubor nastavení se nepodařilo uložit.
+setup_nothing	Nic v tomto souboru tento obchod nemění.
+setup_undone	Import nastavení vrácen: {n} obnoveno, {k} ponecháno, protože se mezitím změnily.
+setup_first_summary	Načíst nastavení „{shop}“ připravené od {who}? Provede {n} změn v tomto novém obchodě: {what}. Zaměstnanci dostanou své PIN později od vás.
+setup_load_it	Načíst
+setup_copy_opened	Kopie nastavení obchodu {shop} otevřena. Zvolte pro ni PIN, proveďte změny a pak je uložte jako soubor v Nastavení → Zálohování.
+setup_copy_name	{shop} (kopie nastavení)
+setup_kind_unit	Jednotka
+setup_kind_conversion	Převod jednotek
+setup_kind_tax_rate	Daňová sazba
+setup_kind_station	Kuchyňská stanice
+setup_kind_category	Kategorie
+setup_kind_area	Oblast
+setup_kind_table	Stůl
+setup_kind_offer	Nabídka
+setup_kind_dish	Jídlo
+setup_kind_staff	Zaměstnanec
+setup_kind_customer	Zákazník
+setup_kind_setting	Nastavení obchodu
+setup_field_name	název
+setup_field_price	cena
+setup_field_photo	fotka
+setup_field_category	kategorie
+setup_field_station	kuchyňská stanice
+setup_field_tax	daň
+setup_field_aliases	jiné názvy
+setup_field_available	k dispozici
+setup_field_role	role
+setup_field_rights	práva
+setup_field_phone	telefon
+setup_field_note	poznámka
+setup_field_active	zapnuto/vypnuto
+setup_field_recipe	recept
+setup_field_stock	sledování zásob
+setup_field_order	pořadí
+setup_field_area	oblast
+setup_field_rate	sazba
+setup_field_details	podrobnosti
+setup_set_bill	formát účtu
+setup_set_kot	kuchyňské lístky
+setup_set_tax	daň
+setup_set_pay	platby
+setup_set_shop	název a logo obchodu
+setup_set_screens	obrazovky a boční panel
+setup_set_other	další nastavení
+pin_hint_old_or_new	Váš PIN vlastníka se vrátil z cloudu: zadejte ho, nebo zvolte nový
+msg_setup_photo_damaged	Fotka v souboru nastavení je poškozená. Požádejte o soubor znovu.
+msg_setup_copy_no_tills	Kopie nastavení nemůže mít další pokladny.
+msg_setup_copy_no_cloud	Kopie nastavení zůstává na tomto zařízení a nikdy nejde do cloudu.
+msg_setup_open_orders	Nejprve uzavřete otevřené objednávky: daňové sazby nelze měnit, dokud jsou objednávky otevřené.
+msg_xtill_load_setup_file	Načíst soubor nastavení
+msg_setup_not_copy	Své změny může uložit jako soubor jen kopie nastavení.
+msg_xtill_save_setup_file	Uložit soubor nastavení
+msg_setup_needs_yes	Některé změny nejprve potřebují váš zvláštní souhlas.
+msg_setup_wrong_shop	Tyto změny byly vytvořeny pro jiný obchod.
+msg_setup_is_copy	Tento soubor je kopie obchodu pro pomoc s nastavením. Otevřete ho jako kopii nastavení na zařízení pomocníka.
+msg_setup_undone_already	Tento import už byl vrácen zpět.
+msg_setup_copy_no_bills	Toto je kopie nastavení: nemůže vystavovat účty. Uložte své změny jako soubor a pošlete ho obchodu.
+msg_setup_not_setup	Toto není soubor nastavení Khaynjo.
+msg_setup_unknown_kind	Tento soubor nastavení obsahuje něco, co toto Khaynjo nezná. Nejprve aktualizujte aplikaci.
+msg_setup_damaged	Tento soubor nastavení je poškozený nebo neúplný. Požádejte o něj znovu.
+msg_setup_newer	Tento soubor nastavení vytvořilo novější Khaynjo. Nejprve aktualizujte aplikaci.
+msg_setup_not_fresh	Tento obchod už má účty, takže ho nelze načíst jako nový obchod.
+msg_xtill_undo_setup_import	Vrátit import nastavení
+msg_setup_nothing_to_apply	Nic k použití

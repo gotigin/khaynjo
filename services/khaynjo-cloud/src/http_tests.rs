@@ -36,6 +36,8 @@ struct Api {
     base: String,
     pool: PgPool,
     http: reqwest::Client,
+    /// The service's own state, for running its background passes by hand.
+    state: Arc<AppState>,
 }
 
 /// What came back: the status and the body as sent.
@@ -80,6 +82,7 @@ impl Api {
                 brand_name: "Brand".into(),
                 product_name: "Product".into(),
                 account_url: "http://127.0.0.1/account".into(),
+                shop_url: "http://127.0.0.1/shop".into(),
                 smtp_url: None,
                 support_to: "support@example.com".into(),
             },
@@ -89,16 +92,21 @@ impl Api {
             photos: crate::photos::PhotoStore::Dir(
                 std::env::temp_dir().join(format!("khaynjo-cloud-photos-{}", Uuid::new_v4())),
             ),
+            onsite: crate::onsite::Settings::default(),
         });
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let base = format!("http://{}", listener.local_addr().unwrap());
+        let kept = state.clone();
         tokio::spawn(async move {
-            axum::serve(listener, crate::app(state)).await.unwrap();
+            // As `main` serves it: the connection's own address is known.
+            let app = crate::app(state).into_make_service_with_connect_info::<std::net::SocketAddr>();
+            axum::serve(listener, app).await.unwrap();
         });
         Api {
             base,
             pool,
             http: reqwest::Client::builder().no_proxy().build().unwrap(),
+            state: kept,
         }
     }
 
@@ -114,6 +122,25 @@ impl Api {
         }
         let res = req.send().await.unwrap();
         (res.status().as_u16(), res.text().await.unwrap())
+    }
+
+    /// With a dev token as given (`uid:email[:unverified][:stale]`).
+    async fn send_as(&self, method: &str, path: &str, token: &str, body: Option<Value>) -> Got {
+        let mut req = self
+            .http
+            .request(method.parse().unwrap(), format!("{}{path}", self.base))
+            .header("Authorization", format!("Bearer dev:{token}"));
+        if let Some(body) = body {
+            req = req.json(&body);
+        }
+        let res = req.send().await.unwrap();
+        (res.status().as_u16(), res.text().await.unwrap())
+    }
+
+    async fn ok_as(&self, method: &str, path: &str, token: &str, body: Option<Value>) -> Value {
+        let (status, text) = self.send_as(method, path, token, body).await;
+        assert!((200..300).contains(&status), "{method} {path} as {token}: {status} {text}");
+        serde_json::from_str(&text).unwrap()
     }
 
     /// Ops routes: `X-Ops-Token: test-ops-token` (or whatever `start_ops` set).
@@ -153,6 +180,11 @@ impl Api {
         let (status, text) = self.send(method, path, Some(who), body).await;
         assert!((200..300).contains(&status), "{method} {path}: {status} {text}");
         serde_json::from_str(&text).unwrap_or_else(|_| panic!("{method} {path}: not JSON: {text}"))
+    }
+
+    async fn account_id_as(&self, token: &str) -> Uuid {
+        let me = self.ok_as("GET", "/v1/me", token, None).await;
+        Uuid::parse_str(me["account_id"].as_str().unwrap()).unwrap()
     }
 
     async fn account_id(&self, who: &str) -> Uuid {
@@ -388,6 +420,7 @@ fn quiet_mail() -> MailConfig {
         brand_name: "Brand".into(),
         product_name: "Product".into(),
         account_url: "http://127.0.0.1/account".into(),
+                shop_url: "http://127.0.0.1/shop".into(),
         smtp_url: None,
         support_to: "support@example.com".into(),
     }
@@ -1834,10 +1867,27 @@ async fn pg_agent_attribution_and_commission() {
         )
         .await;
     assert_eq!(look["already_purchased"], json!(false));
-    assert_eq!(
-        look["allowed_roles"],
-        json!(["sales", "support", "sales_and_support"])
-    );
+    // Only Sales is offered (support is quoted per job since 2026-12-24).
+    assert_eq!(look["allowed_roles"], json!(["sales"]));
+    for old_role in ["support", "sales_and_support"] {
+        refused(
+            "an old page still sending a support role",
+            api.send(
+                "POST",
+                "/v1/billing/checkout",
+                Some(owner),
+                Some(json!({
+                    "plan_id": "live_cloud",
+                    "books_id": shop,
+                    "agent_id": "ag_demo",
+                    "purchase_role": old_role,
+                })),
+            )
+            .await,
+            400,
+            "agent_role_not_allowed",
+        );
+    }
 
     refused(
         "unknown agent at checkout",
@@ -1911,7 +1961,7 @@ async fn pg_agent_attribution_and_commission() {
     assert_eq!(entries[0]["purchase_role"], json!("sales"));
     assert_eq!(entries[0]["owed_paise"], json!(50_000));
 
-    // Already purchased → only Support for sales_and_support agents.
+    // Already purchased → no role at all (Support is no longer offered).
     let look2 = api
         .ok(
             "GET",
@@ -1921,7 +1971,7 @@ async fn pg_agent_attribution_and_commission() {
         )
         .await;
     assert_eq!(look2["already_purchased"], json!(true));
-    assert_eq!(look2["allowed_roles"], json!(["support"]));
+    assert_eq!(look2["allowed_roles"], json!([]));
     refused(
         "sales hidden after purchase",
         api.send(
@@ -1993,7 +2043,8 @@ async fn pg_agent_role_matrix_by_agent_type_and_shop_state() {
 
     // First live cloud for this shop.
     assert_eq!(roles(sales.clone()).await, (json!(false), json!(["sales"])));
-    assert_eq!(roles(support.clone()).await, (json!(false), json!(["support"])));
+    assert_eq!(roles(support.clone()).await, (json!(false), json!([])));
+    refused("support agent, support role", checkout(Some(&support), Some("support")).await, 400, "agent_role_not_allowed");
     refused(
         "a suspended agent is not looked up",
         api.send("GET", &format!("/v1/agents/{gone}?books_id={shop}"), Some(owner), None).await,
@@ -2022,10 +2073,11 @@ async fn pg_agent_role_matrix_by_agent_type_and_shop_state() {
         .await;
     assert_eq!(paid["outcome"], json!("activated"), "{paid}");
 
-    // The shop has live cloud now: a sales agent has nothing left to
-    // offer; a support agent still offers support.
+    // The shop has live cloud now: neither agent has anything to offer
+    // (onsite support is quoted per job, never a purchase role).
     assert_eq!(roles(sales.clone()).await, (json!(true), json!([])));
-    assert_eq!(roles(support.clone()).await, (json!(true), json!(["support"])));
+    assert_eq!(roles(support.clone()).await, (json!(true), json!([])));
+    refused("support after the first buy", checkout(Some(&support), Some("support")).await, 400, "agent_role_not_allowed");
     refused("sales after the first buy", checkout(Some(&sales), Some("sales")).await, 400, "agent_role_not_allowed");
 
     let owed: Vec<(String, String, i64)> = sqlx::query_as(
@@ -2097,6 +2149,7 @@ async fn healthz_is_503_when_the_database_does_not_answer() {
             brand_name: "Brand".into(),
             product_name: "Product".into(),
             account_url: "http://127.0.0.1/account".into(),
+                shop_url: "http://127.0.0.1/shop".into(),
             smtp_url: None,
             support_to: "support@example.com".into(),
         },
@@ -2104,6 +2157,7 @@ async fn healthz_is_503_when_the_database_does_not_answer() {
         connect: None,
         house: Default::default(),
         photos: crate::photos::PhotoStore::Off,
+        onsite: crate::onsite::Settings::default(),
     });
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let base = format!("http://{}", listener.local_addr().unwrap());
@@ -2733,6 +2787,65 @@ async fn pg_photos_are_kept_counted_and_deleted() {
     assert_eq!(usage_row(api, shop).await.0, 0);
 }
 
+/// Staff PINs (2026-12-24): the hash is kept sealed, only the newest of a
+/// person stays, a removed person's goes, and the shop's own pull opens it.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_staff_pin_hashes_are_kept_sealed_and_only_the_newest() {
+    std::env::set_var("PIN_SEAL_KEY", "22".repeat(32));
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let (shop, b, ids) = live_shop(api, owner, 1).await;
+    let dev = ids[0];
+    let ev = |ty: &str, payload: Value| json!({
+        "event_id": Uuid::new_v4(), "branch_id": "", "event_type": ty, "schema_ver": 1, "hlc": "", "payload": payload
+    });
+    let staff = |id: &str, pin: &str| json!({ "t": "staff", "row": { "id": id, "name": id, "pin_hash": pin, "password_hash": "pw" } });
+    let first = ev("row.put", staff("s1", "sha256:aa:old"));
+    let events = vec![
+        first.clone(),
+        ev("row.put", staff("s1", "sha256:aa:new")),
+        ev("row.put", staff("s2", "sha256:bb:gone")),
+        ev("row.del", json!({ "t": "staff", "key": { "id": "s2" } })),
+    ];
+    let pushed = api.ok("POST", &format!("{b}/push"), owner, Some(json!({ "device_id": dev, "events": events }))).await;
+    assert_eq!(pushed["accepted"], json!(4), "{pushed}");
+    // The same event again is a duplicate, not a mismatch.
+    let again = api.ok("POST", &format!("{b}/push"), owner, Some(json!({ "device_id": dev, "events": [first] }))).await;
+    assert_eq!(again["duplicates"], json!(1), "{again}");
+
+    let kept: Vec<Value> = sqlx::query_scalar("SELECT payload_json FROM book_events WHERE books_id = $1 ORDER BY seq")
+        .bind(shop)
+        .fetch_all(&api.pool)
+        .await
+        .unwrap();
+    let text = serde_json::to_string(&kept).unwrap();
+    assert!(!text.contains("sha256") && !text.contains("password_hash"), "kept as it came: {text}");
+    let with_pin = kept.iter().filter(|p| p["row"].get("pin_hash").is_some()).count();
+    assert_eq!(with_pin, 1, "only s1's newest keeps one: {text}");
+    let quarantined: i64 = sqlx::query_scalar("SELECT count(*) FROM event_quarantine WHERE books_id = $1")
+        .bind(shop)
+        .fetch_one(&api.pool)
+        .await
+        .unwrap();
+    assert_eq!(quarantined, 0);
+
+    let pulled = api.ok("GET", &format!("{b}/pull?after_seq=0"), owner, None).await;
+    let pins: Vec<(String, Option<String>)> = pulled["events"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|e| e["event_type"] == "row.put")
+        .map(|e| (e["payload"]["row"]["id"].as_str().unwrap().to_string(), e["payload"]["row"]["pin_hash"].as_str().map(str::to_string)))
+        .collect();
+    assert_eq!(
+        pins,
+        vec![("s1".into(), None), ("s1".into(), Some("sha256:aa:new".into())), ("s2".into(), None)],
+        "{pulled}"
+    );
+}
+
 /// Clearing history (owner plan step 9): the events the Server names go,
 /// with the sale's later corrections and its rows; the rest stays; the
 /// bytes come off storage. Deleting every photo empties the photo store.
@@ -3019,4 +3132,924 @@ async fn pg_a_second_account_reaches_nothing_of_the_first_accounts_shop() {
     let (status, body, _) = send_bytes(api, "GET", &format!("{b}/photos/item/p1.webp"), first, vec![]).await;
     assert_eq!((status, body.len()), (200, 100), "the first account's photo is gone");
     assert_eq!(api.shop_row(shop).await.0.as_deref(), Some("Shop"));
+}
+
+/// The account page gets Paddle's customer id of the account's last paid
+/// Paddle checkout (`pwCustomer` for Paddle Retain): none before a payment,
+/// Paddle's `ctm_…` after one, never for another account, and nothing that
+/// is not a Paddle customer id.
+#[tokio::test]
+#[ignore = "needs KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_billing_config_gives_the_paddle_customer_of_the_last_payment() {
+    let (paddle, _) = fake_paddle(json!({})).await;
+    let api = &Api::start(&paddle_with_dummy_keys(&paddle)).await;
+    let secret = "pdl_ntfsec_dummy";
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let stranger = someone("stranger");
+    let account = api.account_id(owner).await;
+    let shop = api.shop(owner, Some("Shop")).await;
+    let config = |who: String| async move { api.ok("GET", "/v1/billing/config", &who, None).await };
+    assert_eq!(config(owner.to_string()).await["paddle_customer_id"], Value::Null, "no payment yet");
+
+    let paid = |txn: &str, customer: &str| {
+        paddle_event(
+            &new_event_id(),
+            "transaction.completed",
+            json!({ "id": txn, "status": "completed", "customer_id": customer, "currency_code": "INR", "details": { "totals": { "subtotal": "1000005", "discount": "0", "tax": "180001" } } }),
+        )
+    };
+    let txn = new_transaction_id();
+    api.paddle_checkout(account, shop, &txn).await;
+    let got = api.webhook(secret, &paid(&txn, "ctm_01paidbyowner")).await;
+    assert_eq!(got.0, 200, "{}", got.1);
+    assert_eq!(config(owner.to_string()).await["paddle_customer_id"], json!("ctm_01paidbyowner"));
+    assert_eq!(config(stranger.clone()).await["paddle_customer_id"], Value::Null, "another account's customer");
+
+    // A later payment whose customer id is not one is not taken.
+    let shop2 = api.shop(owner, Some("Second")).await;
+    let txn2 = new_transaction_id();
+    api.paddle_checkout(account, shop2, &txn2).await;
+    let got = api.webhook(secret, &paid(&txn2, "<script>")).await;
+    assert_eq!(got.0, 200, "{}", got.1);
+    assert_eq!(config(owner.to_string()).await["paddle_customer_id"], json!("ctm_01paidbyowner"));
+}
+
+/// A stand-in for Paddle's `GET /ips`: answers `list` (or 500 when `None`),
+/// and counts the requests.
+async fn fake_paddle_ips(list: Option<Vec<&'static str>>) -> (String, Arc<AtomicUsize>) {
+    use axum::response::IntoResponse;
+    let asked = Arc::new(AtomicUsize::new(0));
+    let counter = asked.clone();
+    let app = axum::Router::new().route(
+        "/ips",
+        axum::routing::get(move || {
+            let counter = counter.clone();
+            let list = list.clone();
+            async move {
+                counter.fetch_add(1, Ordering::SeqCst);
+                match list {
+                    Some(list) => axum::Json(json!({ "data": { "ipv4_cidrs": list } })).into_response(),
+                    None => axum::http::StatusCode::INTERNAL_SERVER_ERROR.into_response(),
+                }
+            }
+        }),
+    );
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let base = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    (base, asked)
+}
+
+/// A signed Paddle webhook that arrives through the load balancer:
+/// `forwarded` is the `X-Forwarded-For` the balancer passes on.
+async fn webhook_from(api: &Api, secret: &str, forwarded: &str, body: &str) -> Got {
+    let ts = Utc::now().timestamp();
+    let mut mac = Hmac::<Sha256>::new_from_slice(secret.as_bytes()).unwrap();
+    mac.update(format!("{ts}:{body}").as_bytes());
+    let signature = format!("ts={ts};h1={}", hex::encode(mac.finalize().into_bytes()));
+    api.send_raw(
+        "POST",
+        "/v1/billing/webhooks/paddle",
+        &[("Paddle-Signature", signature.as_str()), ("X-Forwarded-For", forwarded)],
+        body,
+    )
+    .await
+}
+
+/// Only Paddle's own addresses, as its `/ips` lists them, may deliver a
+/// webhook; the signature is still checked; a sender that wrote a Paddle
+/// address into `X-Forwarded-For` itself is judged by the address the load
+/// balancer appended; and when the list cannot be had the signature alone
+/// decides, so no real payment is lost to it.
+#[tokio::test]
+#[ignore = "needs KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_paddle_webhook_only_from_paddle_ips() {
+    let secret = "pdl_ntfsec_ipgate";
+    let event = || json!({ "event_id": format!("evt_{}", Uuid::new_v4().simple()), "event_type": "subscription.created", "data": {} }).to_string();
+    let (paddle, asked) = fake_paddle_ips(Some(vec!["34.232.58.13/32", "52.11.166.252/32"])).await;
+    let api = Api::start(&[
+        ("BILLING_ENABLED", "1"),
+        ("BILLING_MODE", "sandbox"),
+        ("PADDLE_WEBHOOK_SECRET", secret),
+        ("PADDLE_API_BASE", paddle.as_str()),
+        ("PADDLE_WEBHOOK_IP_CHECK", "1"),
+    ])
+    .await;
+
+    let got = webhook_from(&api, secret, "34.232.58.13", &event()).await;
+    assert_eq!(got.0, 200, "a listed sender: {}", got.1);
+    assert_eq!(asked.load(Ordering::SeqCst), 1, "the list was fetched once");
+    let got = webhook_from(&api, secret, "52.11.166.252", &event()).await;
+    assert_eq!(got.0, 200, "a listed sender: {}", got.1);
+    assert_eq!(asked.load(Ordering::SeqCst), 1, "and kept, not fetched for every webhook");
+
+    // Signed, but not from Paddle: refused. (The list was fetched under a
+    // minute ago, so it is not asked for again; `paddle_ips` tests the
+    // fetch-again for an unknown sender.)
+    refused("a signed webhook from an unlisted sender", webhook_from(&api, secret, "203.0.113.9", &event()).await, 403, "not_paddle_sender");
+    // A Paddle address written by the caller comes before the one the balancer appended.
+    refused("a forged X-Forwarded-For", webhook_from(&api, secret, "34.232.58.13, 203.0.113.9", &event()).await, 403, "not_paddle_sender");
+    assert_eq!(asked.load(Ordering::SeqCst), 1, "Paddle is not asked again within a minute");
+    // A listed sender still needs the signature.
+    refused("a listed sender with a wrong signature", webhook_from(&api, "pdl_ntfsec_other", "34.232.58.13", &event()).await, 400, "bad_request");
+
+    // Paddle's list cannot be had: the signature decides, as before.
+    let (down, down_asked) = fake_paddle_ips(None).await;
+    let api = Api::start(&[
+        ("BILLING_ENABLED", "1"),
+        ("BILLING_MODE", "sandbox"),
+        ("PADDLE_WEBHOOK_SECRET", secret),
+        ("PADDLE_API_BASE", down.as_str()),
+        ("PADDLE_WEBHOOK_IP_CHECK", "1"),
+    ])
+    .await;
+    let got = webhook_from(&api, secret, "203.0.113.9", &event()).await;
+    assert_eq!(got.0, 200, "no list: a signed webhook is taken: {}", got.1);
+    assert_eq!(down_asked.load(Ordering::SeqCst), 1);
+    refused("no list: an unsigned webhook", webhook_from(&api, "pdl_ntfsec_other", "203.0.113.9", &event()).await, 400, "bad_request");
+
+    // Switched off: no list is asked for.
+    let (off, off_asked) = fake_paddle_ips(Some(vec!["34.232.58.13/32"])).await;
+    let api = Api::start(&[
+        ("BILLING_ENABLED", "1"),
+        ("BILLING_MODE", "sandbox"),
+        ("PADDLE_WEBHOOK_SECRET", secret),
+        ("PADDLE_API_BASE", off.as_str()),
+        ("PADDLE_WEBHOOK_IP_CHECK", "0"),
+    ])
+    .await;
+    let got = webhook_from(&api, secret, "203.0.113.9", &event()).await;
+    assert_eq!(got.0, 200, "gate off: {}", got.1);
+    assert_eq!(off_asked.load(Ordering::SeqCst), 0);
+}
+
+
+/// How many rows of a shop each kept table holds: events, devices, photos,
+/// WhatsApp sends, usage.
+async fn shop_rows(api: &Api, shop: Uuid) -> (i64, i64, i64, i64, i64) {
+    let n = |sql: &'static str| async move {
+        sqlx::query_scalar::<_, i64>(sql).bind(shop).fetch_one(&api.pool).await.unwrap()
+    };
+    (
+        n("SELECT count(*) FROM book_events WHERE books_id = $1").await,
+        n("SELECT count(*) FROM devices WHERE books_id = $1").await,
+        n("SELECT count(*) FROM shop_photos WHERE books_id = $1").await,
+        n("SELECT count(*) FROM whatsapp_sends WHERE books_id = $1").await,
+        n("SELECT count(*) FROM shop_usage WHERE books_id = $1").await,
+    )
+}
+
+async fn books_row(api: &Api, shop: Uuid) -> Option<(Uuid, Option<String>)> {
+    sqlx::query_as("SELECT account_id, display_name FROM books WHERE books_id = $1")
+        .bind(shop)
+        .fetch_optional(&api.pool)
+        .await
+        .unwrap()
+}
+
+/// A shop with a paid year, a device, sales, a photo, a WhatsApp send and
+/// a linked number, and a second shop with nothing paid.
+async fn full_shops(api: &Api, token: &str, connect: &Arc<Mutex<ConnectSeen>>) -> (Uuid, Uuid, Uuid) {
+    let paid = Uuid::new_v4();
+    let got = api.send_as("POST", "/v1/sync/books", token, Some(json!({ "books_id": paid, "display_name": "Rani Stores" }))).await;
+    assert_eq!(got.0, 201, "{}", got.1);
+    let account: Uuid = Uuid::parse_str(api.ok_as("GET", "/v1/me", token, None).await["account_id"].as_str().unwrap()).unwrap();
+    let mut conn = api.pool.acquire().await.unwrap();
+    db::upsert_shop_entitlement(
+        &mut conn,
+        paid,
+        account,
+        "live_cloud",
+        "mock",
+        None,
+        None,
+        Utc::now() - Duration::days(165),
+        Utc::now() + Duration::days(200),
+        Some(10),
+        Some(2.5),
+        true,
+        Some(500000),
+    )
+    .await
+    .unwrap();
+    drop(conn);
+    let b = format!("/v1/sync/books/{paid}");
+    let dev = Uuid::new_v4();
+    api.ok_as("POST", &format!("{b}/devices"), token, Some(json!({ "device_id": dev }))).await;
+    api.ok_as("POST", &format!("{b}/push"), token, Some(json!({ "device_id": dev, "events": [sale(1), sale(2)] }))).await;
+    let res = api
+        .http
+        .put(format!("{}{b}/photos/item/p1.webp?device_id={dev}", api.base))
+        .header("Authorization", format!("Bearer dev:{token}"))
+        .body(webp(1_000))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(res.status().as_u16(), 200);
+    sqlx::query("INSERT INTO whatsapp_sends (send_id, books_id, request_id, kind, to_addr, status) VALUES ($1, $2, 'r1', 'bill', '919800011111', 'sent')")
+        .bind(Uuid::new_v4())
+        .bind(paid)
+        .execute(&api.pool)
+        .await
+        .unwrap();
+    connect.lock().unwrap().connected.insert(paid.to_string());
+    let unpaid = Uuid::new_v4();
+    let got = api.send_as("POST", "/v1/sync/books", token, Some(json!({ "books_id": unpaid, "display_name": "Chai Corner" }))).await;
+    assert_eq!(got.0, 201, "{}", got.1);
+    (paid, unpaid, dev)
+}
+
+/// Account deletion end to end (owner decisions 2026-12-24): the account is
+/// closed at once, the data is kept only for the days chosen, the same
+/// person (verified email or recovery code) can take it back, nobody else
+/// can, and the purge removes everything but payment records and a paid
+/// year still running.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_account_deletion_keeps_only_what_was_chosen_and_returns_to_the_same_person() {
+    let (connect, seen) = stand_in_connect().await;
+    let api = &Api::start_connect(MOCK_BILLING, &connect).await;
+    let me = someone("deleter");
+    let email = format!("{me}@example.test");
+    let first = format!("{me}:{email}");
+    let (paid, unpaid, dev) = full_shops(api, &first, &seen).await;
+    let old_account = api.account_id_as(&first).await;
+
+    // What the page shows: both shops, kept at most until the paid year ends.
+    let view = api.ok_as("GET", "/v1/me/deletion", &first, None).await;
+    assert_eq!(view["shops"].as_array().unwrap().len(), 2, "{view}");
+    let max = view["max_keep_days"].as_i64().unwrap();
+    assert!((199..=200).contains(&max), "{view}");
+    assert_eq!(view["unfinished"], json!(false));
+
+    // Refused: an old sign-in, no typed DELETE, more days than allowed.
+    let del = |keep: i64| json!({ "confirm": "DELETE", "keep_days": keep });
+    refused("stale", api.send_as("POST", "/v1/me/delete", &format!("{first}:stale"), Some(del(5))).await, 403, "sign_in_again");
+    refused("no confirm", api.send_as("POST", "/v1/me/delete", &first, Some(json!({ "confirm": "yes", "keep_days": 5 }))).await, 400, "bad_request");
+    refused("too long", api.send_as("POST", "/v1/me/delete", &first, Some(del(max + 1))).await, 400, "keep_too_long");
+    assert_eq!(shop_rows(api, paid).await.0, 2, "a refused delete changed something");
+
+    // Deleted, data kept 60 days.
+    let done = api.ok_as("POST", "/v1/me/delete", &first, Some(del(60))).await;
+    let code = done["recovery_code"].as_str().unwrap().to_string();
+    assert!(done["data_kept_until"].is_string() && done["recover_by_email"] == json!(true), "{done}");
+    let row: (Option<String>, Option<String>, String, Option<String>) = sqlx::query_as(
+        "SELECT email, phone, firebase_uid, recover_email FROM accounts WHERE account_id = $1",
+    )
+    .bind(old_account)
+    .fetch_one(&api.pool)
+    .await
+    .unwrap();
+    assert_eq!((row.0, row.1), (None, None), "contact details stayed on the closed account");
+    assert!(row.2.starts_with("deleted:"), "{}", row.2);
+    assert_eq!(row.3.as_deref(), Some(email.as_str()));
+    // Deleting twice does nothing more.
+    let again = api.account_id_as(&first).await;
+    assert_ne!(again, old_account, "the old sign-in reached the closed account");
+
+    // The old sign-in (its Firebase user was not deleted here) is a new,
+    // empty account, told to finish; it reaches none of the shops.
+    let view = api.ok_as("GET", "/v1/me/deletion", &first, None).await;
+    assert_eq!(view["unfinished"], json!(true), "{view}");
+    assert_eq!(view["shops"].as_array().unwrap().len(), 0);
+    let books = api.ok_as("GET", "/v1/sync/books", &first, None).await;
+    assert!(books["books"].as_array().map_or(true, |b| b.is_empty()), "{books}");
+    let push = api
+        .send_as("POST", &format!("/v1/sync/books/{paid}/push"), &first, Some(json!({ "device_id": dev, "events": [sale(3)] })))
+        .await;
+    assert_eq!(push.0, 404, "a deleted account's shop took a push: {}", push.1);
+    refused("re-register", api.send_as("POST", "/v1/sync/books", &first, Some(json!({ "books_id": paid }))).await, 409, "books_other_account");
+
+    // The shop on the old device asks who may take it.
+    let claim = |token: String| async move {
+        api.ok_as("GET", &format!("/v1/sync/books/{paid}/claim"), &token, None).await["state"].clone()
+    };
+    assert_eq!(claim(format!("{}:{email}", someone("same"))).await, json!("kept_for_you"));
+    assert_eq!(claim(format!("{}:{email}:unverified", someone("same"))).await, json!("taken"));
+    assert_eq!(claim(format!("{}:x@example.test", someone("other"))).await, json!("taken"));
+    assert_eq!(api.ok_as("GET", &format!("/v1/sync/books/{}/claim", Uuid::new_v4()), &first, None).await["state"], json!("free"));
+
+    // A stranger finds nothing, by email, id or a wrong code.
+    let stranger = format!("{}:stranger@example.test", someone("stranger"));
+    assert_eq!(api.ok_as("GET", "/v1/me/deletion", &stranger, None).await["kept"], json!([]));
+    let id = old_account.to_string();
+    refused("stranger restore", api.send_as("POST", "/v1/me/deleted/restore", &stranger, Some(json!({ "deleted_account_id": id }))).await, 404, "deleted_account_not_found");
+    refused("wrong code", api.send_as("POST", "/v1/me/deleted/restore", &stranger,
+        Some(json!({ "deleted_account_id": id, "recovery_code": "AAAA-BBBB-CCCC-DDDD" }))).await, 404, "deleted_account_not_found");
+    refused("purge by stranger", api.send_as("POST", "/v1/me/deleted/purge", &stranger, Some(json!({ "deleted_account_id": id }))).await, 404, "deleted_account_not_found");
+    // The same email, not yet confirmed, is not enough.
+    let unconfirmed = format!("{}:{email}:unverified", someone("back"));
+    assert_eq!(api.ok_as("GET", "/v1/me/deletion", &unconfirmed, None).await["kept"], json!([]));
+    refused("unverified restore", api.send_as("POST", "/v1/me/deleted/restore", &unconfirmed, Some(json!({ "deleted_account_id": id }))).await, 404, "deleted_account_not_found");
+
+    // Day 59: nothing is purged yet.
+    sqlx::query("UPDATE accounts SET data_kept_until = now() + interval '1 day' WHERE account_id = $1")
+        .bind(old_account)
+        .execute(&api.pool)
+        .await
+        .unwrap();
+    crate::account_delete::check_once(&api.state, Utc::now()).await.unwrap();
+    assert_eq!(shop_rows(api, paid).await, (2, 1, 1, 1, 1), "kept data was touched before its day");
+
+    // The same person, confirmed email, new sign-in: offered, then restored.
+    let second = format!("{}:{email}", someone("back"));
+    let view = api.ok_as("GET", "/v1/me/deletion", &second, None).await;
+    let kept = &view["kept"][0];
+    assert_eq!(kept["deleted_account_id"], json!(id), "{view}");
+    assert_eq!(kept["data_kept"], json!(true));
+    assert_eq!(kept["shops"].as_array().unwrap().len(), 2);
+    assert_eq!(api.ok_as("GET", "/v1/sync/books", &second, None).await["books"], json!([]), "restored without asking");
+    let back = api.ok_as("POST", "/v1/me/deleted/restore", &second, Some(json!({ "deleted_account_id": id }))).await;
+    assert_eq!(back["data_restored"], json!(true), "{back}");
+    let new_account = api.account_id_as(&second).await;
+    assert_eq!(books_row(api, paid).await.unwrap().0, new_account);
+    assert_eq!(books_row(api, unpaid).await.unwrap().0, new_account);
+    // The shop's device syncs again under the new account.
+    api.ok_as("POST", &format!("/v1/sync/books/{paid}/push"), &second, Some(json!({ "device_id": dev, "events": [sale(4)] }))).await;
+    assert_eq!(shop_rows(api, paid).await.0, 3);
+    // Restored once only.
+    refused("restore twice", api.send_as("POST", "/v1/me/deleted/restore", &second, Some(json!({ "deleted_account_id": id }))).await, 404, "deleted_account_not_found");
+
+    // Deleted again, everything now. A paid year is left, so a code comes back.
+    let done = api.ok_as("POST", "/v1/me/delete", &second, Some(del(0))).await;
+    assert!(done["data_kept_until"].is_null(), "{done}");
+    let code2 = done["recovery_code"].as_str().expect("a paid year left gives a code").to_string();
+    assert_ne!(code2, code);
+    assert_eq!(shop_rows(api, paid).await, (0, 0, 0, 0, 0), "the purge left rows");
+    assert!(!seen.lock().unwrap().connected.contains(&paid.to_string()), "WhatsApp link stayed at Connect");
+    let photo_dir = match &api.state.photos {
+        crate::photos::PhotoStore::Dir(d) => d.join(format!("shops/{paid}")),
+        _ => unreachable!(),
+    };
+    assert!(!photo_dir.exists(), "photo files stayed: {}", photo_dir.display());
+    assert_eq!(books_row(api, paid).await.map(|r| r.1), Some(None), "the paid shop's row went, or kept its name");
+    assert!(books_row(api, unpaid).await.is_none(), "an unpaid shop's row stayed");
+    // Its id is free: the device may register it under any account again.
+    assert_eq!(api.ok_as("GET", &format!("/v1/sync/books/{unpaid}/claim"), &first, None).await["state"], json!("free"));
+    // Payment records stay: the entitlement and the checkout rows.
+    let ends: Option<DateTime<Utc>> = sqlx::query_scalar("SELECT ends_at FROM shop_entitlements WHERE books_id = $1")
+        .bind(paid)
+        .fetch_one(&api.pool)
+        .await
+        .unwrap();
+    assert!(ends.unwrap() > Utc::now());
+    // Running the purge again changes nothing and fails nothing.
+    crate::account_delete::check_once(&api.state, Utc::now()).await.unwrap();
+
+    // Phone-only or a lost mailbox: the recovery code alone brings the paid year back.
+    let third = format!("{}:other-mail@example.test", someone("code"));
+    assert_eq!(api.ok_as("GET", "/v1/me/deletion", &third, None).await["kept"], json!([]));
+    let found = api.ok_as("POST", "/v1/me/deleted/find", &third, Some(json!({ "recovery_code": code2.to_lowercase() }))).await;
+    assert_eq!(found["data_kept"], json!(false), "{found}");
+    assert_eq!(found["shops"].as_array().unwrap().len(), 1, "{found}");
+    let id2 = found["deleted_account_id"].as_str().unwrap().to_string();
+    let back = api.ok_as("POST", "/v1/me/deleted/restore", &third, Some(json!({ "deleted_account_id": id2, "recovery_code": code2 }))).await;
+    assert_eq!(back["data_restored"], json!(false));
+    let third_account = api.account_id_as(&third).await;
+    assert_eq!(books_row(api, paid).await.unwrap().0, third_account);
+    let ent = api.ok_as("GET", &format!("/v1/sync/books/{paid}/status"), &third, None).await;
+    assert!(ent["entitlement"]["ends_at"].is_string(), "{ent}");
+    // The device's local shop registers again and fills the cloud.
+    let got = api.send_as("POST", "/v1/sync/books", &third, Some(json!({ "books_id": paid, "display_name": "Rani Stores" }))).await;
+    assert_eq!(got.0, 200, "{}", got.1);
+
+    // When the paid year is over, a deleted account keeps no email or shop.
+    sqlx::query("UPDATE shop_entitlements SET ends_at = now() - interval '1 day' WHERE books_id = $1")
+        .bind(paid)
+        .execute(&api.pool)
+        .await
+        .unwrap();
+    let done = api.ok_as("POST", "/v1/me/delete", &third, Some(del(0))).await;
+    assert!(done["recovery_code"].is_null(), "nothing to come back for, yet a code: {done}");
+    let third_old = third_account;
+    let left: (Option<String>, Option<String>, Option<String>, Option<DateTime<Utc>>) = sqlx::query_as(
+        "SELECT recover_email, recovery_code_sha256, old_firebase_uid, contact_scrubbed_at FROM accounts WHERE account_id = $1",
+    )
+    .bind(third_old)
+    .fetch_one(&api.pool)
+    .await
+    .unwrap();
+    assert_eq!((left.0, left.1, left.2), (None, None, None), "contact kept with nothing to give back");
+    assert!(left.3.is_some());
+    assert!(books_row(api, paid).await.is_none(), "a shop with its year over stayed");
+}
+
+/// Kept data reaches its day: the hourly pass purges it, the same person
+/// then finds nothing, and "Delete it now" purges before the day.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_kept_data_goes_on_its_day_or_when_asked() {
+    let (connect, seen) = stand_in_connect().await;
+    let api = &Api::start_connect(MOCK_BILLING, &connect).await;
+
+    // Unpaid shop kept 30 days; on day 31 it goes, and nothing is left to claim.
+    let me = someone("unpaid");
+    let email = format!("{me}@example.test");
+    let token = format!("{me}:{email}");
+    let shop = api.shop(&me, Some("Chai")).await;
+    let _ = shop;
+    let shop = Uuid::new_v4();
+    api.send_as("POST", "/v1/sync/books", &token, Some(json!({ "books_id": shop, "display_name": "Chai" }))).await;
+    let account = api.account_id_as(&token).await;
+    refused("unpaid over 30", api.send_as("POST", "/v1/me/delete", &token, Some(json!({ "confirm": "DELETE", "keep_days": 31 }))).await, 400, "keep_too_long");
+    let done = api.ok_as("POST", "/v1/me/delete", &token, Some(json!({ "confirm": "DELETE", "keep_days": 30 }))).await;
+    assert!(done["recovery_code"].is_string());
+    let back = format!("{}:{email}", someone("back"));
+    assert_eq!(api.ok_as("GET", "/v1/me/deletion", &back, None).await["kept"].as_array().unwrap().len(), 1);
+    crate::account_delete::check_once(&api.state, Utc::now() + Duration::days(31)).await.unwrap();
+    assert!(books_row(api, shop).await.is_none());
+    assert_eq!(api.ok_as("GET", "/v1/me/deletion", &back, None).await["kept"], json!([]), "purged data still offered");
+    let gone: Option<String> = sqlx::query_scalar("SELECT recover_email FROM accounts WHERE account_id = $1")
+        .bind(account)
+        .fetch_one(&api.pool)
+        .await
+        .unwrap();
+    assert_eq!(gone, None);
+
+    // Paid shop kept; the person comes back and chooses Delete it now.
+    let me = someone("paid");
+    let email = format!("{me}@example.test");
+    let token = format!("{me}:{email}");
+    let (paid, _, _) = full_shops(api, &token, &seen).await;
+    let account = api.account_id_as(&token).await;
+    api.ok_as("POST", "/v1/me/delete", &token, Some(json!({ "confirm": "DELETE", "keep_days": 100 }))).await;
+    let back = format!("{}:{email}", someone("back"));
+    let id = account.to_string();
+    api.ok_as("POST", "/v1/me/deleted/purge", &back, Some(json!({ "deleted_account_id": id }))).await;
+    assert_eq!(shop_rows(api, paid).await, (0, 0, 0, 0, 0));
+    // The paid year is still theirs to take.
+    let view = api.ok_as("GET", "/v1/me/deletion", &back, None).await;
+    assert_eq!(view["kept"][0]["data_kept"], json!(false), "{view}");
+    assert!(view["kept"][0]["shops"][0]["paid_until"].is_string(), "{view}");
+}
+
+// ---------------------------------------------------------------------------
+// Onsite agent jobs (`crate::onsite`)
+// ---------------------------------------------------------------------------
+
+/// A support agent made through the ops route; gives back its public id.
+async fn onsite_agent(api: &Api, agent_type: &str) -> String {
+    let id = format!("ag_{}", &Uuid::new_v4().simple().to_string()[..10]);
+    api.ops_ok(
+        "POST",
+        "/v1/ops/agents",
+        Some(json!({
+            "agent_id": id,
+            "login_email": format!("{id}@khaynjo.com"),
+            "display_name": "Ravi Onsite",
+            "agent_type": agent_type,
+        })),
+    )
+    .await;
+    id
+}
+
+fn onsite_request(agent: &str) -> Value {
+    json!({
+        "agent_id": agent,
+        "contact_name": "Asha",
+        "contact_phone": "+91 98000 00000",
+        "place": "MG Road, Pune",
+        "needs": "Set up the menu and the two printers",
+    })
+}
+
+/// A new job for `who`: its id, reference and the agent's private token.
+async fn onsite_job(api: &Api, who: &str, agent: &str) -> (String, String, String) {
+    let made = api.ok("POST", "/v1/onsite/jobs", who, Some(onsite_request(agent))).await;
+    let job = &made["job"];
+    let (id, job_ref) = (job["job_id"].as_str().unwrap().to_string(), job["job_ref"].as_str().unwrap().to_string());
+    // The first link went by mail; ops can make a new one (and the old stops).
+    let link = api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/agent-link"), None).await;
+    let token = link["agent_link"].as_str().unwrap().split("#t=").nth(1).unwrap().to_string();
+    // The tests quote ₹12,000: above the usual ₹10,000, so Gotigin allows it.
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/max"), Some(json!({ "max_inr": 12_000, "note": "two visits" }))).await;
+    (id, job_ref, token)
+}
+
+/// Quote ₹9,000 work + ₹2,000 travel + ₹1,000 other = ₹12,000, 30 support days.
+async fn onsite_quote(api: &Api, token: &str) -> Value {
+    let (status, text) = api
+        .send(
+            "POST",
+            "/v1/onsite/agent/quote",
+            None,
+            Some(json!({ "token": token, "work_paise": 900_000, "travel_paise": 200_000, "other_paise": 100_000, "support_days": 30, "note": "two visits" })),
+        )
+        .await;
+    assert_eq!(status, 200, "{text}");
+    serde_json::from_str(&text).unwrap()
+}
+
+async fn onsite_paid_job(api: &Api, who: &str, agent: &str) -> (String, String, String) {
+    let (id, job_ref, token) = onsite_job(api, who, agent).await;
+    onsite_quote(api, &token).await;
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/approve"), Some(json!({}))).await;
+    api.ok("POST", &format!("/v1/onsite/jobs/{id}/checkout"), who, Some(json!({}))).await;
+    let paid = api.ok("POST", &format!("/v1/onsite/jobs/{id}/sandbox/complete"), who, None).await;
+    assert_eq!(paid["job"]["status"], "paid", "{paid}");
+    (id, job_ref, token)
+}
+
+/// The whole flow as the owner decided it: the customer asks, the agent
+/// quotes, Gotigin approves (25% of the whole total, travel included), the
+/// customer pays Gotigin, the agent is paid 25 / 50 / 25 — and a complaint
+/// holds what is unpaid, and a refund gives back only that.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_onsite_job_from_request_to_refund() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let customer = someone("onsite-customer");
+    let customer = customer.as_str();
+    let other = someone("onsite-other");
+    let agent = onsite_agent(api, "support").await;
+    let sales_only = onsite_agent(api, "sales").await;
+
+    // Asking: every field, a support agent; no shop or cloud year needed.
+    refused("a sales-only agent", api.send("POST", "/v1/onsite/jobs", Some(customer), Some(onsite_request(&sales_only))).await, 400, "agent_not_onsite");
+    refused("an unknown agent", api.send("POST", "/v1/onsite/jobs", Some(customer), Some(onsite_request("ag_nobody_here"))).await, 404, "agent_not_found");
+    let mut missing = onsite_request(&agent);
+    missing["contact_phone"] = json!(" ");
+    refused("no phone", api.send("POST", "/v1/onsite/jobs", Some(customer), Some(missing)).await, 400, "bad_request");
+    refused("not signed in", api.send("POST", "/v1/onsite/jobs", None, Some(onsite_request(&agent))).await, 401, "unauthorized");
+
+    let (id, job_ref, token) = onsite_job(api, customer, &agent).await;
+    refused("another account's job", api.send("POST", &format!("/v1/onsite/jobs/{id}/checkout"), Some(&other), Some(json!({}))).await, 404, "job_not_found");
+    refused("an old link", api.send("POST", "/v1/onsite/agent/view", None, Some(json!({ "token": "0".repeat(64) }))).await, 404, "agent_link_invalid");
+
+    // The agent sees whom to visit, quotes, and sees what they receive.
+    let seen = api.ok_as("POST", "/v1/onsite/agent/view", "unused:x@example.test", Some(json!({ "token": token }))).await;
+    assert_eq!(seen["job"]["contact_phone"], "+91 98000 00000");
+    refused(
+        "support past 45 days",
+        api.send("POST", "/v1/onsite/agent/quote", None, Some(json!({ "token": token, "work_paise": 900_000, "support_days": 46 }))).await,
+        400,
+        "quote_invalid",
+    );
+    refused(
+        "a negative line",
+        api.send("POST", "/v1/onsite/agent/quote", None, Some(json!({ "token": token, "work_paise": 900_000, "travel_paise": -1, "support_days": 10 }))).await,
+        400,
+        "quote_invalid",
+    );
+    let quoted = onsite_quote(api, &token).await;
+    assert_eq!(quoted["job"]["quote"]["total_paise"], 1_200_000);
+    assert_eq!(quoted["job"]["agent_paise"], 900_000, "25% of the whole ₹12,000 is Gotigin's: {quoted}");
+    let planned: Vec<i64> = quoted["job"]["parts"].as_array().unwrap().iter().map(|p| p["amount_paise"].as_i64().unwrap()).collect();
+    assert_eq!(planned, vec![450_000, 450_000]);
+    assert_eq!((quoted["job"]["parts"][1]["after"].as_str(), quoted["job"]["parts"][1]["days"].as_i64()), (Some("running"), Some(45)));
+
+    // The customer sees no quote and cannot pay before Gotigin approves.
+    let mine = api.ok("GET", "/v1/onsite/jobs", customer, None).await;
+    assert_eq!(mine["jobs"][0]["quote"], Value::Null, "{mine}");
+    assert!(mine["jobs"][0].get("agent_paise").is_none(), "the split is not the customer's to see");
+    refused("pay before approval", api.send("POST", &format!("/v1/onsite/jobs/{id}/checkout"), Some(customer), Some(json!({}))).await, 409, "job_state");
+
+    // Gotigin sends it back once, the agent quotes again, Gotigin approves.
+    refused("send back without a note", api.ops("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/send-back"), Some(json!({}))).await, 400, "bad_request");
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/send-back"), Some(json!({ "note": "say which printers" }))).await;
+    onsite_quote(api, &token).await;
+    let approved = api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/approve"), Some(json!({}))).await;
+    assert_eq!(approved["job"]["gotigin_paise"], 300_000);
+    refused("quote after approval", api.send("POST", "/v1/onsite/agent/quote", None, Some(json!({ "token": token, "work_paise": 1, "support_days": 1 }))).await, 409, "job_state");
+    let mine = api.ok("GET", "/v1/onsite/jobs", customer, None).await;
+    assert_eq!(mine["jobs"][0]["quote"]["total_paise"], 1_200_000);
+    assert_eq!(mine["jobs"][0]["quote"]["support_days"], 30);
+    assert_eq!(mine["jobs"][0]["can"]["pay"], true);
+
+    // Paying Gotigin: nothing is due to the agent yet (owner's rule: the
+    // agent is paid later, 50% on day 20 and 50% on day 45 after running).
+    api.ok("POST", &format!("/v1/onsite/jobs/{id}/checkout"), customer, Some(json!({}))).await;
+    let paid = api.ok("POST", &format!("/v1/onsite/jobs/{id}/sandbox/complete"), customer, None).await;
+    assert_eq!(paid["job"]["status"], "paid");
+    let again = api.ok("POST", &format!("/v1/onsite/jobs/{id}/sandbox/complete"), customer, None).await;
+    assert_eq!(again["job"]["status"], "paid", "a repeat changes nothing");
+    let due = api.ops_ok("GET", "/v1/ops/onsite/jobs?status=due", None).await;
+    assert!(!due["jobs"].as_array().unwrap().iter().any(|j| j["job_ref"] == json!(job_ref)), "nothing due at payment: {due}");
+    refused("part 1 at payment", api.ops("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/payouts/1/paid"), Some(json!({ "reference": "UPI-0" }))).await, 409, "payout_not_due");
+
+    // The agent marks the work done; the customer says the shop runs:
+    // part 1 due in 20 days, part 2 in 45, nothing due today.
+    api.ok_as("POST", "/v1/onsite/agent/done", "unused:x@example.test", Some(json!({ "token": token, "note": "menu loaded" }))).await;
+    let running = api.ok("POST", &format!("/v1/onsite/jobs/{id}/running"), customer, None).await;
+    assert_eq!(running["job"]["status"], "running");
+    let ops = api.ops_ok("GET", &format!("/v1/ops/onsite/jobs/{job_ref}"), None).await;
+    let parts = ops["job"]["payouts"].as_array().unwrap();
+    let amounts: Vec<i64> = parts.iter().map(|p| p["amount_paise"].as_i64().unwrap()).collect();
+    assert_eq!(amounts, vec![450_000, 450_000], "half of the agent's ₹9,000 each");
+    for (p, want) in parts.iter().zip([20, 45]) {
+        assert_eq!(p["status"], "waiting");
+        let at = DateTime::parse_from_rfc3339(p["due_at"].as_str().unwrap()).unwrap().with_timezone(&Utc);
+        let hours = (at - Utc::now()).num_hours();
+        assert!(((want - 1) * 24..=want * 24).contains(&hours), "part due in {want} days, not {hours} hours");
+    }
+    refused("part 1 before day 20", api.ops("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/payouts/1/paid"), Some(json!({ "reference": "UPI-1" }))).await, 409, "payout_not_due");
+    assert_eq!(ops["job"]["unpaid_to_agent_paise"], 900_000);
+
+    // Day 20 came: part 1 is paid.
+    sqlx::query("UPDATE onsite_job_payouts SET due_at = now() - interval '1 minute' FROM onsite_jobs j WHERE j.job_id = onsite_job_payouts.job_id AND j.job_ref = $1 AND part_no = 1")
+        .bind(&job_ref)
+        .execute(&api.pool)
+        .await
+        .unwrap();
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/payouts/1/paid"), Some(json!({ "reference": "UPI-1" }))).await;
+    refused("part 1 twice", api.ops("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/payouts/1/paid"), Some(json!({ "reference": "UPI-1b" }))).await, 409, "payout_not_due");
+
+    // Not satisfied: what is unpaid is held, and cannot be paid out.
+    refused("an empty complaint", api.send("POST", &format!("/v1/onsite/jobs/{id}/complaint"), Some(customer), Some(json!({ "text": "" }))).await, 400, "bad_request");
+    let c = api.ok("POST", &format!("/v1/onsite/jobs/{id}/complaint"), customer, Some(json!({ "text": "printer still not working" }))).await;
+    assert_eq!(c["job"]["status"], "complaint");
+    assert_eq!(c["job"]["refundable_now_paise"], 450_000, "only the agent's unpaid part comes back");
+    sqlx::query("UPDATE onsite_job_payouts SET due_at = now() - interval '1 minute' FROM onsite_jobs j WHERE j.job_id = onsite_job_payouts.job_id AND j.job_ref = $1")
+        .bind(&job_ref)
+        .execute(&api.pool)
+        .await
+        .unwrap();
+    refused("paying a held part", api.ops("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/payouts/2/paid"), Some(json!({ "reference": "UPI-2" }))).await, 409, "payout_not_due");
+    refused("a no-show after the shop ran", api.ops("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/refund"), Some(json!({ "no_show": true }))).await, 409, "job_state");
+    refused("another agent after the shop ran", api.ops("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/reassign"), Some(json!({ "agent_id": agent }))).await, 409, "job_state");
+
+    // Gotigin refunds: the held part only; Gotigin keeps its 25% and part 1 stays the agent's.
+    let r = api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/refund"), Some(json!({ "note": "agent could not fix it" }))).await;
+    assert_eq!(r["job"]["status"], "refunded");
+    assert_eq!(r["job"]["refund_paise"], 450_000);
+    assert_eq!(r["job"]["refund_kind"], "unpaid_parts");
+    let statuses: Vec<&str> = r["job"]["payouts"].as_array().unwrap().iter().map(|p| p["status"].as_str().unwrap()).collect();
+    assert_eq!(statuses, vec!["paid", "refunded"]);
+    let mine = api.ok("GET", "/v1/onsite/jobs", customer, None).await;
+    assert_eq!(mine["jobs"][0]["status"], "refunded");
+    assert_eq!(mine["jobs"][0]["can"]["complain"], false);
+}
+
+/// The agent never came: everything goes back and what Gotigin paid the
+/// agent is to be recovered. A complaint settled in the agent's favour
+/// resumes the job; a silent customer counts as "running" after 7 days;
+/// the last part closes the job.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_onsite_no_show_resume_and_silent_customer() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let customer = someone("onsite-customer");
+    let customer = customer.as_str();
+    let agent = onsite_agent(api, "sales_and_support").await;
+
+    let second = onsite_agent(api, "support").await;
+
+    // Nobody came: nothing was paid to the agent, so nothing is at risk.
+    // Gotigin sends another agent first; the first is paused.
+    let (id, job_ref, first_token) = onsite_paid_job(api, customer, &agent).await;
+    api.ok("POST", &format!("/v1/onsite/jobs/{id}/complaint"), customer, Some(json!({ "text": "nobody came" }))).await;
+    let moved = api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/reassign"), Some(json!({ "agent_id": second, "note": "sorry" }))).await;
+    assert_eq!(moved["job"]["status"], "paid");
+    assert_eq!(moved["job"]["agent"]["agent_id"], json!(second));
+    let statuses: Vec<&str> = moved["job"]["payouts"].as_array().unwrap().iter().map(|p| p["status"].as_str().unwrap()).collect();
+    assert_eq!(statuses, vec!["waiting", "waiting"]);
+    refused("the first agent's link", api.send("POST", "/v1/onsite/agent/view", None, Some(json!({ "token": first_token }))).await, 404, "agent_link_invalid");
+    refused("a paused agent takes no new job", api.send("POST", "/v1/onsite/jobs", Some(customer), Some(onsite_request(&agent))).await, 400, "agent_not_onsite");
+    api.ops_ok("POST", &format!("/v1/ops/onsite/agents/{agent}/unpause"), Some(json!({}))).await;
+
+    // The second agent does not come either: refunded in full, Gotigin
+    // paid nobody, and the second agent is paused.
+    api.ok("POST", &format!("/v1/onsite/jobs/{id}/complaint"), customer, Some(json!({ "text": "nobody came again" }))).await;
+    let r = api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/refund"), Some(json!({ "no_show": true, "note": "agent did not visit" }))).await;
+    assert_eq!(r["job"]["refund_paise"], 1_200_000, "a no-show gives the whole total back");
+    assert_eq!(r["job"]["refund_kind"], "no_show");
+    let statuses: Vec<&str> = r["job"]["payouts"].as_array().unwrap().iter().map(|p| p["status"].as_str().unwrap()).collect();
+    assert_eq!(statuses, vec!["refunded", "refunded"]);
+    refused("the paused second agent", api.send("POST", "/v1/onsite/jobs", Some(customer), Some(onsite_request(&second))).await, 400, "agent_not_onsite");
+    let kinds: Vec<String> = r["job"]["events"].as_array().unwrap().iter().map(|e| e["kind"].as_str().unwrap().to_string()).collect();
+    for k in ["requested", "quoted", "approved", "paid", "complaint", "reassigned", "refunded", "agent_paused"] {
+        assert!(kinds.iter().any(|x| x == k), "the record keeps {k}: {kinds:?}");
+    }
+
+    // Complaint, then resume: parts go back to waiting.
+    let (id, job_ref, token) = onsite_paid_job(api, customer, &agent).await;
+    api.ok("POST", &format!("/v1/onsite/jobs/{id}/complaint"), customer, Some(json!({ "text": "late" }))).await;
+    refused("resume without a note", api.ops("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/resume"), Some(json!({}))).await, 400, "bad_request");
+    let resumed = api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/resume"), Some(json!({ "note": "agent comes tomorrow" }))).await;
+    assert_eq!(resumed["job"]["status"], "paid");
+    assert_eq!(resumed["job"]["payouts"][0]["status"], "waiting");
+
+    // The customer says nothing for 7 days after "work done": running.
+    api.ok_as("POST", "/v1/onsite/agent/done", "unused:x@example.test", Some(json!({ "token": token }))).await;
+    sqlx::query("UPDATE onsite_jobs SET work_done_at = now() - interval '8 days' WHERE job_ref = $1")
+        .bind(&job_ref)
+        .execute(&api.pool)
+        .await
+        .unwrap();
+    crate::onsite::check_once(&api.state, Utc::now()).await.unwrap();
+    let ops = api.ops_ok("GET", &format!("/v1/ops/onsite/jobs/{job_ref}"), None).await;
+    assert_eq!(ops["job"]["status"], "running");
+    assert_eq!(ops["job"]["running_by"], "auto");
+
+    // Every part paid: closed. (Support days ended: move part 3's day back.)
+    sqlx::query("UPDATE onsite_job_payouts SET due_at = now() - interval '1 minute' FROM onsite_jobs j WHERE j.job_id = onsite_job_payouts.job_id AND j.job_ref = $1")
+        .bind(&job_ref)
+        .execute(&api.pool)
+        .await
+        .unwrap();
+    for part in 1..=2 {
+        api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/payouts/{part}/paid"), Some(json!({ "reference": format!("UPI-{part}") }))).await;
+    }
+    let ops = api.ops_ok("GET", &format!("/v1/ops/onsite/jobs/{job_ref}"), None).await;
+    assert_eq!(ops["job"]["status"], "closed");
+    refused("a complaint after every part is paid", api.send("POST", &format!("/v1/onsite/jobs/{id}/complaint"), Some(customer), Some(json!({ "text": "x" }))).await, 409, "job_state");
+}
+
+/// The payment plan is an understanding with each agent (owner,
+/// 2026-12-25): Gotigin sets one per agent, may change it for one job when
+/// approving, and may move a part earlier or later.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_onsite_payment_plan_per_agent_and_job() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let customer = someone("onsite-plan");
+    let customer = customer.as_str();
+    let agent = onsite_agent(api, "support").await;
+    refused(
+        "a plan that is not 100%",
+        api.ops("POST", &format!("/v1/ops/onsite/agents/{agent}/plan"), Some(json!({ "plan": "50@running" }))).await,
+        400,
+        "bad_request",
+    );
+    refused("no such agent", api.ops("POST", "/v1/ops/onsite/agents/AG-NOPE/plan", Some(json!({ "plan": "100@running" }))).await, 404, "agent_not_found");
+    let set = api.ops_ok("POST", &format!("/v1/ops/onsite/agents/{agent}/plan"), Some(json!({ "plan": "25@paid, 75@running+30" }))).await;
+    assert_eq!(set["plan"], "25@paid,75@running+30");
+
+    // The agent sees their plan before starting.
+    let (id, job_ref, token) = onsite_job(api, customer, &agent).await;
+    let quoted = onsite_quote(api, &token).await;
+    let parts: Vec<(i64, String, i64)> = quoted["job"]["parts"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|p| (p["amount_paise"].as_i64().unwrap(), p["after"].as_str().unwrap().to_string(), p["days"].as_i64().unwrap()))
+        .collect();
+    assert_eq!(parts, vec![(225_000, "paid".into(), 0), (675_000, "running".into(), 30)]);
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/approve"), Some(json!({}))).await;
+    api.ok("POST", &format!("/v1/onsite/jobs/{id}/checkout"), customer, Some(json!({}))).await;
+    api.ok("POST", &format!("/v1/onsite/jobs/{id}/sandbox/complete"), customer, None).await;
+    // Part 1 waits only for the payment: due now. Part 2 has no day yet.
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/payouts/1/paid"), Some(json!({ "reference": "UPI-A1" }))).await;
+    refused("part 2 before running", api.ops("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/payouts/2/paid"), Some(json!({ "reference": "UPI-A2" }))).await, 409, "payout_not_due");
+    // Gotigin agrees with the agent to pay part 2 now.
+    refused("a nonsense day", api.ops("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/payouts/2/due"), Some(json!({ "due_at": "soon" }))).await, 400, "bad_request");
+    let moved = api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/payouts/2/due"), Some(json!({ "due_at": "now", "note": "agreed by phone" }))).await;
+    assert!(moved["job"]["payouts"][1]["due_at"].is_string(), "{moved}");
+    refused("moving a paid part", api.ops("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/payouts/1/due"), Some(json!({ "due_at": "now" }))).await, 409, "payout_not_due");
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/payouts/2/paid"), Some(json!({ "reference": "UPI-A2" }))).await;
+    let ops = api.ops_ok("GET", &format!("/v1/ops/onsite/jobs/{job_ref}"), None).await;
+    assert_eq!(ops["job"]["status"], "closed", "{ops}");
+    let kinds: Vec<&str> = ops["job"]["events"].as_array().unwrap().iter().map(|e| e["kind"].as_str().unwrap()).collect();
+    assert!(kinds.contains(&"payout_moved"), "{kinds:?}");
+
+    // A second job of the same agent, with its own plan this time; then the
+    // agent goes back to the default for later jobs.
+    let (_id2, job_ref2, token2) = onsite_job(api, customer, &agent).await;
+    onsite_quote(api, &token2).await;
+    refused(
+        "a bad plan at approval",
+        api.ops("POST", &format!("/v1/ops/onsite/jobs/{job_ref2}/approve"), Some(json!({ "plan": "x" }))).await,
+        400,
+        "bad_request",
+    );
+    let approved = api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref2}/approve"), Some(json!({ "plan": "100@running+10" }))).await;
+    let parts = approved["job"]["payouts"].as_array().unwrap();
+    assert_eq!(parts.len(), 1, "{approved}");
+    assert_eq!(approved["job"]["payout_plan"], "100@running+10");
+    assert_eq!((parts[0]["amount_paise"].as_i64(), parts[0]["days"].as_i64()), (Some(900_000), Some(10)));
+    let back = api.ops_ok("POST", &format!("/v1/ops/onsite/agents/{agent}/plan"), Some(json!({ "plan": "" }))).await;
+    assert_eq!(back["plan"], "50@running+20,50@running+45");
+    // The approved job keeps its own plan.
+    let ops = api.ops_ok("GET", &format!("/v1/ops/onsite/jobs/{job_ref2}"), None).await;
+    assert_eq!(ops["job"]["payouts"].as_array().unwrap().len(), 1);
+    assert_eq!(ops["job"]["payout_plan"], "100@running+10");
+}
+
+/// Quotes: any total above 0, at most ₹10,000 before tax unless Gotigin
+/// allows more for that job (owner, 2026-12-25). If Paddle will not
+/// charge the amount, the customer is told so plainly (not "try again")
+/// and support is told to act.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_onsite_any_amount_and_paddle_refusing_it() {
+    use axum::response::IntoResponse;
+    let app = axum::Router::new().route(
+        "/transactions",
+        axum::routing::post(|| async {
+            (
+                axum::http::StatusCode::BAD_REQUEST,
+                axum::Json(json!({ "error": { "type": "request_error", "code": "bad_request", "detail": "Invalid request.", "errors": [{ "field": "items[0].price.unit_price.amount", "message": "amount too low" }] } })),
+            )
+                .into_response()
+        }),
+    );
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let paddle = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    let mut env = paddle_with_dummy_keys(&paddle);
+    env.push(("PADDLE_ONSITE_PRODUCT_ID", "pro_01onsitetestproduct000000"));
+    let api = &Api::start(&env).await;
+    let customer = someone("onsite-amount");
+    let customer = customer.as_str();
+    let agent = onsite_agent(api, "support").await;
+
+    // A total of 0 is not a quote; ₹1 is. The most is ₹10,000 before tax
+    // (owner), unless Gotigin allows more for the job.
+    let (_, job_ref0, token) = onsite_job(api, customer, &agent).await;
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref0}/max"), Some(json!({ "max_inr": 0 }))).await;
+    let seen = api.ok_as("POST", "/v1/onsite/agent/view", "unused:x@example.test", Some(json!({ "token": token }))).await;
+    assert_eq!(seen["job"]["rules"]["max_total_paise"], 1_000_000, "the agent sees the most: {seen}");
+    refused(
+        "a total of 0",
+        api.send("POST", "/v1/onsite/agent/quote", None, Some(json!({ "token": token, "work_paise": 0, "support_days": 0 }))).await,
+        400,
+        "quote_invalid",
+    );
+    for paise in [100_i64, 1_000_000] {
+        let (status, text) = api
+            .send("POST", "/v1/onsite/agent/quote", None, Some(json!({ "token": token, "work_paise": paise, "support_days": 0 })))
+            .await;
+        assert_eq!(status, 200, "{paise}: {text}");
+    }
+    refused(
+        "₹1 above ₹10,000, travel included",
+        api.send("POST", "/v1/onsite/agent/quote", None, Some(json!({ "token": token, "work_paise": 900_000, "travel_paise": 100_100, "support_days": 0 }))).await,
+        400,
+        "quote_over_max",
+    );
+    refused("a maximum from the agent's side", api.send("POST", &format!("/v1/ops/onsite/jobs/{job_ref0}/max"), None, Some(json!({ "max_inr": 50_000 }))).await, 401, "unauthorized");
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref0}/max"), Some(json!({ "max_inr": 15_000, "note": "far village" }))).await;
+    let (status, text) = api.send("POST", "/v1/onsite/agent/quote", None, Some(json!({ "token": token, "work_paise": 1_500_000, "support_days": 0 }))).await;
+    assert_eq!(status, 200, "Gotigin allowed ₹15,000 for this job: {text}");
+    // Lowered again before approval: the quote above it cannot be approved.
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref0}/max"), Some(json!({ "max_inr": 0 }))).await;
+    refused("approving above the maximum", api.ops("POST", &format!("/v1/ops/onsite/jobs/{job_ref0}/approve"), Some(json!({}))).await, 400, "quote_over_max");
+    let (id, job_ref, token) = onsite_job(api, customer, &agent).await;
+    let (status, text) = api.send("POST", "/v1/onsite/agent/quote", None, Some(json!({ "token": token, "work_paise": 100, "support_days": 0 }))).await;
+    assert_eq!(status, 200, "{text}");
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/approve"), Some(json!({}))).await;
+    refused(
+        "Paddle will not charge the amount",
+        api.send("POST", &format!("/v1/onsite/jobs/{id}/checkout"), Some(customer), Some(json!({}))).await,
+        422,
+        "amount_not_payable",
+    );
+    let ops = api.ops_ok("GET", &format!("/v1/ops/onsite/jobs/{job_ref}"), None).await;
+    assert_eq!(ops["job"]["status"], "approved", "still waiting for a payment: {ops}");
+    let kinds: Vec<&str> = ops["job"]["events"].as_array().unwrap().iter().map(|e| e["kind"].as_str().unwrap()).collect();
+    assert!(kinds.contains(&"amount_not_payable"), "{kinds:?}");
+}
+
+/// A Paddle payment of an onsite job arrives by webhook: it pays the job
+/// once, a replay changes nothing, and a short payment is held.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_onsite_job_paid_by_paddle_webhook() {
+    let secret = "pdl_ntfsec_onsite";
+    let api = &Api::start(&paddle_webhook_only(secret)).await;
+    let customer = someone("onsite-customer");
+    let customer = customer.as_str();
+    let agent = onsite_agent(api, "support").await;
+    let (id, job_ref, token) = onsite_job(api, customer, &agent).await;
+    onsite_quote(api, &token).await;
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref}/approve"), Some(json!({}))).await;
+
+    let event = |txn: &str, subtotal: &str| {
+        json!({
+            "event_id": format!("evt_{}", Uuid::new_v4().simple()),
+            "event_type": "transaction.completed",
+            "data": {
+                "id": txn,
+                "status": "completed",
+                "currency_code": "INR",
+                "custom_data": { "product": "khaynjo", "kind": "onsite_job", "job_id": id, "job_ref": job_ref },
+                "details": { "totals": { "subtotal": subtotal, "discount": "0", "currency_code": "INR" } },
+            }
+        })
+        .to_string()
+    };
+    let run = &Uuid::new_v4().simple().to_string()[..12];
+    let (short, full, second) = (format!("txn_01short{run}"), format!("txn_01full{run}"), format!("txn_01second{run}"));
+    // Short: held, the job still waits for payment.
+    let got = api.webhook(secret, &event(&short, "100000")).await;
+    assert_eq!(got.0, 200, "{}", got.1);
+    let ops = api.ops_ok("GET", &format!("/v1/ops/onsite/jobs/{job_ref}"), None).await;
+    assert_eq!(ops["job"]["status"], "approved");
+    // Paid in full.
+    let got = api.webhook(secret, &event(&full, "1200000")).await;
+    assert_eq!(got.0, 200, "{}", got.1);
+    let got = api.webhook(secret, &event(&full, "1200000")).await;
+    assert_eq!(got.0, 200, "a replay: {}", got.1);
+    let ops = api.ops_ok("GET", &format!("/v1/ops/onsite/jobs/{job_ref}"), None).await;
+    assert_eq!(ops["job"]["status"], "paid");
+    assert_eq!(ops["job"]["payment_ref"], json!(full));
+    assert_eq!(ops["job"]["payouts"].as_array().unwrap().len(), 2);
+    // A second, different payment changes nothing (support is told to refund it).
+    let got = api.webhook(secret, &event(&second, "1200000")).await;
+    assert_eq!(got.0, 200, "{}", got.1);
+    let ops = api.ops_ok("GET", &format!("/v1/ops/onsite/jobs/{job_ref}"), None).await;
+    assert_eq!(ops["job"]["payment_ref"], json!(full));
+    assert!(ops["job"]["events"].as_array().unwrap().iter().any(|e| e["kind"] == "payment_not_applied"));
 }

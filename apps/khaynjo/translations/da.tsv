@@ -191,6 +191,18 @@ settings_sec_bill	Regning- og KOT-format
 settings_sec_selling	Tilbud og salg
 bill_kot_tab_bill	Regning
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	Sendes på WhatsApp som PDF på A4-sider; en lang regning fortsætter på flere sider. Indtil du ændrer den her, er den den samme som regningen.
+wa_format_reset_done	WhatsApp-regningen er igen den samme som regningen
+bill_kot_tab_sms	SMS
+sms_bill_default	Tak for besøget hos {shop}. Regning {bill_no}, i alt {total}, {date}.
+sms_format_note	Sendes som sms fra butikkens SMS-telefon til kundens nummer. Skriv din egen tekst eller behold denne; tryk på et felt for at tilføje det.
+sms_format_ph	Din regnings-sms-tekst
+sms_count_line	Hver regning bruger {n} sms: {used} tegn, én sms rummer {per}.
+sms_no_gateway	Ingen SMS-telefon er parret endnu. Par den under Indstillinger → SMS; så kan kassen sætte flueben ved SMS.
+sms_format_reset_done	Regnings-sms'en bruger igen den færdige tekst
+sms_send_bill	Send SMS
+sms_bill_waits	regnings-sms'en venter: SMS-telefonen svarer ikke
 settings_sec_alerts	Beskeder
 alerts_help	Hvor længe statusbeskeder bliver på skærmen for dig (dette login).
 snack_secs_ph	Sekunder (3–60, standard 10)
@@ -336,6 +348,7 @@ device_use_q	Hvordan skal denne enhed bruges?
 choose_server	Vælg en server
 choose_server_hint	Åbn en eksisterende server, eller opret en til en anden forretning.
 create_new_server	Opret ny server
+shop_open_elsewhere	Denne butik er allerede åben i et andet Khaynjo-vindue på denne computer. Brug det vindue, eller luk det og prøv igen.
 open_server	Åbn
 new_server_name_ph	Nyt servernavn (valgfrit)
 server_remove_pin_ph	Ejer-PIN for at fjerne en server
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Ny parttype (Leverandør)
 next_order	Næste ordre (ryd bordet)
 nav_drafts	Kladder
 park_draft	Parkér kladde
-drafts_help	Ordrer ved disken, som du har parkeret undervejs — de kommer først i bøgerne ved «Tag betaling». Tryk på et kort for at fortsætte i «Ordre»; «Kassér kladde» sletter kladden. «Dagsafslutning» rydder dem ikke.
+drafts_help	Ordrer ved disken, som du har parkeret undervejs — de kommer først i bøgerne ved «Tag betaling». I «Ordre» («Disk», «Til at tage med» eller «Udbringning») lægger «Parkér kladde» den åbne kurv her, og det gør «Del regning» også. Tryk på et kort for at fortsætte i «Ordre»; «Kassér kladde» sletter kladden. «Dagsafslutning» rydder dem ikke.
 drafts_park_nothing	Intet at parkere — læg varer i kurven
 drafts_park_counter_only	«Parkér kladde» gælder kun ordrer ved disken — forlad bordordren, eller brug «Sal»
 drafts_parked	Parkeret i «Kladder» — disken er fri
@@ -520,7 +533,7 @@ drafts_discard	Kassér kladde
 drafts_discarded	Kladde kasseret
 drafts_gone	Den kladde er ikke længere på listen
 drafts_closed	Den kladde er allerede betalt eller kasseret
-drafts_empty	Ingen kladder endnu. Tilføj retter i «Disk», og tryk på «Parkér kladde».
+drafts_empty	Ingen kladder endnu.
 drafts_card_kind	Kladde
 drafts_card_no_lines	Ingen linjer
 drafts_card_lines	linjer
@@ -599,11 +612,13 @@ floor_zoom_auto	Auto
 backup_auto	Sikkerhedskopieret automatisk hver dag · senest {when} · de seneste 14 dage gemmes i {dir}.
 backup_auto_none	Sikkerhedskopieres automatisk hver dag — den første kører om et øjeblik.
 backup_copy_to	Kopier går også til {dir}.
+backup_store_note	Dette er Microsoft Store-appen: Hvis du afinstallerer den, slettes denne butik og dens sikkerhedskopier fra denne computer. Brug "Kopiér også sikkerhedskopier til en mappe…" for at gemme en kopi et andet sted.
 backup_copy_btn	Kopiér også sikkerhedskopier til en mappe…
 autostart_off	Start med denne computer
 autostart_on	Starter med denne computer ✓ — tryk for at stoppe
 autostart_done_on	Denne computer åbner nu appen når den starter — butikkens server er tilbage efter et strømsvigt.
 autostart_done_off	Denne computer åbner ikke længere appen når den starter.
+autostart_off_in_windows	Windows har slået dette fra. Slå Khaynjo til under Startapps.
 device_forgotten	Butikken glemte denne enhed — par den igen med butikkens nuværende kode. Ordrer der venter på den, beholdes.
 lan_offline	Butikkens server kan ikke nås
 forget_device	Glem
@@ -791,12 +806,19 @@ cloud_sending_code	Sender kode...
 cloud_code_sent	Kode sendt til {phone}. Indtast den nedenfor.
 cloud_continue_with	Fortsæt med {provider}
 cloud_finish_in_browser	Afslut login med {provider} i din browser...
+cloud_browser_wait_left	Ventetiden slutter om {time}.
+cloud_open_page_again	Åbn siden igen
 cloud_shop	Cloudbutik
+cloud_shop_on_web	Køb eller forny Khaynjo Cloud på khaynjo.com
 cloud_sign_out	Log ud
 cloud_signed_out	Logget ud. Denne butik synkroniseres ikke længere fra denne enhed; dens kopi i skyen beholdes.
 cloud_sign_out_shop_device	Log butikken ud på butikkens enhed
 cloud_sign_out_owner_only	Kun Ejeren kan logge denne butik ud af Khaynjo-skyen
 cloud_sign_out_nothing	Denne butik er ikke logget ind på Khaynjo-skyen
+cloud_delete_or_restore	Slet eller gendan konto
+cloud_delete_or_restore_help	Åbner khaynjo.com/account/delete, hvor du kan slette din Khaynjo-konto og dens data i skyen eller få en slettet konto tilbage. Butikken på denne enhed bliver.
+cloud_delete_opening	Åbner kontosiden i din browser…
+cloud_restore_deleted_first	Denne butik lå på en Khaynjo-konto med din e-mail, som du har slettet, og dens data i skyen er gemt. Intet her er ændret. For at bruge den med {user} skal du trykke på {button}, logge ind der med {user} og vælge Gendan min butik. Log derefter ind her igen.
 unmark	Fjern markering
 update_my_password	Opdatér min adgangskode
 update_my_pin	Opdatér mit login
@@ -1066,6 +1088,12 @@ servers_found_pick	Tryk på den butik du vil forbinde til.
 server_host_selected	Bruger {host} — indtast parringskoden, og tryk Par nu.
 print_bill	Udskriv regning
 table_actions	Bordhandlinger
+order_actions	Ordrehandlinger
+fire_nothing_held	Intet er holdt — tryk først på «Hold» ved en ret, så sender «Send ret» den
+hold_already_sent	Den ret er allerede i køkkenet — annullér den i stedet
+split_keep_one	Lad mindst én ret blive på denne regning
+split_counter_done	Særskilt regning lavet — den ligger i «Kladder»; tryk på den der for at tage betaling
+split_evenly_counter_done	Delt i {n} regninger — de andre ligger i «Kladder»
 move_merge_table	Flyt / læg bord sammen
 move_help	Flyt dette bords ordre til et ledigt bord, eller læg den sammen med et der er i gang.
 move_target_ph	Bordnavn (f.eks. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Denne butik har ingen skyplan, så skyen har ingen af 
 msg_cloud_restore_ended	Skyplanen for denne butik er udløbet, så dens data kan ikke længere hentes. Forny den i Skybutikken, og prøv igen.
 msg_cloud_restore_support_only	Denne butiks plan dækker kun support, så skyen har ingen af dens data.
 msg_cloud_restore_failed	Overførslen stoppede, før den var færdig ({why}). Intet blev gemt på denne enhed, og butikkens data er sikre i skyen. Prøv igen.
-msg_cloud_restore_done	Butikken er tilbage fra Khaynjo Cloud: {n} ændring(er) hentet. Angiv en ejer-pinkode for at åbne den.
+msg_cloud_restore_done	Butikken er tilbage fra Khaynjo Cloud: {n} ændring(er) hentet. Indtast din Ejer-PIN, eller vælg en ny, for at åbne den.
 msg_cloud_restore_other_device	Denne butik er stadig åben på en anden enhed. Indtil den enhed stopper, modtager denne kun dens ændringer.
 msg_cloud_restore_downloading	Henter butikken fra Khaynjo Cloud…
 msg_cloud_restore_has_books	Denne butik har allerede sine egne bøger her, så en anden butik kan ikke gendannes i den.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Enheder og data
 settings_grp_cloud	Beskeder og sky
 settings_side_menu	Sidebjælke: hvilke skærme der vises, og deres rækkefølge
 settings_side_menu_title	Sidebjælke
+act_setup_loaded	Opsætningsfil indlæst
+act_setup_undone	Opsætningsimport fortrudt
+setup_files_title	Butikkens opsætningsfil
+setup_files_help	Flyt en butiks opsætning mellem enheder uden at logge ind på den: menu, priser, fotos, borde, personale (aldrig deres PIN) og indstillinger. Aldrig regninger eller betalinger.
+setup_save_btn	Gem butikkens opsætning som fil…
+setup_help_btn	Send en kopi for at få hjælp til opsætning…
+setup_load_btn	Indlæs en opsætningsfil…
+setup_undo_btn	Fortryd den seneste opsætningsimport
+setup_changes_btn	Gem mine ændringer som fil…
+setup_open_copy	Åbn en opsætningskopi…
+setup_copy_banner	Dette er en opsætningskopi af {shop}. Den laver ingen regninger og kommer aldrig i skyen. Lav ændringerne, gem dem som en fil, og send den til butikken.
+setup_review_title	Tjek, hvad filen ændrer
+setup_review_from	Fra {who}, lavet {when}. Markeret ✓: {n} af {m} ændringer.
+setup_review_before	Denne fil er indlæst her før.
+setup_review_open_orders	Nogle ordrer er åbne: momssatser ændres først, når de er lukket.
+setup_review_tap	Linjer med ✓ bliver anvendt: tryk på en linje for at tilføje eller fjerne dens ✓. En linje med ? spørger, hvilken der menes: tryk på den for at vælge.
+setup_yes_off	Tryk her for at godkende ændringerne markeret ⚠ (penge, moms, rettigheder)
+setup_yes_on	✓ Du godkender ændringerne markeret ⚠ (penge, moms, rettigheder)
+setup_apply	Anvend de markerede ændringer ({n})
+setup_line_add	tilføj
+setup_line_remove	fjern
+setup_line_new	tilføj som ny
+setup_line_same	samme som “{name}”
+setup_line_conflict	også ændret her: din bliver, medmindre du markerer den ✓
+setup_val_changed	ændret
+setup_val_photo	nyt foto
+setup_val_empty	tom
+setup_val_on	til
+setup_val_off	fra
+setup_applied	Opsætning indlæst ({n} ændringer). Fortryd den: Indstillinger → Sikkerhedskopi → Fortryd den seneste opsætningsimport.
+setup_saved	Opsætningsfil gemt.
+setup_save_failed	Kunne ikke gemme opsætningsfilen.
+setup_nothing	Intet i denne fil ændrer denne butik.
+setup_undone	Opsætningsimport fortrudt: {n} sat tilbage, {k} beholdt, fordi de er ændret siden.
+setup_first_summary	Indlæs opsætningen af “{shop}” forberedt af {who}? Den laver {n} ændringer i denne nye butik: {what}. Personalet får deres PIN af dig senere.
+setup_load_it	Indlæs den
+setup_copy_opened	Opsætningskopi af {shop} åbnet. Vælg en PIN til den, lav ændringerne, og gem dem så som fil under Indstillinger → Sikkerhedskopi.
+setup_copy_name	{shop} (opsætningskopi)
+setup_kind_unit	Enhed
+setup_kind_conversion	Enhedsomregning
+setup_kind_tax_rate	Momssats
+setup_kind_station	Køkkenstation
+setup_kind_category	Kategori
+setup_kind_area	Område
+setup_kind_table	Bord
+setup_kind_offer	Tilbud
+setup_kind_dish	Ret
+setup_kind_staff	Medarbejder
+setup_kind_customer	Kunde
+setup_kind_setting	Butiksindstilling
+setup_field_name	navn
+setup_field_price	pris
+setup_field_photo	foto
+setup_field_category	kategori
+setup_field_station	køkkenstation
+setup_field_tax	moms
+setup_field_aliases	andre navne
+setup_field_available	tilgængelig
+setup_field_role	rolle
+setup_field_rights	rettigheder
+setup_field_phone	telefon
+setup_field_note	note
+setup_field_active	til eller fra
+setup_field_recipe	opskrift
+setup_field_stock	lagerstyring
+setup_field_order	rækkefølge
+setup_field_area	område
+setup_field_rate	sats
+setup_field_details	detaljer
+setup_set_bill	regningsformat
+setup_set_kot	køkkenbonner
+setup_set_tax	moms
+setup_set_pay	betalinger
+setup_set_shop	butiksnavn og logo
+setup_set_screens	skærme og sidepanel
+setup_set_other	andre indstillinger
+pin_hint_old_or_new	Din Ejer-PIN kom tilbage fra skyen: indtast den, eller vælg en ny
+msg_setup_photo_damaged	Et foto i opsætningsfilen er beskadiget. Bed om filen igen.
+msg_setup_copy_no_tills	En opsætningskopi kan ikke have ekstra kasser.
+msg_setup_copy_no_cloud	En opsætningskopi bliver på denne enhed og kommer aldrig i skyen.
+msg_setup_open_orders	Afslut de åbne ordrer først: momssatser kan ikke ændres, mens ordrer er åbne.
+msg_xtill_load_setup_file	Indlæs en opsætningsfil
+msg_setup_not_copy	Kun en opsætningskopi kan gemme sine ændringer som fil.
+msg_xtill_save_setup_file	Gem en opsætningsfil
+msg_setup_needs_yes	Nogle ændringer kræver først din særskilte godkendelse.
+msg_setup_wrong_shop	Disse ændringer blev lavet til en anden butik.
+msg_setup_is_copy	Denne fil er en butiks kopi til hjælp med opsætning. Åbn den som opsætningskopi på en hjælpers enhed.
+msg_setup_undone_already	Denne import er allerede fortrudt.
+msg_setup_copy_no_bills	Dette er en opsætningskopi: den kan ikke lave regninger. Gem dine ændringer som fil, og send den til butikken.
+msg_setup_not_setup	Dette er ikke en Khaynjo-opsætningsfil.
+msg_setup_unknown_kind	Denne opsætningsfil indeholder noget, denne Khaynjo ikke kender. Opdater appen først.
+msg_setup_damaged	Denne opsætningsfil er beskadiget eller ufuldstændig. Bed om den igen.
+msg_setup_newer	Denne opsætningsfil er lavet af en nyere Khaynjo. Opdater appen først.
+msg_setup_not_fresh	Denne butik har allerede regninger, så den kan ikke indlæses som ny butik.
+msg_xtill_undo_setup_import	Fortryd en opsætningsimport
+msg_setup_nothing_to_apply	Intet at anvende

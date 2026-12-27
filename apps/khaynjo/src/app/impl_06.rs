@@ -1,4 +1,13 @@
 impl App {
+    /// The books this device keeps (the Server's own shop), to back up every
+    /// day; `None` on an extra till.
+    fn books_to_back_up(st: &AppState) -> Option<std::path::PathBuf> {
+        st.device_role
+            .is_host()
+            .then(|| st.store.as_ref().map(|s| s.db_path().to_path_buf()))
+            .flatten()
+    }
+
     /// Resolve Team type-or-pick text to one active person.
     /// Prefer id → unique username → lock_label → unique display name.
     /// Never guess among duplicate names (that mistargeted rights/PIN).
@@ -378,6 +387,13 @@ impl App {
                 st.device_role != DeviceRole::Server,
             )
         };
+        // Another copy of the app on this computer has this shop open.
+        let dir = local_servers::server_db_path(&base, server_id);
+        if let Some(dir) = dir.parent()
+            && shop_lock::claim(dir).is_err()
+        {
+            return Err(app_t("shop_open_elsewhere"));
+        }
         server_existing_job(base, server_id.to_string(), switching_in);
         self.paint_role_open_busy_chrome(cx);
         Ok(())
@@ -407,6 +423,10 @@ impl App {
             let old = st.store.take();
             let other_books = Self::is_other_books(old.as_ref(), &store);
             let open_path = store.db_path().to_path_buf();
+            // A shop made here a moment ago: hold it for this window.
+            if let Some(dir) = open_path.parent() {
+                let _ = shop_lock::claim(dir);
+            }
             st.store = Some(store);
             st.picking_server = false;
             let _ = st.refresh_local_servers();
@@ -472,6 +492,10 @@ impl App {
             let old = st.store.take();
             let other_books = Self::is_other_books(old.as_ref(), &store);
             let open_path = store.db_path().to_path_buf();
+            // A shop made here a moment ago: hold it for this window.
+            if let Some(dir) = open_path.parent() {
+                let _ = shop_lock::claim(dir);
+            }
             st.store = Some(store);
             st.picking_server = false;
             let _ = st.refresh_local_servers();
@@ -751,6 +775,7 @@ impl App {
         // away from the shop that was open. They kept running on it, and a
         // later Remove of that shop did not stop them first.
         retarget_background_workers_for_books(None);
+        shop_lock::release_all();
         let resume = store.client_resume_ok().unwrap_or(false);
         let phone_path = resume.then(|| store.db_path().to_path_buf());
         let (old, msg, screen) = {
@@ -965,6 +990,9 @@ impl App {
         self.ui
             .button(cx, ids!(device_role_new_server))
             .set_visible(cx, idle && has_servers);
+        self.ui
+            .button(cx, ids!(device_role_setup_copy))
+            .set_visible(cx, idle);
         self.paint_server_pick_layer(cx, show_pick);
         self.paint_cloud_restore(cx);
         self.ui
@@ -1467,6 +1495,15 @@ impl App {
                             phone::Follow::OpenTable(table_id) => {
                                 open_table = Some(table_id);
                             }
+                            phone::Follow::Counter(edit) => {
+                                st.cart.apply_counter_edit(&edit);
+                                if let domain::CounterEdit::ToTable(table_id) = edit {
+                                    st.active_counter_draft_id = None;
+                                    st.split_mode = false;
+                                    st.split_pick.clear();
+                                    open_table = Some(table_id);
+                                }
+                            }
                             phone::Follow::Sale => {
                                 if let Ok(sale) = serde_json::from_value::<Sale>(reply) {
                                     said = Some(st.shown(&format!("Billed {} · {}", sale.invoice_no, answer.done)));
@@ -1577,7 +1614,7 @@ impl App {
 
         // First-run Owner PIN setup (Server shop UX).
         if !owner_setup_complete {
-            let result = (|| -> Result<Option<PendingCloudLink>, String> {
+            let result = (|| -> Result<(Option<PendingCloudLink>, Option<std::path::PathBuf>), String> {
                 let mut st = app_state().lock().unwrap();
                 let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                 let member = store.complete_owner_setup(&pin)?;
@@ -1596,11 +1633,16 @@ impl App {
                 st.nav_back.push(Screen::DeviceSetup);
                 st.screen = Screen::Onboard;
                 st.status = st.t("owner_ready");
-                Ok(held)
+                Ok((held, Self::books_to_back_up(&st)))
             })();
             match result {
-                Ok(held) => {
+                Ok((held, backups)) => {
                     log!("Kumkaj owner setup ok");
+                    // A new shop is backed up from its first day, as after
+                    // an unlock: it may stay open for days without one.
+                    if let Some(books) = backups {
+                        start_auto_backups(books);
+                    }
                     self.schedule_deferred_reload_all(cx);
                     self.link_held_sign_in(cx, held);
                 }
@@ -1621,7 +1663,7 @@ impl App {
         // 0000. Reuse the first-run setup flow to get a real Owner PIN before
         // the till opens.
         if pin_reset {
-            let result = (|| -> Result<Option<PendingCloudLink>, String> {
+            let result = (|| -> Result<(Option<PendingCloudLink>, Option<std::path::PathBuf>), String> {
                 let mut st = app_state().lock().unwrap();
                 let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                 let member = store.complete_pin_reset(&pin)?;
@@ -1634,11 +1676,14 @@ impl App {
                 st.failed_unlocks = 0;
                 st.screen = unlocked_home_from(&mut st);
                 st.status = format!("New Owner PIN set — welcome back, {}", member.lock_label_in(&st.locale.language));
-                Ok(held)
+                Ok((held, Self::books_to_back_up(&st)))
             })();
             match result {
-                Ok(held) => {
+                Ok((held, backups)) => {
                     log!("Kumkaj owner PIN reset ok");
+                    if let Some(books) = backups {
+                        start_auto_backups(books);
+                    }
                     self.schedule_deferred_reload_all(cx);
                     self.link_held_sign_in(cx, held);
                 }
@@ -1884,11 +1929,7 @@ impl App {
                         }
                     // The books live here: back them up every day (started
                     // below, once this guard is gone).
-                    let backups = st
-                        .device_role
-                        .is_host()
-                        .then(|| st.store.as_ref().map(|s| s.db_path().to_path_buf()))
-                        .flatten();
+                    let backups = Self::books_to_back_up(&st);
                     Ok((backups, held))
                 }
                 Ok(None) => {
@@ -1994,14 +2035,23 @@ impl App {
     fn paint_cloud_auth_busy_chrome(&mut self, cx: &mut Cx) {
         let busy = cloud_auth_busy();
         let status = cloud_auth_progress().lock().unwrap().clone();
+        // A Google / Microsoft / GitHub page open in the browser: its
+        // countdown in place of the still progress line.
+        let browser_line = if busy {
+            app_state().try_lock().ok().and_then(|st| browser_sign_in_line(&*st))
+        } else {
+            None
+        };
         // Lock screen and Settings → Khaynjo account share one busy flag.
-        for (ok, progress, cancel, forgot, shop) in [
+        for (ok, progress, cancel, forgot, shop, shop_web, reopen) in [
             (
                 ids!(lock_cloud_ok),
                 ids!(lock_cloud_progress),
                 ids!(lock_cloud_cancel),
                 ids!(lock_cloud_forgot),
                 ids!(lock_cloud_shop),
+                ids!(lock_cloud_shop_web),
+                ids!(lock_cloud_reopen),
             ),
             (
                 ids!(settings_cloud_ok),
@@ -2009,25 +2059,37 @@ impl App {
                 ids!(settings_cloud_cancel),
                 ids!(settings_cloud_forgot),
                 ids!(settings_cloud_shop),
+                ids!(settings_cloud_shop_web),
+                ids!(settings_cloud_reopen),
             ),
         ] {
             self.ui.button(cx, ok).set_visible(cx, !busy);
             self.ui.widget(cx, progress).set_visible(cx, busy);
+            let status = browser_line.as_ref().filter(|_| busy).unwrap_or(&status);
             if busy && !status.is_empty() {
                 self.ui
                     .widget(cx, progress)
-                    .set_text(cx, &plain_display_text(&status));
+                    .set_text(cx, &plain_display_text(status));
             }
+            self.ui.button(cx, reopen).set_visible(cx, busy && browser_line.is_some());
             self.ui.button(cx, cancel).set_visible(cx, busy);
             self.ui.button(cx, forgot).set_visible(cx, !busy);
-            self.ui.button(cx, shop).set_visible(cx, !busy);
+            // Android (Play): words instead of a link to the paid page.
+            let link_ok = cloud_auth::can_link_to_purchase();
+            self.ui.button(cx, shop).set_visible(cx, !busy && link_ok);
+            self.ui.widget(cx, shop_web).set_visible(cx, !busy && !link_ok);
         }
         self.paint_inapp_sign_in(cx, busy);
         self.paint_held_cloud_sign_in(cx, busy);
+        self.paint_settings_signed_in(cx, busy);
         if busy
             && let Ok(st) = app_state().try_lock() {
                 let cancel = st.t("cloud_cancel");
+                let reopen = st.t("cloud_open_page_again");
                 drop(st);
+                for path in [ids!(lock_cloud_reopen), ids!(settings_cloud_reopen)] {
+                    self.ui.button(cx, path).set_text(cx, &reopen);
+                }
                 self.ui
                     .button(cx, ids!(lock_cloud_cancel))
                     .set_text(cx, &cancel);
@@ -2053,9 +2115,7 @@ impl App {
         held_cloud_sign_in_shown().store(held.is_some(), std::sync::atomic::Ordering::SeqCst);
         // The typed fields show again once nothing is held (the busy rows
         // above leave them alone).
-        for id in [ids!(lock_cloud_name), ids!(lock_cloud_email), ids!(lock_cloud_password)] {
-            self.ui.widget(cx, id).set_visible(cx, held.is_none());
-        }
+        self.ui.view(cx, ids!(lock_cloud_fields)).set_visible(cx, held.is_none());
         let Some((line, cancel)) = held else {
             return;
         };
@@ -2128,6 +2188,41 @@ impl App {
             for (id, p) in providers.iter().zip(Provider::ALL) {
                 self.ui.button(cx, *id).set_visible(cx, !busy && p.available());
             }
+        }
+    }
+
+    /// Settings → Khaynjo account with this shop signed in here: the
+    /// account line, shop id, Sign out and Cloud shop are what apply. The
+    /// sign-in form and Google / Microsoft / GitHub go (another account can't
+    /// take this shop: one shop, one account), and come back after Sign out.
+    /// Paints after the busy rows, so it only ever hides what they showed.
+    fn paint_settings_signed_in(&mut self, cx: &mut Cx, busy: bool) {
+        // The busy chrome may paint while the state is held: then the last
+        // answer stands.
+        static SIGNED_IN: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+        if let Ok(st) = app_state().try_lock() {
+            let signed_in = st
+                .store
+                .as_ref()
+                .is_some_and(|s| cloud_auth::load_session(s.db_path()).is_some());
+            SIGNED_IN.store(signed_in, std::sync::atomic::Ordering::SeqCst);
+        }
+        let hide = !busy && SIGNED_IN.load(std::sync::atomic::Ordering::SeqCst);
+        // The typed fields: nothing else shows them again after Sign out.
+        self.ui.view(cx, ids!(settings_cloud_fields)).set_visible(cx, !hide);
+        if !hide {
+            return;
+        }
+        for path in [
+            ids!(settings_cloud_ok),
+            ids!(settings_cloud_forgot),
+            ids!(settings_cloud_phone_row),
+            ids!(settings_cloud_code_row),
+            ids!(settings_cloud_google),
+            ids!(settings_cloud_microsoft),
+            ids!(settings_cloud_github),
+        ] {
+            self.ui.widget(cx, path).set_visible(cx, false);
         }
     }
 
@@ -2250,12 +2345,14 @@ impl App {
         *cloud_auth_progress().lock().unwrap() = progress.clone();
         self.show_work_status(cx, progress);
         self.paint_cloud_auth_busy_chrome(cx);
+        let open_books = open_books_id();
         std::thread::spawn(move || {
-            let result = cloud_api::continue_and_ensure(
+            let result = cloud_auth::continue_email(
                 &email,
                 &password,
                 Some(name.as_str()).filter(|s| !s.trim().is_empty()),
-            );
+            )
+            .and_then(|(session, created)| cloud_api::ensure_for_shop(session, created, open_books.as_deref()));
             deliver_cloud_auth_answer(request, CloudOnce::Continue(ticket, Box::new(result)));
         });
     }
@@ -2305,10 +2402,11 @@ impl App {
             self.set_status(cx, cloud_auth_inapp::friendly_sign_in_message("SESSION_EXPIRED"));
             return;
         };
+        let open_books = open_books_id();
         self.start_cloud_sign_in_with(cx, app_t("cloud_signing_in"), move |_| {
             let (session, created) = cloud_auth_inapp::sign_in_with_phone_code(&session_info, &code)?;
             *cloud_phone_session().lock().unwrap() = None;
-            cloud_api::ensure_with_session(session, created)
+            cloud_api::ensure_for_shop(session, created, open_books.as_deref())
         });
     }
 
@@ -2321,14 +2419,44 @@ impl App {
         }
         let progress = app_t("cloud_finish_in_browser").replace("{provider}", provider.name());
         cloud_idp_cancel().store(false, std::sync::atomic::Ordering::SeqCst);
+        let open_books = open_books_id();
         self.start_cloud_sign_in_with(cx, progress, move |_| {
-            let (session, created) = cloud_auth_inapp::sign_in_with_provider(
-                provider,
-                cloud_auth::open_url,
-                cloud_idp_cancel(),
-            )?;
-            cloud_api::ensure_with_session(session, created)
+            let (session, created) = sign_in_in_browser(provider)?;
+            cloud_api::ensure_for_shop(session, created, open_books.as_deref())
         });
+        self.start_browser_wait_ticks(cx);
+    }
+
+    /// While a browser sign-in waits, the countdown beside it moves once a
+    /// second (`tick_browser_wait`), so the wait is never a still line.
+    fn start_browser_wait_ticks(&mut self, cx: &mut Cx) {
+        let mut st = app_state().lock().unwrap();
+        if st.browser_wait_timer.is_empty() {
+            st.browser_wait_timer = cx.start_interval(1.0);
+        }
+    }
+
+    /// One second of a browser sign-in's wait: repaint its countdown, and
+    /// stop ticking once nothing waits in the browser any more.
+    fn tick_browser_wait(&mut self, cx: &mut Cx) {
+        if browser_sign_in().lock().unwrap().is_none() && !cloud_auth_busy() && !cloud_restore_busy() {
+            let timer = std::mem::replace(&mut app_state().lock().unwrap().browser_wait_timer, Timer::empty());
+            cx.stop_timer(timer);
+        }
+        self.paint_cloud_auth_busy_chrome(cx);
+        if cloud_restore_open() {
+            self.paint_cloud_restore(cx);
+        }
+    }
+
+    /// "Open the page again": the tab was closed or lost behind other
+    /// windows; the same page opens again and the wait goes on.
+    fn reopen_browser_sign_in(&mut self, cx: &mut Cx) {
+        if let Some(url) = browser_sign_in_url()
+            && let Err(e) = cloud_auth::open_url(&url)
+        {
+            self.set_status(cx, e);
+        }
     }
 
     /// Start a sign-in whose answer `finish_cloud_continue` decides, like
@@ -2481,6 +2609,19 @@ impl App {
                     let mut st = app_state().lock().unwrap();
                     st.pending_cloud_link = None;
                     st.other_accounts_shop_line(&bootstrap)
+                };
+                self.set_status_line_only(cx, &line);
+                self.put_snack(cx, SnackKind::Warn, line);
+                self.paint_cloud_auth_busy_chrome(cx);
+            }
+            Ok((cloud_auth::LockSignIn::RestoreDeletedFirst, _)) => {
+                // The shop was on an account this person deleted, and the
+                // cloud keeps it for them: nothing is saved, linked or
+                // opened until they restore it on the website.
+                let line = {
+                    let mut st = app_state().lock().unwrap();
+                    st.pending_cloud_link = None;
+                    st.restore_deleted_first_line(&bootstrap)
                 };
                 self.set_status_line_only(cx, &line);
                 self.put_snack(cx, SnackKind::Warn, line);
@@ -3970,12 +4111,14 @@ impl App {
                 st.status = format!("{} is waiting to send — it can be changed once the kitchen has it", line.name);
                 return;
             }
-            // Counter-only KOT (no table): nothing in running_lines to cancel.
-            if line.running_line_id.is_empty() || line.running_line_id == "counter" {
+            // An order with no table acts on its sent lines too (the shop
+            // device keeps the record); only a line no KOT carried is out.
+            if !st.line_takes_action(&line) {
                 st.status = st.t("cancel_needs_table");
                 return;
             }
-            st.line_action = Some((line.running_line_id.clone(), action));
+            let key = st.cart_line_key(index);
+            st.line_action = Some((key, action));
             st.line_cooked = false;
             st.move_panel_open = false;
             st.status = line.name.clone();
@@ -3989,6 +4132,46 @@ impl App {
             self.ui.text_input(cx, id).set_text(cx, "");
         }
         self.sync_chrome(cx);
+        // The box sits under the order actions, often below the fold on a
+        // phone: bring it into view once it is drawn, or the tap looks dead.
+        *line_action_reveal_frame().lock().unwrap() = Some((cx.new_next_frame(), 4));
+    }
+
+    /// Scroll the Order desk so the open Cancel / NC / Move box shows whole
+    /// (its top first when it is taller than the screen). Tries again on the
+    /// next frames while the box is not drawn yet.
+    fn reveal_line_action_panel(&mut self, cx: &mut Cx, left: u8) {
+        *line_action_reveal_frame().lock().unwrap() = None;
+        if app_state().lock().unwrap().line_action.is_none() {
+            return;
+        }
+        let scroll = self.ui.view(cx, ids!(pos_scroll));
+        let view = scroll.area().rect(cx);
+        let panel = self.ui.view(cx, ids!(line_action_panel)).area().rect(cx);
+        if view.size.y <= 1.0 || panel.size.y <= 1.0 {
+            if left > 0 {
+                *line_action_reveal_frame().lock().unwrap() = Some((cx.new_next_frame(), left - 1));
+            }
+            return;
+        }
+        let y = scroll.get_scroll_pos().y;
+        let seen = scroll.get_scroll_view_visible().y.max(view.size.y);
+        let max_y = (scroll.get_scroll_view_total().y - seen).max(0.0);
+        const MARGIN: f64 = 12.0;
+        let top = panel.pos.y - view.pos.y + y;
+        let bottom = top + panel.size.y;
+        let want = if top < y + MARGIN || panel.size.y + 2.0 * MARGIN > seen {
+            top - MARGIN
+        } else if bottom > y + seen - MARGIN {
+            bottom - seen + MARGIN
+        } else {
+            y
+        }
+        .clamp(0.0, max_y);
+        if (want - y).abs() > 0.5 {
+            scroll.set_scroll_pos(cx, dvec2(scroll.get_scroll_pos().x, want));
+            scroll.redraw(cx);
+        }
     }
 
     fn paint_business_day_chrome(&mut self, cx: &mut Cx) {
@@ -4452,4 +4635,16 @@ fn cloud_sign_in_lines(st: &AppState, bootstrap: &cloud_api::CloudBootstrap) -> 
         format!("{welcome} | Plans: {catalog}")
     };
     (welcome, status)
+}
+
+/// The open shop's id, asked of the cloud with a sign-in on it (who may
+/// take it: `cloud_api::ensure_for_shop`). None on a Client till, whose
+/// books are a cache, not a shop.
+fn open_books_id() -> Option<String> {
+    let st = app_state().lock().unwrap();
+    let store = st.store.as_ref()?;
+    if st.device_role == DeviceRole::Client || local_servers::is_client_books(store.db_path()) {
+        return None;
+    }
+    store.books_id().ok().filter(|id| !id.trim().is_empty())
 }

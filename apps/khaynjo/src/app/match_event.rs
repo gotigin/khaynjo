@@ -14,6 +14,10 @@ impl MatchEvent for App {
     }
 
     fn handle_timer(&mut self, cx: &mut Cx, e: &TimerEvent) {
+        if app_state().lock().unwrap().browser_wait_timer.is_timer(e).is_some() {
+            self.tick_browser_wait(cx);
+            return;
+        }
         // Waiting for Meta to approve the bill message: ask again, quietly.
         let wa_due = {
             let st = app_state().lock().unwrap();
@@ -1094,6 +1098,9 @@ impl MatchEvent for App {
         {
             let _ = self.navigate_back(cx);
         }
+        if self.ui.button(cx, ids!(lock_back)).clicked(actions) {
+            let _ = self.navigate_back(cx);
+        }
         if self.choice_chip_clicked(
             cx,
             actions,
@@ -1181,6 +1188,7 @@ impl MatchEvent for App {
             self.begin_setup_restore(cx);
         }
         self.handle_cloud_restore_actions(cx, actions);
+        self.handle_setup_file_actions(cx, actions);
         if self.ui.button(cx, ids!(device_role_new_server)).clicked(actions) {
             self.open_server_list(cx);
         }
@@ -1238,6 +1246,11 @@ impl MatchEvent for App {
             let msg = match startup::set(on) {
                 Ok(()) if on => app_state().lock().unwrap().t("autostart_done_on"),
                 Ok(()) => app_state().lock().unwrap().t("autostart_done_off"),
+                Err(e) if e == startup::BLOCKED_BY_WINDOWS => {
+                    // Only the person can turn it back on: open the page.
+                    let _ = cloud_auth::open_url("ms-settings:startupapps");
+                    app_state().lock().unwrap().t(startup::BLOCKED_BY_WINDOWS)
+                }
                 Err(e) => e,
             };
             self.set_status(cx, msg);
@@ -1387,8 +1400,26 @@ impl MatchEvent for App {
         {
             self.abandon_cloud_auth(cx);
         }
+        if self.ui.button(cx, ids!(lock_cloud_reopen)).clicked(actions)
+            || self.ui.button(cx, ids!(settings_cloud_reopen)).clicked(actions)
+        {
+            self.reopen_browser_sign_in(cx);
+        }
         if self.ui.button(cx, ids!(settings_cloud_sign_out)).clicked(actions) {
             self.sign_out_cloud(cx);
+        }
+        // Every platform, the Play build too: the page sells nothing.
+        if self.ui.button(cx, ids!(settings_cloud_delete)).clicked(actions) {
+            let link = cloud_auth::account_delete_url();
+            let opening = app_state().lock().unwrap().t("cloud_delete_opening");
+            match cloud_auth::open_url(link) {
+                Ok(()) => self.set_status(cx, opening),
+                Err(e) => {
+                    // No browser here: the link goes on the clipboard.
+                    cx.copy_to_clipboard(link);
+                    self.set_status(cx, format!("{e} {}", cloud_auth::shop_link_copied_status(link)));
+                }
+            }
         }
         // Phone (SMS code) and Google / Microsoft / GitHub, in the app.
         if self.ui.button(cx, ids!(lock_cloud_phone_send)).clicked(actions)
@@ -1431,8 +1462,9 @@ impl MatchEvent for App {
         {
             self.start_cloud_forgot(cx);
         }
-        if self.ui.button(cx, ids!(lock_cloud_shop)).clicked(actions)
-            || self.ui.button(cx, ids!(settings_cloud_shop)).clicked(actions)
+        if cloud_auth::can_link_to_purchase()
+            && (self.ui.button(cx, ids!(lock_cloud_shop)).clicked(actions)
+                || self.ui.button(cx, ids!(settings_cloud_shop)).clicked(actions))
         {
             // The link names the open shop: a plan is bought for one shop
             // (on a Client, none: its books are a cache, not a shop).
@@ -1575,7 +1607,8 @@ impl MatchEvent for App {
             app_state().lock().unwrap().cart.delivery_by = typed_delivery;
             enum Pending {
                 // `whatsapp`: send the bill on WhatsApp now.
-                Local { sale_id: String, snack: String, whatsapp: bool },
+                // `sms_waits`: the bill SMS waits for a phone that is not answering.
+                Local { sale_id: String, snack: String, whatsapp: bool, sms_waits: bool },
                 // A ₹0 table closed with no sale (all NC, or dishes at ₹0).
                 Closed { msg: String },
                 // Saved on this device, on its way to the counter.
@@ -1863,9 +1896,9 @@ impl MatchEvent for App {
                         customer_phone: typed_phone.trim().to_string(),
                         // The shop device checks the number, the customer's
                         // answer on record and the connection, then sends.
-                        whatsapp_bill: st.till_wa_bill,
+                        whatsapp_bill: st.till_wa_on(),
+                        sms_bill: st.till_sms_on(),
                     };
-                    st.till_wa_bill = true;
                     // Saved on this device first, then sent: a Wi‑Fi drop
                     // delays the bill, it never loses it.
                     let place = table_name.unwrap_or_else(|| "counter".into());
@@ -1936,19 +1969,28 @@ impl MatchEvent for App {
                 // is connected and the customer has a phone. Giving the number
                 // for this bill is consent when none is on record; a customer
                 // who said no on Parties stays no and gets nothing.
-                let whatsapp = st.till_wa_bill
+                let whatsapp = st.till_wa_on()
                     && customer_id.as_deref().is_some_and(|id| {
                         st.store
                             .as_ref()
                             .and_then(|s| s.whatsapp_bill_after_sale(&sale.id, id).ok())
                             .unwrap_or(false)
                     });
-                st.till_wa_bill = true;
+                // The bill SMS waits for the gateway phone; the payment is
+                // done whatever the phone does. One that has not been
+                // answering is said at once, so the counter knows.
+                let sms_waits = st.till_sms_on()
+                    && st.store.as_ref().is_some_and(|s| {
+                        s.sms_bill_after_sale(&sale.id)
+                            == Ok(crate::store::sms_bill::SmsBillOutcome::Queued)
+                            && crate::sms_gateway::view(s.db_path()).trouble.is_some()
+                    });
                 st.reload_all()?;
                 Ok(Pending::Local {
                     sale_id: sale.id,
                     snack,
                     whatsapp,
+                    sms_waits,
                 })
             })();
             let result = match pending {
@@ -1958,7 +2000,8 @@ impl MatchEvent for App {
                     sale_id,
                     snack,
                     whatsapp,
-                }) => Ok(Some((sale_id, snack, whatsapp))),
+                    sms_waits,
+                }) => Ok(Some((sale_id, snack, whatsapp, sms_waits))),
                 Ok(Pending::Queued) => Ok(None),
             };
             self.end_pay();
@@ -1978,7 +2021,13 @@ impl MatchEvent for App {
                         self.ui.text_input(cx, id).set_text(cx, "");
                     }
                     match done {
-                        Some((sale_id, snack, whatsapp)) => {
+                        Some((sale_id, snack, whatsapp, sms_waits)) => {
+                            let snack = if sms_waits {
+                                let note = app_state().lock().unwrap().t("sms_bill_waits");
+                                format!("{snack} · {note}")
+                            } else {
+                                snack
+                            };
                             self.show_undo_snackbar(cx, sale_id.clone(), snack);
                             if whatsapp {
                                 self.send_due_whatsapp_bills(cx, false);
@@ -2067,16 +2116,31 @@ impl MatchEvent for App {
             // The WhatsApp choice shows once there is a number.
             self.paint_ticket_extras(cx);
         }
-        for (button, on) in [
-            (ids!(till_wa_on), true),
-            (ids!(till_wa_on_on), true),
-            (ids!(till_wa_off), false),
-            (ids!(till_wa_off_on), false),
-        ] {
-            if self.ui.button(cx, button).clicked(actions) {
-                app_state().lock().unwrap().till_wa_bill = on;
-                self.paint_ticket_extras(cx);
+        if self.ui.button(cx, ids!(till_sms_hit)).clicked(actions) {
+            // Kept on this device, like the WhatsApp tick.
+            let failed = {
+                let st = app_state().lock().unwrap();
+                let on = !st.till_sms_on();
+                st.store.as_ref().and_then(|s| s.set_till_sms_bill(on).err())
+            };
+            if let Some(e) = failed {
+                self.set_status(cx, e);
             }
+            self.paint_ticket_extras(cx);
+            self.ui.redraw(cx);
+        }
+        if self.ui.button(cx, ids!(till_wa_hit)).clicked(actions) {
+            // Kept on this device: the next bills start with the same choice.
+            let failed = {
+                let st = app_state().lock().unwrap();
+                let on = !st.till_wa_on();
+                st.store.as_ref().and_then(|s| s.set_till_whatsapp_bill(on).err())
+            };
+            if let Some(e) = failed {
+                self.set_status(cx, e);
+            }
+            self.paint_ticket_extras(cx);
+            self.ui.redraw(cx);
         }
         if self.ui.button(cx, ids!(customer_clear)).clicked(actions) {
             self.ui.text_input(cx, ids!(customer_name_input)).set_text(cx, "");
@@ -3095,6 +3159,9 @@ impl MatchEvent for App {
         if self.ui.button(cx, ids!(split_evenly_btn)).clicked(actions) {
             let result = (|| -> Result<String, String> {
                 let mut st = app_state().lock().unwrap();
+                if st.selected_table_id.is_none() {
+                    return st.split_counter_evenly();
+                }
                 let tid = st
                     .selected_table_id
                     .clone()
@@ -3116,6 +3183,42 @@ impl MatchEvent for App {
             self.sync_chrome(cx);
         }
         if self.ui.button(cx, ids!(fire_course_btn)).clicked(actions) {
+            // No table: the held dishes are let go and sent, as Send KOT does.
+            let counter_fire = {
+                let mut st = app_state().lock().unwrap();
+                if st.selected_table_id.is_none() {
+                    let held: Vec<usize> = st
+                        .cart
+                        .lines
+                        .iter()
+                        .enumerate()
+                        .filter(|(_, l)| !l.is_sent() && l.hold_send)
+                        .map(|(i, _)| i)
+                        .collect();
+                    if held.is_empty() {
+                        Some(Err(st.t("fire_nothing_held")))
+                    } else {
+                        for i in held {
+                            st.cart.lines[i].hold_send = false;
+                        }
+                        Some(Ok(()))
+                    }
+                } else {
+                    None
+                }
+            };
+            match counter_fire {
+                Some(Ok(())) => self.send_kot_now(cx),
+                Some(Err(e)) => {
+                    self.set_status(cx, e);
+                    self.sync_chrome(cx);
+                }
+                None => {}
+            }
+        }
+        if self.ui.button(cx, ids!(fire_course_btn)).clicked(actions)
+            && app_state().lock().unwrap().selected_table_id.is_some()
+        {
             let result = (|| -> Result<String, String> {
                 let mut st = app_state().lock().unwrap();
                 let tid = st
@@ -3147,6 +3250,21 @@ impl MatchEvent for App {
                 let idx = st
                     .open_cart_line
                     .ok_or_else(|| "Tap a line on the ticket first".to_string())?;
+                if st.selected_table_id.is_none() {
+                    // No table: the dish waits on this ticket, off the next
+                    // Send KOT, until Fire course (or its own Unhold).
+                    let sent = st
+                        .cart
+                        .lines
+                        .get(idx)
+                        .map(|l| l.is_sent())
+                        .ok_or_else(|| "Tap a line on the ticket first".to_string())?;
+                    if sent {
+                        return Err(st.t("hold_already_sent"));
+                    }
+                    st.cart.lines[idx].hold_send = true;
+                    return Ok("Line held — it stays off the kitchen ticket until Fire course".into());
+                }
                 let line_id = st
                     .cart
                     .lines
@@ -3391,13 +3509,7 @@ impl MatchEvent for App {
                 st.cart
                     .lines
                     .iter()
-                    .filter(|l| {
-                        l.cancel_pick
-                            && l.is_sent()
-                            && !l.running_line_id.is_empty()
-                            && l.running_line_id != "counter"
-                            && !l.running_line_id.starts_with(QUEUED_LINE)
-                    })
+                    .filter(|l| l.cancel_pick && st.line_takes_action(l))
                     .count()
             };
             if n == 0 {
@@ -3444,169 +3556,8 @@ impl MatchEvent for App {
                 self.set_status(cx, app_t("add_dishes"));
                 self.sync_chrome(cx);
             } else {
-            // Send runs before the cart portal loop — commit open-line edits.
-            self.commit_open_cart_line_fields(cx);
-            // Station already applied via checkbox dropdown taps — no type-in
-            // field to re-apply on Send.
-            // Only the new lines go; what the kitchen already has stays on
-            // the table's running order. A waiter's tablet sends to the
-            // Server (it used to write the ticket into its own cache, which
-            // the next sync erased — the kitchen never saw it).
-            type KotSendExtra = Option<(Vec<String>, String, bool, bool)>;
-            let kot_send = (|| -> Result<(SnackKind, String, KotSendExtra), String> {
-                let mut st = app_state().lock().unwrap();
-                // Send exactly what the button names. The remembered kitchen
-                // goes on a dish when it is added (and when the table loads),
-                // where the dropdown and this button show it — re-applying it
-                // here sent "Kitchen (no station)" dishes to that kitchen's
-                // printer behind the button's back (2026-11-10).
-                let actor = st.actor()?;
-                st.require_cart_modifiers()?;
-                // Person rights: refuse send if any pending line's kitchen
-                // is outside this user's allowed stations.
-                {
-                    let feats = actor.effective_features();
-                    let products = st.products.clone();
-                    for line in st.cart.lines.iter().filter(|l| !l.is_sent() && !l.hold_send) {
-                        let sid = line.kitchen_station_id(&products);
-                        if sid.is_empty() {
-                            continue;
-                        }
-                        if !feats.allows_kot_station(sid) {
-                            let name = st
-                                .stations
-                                .iter()
-                                .find(|s| s.id == sid)
-                                .map(|s| s.name.clone())
-                                .unwrap_or_else(|| sid.to_string());
-                            return Err(
-                                st.t("kot_station_not_allowed")
-                                    .replace("{station}", &name),
-                            );
-                        }
-                    }
-                }
-                let draft = st.cart.to_kot_draft()?;
-                let table_id = st.selected_table_id.clone();
-                let unassigned = st.t("kot_unassigned");
-                let dests = pending_kot_destinations(
-                    &st.products,
-                    &st.stations,
-                    &st.cart.lines,
-                    &unassigned,
-                );
-                let dest_line = format_kot_destinations(&dests);
-                let kitchens = if dest_line.is_empty() {
-                    st.t("kitchen")
-                } else {
-                    dest_line.clone()
-                };
-                // The kitchen new dishes go to stays the one the waiter ticked.
-                // Send used to tick every station it hit and make the last of
-                // them (by id) the new default, so the next dish went to a
-                // kitchen nobody picked.
-                if st.device_role == DeviceRole::Client {
-                    let table_name = table_id.as_ref().and_then(|tid| {
-                        st.tables.iter().find(|t| &t.id == tid).map(|t| t.name.clone())
-                    });
-                    let place = table_name.clone().unwrap_or_else(|| st.t("counter"));
-                    let say = |key: &str| {
-                        st.t(key)
-                            .replace("{place}", &place)
-                            .replace("{kitchens}", &kitchens)
-                    };
-                    let (job_label, job_done, queued_msg) =
-                        (say("kot_job_label"), say("kot_job_reached"), say("kot_queued_shop"));
-                    // Kitchen paper prints on the Server (its Settings → Printers),
-                    // not from this till's local printer list.
-                    let job = st.lan_job(
-                        "/kot",
-                        &net::RemoteKotRequest { draft, table_name, table_id: table_id.clone() },
-                        job_label,
-                        job_done,
-                        phone::Follow::Refresh,
-                        true,
-                    )?;
-                    if table_id.is_some() {
-                        // On the table as "waiting to send" until the Server has it.
-                        for line in st.cart.lines.iter_mut().filter(|l| !l.is_sent()) {
-                            line.running_line_id = format!("{QUEUED_LINE}{job}");
-                            line.kot_id = QUEUED_KOT.into();
-                        }
-                    } else {
-                        // Queued until the shop device answers. `is_sent` is
-                        // true so Send moves on; reprint waits for a real id.
-                        st.cart.mark_new_lines_sent(QUEUED_KOT);
-                        st.cart.bill_printed = false;
-                    }
-                    // Queued until the shop device answers — a pending state, so
-                    // amber, as before (it used to be read off "shop device").
-                    return Ok((SnackKind::Warn, queued_msg, None));
-                }
-                    let kot_ids = {
-                        let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
-                        store.send_kot(&draft, table_id.as_deref(), &actor)?
-                    };
-                    let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
-                    let auto_print = store.kot_auto_print();
-                    let any_paper = kot_ids.iter().any(|id| store.kot_gets_paper(id));
-                    let pending = (kot_ids.clone(), kitchens.clone(), auto_print, any_paper);
-                    match &table_id {
-                        // The table's order now holds them: show them as sent.
-                        Some(tid) => {
-                            st.refresh_after_running_order(Some(tid))?;
-                        }
-                        // Counter order paid after: keep the ticket to charge,
-                        // but the kitchen must not be told twice at payment.
-                        None => {
-                            let marker = kot_ids.first().map(String::as_str).unwrap_or("counter");
-                            st.cart.mark_new_lines_sent(marker);
-                            // New dishes after the bill: a new bill, as on a table.
-                            st.cart.bill_printed = false;
-                            st.refresh_after_running_order(None)?;
-                        }
-                    }
-                    Ok((SnackKind::Success, String::new(), Some(pending)))
-            })();
-            // Kitchen paper formats and spools off the `app_state` lock so the
-            // UI can paint while the print worker connects.
-            let result = match kot_send {
-                Ok((_kind, _msg, Some((kot_ids, kitchens, auto_print, any_paper)))) => {
-                    let db_path = app_state()
-                        .lock()
-                        .unwrap()
-                        .store
-                        .as_ref()
-                        .map(|s| s.db_path().to_path_buf());
-                    let paper = db_path.and_then(|path| {
-                        Store::open_path(&path)
-                            .ok()
-                            .and_then(|store| net::print_sent_kots(&store, &kot_ids))
-                    });
-                    let st = app_state().lock().unwrap();
-                    let status = kot_sent_status(
-                        &|key: &str| st.t(key),
-                        &kitchens,
-                        auto_print && any_paper,
-                        paper.as_deref(),
-                    );
-                    Ok(status)
-                }
-                Ok((kind, msg, None)) => Ok((kind, msg)),
-                Err(e) => Err(e),
-            };
-            match result {
-                Ok((SnackKind::Error, msg)) => self.show_error(cx, msg),
-                Ok((SnackKind::Warn, msg)) => self.show_warn(cx, msg),
-                Ok((kind, msg)) => match kind {
-                    SnackKind::Error => self.show_error(cx, msg),
-                    SnackKind::Warn => self.show_warn(cx, msg),
-                    _ => self.show_ok(cx, msg),
-                },
-                Err(e) => self.set_status(cx, e),
+                self.send_kot_now(cx);
             }
-            self.schedule_deferred_till_sync(cx);
-            } // else: had unsent lines → Send KOT
         }
         // Floor grid: tap a tile to open (or seat) that table; its small
         // action asks for the bill (running) or marks it ready (paid).
@@ -5003,15 +4954,15 @@ impl MatchEvent for App {
             } else if cancel_pick {
                 {
                     let mut st = app_state().lock().unwrap();
-                    if let Some(line) = st.cart.lines.get_mut(item_id) {
-                        let has_running = line.is_sent()
-                            && !line.running_line_id.is_empty()
-                            && line.running_line_id != "counter"
-                            && !line.running_line_id.starts_with(QUEUED_LINE);
-                        if has_running {
+                    let has_running = st
+                        .cart
+                        .lines
+                        .get(item_id)
+                        .is_some_and(|l| st.line_takes_action(l));
+                    if has_running
+                        && let Some(line) = st.cart.lines.get_mut(item_id) {
                             line.cancel_pick = !line.cancel_pick;
                         }
-                    }
                 }
                 self.sync_chrome(cx);
                 true
@@ -6240,7 +6191,36 @@ impl MatchEvent for App {
                     });
             }
         }
-        if self.ui.button(cx, ids!(bill_format_reset)).clicked(actions) {
+        if self.ui.button(cx, ids!(bill_format_reset)).clicked(actions)
+            && app_state().lock().unwrap().bill_kot_tab_wa
+        {
+            // WhatsApp tab: "Same as the bill" — its own format goes and the
+            // WhatsApp bill follows the Bill format again.
+            {
+                // An edit still waiting would otherwise land after the reset.
+                let mut st = app_state().lock().unwrap();
+                st.format_save_bill = false;
+            }
+            let result = {
+                let mut st = app_state().lock().unwrap();
+                st.books_op(BooksOp::SetWhatsAppFormat {
+                    styles: String::new(),
+                    upi_vpa: None,
+                    upi_payee: None,
+                })
+                .map(|_| st.t("wa_format_reset_done"))
+            };
+            match result {
+                Ok(msg) => {
+                    self.load_bill_editor_draft();
+                    self.fill_bill_editor_after_load(cx);
+                    self.sync_bill_kot_tabs(cx);
+                    self.set_status(cx, msg);
+                }
+                Err(e) => self.set_status(cx, e),
+            }
+            self.sync_chrome(cx);
+        } else if self.ui.button(cx, ids!(bill_format_reset)).clicked(actions) {
             // Layout/typography back to product default; keep shop address + UPI text.
             let result = (|| -> Result<String, String> {
                 let mut st = app_state().lock().unwrap();
@@ -6281,17 +6261,16 @@ impl MatchEvent for App {
             }
             self.sync_chrome(cx);
         }
-        // Bill & KOT format — Bill | KOT tabs under the section header.
+        // Bill & KOT format — Bill | KOT | WhatsApp tabs under the section header.
         {
-            let mut tab_changed = false;
+            let mut tab = None;
             if self.choice_chip_clicked(
                 cx,
                 actions,
                 ids!(bill_kot_tab_bill),
                 ids!(bill_kot_tab_bill_on),
             ) {
-                app_state().lock().unwrap().bill_kot_tab_kot = false;
-                tab_changed = true;
+                tab = Some((false, false, false));
             }
             if self.choice_chip_clicked(
                 cx,
@@ -6299,15 +6278,86 @@ impl MatchEvent for App {
                 ids!(bill_kot_tab_kot),
                 ids!(bill_kot_tab_kot_on),
             ) {
-                app_state().lock().unwrap().bill_kot_tab_kot = true;
-                tab_changed = true;
+                tab = Some((true, false, false));
             }
-            if tab_changed {
-                // What was typed on the tab left is written now, not later.
+            if self.choice_chip_clicked(
+                cx,
+                actions,
+                ids!(bill_kot_tab_wa),
+                ids!(bill_kot_tab_wa_on),
+            ) {
+                tab = Some((false, true, false));
+            }
+            if self.choice_chip_clicked(
+                cx,
+                actions,
+                ids!(bill_kot_tab_sms),
+                ids!(bill_kot_tab_sms_on),
+            ) {
+                tab = Some((false, false, true));
+            }
+            if let Some((kot, wa, sms)) = tab {
+                // What was typed on the tab left is written now, to the
+                // format it was typed for, before the editor changes hands.
                 self.flush_format_autosave(cx);
+                let was_wa = {
+                    let mut st = app_state().lock().unwrap();
+                    let was_wa = st.bill_kot_tab_wa;
+                    st.bill_kot_tab_kot = kot;
+                    st.bill_kot_tab_wa = wa;
+                    st.bill_kot_tab_sms = sms;
+                    was_wa
+                };
+                // Bill ↔ WhatsApp: the bill editor takes the other format.
+                if was_wa != wa {
+                    self.load_bill_editor_draft();
+                    self.fill_bill_editor_after_load(cx);
+                }
                 self.sync_bill_kot_tabs(cx);
                 self.ui.redraw(cx);
             }
+        }
+        // SMS tab: the text saves itself like the formats; the preview and
+        // the SMS count follow each key.
+        if self.ui.text_input(cx, ids!(sms_text_input)).changed(actions).is_some() {
+            self.sync_sms_format_ui(cx, false);
+            self.schedule_sms_autosave(cx);
+        }
+        for (id, field) in [
+            (ids!(sms_field_shop), "{shop}"),
+            (ids!(sms_field_bill_no), "{bill_no}"),
+            (ids!(sms_field_total), "{total}"),
+            (ids!(sms_field_date), "{date}"),
+        ] {
+            if self.ui.button(cx, id).clicked(actions) {
+                let input = self.ui.text_input(cx, ids!(sms_text_input));
+                let text = input.text();
+                let joined = if text.is_empty() || text.ends_with(' ') {
+                    format!("{text}{field}")
+                } else {
+                    format!("{text} {field}")
+                };
+                input.set_text(cx, &joined);
+                self.sync_sms_format_ui(cx, false);
+                self.schedule_sms_autosave(cx);
+                self.ui.redraw(cx);
+            }
+        }
+        if self.ui.button(cx, ids!(sms_format_reset)).clicked(actions) {
+            let result = {
+                let mut st = app_state().lock().unwrap();
+                st.format_save_sms = false;
+                st.books_op(BooksOp::SetSmsBillText { text: String::new() })
+                    .map(|_| st.t("sms_format_reset_done"))
+            };
+            match result {
+                Ok(msg) => {
+                    self.sync_sms_format_ui(cx, true);
+                    self.set_status(cx, msg);
+                }
+                Err(e) => self.set_status(cx, e),
+            }
+            self.ui.redraw(cx);
         }
         // Kitchen — Live | Recall | Stations (mutually exclusive panels).
         {

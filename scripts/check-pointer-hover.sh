@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The highlight follows the real pointer on Linux X11.
 #
-#   ./scripts/check-pointer-hover.sh          # needs the debug build
+#   ./scripts/check-pointer-hover.sh          # builds the debug app unless BIN is set
 #
 # Two cases a shop owner met on a Linux desktop (2026-12-18):
 #   1. Rest the pointer on a list row and turn the wheel: every row that
@@ -21,8 +21,15 @@
 # the window; 1 when not; 2 when it could not run.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BIN="${BIN:-$ROOT/target/debug/kumkaj-khaynjo}"
-[[ -x "$BIN" ]] || { echo "build first: cargo build -p kumkaj-khaynjo" >&2; exit 2; }
+# Without BIN: build, and take the app from where cargo put it, so an old copy
+# in $ROOT/target is never the one tested.
+if [[ -z "${BIN:-}" ]]; then
+  cd "$ROOT"
+  . "$ROOT/scripts/cargo-target-dir.sh"
+  cargo build -q -p kumkaj-khaynjo --bin kumkaj-khaynjo || { echo "the app does not build" >&2; exit 2; }
+  BIN="$(cargo_target_dir)/debug/kumkaj-khaynjo"
+fi
+[[ -x "$BIN" ]] || { echo "no app at $BIN" >&2; exit 2; }
 for t in Xvfb curl xdotool convert; do
   command -v "$t" >/dev/null || { echo "need $t" >&2; exit 2; }
 done
@@ -81,8 +88,25 @@ for _ in $(seq 1 120); do
 done
 [[ -n "$wid" ]] || { echo "no app window (see $OUT/app.log)" >&2; exit 2; }
 on_list() { widgets | awk -F'\t' '$1 == "sidebar_enable_all" {f=1} END {exit !f}'; }
-for _ in $(seq 1 40); do clk_rail Settings; sleep 0.5; on_list && break; done
-on_list || { echo "Settings did not open (see $OUT/app.log)" >&2; exit 2; }
+# Settings opens on its grouped home (since 2026-12-22); the show / order
+# list is on its own Sidebar page, reached by the "Sidebar: …" row.
+clk_btn() { # click the first Button whose text starts with this
+  local line x y w h
+  line=$(widgets | awk -F'\t' -v t="$1" '$2 == "Button" && index($7, t) == 1 {print $3 "\t" $4 "\t" $5 "\t" $6; exit}')
+  [[ -z "$line" ]] && return 1
+  IFS=$'\t' read -r x y w h <<<"$line"
+  r "click?x=$(( ${x%.*} + ${w%.*} / 2 ))&y=$(( ${y%.*} + ${h%.*} / 2 ))&wait=1" >/dev/null
+}
+for _ in $(seq 1 40); do
+  on_list && break
+  if clk_btn "Sidebar:"; then :
+  elif widgets | grep -q "^sg_head_"; then
+    # The Sidebar row sits below the fold on a short window: wheel down.
+    x mousemove --window "$wid" 600 400 click --repeat 5 5
+  else clk_rail Settings; fi
+  sleep 0.5
+done
+on_list || { widgets >"$OUT/widgets.txt"; echo "Settings did not open (see $OUT/app.log, $OUT/widgets.txt)" >&2; exit 2; }
 sleep 1
 eval "$(x getwindowgeometry --shell "$wid")" # X Y WIDTH HEIGHT
 win_x=$X; win_y=$Y; win_w=$WIDTH; win_h=$HEIGHT

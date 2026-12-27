@@ -289,6 +289,23 @@ pub enum BooksOp {
         #[serde(default)]
         styles: String,
     },
+    /// The bill sent on WhatsApp (Bill & KOT format → WhatsApp): the whole
+    /// format as JSON, its own address, FSSAI and footer included. Empty:
+    /// back to following the Bill format. UPI is the shop's, as on
+    /// [`BooksOp::SetBillFormat`] (`None` leaves it).
+    SetWhatsAppFormat {
+        #[serde(default)]
+        styles: String,
+        #[serde(default)]
+        upi_vpa: Option<String>,
+        #[serde(default)]
+        upi_payee: Option<String>,
+    },
+    /// The bill SMS text with its fields (Bill & KOT format → SMS). Empty:
+    /// the ready-made text again.
+    SetSmsBillText {
+        text: String,
+    },
     ImportPrintStamp {
         filename: String,
         bytes: Vec<u8>,
@@ -532,6 +549,8 @@ impl BooksOp {
             Self::SetFiscal { .. } => "Set the business id",
             Self::SetDateTimeAppearance { .. } => "Change date and time appearance",
             Self::SetBillFormat { .. }
+            | Self::SetWhatsAppFormat { .. }
+            | Self::SetSmsBillText { .. }
             | Self::ImportPrintStamp { .. }
             | Self::ImportPaymentQr { .. }
             | Self::ClearPrintStamp
@@ -643,7 +662,9 @@ impl BooksOp {
             Self::SetPayMethods { .. } => "Payment methods saved".into(),
             Self::SetFiscal { .. } => "Business id saved".into(),
             Self::SetDateTimeAppearance { .. } => "Date and time appearance saved".into(),
-            Self::SetBillFormat { .. } => "Bill format saved".into(),
+            Self::SetBillFormat { .. } | Self::SetWhatsAppFormat { .. } | Self::SetSmsBillText { .. } => {
+                "Bill format saved".into()
+            }
             Self::ImportPrintStamp { .. } => "Stamp saved for bill faces".into(),
             Self::ImportPaymentQr { .. } => "Payment QR saved for bill faces".into(),
             Self::ClearPrintStamp => "Stamp cleared".into(),
@@ -1265,6 +1286,46 @@ impl Store {
                     kept.upi_payee = columns.upi_payee;
                     self.set_bill_slip_format(&kept)?;
                 }
+                Ok("Bill format saved".into())
+            }
+            BooksOp::SetWhatsAppFormat { styles, upi_vpa, upi_payee } => {
+                if !actor.is_owner() && !actor.can_access_settings() {
+                    return Err("Not allowed to change bill format".into());
+                }
+                let upi_changed = upi_vpa
+                    .as_ref()
+                    .is_some_and(|v| v.trim() != self.upi_vpa().unwrap_or_default().trim())
+                    || upi_payee
+                        .as_ref()
+                        .is_some_and(|p| p.trim() != self.upi_payee().unwrap_or_default().trim());
+                if upi_changed {
+                    if !actor.is_owner() {
+                        return Err("Only the Owner can change UPI details".into());
+                    }
+                    // One UPI for the shop: the printed and the WhatsApp bill.
+                    let vpa = upi_vpa.clone().unwrap_or(self.upi_vpa()?);
+                    let payee = upi_payee.clone().unwrap_or(self.upi_payee()?);
+                    self.set_bill_format_ex(
+                        &self.bill_header()?,
+                        &self.fssai_no()?,
+                        &self.bill_footer()?,
+                        Some(&vpa),
+                        Some(&payee),
+                    )?;
+                }
+                if styles.trim().is_empty() {
+                    self.set_whatsapp_bill_format(None)?;
+                } else {
+                    let fmt = crate::print_share::BillSlipFormat::parse(styles.trim());
+                    self.set_whatsapp_bill_format(Some(&fmt))?;
+                }
+                Ok("Bill format saved".into())
+            }
+            BooksOp::SetSmsBillText { text } => {
+                if !actor.is_owner() && !actor.can_access_settings() {
+                    return Err("Not allowed to change bill format".into());
+                }
+                self.set_sms_bill_text(&text)?;
                 Ok("Bill format saved".into())
             }
             BooksOp::ImportPrintStamp { filename, bytes } => {

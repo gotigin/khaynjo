@@ -191,6 +191,18 @@ settings_sec_bill	Nota- och KOT-format
 settings_sec_selling	Erbjudanden och försäljning
 bill_kot_tab_bill	Nota
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	Skickas på WhatsApp som PDF på A4-sidor; en lång nota fortsätter på fler sidor. Tills du ändrar den här är den samma som notan.
+wa_format_reset_done	WhatsApp-notan är samma som notan igen
+bill_kot_tab_sms	SMS
+sms_bill_default	Tack för besöket hos {shop}. Nota {bill_no}, totalt {total}, {date}.
+sms_format_note	Skickas som sms från butikens SMS-telefon till kundens nummer. Skriv din egen text eller behåll den här; tryck på ett fält för att lägga till det.
+sms_format_ph	Din text för nota-sms
+sms_count_line	Varje nota använder {n} sms: {used} tecken, ett sms rymmer {per}.
+sms_no_gateway	Ingen SMS-telefon är parkopplad än. Parkoppla den under Inställningar → SMS; sedan kan kassan bocka för SMS.
+sms_format_reset_done	Nota-sms:et använder den färdiga texten igen
+sms_send_bill	Skicka SMS
+sms_bill_waits	nota-sms:et väntar: SMS-telefonen svarar inte
 settings_sec_alerts	Aviseringar
 alerts_help	Hur länge statusmeddelanden ligger kvar på skärmen för dig (den här inloggningen).
 snack_secs_ph	Sekunder (3–60, standard 10)
@@ -336,6 +348,7 @@ device_use_q	Hur kommer den här enheten att användas?
 choose_server	Välj en server
 choose_server_hint	Öppna en befintlig server eller skapa en för ett annat företag.
 create_new_server	Skapa ny server
+shop_open_elsewhere	Den här butiken är redan öppen i ett annat Khaynjo-fönster på den här datorn. Använd det fönstret, eller stäng det och försök igen.
 open_server	Öppna
 new_server_name_ph	Nytt servernamn (valfritt)
 server_remove_pin_ph	Ägarens PIN-kod för att ta bort en server
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Ny parttyp (leverantör)
 next_order	Nästa beställning (clear desk)
 nav_drafts	Utkast
 park_draft	Parkera utkast
-drafts_help	Beställningar vid disken som du har parkerat halvvägs — de bokförs inte förrän «Ta betalt». Tryck på ett kort för att fortsätta i «Beställning»; «Släng utkast» tar bort utkastet. «Dagsavslut» rensar inte dessa.
+drafts_help	Beställningar vid disken som du har parkerat halvvägs — de bokförs inte förrän «Ta betalt». I «Beställning» («Disk», «Avhämtning» eller «Leverans») lägger «Parkera utkast» den öppna beställningen här, och det gör även «Delad räkning». Tryck på ett kort för att fortsätta i «Beställning»; «Släng utkast» tar bort utkastet. «Dagsavslut» rensar inte dessa.
 drafts_park_nothing	Inget att parkera — lägg till artiklar i varukorgen
 drafts_park_counter_only	«Parkera utkast» gäller bara beställningar vid disken — lämna bordsbeställningen eller använd «Sal»
 drafts_parked	Parkerat i «Utkast» — disken är tom
@@ -520,7 +533,7 @@ drafts_discard	Släng utkast
 drafts_discarded	Utkastet slängt
 drafts_gone	Det utkastet finns inte längre i listan
 drafts_closed	Det utkastet är redan betalt eller slängt
-drafts_empty	Inga utkast än. Lägg till rätter i «Disk» och tryck på «Parkera utkast».
+drafts_empty	Inga utkast än.
 drafts_card_kind	Utkast
 drafts_card_no_lines	Inga rader
 drafts_card_lines	rader
@@ -599,11 +612,13 @@ floor_zoom_auto	Auto
 backup_auto	Säkerhetskopieras automatiskt varje dag · senaste {when} · de senaste 14 dagarna sparas i {dir}.
 backup_auto_none	Säkerhetskopieras automatiskt varje dag – den första körs på ett ögonblick.
 backup_copy_to	Kopior går också till {dir}.
+backup_store_note	Det här är appen från Microsoft Store: om du avinstallerar den raderas den här butiken och dess säkerhetskopior från den här datorn. Om du vill ha en kopia någon annanstans, använd Kopiera även säkerhetskopior till en mapp...
 backup_copy_btn	Kopiera även säkerhetskopior till en mapp...
 autostart_off	Börja med den här datorn
 autostart_on	Startar med den här datorn ✓ — tryck för att stoppa
 autostart_done_on	Den här datorn öppnar nu appen när den startar — butikens server är tillbaka efter ett strömavbrott.
 autostart_done_off	Den här datorn öppnar inte längre appen när den startar.
+autostart_off_in_windows	Windows har stängt av detta. Slå på Khaynjo under Autostartappar.
 device_forgotten	Butiken glömde den här enheten — koppla ihop den igen med butikens nuvarande kod. Beställningar som väntar på den behålls.
 lan_offline	Butiksservern går inte att nå
 forget_device	Glöm
@@ -791,12 +806,19 @@ cloud_sending_code	Skickar kod…
 cloud_code_sent	Kod skickad till {phone}. Ange den nedan.
 cloud_continue_with	Fortsätt med {provider}
 cloud_finish_in_browser	Slutför inloggningen med {provider} i webbläsaren…
+cloud_browser_wait_left	Väntan slutar om {time}.
+cloud_open_page_again	Öppna sidan igen
 cloud_shop	Molnbutik
+cloud_shop_on_web	Köp eller förnya Khaynjo Cloud på khaynjo.com
 cloud_sign_out	Logga ut
 cloud_signed_out	Utloggad. Den här butiken synkroniseras inte längre från den här enheten; dess kopia i molnet behålls.
 cloud_sign_out_shop_device	Logga ut butiken på butiksenheten
 cloud_sign_out_owner_only	Endast ägaren kan logga ut den här butiken från Khaynjo-molnet
 cloud_sign_out_nothing	Den här butiken är inte inloggad i Khaynjo-molnet
+cloud_delete_or_restore	Ta bort eller återställ konto
+cloud_delete_or_restore_help	Öppnar khaynjo.com/account/delete, där du kan ta bort ditt Khaynjo-konto och dess molndata, eller få tillbaka ett konto som du har tagit bort. Butiken på den här enheten finns kvar.
+cloud_delete_opening	Öppnar kontosidan i din webbläsare…
+cloud_restore_deleted_first	Den här butiken låg på ett Khaynjo-konto med din e-postadress som du har tagit bort, och dess molndata sparas. Inget har ändrats här. För att använda den med {user} trycker du på {button}, loggar in där med {user} och väljer Återställ min butik. Logga sedan in här igen.
 unmark	Avmarkera
 update_my_password	Uppdatera mitt lösenord
 update_my_pin	Uppdatera min inloggning
@@ -1066,6 +1088,12 @@ servers_found_pick	Tryck på butiken du vill ansluta till.
 server_host_selected	Använd {host} — ange kopplingskoden och sedan Koppla nu.
 print_bill	Skriv ut räkningen
 table_actions	Bordåtgärder
+order_actions	Beställningsåtgärder
+fire_nothing_held	Inget är parkerat — tryck först på «Parkera» på en rätt, sedan skickar «Eldkurs» den
+hold_already_sent	Den rätten är redan hos köket — avbryt den i stället
+split_keep_one	Lämna minst en rätt på den här räkningen
+split_counter_done	Separat räkning skapad — den ligger i «Utkast»; tryck på den där för att ta betalt
+split_evenly_counter_done	Delad i {n} räkningar — de andra ligger i «Utkast»
 move_merge_table	Flytta / slå samman bord
 move_help	Flytta detta bords beställning till ett ledigt bord, eller slå samman den med en pågående.
 move_target_ph	Bordnamn (t.ex. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Den här butiken har ingen molnplan, så molnet har in
 msg_cloud_restore_ended	Molnplanen för den här butiken har slutat, så dess data kan inte längre laddas ner. Förnya den i Molnbutiken och försök igen.
 msg_cloud_restore_support_only	Den här butikens plan omfattar bara support, så molnet har inga av dess data.
 msg_cloud_restore_failed	Nedladdningen stannade innan den var klar ({why}). Inget sparades på den här enheten och butikens data är säkra i molnet. Försök igen.
-msg_cloud_restore_done	Butiken är tillbaka från Khaynjo Cloud: {n} ändring(ar) nedladdade. Ange en ägar-PIN för att öppna den.
+msg_cloud_restore_done	Butiken är tillbaka från Khaynjo Cloud: {n} ändring(ar) nedladdade. Ange din ägar-PIN, eller välj en ny, för att öppna den.
 msg_cloud_restore_other_device	Den här butiken är fortfarande öppen på en annan enhet. Tills den enheten slutar tar den här bara emot dess ändringar.
 msg_cloud_restore_downloading	Laddar ner butiken från Khaynjo Cloud…
 msg_cloud_restore_has_books	Den här butiken har redan egna böcker här, så en annan butik kan inte återställas i den.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Enheter och data
 settings_grp_cloud	Meddelanden och moln
 settings_side_menu	Sidofält: vilka skärmar som visas och deras ordning
 settings_side_menu_title	Sidofält
+act_setup_loaded	Konfigurationsfil inläst
+act_setup_undone	Konfigurationsimport ångrad
+setup_files_title	Butikens konfigurationsfil
+setup_files_help	Flytta en butiks konfiguration mellan enheter utan att logga in i den: meny, priser, foton, bord, personal (aldrig deras PIN-koder) och inställningar. Aldrig notor eller betalningar.
+setup_save_btn	Spara butikens konfiguration som fil…
+setup_help_btn	Skicka en kopia för hjälp med konfigurationen…
+setup_load_btn	Läs in en konfigurationsfil…
+setup_undo_btn	Ångra senaste konfigurationsimport
+setup_changes_btn	Spara mina ändringar som fil…
+setup_open_copy	Öppna en konfigurationskopia…
+setup_copy_banner	Det här är en konfigurationskopia av {shop}. Den tar inga notor och går aldrig till molnet. Gör ändringarna, spara dem sedan som fil och skicka den till butiken.
+setup_review_title	Kontrollera vad filen ändrar
+setup_review_from	Från {who}, gjord {when}. Markerade med ✓: {n} av {m} ändringar.
+setup_review_before	Den här filen har lästs in här tidigare.
+setup_review_open_orders	Vissa beställningar är öppna: skattesatser ändras först när de är stängda.
+setup_review_tap	Rader med ✓ tillämpas: tryck på en rad för att lägga till eller ta bort dess ✓. En rad med ? frågar vilken som avses: tryck på den för att välja.
+setup_yes_off	Tryck här för att godkänna ändringarna markerade med ⚠ (pengar, skatter, behörigheter)
+setup_yes_on	✓ Du godkänner ändringarna markerade med ⚠ (pengar, skatter, behörigheter)
+setup_apply	Tillämpa markerade ändringar ({n})
+setup_line_add	lägg till
+setup_line_remove	ta bort
+setup_line_new	lägg till som ny
+setup_line_same	samma som ”{name}”
+setup_line_conflict	ändrad här också: din behålls om du inte markerar den med ✓
+setup_val_changed	ändrad
+setup_val_photo	nytt foto
+setup_val_empty	tom
+setup_val_on	på
+setup_val_off	av
+setup_applied	Konfiguration inläst ({n} ändringar). För att ångra: Inställningar → Säkerhetskopiering → Ångra senaste konfigurationsimport.
+setup_saved	Konfigurationsfilen har sparats.
+setup_save_failed	Det gick inte att spara konfigurationsfilen.
+setup_nothing	Inget i den här filen ändrar den här butiken.
+setup_undone	Konfigurationsimport ångrad: {n} återställda, {k} behållna eftersom de har ändrats sedan dess.
+setup_first_summary	Läsa in konfigurationen för ”{shop}” som {who} har förberett? Den gör {n} ändringar i den här nya butiken: {what}. Personalen får sina PIN-koder av dig senare.
+setup_load_it	Läs in
+setup_copy_opened	Konfigurationskopian av {shop} är öppnad. Välj en PIN-kod för den, gör ändringarna och spara dem sedan som fil under Inställningar → Säkerhetskopiering.
+setup_copy_name	{shop} (konfigurationskopia)
+setup_kind_unit	Enhet
+setup_kind_conversion	Enhetsomvandling
+setup_kind_tax_rate	Skattesats
+setup_kind_station	Köksstation
+setup_kind_category	Kategori
+setup_kind_area	Område
+setup_kind_table	Bord
+setup_kind_offer	Erbjudande
+setup_kind_dish	Rätt
+setup_kind_staff	Personal
+setup_kind_customer	Kund
+setup_kind_setting	Butiksinställning
+setup_field_name	namn
+setup_field_price	pris
+setup_field_photo	foto
+setup_field_category	kategori
+setup_field_station	köksstation
+setup_field_tax	skatt
+setup_field_aliases	andra namn
+setup_field_available	tillgänglig
+setup_field_role	roll
+setup_field_rights	behörigheter
+setup_field_phone	telefon
+setup_field_note	anteckning
+setup_field_active	på eller av
+setup_field_recipe	recept
+setup_field_stock	lageruppföljning
+setup_field_order	ordning
+setup_field_area	område
+setup_field_rate	sats
+setup_field_details	detaljer
+setup_set_bill	notans format
+setup_set_kot	kökslappar
+setup_set_tax	skatt
+setup_set_pay	betalningar
+setup_set_shop	butikens namn och logotyp
+setup_set_screens	skärmar och sidofält
+setup_set_other	övriga inställningar
+pin_hint_old_or_new	Din ägar-PIN kom tillbaka från molnet: ange den eller välj en ny
+msg_setup_photo_damaged	Ett foto i konfigurationsfilen är skadat. Be om filen igen.
+msg_setup_copy_no_tills	En konfigurationskopia kan inte ha extra kassor.
+msg_setup_copy_no_cloud	En konfigurationskopia stannar på den här enheten och går aldrig till molnet.
+msg_setup_open_orders	Avsluta de öppna beställningarna först: skattesatser kan inte ändras medan beställningar är öppna.
+msg_xtill_load_setup_file	Läs in en konfigurationsfil
+msg_setup_not_copy	Bara en konfigurationskopia kan spara sina ändringar som fil.
+msg_xtill_save_setup_file	Spara en konfigurationsfil
+msg_setup_needs_yes	Vissa ändringar behöver först ditt separata godkännande.
+msg_setup_wrong_shop	Dessa ändringar gjordes för en annan butik.
+msg_setup_is_copy	Den här filen är en butikskopia för hjälp med konfigurationen. Öppna den som konfigurationskopia på hjälparens enhet.
+msg_setup_undone_already	Den här importen är redan ångrad.
+msg_setup_copy_no_bills	Det här är en konfigurationskopia: den kan inte ta notor. Spara dina ändringar som fil och skicka den till butiken.
+msg_setup_not_setup	Det här är inte en konfigurationsfil för Khaynjo.
+msg_setup_unknown_kind	Den här konfigurationsfilen innehåller något som denna Khaynjo inte känner till. Uppdatera appen först.
+msg_setup_damaged	Den här konfigurationsfilen är skadad eller ofullständig. Be om den igen.
+msg_setup_newer	Den här konfigurationsfilen gjordes av en nyare Khaynjo. Uppdatera appen först.
+msg_setup_not_fresh	Den här butiken har redan notor, så den kan inte läsas in som en ny butik.
+msg_xtill_undo_setup_import	Ångra en konfigurationsimport
+msg_setup_nothing_to_apply	Inget att tillämpa

@@ -191,6 +191,18 @@ settings_sec_bill	פורמט חשבון ו־KOT
 settings_sec_selling	מבצעים ומכירות
 bill_kot_tab_bill	חשבון
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	נשלח ב-WhatsApp כקובץ PDF בעמודי A4; חשבון ארוך ממשיך לעמודים נוספים. עד שתשנו אותו כאן, הוא נשאר זהה לחשבון.
+wa_format_reset_done	חשבון ה-WhatsApp שוב זהה לחשבון
+bill_kot_tab_sms	SMS
+sms_bill_default	תודה שביקרתם ב-{shop}. חשבון {bill_no}, סה״כ {total}, {date}.
+sms_format_note	נשלח כהודעת טקסט מטלפון ה-SMS של החנות למספר של הלקוח. כתבו טקסט משלכם או השאירו את זה; הקישו על שדה כדי להוסיף אותו.
+sms_format_ph	טקסט ה-SMS של החשבון
+sms_count_line	כל חשבון משתמש ב-{n} SMS: {used} תווים, הודעה אחת מכילה {per}.
+sms_no_gateway	עדיין לא הוצמד טלפון SMS. הצמידו אותו בהגדרות ← SMS; אז הקופה תוכל לסמן SMS.
+sms_format_reset_done	ה-SMS של החשבון שוב משתמש בטקסט המוכן
+sms_send_bill	שליחת SMS
+sms_bill_waits	ה-SMS של החשבון ממתין: טלפון ה-SMS לא עונה
 settings_sec_alerts	התראות
 alerts_help	כמה זמן הודעות מצב נשארות על המסך עבורכם (הכניסה הזו).
 snack_secs_ph	שניות (3–60, ברירת מחדל 10)
@@ -336,6 +348,7 @@ device_use_q	איך ישמש המכשיר הזה?
 choose_server	בחרו שרת
 choose_server_hint	פתחו שרת קיים, או צרו אחד לעסק אחר.
 create_new_server	צור שרת חדש
+shop_open_elsewhere	החנות הזו כבר פתוחה בחלון אחר של Khaynjo במחשב הזה. השתמשו בחלון ההוא, או סגרו אותו ונסו שוב.
 open_server	פתח
 new_server_name_ph	שם שרת חדש (לא חובה)
 server_remove_pin_ph	PIN הבעלים להסרת שרת
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	סוג צד חדש (ספק)
 next_order	ההזמנה הבאה (נקה שולחן)
 nav_drafts	טיוטות
 park_draft	שמור כטיוטה
-drafts_help	הזמנות דלפק שהשארתם בצד באמצע — הן נכנסות לספרים רק אחרי «גבה תשלום». הקישו על כרטיס כדי להמשיך בו במסך «הזמנה»; «השלך טיוטה» מוחק את הטיוטה. «סגירת יום» אינו מנקה אותן.
+drafts_help	הזמנות דלפק שהשארתם בצד באמצע — הן נכנסות לספרים רק אחרי «גבה תשלום». במסך «הזמנה» («דלפק», «לקחת» או «משלוח»), «שמור כטיוטה» מעביר לכאן את העגלה הפתוחה, וכך גם «פצל חשבון». הקישו על כרטיס כדי להמשיך בו במסך «הזמנה»; «השלך טיוטה» מוחק את הטיוטה. «סגירת יום» אינו מנקה אותן.
 drafts_park_nothing	אין מה לשמור כטיוטה — הוסיפו פריטים לעגלה
 drafts_park_counter_only	«שמור כטיוטה» מיועד להזמנות דלפק בלבד — צאו מהזמנת השולחן או השתמשו במסך «אולם»
 drafts_parked	נשמר אל «טיוטות» — הדלפק פנוי
@@ -520,7 +533,7 @@ drafts_discard	השלך טיוטה
 drafts_discarded	הטיוטה הושלכה
 drafts_gone	הטיוטה הזו כבר אינה ברשימה
 drafts_closed	הטיוטה הזו כבר שולמה או הושלכה
-drafts_empty	אין עדיין טיוטות. במסך «דלפק», הוסיפו מנות והקישו על «שמור כטיוטה».
+drafts_empty	אין עדיין טיוטות.
 drafts_card_kind	טיוטה
 drafts_card_no_lines	אין שורות
 drafts_card_lines	שורות
@@ -599,11 +612,13 @@ floor_zoom_auto	Auto
 backup_auto	גיבוי אוטומטי כל יום · האחרון {when} · 14 הימים האחרונים נשמרים ב־{dir}.
 backup_auto_none	גיבוי אוטומטי כל יום — הראשון רץ בעוד רגע.
 backup_copy_to	עותקים הולכים גם אל {dir}.
+backup_store_note	זו אפליקציית Microsoft Store: הסרת ההתקנה שלה מוחקת את החנות הזו ואת הגיבויים שלה מהמחשב הזה. כדי לשמור עותק במקום אחר, השתמשו ב"העתק גיבויים גם לתיקייה…"
 backup_copy_btn	העתק גיבויים גם לתיקייה…
 autostart_off	התחל עם המחשב הזה
 autostart_on	מתחיל עם המחשב הזה ✓ — הקישו כדי לעצור
 autostart_done_on	המחשב הזה פותח עכשיו את היישום כשהוא עולה — שרת החנות חוזר אחרי הפסקת חשמל.
 autostart_done_off	המחשב הזה כבר לא פותח את היישום כשהוא עולה.
+autostart_off_in_windows	Windows כיבתה את זה. הפעילו את Khaynjo באפליקציות ההפעלה.
 device_forgotten	החנות שכחה את המכשיר הזה — זווגו שוב עם הקוד הנוכחי של החנות. הזמנות שממתינות בו נשמרות.
 lan_offline	שרת החנות לא נגיש
 forget_device	שכח
@@ -791,12 +806,19 @@ cloud_sending_code	שולח קוד…
 cloud_code_sent	הקוד נשלח אל {phone}. הזינו אותו למטה.
 cloud_continue_with	המשך עם {provider}
 cloud_finish_in_browser	השלימו את ההתחברות עם {provider} בדפדפן…
+cloud_browser_wait_left	ההמתנה תיפסק בעוד {time}.
+cloud_open_page_again	לפתוח את הדף שוב
 cloud_shop	חנות הענן
+cloud_shop_on_web	קנו או חדשו את Khaynjo Cloud באתר khaynjo.com
 cloud_sign_out	יציאה
 cloud_signed_out	התנתקת. החנות הזו כבר לא מסתנכרנת מהמכשיר הזה; העותק שלה בענן נשמר.
 cloud_sign_out_shop_device	נתקו את החנות במכשיר החנות
 cloud_sign_out_owner_only	רק הבעלים יכול לנתק את החנות הזו מענן Khaynjo
 cloud_sign_out_nothing	החנות הזו לא מחוברת לענן Khaynjo
+cloud_delete_or_restore	מחיקה או שחזור של החשבון
+cloud_delete_or_restore_help	פותח את khaynjo.com/account/delete, שם אפשר למחוק את חשבון Khaynjo שלכם ואת נתוני הענן שלו, או לקבל בחזרה חשבון שמחקתם. החנות במכשיר הזה נשארת.
+cloud_delete_opening	פותח את דף החשבון בדפדפן…
+cloud_restore_deleted_first	החנות הזו הייתה בחשבון Khaynjo עם האימייל שלכם שמחקתם, ונתוני הענן שלה שמורים. דבר לא שונה כאן. כדי להשתמש בה עם {user}, לחצו על {button}, התחברו שם עם {user} ובחרו שחזר את החנות שלי. אחר כך התחברו כאן שוב.
 unmark	בטל סימון
 update_my_password	עדכן את הסיסמה שלי
 update_my_pin	עדכן את הכניסה שלי
@@ -1066,6 +1088,12 @@ servers_found_pick	הקישו על החנות שאליה אתם רוצים לה�
 server_host_selected	משתמשים ב־{host} — הזינו את קוד הזיווג, ואז זווג עכשיו.
 print_bill	הדפס חשבון
 table_actions	פעולות שולחן
+order_actions	פעולות הזמנה
+fire_nothing_held	אין מנות בהחזקה — הקישו קודם על «החזק» במנה, ואז «שלח מנה» ישלח אותה
+hold_already_sent	המנה הזו כבר במטבח — בטלו אותה במקום זאת
+split_keep_one	השאירו לפחות מנה אחת בחשבון הזה
+split_counter_done	נוצר חשבון נפרד — הוא ב«טיוטות»; הקישו עליו שם כדי לגבות את התשלום שלו
+split_evenly_counter_done	פוצל ל־{n} חשבונות — השאר ב«טיוטות»
 move_merge_table	העבר / מזג שולחן
 move_help	העבירו את ההזמנה של השולחן הזה לשולחן פנוי, או מזגו אותה לשולחן פעיל.
 move_target_ph	שם שולחן (למשל D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	לחנות הזו אין תוכנית ענן, ולכן
 msg_cloud_restore_ended	תוכנית הענן של החנות הזו הסתיימה, ולכן אי אפשר עוד להוריד את הנתונים שלה. חדשו אותה בחנות הענן ונסו שוב.
 msg_cloud_restore_support_only	התוכנית של החנות הזו היא לתמיכה בלבד, ולכן הענן לא שומר אף נתון שלה.
 msg_cloud_restore_failed	ההורדה נעצרה לפני שהסתיימה ({why}). שום דבר לא נשמר במכשיר הזה והנתונים של החנות בטוחים בענן. נסו שוב.
-msg_cloud_restore_done	החנות חזרה מענן Khaynjo: הורדו {n} שינויים. הגדירו קוד PIN של בעלים כדי לפתוח אותה.
+msg_cloud_restore_done	החנות חזרה מענן Khaynjo: הורדו {n} שינויים. הזינו את קוד ה-PIN של הבעלים, או בחרו חדש, כדי לפתוח אותה.
 msg_cloud_restore_other_device	החנות הזו עדיין פתוחה במכשיר אחר. עד שהמכשיר ההוא יפסיק, המכשיר הזה רק מקבל את השינויים שלו.
 msg_cloud_restore_downloading	מוריד את החנות מענן Khaynjo…
 msg_cloud_restore_has_books	לחנות הזו כבר יש כאן ספרים משלה, ולכן אי אפשר לשחזר לתוכה חנות אחרת.
@@ -2515,3 +2543,99 @@ settings_grp_devices	מכשירים ונתונים
 settings_grp_cloud	הודעות וענן
 settings_side_menu	סרגל צד: אילו מסכים מוצגים ובאיזה סדר
 settings_side_menu_title	סרגל צד
+act_setup_loaded	קובץ הקמה נטען
+act_setup_undone	ייבוא ההקמה בוטל
+setup_files_title	קובץ הקמת החנות
+setup_files_help	העבירו את הקמת החנות בין מכשירים בלי להתחבר אליה: תפריט, מחירים, תמונות, שולחנות, צוות (אף פעם לא קודי ה-PIN שלהם) והגדרות. אף פעם לא חשבונות או תשלומים.
+setup_save_btn	שמירת הקמת החנות כקובץ…
+setup_help_btn	שליחת עותק לעזרה בהקמה…
+setup_load_btn	טעינת קובץ הקמה…
+setup_undo_btn	ביטול ייבוא ההקמה האחרון
+setup_changes_btn	שמירת השינויים שלי כקובץ…
+setup_open_copy	פתיחת עותק הקמה…
+setup_copy_banner	זהו עותק הקמה של {shop}. הוא לא מפיק חשבונות ואף פעם לא עולה לענן. בצעו את השינויים, שמרו אותם כקובץ ושלחו אותו לחנות.
+setup_review_title	בדקו מה הקובץ משנה
+setup_review_from	מאת {who}, נוצר {when}. מסומנים ✓: {n} מתוך {m} שינויים.
+setup_review_before	הקובץ הזה כבר נטען כאן בעבר.
+setup_review_open_orders	יש הזמנות פתוחות: שיעורי המס ישתנו רק אחרי שייסגרו.
+setup_review_tap	שורות עם ✓ יוחלו: הקישו על שורה כדי להוסיף או להסיר את ה-✓ שלה. שורה עם ? שואלת למה הכוונה: הקישו עליה כדי לבחור.
+setup_yes_off	הקישו כאן כדי לאשר את השינויים המסומנים ⚠ (כסף, מסים, הרשאות)
+setup_yes_on	✓ אישרתם את השינויים המסומנים ⚠ (כסף, מסים, הרשאות)
+setup_apply	החלת השינויים המסומנים ({n})
+setup_line_add	הוספה
+setup_line_remove	הסרה
+setup_line_new	הוספה כחדש
+setup_line_same	זהה ל-“{name}”
+setup_line_conflict	שונה גם כאן: שלכם נשאר אלא אם תסמנו ✓
+setup_val_changed	שונה
+setup_val_photo	תמונה חדשה
+setup_val_empty	ריק
+setup_val_on	פעיל
+setup_val_off	כבוי
+setup_applied	ההקמה נטענה ({n} שינויים). כדי לבטל: הגדרות → גיבוי → ביטול ייבוא ההקמה האחרון.
+setup_saved	קובץ ההקמה נשמר.
+setup_save_failed	לא ניתן היה לשמור את קובץ ההקמה.
+setup_nothing	שום דבר בקובץ הזה לא משנה את החנות הזו.
+setup_undone	ייבוא ההקמה בוטל: {n} הוחזרו, {k} נשארו כי השתנו מאז.
+setup_first_summary	לטעון את ההקמה של “{shop}” שהכין {who}? היא מבצעת {n} שינויים בחנות החדשה: {what}. הצוות יקבל ממך את קודי ה-PIN מאוחר יותר.
+setup_load_it	טעינה
+setup_copy_opened	עותק ההקמה של {shop} נפתח. בחרו לו PIN, בצעו את השינויים ושמרו אותם כקובץ בהגדרות → גיבוי.
+setup_copy_name	{shop} (עותק הקמה)
+setup_kind_unit	יחידה
+setup_kind_conversion	המרת יחידות
+setup_kind_tax_rate	שיעור מס
+setup_kind_station	עמדת מטבח
+setup_kind_category	קטגוריה
+setup_kind_area	אזור
+setup_kind_table	שולחן
+setup_kind_offer	מבצע
+setup_kind_dish	מנה
+setup_kind_staff	איש צוות
+setup_kind_customer	לקוח
+setup_kind_setting	הגדרת חנות
+setup_field_name	שם
+setup_field_price	מחיר
+setup_field_photo	תמונה
+setup_field_category	קטגוריה
+setup_field_station	עמדת מטבח
+setup_field_tax	מס
+setup_field_aliases	שמות נוספים
+setup_field_available	זמין
+setup_field_role	תפקיד
+setup_field_rights	הרשאות
+setup_field_phone	טלפון
+setup_field_note	הערה
+setup_field_active	פעיל או כבוי
+setup_field_recipe	מתכון
+setup_field_stock	מעקב מלאי
+setup_field_order	סדר
+setup_field_area	אזור
+setup_field_rate	שיעור
+setup_field_details	פרטים
+setup_set_bill	פורמט החשבון
+setup_set_kot	כרטיסי מטבח
+setup_set_tax	מס
+setup_set_pay	תשלומים
+setup_set_shop	שם החנות והלוגו
+setup_set_screens	מסכים וסרגל צד
+setup_set_other	הגדרות אחרות
+pin_hint_old_or_new	קוד ה-PIN של הבעלים חזר מהענן: הזינו אותו, או בחרו חדש
+msg_setup_photo_damaged	תמונה בקובץ ההקמה פגומה. בקשו את הקובץ שוב.
+msg_setup_copy_no_tills	לעותק הקמה לא יכולות להיות קופות נוספות.
+msg_setup_copy_no_cloud	עותק הקמה נשאר במכשיר הזה ואף פעם לא עולה לענן.
+msg_setup_open_orders	סיימו קודם את ההזמנות הפתוחות: שיעורי המס לא יכולים להשתנות כשיש הזמנות פתוחות.
+msg_xtill_load_setup_file	טעינת קובץ הקמה
+msg_setup_not_copy	רק עותק הקמה יכול לשמור את השינויים שלו כקובץ.
+msg_xtill_save_setup_file	שמירת קובץ הקמה
+msg_setup_needs_yes	חלק מהשינויים צריכים קודם את האישור הנפרד שלכם.
+msg_setup_wrong_shop	השינויים האלה נעשו עבור חנות אחרת.
+msg_setup_is_copy	הקובץ הזה הוא עותק של חנות לעזרה בהקמה. פתחו אותו כעותק הקמה במכשיר של מי שעוזר.
+msg_setup_undone_already	הייבוא הזה כבר בוטל.
+msg_setup_copy_no_bills	זהו עותק הקמה: הוא לא יכול להפיק חשבונות. שמרו את השינויים כקובץ ושלחו אותו לחנות.
+msg_setup_not_setup	זה לא קובץ הקמה של Khaynjo.
+msg_setup_unknown_kind	קובץ ההקמה הזה מכיל משהו ש-Khaynjo הזה לא מכיר. עדכנו קודם את האפליקציה.
+msg_setup_damaged	קובץ ההקמה הזה פגום או חלקי. בקשו אותו שוב.
+msg_setup_newer	קובץ ההקמה הזה נוצר בגרסה חדשה יותר של Khaynjo. עדכנו קודם את האפליקציה.
+msg_setup_not_fresh	בחנות הזו כבר יש חשבונות, לכן אי אפשר לטעון אותה כחנות חדשה.
+msg_xtill_undo_setup_import	ביטול ייבוא הקמה
+msg_setup_nothing_to_apply	אין מה להחיל

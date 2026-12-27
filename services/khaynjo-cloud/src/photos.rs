@@ -168,6 +168,98 @@ impl PhotoStore {
     }
 }
 
+impl PhotoStore {
+    /// Delete every file kept under `prefix`, also any a failed upload left
+    /// without its row. Returns how many were deleted.
+    async fn delete_prefix(&self, prefix: &str) -> Result<u64, String> {
+        match self {
+            PhotoStore::Off => Ok(0),
+            PhotoStore::Dir(root) => {
+                let dir = root.join(prefix);
+                let mut n = 0u64;
+                let mut stack = vec![dir.clone()];
+                while let Some(d) = stack.pop() {
+                    let mut entries = match tokio::fs::read_dir(&d).await {
+                        Ok(e) => e,
+                        Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
+                        Err(e) => return Err(e.to_string()),
+                    };
+                    while let Some(entry) = entries.next_entry().await.map_err(|e| e.to_string())? {
+                        let path = entry.path();
+                        if entry.file_type().await.map_err(|e| e.to_string())?.is_dir() {
+                            stack.push(path);
+                        } else {
+                            tokio::fs::remove_file(&path).await.map_err(|e| e.to_string())?;
+                            n += 1;
+                        }
+                    }
+                }
+                match tokio::fs::remove_dir_all(&dir).await {
+                    Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(e.to_string()),
+                    _ => Ok(n),
+                }
+            }
+            PhotoStore::S3 { client, bucket } => {
+                let mut n = 0u64;
+                loop {
+                    // Listed again after each page is deleted: what is left
+                    // is always the next page.
+                    let page = client
+                        .list_objects_v2()
+                        .bucket(bucket)
+                        .prefix(prefix)
+                        .send()
+                        .await
+                        .map_err(|e| format!("{e:?}"))?;
+                    let keys: Vec<String> = page.contents().iter().filter_map(|o| o.key().map(str::to_string)).collect();
+                    if keys.is_empty() {
+                        return Ok(n);
+                    }
+                    for key in keys {
+                        client
+                            .delete_object()
+                            .bucket(bucket)
+                            .key(&key)
+                            .send()
+                            .await
+                            .map_err(|e| format!("{e:?}"))?;
+                        n += 1;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// Every photo file and row of a shop, for an account deleted for good:
+/// the files under the shop's folder first (also any a failed upload left
+/// without a row), then the rows. A failure leaves the rows, so the next
+/// run tries again.
+///
+/// Listing the folder needs `s3:ListBucket`, which the live task role was
+/// not given (it has get/put/delete on `shops/*`). Without it, each file a
+/// row names is deleted instead, and a failure still leaves the rows.
+pub async fn purge_shop_photos(state: &AppState, books_id: Uuid) -> Result<u64, String> {
+    let n = match state.photos.delete_prefix(&format!("shops/{books_id}/")).await {
+        Ok(n) => n,
+        Err(e) => {
+            tracing::info!(%books_id, error = %e, "photo folder not listed; deleting the files the rows name");
+            let names: Vec<(String, String)> =
+                sqlx::query_as("SELECT kind, name FROM shop_photos WHERE books_id = $1")
+                    .bind(books_id)
+                    .fetch_all(&state.pool)
+                    .await
+                    .map_err(|e| e.to_string())?;
+            for (kind, name) in &names {
+                state.photos.delete(&object_key(books_id, kind, name)).await?;
+            }
+            names.len() as u64
+        }
+    };
+    delete_rows(&state.pool, books_id, None).await.map_err(|e| e.to_string())?;
+    Ok(n)
+}
+
 fn object_key(books_id: Uuid, kind: &str, name: &str) -> String {
     format!("shops/{books_id}/{kind}/{name}")
 }

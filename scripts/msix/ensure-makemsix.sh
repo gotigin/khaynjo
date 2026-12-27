@@ -13,6 +13,11 @@ if [[ -x "$BIN" && -f "$LIB" ]]; then
   exit 0
 fi
 
+# Callers read the tool's path from stdout ($(ensure-makemsix.sh)): the first
+# run's clone and build logs go to stderr, or the caller got the whole log as
+# the path ("File name too long") and packing failed on a fresh machine.
+exec 3>&1 1>&2
+
 SDK="$ROOT/vendor/msix-packaging"
 if [[ ! -d "$SDK/.git" ]]; then
   echo "==> Cloning microsoft/msix-packaging (pack support)"
@@ -56,4 +61,4 @@ cp -f "$BUILT_BIN" "$BIN"
 cp -f "$BUILT_LIB" "$LIB"
 chmod +x "$BIN"
 echo "Installed $BIN"
-echo "$BIN"
+echo "$BIN" >&3

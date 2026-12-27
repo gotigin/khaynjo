@@ -191,6 +191,18 @@ settings_sec_bill	Rechnungs- und KOT-Format
 settings_sec_selling	Schemata & Verkäufe
 bill_kot_tab_bill	Rechnung
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	Wird per WhatsApp als PDF auf A4-Seiten gesendet; eine lange Rechnung geht auf weiteren Seiten weiter. Bis Sie sie hier ändern, bleibt sie gleich wie die Rechnung.
+wa_format_reset_done	Die WhatsApp-Rechnung ist wieder gleich wie die Rechnung
+bill_kot_tab_sms	SMS
+sms_bill_default	Danke für Ihren Besuch bei {shop}. Rechnung {bill_no}, gesamt {total}, {date}.
+sms_format_note	Wird als SMS vom SMS-Telefon des Geschäfts an die Nummer des Kunden gesendet. Schreiben Sie Ihren eigenen Text oder behalten Sie diesen; tippen Sie auf ein Feld, um es einzufügen.
+sms_format_ph	Ihr Rechnungs-SMS-Text
+sms_count_line	Jede Rechnung braucht {n} SMS: {used} Zeichen, eine SMS fasst {per}.
+sms_no_gateway	Noch kein SMS-Telefon gekoppelt. Koppeln Sie es unter Einstellungen → SMS; dann kann die Kasse SMS ankreuzen.
+sms_format_reset_done	Die Rechnungs-SMS nutzt wieder den vorgefertigten Text
+sms_send_bill	SMS senden
+sms_bill_waits	die Rechnungs-SMS wartet: das SMS-Telefon antwortet nicht
 settings_sec_alerts	Hinweise
 alerts_help	Wie lange Statusmeldungen für Sie sichtbar bleiben (diese Anmeldung).
 snack_secs_ph	Sekunden (3–60, Standard 10)
@@ -336,6 +348,7 @@ device_use_q	Wie wird dieses Gerät verwendet?
 choose_server	Server wählen
 choose_server_hint	Dieses Gerät hat bereits Server. Öffnen Sie einen oder erstellen Sie einen neuen Server für ein anderes Geschäft.
 create_new_server	Neuen Server erstellen
+shop_open_elsewhere	Dieser Laden ist auf diesem Computer bereits in einem anderen Khaynjo-Fenster geöffnet. Verwende dieses Fenster oder schließe es und versuche es erneut.
 open_server	Öffnen
 new_server_name_ph	Name des neuen Servers (optional)
 server_remove_pin_ph	Inhaber-PIN zum Entfernen
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Art der neuen Partei (Lieferant)
 next_order	Nächste Bestellung (Schalter leeren)
 nav_drafts	Entwürfe
 park_draft	Entwurf parken
-drafts_help	Thekenbestellungen, die Sie mittendrin geparkt haben – sie kommen erst mit «Zahlung annehmen» in die Bücher. Tippen Sie auf eine Karte, um sie in «Bestellung» fortzusetzen; «Entwurf verwerfen» löscht den Entwurf. «Tagesabschluss» löscht sie nicht.
+drafts_help	Thekenbestellungen, die Sie mittendrin geparkt haben – sie kommen erst mit «Zahlung annehmen» in die Bücher. In «Bestellung» («Theke», «Mitnehmen» oder «Lieferung») legt «Entwurf parken» den offenen Warenkorb hier ab, ebenso «Rechnung teilen». Tippen Sie auf eine Karte, um sie in «Bestellung» fortzusetzen; «Entwurf verwerfen» löscht den Entwurf. «Tagesabschluss» löscht sie nicht.
 drafts_park_nothing	Nichts zu parken – legen Sie Artikel in den Warenkorb
 drafts_park_counter_only	«Entwurf parken» gilt nur für Thekenbestellungen – verlassen Sie die Tischbestellung oder nutzen Sie «Saal»
 drafts_parked	In «Entwürfe» geparkt – die Theke ist frei
@@ -520,7 +533,7 @@ drafts_discard	Entwurf verwerfen
 drafts_discarded	Entwurf verworfen
 drafts_gone	Dieser Entwurf ist nicht mehr in der Liste
 drafts_closed	Dieser Entwurf wurde bereits bezahlt oder verworfen
-drafts_empty	Noch keine Entwürfe. Fügen Sie in «Theke» Gerichte hinzu und tippen Sie auf «Entwurf parken».
+drafts_empty	Noch keine Entwürfe.
 drafts_card_kind	Entwurf
 drafts_card_no_lines	Keine Positionen
 drafts_card_lines	Positionen
@@ -599,11 +612,13 @@ floor_zoom_auto	Auto
 backup_auto	Täglich automatisch gesichert · zuletzt {when} · die letzten 14 Tage liegen in {dir}.
 backup_auto_none	Täglich automatisch gesichert – die erste Sicherung läuft gleich.
 backup_copy_to	Kopien gehen auch nach {dir}.
+backup_store_note	Dies ist die Microsoft Store-App: Beim Deinstallieren werden dieses Geschäft und seine Sicherungen von diesem Computer gelöscht. Um eine Kopie woanders aufzubewahren, nutzen Sie „Sicherungen auch in einen Ordner kopieren…“.
 backup_copy_btn	Sicherungen auch in einen Ordner kopieren…
 autostart_off	Mit diesem Computer starten
 autostart_on	Startet mit diesem Computer ✓ – zum Beenden tippen
 autostart_done_on	Die App öffnet sich jetzt beim Start dieses Computers – der Server ist nach einem Stromausfall wieder da.
 autostart_done_off	Der Computer öffnet die App beim Start nicht mehr.
+autostart_off_in_windows	Windows hat das ausgeschaltet. Schalten Sie Khaynjo unter Autostart-Apps ein.
 device_forgotten	Der Laden hat dieses Gerät vergessen – mit dem aktuellen Code neu koppeln. Wartende Bestellungen bleiben erhalten.
 lan_offline	Offline
 forget_device	Vergessen
@@ -791,12 +806,19 @@ cloud_sending_code	Code wird gesendet…
 cloud_code_sent	Code an {phone} gesendet. Unten eingeben.
 cloud_continue_with	Weiter mit {provider}
 cloud_finish_in_browser	Anmeldung mit {provider} im Browser abschließen…
+cloud_browser_wait_left	Warten endet in {time}.
+cloud_open_page_again	Seite erneut öffnen
 cloud_shop	Cloud-Shop
+cloud_shop_on_web	Khaynjo Cloud auf khaynjo.com kaufen oder verlängern
 cloud_sign_out	Abmelden
 cloud_signed_out	Abgemeldet. Dieser Laden wird von diesem Gerät nicht mehr synchronisiert; seine Kopie in der Cloud bleibt erhalten.
 cloud_sign_out_shop_device	Melden Sie den Laden am Gerät des Ladens ab
 cloud_sign_out_owner_only	Nur der Inhaber kann diesen Laden von der Khaynjo-Cloud abmelden
 cloud_sign_out_nothing	Dieser Laden ist nicht bei der Khaynjo-Cloud angemeldet
+cloud_delete_or_restore	Konto löschen oder wiederherstellen
+cloud_delete_or_restore_help	Öffnet khaynjo.com/account/delete, wo Sie Ihr Khaynjo-Konto und seine Cloud-Daten löschen oder ein gelöschtes Konto zurückholen können. Der Laden auf diesem Gerät bleibt.
+cloud_delete_opening	Kontoseite wird im Browser geöffnet…
+cloud_restore_deleted_first	Dieser Laden war auf einem Khaynjo-Konto mit Ihrer E-Mail, das Sie gelöscht haben, und seine Cloud-Daten werden aufbewahrt. Hier wurde nichts geändert. Um ihn mit {user} zu nutzen, tippen Sie auf {button}, melden Sie sich dort mit {user} an und wählen Sie „Meinen Laden wiederherstellen“. Melden Sie sich dann hier erneut an.
 unmark	Markierung aufheben
 update_my_password	Mein Passwort ändern
 update_my_pin	Meine PIN ändern
@@ -1066,6 +1088,12 @@ servers_found_pick	Tippen Sie auf das Geschäft, mit dem Sie verbinden wollen.
 server_host_selected	Verwende {host} — Pairing-Code eingeben, dann Jetzt koppeln.
 print_bill	Rechnung drucken
 table_actions	Tischaktionen
+order_actions	Bestellaktionen
+fire_nothing_held	Nichts wird gehalten – tippen Sie zuerst bei einem Gericht auf «Halten», dann sendet «Gang feuern» es
+hold_already_sent	Dieses Gericht ist schon in der Küche – stornieren Sie es stattdessen
+split_keep_one	Lassen Sie mindestens ein Gericht auf dieser Rechnung
+split_counter_done	Eigene Rechnung erstellt – sie liegt in «Entwürfe»; tippen Sie dort darauf, um die Zahlung anzunehmen
+split_evenly_counter_done	In {n} Rechnungen geteilt – die anderen liegen in «Entwürfe»
 move_merge_table	Tisch verschieben / zusammenlegen
 move_help	Bestellung dieses Tisches an einen freien Tisch verschieben oder mit einem laufenden zusammenlegen.
 move_target_ph	Tischname (z. B. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Dieser Shop hat keinen Cloud-Tarif, daher hat die Clou
 msg_cloud_restore_ended	Der Cloud-Tarif dieses Shops ist beendet, daher können seine Daten nicht mehr heruntergeladen werden. Verlängern Sie ihn im Cloud-Shop und versuchen Sie es erneut.
 msg_cloud_restore_support_only	Der Tarif dieses Shops umfasst nur Support, daher hat die Cloud keine Daten von ihm.
 msg_cloud_restore_failed	Der Download wurde vor dem Ende unterbrochen ({why}). Auf diesem Gerät wurde nichts behalten, und die Daten des Shops sind in der Cloud sicher. Versuchen Sie es erneut.
-msg_cloud_restore_done	Der Shop ist aus Khaynjo Cloud zurück: {n} Änderung(en) heruntergeladen. Legen Sie eine Inhaber-PIN fest, um ihn zu öffnen.
+msg_cloud_restore_done	Das Geschäft ist aus der Khaynjo Cloud zurück: {n} Änderung(en) heruntergeladen. Geben Sie Ihre Inhaber-PIN ein oder wählen Sie eine neue, um es zu öffnen.
 msg_cloud_restore_other_device	Dieser Shop ist noch auf einem anderen Gerät geöffnet. Bis jenes Gerät aufhört, empfängt dieses nur dessen Änderungen.
 msg_cloud_restore_downloading	Shop wird aus Khaynjo Cloud heruntergeladen…
 msg_cloud_restore_has_books	Dieser Shop hat hier bereits eigene Bücher, daher kann kein anderer Shop hinein wiederhergestellt werden.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Geräte & Daten
 settings_grp_cloud	Nachrichten & Cloud
 settings_side_menu	Seitenleiste: welche Bildschirme angezeigt werden und ihre Reihenfolge
 settings_side_menu_title	Seitenleiste
+act_setup_loaded	Einrichtungsdatei geladen
+act_setup_undone	Einrichtungsimport rückgängig gemacht
+setup_files_title	Einrichtungsdatei des Geschäfts
+setup_files_help	Die Einrichtung eines Geschäfts zwischen Geräten übertragen, ohne sich dort anzumelden: Speisekarte, Preise, Fotos, Tische, Personal (nie deren PINs) und Einstellungen. Nie Rechnungen oder Zahlungen.
+setup_save_btn	Einrichtung als Datei speichern…
+setup_help_btn	Kopie für Einrichtungshilfe senden…
+setup_load_btn	Einrichtungsdatei laden…
+setup_undo_btn	Letzten Einrichtungsimport rückgängig machen
+setup_changes_btn	Meine Änderungen als Datei speichern…
+setup_open_copy	Einrichtungskopie öffnen…
+setup_copy_banner	Dies ist eine Einrichtungskopie von {shop}. Sie erstellt keine Rechnungen und geht nie in die Cloud. Nehmen Sie die Änderungen vor, speichern Sie sie als Datei und senden Sie diese an das Geschäft.
+setup_review_title	Prüfen, was die Datei ändert
+setup_review_from	Von {who}, erstellt am {when}. Mit ✓ markiert: {n} von {m} Änderungen.
+setup_review_before	Diese Datei wurde hier schon einmal geladen.
+setup_review_open_orders	Einige Bestellungen sind offen: Steuersätze ändern sich erst, wenn sie abgeschlossen sind.
+setup_review_tap	Zeilen mit ✓ werden übernommen: Tippen Sie auf eine Zeile, um ihr ✓ zu setzen oder zu entfernen. Eine Zeile mit ? fragt, was gemeint ist: Tippen Sie zum Auswählen darauf.
+setup_yes_off	Hier tippen, um den mit ⚠ markierten Änderungen zuzustimmen (Geld, Steuern, Rechte)
+setup_yes_on	✓ Sie stimmen den mit ⚠ markierten Änderungen zu (Geld, Steuern, Rechte)
+setup_apply	Markierte Änderungen übernehmen ({n})
+setup_line_add	hinzufügen
+setup_line_remove	entfernen
+setup_line_new	als neu hinzufügen
+setup_line_same	dasselbe wie „{name}“
+setup_line_conflict	hier auch geändert: Ihr Wert bleibt, außer Sie markieren ihn mit ✓
+setup_val_changed	geändert
+setup_val_photo	neues Foto
+setup_val_empty	leer
+setup_val_on	an
+setup_val_off	aus
+setup_applied	Einrichtung geladen ({n} Änderungen). Rückgängig machen: Einstellungen → Sicherung → Letzten Einrichtungsimport rückgängig machen.
+setup_saved	Einrichtungsdatei gespeichert.
+setup_save_failed	Die Einrichtungsdatei konnte nicht gespeichert werden.
+setup_nothing	Nichts in dieser Datei ändert dieses Geschäft.
+setup_undone	Einrichtungsimport rückgängig gemacht: {n} zurückgesetzt, {k} behalten, weil sie seitdem geändert wurden.
+setup_first_summary	Die Einrichtung von „{shop}“ laden, vorbereitet von {who}? Sie nimmt {n} Änderungen in diesem neuen Geschäft vor: {what}. Das Personal bekommt seine PINs später von Ihnen.
+setup_load_it	Laden
+setup_copy_opened	Einrichtungskopie von {shop} geöffnet. Wählen Sie dafür eine PIN, nehmen Sie die Änderungen vor und speichern Sie sie dann unter Einstellungen → Sicherung als Datei.
+setup_copy_name	{shop} (Einrichtungskopie)
+setup_kind_unit	Einheit
+setup_kind_conversion	Einheitenumrechnung
+setup_kind_tax_rate	Steuersatz
+setup_kind_station	Küchenstation
+setup_kind_category	Kategorie
+setup_kind_area	Bereich
+setup_kind_table	Tisch
+setup_kind_offer	Angebot
+setup_kind_dish	Gericht
+setup_kind_staff	Personal
+setup_kind_customer	Kunde
+setup_kind_setting	Geschäftseinstellung
+setup_field_name	Name
+setup_field_price	Preis
+setup_field_photo	Foto
+setup_field_category	Kategorie
+setup_field_station	Küchenstation
+setup_field_tax	Steuer
+setup_field_aliases	andere Namen
+setup_field_available	verfügbar
+setup_field_role	Rolle
+setup_field_rights	Rechte
+setup_field_phone	Telefon
+setup_field_note	Notiz
+setup_field_active	an oder aus
+setup_field_recipe	Rezept
+setup_field_stock	Bestandsführung
+setup_field_order	Reihenfolge
+setup_field_area	Bereich
+setup_field_rate	Satz
+setup_field_details	Details
+setup_set_bill	Rechnungsformat
+setup_set_kot	Küchenbons
+setup_set_tax	Steuer
+setup_set_pay	Zahlungen
+setup_set_shop	Name und Logo des Geschäfts
+setup_set_screens	Bildschirme und Seitenleiste
+setup_set_other	weitere Einstellungen
+pin_hint_old_or_new	Ihre Inhaber-PIN kam aus der Cloud zurück: Geben Sie sie ein oder wählen Sie eine neue
+msg_setup_photo_damaged	Ein Foto in der Einrichtungsdatei ist beschädigt. Fordern Sie die Datei erneut an.
+msg_setup_copy_no_tills	Eine Einrichtungskopie kann keine zusätzlichen Kassen haben.
+msg_setup_copy_no_cloud	Eine Einrichtungskopie bleibt auf diesem Gerät und geht nie in die Cloud.
+msg_setup_open_orders	Schließen Sie zuerst die offenen Bestellungen ab: Steuersätze können sich nicht ändern, solange Bestellungen offen sind.
+msg_xtill_load_setup_file	Einrichtungsdatei laden
+msg_setup_not_copy	Nur eine Einrichtungskopie kann ihre Änderungen als Datei speichern.
+msg_xtill_save_setup_file	Einrichtungsdatei speichern
+msg_setup_needs_yes	Einige Änderungen brauchen zuerst Ihre gesonderte Zustimmung.
+msg_setup_wrong_shop	Diese Änderungen wurden für ein anderes Geschäft gemacht.
+msg_setup_is_copy	Diese Datei ist die Kopie eines Geschäfts für Einrichtungshilfe. Öffnen Sie sie als Einrichtungskopie auf dem Gerät eines Helfers.
+msg_setup_undone_already	Dieser Import wurde bereits rückgängig gemacht.
+msg_setup_copy_no_bills	Dies ist eine Einrichtungskopie: Sie kann keine Rechnungen erstellen. Speichern Sie Ihre Änderungen als Datei und senden Sie sie an das Geschäft.
+msg_setup_not_setup	Dies ist keine Khaynjo-Einrichtungsdatei.
+msg_setup_unknown_kind	Diese Einrichtungsdatei enthält etwas, das dieses Khaynjo nicht kennt. Aktualisieren Sie zuerst die App.
+msg_setup_damaged	Diese Einrichtungsdatei ist beschädigt oder unvollständig. Fordern Sie sie erneut an.
+msg_setup_newer	Diese Einrichtungsdatei wurde mit einem neueren Khaynjo erstellt. Aktualisieren Sie zuerst die App.
+msg_setup_not_fresh	Dieses Geschäft hat bereits Rechnungen und kann daher nicht als neues Geschäft laden.
+msg_xtill_undo_setup_import	Einrichtungsimport rückgängig machen
+msg_setup_nothing_to_apply	Nichts zu übernehmen

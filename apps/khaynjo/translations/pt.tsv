@@ -191,6 +191,18 @@ settings_sec_bill	Formato de conta e KOT
 settings_sec_selling	Promoções e vendas
 bill_kot_tab_bill	Conta
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	Enviada pelo WhatsApp como PDF em páginas A4; uma conta longa continua em mais páginas. Até você a alterar aqui, fica igual à conta.
+wa_format_reset_done	A conta do WhatsApp voltou a ser igual à conta
+bill_kot_tab_sms	SMS
+sms_bill_default	Obrigado pela visita ao {shop}. Conta {bill_no}, total {total}, {date}.
+sms_format_note	Enviada como mensagem de texto do telefone SMS da loja para o número do cliente. Escreva seu próprio texto ou mantenha este; toque num campo para adicioná-lo.
+sms_format_ph	Seu texto do SMS da conta
+sms_count_line	Cada conta usa {n} SMS: {used} caracteres, um SMS comporta {per}.
+sms_no_gateway	Nenhum telefone SMS pareado ainda. Pareie em Configurações → SMS; depois o caixa pode marcar SMS.
+sms_format_reset_done	O SMS da conta voltou a usar o texto pronto
+sms_send_bill	Enviar SMS
+sms_bill_waits	o SMS da conta está aguardando: o telefone SMS não responde
 settings_sec_alerts	Avisos
 alerts_help	Quanto tempo as mensagens de status ficam na tela para você (este login).
 snack_secs_ph	Segundos (3–60, padrão 10)
@@ -336,6 +348,7 @@ device_use_q	Como este dispositivo será usado?
 choose_server	Escolher um servidor
 choose_server_hint	Abra um servidor existente ou crie um para outro negócio.
 create_new_server	Criar novo servidor
+shop_open_elsewhere	Esta loja já está aberta em outra janela do Khaynjo neste computador. Use essa janela ou feche-a e tente novamente.
 open_server	Abrir
 new_server_name_ph	Nome do novo servidor (opcional)
 server_remove_pin_ph	PIN do dono para remover
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Tipo da nova parte (fornecedor)
 next_order	Próximo pedido (limpar balcão)
 nav_drafts	Rascunhos
 park_draft	Pôr em espera
-drafts_help	Pedidos de balcão que você deixou em espera pela metade: só entram nos livros com «Receber pagamento». Toque em um cartão para retomá-lo em «Pedido»; «Descartar rascunho» exclui o rascunho. «Fechamento do dia» não os apaga.
+drafts_help	Pedidos de balcão que você deixou em espera pela metade: só entram nos livros com «Receber pagamento». Em «Pedidos» («Balcão», «Para levar» ou «Entrega»), «Pôr em espera» coloca o pedido aberto aqui, assim como «Dividir conta». Toque em um cartão para retomá-lo em «Pedidos»; «Descartar rascunho» exclui o rascunho. «Fechamento do dia» não os apaga.
 drafts_park_nothing	Nada para pôr em espera: adicione itens ao carrinho
 drafts_park_counter_only	«Pôr em espera» é só para pedidos de balcão: saia do pedido de mesa ou use «Salão»
 drafts_parked	Em espera em «Rascunhos»: o balcão está livre
@@ -520,7 +533,7 @@ drafts_discard	Descartar rascunho
 drafts_discarded	Rascunho descartado
 drafts_gone	Esse rascunho não está mais na lista
 drafts_closed	Esse rascunho já foi pago ou descartado
-drafts_empty	Ainda sem rascunhos. Em «Balcão», adicione pratos e toque em «Pôr em espera».
+drafts_empty	Ainda sem rascunhos.
 drafts_card_kind	Rascunho
 drafts_card_no_lines	Sem itens
 drafts_card_lines	itens
@@ -599,11 +612,13 @@ floor_zoom_auto	Auto
 backup_auto	Cópia automática todos os dias · última {when} · os últimos 14 dias ficam em {dir}.
 backup_auto_none	Cópia automática todos os dias — a primeira será feita em instantes.
 backup_copy_to	As cópias também vão para {dir}.
+backup_store_note	Este é o app da Microsoft Store: desinstalá-lo apaga esta loja e as cópias dela deste computador. Para guardar uma cópia em outro lugar, use Copiar também as cópias para uma pasta…
 backup_copy_btn	Copiar também as cópias para uma pasta…
 autostart_off	Iniciar com este computador
 autostart_on	Inicia com este computador ✓ — toque para parar
 autostart_done_on	Agora o app abre quando este computador é ligado — o servidor da loja volta depois de uma queda de energia.
 autostart_done_off	Este computador não abre mais o app ao ser ligado.
+autostart_off_in_windows	O Windows desativou isto. Ative o Khaynjo em Aplicativos de inicialização.
 device_forgotten	A loja esqueceu este dispositivo — emparelhe-o de novo com o código atual. Os pedidos em espera ficam guardados.
 lan_offline	Offline
 forget_device	Esquecer
@@ -791,12 +806,19 @@ cloud_sending_code	Enviando código…
 cloud_code_sent	Código enviado para {phone}. Digite-o abaixo.
 cloud_continue_with	Continuar com {provider}
 cloud_finish_in_browser	Conclua o login com {provider} no seu navegador…
+cloud_browser_wait_left	A espera termina em {time}.
+cloud_open_page_again	Abrir a página de novo
 cloud_shop	Loja na nuvem
+cloud_shop_on_web	Compre ou renove o Khaynjo Cloud em khaynjo.com
 cloud_sign_out	Sair
 cloud_signed_out	Você saiu da conta. Esta loja não sincroniza mais deste dispositivo; a cópia dela na nuvem continua guardada.
 cloud_sign_out_shop_device	Saia da conta da loja no dispositivo da loja
 cloud_sign_out_owner_only	Só o dono pode desconectar esta loja da nuvem Khaynjo
 cloud_sign_out_nothing	Esta loja não está conectada à nuvem Khaynjo
+cloud_delete_or_restore	Excluir ou restaurar conta
+cloud_delete_or_restore_help	Abre khaynjo.com/account/delete, onde você pode excluir sua conta Khaynjo e os dados dela na nuvem, ou recuperar uma conta que excluiu. A loja neste dispositivo continua.
+cloud_delete_opening	Abrindo a página da conta no navegador…
+cloud_restore_deleted_first	Esta loja estava numa conta Khaynjo com seu e-mail que você excluiu, e os dados dela na nuvem estão guardados. Nada foi alterado aqui. Para usá-la com {user}, toque em {button}, entre lá com {user} e escolha Restaurar minha loja. Depois entre aqui de novo.
 unmark	Desmarcar
 update_my_password	Alterar minha senha
 update_my_pin	Alterar meu acesso
@@ -1066,6 +1088,12 @@ servers_found_pick	Toque na loja à qual deseja se conectar.
 server_host_selected	Usando {host} — digite o código de pareamento e toque em Parear agora.
 print_bill	Imprimir conta
 table_actions	Ações de mesa
+order_actions	Ações do pedido
+fire_nothing_held	Nenhum prato segurado — primeiro toque em «Segurar» em um prato, depois «Enviar prato» o envia
+hold_already_sent	Esse prato já está com a cozinha — cancele-o em vez disso
+split_keep_one	Deixe pelo menos um prato nesta conta
+split_counter_done	Conta separada criada — está em «Rascunhos»; toque nela lá para receber o pagamento
+split_evenly_counter_done	Dividido em {n} contas — as outras estão em «Rascunhos»
 move_merge_table	Mover / juntar mesa
 move_help	Mova o pedido desta mesa para uma livre, ou junte a uma mesa em andamento.
 move_target_ph	Nome da mesa (ex. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Esta loja não tem plano na nuvem, então a nuvem não
 msg_cloud_restore_ended	O plano na nuvem desta loja terminou, então os dados dela não podem mais ser baixados. Renove-o na Loja na nuvem e tente de novo.
 msg_cloud_restore_support_only	O plano desta loja é só de suporte, então a nuvem não guarda nenhum dado dela.
 msg_cloud_restore_failed	O download parou antes de terminar ({why}). Nada foi mantido neste aparelho e os dados da loja estão seguros na nuvem. Tente de novo.
-msg_cloud_restore_done	A loja voltou do Khaynjo Cloud: {n} alteração(ões) baixada(s). Defina um PIN do dono para abri-la.
+msg_cloud_restore_done	A loja voltou do Khaynjo Cloud: {n} alteração(ões) baixada(s). Digite seu PIN de dono, ou escolha um novo, para abri-la.
 msg_cloud_restore_other_device	Esta loja ainda está aberta em outro aparelho. Até esse aparelho parar, este só recebe as alterações dele.
 msg_cloud_restore_downloading	Baixando a loja do Khaynjo Cloud…
 msg_cloud_restore_has_books	Esta loja já tem seus próprios livros aqui, então outra loja não pode ser restaurada nela.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Dispositivos e dados
 settings_grp_cloud	Mensagens e nuvem
 settings_side_menu	Barra lateral: que ecrãs aparecem e a sua ordem
 settings_side_menu_title	Barra lateral
+act_setup_loaded	Arquivo de configuração carregado
+act_setup_undone	Importação de configuração desfeita
+setup_files_title	Arquivo de configuração da loja
+setup_files_help	Leve a configuração de uma loja entre aparelhos sem entrar nela: cardápio, preços, fotos, mesas, equipe (nunca os PINs) e ajustes. Nunca contas ou pagamentos.
+setup_save_btn	Salvar a configuração em um arquivo…
+setup_help_btn	Enviar uma cópia para ajuda na configuração…
+setup_load_btn	Carregar um arquivo de configuração…
+setup_undo_btn	Desfazer a última importação de configuração
+setup_changes_btn	Salvar minhas alterações em um arquivo…
+setup_open_copy	Abrir uma cópia de configuração…
+setup_copy_banner	Esta é uma cópia de configuração de {shop}. Ela não emite contas e nunca vai para a nuvem. Faça as alterações, salve-as em um arquivo e envie-o para a loja.
+setup_review_title	Confira o que o arquivo altera
+setup_review_from	De {who}, feito em {when}. Marcadas com ✓: {n} de {m} alterações.
+setup_review_before	Este arquivo já foi carregado aqui antes.
+setup_review_open_orders	Há pedidos abertos: as alíquotas de imposto só mudam depois que forem fechados.
+setup_review_tap	As linhas com ✓ serão aplicadas: toque numa linha para pôr ou tirar o ✓. Uma linha com ? pergunta qual é: toque nela para escolher.
+setup_yes_off	Toque aqui para aceitar as alterações marcadas com ⚠ (dinheiro, impostos, permissões)
+setup_yes_on	✓ Você aceita as alterações marcadas com ⚠ (dinheiro, impostos, permissões)
+setup_apply	Aplicar as alterações marcadas ({n})
+setup_line_add	adicionar
+setup_line_remove	remover
+setup_line_new	adicionar como novo
+setup_line_same	igual a “{name}”
+setup_line_conflict	alterado aqui também: o seu fica, a menos que você marque com ✓
+setup_val_changed	alterado
+setup_val_photo	foto nova
+setup_val_empty	vazio
+setup_val_on	ligado
+setup_val_off	desligado
+setup_applied	Configuração carregada ({n} alterações). Para desfazer: Ajustes → Backup → Desfazer a última importação de configuração.
+setup_saved	Arquivo de configuração salvo.
+setup_save_failed	Não foi possível salvar o arquivo de configuração.
+setup_nothing	Nada neste arquivo altera esta loja.
+setup_undone	Importação desfeita: {n} restaurados, {k} mantidos porque mudaram depois.
+setup_first_summary	Carregar a configuração de “{shop}” preparada por {who}? Ela faz {n} alterações nesta loja nova: {what}. A equipe recebe os PINs de você depois.
+setup_load_it	Carregar
+setup_copy_opened	Cópia de configuração de {shop} aberta. Escolha um PIN para ela, faça as alterações e depois salve-as em um arquivo em Ajustes → Backup.
+setup_copy_name	{shop} (cópia de configuração)
+setup_kind_unit	Unidade
+setup_kind_conversion	Conversão de unidades
+setup_kind_tax_rate	Alíquota de imposto
+setup_kind_station	Estação da cozinha
+setup_kind_category	Categoria
+setup_kind_area	Área
+setup_kind_table	Mesa
+setup_kind_offer	Oferta
+setup_kind_dish	Prato
+setup_kind_staff	Equipe
+setup_kind_customer	Cliente
+setup_kind_setting	Ajuste da loja
+setup_field_name	nome
+setup_field_price	preço
+setup_field_photo	foto
+setup_field_category	categoria
+setup_field_station	estação da cozinha
+setup_field_tax	imposto
+setup_field_aliases	outros nomes
+setup_field_available	disponível
+setup_field_role	função
+setup_field_rights	permissões
+setup_field_phone	telefone
+setup_field_note	observação
+setup_field_active	ligado ou desligado
+setup_field_recipe	receita
+setup_field_stock	controle de estoque
+setup_field_order	ordem
+setup_field_area	área
+setup_field_rate	taxa
+setup_field_details	detalhes
+setup_set_bill	formato da conta
+setup_set_kot	comandas da cozinha
+setup_set_tax	impostos
+setup_set_pay	pagamentos
+setup_set_shop	nome e logo da loja
+setup_set_screens	telas e barra lateral
+setup_set_other	outros ajustes
+pin_hint_old_or_new	Seu PIN de dono voltou da nuvem: digite-o ou escolha um novo
+msg_setup_photo_damaged	Uma foto do arquivo de configuração está danificada. Peça o arquivo de novo.
+msg_setup_copy_no_tills	Uma cópia de configuração não pode ter caixas extras.
+msg_setup_copy_no_cloud	Uma cópia de configuração fica neste aparelho e nunca vai para a nuvem.
+msg_setup_open_orders	Termine primeiro os pedidos abertos: as alíquotas não podem mudar enquanto houver pedidos abertos.
+msg_xtill_load_setup_file	Carregar um arquivo de configuração
+msg_setup_not_copy	Só uma cópia de configuração pode salvar suas alterações em um arquivo.
+msg_xtill_save_setup_file	Salvar um arquivo de configuração
+msg_setup_needs_yes	Algumas alterações precisam antes do seu sim separado.
+msg_setup_wrong_shop	Estas alterações foram feitas para outra loja.
+msg_setup_is_copy	Este arquivo é a cópia de uma loja para ajuda na configuração. Abra-o como cópia de configuração no aparelho de quem ajuda.
+msg_setup_undone_already	Esta importação já foi desfeita.
+msg_setup_copy_no_bills	Esta é uma cópia de configuração: ela não emite contas. Salve suas alterações em um arquivo e envie-o para a loja.
+msg_setup_not_setup	Este não é um arquivo de configuração do Khaynjo.
+msg_setup_unknown_kind	Este arquivo de configuração contém algo que este Khaynjo não conhece. Atualize o app primeiro.
+msg_setup_damaged	Este arquivo de configuração está danificado ou incompleto. Peça-o de novo.
+msg_setup_newer	Este arquivo de configuração foi feito por um Khaynjo mais novo. Atualize o app primeiro.
+msg_setup_not_fresh	Esta loja já tem contas, então não pode ser carregada como loja nova.
+msg_xtill_undo_setup_import	Desfazer uma importação de configuração
+msg_setup_nothing_to_apply	Nada para aplicar

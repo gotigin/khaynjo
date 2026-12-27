@@ -193,6 +193,7 @@ shop_cart_empty_hint	Your cart is empty. Choose live cloud storage (GB).
 shop_checkout	结账
 shop_clear	清空
 shop_checkout_next	结账将在你的账户页面继续，支付窗口会在那里打开。
+pay_gst_hint	要为已注册 GST 的企业购买吗？请在支付窗口中选择添加税号，并输入你的 GSTIN。Paddle 代我们销售云服务并开具账单，之后会在发票上写明你的企业名称和 GSTIN。忘记填写了？请把你的 GSTIN 发送至 support@gotigin.com，我们会将其补充到那张发票上。
 shop_state_checking	正在检查你是否已登录…
 shop_state_sign_in	购买前，请使用你店铺 App 所用的同一个 Khaynjo 账户登录（在 App 中：设置 → Khaynjo 账户）。
 shop_sign_in	登录后购买
@@ -324,3 +325,162 @@ plan_custom_blurb	Agreed storage and terms. Quote may be below the self-serve mi
 lang_search_placeholder	搜索 {n} 种语言…
 lang_search_label	搜索语言
 lang_no_match	没有匹配结果
+del_page_title	删除您的账户 — Khaynjo
+del_heading	删除您的 Khaynjo 账户
+del_lede	登录以删除您的账户，或找回您已删除的账户。
+del_done_heading	您的账户已删除
+del_code_save	您的恢复码。它只显示一次（如果账户有电子邮箱，我们也已发到邮箱）。请把它保存在安全的地方：
+del_copy	复制
+del_finish	完成删除
+del_unfinished_text	您已删除此登录的账户，但登录本身尚未移除。请按“完成删除”将其移除。
+del_kept_heading	您已删除的账户
+del_kept_fresh	如要重新开始，什么都不用做：这个新账户保持为空，保留的数据仍会在其日期删除。
+del_code_heading	有恢复码吗？
+del_code_hint	如果您删除了账户且已无法使用其电子邮箱，请输入当时显示给您的恢复码。
+del_code_label	恢复码
+del_code_find	查找
+del_card_heading	删除此账户
+del_what_intro	会发生什么：
+del_what_signin	账户会立即删除。您将无法再用它登录。
+del_what_sync	您的店铺将不再备份到云端，其他设备也不再通过云端同步。
+del_what_device	您自己设备上的店铺会保留，包括所有销售记录。您可以不用账户继续使用。
+del_what_payments	按照税务法律要求，我们会保留您的付款记录。
+del_what_paid	剩余的已付云端时间会留在其店铺，直到到期。您可以用同一电子邮箱创建账户，或用恢复码将其取回。
+del_choice_legend	您店铺的云端数据（销售、菜单、照片、员工、顾客）
+del_purge_now	立即删除
+del_choice_keep	锁定保留，以便我以后取回
+del_keep_for	保留时长
+del_no_email	此登录没有已确认的电子邮箱。要想以后取回，您需要删除后显示的恢复码：请把它保存在安全的地方。
+del_err_sign_in_again	为确认是您本人，请在删除前重新登录。
+del_sign_in_again	重新登录
+del_type_delete	输入 DELETE 以确认
+del_button	删除我的账户
+del_link_hint	删除您的账户及其云端数据。您自己设备上的店铺会保留。
+del_link	删除账户…
+del_copied	已复制。
+del_err_keep_too_long	数据最多只能保留到您最后一个已付费年度结束；没有已付费年度则为 30 天。
+del_err_not_found	没有为此电子邮箱或恢复码保留任何数据。
+del_err_generic	云端暂时无法完成此操作。请稍后再试。
+del_kept_until	您于 {deleted} 删除了一个账户。其店铺的云端数据保留至 {until}。
+del_kept_paid_only	您于 {deleted} 删除了一个账户。其云端数据已不在，但还有剩余的已付云端时间。
+del_shop_unnamed	店铺
+del_shop_paid	{name}：已付费至 {date}
+del_restore	恢复我的店铺
+del_restored	已恢复。您的店铺已重新在此账户上。请在店铺的设备上打开应用，并用此账户登录以同步。
+del_restored_paid	已恢复。已付云端时间已重新在此账户上。请在店铺的设备上打开应用，并用此账户登录：店铺数据会重新上传到云端。
+del_purge_confirm	再按一次以永久删除
+del_purged	已删除。只保留付款记录和剩余的已付时间。
+del_shops_intro	此账户上的店铺：
+del_keep_until_paid	直到我的已付费年度结束（{date}）
+del_keep_days	{n} 天
+del_keep_note	锁定保留至 {date}，之后永久删除。如要取回，请用同一电子邮箱创建账户并确认，或使用恢复码。
+del_button_keep	删除我的账户，保留数据
+del_err_type_delete	请输入 DELETE（大写字母）以确认。
+del_done_kept	您店铺的云端数据已锁定保留至 {date}。之后将永久删除。
+del_done_now	您店铺的云端数据已删除。
+del_done_paid	已付云端时间持续到 {date}。在此之前，您可以为同一店铺将其取回。
+del_done_device	您自己设备上的店铺不受影响。
+del_signin_removed	您的账户及其登录已删除。
+del_signin_left	您的账户已关闭，但其登录无法移除。请在此页面重新登录，然后按“完成删除”。
+del_sign_in_now	现在请重新登录以继续删除。
+onsite_err_not_onsite	该代理不接上门服务。请向对方核对代理编号。
+onsite_err_too_many	您已有 5 个未完成的请求。请先完成或取消其中一个。
+onsite_err_state	此步骤已无法进行。页面现在显示服务的当前进度。
+onsite_err_fields	请填写所有字段。
+onsite_err_amount	支付服务无法受理此金额。我们已收到通知，并会就报价与您联系。
+onsite_err_pay_off	上门服务的付款尚未开放。请稍后再试。
+onsite_err_generic	操作未成功。请几分钟后再试。
+onsite_no_shop_yet	还没有店铺,或不在此列表中
+onsite_sent	请求已发送。代理会收到邮件,并在此处给您报价。
+onsite_st_requested	正在等待 {agent} 发送报价。
+onsite_st_quoted	{agent} 已发送报价。Gotigin 正在审核。
+onsite_st_approved	您的报价已就绪。向 Gotigin 付款以确认服务。
+onsite_st_paid	已付款。{agent} 将上门完成工作。
+onsite_st_done	{agent} 表示工作已完成。您的店铺运行正常吗?如果您在 {date} 前未回复,我们将视为运行正常。
+onsite_st_running	您的店铺已正常运行。{agent} 提供支持至 {date}。
+onsite_st_complaint	我们已收到您的投诉。尚未支付给代理的款项已暂停,我们会与您联系。
+onsite_st_refunded	已关闭,退款 {amount}(税前),相应税款也一并退还。
+onsite_st_closed	已完成。
+onsite_st_cancelled	已取消。
+onsite_st_declined	{agent} 无法接受此服务。未产生任何付款。
+onsite_job_ref	服务 {ref}
+onsite_note	备注:{note}
+onsite_pay	支付 {amount} + 税
+onsite_running	我的店铺已正常运行
+onsite_requote	要求重新报价
+onsite_cancel	取消请求
+onsite_complain	我不满意
+onsite_pay_rule4	您付款给 Gotigin,而不是代理。如果您不满意,尚未支付给代理的部分将退还给您。如果代理始终没有上门,我们会另派代理或全额退款。
+pay_gst_hint_onsite	为已注册 GST 的企业购买?请在付款窗口中选择添加税号,并输入您的 GSTIN。
+onsite_q_work	工作
+onsite_q_travel	交通
+onsite_q_other	其他费用
+onsite_q_total	税前总计
+onsite_q_support	包含店铺运行后 {days} 天的支持。
+onsite_complain_what	出了什么问题?
+onsite_complain_rule2	尚未支付给代理的款项将立即暂停,我们会进行调查。如果我们退款,您将拿回尚未支付给代理的部分:目前为税前 {amount}。如果代理始终没有上门,我们会另派代理或全额退款。
+onsite_complain_send	提交投诉
+onsite_complain_done	投诉已提交。我们会与您联系。
+onsite_paid	已收到付款。已通知代理开始工作。
+onsite_paying	已收到付款。正在确认…
+onsite_pay_failed	付款未成功,没有扣款。您可以换一张卡或其他方式重试。
+agent_err_link	此链接无法打开服务。它可能已被更新的链接取代:请使用 Gotigin 最新邮件中的链接。
+agent_err_quote2	请检查金额:任何金额都不能低于 0,总额必须大于 0,支持最多 45 天。
+agent_err_over_max	总额超过 {max}。请与客户商定更低的价格,或请 Gotigin 为此项工作提高上限。
+agent_st_requested	与客户沟通,商定价格,然后发送您的报价。
+agent_st_quoted	报价已发送。Gotigin 正在审核;在此之前您仍可修改。
+agent_st_approved	Gotigin 已批准您的报价。请等客户付款后再开始。
+agent_st_paid	客户已付款给 Gotigin。请开始工作。
+agent_st_done	工作已标记为完成。正在等待客户确认店铺运行正常。
+agent_st_running	店铺已正常运行。支持将持续到支持天数结束。
+agent_st_complaint	客户已投诉。在 Gotigin 调查期间,您尚未收到的款项将暂停。
+agent_st_refunded	已关闭,已向客户退款。
+agent_st_closed	已完成:所有款项均已支付。
+agent_st_cancelled	客户已取消此请求。
+agent_st_declined	您已拒绝此服务。
+agent_preview	税前总计 {total}。Gotigin 保留 {share}%({gotigin})。您将分期收到 {agent}。
+agent_part_1	客户付款后
+agent_part_2	店铺正常运行后
+agent_part_after	店铺正常运行 {days} 天后,且无未处理的投诉
+agent_part_paid_days	客户付款 {days} 天后
+agent_ps_due	现已到期
+agent_ps_waiting	尚未到期
+agent_ps_due_on	{date} 到期
+agent_ps_held	暂停(投诉中)
+agent_ps_paid	已支付
+agent_ps_refunded	已退还给客户
+agent_ps_reclaim	需退还给 Gotigin
+agent_ps_recovered	已退还
+agent_part_line	{percent}% · {amount} · {when}支付
+agent_pay_total	税前总计 {total}。Gotigin 保留 {share}%。您将收到 {agent}。
+agent_quote_sent	报价已发送给 Gotigin。
+agent_done_sent	谢谢。已请客户确认。
+onsite_heading	代理上门服务
+onsite_hint	代理可以到您的店铺为您安装设置、导入菜单和模板,并在之后提供帮助。价格由您与代理商定。您付款给 Gotigin,绝不直接付给代理,Gotigin 会分期付款给代理:如果您不满意,尚未支付给代理的部分将退还给您。
+onsite_ask	请代理帮忙
+onsite_your_name	您的姓名
+onsite_phone	供代理联系的电话号码
+onsite_place	店铺地址
+onsite_shop	哪家店铺
+onsite_needs	您需要什么帮助?
+onsite_share_hint	只有您指定的代理和 Gotigin 能看到这些信息。
+onsite_send	发送请求
+agent_page_title	上门服务 — Khaynjo
+agent_heading	您的上门服务
+agent_lede	此私密页面仅供服务中指定的代理使用。请勿将链接分享给他人。
+agent_loading	正在打开服务…
+agent_customer	客户
+agent_quote_heading	您的报价
+agent_quote_hint	填写您与客户商定的税前价格。客户付款时由 Paddle 加上税款。Gotigin 会在客户看到报价前进行审核。
+agent_quote_max	税前总额最多为 {max},含交通费。
+agent_work_rupees	工作(₹)
+agent_travel_rupees	交通(₹)
+agent_other_rupees	其他费用(₹)
+agent_support_days	包含的支持天数
+agent_note	给客户和 Gotigin 的备注(可选)
+agent_send_quote	发送报价
+agent_decline	我无法接受此服务
+agent_pay_heading	您将收到
+agent_done_heading	上门之后
+agent_done_hint	工作完成后,请按“工作完成”。系统会请客户确认店铺运行正常。
+agent_done	工作完成

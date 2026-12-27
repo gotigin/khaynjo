@@ -191,6 +191,18 @@ settings_sec_bill	ବିଲ୍ ଓ KOT ଫର୍ମାଟ୍
 settings_sec_selling	ଯୋଜନା ଓ ବିକ୍ରି
 bill_kot_tab_bill	ବିଲ୍
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	WhatsApp ରେ A4 ପୃଷ୍ଠାରେ PDF ଭାବେ ପଠାଯାଏ; ଲମ୍ବା ବିଲ୍ ଆହୁରି ପୃଷ୍ଠାକୁ ଯାଏ। ଆପଣ ଏଠାରେ ବଦଳାଇବା ପର୍ଯ୍ୟନ୍ତ ଏହା ବିଲ୍ ପରି ରହେ।
+wa_format_reset_done	WhatsApp ବିଲ୍ ପୁଣି ବିଲ୍ ପରି ହେଲା
+bill_kot_tab_sms	SMS
+sms_bill_default	{shop} କୁ ଆସିଥିବାରୁ ଧନ୍ୟବାଦ। ବିଲ୍ {bill_no}, ମୋଟ {total}, {date}।
+sms_format_note	ଦୋକାନର SMS ଫୋନରୁ ଗ୍ରାହକଙ୍କ ନମ୍ବରକୁ ଟେକ୍ସଟ ମେସେଜ ଭାବେ ପଠାଯାଏ। ନିଜର ଟେକ୍ସଟ ଲେଖନ୍ତୁ କିମ୍ବା ଏହାକୁ ରଖନ୍ତୁ; ଯୋଡ଼ିବାକୁ ଏକ ଫିଲ୍ଡ ଦବାନ୍ତୁ।
+sms_format_ph	ଆପଣଙ୍କ ବିଲ୍ SMS ଟେକ୍ସଟ
+sms_count_line	ପ୍ରତି ବିଲ୍‌ରେ {n} SMS ଲାଗେ: {used} ଅକ୍ଷର, ଗୋଟିଏ SMS ରେ {per} ଧରେ।
+sms_no_gateway	ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି SMS ଫୋନ ଯୋଡ଼ା ହୋଇନାହିଁ। ସେଟିଂସ → SMS ରେ ଯୋଡ଼ନ୍ତୁ; ତାପରେ କାଉଣ୍ଟର SMS ବାଛିପାରିବ।
+sms_format_reset_done	ବିଲ୍ SMS ପୁଣି ପ୍ରସ୍ତୁତ ଟେକ୍ସଟ ବ୍ୟବହାର କରେ
+sms_send_bill	SMS ପଠାନ୍ତୁ
+sms_bill_waits	ବିଲ୍ SMS ଅପେକ୍ଷାରେ: SMS ଫୋନ ଉତ୍ତର ଦେଉନାହିଁ
 settings_sec_alerts	ସୂଚନା
 alerts_help	ସ୍ଥିତି ବାର୍ତ୍ତା ଆପଣଙ୍କ ପାଇଁ ସ୍କ୍ରିନରେ କେତେ ସମୟ ରହିବ (ଏହି ଲଗଇନ୍ ପାଇଁ)।
 snack_secs_ph	ସେକେଣ୍ଡ (3–60, ଡିଫଲ୍ଟ 10)
@@ -336,6 +348,7 @@ device_use_q	ଏହି ଡିଭାଇସ କିପରି ବ୍ୟବହୃତ 
 choose_server	ସର୍ଭର ବାଛନ୍ତୁ
 choose_server_hint	ଏହି ଡିଭାଇସରେ ପୂର୍ବରୁ ସର୍ଭର ଅଛି। ଗୋଟିଏ ଖୋଲନ୍ତୁ, କିମ୍ବା ଅନ୍ୟ ବ୍ୟବସାୟ ପାଇଁ ନୂଆ ସର୍ଭର ତିଆରି କରନ୍ତୁ।
 create_new_server	ନୂଆ ସର୍ଭର ତିଆରି କରନ୍ତୁ
+shop_open_elsewhere	ଏହି ଦୋକାନ ଏହି କମ୍ପ୍ୟୁଟରରେ ଅନ୍ୟ ଏକ Khaynjo ୱିଣ୍ଡୋରେ ପୂର୍ବରୁ ଖୋଲା ଅଛି। ସେହି ୱିଣ୍ଡୋ ବ୍ୟବହାର କରନ୍ତୁ, କିମ୍ବା ତାହାକୁ ବନ୍ଦ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।
 open_server	ଖୋଲନ୍ତୁ
 new_server_name_ph	ନୂଆ ସର୍ଭର ନାମ (ଇଚ୍ଛାଧୀନ)
 server_remove_pin_ph	ସର୍ଭର ହଟାଇବାକୁ Owner PIN
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	ନୂଆ ପାର୍ଟି ପ୍ରକାର (ଯ�
 next_order	ପରବର୍ତ୍ତୀ ଅର୍ଡର (ଡେସ୍କ ସଫା)
 nav_drafts	ଡ୍ରାଫ୍ଟ
 park_draft	ଡ୍ରାଫ୍ଟରେ ରଖନ୍ତୁ
-drafts_help	କାଉଣ୍ଟରର ସେହି ଅଧା ଅର୍ଡର ଯାହା ଆପଣ ମଝିରେ ଅଟକାଇ ରଖିଛନ୍ତି — «ପେମେଣ୍ଟ ନିଅନ୍ତୁ» ନ ହେବା ପର୍ଯ୍ୟନ୍ତ ଏଗୁଡ଼ିକ ବହିକୁ ଯାଏ ନାହିଁ। କାର୍ଡ ଦବାଇଲେ ତାହା «ଅର୍ଡର»ରେ ପୁଣି ଖୋଲିବ; «ଡ୍ରାଫ୍ଟ ବାହାର କରନ୍ତୁ» ଡ୍ରାଫ୍ଟକୁ ବାହାର କରିଦିଏ। «ଦିନ ବନ୍ଦ» ଏଗୁଡ଼ିକୁ ସଫା କରେ ନାହିଁ।
+drafts_help	କାଉଣ୍ଟରର ସେହି ଅଧା ଅର୍ଡର ଯାହା ଆପଣ ମଝିରେ ଅଟକାଇ ରଖିଛନ୍ତି — «ପେମେଣ୍ଟ ନିଅନ୍ତୁ» ନ ହେବା ପର୍ଯ୍ୟନ୍ତ ଏଗୁଡ଼ିକ ବହିକୁ ଯାଏ ନାହିଁ। «ଅର୍ଡର» («କାଉଣ୍ଟର», «ପାର୍ସେଲ» କିମ୍ବା «ଡେଲିଭରୀ»)ରେ «ଡ୍ରାଫ୍ଟରେ ରଖନ୍ତୁ» ଖୋଲା ଅର୍ଡରକୁ ଏଠାରେ ରଖେ, «ବିଲ୍ ବାଣ୍ଟନ୍ତୁ» ମଧ୍ୟ ସେହିପରି କରେ। କାର୍ଡ ଦବାଇଲେ ତାହା «ଅର୍ଡର»ରେ ପୁଣି ଖୋଲିବ; «ଡ୍ରାଫ୍ଟ ବାହାର କରନ୍ତୁ» ଡ୍ରାଫ୍ଟକୁ ବାହାର କରିଦିଏ। «ଦିନ ବନ୍ଦ» ଏଗୁଡ଼ିକୁ ସଫା କରେ ନାହିଁ।
 drafts_park_nothing	ରଖିବାକୁ କିଛି ନାହିଁ — କାର୍ଟରେ ଜିନିଷ ଯୋଡ଼ନ୍ତୁ
 drafts_park_counter_only	«ଡ୍ରାଫ୍ଟରେ ରଖନ୍ତୁ» କେବଳ କାଉଣ୍ଟର ଅର୍ଡର ପାଇଁ — ଟେବୁଲ ଅର୍ଡର ଛାଡ଼ନ୍ତୁ କିମ୍ବା «ଫ୍ଲୋର» ବ୍ୟବହାର କରନ୍ତୁ
 drafts_parked	«ଡ୍ରାଫ୍ଟ»ରେ ରଖାଗଲା — କାଉଣ୍ଟର ଖାଲି ଅଛି
@@ -520,7 +533,7 @@ drafts_discard	ଡ୍ରାଫ୍ଟ ବାହାର କରନ୍ତୁ
 drafts_discarded	ଡ୍ରାଫ୍ଟ ବାହାର କରାଗଲା
 drafts_gone	ସେହି ଡ୍ରାଫ୍ଟ ଆଉ ତାଲିକାରେ ନାହିଁ
 drafts_closed	ସେହି ଡ୍ରାଫ୍ଟର ପେମେଣ୍ଟ ହୋଇସାରିଛି କିମ୍ବା ତାହା ବାହାର କରାଯାଇଛି
-drafts_empty	ଏଯାଏଁ କୌଣସି ଡ୍ରାଫ୍ଟ ନାହିଁ। «କାଉଣ୍ଟର»ରେ ଖାଦ୍ୟ ଯୋଡ଼ି «ଡ୍ରାଫ୍ଟରେ ରଖନ୍ତୁ» ଦବାନ୍ତୁ।
+drafts_empty	ଏଯାଏଁ କୌଣସି ଡ୍ରାଫ୍ଟ ନାହିଁ।
 drafts_card_kind	ଡ୍ରାଫ୍ଟ
 drafts_card_no_lines	କୌଣସି ଜିନିଷ ନାହିଁ
 drafts_card_lines	ଜିନିଷ
@@ -599,11 +612,13 @@ floor_zoom_auto	ସ୍ୱୟଂ
 backup_auto	ପ୍ରତିଦିନ ସ୍ୱୟଂଚାଳିତ ବ୍ୟାକଅପ୍ · ଶେଷ {when} · ଶେଷ 14 ଦିନ {dir} ରେ ରଖାଯାଏ।
 backup_auto_none	ପ୍ରତିଦିନ ସ୍ୱୟଂଚାଳିତ ବ୍ୟାକଅପ୍ — ପ୍ରଥମଟି ଶୀଘ୍ର ଚାଲିବ।
 backup_copy_to	ନକଲ {dir} କୁ ମଧ୍ୟ ଯାଏ।
+backup_store_note	ଏହା Microsoft Store ଆପ୍: ଏହାକୁ ଅନଇନଷ୍ଟଲ୍ କଲେ ଏହି ଦୋକାନ ଓ ଏହାର ବ୍ୟାକଅପ୍ ଏହି କମ୍ପ୍ୟୁଟରରୁ ଲିଭିଯିବ। ଅନ୍ୟ କେଉଁଠି ଏକ କପି ରଖିବାକୁ, ବ୍ୟାକଅପ୍ ଏକ ଫୋଲ୍ଡରକୁ ମଧ୍ୟ କପି କରନ୍ତୁ… ବ୍ୟବହାର କରନ୍ତୁ।
 backup_copy_btn	ବ୍ୟାକଅପ୍ ଏକ ଫୋଲ୍ଡରକୁ ମଧ୍ୟ କପି କରନ୍ତୁ…
 autostart_off	ଏହି କମ୍ପ୍ୟୁଟର ସହ ଆରମ୍ଭ କରନ୍ତୁ
 autostart_on	ଏହି କମ୍ପ୍ୟୁଟର ସହ ଆରମ୍ଭ ହୁଏ ✓ — ବନ୍ଦ କରିବାକୁ ଦବାନ୍ତୁ
 autostart_done_on	ଏବେ କମ୍ପ୍ୟୁଟର ଆରମ୍ଭ ହେଲେ ଆପ୍ ଖୋଲିବ — ବିଦ୍ୟୁତ୍ ଗଲେ ମଧ୍ୟ ଦୋକାନ ସର୍ଭର ପୁଣି ଚାଲିବ।
 autostart_done_off	ଏବେ କମ୍ପ୍ୟୁଟର ଆରମ୍ଭ ହେଲେ ଆପ୍ ଖୋଲିବ ନାହିଁ।
+autostart_off_in_windows	Windows ଏହାକୁ ବନ୍ଦ କରିଛି। ଷ୍ଟାର୍ଟଅପ ଆପ୍‌ରେ Khaynjo ଚାଲୁ କରନ୍ତୁ।
 device_forgotten	ଦୋକାନ ଏହି ଡିଭାଇସକୁ ହଟାଇଛି — ଦୋକାନର ବର୍ତ୍ତମାନ କୋଡରେ ପୁଣି ଯୋଡନ୍ତୁ। ଅପେକ୍ଷାରେ ଥିବା ଅର୍ଡର ରଖାଯାଇଛି।
 lan_offline	ଅଫଲାଇନ୍
 forget_device	ଭୁଲିଯାଆନ୍ତୁ
@@ -791,12 +806,19 @@ cloud_sending_code	କୋଡ୍ ପଠାଯାଉଛି…
 cloud_code_sent	{phone} କୁ କୋଡ୍ ପଠାଗଲା। ତଳେ ଦିଅନ୍ତୁ।
 cloud_continue_with	{provider} ସହ ଜାରି ରଖନ୍ତୁ
 cloud_finish_in_browser	ଆପଣଙ୍କ ବ୍ରାଉଜର୍‌ରେ {provider} ସହ ସାଇନ୍ ଇନ୍ ଶେଷ କରନ୍ତୁ…
+cloud_browser_wait_left	{time} ରେ ଅପେକ୍ଷା ବନ୍ଦ ହେବ।
+cloud_open_page_again	ପୃଷ୍ଠାଟି ପୁଣି ଖୋଲନ୍ତୁ
 cloud_shop	କ୍ଲାଉଡ ଦୋକାନ
+cloud_shop_on_web	khaynjo.com ରେ Khaynjo Cloud କିଣନ୍ତୁ କିମ୍ବା ନବୀକରଣ କରନ୍ତୁ
 cloud_sign_out	ସାଇନ ଆଉଟ
 cloud_signed_out	ସାଇନ ଆଉଟ ହେଲା। ଏବେ ଏହି ଦୋକାନ ଏହି ଡିଭାଇସରୁ ସିଙ୍କ୍ ହେବ ନାହିଁ; କ୍ଲାଉଡରେ ଥିବା ଏହାର କପି ରଖାଯାଇଛି।
 cloud_sign_out_shop_device	ଦୋକାନ ଡିଭାଇସରେ ଦୋକାନ ସାଇନ ଆଉଟ କରନ୍ତୁ
 cloud_sign_out_owner_only	କେବଳ ମାଲିକ ଏହି ଦୋକାନକୁ ଖାୟଞ୍ଜୋ କ୍ଲାଉଡରୁ ସାଇନ ଆଉଟ କରିପାରିବେ
 cloud_sign_out_nothing	ଏହି ଦୋକାନ ଖାୟଞ୍ଜୋ କ୍ଲାଉଡରେ ସାଇନ୍ ଇନ୍ ହୋଇନାହିଁ
+cloud_delete_or_restore	ଖାତା ଡିଲିଟ୍ କିମ୍ବା ପୁନରୁଦ୍ଧାର କରନ୍ତୁ
+cloud_delete_or_restore_help	khaynjo.com/account/delete ଖୋଲେ, ଯେଉଁଠାରେ ଆପଣ ଆପଣଙ୍କ Khaynjo ଖାତା ଏବଂ ତାହାର କ୍ଲାଉଡ ଡାଟା ଡିଲିଟ୍ କରିପାରିବେ, କିମ୍ବା ଡିଲିଟ୍ କରିଥିବା ଖାତା ଫେରି ପାଇପାରିବେ। ଏହି ଡିଭାଇସରେ ଥିବା ଦୋକାନ ରହେ।
+cloud_delete_opening	ବ୍ରାଉଜରରେ ଖାତା ପୃଷ୍ଠା ଖୋଲୁଛି…
+cloud_restore_deleted_first	ଏହି ଦୋକାନ ଆପଣଙ୍କ ଇମେଲ୍ ଥିବା ଏକ Khaynjo ଖାତାରେ ଥିଲା ଯାହାକୁ ଆପଣ ଡିଲିଟ୍ କରିଛନ୍ତି, ଏବଂ ଏହାର କ୍ଲାଉଡ ଡାଟା ରଖାଯାଇଛି। ଏଠାରେ କିଛି ବଦଳାଯାଇନାହିଁ। ଏହାକୁ {user} ସହିତ ବ୍ୟବହାର କରିବାକୁ {button} ଦବାନ୍ତୁ, ସେଠାରେ {user} ସହିତ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ ଏବଂ ମୋ ଦୋକାନ ପୁନରୁଦ୍ଧାର କରନ୍ତୁ ବାଛନ୍ତୁ। ତା'ପରେ ଏଠାରେ ପୁଣି ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।
 unmark	ଚିହ୍ନ ହଟାନ୍ତୁ
 update_my_password	ମୋ ପାସୱାର୍ଡ ବଦଳାନ୍ତୁ
 update_my_pin	ମୋ PIN ବଦଳାନ୍ତୁ
@@ -1066,6 +1088,12 @@ servers_found_pick	ଆପଣ ସଂଯୋଗ କରିବାକୁ ଚାହୁ�
 server_host_selected	{host} ବ୍ୟବହାର — ପେୟାରିଙ୍ଗ୍ କୋଡ୍ ଦିଅନ୍ତୁ, ତାପରେ ବର୍ତ୍ତମାନ ପେୟାର୍ କରନ୍ତୁ।
 print_bill	ବିଲ୍ ଛାପନ୍ତୁ
 table_actions	ଟେବୁଲ କାର୍ଯ୍ୟ
+order_actions	ଅର୍ଡର କାର୍ଯ୍ୟ
+fire_nothing_held	କିଛି ରୋକାଯାଇନାହିଁ — ପ୍ରଥମେ ଖାଦ୍ୟରେ «ରୋକ» ଦବାନ୍ତୁ, ତା'ପରେ «କୋର୍ସ ପଠାନ୍ତୁ» ତାହାକୁ ପଠାଇବ
+hold_already_sent	ସେହି ଖାଦ୍ୟ ରୋଷେଇଘରେ ପହଞ୍ଚି ସାରିଛି — ବଦଳରେ ଏହାକୁ ବାତିଲ କରନ୍ତୁ
+split_keep_one	ଏହି ବିଲ୍‌ରେ ଅତି କମରେ ଗୋଟିଏ ଖାଦ୍ୟ ରଖନ୍ତୁ
+split_counter_done	ଅଲଗା ବିଲ୍ ତିଆରି ହେଲା — ଏହା «ଡ୍ରାଫ୍ଟ»ରେ ଅଛି; ପେମେଣ୍ଟ ନେବାକୁ ସେଠାରେ ଦବାନ୍ତୁ
+split_evenly_counter_done	{n} ଟି ବିଲ୍‌ରେ ବାଣ୍ଟାଗଲା — ବାକିଗୁଡ଼ିକ «ଡ୍ରାଫ୍ଟ»ରେ ଅଛି
 move_merge_table	ଟେବୁଲ ଘୁଞ୍ଚାନ୍ତୁ / ମିଶାନ୍ତୁ
 move_help	ଏହି ଟେବୁଲର ଅର୍ଡର ଖାଲି ଟେବୁଲକୁ ଘୁଞ୍ଚାନ୍ତୁ, ବା ଚାଲୁଥିବା ଟେବୁଲରେ ମିଶାନ୍ତୁ।
 move_target_ph	ଟେବୁଲ ନାମ (ଯେପରି D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	ଏହି ଦୋକାନର କୌଣସି କ୍ଲ
 msg_cloud_restore_ended	ଏହି ଦୋକାନର କ୍ଲାଉଡ ପ୍ଲାନ୍ ଶେଷ ହୋଇଛି, ତେଣୁ ଏହାର ଡାଟା ଆଉ ଡାଉନଲୋଡ୍ ହୋଇପାରିବ ନାହିଁ। କ୍ଲାଉଡ ଦୋକାନରେ ନବୀକରଣ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।
 msg_cloud_restore_support_only	ଏହି ଦୋକାନର ପ୍ଲାନ୍ କେବଳ ସହାୟତା, ତେଣୁ କ୍ଲାଉଡରେ ଏହାର କୌଣସି ଡାଟା ନାହିଁ।
 msg_cloud_restore_failed	ଡାଉନଲୋଡ୍ ଶେଷ ହେବା ପୂର୍ବରୁ ଅଟକିଗଲା ({why})। ଏହି ଡିଭାଇସରେ କିଛି ରଖାଯାଇନାହିଁ ଏବଂ ଦୋକାନର ଡାଟା କ୍ଲାଉଡରେ ସୁରକ୍ଷିତ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।
-msg_cloud_restore_done	ଦୋକାନ ଖାୟଞ୍ଜୋ କ୍ଲାଉଡରୁ ଫେରିଆସିଲା: {n}ଟି ପରିବର୍ତ୍ତନ ଡାଉନଲୋଡ୍ ହେଲା। ଖୋଲିବାକୁ ମାଲିକ ପିନ୍ ସେଟ୍ କରନ୍ତୁ।
+msg_cloud_restore_done	ଦୋକାନ Khaynjo Cloud ରୁ ଫେରିଆସିଲା: {n}ଟି ପରିବର୍ତ୍ତନ ଡାଉନଲୋଡ୍ ହେଲା। ଖୋଲିବାକୁ ଆପଣଙ୍କ ମାଲିକ ପିନ୍ ଦିଅନ୍ତୁ, କିମ୍ବା ନୂଆ ଗୋଟିଏ ବାଛନ୍ତୁ।
 msg_cloud_restore_other_device	ଏହି ଦୋକାନ ଏବେ ବି ଅନ୍ୟ ଏକ ଡିଭାଇସରେ ଖୋଲା ଅଛି। ସେହି ଡିଭାଇସ ବନ୍ଦ ନହେବା ପର୍ଯ୍ୟନ୍ତ ଏହା କେବଳ ତାର ପରିବର୍ତ୍ତନ ପାଇବ।
 msg_cloud_restore_downloading	ଖାୟଞ୍ଜୋ କ୍ଲାଉଡରୁ ଦୋକାନ ଡାଉନଲୋଡ୍ ହେଉଛି…
 msg_cloud_restore_has_books	ଏହି ଦୋକାନର ନିଜ ହିସାବ ଏଠାରେ ପୂର୍ବରୁ ଅଛି, ତେଣୁ ଏଥିରେ ଅନ୍ୟ ଦୋକାନ ଫେରାଇ ଆଣିହେବ ନାହିଁ।
@@ -2515,3 +2543,99 @@ settings_grp_devices	ଡିଭାଇସ ଓ ଡାଟା
 settings_grp_cloud	ବାର୍ତ୍ତା ଓ କ୍ଲାଉଡ
 settings_side_menu	ସାଇଡବାର: କେଉଁ ସ୍କ୍ରିନ ଦେଖାଯିବ, ଓ ସେମାନଙ୍କ କ୍ରମ
 settings_side_menu_title	ସାଇଡବାର
+act_setup_loaded	ସେଟଅପ୍ ଫାଇଲ୍ ଲୋଡ୍ ହେଲା
+act_setup_undone	ସେଟଅପ୍ ଇମ୍ପୋର୍ଟ ପୂର୍ବବତ୍ ହେଲା
+setup_files_title	ଦୋକାନ ସେଟଅପ୍ ଫାଇଲ୍
+setup_files_help	ସାଇନ୍ ଇନ୍ ନକରି ଦୋକାନର ସେଟଅପ୍ ଗୋଟିଏ ଡିଭାଇସରୁ ଅନ୍ୟକୁ ନିଅନ୍ତୁ: ମେନୁ, ଦାମ, ଫଟୋ, ଟେବୁଲ, କର୍ମଚାରୀ (ସେମାନଙ୍କ ପିନ୍ କେବେ ନୁହେଁ) ଓ ସେଟିଂ। ବିଲ୍ କିମ୍ବା ପେମେଣ୍ଟ କେବେ ନୁହେଁ।
+setup_save_btn	ଦୋକାନ ସେଟଅପ୍ ଫାଇଲ୍ ଭାବେ ସେଭ୍ କରନ୍ତୁ…
+setup_help_btn	ସେଟଅପ୍ ସାହାଯ୍ୟ ପାଇଁ କପି ପଠାନ୍ତୁ…
+setup_load_btn	ସେଟଅପ୍ ଫାଇଲ୍ ଲୋଡ୍ କରନ୍ତୁ…
+setup_undo_btn	ଶେଷ ସେଟଅପ୍ ଇମ୍ପୋର୍ଟ ପୂର୍ବବତ୍ କରନ୍ତୁ
+setup_changes_btn	ମୋ ପରିବର୍ତ୍ତନ ଫାଇଲ୍ ଭାବେ ସେଭ୍ କରନ୍ତୁ…
+setup_open_copy	ସେଟଅପ୍ କପି ଖୋଲନ୍ତୁ…
+setup_copy_banner	ଏହା {shop}ର ସେଟଅପ୍ କପି। ଏହା ବିଲ୍ ନିଏ ନାହିଁ ଓ କେବେ କ୍ଲାଉଡକୁ ଯାଏ ନାହିଁ। ପରିବର୍ତ୍ତନ କରନ୍ତୁ, ତାପରେ ସେଗୁଡ଼ିକୁ ଫାଇଲ୍ ଭାବେ ସେଭ୍ କରି ଦୋକାନକୁ ପଠାନ୍ତୁ।
+setup_review_title	ଫାଇଲ୍ କ'ଣ ବଦଳାଏ ଦେଖନ୍ତୁ
+setup_review_from	{who}ଙ୍କ ଠାରୁ, {when}ରେ ତିଆରି। ✓ ଚିହ୍ନିତ: {m}ଟିରୁ {n}ଟି ପରିବର୍ତ୍ତନ।
+setup_review_before	ଏହି ଫାଇଲ୍ ଆଗରୁ ଏଠାରେ ଲୋଡ୍ ହୋଇଥିଲା।
+setup_review_open_orders	କିଛି ଅର୍ଡର ଖୋଲା ଅଛି: ସେଗୁଡ଼ିକ ବନ୍ଦ ହେବା ପରେ ହିଁ ଟିକସ ହାର ବଦଳିବ।
+setup_review_tap	✓ ଥିବା ଲାଇନ ଲାଗୁ ହେବ: ✓ ଯୋଡ଼ିବା ବା ହଟାଇବାକୁ ଲାଇନରେ ଟାପ୍ କରନ୍ତୁ। ? ଥିବା ଲାଇନ ପଚାରେ କେଉଁଟି ବୁଝାଯାଉଛି: ବାଛିବାକୁ ଟାପ୍ କରନ୍ତୁ।
+setup_yes_off	⚠ ଚିହ୍ନିତ ପରିବର୍ତ୍ତନ (ଟଙ୍କା, ଟିକସ, ଅଧିକାର) ସହ ରାଜି ହେବାକୁ ଏଠାରେ ଟାପ୍ କରନ୍ତୁ
+setup_yes_on	✓ ଆପଣ ⚠ ଚିହ୍ନିତ ପରିବର୍ତ୍ତନ (ଟଙ୍କା, ଟିକସ, ଅଧିକାର) ସହ ରାଜି
+setup_apply	ଚିହ୍ନିତ ପରିବର୍ତ୍ତନ ଲାଗୁ କରନ୍ତୁ ({n})
+setup_line_add	ଯୋଡ଼ନ୍ତୁ
+setup_line_remove	ହଟାନ୍ତୁ
+setup_line_new	ନୂଆ ଭାବେ ଯୋଡ଼ନ୍ତୁ
+setup_line_same	“{name}” ପରି ସମାନ
+setup_line_conflict	ଏଠାରେ ମଧ୍ୟ ବଦଳିଛି: ✓ ନ ଦେଲେ ଆପଣଙ୍କର ରହିବ
+setup_val_changed	ବଦଳିଛି
+setup_val_photo	ନୂଆ ଫଟୋ
+setup_val_empty	ଖାଲି
+setup_val_on	ଚାଲୁ
+setup_val_off	ବନ୍ଦ
+setup_applied	ସେଟଅପ୍ ଲୋଡ୍ ହେଲା ({n}ଟି ପରିବର୍ତ୍ତନ)। ପୂର୍ବବତ୍ କରିବାକୁ: ସେଟିଂ → ବ୍ୟାକଅପ → ଶେଷ ସେଟଅପ୍ ଇମ୍ପୋର୍ଟ ପୂର୍ବବତ୍ କରନ୍ତୁ।
+setup_saved	ସେଟଅପ୍ ଫାଇଲ୍ ସେଭ୍ ହେଲା।
+setup_save_failed	ସେଟଅପ୍ ଫାଇଲ୍ ସେଭ୍ ହୋଇପାରିଲା ନାହିଁ।
+setup_nothing	ଏହି ଫାଇଲରେ ଥିବା କିଛି ଏହି ଦୋକାନକୁ ବଦଳାଏ ନାହିଁ।
+setup_undone	ସେଟଅପ୍ ଇମ୍ପୋର୍ଟ ପୂର୍ବବତ୍ ହେଲା: {n}ଟି ଫେରାଇ ଦିଆଗଲା, {k}ଟି ରଖାଗଲା କାରଣ ସେଗୁଡ଼ିକ ପରେ ବଦଳିଛି।
+setup_first_summary	{who}ଙ୍କ ତିଆରି “{shop}”ର ସେଟଅପ୍ ଲୋଡ୍ କରିବେ? ଏହା ଏହି ନୂଆ ଦୋକାନରେ {n}ଟି ପରିବର୍ତ୍ତନ କରେ: {what}। କର୍ମଚାରୀମାନେ ପରେ ଆପଣଙ୍କ ଠାରୁ ପିନ୍ ପାଇବେ।
+setup_load_it	ଲୋଡ୍ କରନ୍ତୁ
+setup_copy_opened	{shop}ର ସେଟଅପ୍ କପି ଖୋଲିଲା। ଏଥିପାଇଁ ଗୋଟିଏ ପିନ୍ ବାଛନ୍ତୁ, ପରିବର୍ତ୍ତନ କରନ୍ତୁ, ତାପରେ ସେଟିଂ → ବ୍ୟାକଅପରେ ଫାଇଲ୍ ଭାବେ ସେଭ୍ କରନ୍ତୁ।
+setup_copy_name	{shop} (ସେଟଅପ୍ କପି)
+setup_kind_unit	ୟୁନିଟ୍
+setup_kind_conversion	ୟୁନିଟ୍ ରୂପାନ୍ତର
+setup_kind_tax_rate	ଟିକସ ହାର
+setup_kind_station	ରୋଷେଇ ଷ୍ଟେସନ୍
+setup_kind_category	ବର୍ଗ
+setup_kind_area	ଅଞ୍ଚଳ
+setup_kind_table	ଟେବୁଲ
+setup_kind_offer	ଅଫର
+setup_kind_dish	ଖାଦ୍ୟ
+setup_kind_staff	କର୍ମଚାରୀ
+setup_kind_customer	ଗ୍ରାହକ
+setup_kind_setting	ଦୋକାନ ସେଟିଂ
+setup_field_name	ନାମ
+setup_field_price	ଦାମ
+setup_field_photo	ଫଟୋ
+setup_field_category	ବର୍ଗ
+setup_field_station	ରୋଷେଇ ଷ୍ଟେସନ୍
+setup_field_tax	ଟିକସ
+setup_field_aliases	ଅନ୍ୟ ନାମ
+setup_field_available	ଉପଲବ୍ଧ
+setup_field_role	ଭୂମିକା
+setup_field_rights	ଅଧିକାର
+setup_field_phone	ଫୋନ୍
+setup_field_note	ନୋଟ୍
+setup_field_active	ଚାଲୁ ବା ବନ୍ଦ
+setup_field_recipe	ରେସିପି
+setup_field_stock	ଷ୍ଟକ ହିସାବ
+setup_field_order	କ୍ରମ
+setup_field_area	ଅଞ୍ଚଳ
+setup_field_rate	ହାର
+setup_field_details	ବିବରଣୀ
+setup_set_bill	ବିଲ୍ ଢାଞ୍ଚା
+setup_set_kot	ରୋଷେଇ ଟିକେଟ
+setup_set_tax	ଟିକସ
+setup_set_pay	ପେମେଣ୍ଟ
+setup_set_shop	ଦୋକାନ ନାମ ଓ ଲୋଗୋ
+setup_set_screens	ସ୍କ୍ରିନ୍ ଓ ସାଇଡବାର
+setup_set_other	ଅନ୍ୟ ସେଟିଂ
+pin_hint_old_or_new	ଆପଣଙ୍କ ମାଲିକ ପିନ୍ କ୍ଲାଉଡରୁ ଫେରିଆସିଛି: ଏହାକୁ ଦିଅନ୍ତୁ, କିମ୍ବା ନୂଆ ଗୋଟିଏ ବାଛନ୍ତୁ
+msg_setup_photo_damaged	ସେଟଅପ୍ ଫାଇଲରେ ଗୋଟିଏ ଫଟୋ ନଷ୍ଟ ହୋଇଛି। ଫାଇଲ୍ ପୁଣି ମାଗନ୍ତୁ।
+msg_setup_copy_no_tills	ସେଟଅପ୍ କପିରେ ଅତିରିକ୍ତ ଟିଲ୍ ରହିପାରିବ ନାହିଁ।
+msg_setup_copy_no_cloud	ସେଟଅପ୍ କପି ଏହି ଡିଭାଇସରେ ରହେ ଓ କେବେ କ୍ଲାଉଡକୁ ଯାଏ ନାହିଁ।
+msg_setup_open_orders	ପ୍ରଥମେ ଖୋଲା ଅର୍ଡର ଶେଷ କରନ୍ତୁ: ଅର୍ଡର ଖୋଲା ଥିବାବେଳେ ଟିକସ ହାର ବଦଳିପାରିବ ନାହିଁ।
+msg_xtill_load_setup_file	ସେଟଅପ୍ ଫାଇଲ୍ ଲୋଡ୍ କରିବା
+msg_setup_not_copy	କେବଳ ସେଟଅପ୍ କପି ତାର ପରିବର୍ତ୍ତନ ଫାଇଲ୍ ଭାବେ ସେଭ୍ କରିପାରେ।
+msg_xtill_save_setup_file	ସେଟଅପ୍ ଫାଇଲ୍ ସେଭ୍ କରିବା
+msg_setup_needs_yes	କିଛି ପରିବର୍ତ୍ତନ ପାଇଁ ପ୍ରଥମେ ଆପଣଙ୍କ ଅଲଗା ହଁ ଦରକାର।
+msg_setup_wrong_shop	ଏହି ପରିବର୍ତ୍ତନ ଅନ୍ୟ ଏକ ଦୋକାନ ପାଇଁ ତିଆରି ହୋଇଥିଲା।
+msg_setup_is_copy	ଏହି ଫାଇଲ୍ ସେଟଅପ୍ ସାହାଯ୍ୟ ପାଇଁ ଏକ ଦୋକାନର କପି। ଏହାକୁ ସାହାଯ୍ୟକାରୀଙ୍କ ଡିଭାଇସରେ ସେଟଅପ୍ କପି ଭାବେ ଖୋଲନ୍ତୁ।
+msg_setup_undone_already	ଏହି ଇମ୍ପୋର୍ଟ ଆଗରୁ ପୂର୍ବବତ୍ ହୋଇସାରିଛି।
+msg_setup_copy_no_bills	ଏହା ସେଟଅପ୍ କପି: ଏହା ବିଲ୍ ନେଇପାରିବ ନାହିଁ। ପରିବର୍ତ୍ତନ ଫାଇଲ୍ ଭାବେ ସେଭ୍ କରି ଦୋକାନକୁ ପଠାନ୍ତୁ।
+msg_setup_not_setup	ଏହା Khaynjo ସେଟଅପ୍ ଫାଇଲ୍ ନୁହେଁ।
+msg_setup_unknown_kind	ଏହି ସେଟଅପ୍ ଫାଇଲରେ ଏମିତି କିଛି ଅଛି ଯାହା ଏହି Khaynjo ଜାଣେ ନାହିଁ। ପ୍ରଥମେ ଆପ୍ ଅପଡେଟ୍ କରନ୍ତୁ।
+msg_setup_damaged	ଏହି ସେଟଅପ୍ ଫାଇଲ୍ ନଷ୍ଟ କିମ୍ବା ଅସମ୍ପୂର୍ଣ୍ଣ। ଏହାକୁ ପୁଣି ମାଗନ୍ତୁ।
+msg_setup_newer	ଏହି ସେଟଅପ୍ ଫାଇଲ୍ ନୂଆ Khaynjo ରେ ତିଆରି। ପ୍ରଥମେ ଆପ୍ ଅପଡେଟ୍ କରନ୍ତୁ।
+msg_setup_not_fresh	ଏହି ଦୋକାନରେ ଆଗରୁ ବିଲ୍ ଅଛି, ତେଣୁ ଏହା ନୂଆ ଦୋକାନ ଭାବେ ଲୋଡ୍ ହୋଇପାରିବ ନାହିଁ।
+msg_xtill_undo_setup_import	ସେଟଅପ୍ ଇମ୍ପୋର୍ଟ ପୂର୍ବବତ୍ କରିବା
+msg_setup_nothing_to_apply	ଲାଗୁ କରିବାକୁ କିଛି ନାହିଁ

@@ -191,6 +191,18 @@ settings_sec_bill	بل ۽ KOT فارميٽ
 settings_sec_selling	اسڪيمون ۽ وڪرو
 bill_kot_tab_bill	بل
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	WhatsApp تي A4 صفحن تي PDF طور موڪليو وڃي ٿو؛ ڊگهو بل وڌيڪ صفحن تي هليو وڃي ٿو. جيستائين توهان هتي نه بدلايو، اهو بل جهڙو ئي رهي ٿو.
+wa_format_reset_done	WhatsApp بل وري بل جهڙو ئي آهي
+bill_kot_tab_sms	SMS
+sms_bill_default	{shop} اچڻ لاءِ مهرباني. بل {bill_no}، ڪل {total}، {date}.
+sms_format_note	دڪان جي SMS فون مان گراهڪ جي نمبر تي ٽيڪسٽ پيغام طور موڪليو وڃي ٿو. پنهنجو ٽيڪسٽ لکو يا اهو ئي رکو؛ شامل ڪرڻ لاءِ ڪنهن فيلڊ کي دٻايو.
+sms_format_ph	توهان جو بل SMS ٽيڪسٽ
+sms_count_line	هر بل ۾ {n} SMS لڳن ٿا: {used} اکر، هڪ SMS ۾ {per} اچن ٿا.
+sms_no_gateway	اڃا ڪو SMS فون ڳنڍيل ناهي. سيٽنگز ← SMS ۾ ڳنڍيو؛ پوءِ ڪائونٽر SMS چونڊي سگهي ٿو.
+sms_format_reset_done	بل SMS وري تيار ٽيڪسٽ استعمال ڪري ٿو
+sms_send_bill	SMS موڪليو
+sms_bill_waits	بل SMS انتظار ۾ آهي: SMS فون جواب نٿو ڏئي
 settings_sec_alerts	خبردار
 alerts_help	توهان لاءِ اسٽيٽس پيغام اسڪرين تي ڪيتري دير لاءِ ظاهر رهن ٿا (هن لاگ ان ۾).
 snack_secs_ph	سيڪنڊ (3–60، ڊيفالٽ 10)
@@ -336,6 +348,7 @@ device_use_q	هن ڊوائيس کي ڪهڙي طرح استعمال ڪيو وين
 choose_server	هڪ سرور چونڊيو
 choose_server_hint	هڪ موجوده سرور کوليو، يا ٻين ڪاروبار لاءِ هڪ ٺاهيو.
 create_new_server	نئون سرور ٺاهيو
+shop_open_elsewhere	هي دڪان هن ڪمپيوٽر تي ٻي Khaynjo ونڊو ۾ اڳ ۾ ئي کليل آهي. اها ونڊو استعمال ڪريو، يا ان کي بند ڪري ٻيهر ڪوشش ڪريو.
 open_server	کوليو
 new_server_name_ph	نئين سرور جو نالو (اختياري)
 server_remove_pin_ph	مالڪ PIN سرور هٽائڻ لاءِ
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	نئين پارٽي جو قسم (سپلائر)
 next_order	اڳيون آرڊر (ڊيسڪ صاف ڪريو)
 nav_drafts	ڊرافٽ
 park_draft	ڊرافٽ ۾ رکو
-drafts_help	ڪائونٽر جا اهي اڻپورا آرڊر جيڪي توهان وچ ۾ روڪي رکيا آهن — «ادائگي وٺو» ٿيڻ تائين اهي کاتن ۾ نٿا وڃن. ڪارڊ تي ٽيپ ڪريو ته اهو «آرڊر» تي ٻيهر کلندو؛ «ڊرافٽ هٽايو» سان ڊرافٽ هٽي وڃي ٿو. «ڏينهن جو اختتام» سان اهي صاف نٿا ٿين.
+drafts_help	ڪائونٽر جا اهي اڻپورا آرڊر جيڪي توهان وچ ۾ روڪي رکيا آهن — «ادائگي وٺو» ٿيڻ تائين اهي کاتن ۾ نٿا وڃن. «آرڊر» تي («ڪائونٽر»، «کڻي وڃو» يا «پهچ») «ڊرافٽ ۾ رکو» کليل آرڊر هتي رکي ٿو، ۽ «وڃايل بل» به ائين ئي ڪري ٿو. ڪارڊ تي ٽيپ ڪريو ته اهو «آرڊر» تي ٻيهر کلندو؛ «ڊرافٽ هٽايو» سان ڊرافٽ هٽي وڃي ٿو. «ڏينهن جو اختتام» سان اهي صاف نٿا ٿين.
 drafts_park_nothing	رکڻ لاءِ ڪجهه ناهي — ڪارٽ ۾ شيون شامل ڪريو
 drafts_park_counter_only	«ڊرافٽ ۾ رکو» رڳو ڪائونٽر جي آرڊرن لاءِ آهي — ٽيبل جو آرڊر ڇڏيو يا «هال» استعمال ڪريو
 drafts_parked	«ڊرافٽ» ۾ رکيو ويو — ڪائونٽر خالي آهي
@@ -520,7 +533,7 @@ drafts_discard	ڊرافٽ هٽايو
 drafts_discarded	ڊرافٽ هٽايو ويو
 drafts_gone	اهو ڊرافٽ هاڻي لسٽ ۾ ناهي
 drafts_closed	ان ڊرافٽ جي ادائگي ٿي چڪي آهي يا اهو هٽايو ويو آهي
-drafts_empty	اڃا ڪو ڊرافٽ ناهي. «ڪائونٽر» تي طعام شامل ڪريو ۽ «ڊرافٽ ۾ رکو» تي ٽيپ ڪريو.
+drafts_empty	اڃا ڪو ڊرافٽ ناهي.
 drafts_card_kind	ڊرافٽ
 drafts_card_no_lines	ڪا شيءِ ناهي
 drafts_card_lines	شيون
@@ -599,11 +612,13 @@ floor_zoom_auto	خودڪار
 backup_auto	هر ڏينهن پاڻمرادو بيڪ اپ ٿيو · آخري {when} · گذريل 14 ڏينهن {dir} ۾ محفوظ آهن.
 backup_auto_none	هر ڏينهن پاڻمرادو بيڪ اپ ٿيو — پهريون هڪ لمحي ۾ هلندو.
 backup_copy_to	ڪاپيون پڻ {dir} ڏانهن وڃن ٿيون.
+backup_store_note	هي Microsoft Store واري ايپ آهي: ان کي هٽائڻ سان هي دڪان ۽ ان جا بيڪ اپ هن ڪمپيوٽر مان ختم ٿي ويندا. ڪنهن ٻي جاءِ تي ڪاپي رکڻ لاءِ ڪاپيون بيڪ اپ پڻ هڪ فولڊر ڏانهن... استعمال ڪريو.
 backup_copy_btn	ڪاپيون بيڪ اپ پڻ هڪ فولڊر ڏانهن...
 autostart_off	هن ڪمپيوٽر سان شروع ڪريو
 autostart_on	هن ڪمپيوٽر سان شروع ٿئي ٿو ✓ — بند ڪرڻ لاءِ ٽيپ ڪريو
 autostart_done_on	هي ڪمپيوٽر هاڻي ايپ کوليندو آهي جڏهن اهو شروع ٿئي ٿو — دوڪان جو سرور بجلي بند ٿيڻ کان پوءِ واپس آيو آهي.
 autostart_done_off	هي ڪمپيوٽر هاڻي ايپ کولڻ بند ڪري ڇڏيو آهي جڏهن اهو شروع ٿئي ٿو.
+autostart_off_in_windows	Windows هي بند ڪري ڇڏيو آهي. اسٽارٽ اپ ايپس ۾ Khaynjo چالو ڪريو.
 device_forgotten	دوڪان هن ڊوائيس کي وساري ڇڏيو آهي — ٻيهر ان کي دوڪان جي موجوده ڪوڊ سان جوڙي ڇڏيو. ان تي انتظار ڪندڙ آرڊر رکيا ويا آهن.
 lan_offline	دوڪان جو سرور پهچي نه سگهيو
 forget_device	ڀلجي وڃو
@@ -791,12 +806,19 @@ cloud_sending_code	ڪوڊ موڪلي رهيو آهي…
 cloud_code_sent	ڪوڊ {phone} تي موڪليو ويو. هيٺ داخل ڪريو.
 cloud_continue_with	{provider} سان جاري رکو
 cloud_finish_in_browser	پنهنجي برائوزر ۾ {provider} سان سائن ان مڪمل ڪريو…
+cloud_browser_wait_left	انتظار {time} ۾ بند ٿي ويندو.
+cloud_open_page_again	صفحو ٻيهر کوليو
 cloud_shop	ڪلائوڊ دڪان
+cloud_shop_on_web	khaynjo.com تي Khaynjo Cloud خريد ڪريو يا تجديد ڪريو
 cloud_sign_out	سائن آئوٽ
 cloud_signed_out	سائن آئوٽ ٿي ويو. هاڻي هي دڪان هن ڊوائيس تان سنڪ نه ٿيندو؛ ڪلائوڊ ۾ ان جي ڪاپي محفوظ رهندي.
 cloud_sign_out_shop_device	دڪان جي ڊوائيس تي دڪان سائن آئوٽ ڪريو
 cloud_sign_out_owner_only	صرف مالڪ هن دڪان کي کهائن جو ڪلائوڊ مان سائن آئوٽ ڪري سگهي ٿو
 cloud_sign_out_nothing	هي دڪان کهائن جو ڪلائوڊ ۾ سائن ان ناهي
+cloud_delete_or_restore	اڪائونٽ ختم يا بحال ڪريو
+cloud_delete_or_restore_help	khaynjo.com/account/delete کولي ٿو، جتي توهان پنهنجو Khaynjo اڪائونٽ ۽ ان جي ڪلائوڊ ڊيٽا ختم ڪري سگهو ٿا، يا ختم ڪيل اڪائونٽ واپس وٺي سگهو ٿا. هن ڊوائيس تي دڪان رهندو.
+cloud_delete_opening	توهان جي برائوزر ۾ اڪائونٽ صفحو کلي رهيو آهي…
+cloud_restore_deleted_first	هي دڪان توهان جي اي ميل واري هڪ Khaynjo اڪائونٽ تي هو جيڪو توهان ختم ڪيو، ۽ ان جي ڪلائوڊ ڊيٽا رکيل آهي. هتي ڪجهه به نه بدليو ويو. ان کي {user} سان استعمال ڪرڻ لاءِ {button} دٻايو، اتي {user} سان سائن ان ڪريو ۽ منهنجو دڪان بحال ڪريو چونڊيو. پوءِ هتي ٻيهر سائن ان ڪريو.
 unmark	غير نشان لڳايو
 update_my_password	منهنجو پاسورڊ اپڊيٽ ڪريو
 update_my_pin	منهنجو سائن-ان اپڊيٽ ڪريو
@@ -1066,6 +1088,12 @@ servers_found_pick	ان دڪان تي ٽيپ ڪريو جنهن سان توهان
 server_host_selected	{host} استعمال ڪندي — پئيرنگ ڪوڊ داخل ڪريو، پوءِ هاڻي پئير ڪريو.
 print_bill	بل پرنٽ ڪريو
 table_actions	ٽيبل جا عمل
+order_actions	آرڊر جا عمل
+fire_nothing_held	ڪجهه به روڪيل ناهي — پهريان ڪنهن طعام تي «روڪيو» ٽيپ ڪريو، پوءِ «آگ جو ڪورس» ان کي موڪليندو
+hold_already_sent	اهو طعام اڳ ئي باورچي خاني ۾ آهي — ان جي بدران ان کي منسوخ ڪريو
+split_keep_one	هن بل تي گهٽ ۾ گهٽ هڪ طعام رهڻ ڏيو
+split_counter_done	الڳ بل ٺهي ويو — اهو «ڊرافٽ» ۾ آهي؛ ان جي ادائگي وٺڻ لاءِ اتي ٽيپ ڪريو
+split_evenly_counter_done	{n} بلن ۾ ورهايو ويو — ٻيا «ڊرافٽ» ۾ آهن
 move_merge_table	ٽيبل کي منتقل / ملائڻ
 move_help	هن ٽيبل جو آرڊر خالي ٽيبل ڏانهن منتقل ڪريو، يا ان کي ھڪ هلندڙ ٽيبل ۾ شامل ڪريو.
 move_target_ph	ٽيبل جو نالو (جهڙوڪ D5، P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	هن دڪان جو ڪوبه ڪلائوڊ پلان نا
 msg_cloud_restore_ended	هن دڪان جو ڪلائوڊ پلان ختم ٿي ويو آهي، تنهنڪري ان جو ڊيٽا هاڻي ڊائونلوڊ نٿو ٿي سگهي. ڪلائوڊ دڪان ۾ ان کي نئون ڪريو، پوءِ ٻيهر ڪوشش ڪريو.
 msg_cloud_restore_support_only	هن دڪان جو پلان صرف مدد جو آهي، تنهنڪري ڪلائوڊ ۾ ان جو ڪوبه ڊيٽا ناهي.
 msg_cloud_restore_failed	ڊائونلوڊ پورو ٿيڻ کان اڳ رڪجي ويو ({why}). هن ڊوائيس تي ڪجهه به نه رکيو ويو ۽ دڪان جو ڊيٽا ڪلائوڊ ۾ محفوظ آهي. ٻيهر ڪوشش ڪريو.
-msg_cloud_restore_done	دڪان کهائن جو ڪلائوڊ مان واپس آيو: {n} تبديليون ڊائونلوڊ ٿيون. کولڻ لاءِ مالڪ جو پن سيٽ ڪريو.
+msg_cloud_restore_done	دڪان Khaynjo Cloud مان واپس آيو: {n} تبديليون ڊائونلوڊ ٿيون. کولڻ لاءِ پنهنجو مالڪ وارو PIN داخل ڪريو، يا نئون چونڊيو.
 msg_cloud_restore_other_device	هي دڪان اڃا ٻي ڊوائيس تي کليل آهي. جيستائين اها ڊوائيس بند نه ٿئي، هي صرف ان جون تبديليون وصول ڪندي.
 msg_cloud_restore_downloading	کهائن جو ڪلائوڊ مان دڪان ڊائونلوڊ ٿي رهيو آهي…
 msg_cloud_restore_has_books	هن دڪان جا پنهنجا کاتا هتي اڳ ۾ ئي آهن، تنهنڪري ان ۾ ٻيو دڪان واپس آڻي نٿو سگهجي.
@@ -2515,3 +2543,99 @@ settings_grp_devices	ڊوائيسز ۽ ڊيٽا
 settings_grp_cloud	پيغام ۽ ڪلائوڊ
 settings_side_menu	سائيڊبار: ڪهڙيون اسڪرينون ڏيکارجن، ۽ انهن جو ترتيب
 settings_side_menu_title	سائيڊبار
+act_setup_loaded	سيٽ اپ فائل لوڊ ٿي
+act_setup_undone	سيٽ اپ امپورٽ واپس ٿي
+setup_files_title	دڪان جي سيٽ اپ فائل
+setup_files_help	دڪان ۾ سائن ان ڪرڻ کان سواءِ ان جو سيٽ اپ هڪ ڊوائيس کان ٻئي ڏانهن منتقل ڪريو: مينيو، قيمتون، تصويرون، ٽيبلون، عملو (انهن جا PIN ڪڏهن به نه) ۽ سيٽنگون. بل يا ادائگيون ڪڏهن به نه.
+setup_save_btn	دڪان جو سيٽ اپ فائل طور محفوظ ڪريو…
+setup_help_btn	سيٽ اپ ۾ مدد لاءِ ڪاپي موڪليو…
+setup_load_btn	سيٽ اپ فائل لوڊ ڪريو…
+setup_undo_btn	آخري سيٽ اپ امپورٽ واپس ڪريو
+setup_changes_btn	منهنجون تبديليون فائل طور محفوظ ڪريو…
+setup_open_copy	سيٽ اپ ڪاپي کوليو…
+setup_copy_banner	هي {shop} جي سيٽ اپ ڪاپي آهي. هي بل نٿي وٺي ۽ ڪڏهن به ڪلائوڊ ڏانهن نٿي وڃي. تبديليون ڪريو، پوءِ انهن کي فائل طور محفوظ ڪري دڪان ڏانهن موڪليو.
+setup_review_title	ڏسو ته فائل ڇا ٿي بدلائي
+setup_review_from	{who} طرفان، {when} ٺهيل. ✓ نشان لڳل: {m} تبديلين مان {n}.
+setup_review_before	هي فائل اڳ ۾ به هتي لوڊ ٿي هئي.
+setup_review_open_orders	ڪجهه آرڊر کليل آهن: ٽيڪس جي شرح انهن جي بند ٿيڻ کان پوءِ ئي بدلبي.
+setup_review_tap	✓ واريون لائينون لاڳو ٿينديون: ✓ شامل ڪرڻ يا هٽائڻ لاءِ لائين تي ٽيپ ڪريو. ? واري لائين پڇي ٿي ته ڪهڙي مراد آهي: چونڊڻ لاءِ ان تي ٽيپ ڪريو.
+setup_yes_off	⚠ نشان واريون تبديليون (پئسا، ٽيڪس، حق) مڃڻ لاءِ هتي ٽيپ ڪريو
+setup_yes_on	✓ توهان ⚠ نشان وارين تبديلين (پئسا، ٽيڪس، حق) سان متفق آهيو
+setup_apply	نشان لڳل تبديليون لاڳو ڪريو ({n})
+setup_line_add	شامل ڪريو
+setup_line_remove	هٽايو
+setup_line_new	نئين طور شامل ڪريو
+setup_line_same	“{name}” جهڙو
+setup_line_conflict	هتي به بدليو آهي: توهان جو رهندو جيستائين توهان ✓ نه لڳايو
+setup_val_changed	بدليل
+setup_val_photo	نئين تصوير
+setup_val_empty	خالي
+setup_val_on	آن
+setup_val_off	آف
+setup_applied	سيٽ اپ لوڊ ٿيو ({n} تبديليون). واپس ڪرڻ لاءِ: سيٽنگون → بيڪ اپ → آخري سيٽ اپ امپورٽ واپس ڪريو.
+setup_saved	سيٽ اپ فائل محفوظ ٿي.
+setup_save_failed	سيٽ اپ فائل محفوظ نه ٿي سگهي.
+setup_nothing	هن فائل ۾ ڪجهه به هن دڪان کي نٿو بدلائي.
+setup_undone	سيٽ اپ امپورٽ واپس ٿي: {n} واپس رکيون ويون، {k} رکيون ويون ڇو ته اهي ان کان پوءِ بدليون.
+setup_first_summary	{who} جو تيار ڪيل “{shop}” جو سيٽ اپ لوڊ ڪجي؟ هي هن نئين دڪان ۾ {n} تبديليون ڪري ٿو: {what}. عملي کي سندن PIN بعد ۾ توهان کان ملندا.
+setup_load_it	لوڊ ڪريو
+setup_copy_opened	{shop} جي سيٽ اپ ڪاپي کلي وئي. ان لاءِ PIN چونڊيو، تبديليون ڪريو، پوءِ انهن کي سيٽنگون → بيڪ اپ ۾ فائل طور محفوظ ڪريو.
+setup_copy_name	{shop} (سيٽ اپ ڪاپي)
+setup_kind_unit	يونٽ
+setup_kind_conversion	يونٽ بدلائڻ
+setup_kind_tax_rate	ٽيڪس جي شرح
+setup_kind_station	باورچي خاني جي اسٽيشن
+setup_kind_category	زمرو
+setup_kind_area	ايريا
+setup_kind_table	ٽيبل
+setup_kind_offer	آفر
+setup_kind_dish	ڊش
+setup_kind_staff	عملو
+setup_kind_customer	گراهڪ
+setup_kind_setting	دڪان جي سيٽنگ
+setup_field_name	نالو
+setup_field_price	قيمت
+setup_field_photo	تصوير
+setup_field_category	زمرو
+setup_field_station	باورچي خاني جي اسٽيشن
+setup_field_tax	ٽيڪس
+setup_field_aliases	ٻيا نالا
+setup_field_available	موجود
+setup_field_role	ڪردار
+setup_field_rights	حق
+setup_field_phone	فون
+setup_field_note	نوٽ
+setup_field_active	آن يا آف
+setup_field_recipe	ترڪيب
+setup_field_stock	اسٽاڪ جي نگراني
+setup_field_order	ترتيب
+setup_field_area	ايريا
+setup_field_rate	شرح
+setup_field_details	تفصيل
+setup_set_bill	بل جو فارميٽ
+setup_set_kot	باورچي خاني جون ٽڪيٽون
+setup_set_tax	ٽيڪس
+setup_set_pay	ادائگيون
+setup_set_shop	دڪان جو نالو ۽ لوگو
+setup_set_screens	اسڪرينون ۽ سائيڊبار
+setup_set_other	ٻيون سيٽنگون
+pin_hint_old_or_new	توهان جو مالڪ وارو PIN ڪلائوڊ مان واپس آيو: اهو داخل ڪريو، يا نئون چونڊيو
+msg_setup_photo_damaged	سيٽ اپ فائل ۾ هڪ تصوير خراب آهي. فائل ٻيهر گهرو.
+msg_setup_copy_no_tills	سيٽ اپ ڪاپي ۾ اضافي ڪائونٽر نٿا ٿي سگهن.
+msg_setup_copy_no_cloud	سيٽ اپ ڪاپي هن ڊوائيس تي ئي رهي ٿي ۽ ڪڏهن به ڪلائوڊ ڏانهن نٿي وڃي.
+msg_setup_open_orders	پهريان کليل آرڊر پورا ڪريو: جيستائين آرڊر کليل آهن ٽيڪس جي شرح بدلجي نٿي سگهي.
+msg_xtill_load_setup_file	سيٽ اپ فائل لوڊ ڪرڻ
+msg_setup_not_copy	صرف سيٽ اپ ڪاپي ئي پنهنجون تبديليون فائل طور محفوظ ڪري سگهي ٿي.
+msg_xtill_save_setup_file	سيٽ اپ فائل محفوظ ڪرڻ
+msg_setup_needs_yes	ڪجهه تبديلين لاءِ پهريان توهان جي الڳ هائوڪار گهرجي.
+msg_setup_wrong_shop	اهي تبديليون ڪنهن ٻئي دڪان لاءِ ڪيون ويون هيون.
+msg_setup_is_copy	هي فائل سيٽ اپ ۾ مدد لاءِ دڪان جي ڪاپي آهي. ان کي مددگار جي ڊوائيس تي سيٽ اپ ڪاپي طور کوليو.
+msg_setup_undone_already	هي امپورٽ اڳ ۾ ئي واپس ٿي چڪي آهي.
+msg_setup_copy_no_bills	هي سيٽ اپ ڪاپي آهي: هي بل نٿي وٺي سگهي. پنهنجون تبديليون فائل طور محفوظ ڪري دڪان ڏانهن موڪليو.
+msg_setup_not_setup	هي Khaynjo جي سيٽ اپ فائل ناهي.
+msg_setup_unknown_kind	هن سيٽ اپ فائل ۾ ڪجهه اهڙو آهي جيڪو هي Khaynjo نٿو ڄاڻي. پهريان ايپ اپڊيٽ ڪريو.
+msg_setup_damaged	هي سيٽ اپ فائل خراب يا اڌوري آهي. اها ٻيهر گهرو.
+msg_setup_newer	هي سيٽ اپ فائل Khaynjo جي نئين ورزن ٺاهي آهي. پهريان ايپ اپڊيٽ ڪريو.
+msg_setup_not_fresh	هن دڪان ۾ اڳ ۾ ئي بل آهن، تنهنڪري اهو نئين دڪان طور لوڊ نٿو ٿي سگهي.
+msg_xtill_undo_setup_import	سيٽ اپ امپورٽ واپس ڪرڻ
+msg_setup_nothing_to_apply	لاڳو ڪرڻ لاءِ ڪجهه ناهي

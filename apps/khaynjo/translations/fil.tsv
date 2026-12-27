@@ -191,6 +191,18 @@ settings_sec_bill	Bill at KOT na format
 settings_sec_selling	Mga scheme at benta
 bill_kot_tab_bill	Resibo
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	Ipinapadala sa WhatsApp bilang PDF sa mga pahinang A4; ang mahabang bill ay tumutuloy sa iba pang pahina. Hangga't hindi mo ito binabago rito, nananatili itong kapareho ng bill.
+wa_format_reset_done	Kapareho na ulit ng bill ang WhatsApp bill
+bill_kot_tab_sms	SMS
+sms_bill_default	Salamat sa pagbisita sa {shop}. Bill {bill_no}, kabuuan {total}, {date}.
+sms_format_note	Ipinapadala bilang text message mula sa SMS phone ng tindahan papunta sa numero ng customer. Isulat ang sarili mong text o panatilihin ito; i-tap ang isang field para idagdag ito.
+sms_format_ph	Ang text ng iyong bill SMS
+sms_count_line	Bawat bill ay gumagamit ng {n} SMS: {used} na character, ang isang SMS ay may {per}.
+sms_no_gateway	Wala pang naka-pair na SMS phone. I-pair ito sa Settings → SMS; pagkatapos ay maaaring i-tick ng counter ang SMS.
+sms_format_reset_done	Ginagamit muli ng bill SMS ang handang text
+sms_send_bill	Ipadala ang SMS
+sms_bill_waits	naghihintay ang bill SMS: hindi sumasagot ang SMS phone
 settings_sec_alerts	Mga alerto
 alerts_help	Gaano katagal nananatili ang mga status message sa screen para sa iyo (pag-login na ito).
 snack_secs_ph	Segundo (3–60, default 10)
@@ -336,6 +348,7 @@ device_use_q	Paano gagamitin ang device na ito?
 choose_server	Pumili ng server
 choose_server_hint	Magbukas ng kasalukuyang server, o lumikha ng isa para sa isa pang negosyo.
 create_new_server	Gumawa ng bagong server
+shop_open_elsewhere	Bukas na ang tindahang ito sa ibang Khaynjo window sa computer na ito. Gamitin ang window na iyon, o isara ito at subukang muli.
 open_server	Bukas
 new_server_name_ph	Bagong pangalan ng server (opsyonal)
 server_remove_pin_ph	May-ari PIN para mag-alis ng server
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Bagong customer o uri ng supplier (Supplier)
 next_order	Susunod na order (clear desk)
 nav_drafts	Mga draft
 park_draft	Itabi ang draft
-drafts_help	Mga order sa counter na itinabi mo sa gitna ng pagkuha — hindi papasok sa books hangga't walang «Kunin ang bayad». I-tap ang card para ituloy sa «Order»; inaalis ng «I-discard ang draft» ang draft. Hindi ito binubura ng «Pagsasara ng araw».
+drafts_help	Mga bukas na order sa kahera na itinabi mo sa gitna ng pagkuha — hindi papasok sa talaan hangga't walang «Kunin ang bayad». Sa «Mag-order» («Kahera», «Dala-uwi» o «Paghahatid»), inilalagay dito ng «Itabi ang draft» ang bukas na order, gayundin ng «Hatiin ang bill». I-tap ang kard para ituloy sa «Mag-order»; inaalis ng «Itapon ang draft» ang draft. Hindi ito binubura ng «Pagsasara ng araw».
 drafts_park_nothing	Walang maitatabi — magdagdag ng mga item sa cart
 drafts_park_counter_only	Para lang sa mga order sa counter ang «Itabi ang draft» — iwan ang order ng mesa o gamitin ang «Bulwagan»
 drafts_parked	Itinabi sa «Mga draft» — bakante na ang counter
@@ -520,7 +533,7 @@ drafts_discard	I-discard ang draft
 drafts_discarded	Na-discard ang draft
 drafts_gone	Wala na sa listahan ang draft na iyon
 drafts_closed	Bayad na o na-discard na ang draft na iyon
-drafts_empty	Wala pang draft. Sa «Counter», magdagdag ng mga putahe at i-tap ang «Itabi ang draft».
+drafts_empty	Wala pang draft.
 drafts_card_kind	Draft
 drafts_card_no_lines	Walang linya
 drafts_card_lines	linya
@@ -599,11 +612,13 @@ floor_zoom_auto	Awtomatiko
 backup_auto	Awtomatikong bina-back up araw-araw · huling {when} · ang huling 14 na araw ay pinananatili sa {dir}.
 backup_auto_none	Awtomatikong bina-back up araw-araw — tatakbo ang una sa ilang sandali.
 backup_copy_to	Mapupunta rin ang mga kopya sa {dir}.
+backup_store_note	Ito ang Microsoft Store app: kapag in-uninstall ito, mabubura ang tindahang ito at ang mga backup nito sa computer na ito. Para may kopya sa ibang lugar, gamitin ang "Kopyahin din ang mga backup sa isang folder...".
 backup_copy_btn	Kopyahin din ang mga backup sa isang folder...
 autostart_off	Magsimula sa computer na ito
 autostart_on	Nagsisimula sa computer na ito ✓ — i-tap para huminto
 autostart_done_on	Binubuksan na ngayon ng computer na ito ang app kapag nagsimula ito — bumalik ang server ng shop pagkatapos maputol ang kuryente.
 autostart_done_off	Hindi na binubuksan ng computer na ito ang app kapag nagsimula ito.
+autostart_off_in_windows	Pinatay ito ng Windows. I-on ang Khaynjo sa Mga startup app.
 device_forgotten	Nakalimutan ng shop ang device na ito — ipares itong muli sa kasalukuyang code ng shop. Ang mga order na naghihintay dito ay itinatago.
 lan_offline	Hindi maabot ang server ng tindahan
 forget_device	Kalimutan
@@ -791,12 +806,19 @@ cloud_sending_code	Ipinapadala ang code…
 cloud_code_sent	Naipadala ang code sa {phone}. Ilagay ito sa ibaba.
 cloud_continue_with	Magpatuloy gamit ang {provider}
 cloud_finish_in_browser	Tapusin ang pag-sign in gamit ang {provider} sa iyong browser…
+cloud_browser_wait_left	Titigil ang paghihintay sa loob ng {time}.
+cloud_open_page_again	Buksan muli ang page
 cloud_shop	Tindahan sa cloud
+cloud_shop_on_web	Bumili o mag-renew ng Khaynjo Cloud sa khaynjo.com
 cloud_sign_out	Mag-sign out
 cloud_signed_out	Naka-sign out ka na. Hindi na magsi-sync ang tindahang ito mula sa device na ito; nananatili ang kopya nito sa cloud.
 cloud_sign_out_shop_device	I-sign out ang tindahan sa device ng tindahan
 cloud_sign_out_owner_only	Ang May-ari lang ang makakapag-sign out ng tindahang ito mula sa Khaynjo cloud
 cloud_sign_out_nothing	Hindi naka-sign in ang tindahang ito sa Khaynjo cloud
+cloud_delete_or_restore	Burahin o ibalik ang account
+cloud_delete_or_restore_help	Binubuksan ang khaynjo.com/account/delete, kung saan mabubura mo ang iyong Khaynjo account at ang data nito sa cloud, o maibabalik ang account na binura mo. Mananatili ang tindahan sa device na ito.
+cloud_delete_opening	Binubuksan ang pahina ng account sa iyong browser…
+cloud_restore_deleted_first	Nasa isang Khaynjo account na may email mo ang tindahang ito, na binura mo, at nakatago ang data nito sa cloud. Walang binago rito. Para gamitin ito sa {user}, pindutin ang {button}, mag-sign in doon gamit ang {user} at piliin ang Ibalik ang aking tindahan. Pagkatapos, mag-sign in muli rito.
 unmark	Alisin ang marka
 update_my_password	I-update ang aking password
 update_my_pin	I-update ang aking pag-sign in
@@ -1066,6 +1088,12 @@ servers_found_pick	I-tap ang shop na gusto mong kumonekta.
 server_host_selected	Gamit ang {host} — ilagay ang code ng pagpapares, pagkatapos ay Ipares ngayon.
 print_bill	I-print ang bill
 table_actions	Mga aksyon sa hapag kainan
+order_actions	Mga aksyon sa order
+fire_nothing_held	Walang naka-hold — i-tap muna ang «I-hold» sa isang putahe, saka ito ipapadala ng «Ipadala ang kurso sa kusina»
+hold_already_sent	Nasa kusina na ang putaheng iyan — kanselahin na lang ito
+split_keep_one	Mag-iwan ng kahit isang putahe sa bill na ito
+split_counter_done	Nagawa na ang hiwalay na bill — nasa «Mga draft» ito; i-tap ito roon para kunin ang bayad
+split_evenly_counter_done	Hinati sa {n} bill — nasa «Mga draft» ang iba
 move_merge_table	Ilipat / pagsamahin ang hapag kainan
 move_help	Ilipat ang order ng hapag kainan na ito sa isang bakanteng hapag kainan, o pagsamahin ito sa isang tumatakbong mesa.
 move_target_ph	Pangalan ng hapag-kainan (hal. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Walang cloud plan ang tindahang ito, kaya walang anuma
 msg_cloud_restore_ended	Tapos na ang cloud plan ng tindahang ito, kaya hindi na ma-download ang data nito. I-renew ito sa Tindahan sa cloud, saka subukan muli.
 msg_cloud_restore_support_only	Suporta lang ang plano ng tindahang ito, kaya walang anumang data nito ang cloud.
 msg_cloud_restore_failed	Huminto ang download bago natapos ({why}). Walang itinago sa device na ito at ligtas sa cloud ang data ng tindahan. Subukan muli.
-msg_cloud_restore_done	Bumalik na ang tindahan mula sa Khaynjo Cloud: {n} pagbabago ang na-download. Magtakda ng Owner PIN para buksan ito.
+msg_cloud_restore_done	Bumalik na ang tindahan mula sa Khaynjo Cloud: {n} pagbabago ang na-download. Ilagay ang iyong Owner PIN, o pumili ng bago, para buksan ito.
 msg_cloud_restore_other_device	Bukas pa ang tindahang ito sa ibang device. Hangga't hindi humihinto ang device na iyon, tumatanggap lang ito ng mga pagbabago niyon.
 msg_cloud_restore_downloading	Dina-download ang tindahan mula sa Khaynjo Cloud…
 msg_cloud_restore_has_books	May sarili nang mga libro ang tindahang ito rito, kaya hindi maibabalik dito ang ibang tindahan.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Mga device at data
 settings_grp_cloud	Mga mensahe at cloud
 settings_side_menu	Sidebar: aling mga screen ang ipapakita, at ang pagkakasunod-sunod nila
 settings_side_menu_title	Sidebar
+act_setup_loaded	Na-load ang setup file
+act_setup_undone	Na-undo ang pag-import ng setup
+setup_files_title	Setup file ng tindahan
+setup_files_help	Ilipat ang setup ng tindahan sa ibang device nang hindi nagsa-sign in dito: menu, mga presyo, mga larawan, mga hapag, mga tauhan (hindi kailanman ang kanilang mga PIN) at mga setting. Hindi kailanman ang mga bill o bayad.
+setup_save_btn	I-save ang setup ng tindahan bilang file…
+setup_help_btn	Magpadala ng kopya para sa tulong sa setup…
+setup_load_btn	Mag-load ng setup file…
+setup_undo_btn	I-undo ang huling pag-import ng setup
+setup_changes_btn	I-save ang aking mga pagbabago bilang file…
+setup_open_copy	Magbukas ng kopya ng setup…
+setup_copy_banner	Ito ay kopya ng setup ng {shop}. Hindi ito tumatanggap ng bill at hindi kailanman napupunta sa cloud. Gawin ang mga pagbabago, i-save ang mga ito bilang file at ipadala ito sa tindahan.
+setup_review_title	Tingnan kung ano ang binabago ng file
+setup_review_from	Mula kay {who}, ginawa noong {when}. May ✓: {n} sa {m} pagbabago.
+setup_review_before	Na-load na rito ang file na ito dati.
+setup_review_open_orders	May mga bukas na order: magbabago lang ang mga rate ng buwis kapag naisara na ang mga ito.
+setup_review_tap	Ilalapat ang mga linyang may ✓: i-tap ang isang linya para idagdag o alisin ang ✓ nito. Ang linyang may ? ay nagtatanong kung alin ang tinutukoy: i-tap ito para pumili.
+setup_yes_off	I-tap dito para pumayag sa mga pagbabagong may ⚠ (pera, buwis, mga karapatan)
+setup_yes_on	✓ Pumapayag ka sa mga pagbabagong may ⚠ (pera, buwis, mga karapatan)
+setup_apply	Ilapat ang mga minarkahang pagbabago ({n})
+setup_line_add	idagdag
+setup_line_remove	alisin
+setup_line_new	idagdag bilang bago
+setup_line_same	kapareho ng “{name}”
+setup_line_conflict	binago rin dito: mananatili ang sa iyo maliban kung markahan mo ito ng ✓
+setup_val_changed	binago
+setup_val_photo	bagong larawan
+setup_val_empty	walang laman
+setup_val_on	naka-on
+setup_val_off	naka-off
+setup_applied	Na-load ang setup ({n} pagbabago). Para i-undo: Mga setting → Reserbang kopya → I-undo ang huling pag-import ng setup.
+setup_saved	Na-save ang setup file.
+setup_save_failed	Hindi ma-save ang setup file.
+setup_nothing	Walang anuman sa file na ito na nagbabago sa tindahang ito.
+setup_undone	Na-undo ang pag-import ng setup: {n} ang naibalik, {k} ang pinanatili dahil nagbago ang mga ito mula noon.
+setup_first_summary	I-load ang setup ng “{shop}” na inihanda ni {who}? Gagawa ito ng {n} pagbabago sa bagong tindahang ito: {what}. Makukuha ng mga tauhan ang kanilang mga PIN mula sa iyo mamaya.
+setup_load_it	I-load ito
+setup_copy_opened	Nabuksan ang kopya ng setup ng {shop}. Pumili ng PIN para dito, gawin ang mga pagbabago, pagkatapos ay i-save ang mga ito bilang file sa Mga setting → Reserbang kopya.
+setup_copy_name	{shop} (kopya ng setup)
+setup_kind_unit	Yunit
+setup_kind_conversion	Conversion ng yunit
+setup_kind_tax_rate	Rate ng buwis
+setup_kind_station	Istasyon ng kusina
+setup_kind_category	Kategorya
+setup_kind_area	Lugar
+setup_kind_table	Hapag
+setup_kind_offer	Alok
+setup_kind_dish	Putahe
+setup_kind_staff	Tauhan
+setup_kind_customer	Kustomer
+setup_kind_setting	Setting ng tindahan
+setup_field_name	pangalan
+setup_field_price	presyo
+setup_field_photo	larawan
+setup_field_category	kategorya
+setup_field_station	istasyon ng kusina
+setup_field_tax	buwis
+setup_field_aliases	ibang pangalan
+setup_field_available	mayroon
+setup_field_role	tungkulin
+setup_field_rights	mga karapatan
+setup_field_phone	telepono
+setup_field_note	tala
+setup_field_active	naka-on o naka-off
+setup_field_recipe	resipe
+setup_field_stock	pagsubaybay ng stock
+setup_field_order	pagkakasunod
+setup_field_area	lugar
+setup_field_rate	rate
+setup_field_details	mga detalye
+setup_set_bill	format ng bill
+setup_set_kot	mga tiket sa kusina
+setup_set_tax	buwis
+setup_set_pay	mga bayad
+setup_set_shop	pangalan at logo ng tindahan
+setup_set_screens	mga screen at sidebar
+setup_set_other	ibang mga setting
+pin_hint_old_or_new	Bumalik mula sa cloud ang iyong Owner PIN: ilagay ito, o pumili ng bago
+msg_setup_photo_damaged	May sirang larawan sa setup file. Hingin muli ang file.
+msg_setup_copy_no_tills	Hindi puwedeng magkaroon ng dagdag na kaha ang kopya ng setup.
+msg_setup_copy_no_cloud	Nananatili sa device na ito ang kopya ng setup at hindi kailanman napupunta sa cloud.
+msg_setup_open_orders	Tapusin muna ang mga bukas na order: hindi mababago ang mga rate ng buwis habang may bukas na order.
+msg_xtill_load_setup_file	Mag-load ng setup file
+msg_setup_not_copy	Kopya ng setup lang ang puwedeng mag-save ng mga pagbabago nito bilang file.
+msg_xtill_save_setup_file	Mag-save ng setup file
+msg_setup_needs_yes	Kailangan muna ng hiwalay mong pagpayag ang ilang pagbabago.
+msg_setup_wrong_shop	Ginawa ang mga pagbabagong ito para sa ibang tindahan.
+msg_setup_is_copy	Ang file na ito ay kopya ng isang tindahan para sa tulong sa setup. Buksan ito bilang kopya ng setup sa device ng tumutulong.
+msg_setup_undone_already	Na-undo na ang pag-import na ito.
+msg_setup_copy_no_bills	Ito ay kopya ng setup: hindi ito puwedeng tumanggap ng bill. I-save ang iyong mga pagbabago bilang file at ipadala ito sa tindahan.
+msg_setup_not_setup	Hindi ito setup file ng Khaynjo.
+msg_setup_unknown_kind	May laman ang setup file na ito na hindi kilala ng Khaynjo na ito. I-update muna ang app.
+msg_setup_damaged	Sira o kulang ang setup file na ito. Hingin itong muli.
+msg_setup_newer	Ginawa ang setup file na ito ng mas bagong Khaynjo. I-update muna ang app.
+msg_setup_not_fresh	May mga bill na ang tindahang ito, kaya hindi ito mai-load bilang bagong tindahan.
+msg_xtill_undo_setup_import	I-undo ang pag-import ng setup
+msg_setup_nothing_to_apply	Walang ilalapat

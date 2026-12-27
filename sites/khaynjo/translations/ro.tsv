@@ -193,6 +193,7 @@ shop_cart_empty_hint	Your cart is empty. Choose live cloud storage (GB).
 shop_checkout	Finalizează comanda
 shop_clear	Golește
 shop_checkout_next	Plata continuă pe pagina Cont, unde se deschide fereastra de plată.
+pay_gst_hint	Cumpărați pentru o firmă înregistrată pentru GST? În fereastra de plată, alegeți să adăugați un cod fiscal și introduceți GSTIN-ul. Paddle, care vinde și facturează cloudul nostru în numele nostru, va trece apoi numele firmei și GSTIN-ul pe factură. Ați uitat? Scrieți la support@gotigin.com cu GSTIN-ul dvs. și îl adăugăm pe acea factură.
 shop_state_checking	Verificăm dacă v-ați conectat…
 shop_state_sign_in	Pentru a cumpăra, conectați-vă cu același cont Khaynjo pe care îl folosește aplicația magazinului (în aplicație: Setări → Cont Khaynjo).
 shop_sign_in	Conectați-vă pentru a cumpăra
@@ -324,3 +325,162 @@ plan_custom_blurb	Agreed storage and terms. Quote may be below the self-serve mi
 lang_search_placeholder	Caută printre {n} limbi…
 lang_search_label	Căutare limbi
 lang_no_match	Nicio limbă nu se potrivește
+del_page_title	Ștergeți-vă contul — Khaynjo
+del_heading	Ștergeți contul Khaynjo
+del_lede	Conectați-vă ca să vă ștergeți contul sau ca să recuperați un cont pe care l-ați șters.
+del_done_heading	Contul dumneavoastră a fost șters
+del_code_save	Codul dumneavoastră de recuperare. Este afișat o singură dată (vi l-am trimis și pe e-mail, dacă contul avea e-mail). Păstrați-l într-un loc sigur:
+del_copy	Copiază
+del_finish	Finalizează ștergerea
+del_unfinished_text	Ați șters contul acestei conectări, dar conectarea în sine nu a fost eliminată. Apăsați Finalizează ștergerea ca s-o eliminați.
+del_kept_heading	Contul dumneavoastră șters
+del_kept_fresh	Ca să începeți de la zero, nu faceți nimic: acest cont nou rămâne gol, iar datele păstrate se șterg oricum la data lor.
+del_code_heading	Aveți un cod de recuperare?
+del_code_hint	Dacă ați șters un cont și nu mai aveți e-mailul lui, introduceți codul de recuperare care v-a fost afișat.
+del_code_label	Cod de recuperare
+del_code_find	Caută
+del_card_heading	Ștergeți acest cont
+del_what_intro	Ce se întâmplă:
+del_what_signin	Contul se șterge imediat. Nu vă mai puteți conecta cu el.
+del_what_sync	Localurile nu se mai salvează în cloud, iar celelalte dispozitive nu se mai sincronizează prin el.
+del_what_device	Localul de pe dispozitivele dumneavoastră rămâne, cu toate vânzările. Îl puteți folosi în continuare fără cont.
+del_what_payments	Păstrăm evidența plăților dumneavoastră, așa cum cere legea pentru impozite.
+del_what_paid	Timpul de cloud plătit rămas rămâne la localul lui până se termină. Îl puteți recupera creând un cont cu același e-mail sau cu codul de recuperare.
+del_choice_legend	Datele din cloud ale localurilor (vânzări, meniu, poze, personal, clienți)
+del_purge_now	Șterge-le acum
+del_choice_keep	Păstrează-le blocate, ca să mă pot întoarce după ele
+del_keep_for	Păstrează-le timp de
+del_no_email	Această conectare nu are un e-mail confirmat. Ca să reveniți, veți avea nevoie de codul de recuperare afișat după ștergere: păstrați-l într-un loc sigur.
+del_err_sign_in_again	Ca să confirmați că sunteți dumneavoastră, conectați-vă din nou chiar înainte de ștergere.
+del_sign_in_again	Conectați-vă din nou
+del_type_delete	Scrieți DELETE pentru confirmare
+del_button	Șterge-mi contul
+del_link_hint	Ștergeți contul și datele lui din cloud. Localul de pe dispozitivele dumneavoastră rămâne.
+del_link	Șterge contul…
+del_copied	Copiat.
+del_err_keep_too_long	Datele pot fi păstrate doar până la sfârșitul ultimului an plătit sau 30 de zile dacă nu aveți unul.
+del_err_not_found	Nu este păstrat nimic pentru acest e-mail sau cod de recuperare.
+del_err_generic	Cloud-ul nu a putut face asta acum. Încercați din nou peste puțin timp.
+del_kept_until	Ați șters un cont pe {deleted}. Datele din cloud ale localurilor lui sunt păstrate până pe {until}.
+del_kept_paid_only	Ați șters un cont pe {deleted}. Datele lui din cloud nu mai există, dar a rămas timp de cloud plătit.
+del_shop_unnamed	Local
+del_shop_paid	{name}: plătit până pe {date}
+del_restore	Restaurează localul meu
+del_restored	Restaurat. Localul este din nou în acest cont. Deschideți aplicația pe dispozitivul localului și conectați-vă cu acest cont ca să-l sincronizați.
+del_restored_paid	Restaurat. Timpul de cloud plătit este din nou în acest cont. Deschideți aplicația pe dispozitivul localului și conectați-vă cu acest cont: localul umple din nou cloud-ul.
+del_purge_confirm	Apăsați din nou ca să le ștergeți definitiv
+del_purged	Șters. Se păstrează doar evidența plăților și timpul plătit rămas.
+del_shops_intro	Localurile din acest cont:
+del_keep_until_paid	Până la sfârșitul anului plătit ({date})
+del_keep_days	{n} de zile
+del_keep_note	Păstrate blocate până pe {date}, apoi șterse definitiv. Ca să le recuperați, creați un cont cu același e-mail și confirmați-l sau folosiți codul de recuperare.
+del_button_keep	Șterge-mi contul, păstrează datele
+del_err_type_delete	Scrieți DELETE (cu majuscule) pentru confirmare.
+del_done_kept	Datele din cloud ale localurilor sunt păstrate, blocate, până pe {date}. Apoi sunt șterse definitiv.
+del_done_now	Datele din cloud ale localurilor au fost șterse.
+del_done_paid	Timpul de cloud plătit durează până pe {date}. Până atunci îl puteți recupera pentru același local.
+del_done_device	Localul de pe dispozitivele dumneavoastră nu este atins.
+del_signin_removed	Contul și conectarea lui au fost șterse.
+del_signin_left	Contul este închis, dar conectarea lui nu a putut fi eliminată. Conectați-vă din nou pe această pagină și apăsați Finalizează ștergerea.
+del_sign_in_now	Acum conectați-vă din nou ca să continuați ștergerea.
+onsite_err_not_onsite	Acest agent nu preia lucrări la fața locului. Verifică împreună cu el ID-ul de agent.
+onsite_err_too_many	Ai deja 5 cereri deschise. Finalizează sau anulează mai întâi una dintre ele.
+onsite_err_state	Acest pas nu mai este posibil. Pagina arată acum în ce stadiu este lucrarea.
+onsite_err_fields	Completează toate câmpurile.
+onsite_err_amount	Serviciul de plată nu poate accepta această sumă. Am fost anunțați și te vom contacta în legătură cu oferta de preț.
+onsite_err_pay_off	Plățile pentru ajutorul la fața locului nu sunt încă disponibile. Încearcă din nou mai târziu.
+onsite_err_generic	Nu a funcționat. Încearcă din nou peste câteva minute.
+onsite_no_shop_yet	Încă niciun magazin sau nu este în această listă
+onsite_sent	Cerere trimisă. Agentul primește un e-mail și îți trimite aici o ofertă de preț.
+onsite_st_requested	Se așteaptă oferta de la {agent}.
+onsite_st_quoted	{agent} a trimis o ofertă. Gotigin o verifică.
+onsite_st_approved	Oferta ta este gata. Plătește către Gotigin pentru a confirma lucrarea.
+onsite_st_paid	Plătit. {agent} va veni să facă lucrarea.
+onsite_st_done	{agent} spune că lucrarea este gata. Magazinul tău funcționează? Dacă nu răspunzi până la {date}, considerăm că da.
+onsite_st_running	Magazinul tău funcționează. Asistență de la {agent} până la {date}.
+onsite_st_complaint	Am primit reclamația ta. Plățile către agent care nu au fost încă făcute sunt oprite și te vom contacta.
+onsite_st_refunded	Închis cu o rambursare de {amount} fără taxe (și taxa aferentă se returnează).
+onsite_st_closed	Finalizat.
+onsite_st_cancelled	Anulat.
+onsite_st_declined	{agent} nu a putut prelua această lucrare. Nu s-a plătit nimic.
+onsite_job_ref	Lucrarea {ref}
+onsite_note	Notă: {note}
+onsite_pay	Plătește {amount} + taxe
+onsite_running	Magazinul meu funcționează
+onsite_requote	Cere o ofertă nouă
+onsite_cancel	Anulează cererea
+onsite_complain	Am o nemulțumire
+onsite_pay_rule4	Plătești către Gotigin, nu agentului. Dacă nu ești mulțumit, partea încă neplătită agentului îți este rambursată. Dacă agentul nu vine deloc, trimitem alt agent sau îți dăm totul înapoi.
+pay_gst_hint_onsite	Cumperi pentru o firmă înregistrată pentru GST? În fereastra de plată, alege să adaugi un cod fiscal și introdu GSTIN-ul.
+onsite_q_work	Manoperă
+onsite_q_travel	Deplasare
+onsite_q_other	Alte costuri
+onsite_q_total	Total fără taxe
+onsite_q_support	Include {days} zile de asistență după ce magazinul tău funcționează.
+onsite_complain_what	Ce nu a mers bine?
+onsite_complain_rule2	Plățile către agent care nu au fost încă făcute se opresc imediat, iar noi analizăm situația. Dacă rambursăm, primești înapoi partea încă neplătită agentului: acum {amount} fără taxe. Dacă agentul nu a venit deloc, trimitem alt agent sau îți dăm totul înapoi.
+onsite_complain_send	Trimite reclamația
+onsite_complain_done	Reclamație trimisă. Te vom contacta.
+onsite_paid	Plată primită. Agentul a fost anunțat să înceapă.
+onsite_paying	Plată primită. Se confirmă…
+onsite_pay_failed	Plata nu a trecut, deci nu s-au luat bani. Poți încerca din nou cu alt card sau altă metodă.
+agent_err_link	Acest link nu deschide nicio lucrare. Poate a fost înlocuit de unul mai nou: folosește linkul din cel mai recent e-mail de la Gotigin.
+agent_err_quote2	Verifică sumele: niciuna nu poate fi sub 0, totalul trebuie să fie mai mare decât 0, iar asistența de cel mult 45 de zile.
+agent_err_over_max	Totalul depășește {max}. Stabiliți cu clientul un preț mai mic sau cereți-i firmei Gotigin să permită mai mult pentru această lucrare.
+agent_st_requested	Vorbește cu clientul, stabiliți prețul și trimite oferta.
+agent_st_quoted	Ofertă trimisă. Gotigin o verifică; până atunci o mai poți modifica.
+agent_st_approved	Gotigin ți-a aprobat oferta. Așteaptă ca clientul să plătească înainte să începi.
+agent_st_paid	Clientul a plătit către Gotigin. Poți începe lucrarea.
+agent_st_done	Lucrare marcată ca finalizată. Se așteaptă confirmarea clientului că magazinul funcționează.
+agent_st_running	Magazinul funcționează. Asistența continuă până la încheierea zilelor de asistență.
+agent_st_complaint	Clientul a făcut o reclamație. Plățile tale încă neefectuate sunt suspendate cât timp Gotigin analizează situația.
+agent_st_refunded	Închis cu rambursare către client.
+agent_st_closed	Finalizat: toate tranșele sunt plătite.
+agent_st_cancelled	Clientul a anulat această cerere.
+agent_st_declined	Ai refuzat această lucrare.
+agent_preview	Total {total} fără taxe. Gotigin păstrează {share}% ({gotigin}). Tu primești {agent}, în tranșe.
+agent_part_1	după ce clientul a plătit
+agent_part_2	când magazinul funcționează
+agent_part_after	la {days} zile după ce magazinul funcționează, fără reclamații deschise
+agent_part_paid_days	la {days} zile după ce clientul a plătit
+agent_ps_due	de plătit acum
+agent_ps_waiting	încă nu e scadent
+agent_ps_due_on	de plătit la {date}
+agent_ps_held	suspendat (reclamație)
+agent_ps_paid	plătit
+agent_ps_refunded	rambursat clientului
+agent_ps_reclaim	de restituit către Gotigin
+agent_ps_recovered	restituit
+agent_part_line	{amount} ({percent}%) · {when}
+agent_pay_total	Total {total} fără taxe. Gotigin păstrează {share}%. Tu primești {agent}.
+agent_quote_sent	Oferta a fost trimisă către Gotigin.
+agent_done_sent	Mulțumim. Clientului i s-a cerut să confirme.
+onsite_heading	Ajutor la fața locului de la un agent
+onsite_hint	Un agent poate veni la magazinul tău să instaleze programul, să încarce meniul și șabloanele și să te ajute după aceea. Tu și agentul stabiliți prețul. Plătești către Gotigin, niciodată agentului, iar Gotigin îl plătește pe agent în tranșe: dacă nu ești mulțumit, partea încă neplătită agentului ți se returnează.
+onsite_ask	Cere ajutorul unui agent
+onsite_your_name	Numele tău
+onsite_phone	Număr de telefon pentru agent
+onsite_place	Adresa magazinului
+onsite_shop	Care magazin
+onsite_needs	La ce ai nevoie de ajutor?
+onsite_share_hint	Doar agentul pe care îl indici și Gotigin văd aceste date.
+onsite_send	Trimite cererea
+agent_page_title	Lucrare la fața locului — Khaynjo
+agent_heading	Lucrarea ta la fața locului
+agent_lede	Această pagină privată este pentru agentul numit în lucrare. Nu da nimănui linkul ei.
+agent_loading	Se deschide lucrarea…
+agent_customer	Client
+agent_quote_heading	Oferta ta
+agent_quote_hint	Scrie prețul stabilit cu clientul, fără taxe. Paddle adaugă taxele când plătește clientul. Gotigin verifică oferta înainte ca clientul să o vadă.
+agent_quote_max	Totalul poate fi de cel mult {max} fără taxe, deplasarea inclusă.
+agent_work_rupees	Manoperă (₹)
+agent_travel_rupees	Deplasare (₹)
+agent_other_rupees	Alte costuri (₹)
+agent_support_days	Zile de asistență incluse
+agent_note	Notă pentru client și Gotigin (opțional)
+agent_send_quote	Trimite oferta
+agent_decline	Nu pot prelua această lucrare
+agent_pay_heading	Ce primești
+agent_done_heading	După vizită
+agent_done_hint	Când lucrarea e gata, apasă Lucrare finalizată. Clientului i se cere să confirme că magazinul funcționează.
+agent_done	Lucrare finalizată

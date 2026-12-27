@@ -191,6 +191,18 @@ settings_sec_bill	Rēķina un KOT formāts
 settings_sec_selling	Akcijas un pārdošana
 bill_kot_tab_bill	Rēķins
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	Tiek sūtīts WhatsApp kā PDF uz A4 lapām; garš rēķins turpinās nākamajās lapās. Kamēr to šeit nemainīsiet, tas paliek tāds pats kā rēķins.
+wa_format_reset_done	WhatsApp rēķins atkal ir tāds pats kā rēķins
+bill_kot_tab_sms	SMS
+sms_bill_default	Paldies, ka apmeklējāt {shop}. Rēķins {bill_no}, kopā {total}, {date}.
+sms_format_note	Tiek sūtīts kā īsziņa no veikala SMS tālruņa uz klienta numuru. Uzrakstiet savu tekstu vai atstājiet šo; pieskarieties laukam, lai to pievienotu.
+sms_format_ph	Jūsu rēķina SMS teksts
+sms_count_line	Katrs rēķins izmanto {n} SMS: {used} rakstzīmes, vienā SMS ietilpst {per}.
+sms_no_gateway	Vēl nav sapārots neviens SMS tālrunis. Sapārojiet to sadaļā Iestatījumi → SMS; tad kase varēs atzīmēt SMS.
+sms_format_reset_done	Rēķina SMS atkal izmanto gatavo tekstu
+sms_send_bill	Sūtīt SMS
+sms_bill_waits	rēķina SMS gaida: SMS tālrunis neatbild
 settings_sec_alerts	Paziņojumi
 alerts_help	Cik ilgi statusa ziņas paliek ekrānā jums (šī pieteikšanās).
 snack_secs_ph	Sekundes (3–60, noklusējums 10)
@@ -336,6 +348,7 @@ device_use_q	Kā šī ierīce tiks lietota?
 choose_server	Izvēlieties serveri
 choose_server_hint	Atveriet esošu serveri vai izveidojiet jaunu citam uzņēmumam.
 create_new_server	Izveidot jaunu serveri
+shop_open_elsewhere	Šis veikals jau ir atvērts citā Khaynjo logā šajā datorā. Izmantojiet to logu vai aizveriet to un mēģiniet vēlreiz.
 open_server	Atvērt
 new_server_name_ph	Jaunā servera nosaukums (nav obligāts)
 server_remove_pin_ph	Īpašnieka PIN, lai noņemtu serveri
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Jaunas puses veids (piegādātājs)
 next_order	Nākamais pasūtījums (notīrīt galdu)
 nav_drafts	Melnraksti
 park_draft	Atlikt melnrakstu
-drafts_help	Letes pasūtījumi, kurus esat atlikuši pusceļā — grāmatvedībā tie nonāk tikai pēc «Ņemt maksājumu». Pieskarieties kartītei, lai turpinātu sadaļā «Pasūtījums»; «Atmest melnrakstu» dzēš melnrakstu. «Dienas slēgšana» tos nenotīra.
+drafts_help	Letes pasūtījumi, kurus esat atlikuši pusceļā — grāmatvedībā tie nonāk tikai pēc «Ņemt maksājumu». Sadaļā «Pasūtījums» («Lete», «Līdzi» vai «Piegāde») «Atlikt melnrakstu» pārvieto atvērto grozu šeit, tāpat arī «Dalīt rēķinu». Pieskarieties kartītei, lai turpinātu sadaļā «Pasūtījums»; «Atmest melnrakstu» dzēš melnrakstu. «Dienas slēgšana» tos nenotīra.
 drafts_park_nothing	Nav ko atlikt — pievienojiet pozīcijas grozam
 drafts_park_counter_only	«Atlikt melnrakstu» ir tikai letes pasūtījumiem — izejiet no galda pasūtījuma vai izmantojiet «Zāle»
 drafts_parked	Atlikts sadaļā «Melnraksti» — lete ir brīva
@@ -520,7 +533,7 @@ drafts_discard	Atmest melnrakstu
 drafts_discarded	Melnraksts atmests
 drafts_gone	Šī melnraksta sarakstā vairs nav
 drafts_closed	Šis melnraksts jau ir apmaksāts vai atmests
-drafts_empty	Melnrakstu vēl nav. Sadaļā «Lete» pievienojiet ēdienus un pieskarieties «Atlikt melnrakstu».
+drafts_empty	Melnrakstu vēl nav.
 drafts_card_kind	Melnraksts
 drafts_card_no_lines	Nav rindu
 drafts_card_lines	rindas
@@ -599,11 +612,13 @@ floor_zoom_auto	Automātiski
 backup_auto	Dublējas automātiski katru dienu · pēdējais {when} · pēdējās 14 dienas tiek glabātas mapē {dir}.
 backup_auto_none	Dublējas automātiski katru dienu — pirmais notiks pēc brīža.
 backup_copy_to	Kopijas arī nonāk mapē {dir}.
+backup_store_note	Šī ir Microsoft Store lietotne: to atinstalējot, šis veikals un tā dublējumi tiek izdzēsti no šī datora. Lai glabātu kopiju citur, izmantojiet “Kopēt dublējumus arī mapē…”
 backup_copy_btn	Kopēt dublējumus arī mapē…
 autostart_off	Sākt kopā ar šo datoru
 autostart_on	Sākas kopā ar šo datoru ✓ — pieskarieties, lai apturētu
 autostart_done_on	Šis dators tagad atver lietotni, kad ieslēdzas — veikala serveris atgriežas pēc strāvas pārrāvuma.
 autostart_done_off	Šis dators vairs neatver lietotni, kad ieslēdzas.
+autostart_off_in_windows	Windows to ir izslēgusi. Ieslēdziet Khaynjo startēšanas lietotnēs.
 device_forgotten	Veikals aizmirsa šo ierīci — savienojiet to pārī vēlreiz ar veikala pašreizējo kodu. Tajā gaidošie pasūtījumi tiek paturēti.
 lan_offline	Veikala serveris nav sasniedzams
 forget_device	Aizmirst
@@ -791,12 +806,19 @@ cloud_sending_code	Sūta kodu…
 cloud_code_sent	Kods nosūtīts uz {phone}. Ievadiet to zemāk.
 cloud_continue_with	Turpināt ar {provider}
 cloud_finish_in_browser	Pabeidziet pierakstīšanos ar {provider} pārlūkā…
+cloud_browser_wait_left	Gaidīšana beigsies pēc {time}.
+cloud_open_page_again	Atvērt lapu vēlreiz
 cloud_shop	Mākoņa veikals
+cloud_shop_on_web	Iegādājieties vai atjaunojiet Khaynjo Cloud vietnē khaynjo.com
 cloud_sign_out	Izrakstīties
 cloud_signed_out	Izrakstīšanās pabeigta. Šis veikals vairs netiek sinhronizēts no šīs ierīces; tā kopija mākonī tiek saglabāta.
 cloud_sign_out_shop_device	Izrakstiet veikalu veikala ierīcē
 cloud_sign_out_owner_only	Tikai īpašnieks var izrakstīt šo veikalu no Khaynjo mākoņa
 cloud_sign_out_nothing	Šis veikals nav pierakstījies Khaynjo mākonī
+cloud_delete_or_restore	Dzēst vai atjaunot kontu
+cloud_delete_or_restore_help	Atver khaynjo.com/account/delete, kur varat dzēst savu Khaynjo kontu un tā mākoņa datus vai atgūt izdzēstu kontu. Veikals šajā ierīcē paliek.
+cloud_delete_opening	Atver konta lapu jūsu pārlūkā…
+cloud_restore_deleted_first	Šis veikals bija Khaynjo kontā ar jūsu e-pastu, ko jūs izdzēsāt, un tā mākoņa dati tiek glabāti. Šeit nekas netika mainīts. Lai to lietotu ar {user}, nospiediet {button}, pierakstieties tur ar {user} un izvēlieties “Atjaunot manu veikalu”. Pēc tam pierakstieties šeit vēlreiz.
 unmark	Noņemt atzīmi
 update_my_password	Atjaunināt manu paroli
 update_my_pin	Atjaunināt manu pieteikšanos
@@ -1066,6 +1088,12 @@ servers_found_pick	Pieskarieties veikalam, ar kuru vēlaties savienoties.
 server_host_selected	Lieto {host} — ievadiet pāra kodu, tad Savienot pārī tagad.
 print_bill	Drukāt rēķinu
 table_actions	Galda darbības
+order_actions	Pasūtījuma darbības
+fire_nothing_held	Nekas nav aizturēts — vispirms pieskarieties «Aizturēt» pie ēdiena, tad «Sūtīt ēdienu» to nosūtīs
+hold_already_sent	Šis ēdiens jau ir virtuvē — tā vietā atceliet to
+split_keep_one	Atstājiet šajā rēķinā vismaz vienu ēdienu
+split_counter_done	Atsevišķs rēķins izveidots — tas ir sadaļā «Melnraksti»; pieskarieties tam tur, lai ņemtu maksājumu
+split_evenly_counter_done	Sadalīts {n} rēķinos — pārējie ir sadaļā «Melnraksti»
 move_merge_table	Pārvietot / apvienot galdu
 move_help	Pārvietojiet šī galda pasūtījumu uz brīvu galdu vai apvienojiet to ar darbojošos.
 move_target_ph	Galda nosaukums (piem. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Šim veikalam nav mākoņa plāna, tāpēc mākonī na
 msg_cloud_restore_ended	Šī veikala mākoņa plāns ir beidzies, tāpēc tā datus vairs nevar lejupielādēt. Pagariniet to mākoņa veikalā un mēģiniet vēlreiz.
 msg_cloud_restore_support_only	Šī veikala plāns ietver tikai atbalstu, tāpēc mākonī nav tā datu.
 msg_cloud_restore_failed	Lejupielāde apstājās pirms beigām ({why}). Šajā ierīcē nekas netika saglabāts, un veikala dati mākonī ir drošībā. Mēģiniet vēlreiz.
-msg_cloud_restore_done	Veikals ir atgriezies no Khaynjo Cloud: lejupielādētas izmaiņas: {n}. Lai to atvērtu, iestatiet īpašnieka PIN.
+msg_cloud_restore_done	Veikals ir atgriezies no Khaynjo Cloud: lejupielādētas izmaiņas: {n}. Lai to atvērtu, ievadiet savu īpašnieka PIN vai izvēlieties jaunu.
 msg_cloud_restore_other_device	Šis veikals vēl ir atvērts citā ierīcē. Kamēr tā ierīce neapstājas, šī tikai saņem tās izmaiņas.
 msg_cloud_restore_downloading	Lejupielādē veikalu no Khaynjo Cloud…
 msg_cloud_restore_has_books	Šim veikalam šeit jau ir savas grāmatas, tāpēc tajā nevar atjaunot citu veikalu.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Ierīces un dati
 settings_grp_cloud	Ziņas un mākonis
 settings_side_menu	Sānjosla: kuri ekrāni redzami un to secība
 settings_side_menu_title	Sānjosla
+act_setup_loaded	Iestatījumu fails ielādēts
+act_setup_undone	Iestatījumu importēšana atsaukta
+setup_files_title	Veikala iestatījumu fails
+setup_files_help	Pārnesiet veikala iestatījumus starp ierīcēm, nepiesakoties tajā: ēdienkarte, cenas, foto, galdi, personāls (nekad viņu PIN) un iestatījumi. Nekad rēķini vai maksājumi.
+setup_save_btn	Saglabāt veikala iestatījumus kā failu…
+setup_help_btn	Nosūtīt kopiju palīdzībai ar iestatīšanu…
+setup_load_btn	Ielādēt iestatījumu failu…
+setup_undo_btn	Atsaukt pēdējo iestatījumu importēšanu
+setup_changes_btn	Saglabāt manas izmaiņas kā failu…
+setup_open_copy	Atvērt iestatījumu kopiju…
+setup_copy_banner	Šī ir veikala {shop} iestatījumu kopija. Tā neveido rēķinus un nekad nenonāk mākonī. Veiciet izmaiņas, tad saglabājiet tās kā failu un nosūtiet veikalam.
+setup_review_title	Pārbaudiet, ko fails maina
+setup_review_from	No {who}, izveidots {when}. Atzīmētas ✓: {n} no {m} izmaiņām.
+setup_review_before	Šis fails šeit jau tika ielādēts.
+setup_review_open_orders	Daži pasūtījumi ir atvērti: nodokļu likmes mainās tikai pēc to slēgšanas.
+setup_review_tap	Rindas ar ✓ tiks piemērotas: pieskarieties rindai, lai pievienotu vai noņemtu tās ✓. Rinda ar ? jautā, kura ir domāta: pieskarieties, lai izvēlētos.
+setup_yes_off	Pieskarieties šeit, lai piekristu ar ⚠ atzīmētajām izmaiņām (nauda, nodokļi, tiesības)
+setup_yes_on	✓ Jūs piekrītat ar ⚠ atzīmētajām izmaiņām (nauda, nodokļi, tiesības)
+setup_apply	Piemērot atzīmētās izmaiņas ({n})
+setup_line_add	pievienot
+setup_line_remove	noņemt
+setup_line_new	pievienot kā jaunu
+setup_line_same	tas pats, kas “{name}”
+setup_line_conflict	mainīts arī šeit: jūsu paliek, ja vien neatzīmējat ✓
+setup_val_changed	mainīts
+setup_val_photo	jauns foto
+setup_val_empty	tukšs
+setup_val_on	ieslēgts
+setup_val_off	izslēgts
+setup_applied	Iestatījumi ielādēti (izmaiņas: {n}). Lai atsauktu: Iestatījumi → Dublējums → Atsaukt pēdējo iestatījumu importēšanu.
+setup_saved	Iestatījumu fails saglabāts.
+setup_save_failed	Neizdevās saglabāt iestatījumu failu.
+setup_nothing	Nekas šajā failā nemaina šo veikalu.
+setup_undone	Iestatījumu importēšana atsaukta: atjaunoti {n}, paturēti {k}, jo kopš tā laika mainīti.
+setup_first_summary	Ielādēt veikala “{shop}” iestatījumus, ko sagatavoja {who}? Tas veiks {n} izmaiņas šajā jaunajā veikalā: {what}. Personāls savus PIN saņems no jums vēlāk.
+setup_load_it	Ielādēt
+setup_copy_opened	Veikala {shop} iestatījumu kopija atvērta. Izvēlieties tai PIN, veiciet izmaiņas, tad saglabājiet tās kā failu sadaļā Iestatījumi → Dublējums.
+setup_copy_name	{shop} (iestatījumu kopija)
+setup_kind_unit	Vienība
+setup_kind_conversion	Vienību pārrēķins
+setup_kind_tax_rate	Nodokļa likme
+setup_kind_station	Virtuves stacija
+setup_kind_category	Kategorija
+setup_kind_area	Zona
+setup_kind_table	Galds
+setup_kind_offer	Piedāvājums
+setup_kind_dish	Ēdiens
+setup_kind_staff	Personāls
+setup_kind_customer	Klients
+setup_kind_setting	Veikala iestatījums
+setup_field_name	nosaukums
+setup_field_price	cena
+setup_field_photo	foto
+setup_field_category	kategorija
+setup_field_station	virtuves stacija
+setup_field_tax	nodoklis
+setup_field_aliases	citi nosaukumi
+setup_field_available	pieejams
+setup_field_role	loma
+setup_field_rights	tiesības
+setup_field_phone	tālrunis
+setup_field_note	piezīme
+setup_field_active	ieslēgts vai izslēgts
+setup_field_recipe	recepte
+setup_field_stock	krājumu uzskaite
+setup_field_order	secība
+setup_field_area	zona
+setup_field_rate	likme
+setup_field_details	detaļas
+setup_set_bill	rēķina formāts
+setup_set_kot	virtuves kvītis
+setup_set_tax	nodoklis
+setup_set_pay	maksājumi
+setup_set_shop	veikala nosaukums un logo
+setup_set_screens	ekrāni un sānjosla
+setup_set_other	citi iestatījumi
+pin_hint_old_or_new	Jūsu īpašnieka PIN atgriezās no mākoņa: ievadiet to vai izvēlieties jaunu
+msg_setup_photo_damaged	Foto iestatījumu failā ir bojāts. Palūdziet failu vēlreiz.
+msg_setup_copy_no_tills	Iestatījumu kopijai nevar būt papildu kases.
+msg_setup_copy_no_cloud	Iestatījumu kopija paliek šajā ierīcē un nekad nenonāk mākonī.
+msg_setup_open_orders	Vispirms pabeidziet atvērtos pasūtījumus: nodokļu likmes nevar mainīt, kamēr pasūtījumi ir atvērti.
+msg_xtill_load_setup_file	Ielādēt iestatījumu failu
+msg_setup_not_copy	Tikai iestatījumu kopija var saglabāt savas izmaiņas kā failu.
+msg_xtill_save_setup_file	Saglabāt iestatījumu failu
+msg_setup_needs_yes	Dažām izmaiņām vispirms vajag jūsu atsevišķu piekrišanu.
+msg_setup_wrong_shop	Šīs izmaiņas tika veiktas citam veikalam.
+msg_setup_is_copy	Šis fails ir veikala kopija palīdzībai ar iestatīšanu. Atveriet to kā iestatījumu kopiju palīga ierīcē.
+msg_setup_undone_already	Šī importēšana jau tika atsaukta.
+msg_setup_copy_no_bills	Šī ir iestatījumu kopija: tā nevar veidot rēķinus. Saglabājiet izmaiņas kā failu un nosūtiet to veikalam.
+msg_setup_not_setup	Šis nav Khaynjo iestatījumu fails.
+msg_setup_unknown_kind	Šajā iestatījumu failā ir kaut kas, ko šī Khaynjo versija nezina. Vispirms atjauniniet lietotni.
+msg_setup_damaged	Šis iestatījumu fails ir bojāts vai nepilnīgs. Palūdziet to vēlreiz.
+msg_setup_newer	Šo iestatījumu failu izveidoja jaunāka Khaynjo versija. Vispirms atjauniniet lietotni.
+msg_setup_not_fresh	Šim veikalam jau ir rēķini, tāpēc to nevar ielādēt kā jaunu veikalu.
+msg_xtill_undo_setup_import	Atsaukt iestatījumu importēšanu
+msg_setup_nothing_to_apply	Nav ko piemērot

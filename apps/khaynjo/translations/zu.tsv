@@ -191,6 +191,18 @@ settings_sec_bill	Inkokhelo yesivakashi sesivakashi nefomethi KOT
 settings_sec_selling	Amasu nokuthengisa
 bill_kot_tab_bill	Ibhili
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	Ithunyelwa ku-WhatsApp njenge-PDF emakhasini e-A4; isikweletu eside siqhubeka kwamanye amakhasi. Uze uyishintshe lapha, ihlala ifana nesikweletu.
+wa_format_reset_done	Isikweletu se-WhatsApp siphinde safana nesikweletu
+bill_kot_tab_sms	SMS
+sms_bill_default	Siyabonga ngokuvakashela {shop}. Isikweletu {bill_no}, isamba {total}, {date}.
+sms_format_note	Ithunyelwa njengomlayezo obhaliwe isuka kufoni ye-SMS yesitolo iye enombolweni yekhasimende. Bhala umbhalo wakho noma ugcine lo; thepha inkambu ukuyengeza.
+sms_format_ph	Umbhalo we-SMS wesikweletu sakho
+sms_count_line	Isikweletu ngasinye sisebenzisa ama-SMS angu-{n}: izinhlamvu ezingu-{used}, i-SMS eyodwa ithwala {per}.
+sms_no_gateway	Ayikho ifoni ye-SMS esexhunyiwe okwamanje. Yixhume kokuthi Izilungiselelo → SMS; bese ikhawunta ingakhetha i-SMS.
+sms_format_reset_done	I-SMS yesikweletu isebenzisa futhi umbhalo osulungile
+sms_send_bill	Thumela i-SMS
+sms_bill_waits	i-SMS yesikweletu iyalinda: ifoni ye-SMS ayiphenduli
 settings_sec_alerts	Izexwayiso
 alerts_help	Imilayezo yesimo ihlala isikhathi esingakanani esikrinini kuwe (lokhu kungena ngemvume).
 snack_secs_ph	Amasekhondi (3–60, okuzenzakalelayo 10)
@@ -336,6 +348,7 @@ device_use_q	Izosetshenziswa kanjani le divayisi?
 choose_server	Khetha iseva
 choose_server_hint	Vula iseva ekhona, noma udale enye ibhizinisi.
 create_new_server	Dala iseva entsha
+shop_open_elsewhere	Lesi sitolo sesivuliwe kwelinye iwindi le-Khaynjo kule khompyutha. Sebenzisa lelo windi, noma ulivale bese uzama futhi.
 open_server	Vula
 new_server_name_ph	Igama leseva entsha (uyazikhethela)
 server_remove_pin_ph	Umnikazi PIN ukususa iseva
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Ikhasimende elisha noma uhlobo lomhlinzeki (Umphakeli
 next_order	I-oda elilandelayo (sula ideski)
 nav_drafts	Okusalungiswa
 park_draft	Beka njengokusalungiswa
-drafts_help	Ama-oda asekhawunta owabeke eceleni phakathi nendawo — awangeni ezincwadini kuze kube «Thatha inkokhelo». Thepha ikhadi ukuze uqhubeke nalo ku-«I-oda yokudlela»; «Lahla okusalungiswa» isusa okusalungiswa. «Ukuvalwa kosuku» ayikusuli lokhu.
+drafts_help	Ama-oda asekhawunta owabeke eceleni phakathi nendawo — awangeni ezincwadini kuze kube «Thatha inkokhelo». Ku-«I-oda yokudlela» («Ikhawunta», «I-Takeaway» noma «Ukulethwa»), «Beka njengokusalungiswa» ibeka inqola evuliwe lapha, kanjalo ne-«Hlukanisa ibhili yesivakashi». Thepha ikhadi ukuze uqhubeke nalo ku-«I-oda yokudlela»; «Lahla okusalungiswa» isusa okusalungiswa. «Ukuvalwa kosuku» ayikusuli lokhu.
 drafts_park_nothing	Akukho okungabekwa eceleni — engeza izinto ekalishini
 drafts_park_counter_only	«Beka njengokusalungiswa» ingeyama-oda asekhawunta kuphela — shiya i-oda letafula noma usebenzise «Ihholo lokudlela»
 drafts_parked	Kubekwe ku-«Okusalungiswa» — ikhawunta ayinalutho
@@ -520,7 +533,7 @@ drafts_discard	Lahla okusalungiswa
 drafts_discarded	Okusalungiswa kulahliwe
 drafts_gone	Lokho okusalungiswa akusekho ohlwini
 drafts_closed	Lokho okusalungiswa sekukhokhelwe noma kulahliwe
-drafts_empty	Akukabi khona okusalungiswa. Ku-«Ikhawunta», engeza izitsha bese uthepha «Beka njengokusalungiswa».
+drafts_empty	Akukabi khona okusalungiswa.
 drafts_card_kind	Okusalungiswa
 drafts_card_no_lines	Ayikho imigqa
 drafts_card_lines	imigqa
@@ -599,11 +612,13 @@ floor_zoom_auto	Okuzenzakalelayo
 backup_auto	Kwenziwe isipele ngokuzenzakalela nsuku zonke · okokugcina {when} · izinsuku zokugcina eziyi-14 zigcinwa kokuthi {dir}.
 backup_auto_none	Yenziwa isipele ngokuzenzakalelayo nsuku zonke — eyokuqala iqalisa ngemva kwesikhashana.
 backup_copy_to	Amakhophi aya kokuthi {dir}.
+backup_store_note	Lolu uhlelo lokusebenza lwe-Microsoft Store: ukulukhipha kususa lesi sitolo nezipele zaso kule khompyutha. Ukugcina ikhophi kwenye indawo, sebenzisa Futhi kopisha izipele kufolda...
 backup_copy_btn	Futhi kopisha izipele kufolda...
 autostart_off	Qala ngale khompyutha
 autostart_on	Iqala ngale khompyutha ✓ — cindezela ukuze umise
 autostart_done_on	Le khompyutha manje ivula uhlelo lokusebenza uma iqala - iseva yesitolo ibuyile ngemva kokunqanyulwa kwamandla.
 autostart_done_off	Le khompyutha ayisaluvuli uhlelo lokusebenza uma iqala.
+autostart_off_in_windows	I-Windows iyivalile le nto. Vula i-Khaynjo kuzinhlelo zokuqalisa.
 device_forgotten	Isitolo sikhohlwe lolu cingo — lubhanqe futhi nekhodi yamanje yesitolo. Imiyalo elindile kuyo igcinwa.
 lan_offline	Iseva yokuthenga ayifinyeleleki
 forget_device	Khohlwa
@@ -791,12 +806,19 @@ cloud_sending_code	Kuthunyelwa ikhodi…
 cloud_code_sent	Ikhodi ithunyelwe ku-{phone}. Yifake ngezansi.
 cloud_continue_with	Qhubeka nge-{provider}
 cloud_finish_in_browser	Qedela ukungena nge-{provider} kusiphequluli sakho…
+cloud_browser_wait_left	Ukulinda kuzoma ngemva kwe-{time}.
+cloud_open_page_again	Phinda uvule ikhasi
 cloud_shop	Isitolo sefu
+cloud_shop_on_web	Thenga noma uvuselele i-Khaynjo Cloud ku-khaynjo.com
 cloud_sign_out	Phuma
 cloud_signed_out	Uphumile. Lesi sitolo asisavumelaniswa kule divayisi; ikhophi yaso efwini iyagcinwa.
 cloud_sign_out_shop_device	Khipha isitolo kudivayisi yesitolo
 cloud_sign_out_owner_only	Umnikazi kuphela ongakhipha lesi sitolo efwini le-Khaynjo
 cloud_sign_out_nothing	Lesi sitolo asingenile efwini le-Khaynjo
+cloud_delete_or_restore	Susa noma buyisela i-akhawunti
+cloud_delete_or_restore_help	Ivula i-khaynjo.com/account/delete, lapho ungasusa khona i-akhawunti yakho ye-Khaynjo nedatha yayo yefu, noma ubuyise i-akhawunti oyisusile. Isitolo esikule divayisi sihlala.
+cloud_delete_opening	Kuvulwa ikhasi le-akhawunti esipheqululini sakho…
+cloud_restore_deleted_first	Lesi sitolo besikwi-akhawunti ye-Khaynjo ene-imeyili yakho oyisusile, futhi idatha yaso yefu igciniwe. Akukho okushintshiwe lapha. Ukuze usisebenzise no-{user}, cindezela okuthi {button}, ungene lapho ngo-{user} bese ukhetha okuthi Buyisela isitolo sami. Bese uphinda ungena lapha.
 unmark	Susa ukumaka
 update_my_password	Buyekeza iphasiwedi yami
 update_my_pin	Buyekeza ukungena kwami ngemvume
@@ -1066,6 +1088,12 @@ servers_found_pick	Thepha isitolo ofuna ukuxhuma kuso.
 server_host_selected	Usebenzisa {host} — faka ikhodi yokumatanisa, bese Bhangqa manje.
 print_bill	Phrinta ibhili yesivakashi
 table_actions	Izenzo zetafula lokudlela
+order_actions	Izenzo ze-oda yokudlela
+fire_nothing_held	Akukho okubanjiwe — qala uthephe «Bamba ekhishini» esitsheni, bese «Thumela isifundo ekhishini» iyasithumela
+hold_already_sent	Leso sitsha sesisekhishini — sikhansele esikhundleni salokho
+split_keep_one	Shiya okungenani isitsha esisodwa kule bhili
+split_counter_done	Ibhili ehlukene yenziwe — ise-«Okusalungiswa»; yithephe lapho ukuze uthathe inkokhelo yayo
+split_evenly_counter_done	Kuhlukaniswe kwaba amabhili angu-{n} — amanye ase-«Okusalungiswa»
 move_merge_table	Hambisa / hlanganisa itafula lokudlela
 move_help	Hambisa leli oda letafula lokudlela uliyise etafuleni lokudlela lamahhala, noma ulihlanganise libe ngelisebenzayo.
 move_target_ph	Igama letafula lokudlela (isb. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Lesi sitolo asinalo uhlelo lwefu, ngakho ifu aligcini 
 msg_cloud_restore_ended	Uhlelo lwefu lwalesi sitolo luphelile, ngakho idatha yaso ayisakwazi ukulandwa. Luvuselele Esitolo sefu bese uzama futhi.
 msg_cloud_restore_support_only	Uhlelo lwalesi sitolo lungolosekelo kuphela, ngakho ifu aligcini datha yaso.
 msg_cloud_restore_failed	Ukulanda kumile ngaphambi kokuqeda ({why}). Akukho okugcinwe kule divayisi futhi idatha yesitolo iphephile efwini. Zama futhi.
-msg_cloud_restore_done	Isitolo sibuyile ku-Khaynjo Cloud: kulandwe izinguquko ezingu-{n}. Setha i-PIN yoMnikazi ukuze usivule.
+msg_cloud_restore_done	Isitolo sibuyile ku-Khaynjo Cloud: kulandwe izinguquko ezingu-{n}. Faka i-PIN yakho yoMnikazi, noma ukhethe entsha, ukuze usivule.
 msg_cloud_restore_other_device	Lesi sitolo sisavuliwe kwenye idivayisi. Kuze kube yilapho leyo divayisi ima, le yamukela izinguquko zayo kuphela.
 msg_cloud_restore_downloading	Ilanda isitolo ku-Khaynjo Cloud…
 msg_cloud_restore_has_books	Lesi sitolo sesivele sinezincwadi zaso lapha, ngakho esinye isitolo asikwazi ukubuyiselwa kuso.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Amadivayisi nedatha
 settings_grp_cloud	Imilayezo nefu
 settings_side_menu	Ibha eseceleni: yiziphi izikrini ezibonakalayo, nokulandelana kwazo
 settings_side_menu_title	Ibha eseceleni
+act_setup_loaded	Ifayela lokusetha lilayishiwe
+act_setup_undone	Ukungenisa kokusetha kuhlehlisiwe
+setup_files_title	Ifayela lokusetha isitolo
+setup_files_help	Dlulisela ukusetha kwesitolo phakathi kwamadivayisi ngaphandle kokungena kuso: imenyu, amanani, izithombe, amatafula, abasebenzi (hhayi ama-PIN abo) nezilungiselelo. Hhayi amabhili noma izinkokhelo.
+setup_save_btn	Londoloza ukusetha kwesitolo njengefayela…
+setup_help_btn	Thumela ikhophi ukuze uthole usizo lokusetha…
+setup_load_btn	Layisha ifayela lokusetha…
+setup_undo_btn	Hlehlisa ukungenisa kokusetha kokugcina
+setup_changes_btn	Londoloza izinguquko zami njengefayela…
+setup_open_copy	Vula ikhophi yokusetha…
+setup_copy_banner	Le yikhophi yokusetha ye-{shop}. Ayithathi amabhili futhi ayiyi efwini neze. Yenza izinguquko, bese uzilondoloza njengefayela ulithumele esitolo.
+setup_review_title	Hlola ukuthi ifayela lishintshani
+setup_review_from	Kusuka ku-{who}, kwenziwe ngo-{when}. Kumakwe ngo-✓: izinguquko ezingu-{n} kwezingu-{m}.
+setup_review_before	Leli fayela lake lalayishwa lapha ngaphambili.
+setup_review_open_orders	Amanye ama-oda asavuliwe: amazinga entela ashintsha kuphela uma esevaliwe.
+setup_review_tap	Imigqa ene-✓ izosetshenziswa: thepha umugqa ukuze wengeze noma ususe i-✓ yawo. Umugqa one-? ubuza ukuthi kushiwo yiphi: wuthephe ukuze ukhethe.
+setup_yes_off	Thepha lapha ukuze uvume izinguquko ezimakwe ngo-⚠ (imali, intela, amalungelo)
+setup_yes_on	✓ Uyavuma izinguquko ezimakwe ngo-⚠ (imali, intela, amalungelo)
+setup_apply	Sebenzisa izinguquko ezimakiwe ({n})
+setup_line_add	engeza
+setup_line_remove	susa
+setup_line_new	engeza njengokusha
+setup_line_same	kufana no-“{name}”
+setup_line_conflict	kushintshwe nalapha: okwakho kuyahlala ngaphandle uma ukumaka ngo-✓
+setup_val_changed	kushintshiwe
+setup_val_photo	isithombe esisha
+setup_val_empty	akunalutho
+setup_val_on	kuvuliwe
+setup_val_off	kuvaliwe
+setup_applied	Ukusetha kulayishiwe (izinguquko ezingu-{n}). Ukukuhlehlisa: Izilungiselelo → Isipele → Hlehlisa ukungenisa kokusetha kokugcina.
+setup_saved	Ifayela lokusetha lilondoloziwe.
+setup_save_failed	Ayikwazanga ukulondoloza ifayela lokusetha.
+setup_nothing	Akukho kuleli fayela okushintsha lesi sitolo.
+setup_undone	Ukungenisa kokusetha kuhlehlisiwe: ezingu-{n} zibuyiselwe, ezingu-{k} zigciniwe ngoba zashintsha kusukela lapho.
+setup_first_summary	Layisha ukusetha kwe-“{shop}” okulungiswe ngu-{who}? Kwenza izinguquko ezingu-{n} kulesi sitolo esisha: {what}. Abasebenzi bazothola ama-PIN abo kuwe kamuva.
+setup_load_it	Kulayishe
+setup_copy_opened	Ikhophi yokusetha ye-{shop} ivuliwe. Khetha i-PIN yayo, wenze izinguquko, bese uzilondoloza njengefayela ku-Izilungiselelo → Isipele.
+setup_copy_name	{shop} (ikhophi yokusetha)
+setup_kind_unit	Iyunithi
+setup_kind_conversion	Ukuguqula iyunithi
+setup_kind_tax_rate	Izinga lentela
+setup_kind_station	Isiteshi sekhishi
+setup_kind_category	Isigaba
+setup_kind_area	Indawo
+setup_kind_table	Itafula
+setup_kind_offer	Okunikezwayo
+setup_kind_dish	Isidlo
+setup_kind_staff	Abasebenzi
+setup_kind_customer	Ikhasimende
+setup_kind_setting	Isilungiselelo sesitolo
+setup_field_name	igama
+setup_field_price	inani
+setup_field_photo	isithombe
+setup_field_category	isigaba
+setup_field_station	isiteshi sekhishi
+setup_field_tax	intela
+setup_field_aliases	amanye amagama
+setup_field_available	kuyatholakala
+setup_field_role	indima
+setup_field_rights	amalungelo
+setup_field_phone	ifoni
+setup_field_note	inothi
+setup_field_active	kuvuliwe noma kuvaliwe
+setup_field_recipe	iresiphi
+setup_field_stock	ukulandelela isitoko
+setup_field_order	ukulandelana
+setup_field_area	indawo
+setup_field_rate	izinga
+setup_field_details	imininingwane
+setup_set_bill	ifomethi yebhili
+setup_set_kot	amathikithi ekhishi
+setup_set_tax	intela
+setup_set_pay	izinkokhelo
+setup_set_shop	igama nelogo lesitolo
+setup_set_screens	izikrini nebha eseceleni
+setup_set_other	ezinye izilungiselelo
+pin_hint_old_or_new	I-PIN yakho yoMnikazi ibuye isuka efwini: yifake, noma ukhethe entsha
+msg_setup_photo_damaged	Isithombe esikufayela lokusetha sonakele. Cela ifayela futhi.
+msg_setup_copy_no_tills	Ikhophi yokusetha ayikwazi ukuba namakhawunta engeziwe.
+msg_setup_copy_no_cloud	Ikhophi yokusetha ihlala kule divayisi futhi ayiyi efwini neze.
+msg_setup_open_orders	Qeda ama-oda avuliwe kuqala: amazinga entela awakwazi ukushintsha uma ama-oda esavuliwe.
+msg_xtill_load_setup_file	Layisha ifayela lokusetha
+msg_setup_not_copy	Yikhophi yokusetha kuphela engalondoloza izinguquko zayo njengefayela.
+msg_xtill_save_setup_file	Londoloza ifayela lokusetha
+msg_setup_needs_yes	Ezinye izinguquko zidinga ukuthi uvume ngokwehlukile kuqala.
+msg_setup_wrong_shop	Lezi zinguquko zenzelwe esinye isitolo.
+msg_setup_is_copy	Leli fayela liyikhophi yesitolo yosizo lokusetha. Livule njengekhophi yokusetha kudivayisi yomsizi.
+msg_setup_undone_already	Lokhu kungenisa sekuvele kuhlehlisiwe.
+msg_setup_copy_no_bills	Le yikhophi yokusetha: ayikwazi ukuthatha amabhili. Londoloza izinguquko zakho njengefayela ulithumele esitolo.
+msg_setup_not_setup	Leli akulona ifayela lokusetha le-Khaynjo.
+msg_setup_unknown_kind	Leli fayela lokusetha linento le Khaynjo engayazi. Buyekeza uhlelo lokusebenza kuqala.
+msg_setup_damaged	Leli fayela lokusetha lonakele noma alipheli. Licele futhi.
+msg_setup_newer	Leli fayela lokusetha lenziwe yi-Khaynjo entsha kakhulu. Buyekeza uhlelo lokusebenza kuqala.
+msg_setup_not_fresh	Lesi sitolo sesivele sinamabhili, ngakho asikwazi ukulayishwa njengesitolo esisha.
+msg_xtill_undo_setup_import	Hlehlisa ukungenisa kokusetha
+msg_setup_nothing_to_apply	Akukho okuzosetshenziswa

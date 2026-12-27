@@ -191,6 +191,18 @@ settings_sec_bill	Hasap we KOT formaty
 settings_sec_selling	Shemalar we satuwlar
 bill_kot_tab_bill	Hasap
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	WhatsApp arkaly A4 sahypalarynda PDF görnüşinde iberilýär; uzyn hasap indiki sahypalarda dowam edýär. Şu ýerde üýtgedýänçäňiz, ol hasap bilen birmeňzeş galýar.
+wa_format_reset_done	WhatsApp hasaby ýene hasap bilen birmeňzeş
+bill_kot_tab_sms	SMS
+sms_bill_default	{shop} gelendigiňiz üçin sag boluň. Hasap {bill_no}, jemi {total}, {date}.
+sms_format_note	Dükanyň SMS telefonyndan müşderiň belgisine tekst habary hökmünde iberilýär. Öz tekstiňizi ýazyň ýa-da şuny goýuň; goşmak üçin meýdança basyň.
+sms_format_ph	Hasabyň SMS teksti
+sms_count_line	Her hasap {n} SMS ulanýar: {used} nyşan, bir SMS-e {per} sygýar.
+sms_no_gateway	Entek hiç bir SMS telefony jübütlenmedi. Ony Sazlamalar → SMS bölüminde jübütläň; soň kassa SMS-i belläp biler.
+sms_format_reset_done	Hasabyň SMS-i ýene taýýar teksti ulanýar
+sms_send_bill	SMS iber
+sms_bill_waits	hasabyň SMS-i garaşýar: SMS telefony jogap bermeýär
 settings_sec_alerts	Duýduryşlar
 alerts_help	Status habarlary siziň üçin ekranda näçe wagt galar (bu giriş).
 snack_secs_ph	Sekuntlar (3–60, deslapky 10)
@@ -336,6 +348,7 @@ device_use_q	Bu enjam nähili ulanylar?
 choose_server	Serwer saýlaň
 choose_server_hint	Bar bolan serweri açyň ýa-da başga bir iş üçin birini dörediň.
 create_new_server	Täze serwer dörediň
+shop_open_elsewhere	Bu dükan eýýäm şu kompýuterde başga bir Khaynjo penjiresinde açyk. Şol penjiräni ulanyň ýa-da ony ýapyp, täzeden synanyşyň.
 open_server	Aç
 new_server_name_ph	Täze serweriň ady (islege görä)
 server_remove_pin_ph	Serweri aýyrmak üçin eýesi PIN
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Täze müşderi ýa-da üpjün ediji görnüşi (üpj
 next_order	Indiki sargyt (arassa stol)
 nav_drafts	Garalamalar
 park_draft	Garalama goý
-drafts_help	Kassada ýarym ýolda gyra goýan zakazlaryňyz — «Töleg alyň» edilýänçä depderlere girmeýär. Kartoçka basyň — ol «Zakaz» bölüminde dowam eder; «Garalamany poz» garalamany pozýar. «Güni ýapmak» bulary arassalamaýar.
+drafts_help	Kassada ýarym ýolda gyra goýan zakazlaryňyz — «Töleg alyň» edilýänçä depderlere girmeýär. «Zakaz» bölüminde («Kassa», «Alma» ýa-da «Eltip bermek») «Garalama goý» açyk zakazy şu ýere goýýar, «Bölün» hem şeýle edýär. Kartoçka basyň — ol «Zakaz» bölüminde dowam eder; «Garalamany poz» garalamany pozýar. «Güni ýapmak» bulary arassalamaýar.
 drafts_park_nothing	Gyra goýmaga zat ýok — sebede haryt goşuň
 drafts_park_counter_only	«Garalama goý» diňe kassa zakazlary üçin — saçak zakazyndan çykyň ýa-da «Naharhana» ulanyň
 drafts_parked	«Garalamalar» bölümine goýuldy — kassa boş
@@ -520,7 +533,7 @@ drafts_discard	Garalamany poz
 drafts_discarded	Garalama pozuldy
 drafts_gone	Ol garalama indi sanawda ýok
 drafts_closed	Ol garalama eýýäm tölenen ýa-da pozulan
-drafts_empty	Entek garalama ýok. «Kassa» bölüminde nahar goşuň we «Garalama goý» basyň.
+drafts_empty	Entek garalama ýok.
 drafts_card_kind	Garalama
 drafts_card_no_lines	Setir ýok
 drafts_card_lines	setir
@@ -599,11 +612,13 @@ floor_zoom_auto	Awto
 backup_auto	Her gün awtomatiki ätiýaçlandyrylýar · soňky {when} · soňky 14 gün {dir}-de saklanýar.
 backup_auto_none	Her gün awtomatiki ätiýaçlandyrylýar - birinjisi bir salymda işleýär.
 backup_copy_to	Göçürmeler {dir}-a gidýär.
+backup_store_note	Bu Microsoft Store programmasy: ony aýyrsaňyz, bu dükan we onuň ätiýaçlyk nusgalary bu kompýuterden pozular. Nusgany başga ýerde saklamak üçin Şeýle hem ätiýaçlyk nusgalaryny bukja göçüriň ... ulanyň.
 backup_copy_btn	Şeýle hem ätiýaçlyk nusgalaryny bukja göçüriň ...
 autostart_off	Bu kompýuterden başlaň
 autostart_on	Bu kompýuterden başlaýar ✓ - durmak üçin basyň
 autostart_done_on	Bu kompýuter indi programmany işe başlanda açýar - dükanyň serweri elektrik togy kesilenden soň gaýdyp gelýär.
 autostart_done_off	Bu kompýuter işe başlanda indi programma açmaýar.
+autostart_off_in_windows	Windows muny öçürdi. Başlangyç programmalarynda Khaynjo-ny açyň.
 device_forgotten	Dükan bu enjamy ýatdan çykardy - ony dükanyň häzirki kody bilen täzeden jübütläň. Oňa garaşýan sargytlar saklanýar.
 lan_offline	Dükana serwer elýeterli däl
 forget_device	Forgetatdan çykar
@@ -791,12 +806,19 @@ cloud_sending_code	Kod iberilýär…
 cloud_code_sent	Kod {phone} belgisine iberildi. Aşakda giriziň.
 cloud_continue_with	{provider} bilen dowam et
 cloud_finish_in_browser	Brauzeriňizde {provider} bilen girişi tamamlaň…
+cloud_browser_wait_left	Garaşmak {time}-dan soň togtaýar.
+cloud_open_page_again	Sahypany täzeden aç
 cloud_shop	Bulut dükany
+cloud_shop_on_web	Khaynjo Cloud-y khaynjo.com saýtynda satyn alyň ýa-da uzaldyň
 cloud_sign_out	Çykmak
 cloud_signed_out	Çykdyňyz. Bu dükan indi bu enjamdan sinhronlanmaýar; onuň bulutdaky nusgasy saklanýar.
 cloud_sign_out_shop_device	Dükandan çykmagy dükan enjamynda ýerine ýetiriň
 cloud_sign_out_owner_only	Bu dükany Khaynjo bulutyndan diňe eýesi çykaryp biler
 cloud_sign_out_nothing	Bu dükan Khaynjo bulutyna girmedik
+cloud_delete_or_restore	Hasaby poz ýa-da dikelt
+cloud_delete_or_restore_help	khaynjo.com/account/delete sahypasyny açýar, ol ýerde Khaynjo hasabyňyzy we onuň bulut maglumatlaryny pozup ýa-da pozan hasabyňyzy yzyna alyp bilersiňiz. Bu enjamdaky dükan galýar.
+cloud_delete_opening	Hasap sahypasy brauzeriňizde açylýar…
+cloud_restore_deleted_first	Bu dükan siziň e-poçtaňyz bilen, siziň pozan Khaynjo hasabyňyzda bardy we onuň bulut maglumatlary saklanýar. Bu ýerde hiç zat üýtgedilmedi. Ony {user} bilen ulanmak üçin {button} düwmesine basyň, ol ýerde {user} bilen giriň we «Dükanymy dikelt» saýlaň. Soňra bu ýerde täzeden giriň.
 unmark	Bellik
 update_my_password	Parolymy täzeläň
 update_my_pin	Girişimi täzeläň
@@ -1066,6 +1088,12 @@ servers_found_pick	Birikmek isleýän dükanyňyza degiň.
 server_host_selected	{host} ulanyp - jübütleme koduny giriziň, soňra jübütläň.
 print_bill	Hasaby çap et
 table_actions	Nahar stolunyň hereketleri
+order_actions	Zakazyň hereketleri
+fire_nothing_held	Hiç zat saklanmady — ilki nahara «Aşhanadan tutuň» basyň, soň «Aşhana kurs iberiň» ony iberer
+hold_already_sent	Ol nahar eýýäm aşhanada — onuň ýerine ony ýatyryň
+split_keep_one	Bu hasapda azyndan bir nahar galdyryň
+split_counter_done	Aýry hasap edildi — ol «Garalamalar» bölüminde; tölegini almak üçin şol ýerde oňa basyň
+split_evenly_counter_done	{n} hasaba bölündi — beýlekiler «Garalamalar» bölüminde
 move_merge_table	Nahar stoluny süýşüriň / birleşdiriň
 move_help	Bu nahar stolunyň buýrugyny mugt nahar stoluna geçiriň ýa-da işleýän stoluň içine birleşdiriň.
 move_target_ph	Nahar stolunyň ady (mes. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Bu dükanyň bulut meýilnamasy ýok, şonuň üçin b
 msg_cloud_restore_ended	Bu dükanyň bulut meýilnamasy gutardy, şonuň üçin onuň maglumatlaryny indi göçürip alyp bolmaýar. Ony Bulut dükanynda uzaldyň we täzeden synanyşyň.
 msg_cloud_restore_support_only	Bu dükanyň meýilnamasy diňe goldaw, şonuň üçin bulutda onuň hiç hili maglumaty ýok.
 msg_cloud_restore_failed	Göçürip almak gutarmanka durdy ({why}). Bu enjamda hiç zat galdyrylmady we dükanyň maglumatlary bulutda howpsuz. Täzeden synanyşyň.
-msg_cloud_restore_done	Dükan Khaynjo Cloud-dan gaýdyp geldi: {n} üýtgeşme göçürildi. Açmak üçin Eýesiniň PIN-ini belläň.
+msg_cloud_restore_done	Dükan Khaynjo Cloud-dan gaýdyp geldi: {n} üýtgeşme göçürildi. Açmak üçin Eýesiniň PIN-ini giriziň ýa-da täzesini saýlaň.
 msg_cloud_restore_other_device	Bu dükan entek başga enjamda açyk. Ol enjam durýança, bu diňe onuň üýtgeşmelerini alýar.
 msg_cloud_restore_downloading	Dükan Khaynjo Cloud-dan göçürilýär…
 msg_cloud_restore_has_books	Bu dükanyň bu ýerde eýýäm öz hasap kitaplary bar, şonuň üçin oňa başga dükany dikeldip bolmaýar.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Enjamlar we maglumatlar
 settings_grp_cloud	Habarlar we bulut
 settings_side_menu	Gapdal panel: haýsy ekranlar görünýär we olaryň tertibi
 settings_side_menu_title	Gapdal panel
+act_setup_loaded	Sazlama faýly ýüklendi
+act_setup_undone	Sazlama importy yza gaýtaryldy
+setup_files_title	Dükanyň sazlama faýly
+setup_files_help	Dükana girmezden onuň sazlamasyny enjamlaryň arasynda geçiriň: menýu, bahalar, suratlar, stollar, işgärler (olaryň PIN-leri hiç haçan däl) we sazlamalar. Hasaplar ýa-da tölegler hiç haçan däl.
+setup_save_btn	Dükanyň sazlamasyny faýl edip saklaň…
+setup_help_btn	Sazlama kömegi üçin nusga iberiň…
+setup_load_btn	Sazlama faýlyny ýükläň…
+setup_undo_btn	Soňky sazlama importyny yza gaýtar
+setup_changes_btn	Üýtgeşmelerimi faýl edip saklaň…
+setup_open_copy	Sazlama nusgasyny açyň…
+setup_copy_banner	Bu {shop} dükanynyň sazlama nusgasy. Ol hasap kabul etmeýär we hiç haçan bulut bilen baglanmaýar. Üýtgeşmeleri giriziň, soňra olary faýl edip saklaň we dükana iberiň.
+setup_review_title	Faýlyň näme üýtgedýändigini barlaň
+setup_review_from	{who} tarapyndan, {when} taýýarlandy. ✓ bellenen: {m} üýtgeşmeden {n}.
+setup_review_before	Bu faýl öň hem şu ýerde ýüklenipdi.
+setup_review_open_orders	Käbir sargytlar açyk: salgyt stawkalary diňe olar ýapylandan soň üýtgeýär.
+setup_review_tap	✓ bellenen setirler ulanylar: ✓ goşmak ýa-da aýyrmak üçin setire basyň. ? bellenen setir haýsysynyň göz öňünde tutulýandygyny soraýar: saýlamak üçin oňa basyň.
+setup_yes_off	⚠ bellenen üýtgeşmelere (pul, salgytlar, hukuklar) razy bolmak üçin şu ýere basyň
+setup_yes_on	✓ Siz ⚠ bellenen üýtgeşmelere (pul, salgytlar, hukuklar) razy
+setup_apply	Bellenen üýtgeşmeleri ulan ({n})
+setup_line_add	goş
+setup_line_remove	aýyr
+setup_line_new	täze edip goş
+setup_line_same	“{name}” bilen birmeňzeş
+setup_line_conflict	bu ýerde hem üýtgedildi: ✓ bellemeseňiz, siziňki galýar
+setup_val_changed	üýtgedildi
+setup_val_photo	täze surat
+setup_val_empty	boş
+setup_val_on	açyk
+setup_val_off	ýapyk
+setup_applied	Sazlama ýüklendi ({n} üýtgeşme). Yza gaýtarmak üçin: Sazlamalar → Ätiýaçlyk → Soňky sazlama importyny yza gaýtar.
+setup_saved	Sazlama faýly saklandy.
+setup_save_failed	Sazlama faýlyny saklap bolmady.
+setup_nothing	Bu faýlda bu dükany üýtgedýän hiç zat ýok.
+setup_undone	Sazlama importy yza gaýtaryldy: {n} yzyna goýuldy, {k} şondan bäri üýtgändigi üçin galdyryldy.
+setup_first_summary	{who} tarapyndan taýýarlanan “{shop}” sazlamasy ýüklensinmi? Ol bu täze dükanda {n} üýtgeşme girizýär: {what}. Işgärler PIN-lerini soňra sizden alarlar.
+setup_load_it	Ýükle
+setup_copy_opened	{shop} dükanynyň sazlama nusgasy açyldy. Onuň üçin PIN saýlaň, üýtgeşmeleri giriziň, soňra olary Sazlamalar → Ätiýaçlyk bölüminde faýl edip saklaň.
+setup_copy_name	{shop} (sazlama nusgasy)
+setup_kind_unit	Birlik
+setup_kind_conversion	Birlik öwrülişi
+setup_kind_tax_rate	Salgyt stawkasy
+setup_kind_station	Aşhana bekedi
+setup_kind_category	Kategoriýa
+setup_kind_area	Zona
+setup_kind_table	Stol
+setup_kind_offer	Teklip
+setup_kind_dish	Nahar
+setup_kind_staff	Işgär
+setup_kind_customer	Müşderi
+setup_kind_setting	Dükan sazlamasy
+setup_field_name	ady
+setup_field_price	bahasy
+setup_field_photo	surat
+setup_field_category	kategoriýa
+setup_field_station	aşhana bekedi
+setup_field_tax	salgyt
+setup_field_aliases	beýleki atlar
+setup_field_available	elýeterli
+setup_field_role	wezipe
+setup_field_rights	hukuklar
+setup_field_phone	telefon
+setup_field_note	bellik
+setup_field_active	açyk ýa-da ýapyk
+setup_field_recipe	resept
+setup_field_stock	ammar hasaby
+setup_field_order	tertip
+setup_field_area	zona
+setup_field_rate	stawka
+setup_field_details	jikme-jiklikler
+setup_set_bill	hasap görnüşi
+setup_set_kot	aşhana biletleri
+setup_set_tax	salgyt
+setup_set_pay	tölegler
+setup_set_shop	dükanyň ady we logotipi
+setup_set_screens	ekranlar we gapdal panel
+setup_set_other	beýleki sazlamalar
+pin_hint_old_or_new	Eýesiniň PIN-i bulutdan gaýdyp geldi: ony giriziň ýa-da täzesini saýlaň
+msg_setup_photo_damaged	Sazlama faýlyndaky bir surat zaýalanypdyr. Faýly täzeden soraň.
+msg_setup_copy_no_tills	Sazlama nusgasynda goşmaça kassalar bolup bilmeýär.
+msg_setup_copy_no_cloud	Sazlama nusgasy şu enjamda galýar we hiç haçan bulut bilen baglanmaýar.
+msg_setup_open_orders	Ilki açyk sargytlary tamamlaň: sargytlar açyk wagty salgyt stawkalary üýtgäp bilmeýär.
+msg_xtill_load_setup_file	Sazlama faýlyny ýüklemek
+msg_setup_not_copy	Diňe sazlama nusgasy öz üýtgeşmelerini faýl edip saklap bilýär.
+msg_xtill_save_setup_file	Sazlama faýlyny saklamak
+msg_setup_needs_yes	Käbir üýtgeşmeler ilki siziň aýratyn razylygyňyzy talap edýär.
+msg_setup_wrong_shop	Bu üýtgeşmeler başga dükan üçin edildi.
+msg_setup_is_copy	Bu faýl sazlama kömegi üçin dükanyň nusgasy. Ony kömekçiniň enjamynda sazlama nusgasy hökmünde açyň.
+msg_setup_undone_already	Bu import eýýäm yza gaýtarylypdy.
+msg_setup_copy_no_bills	Bu sazlama nusgasy: ol hasap kabul edip bilmeýär. Üýtgeşmeleriňizi faýl edip saklaň we dükana iberiň.
+msg_setup_not_setup	Bu Khaynjo sazlama faýly däl.
+msg_setup_unknown_kind	Bu sazlama faýlynda şu Khaynjo-nyň bilmeýän zady bar. Ilki programmany täzeläň.
+msg_setup_damaged	Bu sazlama faýly zaýalanypdyr ýa-da doly däl. Ony täzeden soraň.
+msg_setup_newer	Bu sazlama faýly has täze Khaynjo tarapyndan döredildi. Ilki programmany täzeläň.
+msg_setup_not_fresh	Bu dükanda eýýäm hasaplar bar, şonuň üçin ony täze dükan hökmünde ýükläp bolmaýar.
+msg_xtill_undo_setup_import	Sazlama importyny yza gaýtarmak
+msg_setup_nothing_to_apply	Ulanmaga hiç zat ýok

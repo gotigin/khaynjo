@@ -191,6 +191,18 @@ settings_sec_bill	Format tal-kont u l-KOT
 settings_sec_selling	Skemi u bejgħ
 bill_kot_tab_bill	Kont
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	Jintbagħat fuq WhatsApp bħala PDF fuq paġni A4; kont twil ikompli fuq aktar paġni. Sakemm ma tibdlux hawn, jibqa' l-istess bħall-kont.
+wa_format_reset_done	Il-kont tal-WhatsApp reġa' l-istess bħall-kont
+bill_kot_tab_sms	SMS
+sms_bill_default	Grazzi talli żort {shop}. Kont {bill_no}, total {total}, {date}.
+sms_format_note	Jintbagħat bħala messaġġ tat-test mit-telefon SMS tal-ħanut lin-numru tal-klijent. Ikteb it-test tiegħek jew żomm dan; agħfas qasam biex iżżidu.
+sms_format_ph	It-test tal-SMS tal-kont tiegħek
+sms_count_line	Kull kont juża {n} SMS: {used} karattru, SMS wieħed jesa' {per}.
+sms_no_gateway	Għad m'hemm l-ebda telefon SMS imqabbad. Qabbdu f'Settings → SMS; imbagħad il-kaxxa tista' timmarka SMS.
+sms_format_reset_done	L-SMS tal-kont reġa' juża t-test lest
+sms_send_bill	Ibgħat SMS
+sms_bill_waits	l-SMS tal-kont qed jistenna: it-telefon SMS mhux qed iwieġeb
 settings_sec_alerts	Twissijiet
 alerts_help	Kemm jibqgħu l-messaġġi tal-istatus fuq l-iskrin għalik (din id-dħul).
 snack_secs_ph	Sekondi (3–60, standard 10)
@@ -336,6 +348,7 @@ device_use_q	Kif se jintuża dan l-apparat?
 choose_server	Agħżel server
 choose_server_hint	Iftaħ server eżistenti, jew oħloq wieħed għal negozju ieħor.
 create_new_server	Oħloq server ġdid
+shop_open_elsewhere	Dan il-ħanut diġà miftuħ f'tieqa oħra ta' Khaynjo fuq dan il-kompjuter. Uża dik it-tieqa, jew agħlaqha u erġa' pprova.
 open_server	Miftuħa
 new_server_name_ph	Isem ġdid tas-server (mhux obbligatorju)
 server_remove_pin_ph	PIN tas-sid biex tneħħi server
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Tip ġdid ta' parti (Fornitur)
 next_order	Ordni li jmiss (desk ċara)
 nav_drafts	Abbozzi
 park_draft	Issejvja bħala abbozz
-drafts_help	Ordnijiet mhux mitmuma mill-counter li warrabt — ma jidħlux fil-kotba qabel «Ħu ħlas». Tektek karta biex tkompli f'«Ordni»; «Ħassar l-abbozz» iħassar l-abbozz. «Għeluq tal-ġurnata» ma jneħħihomx.
+drafts_help	Ordnijiet mhux mitmuma mill-bank tal-bejgħ li warrabt — ma jidħlux fil-kotba qabel «Ħu ħlas». F'«Ordni» («Bank tal-bejgħ», «Ħu ma' Ħdejk» jew «Kunsinna»), «Issejvja bħala abbozz» ipoġġi hawn l-ordni miftuħa, u hekk ukoll «Qsim tal-kont». Tektek karta biex tkompli f'«Ordni»; «Ħassar l-abbozz» iħassar l-abbozz. «Għeluq tal-ġurnata» ma jneħħihomx.
 drafts_park_nothing	M'hemm xejn x'twarrab — żid oġġetti fil-basket
 drafts_park_counter_only	«Issejvja bħala abbozz» huwa biss għal ordnijiet tal-counter — oħroġ mill-ordni tal-mejda, jew uża «Sala»
 drafts_parked	Issejvjat f'«Abbozzi» — il-counter huwa ħieles
@@ -520,7 +533,7 @@ drafts_discard	Ħassar l-abbozz
 drafts_discarded	Abbozz imħassar
 drafts_gone	Dak l-abbozz m'għadux fil-lista
 drafts_closed	Dak l-abbozz diġà tħallas jew tħassar
-drafts_empty	Għad m'hemmx abbozzi. F'«Bank tal-bejgħ», żid platti u tektek «Issejvja bħala abbozz».
+drafts_empty	Għad m'hemmx abbozzi.
 drafts_card_kind	Abbozz
 drafts_card_no_lines	Ebda linji
 drafts_card_lines	linji
@@ -599,11 +612,13 @@ floor_zoom_auto	Karozza
 backup_auto	Backup awtomatikament kuljum · l-aħħar {when} · l-aħħar 14-il jum jinżammu fi {dir}.
 backup_auto_none	Backup awtomatikament kuljum - l-ewwel waħda taħdem f'mument.
 backup_copy_to	Kopji jmorru wkoll għal {dir}.
+backup_store_note	Din hija l-app tal-Microsoft Store: jekk tneħħiha, dan il-ħanut u l-backups tiegħu jitħassru minn dan il-kompjuter. Biex iżżomm kopja x'imkien ieħor, uża Ikkopja wkoll backups f'folder...
 backup_copy_btn	Ikkopja wkoll backups f'folder...
 autostart_off	Ibda b'dan il-kompjuter
 autostart_on	Jibda b'dan il-kompjuter ✓ — tektek biex tieqaf
 autostart_done_on	Dan il-kompjuter issa jiftaħ l-app meta tibda — is-server tal-ħanut huwa lura wara qtugħ tad-dawl.
 autostart_done_off	Dan il-kompjuter m'għadux jiftaħ l-app meta jibda.
+autostart_off_in_windows	Windows itfa' dan. Ixgħel Khaynjo fl-apps tal-bidu.
 device_forgotten	Il-ħanut nesa dan l-apparat — erġa għaqqad mal-kodiċi attwali tal-ħanut. L-ordnijiet li qed jistennewha jinżammu.
 lan_offline	Server tal-ħanut ma jistax jintlaħaq
 forget_device	Tinsa
@@ -791,12 +806,19 @@ cloud_sending_code	Qed jintbagħat il-kodiċi…
 cloud_code_sent	Il-kodiċi ntbagħat lil {phone}. Daħħlu hawn taħt.
 cloud_continue_with	Kompli b'{provider}
 cloud_finish_in_browser	Lesti d-dħul b'{provider} fil-browser tiegħek…
+cloud_browser_wait_left	L-istennija tieqaf fi {time}.
+cloud_open_page_again	Erġa' iftaħ il-paġna
 cloud_shop	Ħanut tal-cloud
+cloud_shop_on_web	Ixtri jew ġedded Khaynjo Cloud fuq khaynjo.com
 cloud_sign_out	Oħroġ
 cloud_signed_out	Ħriġt. Dan il-ħanut m'għadux jissinkronizza minn dan l-apparat; il-kopja tiegħu fil-cloud tinżamm.
 cloud_sign_out_shop_device	Oħroġ il-ħanut fuq l-apparat tal-ħanut
 cloud_sign_out_owner_only	Is-Sid biss jista' joħroġ dan il-ħanut mill-cloud ta' Khaynjo
 cloud_sign_out_nothing	Dan il-ħanut mhux dieħel fil-cloud ta' Khaynjo
+cloud_delete_or_restore	Ħassar jew irrestawra l-kont
+cloud_delete_or_restore_help	Jiftaħ khaynjo.com/account/delete, fejn tista' tħassar il-kont Khaynjo tiegħek u d-dejta tal-cloud tiegħu, jew terġa' tieħu kont li ħassart. Il-ħanut fuq dan l-apparat jibqa'.
+cloud_delete_opening	Qed tinfetaħ il-paġna tal-kont fil-browser tiegħek…
+cloud_restore_deleted_first	Dan il-ħanut kien fuq kont Khaynjo bl-email tiegħek li ħassart, u d-dejta tal-cloud tiegħu hija miżmuma. Xejn ma nbidel hawn. Biex tużah ma' {user}, agħfas {button}, idħol hemm b'{user} u agħżel "Irrestawra l-ħanut tiegħi". Imbagħad erġa' idħol hawn.
 unmark	Neħħi l-marka
 update_my_password	Aġġorna l-password tiegħi
 update_my_pin	Aġġorna s-sign-in tiegħi
@@ -1066,6 +1088,12 @@ servers_found_pick	Tektek il-ħanut li trid tikkonnettja miegħu.
 server_host_selected	Bl-użu ta' {host} — daħħal il-kodiċi tat-tqabbil, imbagħad Pair issa.
 print_bill	Stampa polza
 table_actions	Azzjonijiet tal-mejda
+order_actions	Azzjonijiet tal-ordni
+fire_nothing_held	Xejn mhu miżmum — l-ewwel tektek «Żomm» fuq platt, imbagħad «Kors tan-nar» jibagħtu
+hold_already_sent	Dak il-platt diġà qiegħed fil-kċina — ikkanċellah minflok
+split_keep_one	Ħalli mill-inqas platt wieħed fuq dan il-kont
+split_counter_done	Sar kont separat — jinsab f'«Abbozzi»; tektek fuqu hemm biex tieħu l-ħlas tiegħu
+split_evenly_counter_done	Maqsum f'{n} kontijiet — l-oħrajn jinsabu f'«Abbozzi»
 move_merge_table	Ċaqlaq / amalgama mejda
 move_help	Mexxi l-ordni ta 'din il-mejda għal mejda ħielsa, jew ingħaqadha f'waħda li taħdem.
 move_target_ph	Isem il-mejda (eż. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Dan il-ħanut m’għandux pjan tal-cloud, għalhekk i
 msg_cloud_restore_ended	Il-pjan tal-cloud ta’ dan il-ħanut intemm, għalhekk id-data tiegħu ma tistax tibqa’ titniżżel. Ġeddu fil-Ħanut tal-cloud u erġa’ pprova.
 msg_cloud_restore_support_only	Il-pjan ta’ dan il-ħanut ikopri l-appoġġ biss, għalhekk il-cloud ma għandu l-ebda data tiegħu.
 msg_cloud_restore_failed	It-tniżżil waqaf qabel ma spiċċa ({why}). Xejn ma nżamm fuq dan l-apparat u d-data tal-ħanut hija sigura fil-cloud. Erġa’ pprova.
-msg_cloud_restore_done	Il-ħanut reġa’ lura minn Khaynjo Cloud: tniżżlu {n} bidla/bidliet. Issettja PIN tas-Sid biex tiftħu.
+msg_cloud_restore_done	Il-ħanut reġa’ lura minn Khaynjo Cloud: tniżżlu {n} bidla/bidliet. Daħħal il-PIN tas-Sid tiegħek, jew agħżel wieħed ġdid, biex tiftħu.
 msg_cloud_restore_other_device	Dan il-ħanut għadu miftuħ fuq apparat ieħor. Sakemm dak l-apparat jieqaf, dan jirċievi biss il-bidliet tiegħu.
 msg_cloud_restore_downloading	Qed jitniżżel il-ħanut minn Khaynjo Cloud…
 msg_cloud_restore_has_books	Dan il-ħanut diġà għandu l-kotba tiegħu hawn, għalhekk ħanut ieħor ma jistax jiġi rrestawrat fih.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Apparati u dejta
 settings_grp_cloud	Messaġġi u cloud
 settings_side_menu	Bar tal-ġenb: liema skrins jidhru, u l-ordni tagħhom
 settings_side_menu_title	Bar tal-ġenb
+act_setup_loaded	Fajl tat-twaqqif mgħobbi
+act_setup_undone	Importazzjoni tat-twaqqif imħassra
+setup_files_title	Fajl tat-twaqqif tal-ħanut
+setup_files_help	Ċaqlaq it-twaqqif ta' ħanut minn apparat għal ieħor mingħajr ma tidħol fih: menu, prezzijiet, ritratti, mwejjed, persunal (qatt il-PINs tagħhom) u għażliet. Qatt kontijiet jew ħlasijiet.
+setup_save_btn	Issejvja t-twaqqif tal-ħanut bħala fajl…
+setup_help_btn	Ibgħat kopja għall-għajnuna fit-twaqqif…
+setup_load_btn	Tella' fajl tat-twaqqif…
+setup_undo_btn	Erġa' lura l-aħħar importazzjoni tat-twaqqif
+setup_changes_btn	Issejvja l-bidliet tiegħi bħala fajl…
+setup_open_copy	Iftaħ kopja tat-twaqqif…
+setup_copy_banner	Din hija kopja tat-twaqqif ta' {shop}. Ma tieħux kontijiet u qatt ma tmur fil-cloud. Agħmel il-bidliet, imbagħad issejvjahom bħala fajl u ibgħatu lill-ħanut.
+setup_review_title	Iċċekkja x'ibiddel il-fajl
+setup_review_from	Minn {who}, magħmul {when}. Immarkati ✓: {n} minn {m}-il bidla.
+setup_review_before	Dan il-fajl kien diġà mgħobbi hawn qabel.
+setup_review_open_orders	Xi ordnijiet għadhom miftuħa: ir-rati tat-taxxa jinbidlu biss wara li jingħalqu.
+setup_review_tap	Il-linji b'✓ se jiġu applikati: agħfas fuq linja biex iżżid jew tneħħi l-✓ tagħha. Linja b'? tistaqsi liema waħda hi intenzjonata: agħfas fuqha biex tagħżel.
+setup_yes_off	Agħfas hawn biex taqbel mal-bidliet immarkati ⚠ (flus, taxxi, drittijiet)
+setup_yes_on	✓ Taqbel mal-bidliet immarkati ⚠ (flus, taxxi, drittijiet)
+setup_apply	Applika l-bidliet immarkati ({n})
+setup_line_add	żid
+setup_line_remove	neħħi
+setup_line_new	żid bħala ġdid
+setup_line_same	l-istess bħal “{name}”
+setup_line_conflict	inbidel hawn ukoll: tiegħek jibqa' sakemm ma timmarkahx ✓
+setup_val_changed	mibdul
+setup_val_photo	ritratt ġdid
+setup_val_empty	vojt
+setup_val_on	mixgħul
+setup_val_off	mitfi
+setup_applied	It-twaqqif ġie mgħobbi ({n} bidliet). Biex terġa' lura: Għażliet → Backup → Erġa' lura l-aħħar importazzjoni tat-twaqqif.
+setup_saved	Fajl tat-twaqqif issejvjat.
+setup_save_failed	Ma setax jiġi ssejvjat il-fajl tat-twaqqif.
+setup_nothing	Xejn f'dan il-fajl ma jbiddel dan il-ħanut.
+setup_undone	Importazzjoni tat-twaqqif imħassra: {n} reġgħu lura, {k} inżammu għax inbidlu minn dakinhar.
+setup_first_summary	Ittella' t-twaqqif ta' “{shop}” ippreparat minn {who}? Jagħmel {n} bidliet f'dan il-ħanut ġdid: {what}. Il-persunal jieħu l-PINs tiegħu mingħandek aktar tard.
+setup_load_it	Tellgħu
+setup_copy_opened	Kopja tat-twaqqif ta' {shop} miftuħa. Agħżel PIN għaliha, agħmel il-bidliet, imbagħad issejvjahom bħala fajl f'Għażliet → Backup.
+setup_copy_name	{shop} (kopja tat-twaqqif)
+setup_kind_unit	Unità
+setup_kind_conversion	Konverżjoni tal-unità
+setup_kind_tax_rate	Rata tat-taxxa
+setup_kind_station	Stazzjon tal-kċina
+setup_kind_category	Kategorija
+setup_kind_area	Żona
+setup_kind_table	Mejda
+setup_kind_offer	Offerta
+setup_kind_dish	Platt
+setup_kind_staff	Persunal
+setup_kind_customer	Klijent
+setup_kind_setting	Għażla tal-ħanut
+setup_field_name	isem
+setup_field_price	prezz
+setup_field_photo	ritratt
+setup_field_category	kategorija
+setup_field_station	stazzjon tal-kċina
+setup_field_tax	taxxa
+setup_field_aliases	ismijiet oħra
+setup_field_available	disponibbli
+setup_field_role	rwol
+setup_field_rights	drittijiet
+setup_field_phone	telefon
+setup_field_note	nota
+setup_field_active	mixgħul jew mitfi
+setup_field_recipe	riċetta
+setup_field_stock	traċċar tal-istokk
+setup_field_order	ordni
+setup_field_area	żona
+setup_field_rate	rata
+setup_field_details	dettalji
+setup_set_bill	format tal-kont
+setup_set_kot	biljetti tal-kċina
+setup_set_tax	taxxa
+setup_set_pay	ħlasijiet
+setup_set_shop	isem u logo tal-ħanut
+setup_set_screens	skrins u sidebar
+setup_set_other	għażliet oħra
+pin_hint_old_or_new	Il-PIN tas-Sid tiegħek reġa' lura mill-cloud: daħħlu, jew agħżel wieħed ġdid
+msg_setup_photo_damaged	Ritratt fil-fajl tat-twaqqif huwa bil-ħsara. Itlob il-fajl mill-ġdid.
+msg_setup_copy_no_tills	Kopja tat-twaqqif ma jistax ikollha kaxxi żejda.
+msg_setup_copy_no_cloud	Kopja tat-twaqqif tibqa' fuq dan l-apparat u qatt ma tmur fil-cloud.
+msg_setup_open_orders	Lesti l-ordnijiet miftuħa l-ewwel: ir-rati tat-taxxa ma jistgħux jinbidlu waqt li hemm ordnijiet miftuħa.
+msg_xtill_load_setup_file	Tella' fajl tat-twaqqif
+msg_setup_not_copy	Kopja tat-twaqqif biss tista' tissejvja l-bidliet tagħha bħala fajl.
+msg_xtill_save_setup_file	Issejvja fajl tat-twaqqif
+msg_setup_needs_yes	Xi bidliet jeħtieġu l-iva separata tiegħek l-ewwel.
+msg_setup_wrong_shop	Dawn il-bidliet saru għal ħanut ieħor.
+msg_setup_is_copy	Dan il-fajl huwa kopja ta' ħanut għall-għajnuna fit-twaqqif. Iftħu bħala kopja tat-twaqqif fuq l-apparat ta' min qed jgħin.
+msg_setup_undone_already	Din l-importazzjoni diġà tħassret.
+msg_setup_copy_no_bills	Din hija kopja tat-twaqqif: ma tistax tieħu kontijiet. Issejvja l-bidliet tiegħek bħala fajl u ibgħatu lill-ħanut.
+msg_setup_not_setup	Dan mhuwiex fajl tat-twaqqif ta' Khaynjo.
+msg_setup_unknown_kind	Dan il-fajl tat-twaqqif fih xi ħaġa li dan Khaynjo ma jafx. Aġġorna l-app l-ewwel.
+msg_setup_damaged	Dan il-fajl tat-twaqqif huwa bil-ħsara jew mhux komplut. Itolbu mill-ġdid.
+msg_setup_newer	Dan il-fajl tat-twaqqif sar minn Khaynjo aktar ġdid. Aġġorna l-app l-ewwel.
+msg_setup_not_fresh	Dan il-ħanut diġà għandu kontijiet, għalhekk ma jistax jittella' bħala ħanut ġdid.
+msg_xtill_undo_setup_import	Erġa' lura importazzjoni tat-twaqqif
+msg_setup_nothing_to_apply	Xejn x'tapplika

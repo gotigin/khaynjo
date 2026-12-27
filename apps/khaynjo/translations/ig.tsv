@@ -191,6 +191,18 @@ settings_sec_bill	Ụdị ụgwọ na KOT
 settings_sec_selling	Atụmatụ na ahịa
 bill_kot_tab_bill	Ụgwọ
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	A na-eziga ya na WhatsApp dị ka PDF n'ibe A4; ụgwọ ogologo na-aga n'ihu n'ibe ndị ọzọ. Ruo mgbe ị gbanwere ya ebe a, ọ ka dị ka ụgwọ ahụ.
+wa_format_reset_done	Ụgwọ WhatsApp adịghachiri ka ụgwọ ahụ
+bill_kot_tab_sms	SMS
+sms_bill_default	Daalụ maka ileta {shop}. Ụgwọ {bill_no}, ngụkọta {total}, {date}.
+sms_format_note	A na-eziga ya dị ka ozi ederede site na ekwentị SMS nke ụlọ ahịa gaa na nọmba onye ahịa. Dee ederede nke gị ma ọ bụ debe nke a; pịa ubi iji tinye ya.
+sms_format_ph	Ederede SMS ụgwọ gị
+sms_count_line	Ụgwọ ọ bụla na-eji SMS {n}: mkpụrụedemede {used}, otu SMS na-ejide {per}.
+sms_no_gateway	Ọ dịbeghị ekwentị SMS ejikọrọ. Jikọọ ya na Ntọala → SMS; mgbe ahụ kaụnta nwere ike ịhọrọ SMS.
+sms_format_reset_done	SMS ụgwọ na-ejizi ederede a kwadebere ọzọ
+sms_send_bill	Ziga SMS
+sms_bill_waits	SMS ụgwọ na-eche: ekwentị SMS anaghị aza
 settings_sec_alerts	Ọkwa
 alerts_help	Ogologo oge ozi ọnọdụ na-anọ n'ihuenyo maka gị (nbanye a).
 snack_secs_ph	Sekọnd (3–60, ndabara 10)
@@ -336,6 +348,7 @@ device_use_q	Kedu ka a ga-eji ngwaọrụ a?
 choose_server	Họrọ sava
 choose_server_hint	Mepee sava dị adị, ma ọ bụ mepụta otu maka azụmahịa ọzọ.
 create_new_server	Mepụta sava ọhụrụ
+shop_open_elsewhere	Ụlọ ahịa a emeghelarị na windo Khaynjo ọzọ na kọmputa a. Jiri windo ahụ, ma ọ bụ mechie ya ma nwaa ọzọ.
 open_server	Mepee
 new_server_name_ph	Aha sava ọhụrụ (ọ bụghị iwu)
 server_remove_pin_ph	PIN onye nwe iji wepụ sava
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Ụdị onye mmekọ ọhụrụ (Onye na-ebunye)
 next_order	Iwu ọzọ (hichapụ tebụl)
 nav_drafts	Draft
 park_draft	Chekwa dị ka draft
-drafts_help	Ndị a bụ iwu emechabeghị site na counter nke ị wepụrụ n'akụkụ. Abanyeghị ha na akaụntụ ahụ ruo mgbe ị pịa «Nakọta ụgwọ». Kpatụ kaadị ka ịga n'ihu na «Ọda»; «Hichapụ akwụkwọ» na-ehichapụ akwụkwọ ahụ. «Mmechi ụbọchị» anaghị ekpochapụ ha.
+drafts_help	Ndị a bụ iwu emechabeghị site na «Kaụnta» nke ị wepụrụ n'akụkụ. Abanyeghị ha na akaụntụ ahụ ruo mgbe ị pịa «Nakọta ụgwọ». Na «Ọda» («Kaụnta», «Were laa» ma ọ bụ «Nnyefe»), «Chekwa dị ka draft» na-etinye ụgbọ ahịa mepere emepe ebe a, otu ahụ kwa «Kewaa ụgwọ». Kpatụ kaadị ka ịga n'ihu na «Ọda»; «Hichapụ akwụkwọ» na-ehichapụ akwụkwọ ahụ. «Mmechi ụbọchị» anaghị ekpochapụ ha.
 drafts_park_nothing	Ọnweghị ihe ị ga-echekwa dị ka mpempe akwụkwọ - tinye ihe na ụgbọ ibu
 drafts_park_counter_only	«Chekwa dị ka draft» bụ naanị maka iwu ewepụtara na counter - hapụ usoro tebụl, ma ọ bụ jiri «Ụlọ oriri»
 drafts_parked	Echekwara na «Draft» — counter bụ ihe efu ugbu a
@@ -520,7 +533,7 @@ drafts_discard	Hichapụ akwụkwọ
 drafts_discarded	ehichapụrụ akwụkwọ
 drafts_gone	Ederede ahụ adịkwaghị na ndepụta ahụ
 drafts_closed	Akwụgolarị ma ọ bụ ehichapụ akwụkwọ ahụ
-drafts_empty	Ọnweghị draịva. Na «Kaụnta», tinye efere wee pịa «Chekwa dị ka draft».
+drafts_empty	Ọnweghị draft ka ugbu a.
 drafts_card_kind	Draft
 drafts_card_no_lines	Enweghị ihe
 drafts_card_lines	ihe
@@ -599,11 +612,13 @@ floor_zoom_auto	Auto
 backup_auto	A na-echekwa kwa ụbọchị n'onwe ya · ikpeazụ {when} · ụbọchị 14 gara aga ka edobere na {dir}.
 backup_auto_none	A na-echekwa kwa ụbọchị n'onwe ya — nke mbụ na-amalite n'oge na-adịghị anya.
 backup_copy_to	Oyiri na-aga kwa na {dir}.
+backup_store_note	Nke a bụ ngwa Microsoft Store: iwepụ ya ga-ehichapụ ụlọ ahịa a na nchekwa ya na kọmputa a. Iji debe otu mbipụta n'ebe ọzọ, jiri "Detuo nchekwa kwa n'ime folda…"
 backup_copy_btn	Detuo nchekwa kwa n'ime folda…
 autostart_off	Malite na kọmputa a
 autostart_on	Na-amalite na kọmputa a ✓ — kpatụ ka ị kwụsị
 autostart_done_on	Kọmputa a na-emepe ngwa ugbu a mgbe ọ malitere — sava ụlọ ahịa na-alaghachi mgbe ọkụ kwụsịrị.
 autostart_done_off	Kọmputa a anaghịzi emepe ngwa mgbe ọ malitere.
+autostart_off_in_windows	Windows emechiela nke a. Gbanye Khaynjo na ngwa mmalite.
 device_forgotten	Ụlọ ahịa chefuru ngwaọrụ a — jikọọ ya ọzọ na koodu ugbu a nke ụlọ ahịa. Iwu na-eche na ya ka edobere.
 lan_offline	Enweghị ike iru sava ụlọ ahịa
 forget_device	Chefuo
@@ -791,12 +806,19 @@ cloud_sending_code	Na-eziga koodu…
 cloud_code_sent	E zigara koodu na {phone}. Tinye ya n'okpuru.
 cloud_continue_with	Gaa n'ihu na {provider}
 cloud_finish_in_browser	Mechaa ịbanye na {provider} na ihe nchọgharị gị…
+cloud_browser_wait_left	Nchere ga-akwụsị n'ime {time}.
+cloud_open_page_again	Mepee ibe ahụ ọzọ
 cloud_shop	Ụlọ ahịa igwe ojii
+cloud_shop_on_web	Zụta ma ọ bụ megharịa Khaynjo Cloud na khaynjo.com
 cloud_sign_out	Pụọ
 cloud_signed_out	Ị pụọla. Ụlọ ahịa a anaghịzi emekọrịta site na ngwaọrụ a; oyiri ya dị na igwe ojii ka edobere.
 cloud_sign_out_shop_device	Mee ka ụlọ ahịa pụọ na ngwaọrụ ụlọ ahịa
 cloud_sign_out_owner_only	Naanị Onye nwe nwere ike ime ka ụlọ ahịa a pụọ na igwe ojii Khaynjo
 cloud_sign_out_nothing	Ụlọ ahịa a abanyeghị na igwe ojii Khaynjo
+cloud_delete_or_restore	Hichapụ ma ọ bụ weghachi akaụntụ
+cloud_delete_or_restore_help	Na-emepe khaynjo.com/account/delete, ebe ị nwere ike ihichapụ akaụntụ Khaynjo gị na data igwe ojii ya, ma ọ bụ nwetaghachi akaụntụ ị hichapụrụ. Ụlọ ahịa dị na ngwaọrụ a na-anọ.
+cloud_delete_opening	Na-emepe ibe akaụntụ na ihe nchọgharị gị…
+cloud_restore_deleted_first	Ụlọ ahịa a dị n'akaụntụ Khaynjo nwere email gị nke ị hichapụrụ, a na-edobekwa data igwe ojii ya. Ọ dịghị ihe a gbanwere ebe a. Iji jiri ya na {user}, pịa {button}, banye n'ebe ahụ na {user} ma họrọ Weghachi ụlọ ahịa m. Mgbe ahụ banye ebe a ọzọ.
 unmark	Wepụ akara
 update_my_password	Melite okwuntughe m
 update_my_pin	Melite nbanye m
@@ -1066,6 +1088,12 @@ servers_found_pick	Kpatụ ụlọ ahịa ị chọrọ ijikọ.
 server_host_selected	Na-eji {host} — tinye koodu njikọ, wee Jikọọ ugbu a.
 print_bill	Bipụta ụgwọ
 table_actions	Omume tebụl
+order_actions	Omume ọda
+fire_nothing_held	Ọ dịghị ihe ejidere — buru ụzọ pịa «Jide» n'otu nri, mgbe ahụ «Zipu usoro» ga-ezipu ya
+hold_already_sent	Nri ahụ anọọla na kichin — kagbuo ya kama
+split_keep_one	Hapụ ma ọ dịkarịa ala otu nri n'ụgwọ a
+split_counter_done	Emere ụgwọ dị iche — ọ nọ na «Draft»; pịa ya n'ebe ahụ ka ịnakọta ụgwọ ya
+split_evenly_counter_done	Ekewara ya n'ụgwọ {n} — ndị ọzọ nọ na «Draft»
 move_merge_table	Bugharịa / jikọta tebụl
 move_help	Bugharịa iwu tebụl a na tebụl n'efu, ma ọ bụ jikọta ya n'ime nke na-arụ ọrụ.
 move_target_ph	Aha tebụl (dịka D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Ụlọ ahịa a enweghị atụmatụ igwe ojii, ya m
 msg_cloud_restore_ended	Atụmatụ igwe ojii nke ụlọ ahịa a agwụla, ya mere enweghịzi ike ibudata data ya. Megharịa ya na Ụlọ ahịa igwe ojii wee nwaa ọzọ.
 msg_cloud_restore_support_only	Atụmatụ ụlọ ahịa a bụ nkwado naanị, ya mere igwe ojii anaghị edebe data ya ọ bụla.
 msg_cloud_restore_failed	Ibudata kwụsịrị tupu ya agwụ ({why}). Ọ dịghị ihe e debere na ngwaọrụ a, data ụlọ ahịa ahụ dịkwa nchebe n'igwe ojii. Nwaa ọzọ.
-msg_cloud_restore_done	Ụlọ ahịa alọghachila site na Khaynjo Cloud: e budatara mgbanwe {n}. Debe PIN Onye nwe ya iji mepee ya.
+msg_cloud_restore_done	Ụlọ ahịa alọghachila site na Khaynjo Cloud: e budatara mgbanwe {n}. Tinye PIN Onye nwe gị, ma ọ bụ họrọ nke ọhụrụ, iji mepee ya.
 msg_cloud_restore_other_device	Ụlọ ahịa a ka mepere emepe na ngwaọrụ ọzọ. Ruo mgbe ngwaọrụ ahụ kwụsịrị, nke a na-anata naanị mgbanwe ya.
 msg_cloud_restore_downloading	Na-ebudata ụlọ ahịa site na Khaynjo Cloud…
 msg_cloud_restore_has_books	Ụlọ ahịa a enweelarị akwụkwọ nke ya ebe a, ya mere enweghị ike iweghachi ụlọ ahịa ọzọ n'ime ya.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Ngwaọrụ na data
 settings_grp_cloud	Ozi na igwe ojii
 settings_side_menu	Mmanya akụkụ: ihuenyo ndị na-egosi, na usoro ha
 settings_side_menu_title	Mmanya akụkụ
+act_setup_loaded	Ebugoro faịlụ nhazi
+act_setup_undone	Emegharịrị mbubata nhazi
+setup_files_title	Faịlụ nhazi ụlọ ahịa
+setup_files_help	Bufee nhazi ụlọ ahịa site n'otu ngwaọrụ gaa na nke ọzọ n'abanyeghị na ya: ndepụta nri, ọnụahịa, foto, tebụl, ndị ọrụ (ọ bụghị PIN ha) na ntọala. Ọ dịghị mgbe ọ na-ebu akwụkwọ ụgwọ ma ọ bụ ịkwụ ụgwọ.
+setup_save_btn	Chekwaa nhazi ụlọ ahịa dịka faịlụ…
+setup_help_btn	Zipu otu nnomi maka enyemaka nhazi…
+setup_load_btn	Bulite faịlụ nhazi…
+setup_undo_btn	Megharịa mbubata nhazi ikpeazụ
+setup_changes_btn	Chekwaa mgbanwe m dịka faịlụ…
+setup_open_copy	Mepee nnomi nhazi…
+setup_copy_banner	Nke a bụ nnomi nhazi nke {shop}. Ọ naghị ewere akwụkwọ ụgwọ, ọ naghịkwa aga na igwe ojii. Mee mgbanwe ndị ahụ, wee chekwaa ha dịka faịlụ ma zigara ya ụlọ ahịa.
+setup_review_title	Lelee ihe faịlụ a na-agbanwe
+setup_review_from	Site n'aka {who}, e mere ya {when}. Akara ✓: {n} n'ime mgbanwe {m}.
+setup_review_before	E bugoro faịlụ a ebe a na mbụ.
+setup_review_open_orders	Iwu ụfọdụ ka mepere emepe: ọnụego ụtụ na-agbanwe naanị mgbe e mechiri ha.
+setup_review_tap	A ga-etinye ahịrị nwere ✓: pịa ahịrị iji tinye ma ọ bụ wepụ ✓ ya. Ahịrị nwere ? na-ajụ nke a na-ekwu maka ya: pịa ya ka ịhọrọ.
+setup_yes_off	Pịa ebe a ka ị kwenye na mgbanwe ndị nwere akara ⚠ (ego, ụtụ, ikike)
+setup_yes_on	✓ Ị kwenyere na mgbanwe ndị nwere akara ⚠ (ego, ụtụ, ikike)
+setup_apply	Tinye mgbanwe ndị nwere akara ({n})
+setup_line_add	tinye
+setup_line_remove	wepụ
+setup_line_new	tinye dịka ọhụrụ
+setup_line_same	otu ihe ahụ dịka “{name}”
+setup_line_conflict	agbanwekwara ebe a: nke gị ga-anọgide ma ọ bụrụ na ịkaghị ya akara ✓
+setup_val_changed	agbanwere
+setup_val_photo	foto ọhụrụ
+setup_val_empty	efu
+setup_val_on	gbanyere
+setup_val_off	gbanyụrụ
+setup_applied	Ebugoro nhazi (mgbanwe {n}). Iji megharịa ya: Ntọala → Nchekwa → Megharịa mbubata nhazi ikpeazụ.
+setup_saved	Echekwara faịlụ nhazi.
+setup_save_failed	Enweghị ike ichekwa faịlụ nhazi.
+setup_nothing	Ọ dịghị ihe dị na faịlụ a na-agbanwe ụlọ ahịa a.
+setup_undone	Emegharịrị mbubata nhazi: e weghachiri {n}, e debere {k} n'ihi na ha agbanweela kemgbe ahụ.
+setup_first_summary	Bulite nhazi nke “{shop}” nke {who} kwadoro? Ọ na-eme mgbanwe {n} n'ụlọ ahịa ọhụrụ a: {what}. Ndị ọrụ ga-enweta PIN ha n'aka gị emesia.
+setup_load_it	Bulite ya
+setup_copy_opened	E meghere nnomi nhazi nke {shop}. Họrọ PIN maka ya, mee mgbanwe ndị ahụ, wee chekwaa ha dịka faịlụ na Ntọala → Nchekwa.
+setup_copy_name	{shop} (nnomi nhazi)
+setup_kind_unit	Nkeji
+setup_kind_conversion	Ntụgharị nkeji
+setup_kind_tax_rate	Ọnụego ụtụ
+setup_kind_station	Ọdụ kichin
+setup_kind_category	Ngalaba
+setup_kind_area	Mpaghara
+setup_kind_table	Tebụl
+setup_kind_offer	Onyinye
+setup_kind_dish	Nri
+setup_kind_staff	Onye ọrụ
+setup_kind_customer	Onye ahịa
+setup_kind_setting	Ntọala ụlọ ahịa
+setup_field_name	aha
+setup_field_price	ọnụahịa
+setup_field_photo	foto
+setup_field_category	ngalaba
+setup_field_station	ọdụ kichin
+setup_field_tax	ụtụ
+setup_field_aliases	aha ndị ọzọ
+setup_field_available	dị
+setup_field_role	ọrụ
+setup_field_rights	ikike
+setup_field_phone	ekwentị
+setup_field_note	ndetu
+setup_field_active	gbanyere ma ọ bụ gbanyụrụ
+setup_field_recipe	usoro esi nri
+setup_field_stock	nsochi ngwaahịa
+setup_field_order	usoro
+setup_field_area	mpaghara
+setup_field_rate	ọnụego
+setup_field_details	nkọwa
+setup_set_bill	ụdị akwụkwọ ụgwọ
+setup_set_kot	tiketi kichin
+setup_set_tax	ụtụ
+setup_set_pay	ịkwụ ụgwọ
+setup_set_shop	aha na logo ụlọ ahịa
+setup_set_screens	ihuenyo na ogwe akụkụ
+setup_set_other	ntọala ndị ọzọ
+pin_hint_old_or_new	PIN Onye nwe gị si na igwe ojii lọghachi: tinye ya, ma ọ bụ họrọ nke ọhụrụ
+msg_setup_photo_damaged	Otu foto dị na faịlụ nhazi mebiri emebi. Rịọ maka faịlụ ahụ ọzọ.
+msg_setup_copy_no_tills	Nnomi nhazi enweghị ike inwe igbe ego ndị ọzọ.
+msg_setup_copy_no_cloud	Nnomi nhazi na-anọ na ngwaọrụ a, ọ naghịkwa aga na igwe ojii.
+msg_setup_open_orders	Buru ụzọ mechaa iwu ndị mepere emepe: ọnụego ụtụ enweghị ike ịgbanwe mgbe iwu ka mepere emepe.
+msg_xtill_load_setup_file	Bulite faịlụ nhazi
+msg_setup_not_copy	Naanị nnomi nhazi nwere ike ichekwa mgbanwe ya dịka faịlụ.
+msg_xtill_save_setup_file	Chekwaa faịlụ nhazi
+msg_setup_needs_yes	Mgbanwe ụfọdụ chọrọ "ee" gị iche iche mbụ.
+msg_setup_wrong_shop	E mere mgbanwe ndị a maka ụlọ ahịa ọzọ.
+msg_setup_is_copy	Faịlụ a bụ nnomi ụlọ ahịa maka enyemaka nhazi. Mepee ya dịka nnomi nhazi na ngwaọrụ onye na-enyere aka.
+msg_setup_undone_already	Emegharịrịla mbubata a.
+msg_setup_copy_no_bills	Nke a bụ nnomi nhazi: ọ nweghị ike iwere akwụkwọ ụgwọ. Chekwaa mgbanwe gị dịka faịlụ ma zigara ya ụlọ ahịa.
+msg_setup_not_setup	Nke a abụghị faịlụ nhazi Khaynjo.
+msg_setup_unknown_kind	Faịlụ nhazi a nwere ihe Khaynjo a amaghị. Buru ụzọ melite ngwa ahụ.
+msg_setup_damaged	Faịlụ nhazi a mebiri emebi ma ọ bụ ezughị ezu. Rịọ maka ya ọzọ.
+msg_setup_newer	Khaynjo ọhụrụ karịa mere faịlụ nhazi a. Buru ụzọ melite ngwa ahụ.
+msg_setup_not_fresh	Ụlọ ahịa a enweela akwụkwọ ụgwọ, ya mere enweghị ike ibulite ya dịka ụlọ ahịa ọhụrụ.
+msg_xtill_undo_setup_import	Megharịa mbubata nhazi
+msg_setup_nothing_to_apply	Ọ dịghị ihe a ga-etinye

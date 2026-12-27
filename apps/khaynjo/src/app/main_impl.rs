@@ -255,6 +255,21 @@ impl App {
     }
 
     fn handle_event_unguarded(&mut self, cx: &mut Cx, event: &Event) {
+        if let Event::VirtualKeyboard(vk) = event {
+            let up = matches!(
+                vk,
+                VirtualKeyboardEvent::WillShow { .. } | VirtualKeyboardEvent::DidShow { .. }
+            );
+            soft_keyboard_up().store(up, std::sync::atomic::Ordering::SeqCst);
+            // Android's own Back hides the keyboard before the app sees the
+            // press. The field kept focus and the next inset sync asked for
+            // the keyboard again, so Back could never leave a screen with a
+            // focused field (emulator, 2026-12-24). A system hide ends typing.
+            #[cfg(target_os = "android")]
+            if matches!(vk, VirtualKeyboardEvent::DidHide { .. }) && self.text_field_has_focus(cx) {
+                self.dismiss_soft_keyboard(cx);
+            }
+        }
         if self.drive_books_busy_shell(cx, event) {
             return;
         }
@@ -828,6 +843,14 @@ impl App {
                 .unwrap_or(false);
             if floor_ours {
                 self.floor_area_drag_autoscroll(cx);
+            }
+            let reveal = line_action_reveal_frame()
+                .lock()
+                .unwrap()
+                .filter(|(frame, _)| e.set.contains(frame))
+                .map(|(_, left)| left);
+            if let Some(left) = reveal {
+                self.reveal_line_action_panel(cx, left);
             }
             let accordion_ours = accordion_frame()
                 .lock()

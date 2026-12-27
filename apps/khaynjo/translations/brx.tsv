@@ -191,6 +191,18 @@ settings_sec_bill	बिल आरो KOT नि साजाय
 settings_sec_selling	सकिम आरो बायनाय
 bill_kot_tab_bill	बिल
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	WhatsApp आव A4 बिलाइयाव PDF महरै दिहुनना हो; गोलाव बिलआ गोबां बिलाइआव थांनो। बेयाव सोलायाखाय सिम बेयो बिलनि बादियैनो थायो।
+wa_format_reset_done	WhatsApp बिलआ फिन बिलनि बादियै जादों
+bill_kot_tab_sms	SMS
+sms_bill_default	{shop} आव फैनायनि थाखाय सावगारि। बिल {bill_no}, गासै {total}, {date}।
+sms_format_note	दोकाननि SMS फोन निफ्राय बायग्राहकनि नम्बरआव लिरनाय खौरां महरै दिहुनना हो। नोंथांनि गावनि लिरनाय लिर एबा बेखौनो दोन; होखांनो फिल्ड से हम।
+sms_format_ph	नोंथांनि बिल SMS लिरनाय
+sms_count_line	बिल फोरमैयाव {n} SMS लागो: {used} हांखो, SMS सेयाव {per} गोनां।
+sms_no_gateway	दासिमबो जेबो SMS फोन फोनांजाब जायाखै। सेटिंस → SMS आव फोनांजाब; बेनि उनाव काउन्टारआ SMS सायख'नो हागोन।
+sms_format_reset_done	बिल SMS आ फिन थियारि लिरनायखौ बाहायो
+sms_send_bill	SMS दैथाय हो
+sms_bill_waits	बिल SMS आ नेथोमो: SMS फोनआ फिननाय होआ
 settings_sec_alerts	सांग्रांथि
 alerts_help	थाखोनि खिन्था नोंनि स्क्रिनआव बेसेबा सम थागोन (बे लगइन)।
 snack_secs_ph	सेकेन्ड (3–60, गेजेर 10)
@@ -336,6 +348,7 @@ device_use_q	बे मेसिनखौ माबोरै बाहायग�
 choose_server	सर्वर सायख
 choose_server_hint	गोजाम सर्वर खेव, एबा गुबुन बिजनेसनि थाखाय गोदान मोनसे बानाय।
 create_new_server	गोदान सर्वर बानाय
+shop_open_elsewhere	बे दोकानआ बे कम्पिउटारआव गुबुन Khaynjo खिरकियाव सिगाङाव निफ्राय खेवनाय दं। बे खिरकिखौ बाहायनो, एबा बेखौ बन्द खालामना फिन नाजानो।
 open_server	खेव
 new_server_name_ph	गोदान सर्वरनि मुं (नाङाब्लाबो)
 server_remove_pin_ph	सर्वर बोखारनो गिबिनि PIN
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	गोदान पार्टीनि रोखो
 next_order	उननि अर्डर (डेस्क खोमा)
 nav_drafts	ड्राफ्ट
 park_draft	ड्राफ्टआव दोन
-drafts_help	काउन्टारनि बै आद्रा अर्डरफोर जायखौ नोंथाङा गेजेराव दोनदों — «पैसा ला» जायनायसिम बेफोर बहीयाव थाङा। कार्डखौ सुदुंब्ला बेयो «अर्डर»आव फिन बेखेवजायो; «ड्राफ्ट बोखार»आ ड्राफ्टखौ बोखारो। «सान बन्द'»आ बेफोरखौ खोमाया।
+drafts_help	काउन्टारनि बै आद्रा अर्डरफोर जायखौ नोंथाङा गेजेराव दोनदों — «पैसा ला» जायनायसिम बेफोर बहीयाव थाङा। «अर्डर»आव («काउन्टार», «लानाय» एबा «दैथाय होनाय») «ड्राफ्टआव दोन»आ खेवनाय अर्डरखौ बेयाव दोनो, «बिल बाय»आबो बेखौ खालामो। कार्डखौ सुदुंब्ला बेयो «अर्डर»आव फिन बेखेवजायो; «ड्राफ्ट बोखार»आ ड्राफ्टखौ बोखारो। «सान बन्द'»आ बेफोरखौ खोमाया।
 drafts_park_nothing	दोननो जेबो गैया — कार्टआव आइटम दाजाब
 drafts_park_counter_only	«ड्राफ्टआव दोन»आ काउन्टारनि अर्डरनि थाखायल' — टेबुलनि अर्डरखौ गार नाथाय «फ्लोर» बाहाय
 drafts_parked	«ड्राफ्ट»आव दोनबाय — काउन्टारा लांदां
@@ -520,7 +533,7 @@ drafts_discard	ड्राफ्ट बोखार
 drafts_discarded	ड्राफ्ट बोखारबाय
 drafts_gone	बै ड्राफ्टआ दा लिस्टआव गैया
 drafts_closed	बै ड्राफ्टनि पैसा सिगांनो होबाय नाथाय बेखौ बोखारबाय
-drafts_empty	दासिमबो ड्राफ्ट गैया। «काउन्टार»आव जानाय मुवा दाजाब आरो «ड्राफ्टआव दोन» सुदुं।
+drafts_empty	दासिमबो ड्राफ्ट गैया।
 drafts_card_kind	ड्राफ्ट
 drafts_card_no_lines	आइटम गैया
 drafts_card_lines	आइटम
@@ -599,11 +612,13 @@ floor_zoom_auto	अटो
 backup_auto	साने साने गावआं ब्याकआप · जोबथा {when} · जोबथा 14 सान {dir} आव दोनजायो।
 backup_auto_none	साने साने गावआं ब्याकआप — गिबि आ दाबाउनि समाव सालायगोन।
 backup_copy_to	कपि आ {dir} आवबो थाङो।
+backup_store_note	बेयो Microsoft Store एप: बेखौ आनइनस्टल खालामोब्ला बे दोकान आरो बेनि ब्याकआपफोरा बे कम्पिउटारनिफ्राय खोमानानै थागोन। गुबुन जायगायाव कपि दोनथिनो "ब्याकआपखौ फल्डारआवबो कपि खालाम…" बाहाय।
 backup_copy_btn	ब्याकआपखौ फल्डारआवबो कपि खालाम…
 autostart_off	बे कम्प्युटार जों जागाय
 autostart_on	बे कम्प्युटार जों जागायो ✓ — थानो सुदुं
 autostart_done_on	बे कम्प्युटार आ जागायोब्ला एपखौ खेवो — बिजुथि बन्द' उन दोकाननि सर्वर फिन फैयो।
 autostart_done_off	बे कम्प्युटार आ जागायोब्ला एपखौ आरिबाव खेवा।
+autostart_off_in_windows	Windowsआ बेखौ बन्द खालामनाय। स्टार्टआप एपआव Khaynjo खौ चालु खालाम।
 device_forgotten	दोकाना बे मेसिनखौ बावबाय — दोकाननि दा कोड जों फिन जोरा। बेयाव नेथ'नाय अर्डर दोनजायो।
 lan_offline	दोकाननि सर्वर सिम सौहैया
 forget_device	बाव
@@ -791,12 +806,19 @@ cloud_sending_code	कोड दैथायो…
 cloud_code_sent	{phone} आव कोड दैथाखानाय जादों। सिंथारसिम हाबहो।
 cloud_continue_with	{provider} जों सावगारि लाखि
 cloud_finish_in_browser	नोंथांनि ब्राउजारआव {provider} जों साइन इन जोबथा…
+cloud_browser_wait_left	{time} आव नेथायनाय थादों।
+cloud_open_page_again	बिलाइखौ फिन खेव
 cloud_shop	क्लाउड दोकान
+cloud_shop_on_web	khaynjo.com आव Khaynjo Cloud बाय एबा गोदान खालाम
 cloud_sign_out	साइन आउट
 cloud_signed_out	साइन आउट जाबाय। दानिफ्राय बे दोकानआ बे मेसिननिफ्राय सिंक जाया; क्लाउडआव बेनि कपिआ दोनजायो।
 cloud_sign_out_shop_device	दोकाननि मेसिनआव दोकानखौ साइन आउट खालाम
 cloud_sign_out_owner_only	बे दोकानखौ खैंजो क्लाउडनिफ्राय खालि गिबिया साइन आउट खालामनो हायो
 cloud_sign_out_nothing	बे दोकानआ खैंजो क्लाउडआव साइन इन जाया
+cloud_delete_or_restore	खाता खोमा एबा लाबोफिन
+cloud_delete_or_restore_help	khaynjo.com/account/delete खेवो, बेयाव नोंथां नोंथांनि Khaynjo खाता आरो बेनि क्लाउड डेटा खोमानो, एबा खोमानाय खाता फिन मोननो हायो। बे मेसिनआव थानाय दोकानआ थागोन।
+cloud_delete_opening	नोंथांनि ब्राउजारआव खातानि बिलाइ खेवगासिनो दं…
+cloud_restore_deleted_first	बे दोकानआ नोंथांनि ईमेलनि मोनसे Khaynjo खाताआव दङ्मोन, बे खाताखौ नोंथां खोमाबाय, आरो बेनि क्लाउड डेटाखौ दोनजायो। बेयाव जेबो सोलायाखै। बेखौ {user} जों बाहायनो, {button} दबा, बैयाव {user} जों साइन इन खालाम आरो «आंनि दोकान लाबोफिन» सायख। उनाव बेयाव फिन साइन इन खालाम।
 unmark	मार्च बोखार
 update_my_password	आंनि पासवार्ड आपडेट खालाम
 update_my_pin	आंनि साइन-इन आपडेट खालाम
@@ -1066,6 +1088,12 @@ servers_found_pick	जोरानो लुबैनाय दोकान स�
 server_host_selected	{host} बाहाय गासिनो — जोरा कोड लिर, अब्ला दा जोरा।
 print_bill	बिल प्रिन्ट खालाम
 table_actions	टेबुलनि खामानि
+order_actions	अर्डरनि खामानि
+fire_nothing_held	जेबो होल्ड जाया — सिगां मोनसे जामुआव «होल्ड» सुदुं, उनाव «कोर्स दैथाय हो»आ बेखौ दैथाय होगोन
+hold_already_sent	बे जामुआ सोंनाय नोआव थाङाखायसै — बेनि सोलायाव बेखौ बातिल खालाम
+split_keep_one	बे बिलआव खाबाय मोनसे जामु दोन
+split_counter_done	आलादा बिल बानायनाय जादों — बेयो «ड्राफ्ट»आव दं; पैसा लानो बेयाव बेखौ सुदुं
+split_evenly_counter_done	{n} बिलाव रानजादों — गुबुन बिलफोरा «ड्राफ्ट»आव दं
 move_merge_table	टेबुल थां / जोरा
 move_help	बे टेबुलनि अर्डर उदां टेबुलआव थां, एबा सालायग्रा टेबुलआव जोरा।
 move_target_ph	टेबुलनि मुं (बिदिं D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	बे दोकाननि क्लाउड प्
 msg_cloud_restore_ended	बे दोकाननि क्लाउड प्लानआ जोबबाय, बेनि थाखाय बेनि डेटा दासिम डाउनल'ड खालामनो हाया। क्लाउड दोकानआव गोदान खालाम, अब्लाब फिन नाजा।
 msg_cloud_restore_support_only	बे दोकाननि प्लानआ सिर्फ मदद, बेनि थाखाय क्लाउडआव बेनि मोनसेबो डेटा गैया।
 msg_cloud_restore_failed	डाउनल'डआ जोबनो सिगां थाबाय ({why})। बे डिभाइसआव जेबो दोनथाया आरो दोकाननि डेटा क्लाउडआव रैखा दं। फिन नाजा।
-msg_cloud_restore_done	दोकानआ खैंजो क्लाउडनिफ्राय फिननो फैबाय: {n} सोलायनाय डाउनल'ड जाबाय। खेवनो मालिक पिन सेट खालाम।
+msg_cloud_restore_done	दोकानआ Khaynjo Cloud निफ्राय फिननो फैबाय: {n} सोलायनाय डाउनल'ड जाबाय। बेखौ खेवनो नोंनि मालिकनि PIN लिर, एबा गोदान मोनसे सायख।
 msg_cloud_restore_other_device	बे दोकानआ दासिमबो गुबुन डिभाइसआव खेवनानै दं। बे डिभाइसआ थाबाय सिम, बे डिभाइसआ सिर्फ बेनि सोलायनायखौ मोनगोन।
 msg_cloud_restore_downloading	खैंजो क्लाउडनिफ्राय दोकान डाउनल'ड जागासिनो दं…
 msg_cloud_restore_has_books	बे दोकाननि गावनि हिसाबआ बेयाव सिगांनिफ्राय दं, बेनि थाखाय बेयाव गुबुन दोकान फिननो लाबो हाया।
@@ -2515,3 +2543,99 @@ settings_grp_devices	डिभाइस आरो डेटा
 settings_grp_cloud	खौरां आरो क्लाउड
 settings_side_menu	साइडबार: माबे स्क्रिनफोर दिन्थिगोन, आरो बेफोरनि फारि
 settings_side_menu_title	साइडबार
+act_setup_loaded	सेटआप फाइल ल'ड जाबाय
+act_setup_undone	सेटआप इमपर्ट फिन लाबाय
+setup_files_title	दोकाननि सेटआप फाइल
+setup_files_help	दोकानआव साइन इन खालामि गैयासे बेनि सेटआपखौ मेसिन मोनसेनिफ्राय गुबुनआव लाबो: मेनु, बेसेन, सावगारि, टेबल, मावुरि (बिसोरनि PIN नोंखाय नङा) आरो सेटिं। बिल एबा रां होनाय नोंखाय नङा।
+setup_save_btn	दोकाननि सेटआपखौ फाइल महराव थिना दोन…
+setup_help_btn	सेटआप मदतनि थाखाय कपि दैथाय…
+setup_load_btn	सेटआप फाइल ल'ड खालाम…
+setup_undo_btn	जोबथा सेटआप इमपर्टखौ फिन ला
+setup_changes_btn	आंनि सोलायनायखौ फाइल महराव थिना दोन…
+setup_open_copy	सेटआप कपि खेव…
+setup_copy_banner	बेयो {shop} नि सेटआप कपि। बेयो बिल लाया आरो नोंखाय क्लाउडआव थांआ। सोलायनायफोर खालाम, उनाव बिसोरखौ फाइल महराव थिना दोनना दोकानआव दैथाय।
+setup_review_title	फाइलआ मा सोलायो नायनानै नाय
+setup_review_from	{who} निफ्राय, {when} आव बानायनाय। ✓ दिनथिनाय: {m} सोलायनायनिफ्राय {n}।
+setup_review_before	बे फाइलखौ सिगाङावबो बेयाव ल'ड खालामनाय जादोंमोन।
+setup_review_open_orders	खायसे अर्डार खेवनाय दं: बिसोरखौ बन्द खालामनायनि उनावलासे करनि हार सोलायगोन।
+setup_review_tap	✓ थानाय सारिफोरखौ बाहायगोन: ✓ दाजाबनो एबा बोखारनो सारियाव हमथि। ? थानाय सारिआ बबेखौ बुंनो सानो सोंदों: बासिखनो बेयाव हमथि।
+setup_yes_off	⚠ दिनथिनाय सोलायनायफोराव (रां, कर, मोनथाय) गनायथि होनो बेयाव हमथि
+setup_yes_on	✓ नों ⚠ दिनथिनाय सोलायनायफोराव (रां, कर, मोनथाय) गनायथि होबाय
+setup_apply	दिनथिनाय सोलायनायफोरखौ बाहाय ({n})
+setup_line_add	दाजाब
+setup_line_remove	बोखार
+setup_line_new	गोदान महराव दाजाब
+setup_line_same	“{name}” बादि
+setup_line_conflict	बेयावबो सोलायबाय: नोंनि थागोन, नों ✓ दिनथिया जायोब्ला
+setup_val_changed	सोलायबाय
+setup_val_photo	गोदान सावगारि
+setup_val_empty	लांदां
+setup_val_on	अन
+setup_val_off	अफ
+setup_applied	सेटआप ल'ड जाबाय ({n} सोलायनाय)। फिन लानो: सेटिं → ब्याकआप → जोबथा सेटआप इमपर्टखौ फिन ला।
+setup_saved	सेटआप फाइल थिना दोनबाय।
+setup_save_failed	सेटआप फाइल थिना दोनो हायाखै।
+setup_nothing	बे फाइलनि जेबोबा बे दोकानखौ सोलाया।
+setup_undone	सेटआप इमपर्ट फिन लाबाय: {n} आगोलनि बादि खालामबाय, {k} थिना दोनबाय मानोना बिसोर बेनि उनाव सोलायबाय।
+setup_first_summary	{who} जों बानायनाय “{shop}” नि सेटआपखौ ल'ड खालामनो? बेयो बे गोदान दोकानआव {n} सोलायनाय खालामगोन: {what}। मावुरिफोरा बिसोरनि PIN उनाव नोंनिफ्राय मोनगोन।
+setup_load_it	ल'ड खालाम
+setup_copy_opened	{shop} नि सेटआप कपि खेवबाय। बेनि थाखाय मोनसे PIN सायख, सोलायनायफोर खालाम, उनाव बिसोरखौ सेटिं → ब्याकआपआव फाइल महराव थिना दोन।
+setup_copy_name	{shop} (सेटआप कपि)
+setup_kind_unit	साना
+setup_kind_conversion	साना सोलायनाय
+setup_kind_tax_rate	करनि हार
+setup_kind_station	नुथांनि स्टेसन
+setup_kind_category	थाखो
+setup_kind_area	ओनसोल
+setup_kind_table	टेबल
+setup_kind_offer	अफार
+setup_kind_dish	जाथाय
+setup_kind_staff	मावुरि
+setup_kind_customer	बायग्रा
+setup_kind_setting	दोकाननि सेटिं
+setup_field_name	मुं
+setup_field_price	बेसेन
+setup_field_photo	सावगारि
+setup_field_category	थाखो
+setup_field_station	नुथांनि स्टेसन
+setup_field_tax	कर
+setup_field_aliases	गुबुन मुं
+setup_field_available	मोनथाव
+setup_field_role	बिफाननाय
+setup_field_rights	मोनथाय
+setup_field_phone	फोन
+setup_field_note	नोट
+setup_field_active	अन एबा अफ
+setup_field_recipe	सोंनाय आदब
+setup_field_stock	स्टक हिसाब
+setup_field_order	फारि
+setup_field_area	ओनसोल
+setup_field_rate	हार
+setup_field_details	बिस्लायनाय
+setup_set_bill	बिलनि महर
+setup_set_kot	नुथां टिकेट
+setup_set_tax	कर
+setup_set_pay	रां होनाय
+setup_set_shop	दोकाननि मुं आरो लगो
+setup_set_screens	स्क्रिन आरो साइडबार
+setup_set_other	गुबुन सेटिं
+pin_hint_old_or_new	नोंनि मालिकनि PIN क्लाउडनिफ्राय फिननो फैबाय: बेखौ लिर, एबा गोदान मोनसे सायख
+msg_setup_photo_damaged	सेटआप फाइलनि मोनसे सावगारि गाज्रि जाबाय। फाइलखौ फिन बिनाय।
+msg_setup_copy_no_tills	सेटआप कपिआव गोबां टिल थानो हाया।
+msg_setup_copy_no_cloud	सेटआप कपिआ बे मेसिनआवल' थायो आरो नोंखाय क्लाउडआव थांआ।
+msg_setup_open_orders	सिगाङाव खेवनाय अर्डारफोरखौ जोबफुं: अर्डार खेवनाय थाब्लाबो करनि हार सोलायनो हाया।
+msg_xtill_load_setup_file	सेटआप फाइल ल'ड खालामनाय
+msg_setup_not_copy	सेटआप कपिलासे बेनि सोलायनायफोरखौ फाइल महराव थिना दोनो हायो।
+msg_xtill_save_setup_file	सेटआप फाइल थिना दोननाय
+msg_setup_needs_yes	खायसे सोलायनायनि थाखाय सिगाङाव नोंनि गुबुनै गनायथि नांगौ।
+msg_setup_wrong_shop	बे सोलायनायफोरखौ गुबुन दोकाननि थाखाय बानायनाय।
+msg_setup_is_copy	बे फाइलआ सेटआप मदतनि थाखाय दोकाननि कपि। बेखौ मदतगिरिनि मेसिनआव सेटआप कपि महराव खेव।
+msg_setup_undone_already	बे इमपर्टखौ सिगाङावनो फिन लाबाय।
+msg_setup_copy_no_bills	बेयो सेटआप कपि: बेयो बिल लानो हाया। नोंनि सोलायनायफोरखौ फाइल महराव थिना दोनना दोकानआव दैथाय।
+msg_setup_not_setup	बेयो Khaynjo नि सेटआप फाइल नङा।
+msg_setup_unknown_kind	बे सेटआप फाइलआव बे Khaynjo आ मिथिया जेबो मोनसे दं। सिगाङाव एपखौ आपडेट खालाम।
+msg_setup_damaged	बे सेटआप फाइलआ गाज्रि जाबाय एबा आबुं नङा। फिन बिनाय।
+msg_setup_newer	बे सेटआप फाइलखौ गोदान Khaynjo आ बानायदों। सिगाङाव एपखौ आपडेट खालाम।
+msg_setup_not_fresh	बे दोकानआव सिगाङावनो बिल दं, बेनिखायनो बेयो गोदान दोकान महराव ल'ड जानो हाया।
+msg_xtill_undo_setup_import	सेटआप इमपर्ट फिन लानाय
+msg_setup_nothing_to_apply	बाहायनो जेबो गैया

@@ -191,6 +191,18 @@ settings_sec_bill	बिल आणि KOT स्वरूप
 settings_sec_selling	योजना व विक्री
 bill_kot_tab_bill	बिल
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	WhatsApp वर A4 पानांवर PDF म्हणून पाठवले जाते; मोठे बिल पुढच्या पानांवर जाते. तुम्ही इथे बदलेपर्यंत ते बिलासारखेच राहते.
+wa_format_reset_done	WhatsApp बिल पुन्हा बिलासारखेच झाले
+bill_kot_tab_sms	SMS
+sms_bill_default	{shop} ला भेट दिल्याबद्दल धन्यवाद. बिल {bill_no}, एकूण {total}, {date}.
+sms_format_note	दुकानाच्या SMS फोनवरून ग्राहकाच्या नंबरवर मजकूर संदेश म्हणून पाठवले जाते. तुमचा स्वतःचा मजकूर लिहा किंवा हाच ठेवा; जोडण्यासाठी एखादे फील्ड दाबा.
+sms_format_ph	तुमचा बिल SMS मजकूर
+sms_count_line	प्रत्येक बिलाला {n} SMS लागतात: {used} अक्षरे, एका SMS मध्ये {per} बसतात.
+sms_no_gateway	अजून कोणताही SMS फोन जोडलेला नाही. सेटिंग्ज → SMS मध्ये जोडा; मग काउंटर SMS निवडू शकतो.
+sms_format_reset_done	बिल SMS पुन्हा तयार मजकूर वापरतो
+sms_send_bill	SMS पाठवा
+sms_bill_waits	बिल SMS थांबला आहे: SMS फोन उत्तर देत नाही
 settings_sec_alerts	सूचना
 alerts_help	स्थिती संदेश तुमच्यासाठी स्क्रीनवर किती वेळ राहावेत (या लॉगिनसाठी).
 snack_secs_ph	सेकंद (3–60, मूळ 10)
@@ -336,6 +348,7 @@ device_use_q	हे डिव्हाइस कसे वापरले जा
 choose_server	सर्व्हर निवडा
 choose_server_hint	या डिव्हाइसवर आधीच सर्व्हर आहेत. एक उघडा, किंवा दुसऱ्या व्यवसायासाठी नवीन सर्व्हर बनवा.
 create_new_server	नवीन सर्व्हर बनवा
+shop_open_elsewhere	हे दुकान या संगणकावर दुसऱ्या Khaynjo विंडोमध्ये आधीच उघडे आहे. ती विंडो वापरा, किंवा ती बंद करून पुन्हा प्रयत्न करा.
 open_server	उघडा
 new_server_name_ph	नवीन सर्व्हरचे नाव (ऐच्छिक)
 server_remove_pin_ph	सर्व्हर काढण्यासाठी Owner PIN
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	नवीन पार्टीचा प्रका
 next_order	पुढील ऑर्डर (डेस्क साफ)
 nav_drafts	ड्राफ्ट
 park_draft	ड्राफ्टमध्ये ठेवा
-drafts_help	काउंटरवरचे तुम्ही मध्येच बाजूला ठेवलेले अपूर्ण ऑर्डर — «पेमेंट घ्या» होईपर्यंत ते वहीत जात नाहीत. कार्ड दाबा म्हणजे ते «ऑर्डर» वर पुन्हा उघडेल; «ड्राफ्ट काढून टाका» ने ड्राफ्ट काढला जातो. «दिवस बंद» ने हे साफ होत नाहीत.
+drafts_help	काउंटरवरचे तुम्ही मध्येच बाजूला ठेवलेले अपूर्ण ऑर्डर — «पेमेंट घ्या» होईपर्यंत ते वहीत जात नाहीत. «ऑर्डर» वर («काउंटर», «पार्सल» किंवा «डिलिव्हरी») «ड्राफ्टमध्ये ठेवा» उघडा ऑर्डर इथे ठेवतो, आणि «बिल विभागा» सुद्धा. कार्ड दाबा म्हणजे ते «ऑर्डर» वर पुन्हा उघडेल; «ड्राफ्ट काढून टाका» ने ड्राफ्ट काढला जातो. «दिवस बंद» ने हे साफ होत नाहीत.
 drafts_park_nothing	ठेवण्यासारखे काही नाही — कार्टमध्ये वस्तू जोडा
 drafts_park_counter_only	«ड्राफ्टमध्ये ठेवा» फक्त काउंटरच्या ऑर्डरसाठी आहे — टेबलचा ऑर्डर सोडा किंवा «फ्लोअर» वापरा
 drafts_parked	«ड्राफ्ट» मध्ये ठेवले — काउंटर मोकळा आहे
@@ -520,7 +533,7 @@ drafts_discard	ड्राफ्ट काढून टाका
 drafts_discarded	ड्राफ्ट काढून टाकला
 drafts_gone	तो ड्राफ्ट आता यादीत नाही
 drafts_closed	त्या ड्राफ्टचे पैसे आधीच घेतले आहेत किंवा तो काढून टाकला आहे
-drafts_empty	अजून ड्राफ्ट नाहीत. «काउंटर» वर पदार्थ जोडा आणि «ड्राफ्टमध्ये ठेवा» दाबा.
+drafts_empty	अजून ड्राफ्ट नाहीत.
 drafts_card_kind	ड्राफ्ट
 drafts_card_no_lines	वस्तू नाहीत
 drafts_card_lines	वस्तू
@@ -599,11 +612,13 @@ floor_zoom_auto	आपोआप
 backup_auto	दररोज आपोआप बॅकअप · शेवटचा {when} · शेवटचे 14 दिवस {dir} मध्ये ठेवले जातात.
 backup_auto_none	दररोज आपोआप बॅकअप — पहिला थोड्याच वेळात होईल.
 backup_copy_to	प्रती {dir} मध्येही जातात.
+backup_store_note	हे Microsoft Store मधील ॲप आहे: ते अनइन्स्टॉल केल्यास हे दुकान आणि त्याचे बॅकअप या संगणकावरून पुसले जातात. दुसरीकडे प्रत ठेवण्यासाठी, बॅकअप एका फोल्डरमध्येही कॉपी करा… वापरा.
 backup_copy_btn	बॅकअप एका फोल्डरमध्येही कॉपी करा…
 autostart_off	या संगणकासोबत सुरू करा
 autostart_on	या संगणकासोबत सुरू होते ✓ — थांबवण्यासाठी दाबा
 autostart_done_on	आता संगणक सुरू होताच अ‍ॅप उघडेल — वीज गेल्यानंतरही दुकानाचा सर्व्हर पुन्हा सुरू होईल.
 autostart_done_off	आता संगणक सुरू झाल्यावर अ‍ॅप उघडणार नाही.
+autostart_off_in_windows	Windows ने हे बंद केले आहे. स्टार्टअप ॲप्समध्ये Khaynjo चालू करा.
 device_forgotten	दुकानाने हे डिव्हाइस काढले — दुकानाच्या सध्याच्या कोडने पुन्हा जोडा. थांबलेल्या ऑर्डर जपल्या आहेत.
 lan_offline	ऑफलाइन
 forget_device	विसरा
@@ -791,12 +806,19 @@ cloud_sending_code	कोड पाठवत आहे…
 cloud_code_sent	कोड {phone} वर पाठवला. खाली टाका.
 cloud_continue_with	{provider} सह सुरू ठेवा
 cloud_finish_in_browser	तुमच्या ब्राउझरमध्ये {provider} सह साइन इन पूर्ण करा…
+cloud_browser_wait_left	{time} मध्ये प्रतीक्षा थांबेल.
+cloud_open_page_again	पेज पुन्हा उघडा
 cloud_shop	क्लाउड शॉप
+cloud_shop_on_web	khaynjo.com वर Khaynjo Cloud खरेदी करा किंवा नूतनीकरण करा
 cloud_sign_out	साइन आउट
 cloud_signed_out	साइन आउट झाले. आता हे दुकान या डिव्हाइसवरून सिंक होणार नाही; क्लाउडमधील त्याची प्रत जपून ठेवली आहे.
 cloud_sign_out_shop_device	दुकानाच्या डिव्हाइसवर दुकान साइन आउट करा
 cloud_sign_out_owner_only	फक्त मालकच हे दुकान खायंजो क्लाउडमधून साइन आउट करू शकतो
 cloud_sign_out_nothing	हे दुकान खायंजो क्लाउडमध्ये साइन इन केलेले नाही
+cloud_delete_or_restore	खाते हटवा किंवा पुन्हा आणा
+cloud_delete_or_restore_help	khaynjo.com/account/delete उघडते, जिथे तुम्ही तुमचे खायंजो खाते आणि त्याचा क्लाउड डेटा हटवू शकता, किंवा हटवलेले खाते परत मिळवू शकता. या डिव्हाइसवरील दुकान राहते.
+cloud_delete_opening	तुमच्या ब्राउझरमध्ये खाते पान उघडत आहे…
+cloud_restore_deleted_first	हे दुकान तुमच्या ईमेलच्या एका खायंजो खात्यावर होते जे तुम्ही हटवले, आणि त्याचा क्लाउड डेटा ठेवलेला आहे. इथे काहीही बदलले नाही. ते {user} सोबत वापरण्यासाठी {button} दाबा, तिथे {user} ने साइन इन करा आणि "माझे दुकान पुन्हा आणा" निवडा. मग इथे पुन्हा साइन इन करा.
 unmark	खूण काढा
 update_my_password	माझा पासवर्ड बदला
 update_my_pin	माझा PIN बदला
@@ -1066,6 +1088,12 @@ servers_found_pick	ज्या दुकानाशी जोडायचे �
 server_host_selected	{host} वापरत आहोत — पेअरिंग कोड टाका, मग आता पेअर करा.
 print_bill	बिल छापा
 table_actions	टेबल क्रिया
+order_actions	ऑर्डर क्रिया
+fire_nothing_held	काहीही थांबवलेले नाही — आधी एखाद्या पदार्थावर «थांबा» दाबा, मग «कोर्स पाठवा» तो पाठवेल
+hold_already_sent	तो पदार्थ आधीच स्वयंपाकघरात आहे — त्याऐवजी तो रद्द करा
+split_keep_one	या बिलावर किमान एक पदार्थ ठेवा
+split_counter_done	वेगळे बिल झाले — ते «ड्राफ्ट» मध्ये आहे; पेमेंट घेण्यासाठी तिथे ते दाबा
+split_evenly_counter_done	{n} बिलांमध्ये विभागले — बाकीची «ड्राफ्ट» मध्ये आहेत
 move_merge_table	टेबल हलवा / जोडा
 move_help	या टेबलची ऑर्डर रिकाम्या टेबलवर हलवा, किंवा चालू टेबलमध्ये जोडा.
 move_target_ph	टेबलचे नाव (उदा. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	या दुकानाचा क्लाउड प
 msg_cloud_restore_ended	या दुकानाचा क्लाउड प्लॅन संपला आहे, त्यामुळे त्याचा डेटा आता डाउनलोड करता येत नाही. क्लाउड शॉपमध्ये तो नूतनीकरण करा, मग पुन्हा प्रयत्न करा.
 msg_cloud_restore_support_only	या दुकानाचा प्लॅन फक्त सहाय्याचा आहे, त्यामुळे क्लाउडमध्ये त्याचा कोणताही डेटा नाही.
 msg_cloud_restore_failed	डाउनलोड पूर्ण होण्यापूर्वी थांबले ({why}). या डिव्हाइसवर काहीही ठेवले नाही आणि दुकानाचा डेटा क्लाउडमध्ये सुरक्षित आहे. पुन्हा प्रयत्न करा.
-msg_cloud_restore_done	दुकान खायंजो क्लाउडमधून परत आले: {n} बदल डाउनलोड झाले. ते उघडण्यासाठी मालक पिन सेट करा.
+msg_cloud_restore_done	दुकान Khaynjo क्लाउडवरून परत आले: {n} बदल डाउनलोड झाले. ते उघडण्यासाठी तुमचा मालक PIN टाका, किंवा नवीन निवडा.
 msg_cloud_restore_other_device	हे दुकान अजून दुसऱ्या डिव्हाइसवर उघडे आहे. ते डिव्हाइस थांबेपर्यंत हे डिव्हाइस फक्त त्याचे बदल घेईल.
 msg_cloud_restore_downloading	खायंजो क्लाउडमधून दुकान डाउनलोड होत आहे…
 msg_cloud_restore_has_books	या दुकानाच्या स्वतःच्या वह्या इथे आधीच आहेत, त्यामुळे त्यात दुसरे दुकान परत आणता येत नाही.
@@ -2515,3 +2543,99 @@ settings_grp_devices	उपकरणे आणि डेटा
 settings_grp_cloud	संदेश आणि क्लाउड
 settings_side_menu	साइडबार: कोणत्या स्क्रीन दिसतील आणि त्यांचा क्रम
 settings_side_menu_title	साइडबार
+act_setup_loaded	सेटअप फाइल लोड झाली
+act_setup_undone	सेटअप इम्पोर्ट मागे घेतले
+setup_files_title	दुकान सेटअप फाइल
+setup_files_help	दुकानात साइन इन न करता त्याचा सेटअप एका डिव्हाइसवरून दुसऱ्यावर न्या: मेनू, किंमती, फोटो, टेबल, कर्मचारी (त्यांचे PIN कधीच नाहीत) आणि सेटिंग्ज. बिल किंवा पेमेंट कधीच नाही.
+setup_save_btn	दुकानाचा सेटअप फाइलमध्ये सेव्ह करा…
+setup_help_btn	सेटअप मदतीसाठी प्रत पाठवा…
+setup_load_btn	सेटअप फाइल लोड करा…
+setup_undo_btn	शेवटचे सेटअप इम्पोर्ट मागे घ्या
+setup_changes_btn	माझे बदल फाइलमध्ये सेव्ह करा…
+setup_open_copy	सेटअप प्रत उघडा…
+setup_copy_banner	ही {shop} ची सेटअप प्रत आहे. यात बिल बनत नाहीत आणि ती कधीच क्लाउडवर जात नाही. बदल करा, मग ते फाइलमध्ये सेव्ह करून दुकानाला पाठवा.
+setup_review_title	फाइल काय बदलते ते पाहा
+setup_review_from	{who} कडून, {when} ला बनवली. ✓ लावलेले: {m} पैकी {n} बदल.
+setup_review_before	ही फाइल इथे आधीही लोड झाली होती.
+setup_review_open_orders	काही ऑर्डर उघड्या आहेत: कर दर त्या बंद झाल्यावरच बदलतील.
+setup_review_tap	✓ असलेल्या ओळी लागू होतील: ✓ लावण्यासाठी किंवा काढण्यासाठी ओळीवर टॅप करा. ? असलेली ओळ विचारते की कोणते अभिप्रेत आहे: निवडण्यासाठी तिच्यावर टॅप करा.
+setup_yes_off	⚠ असलेल्या बदलांना (पैसे, कर, अधिकार) संमती देण्यासाठी इथे टॅप करा
+setup_yes_on	✓ तुम्ही ⚠ असलेल्या बदलांना (पैसे, कर, अधिकार) संमती दिली आहे
+setup_apply	✓ लावलेले बदल लागू करा ({n})
+setup_line_add	जोडा
+setup_line_remove	काढा
+setup_line_new	नवीन म्हणून जोडा
+setup_line_same	“{name}” सारखेच
+setup_line_conflict	इथेही बदलले: तुम्ही ✓ लावेपर्यंत तुमचेच राहील
+setup_val_changed	बदलले
+setup_val_photo	नवीन फोटो
+setup_val_empty	रिकामे
+setup_val_on	चालू
+setup_val_off	बंद
+setup_applied	सेटअप लोड झाला ({n} बदल). मागे घेण्यासाठी: सेटिंग्ज → बॅकअप → शेवटचे सेटअप इम्पोर्ट मागे घ्या.
+setup_saved	सेटअप फाइल सेव्ह झाली.
+setup_save_failed	सेटअप फाइल सेव्ह होऊ शकली नाही.
+setup_nothing	या फाइलने या दुकानात काहीही बदलत नाही.
+setup_undone	सेटअप इम्पोर्ट मागे घेतले: {n} पूर्वीसारखे केले, {k} ठेवले कारण ते नंतर बदलले.
+setup_first_summary	{who} यांनी तयार केलेला “{shop}” चा सेटअप लोड करायचा? तो या नवीन दुकानात {n} बदल करेल: {what}. कर्मचाऱ्यांना PIN नंतर तुम्ही द्याल.
+setup_load_it	लोड करा
+setup_copy_opened	{shop} ची सेटअप प्रत उघडली. तिच्यासाठी PIN निवडा, बदल करा, मग सेटिंग्ज → बॅकअप मध्ये ते फाइलमध्ये सेव्ह करा.
+setup_copy_name	{shop} (सेटअप प्रत)
+setup_kind_unit	एकक
+setup_kind_conversion	एकक रूपांतर
+setup_kind_tax_rate	कर दर
+setup_kind_station	किचन स्टेशन
+setup_kind_category	वर्ग
+setup_kind_area	विभाग
+setup_kind_table	टेबल
+setup_kind_offer	ऑफर
+setup_kind_dish	पदार्थ
+setup_kind_staff	कर्मचारी
+setup_kind_customer	ग्राहक
+setup_kind_setting	दुकान सेटिंग
+setup_field_name	नाव
+setup_field_price	किंमत
+setup_field_photo	फोटो
+setup_field_category	वर्ग
+setup_field_station	किचन स्टेशन
+setup_field_tax	कर
+setup_field_aliases	इतर नावे
+setup_field_available	उपलब्ध
+setup_field_role	भूमिका
+setup_field_rights	अधिकार
+setup_field_phone	फोन
+setup_field_note	टीप
+setup_field_active	चालू किंवा बंद
+setup_field_recipe	रेसिपी
+setup_field_stock	स्टॉक मोजणी
+setup_field_order	क्रम
+setup_field_area	विभाग
+setup_field_rate	दर
+setup_field_details	तपशील
+setup_set_bill	बिल स्वरूप
+setup_set_kot	किचन तिकीट
+setup_set_tax	कर
+setup_set_pay	पेमेंट
+setup_set_shop	दुकानाचे नाव आणि लोगो
+setup_set_screens	स्क्रीन आणि साइडबार
+setup_set_other	इतर सेटिंग्ज
+pin_hint_old_or_new	तुमचा मालक PIN क्लाउडवरून परत आला: तो टाका, किंवा नवीन निवडा
+msg_setup_photo_damaged	सेटअप फाइलमधील एक फोटो खराब आहे. फाइल पुन्हा मागा.
+msg_setup_copy_no_tills	सेटअप प्रतीला अतिरिक्त टिल असू शकत नाहीत.
+msg_setup_copy_no_cloud	सेटअप प्रत याच डिव्हाइसवर राहते आणि कधीच क्लाउडवर जात नाही.
+msg_setup_open_orders	आधी उघड्या ऑर्डर पूर्ण करा: ऑर्डर उघड्या असताना कर दर बदलू शकत नाहीत.
+msg_xtill_load_setup_file	सेटअप फाइल लोड करणे
+msg_setup_not_copy	फक्त सेटअप प्रतच तिचे बदल फाइलमध्ये सेव्ह करू शकते.
+msg_xtill_save_setup_file	सेटअप फाइल सेव्ह करणे
+msg_setup_needs_yes	काही बदलांसाठी आधी तुमचा वेगळा होकार हवा.
+msg_setup_wrong_shop	हे बदल दुसऱ्या दुकानासाठी केले होते.
+msg_setup_is_copy	ही फाइल सेटअप मदतीसाठी दुकानाची प्रत आहे. ती मदतनीसाच्या डिव्हाइसवर सेटअप प्रत म्हणून उघडा.
+msg_setup_undone_already	हे इम्पोर्ट आधीच मागे घेतले आहे.
+msg_setup_copy_no_bills	ही सेटअप प्रत आहे: यात बिल बनत नाहीत. तुमचे बदल फाइलमध्ये सेव्ह करून दुकानाला पाठवा.
+msg_setup_not_setup	ही Khaynjo सेटअप फाइल नाही.
+msg_setup_unknown_kind	या सेटअप फाइलमध्ये असे काही आहे जे हे Khaynjo ओळखत नाही. आधी ॲप अपडेट करा.
+msg_setup_damaged	ही सेटअप फाइल खराब किंवा अपूर्ण आहे. ती पुन्हा मागा.
+msg_setup_newer	ही सेटअप फाइल नवीन Khaynjo ने बनवली आहे. आधी ॲप अपडेट करा.
+msg_setup_not_fresh	या दुकानात आधीच बिले आहेत, त्यामुळे ते नवीन दुकान म्हणून लोड होऊ शकत नाही.
+msg_xtill_undo_setup_import	सेटअप इम्पोर्ट मागे घेणे
+msg_setup_nothing_to_apply	लागू करण्यासारखे काही नाही

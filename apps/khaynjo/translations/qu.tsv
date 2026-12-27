@@ -191,6 +191,18 @@ settings_sec_bill	Invitado factura & KOT formato
 settings_sec_selling	Esquemas & rantiy
 bill_kot_tab_bill	Factura
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	WhatsApp nisqawan PDF hina A4 raphikunapi kachakun; suni cuentaqa huk raphikunapi qatikun. Kaypi mana tikrachkaptiykiqa, cuentawan kikinmi qhepakun.
+wa_format_reset_done	WhatsApp cuentaqa cuentawan kikinmi kaqmanta
+bill_kot_tab_sms	SMS
+sms_bill_default	Añaychayki {shop} watukamusqaykimanta. Cuenta {bill_no}, llapan {total}, {date}.
+sms_format_note	Tiendap SMS telefonon manta rantiqpa yupayninman qillqa willakuy hina kachakun. Qampa qillqaykita qillqay utaq kayta waqaychay; yapanaykipaq huk kitita ñit'iy.
+sms_format_ph	Cuentaykip SMS qillqan
+sms_count_line	Sapa cuenta {n} SMS-ta llamk'achin: {used} siq'i, huk SMS-pi {per} haykun.
+sms_no_gateway	Manaraq SMS telefono tinkisqachu. Churanakuykunapi → SMS tinkiy; chaymanta caja SMS akllanman.
+sms_format_reset_done	Cuentap SMS-nin wakichisqa qillqata yapamanta llamk'achin
+sms_send_bill	SMS kachay
+sms_bill_waits	cuentap SMS-nin suyachkan: SMS telefono mana kutichinchu
 settings_sec_alerts	Alertakuna
 alerts_help	Hayka unaytaq estado willakuy pantallapi qampaq qhipakunku (kay yaykuy).
 snack_secs_ph	Segundakuna (3–60, ñawpaqmanta 10) .
@@ -336,6 +348,7 @@ device_use_q	¿Imaynatataq kay aparatota apaykachakunqa?
 choose_server	Huk sirwiqta akllay
 choose_server_hint	Huk kachkaq servidorta kichay, utaq huk negociopaq hukta ruway.
 create_new_server	Musuq sirwiqta paqarichiy
+shop_open_elsewhere	Kay tiendaqa kay computadorapi huk Khaynjo ventanapi kichasqaña kachkan. Chay ventanata llamk'achiy, otaq wichq'aspa wakmanta ruray.
 open_server	Kichay
 new_server_name_ph	Musuq sirwiq suti (munasqa) .
 server_remove_pin_ph	Dueño PIN huk servidorta hurqunapaq
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Musuq rantiq utaq suministrador laya (Proveedor) .
 next_order	Qatiqnin mañakuy (ch'uya escritorio) .
 nav_drafts	Borrador
 park_draft	Borrador hina waqaychay
-drafts_help	Contadormanta mana tukuq kamachikuykuna, chawpipi saqisqayki — «Pagota hapiy» kama qillqaman manam yaykunchu. Tarjetata ñit'iy «Mañakuy» kaqpi qatiykachanaykipaq; «Borradorta qulluchiy» borradorta qulluchin. «P’unchaw wichq’ay» kaykunata manam ch'usaqyachinchu.
+drafts_help	Contadormanta mana tukuq kamachikuykuna, chawpipi saqisqayki — «Pagota hapiy» kama qillqaman manam yaykunchu. «Mañakuy» kaqpi («Qhatuna mesa», «Apakuy» utaq «Entrega»), «Borrador hina waqaychay» kichasqa mañakuyta kayman churan, «Rakisqa invitado factura» hinallataq. Tarjetata ñit'iy «Mañakuy» kaqpi qatiykachanaykipaq; «Borradorta qulluchiy» borradorta qulluchin. «P’unchaw wichq’ay» kaykunata manam ch'usaqyachinchu.
 drafts_park_nothing	Imapas saqinapaq manam kanchu — carroman imakunata yapay
 drafts_park_counter_only	«Borrador hina waqaychay» contador kamachikuylam — mesata saqiy utaq «Mikhuna wasi» llamk'achiy
 drafts_parked	«Borrador» kaqpi saqisqa — contador ch'usaqmi
@@ -520,7 +533,7 @@ drafts_discard	Borradorta qulluchiy
 drafts_discarded	Borrador qullusqa
 drafts_gone	Chay borrador manañam listapi kanchu
 drafts_closed	Chay borradorñam pagasqa utaq qullusqa
-drafts_empty	Kunanqa manam borrador kanchu. «Qhatuna mesa» kaqpi mikhunakunata yapay, «Borrador hina waqaychay» ñit'iytapas.
+drafts_empty	Kunanqa manam borrador kanchu.
 drafts_card_kind	Borrador
 drafts_card_no_lines	Ima kanchu
 drafts_card_lines	imakuna
@@ -599,11 +612,13 @@ floor_zoom_auto	Kikinmanta
 backup_auto	Sapa p'unchaw kikillanmanta waqaychasqa · qhipa {when} · qhipa 14 p'unchawkuna {dir} kaqpi waqaychasqa.
 backup_auto_none	Sapa p'unchaw kikillanmanta waqaychasqa — ñawpaq kaq huk ratullapi purin.
 backup_copy_to	Copiakunapas {dir} nisqamanmi rin.
+backup_store_note	Kayqa Microsoft Store app: chaytaqa qichuptiyki, kay tiendapas copia de seguridadninkunapas kay computadoramanta chinkanqa. Huk cheqapi copiata waqaychanaykipaq, Hinallataq huk carpetaman copia de seguridadkunata copiay... nisqata llamk'achiy.
 backup_copy_btn	Hinallataq huk carpetaman copia de seguridadkunata copiay...
 autostart_off	Kay computadorawan qallariy
 autostart_on	Kay computadorawan qallarikun ✓ — ñit’iy sayachinaykipaq
 autostart_done_on	Kay computadora kunan kichan appta qallariptin — tiendapa servidornin kutimun huk kallpa kuchusqamanta.
 autostart_done_off	Kay computadoraqa manañam kichanchu appta qallariptin.
+autostart_off_in_windows	Windows kayta wañuchirqan. Khaynjo-ta qallariy aplicacionkunapi hap'ichiy.
 device_forgotten	Tienda kay dispositivota qunqasqa — hukmanta tupachiy tiendapa kunan codigonwan. Chaypi suyaq kamachikuykunaqa waqaychasqam kachkan.
 lan_offline	Tienda servidor mana chayay atina
 forget_device	Qunqay
@@ -791,12 +806,19 @@ cloud_sending_code	Codigota kachachkan…
 cloud_code_sent	Codigo {phone} nisqaman kachasqa. Uraypi qillqay.
 cloud_continue_with	{provider}wan qatiy
 cloud_finish_in_browser	Browserniykipi {provider}wan yaykuyta tukuy…
+cloud_browser_wait_left	Suyakuyqa {time}pi tukukunqa.
+cloud_open_page_again	Kaq p'anqata kichariy
 cloud_shop	Phuyu qhatu
+cloud_shop_on_web	Khaynjo Cloud-ta rantiy utaq musuqchay khaynjo.com-pi
 cloud_sign_out	Lluqsiy
 cloud_signed_out	Lluqsirqankiñam. Kay tiendaqa manañam kay dispositivomanta sincronizakunchu; phuyupi copianqa waqaychasqam kachkan.
 cloud_sign_out_shop_device	Tienda dispositivopi tiendata lluqsichiy
 cloud_sign_out_owner_only	Dueñollan kay tiendata Khaynjo phuyumanta lluqsichiyta atin
 cloud_sign_out_nothing	Kay tiendaqa manam Khaynjo phuyuman yaykusqachu
+cloud_delete_or_restore	Cuentata qulluy utaq kutichiy
+cloud_delete_or_restore_help	khaynjo.com/account/delete kichan, chaypi Khaynjo cuentaykita phuyu willakuyninkunatawan qulluyta, utaq qullusqayki cuentata kutichiyta atinki. Kay dispositivopi tiendaqa qhepanmi.
+cloud_delete_opening	Cuenta p'anqata navegadorniykipi kichachkan…
+cloud_restore_deleted_first	Kay tiendaqa qullusqayki, correoykiyuq Khaynjo cuentapim karqan, phuyu willakuyninkunapas waqaychasqam. Kaypiqa manam imapas cambiakurqanchu. {user} nisqawan llamk'achinaykipaq, {button} ñit'iy, chaypi {user} nisqawan yaykuy chaymanta Tiendayta kutichiy akllay. Chaymanta kaypi yapamanta yaykuy.
 unmark	Qhichuy
 update_my_password	Contraseñayta musuqyachiy
 update_my_pin	Yaykusqayta musuqyachiy
@@ -1066,6 +1088,12 @@ servers_found_pick	Chay tiendaman ñit’iy mayqinmanchus tinkiyta munanki.
 server_host_selected	{host} llamk'achispa — tupachiy codigota qillqay, chaymanta kunan Pair.
 print_bill	Invitado qullqita imprimiy
 table_actions	Mikhuna mesapi ruwaykuna
+order_actions	Mañakuypi ruwaykuna
+fire_nothing_held	Manam imapas hap’isqachu kachkan — ñawpaqta huk platopi «Cocinamantapacha hap’iy» ñit’iy, chaymantataq «Cocinaman cursota apachiy» apachinqa
+hold_already_sent	Chay platoqa cocinapiñam kachkan — aswanpas anulay
+split_keep_one	Kay facturapi pisillaqa huk platota saqiy
+split_counter_done	Sapaq factura ruwasqañam — «Borrador» kaqpim kachkan; chaypi ñit’iy pagonta hapinaykipaq
+split_evenly_counter_done	{n} facturaman rakisqa — wakinkunaqa «Borrador» kaqpim kachkan
 move_merge_table	Mikhuna mesata kuyuchiy / hukllana
 move_help	Kay mikhuy mesa mañakuyta huk mana qullqiyuq mikhuy mesaman kuyuchiy, utaq huk kallpaqman hukllana.
 move_target_ph	Mikhuna mesa suti (e.g. D5, P2) .
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Kay tiendaqa manam puyu planniyuqchu, chayrayku puyuqa
 msg_cloud_restore_ended	Kay tiendaq puyu plannin tukurqanña, chayrayku willayninta manaña uraykachiyta atikunchu. Puyu Tiendapi musuqyachiy, yapamanta ruwaykuy.
 msg_cloud_restore_support_only	Kay tiendaq plannin yanapakuylla, chayrayku puyuqa manam ima willayninta waqaychanchu.
 msg_cloud_restore_failed	Uraykachiyqa manaraq tukuchkaspa sayarqan ({why}). Kay antapiqa manam imapas qhepanchu, tiendaq willayninpas puyupi allinmi kachkan. Yapamanta ruwaykuy.
-msg_cloud_restore_done	Tiendaqa Khaynjo Cloud-manta kutimurqanña: {n} tikrakuykuna uraykachisqa. Kichanapaq Dueño PIN-ta churay.
+msg_cloud_restore_done	Tiendaqa Khaynjo Cloud-manta kutimurqanña: {n} tikrakuykuna uraykachisqa. Kichanapaq Dueño PIN-niykita qillqay, utaq musuqta akllay.
 msg_cloud_restore_other_device	Kay tiendaqa huk antapi kichasqaraq kachkan. Chay anta sayanankama, kayqa tikrakuyninkunallata chaskin.
 msg_cloud_restore_downloading	Tiendata Khaynjo Cloud-manta uraykachichkan…
 msg_cloud_restore_has_books	Kay tiendaqa kaypiña kikin librokunayuq, chayrayku manam huk tiendata ukhunman kutichiyta atikunchu.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Aparatokuna, willakuykuna ima
 settings_grp_cloud	Willakuykuna, phuyu ima
 settings_side_menu	Lado barra: mayqin pantallakuna rikhurinqa, ordenninkupas
 settings_side_menu_title	Lado barra
+act_setup_loaded	Configuración archivo churasqaña
+act_setup_undone	Configuración apamusqa deshacesqaña
+setup_files_title	Tiendaq configuración archivon
+setup_files_help	Tiendaq configuracionninta huk dispositivomanta hukman apay mana yaykuspa: menú, chanikuna, fotokuna, mesakuna, personal (mana hayk'aqpas PIN-ninkuna) ajustekunapas. Mana hayk'aqpas facturakuna nitaq pagokuna.
+setup_save_btn	Tiendaq configuracionninta archivo hina waqaychay…
+setup_help_btn	Configuración yanapakuypaq huk copiata apachiy…
+setup_load_btn	Configuración archivota churay…
+setup_undo_btn	Qhipa configuración apamusqata deshacey
+setup_changes_btn	Tikrasqaykunata archivo hina waqaychay…
+setup_open_copy	Configuración copiata kichay…
+setup_copy_banner	Kayqa {shop}-pa configuración copianmi. Mana facturakunata chaskinchu, mana hayk'aqpas phuyuman rinchu. Tikraykunata ruway, chaymanta archivo hina waqaychay, tiendaman apachiy.
+setup_review_title	Qhaway archivo ima tikrasqanta
+setup_review_from	{who}-manta, {when} ruwasqa. ✓ churasqa: {m} tikraykunamanta {n}.
+setup_review_before	Kay archivoqa ñawpaqtaña kaypi churakurqan.
+setup_review_open_orders	Wakin mañakuykuna kichasqa kachkan: impuesto tasakunaqa wichqasqa kaptinlla tikrakunqa.
+setup_review_tap	✓ kaq sinrikunam churakunqa: huk sinrita llapiy ✓ yapanapaq utaq hurqunapaq. ? kaq sinriqa tapun mayqanmi kasqanta: llapiy akllanapaq.
+setup_yes_off	Kaypi llapiy ⚠ nisqa tikraykunawan (qullqi, impuestokuna, derechokuna) arí ninaykipaq
+setup_yes_on	✓ ⚠ nisqa tikraykunawan (qullqi, impuestokuna, derechokuna) arí ninkiña
+setup_apply	Churasqa tikraykunata ruway ({n})
+setup_line_add	yapay
+setup_line_remove	hurquy
+setup_line_new	musuq hina yapay
+setup_line_same	“{name}” hina kaq
+setup_line_conflict	kaypipas tikrasqa: qampa qhipakun ✓ mana churaptiykiqa
+setup_val_changed	tikrasqa
+setup_val_photo	musuq foto
+setup_val_empty	ch'usaq
+setup_val_on	kawsachisqa
+setup_val_off	wañuchisqa
+setup_applied	Configuración churasqaña ({n} tikraykuna). Deshacenapaq: Ajustes → Copia de seguridad → Qhipa configuración apamusqata deshacey.
+setup_saved	Configuración archivo waqaychasqaña.
+setup_save_failed	Mana configuración archivota waqaychayta atikurqanchu.
+setup_nothing	Kay archivopi mana imapas kay tiendata tikranchu.
+setup_undone	Configuración apamusqa deshacesqa: {n} kutichisqa, {k} waqaychasqa chaymantapacha tikrakusqanrayku.
+setup_first_summary	{who}-pa wakichisqan “{shop}”-pa configuracionninta churankichu? Kay musuq tiendapi {n} tikraykunata ruwan: {what}. Personalqa PIN-ninkunata qhipaman qanmanta chaskinqa.
+setup_load_it	Churay
+setup_copy_opened	{shop}-pa configuración copian kichasqa. Paypaq huk PIN-ta akllay, tikraykunata ruway, chaymanta archivo hina waqaychay Ajustes → Copia de seguridad nisqapi.
+setup_copy_name	{shop} (configuración copia)
+setup_kind_unit	Unidad
+setup_kind_conversion	Unidad tikray
+setup_kind_tax_rate	Impuesto tasa
+setup_kind_station	Cocina estación
+setup_kind_category	Categoría
+setup_kind_area	Área
+setup_kind_table	Mesa
+setup_kind_offer	Oferta
+setup_kind_dish	Mikhuy
+setup_kind_staff	Personal
+setup_kind_customer	Rantiq
+setup_kind_setting	Tienda ajuste
+setup_field_name	suti
+setup_field_price	chani
+setup_field_photo	foto
+setup_field_category	categoría
+setup_field_station	cocina estación
+setup_field_tax	impuesto
+setup_field_aliases	huk sutikuna
+setup_field_available	kachkan
+setup_field_role	rol
+setup_field_rights	derechokuna
+setup_field_phone	teléfono
+setup_field_note	nota
+setup_field_active	kawsachisqa utaq wañuchisqa
+setup_field_recipe	receta
+setup_field_stock	stock qatipay
+setup_field_order	ñiqi
+setup_field_area	área
+setup_field_rate	tasa
+setup_field_details	detallekuna
+setup_set_bill	factura formato
+setup_set_kot	cocina ticketkuna
+setup_set_tax	impuesto
+setup_set_pay	pagokuna
+setup_set_shop	tiendaq sutin logonpas
+setup_set_screens	pantallakuna barra lateralpas
+setup_set_other	huk ajustekuna
+pin_hint_old_or_new	Dueño PIN-niyki phuyumanta kutimurqan: qillqay, utaq musuqta akllay
+msg_setup_photo_damaged	Configuración archivopi huk foto waqllisqa. Archivota yapamanta mañakuy.
+msg_setup_copy_no_tills	Configuración copiaqa mana yapa cajakunayuq kanmanchu.
+msg_setup_copy_no_cloud	Configuración copiaqa kay dispositivollapi qhipakun, mana hayk'aqpas phuyuman rinchu.
+msg_setup_open_orders	Ñawpaqta kichasqa mañakuykunata tukuy: impuesto tasakunaqa mana tikrakunmanchu mañakuykuna kichasqa kachkaptin.
+msg_xtill_load_setup_file	Configuración archivota churay
+msg_setup_not_copy	Configuración copialla tikrasqankunata archivo hina waqaychayta atin.
+msg_xtill_save_setup_file	Configuración archivota waqaychay
+msg_setup_needs_yes	Wakin tikraykunaqa ñawpaqta sapaq arí niykita munan.
+msg_setup_wrong_shop	Kay tikraykunaqa huk tiendapaq ruwasqa karqan.
+msg_setup_is_copy	Kay archivoqa configuración yanapakuypaq huk tiendaq copianmi. Yanapaqpa dispositivonpi configuración copia hina kichay.
+msg_setup_undone_already	Kay apamusqaqa deshacesqañam.
+msg_setup_copy_no_bills	Kayqa configuración copiam: mana facturakunata chaskiyta atinchu. Tikraykunata archivo hina waqaychay, tiendaman apachiy.
+msg_setup_not_setup	Kayqa manam Khaynjo configuración archivochu.
+msg_setup_unknown_kind	Kay configuración archivopi kay Khaynjo mana riqsisqan kan. Ñawpaqta appta musuqyachiy.
+msg_setup_damaged	Kay configuración archivoqa waqllisqa utaq mana hunt'asqa. Yapamanta mañakuy.
+msg_setup_newer	Kay configuración archivotaqa aswan musuq Khaynjo ruwarqan. Ñawpaqta appta musuqyachiy.
+msg_setup_not_fresh	Kay tiendaqa facturakunayuqña, chayrayku mana musuq tienda hina churakunmanchu.
+msg_xtill_undo_setup_import	Configuración apamusqata deshacey
+msg_setup_nothing_to_apply	Mana imapas ruwanapaq kanchu

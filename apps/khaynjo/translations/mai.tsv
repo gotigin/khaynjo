@@ -191,6 +191,18 @@ settings_sec_bill	बिल आ KOT प्रारूप
 settings_sec_selling	योजना आ बिक्री
 bill_kot_tab_bill	बिल
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	WhatsApp पर A4 पन्ना पर PDF बना कऽ पठाओल जाइत अछि; नमहर बिल आओर पन्ना पर चलि जाइत अछि। जाबत अहाँ एतय नहि बदलब, ई बिल जकाँ रहैत अछि।
+wa_format_reset_done	WhatsApp बिल फेर सँ बिल जकाँ भऽ गेल
+bill_kot_tab_sms	SMS
+sms_bill_default	{shop} अएबाक लेल धन्यवाद। बिल {bill_no}, कुल {total}, {date}।
+sms_format_note	दोकानक SMS फोन सँ ग्राहकक नंबर पर टेक्स्ट संदेश बना कऽ पठाओल जाइत अछि। अपन टेक्स्ट लिखू वा इएह राखू; जोड़बाक लेल कोनो फील्ड दबाउ।
+sms_format_ph	अहाँक बिल SMS टेक्स्ट
+sms_count_line	प्रत्येक बिलमे {n} SMS लगैत अछि: {used} अक्षर, एक SMS मे {per} अबैत अछि।
+sms_no_gateway	एखन धरि कोनो SMS फोन नहि जुड़ल अछि। सेटिंग → SMS मे जोड़ू; तखन काउंटर SMS चुनि सकैत अछि।
+sms_format_reset_done	बिल SMS फेर सँ तैयार टेक्स्ट लैत अछि
+sms_send_bill	SMS पठाउ
+sms_bill_waits	बिल SMS रुकल अछि: SMS फोन जवाब नहि दऽ रहल अछि
 settings_sec_alerts	सूचना
 alerts_help	स्थिति संदेश अहाँक लेल स्क्रीनपर कतेक काल रहैत अछि (ई लॉगिन)।
 snack_secs_ph	सेकेंड (3–60, पहिनेसँ 10)
@@ -336,6 +348,7 @@ device_use_q	ई डिवाइस कोना उपयोग होएत?
 choose_server	सर्वर चुनू
 choose_server_hint	पहिलुका सर्वर खोलू, वा आन व्यवसाय लेल नव बनाउ।
 create_new_server	नव सर्वर बनाउ
+shop_open_elsewhere	ई दोकान एहि कम्प्यूटर पर Khaynjo केर दोसर विंडो मे पहिने सँ खुजल अछि। ओहि विंडो केँ प्रयोग करू, वा ओकरा बन्द कऽ फेर सँ प्रयास करू।
 open_server	खोलू
 new_server_name_ph	नव सर्वरक नाम (वैकल्पिक)
 server_remove_pin_ph	सर्वर हटेबाक लेल मालिकक PIN
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	नव पार्टीक प्रकार (स�
 next_order	अगिला ऑर्डर (डेस्क खाली)
 nav_drafts	ड्राफ्ट
 park_draft	ड्राफ्टमे राखू
-drafts_help	काउंटरक ओ अधूरा ऑर्डर जे अहाँ बीचमे रोकि कऽ रखने छी — «भुगतान लिअ» होएबा धरि ई बहीमे नहि जाइत अछि। कार्ड दबाउ तँ ओ «ऑर्डर» पर फेर खुजि जाएत; «ड्राफ्ट हटाउ» सँ ड्राफ्ट हटि जाइत अछि। «दिन बंद» सँ ई साफ नहि होइत अछि।
+drafts_help	काउंटरक ओ अधूरा ऑर्डर जे अहाँ बीचमे रोकि कऽ रखने छी — «भुगतान लिअ» होएबा धरि ई बहीमे नहि जाइत अछि। «ऑर्डर» पर («काउंटर», «लऽ जाएब» वा «डिलीवरी») «ड्राफ्टमे राखू» खुजल ऑर्डर एतए राखि दैत अछि, आ «बिल बाँटू» सेहो। कार्ड दबाउ तँ ओ «ऑर्डर» पर फेर खुजि जाएत; «ड्राफ्ट हटाउ» सँ ड्राफ्ट हटि जाइत अछि। «दिन बंद» सँ ई साफ नहि होइत अछि।
 drafts_park_nothing	रखबाक लेल किछु नहि — कार्टमे सामान जोड़ू
 drafts_park_counter_only	«ड्राफ्टमे राखू» केवल काउंटरक ऑर्डरक लेल अछि — टेबलक ऑर्डर छोड़ू वा «फ्लोर» प्रयोग करू
 drafts_parked	«ड्राफ्ट» मे राखल गेल — काउंटर खाली अछि
@@ -520,7 +533,7 @@ drafts_discard	ड्राफ्ट हटाउ
 drafts_discarded	ड्राफ्ट हटाओल गेल
 drafts_gone	ओ ड्राफ्ट आब सूचीमे नहि अछि
 drafts_closed	ओहि ड्राफ्टक भुगतान भऽ चुकल अछि वा ओ हटाओल जा चुकल अछि
-drafts_empty	एखन कोनो ड्राफ्ट नहि। «काउंटर» पर व्यंजन जोड़ू आ «ड्राफ्टमे राखू» दबाउ।
+drafts_empty	एखन कोनो ड्राफ्ट नहि।
 drafts_card_kind	ड्राफ्ट
 drafts_card_no_lines	कोनो सामान नहि
 drafts_card_lines	सामान
@@ -599,11 +612,13 @@ floor_zoom_auto	स्वतः
 backup_auto	प्रतिदिन अपनेसँ बैकअप होइत अछि · पछिला {when} · पछिला 14 दिन {dir} मे राखल जाइत अछि।
 backup_auto_none	प्रतिदिन अपनेसँ बैकअप होइत अछि — पहिल एकटा क्षणमे चलत।
 backup_copy_to	कॉपी {dir} मे सेहो जाइत अछि।
+backup_store_note	ई Microsoft Store बला ऐप अछि: एकरा हटेलासँ ई दोकान आ एकर बैकअप एहि कंप्यूटरसँ मेटा जाइत अछि। कतहु आन ठाम कॉपी राखबाक लेल, बैकअप कोनो फोल्डरमे सेहो कॉपी करू… चुनू।
 backup_copy_btn	बैकअप कोनो फोल्डरमे सेहो कॉपी करू…
 autostart_off	एहि कंप्यूटरक संग शुरू करू
 autostart_on	एहि कंप्यूटरक संग शुरू होइत अछि ✓ — रोकबाक लेल दबाउ
 autostart_done_on	आब ई कंप्यूटर शुरू होइते ऐप खोलैत अछि — बिजली गेलाक बाद दोकानक सर्वर घुरि अबैत अछि।
 autostart_done_off	आब ई कंप्यूटर शुरू होइते ऐप नहि खोलैत अछि।
+autostart_off_in_windows	Windows एकरा बंद क' देने अछि। स्टार्टअप ऐप मे Khaynjo चालू करू।
 device_forgotten	दोकान एहि डिवाइसकेँ बिसरि गेल — दोकानक वर्तमान कोडसँ फेर जोड़ू। एहिपर रुकल ऑर्डर राखल जाइत अछि।
 lan_offline	दोकानक सर्वर धरि नहि पहुँचि सकल
 forget_device	बिसरू
@@ -791,12 +806,19 @@ cloud_sending_code	कोड पठाओल जा रहल अछि…
 cloud_code_sent	{phone} पर कोड पठाओल गेल। नीचाँ भरू।
 cloud_continue_with	{provider} सँ आगाँ बढ़ू
 cloud_finish_in_browser	अपन ब्राउज़र मे {provider} सँ साइन इन पूरा करू…
+cloud_browser_wait_left	{time} मे प्रतीक्षा बन्द भ' जायत।
+cloud_open_page_again	पन्ना फेर सँ खोलू
 cloud_shop	क्लाउड दोकान
+cloud_shop_on_web	khaynjo.com पर Khaynjo Cloud किनू वा नवीकरण करू
 cloud_sign_out	साइन आउट
 cloud_signed_out	साइन आउट भऽ गेल। आब ई दोकान एहि डिवाइससँ सिंक नहि होएत; क्लाउडमे एकर कॉपी राखल अछि।
 cloud_sign_out_shop_device	दोकानक डिवाइस पर दोकान साइन आउट करू
 cloud_sign_out_owner_only	केवल मालिक एहि दोकानकेँ खैंजो क्लाउडसँ साइन आउट कऽ सकैत छथि
 cloud_sign_out_nothing	ई दोकान खैंजो क्लाउडमे साइन इन नहि अछि
+cloud_delete_or_restore	खाता मेटाउ वा वापस आनू
+cloud_delete_or_restore_help	khaynjo.com/account/delete खोलैत अछि, जतए अहाँ अपन Khaynjo खाता आ ओकर क्लाउड डेटा मेटा सकैत छी, वा मेटाओल खाता वापस पाबि सकैत छी। एहि डिवाइस पर दोकान रहत।
+cloud_delete_opening	अहाँक ब्राउजरमे खाताक पन्ना खुजि रहल अछि…
+cloud_restore_deleted_first	ई दोकान अहाँक ईमेल वला एकटा Khaynjo खातामे छल जे अहाँ मेटा देलहुँ, आ ओकर क्लाउड डेटा राखल अछि। एतए किछु नहि बदलल गेल। एकरा {user} संग चलेबाक लेल {button} दबाउ, ओतए {user} सँ साइन इन करू आ «हमर दोकान वापस आनू» चुनू। तकर बाद एतए फेरसँ साइन इन करू।
 unmark	चिन्ह हटाउ
 update_my_password	हमर पासवर्ड अपडेट करू
 update_my_pin	हमर साइन-इन अपडेट करू
@@ -1066,6 +1088,12 @@ servers_found_pick	जाहि दोकानसँ जुड़ए चाह�
 server_host_selected	{host} उपयोग कऽ रहल छी — पेयरिंग कोड लिखू, तखन एखने जोड़ू।
 print_bill	बिल छापू
 table_actions	टेबलक काज
+order_actions	ऑर्डरक काज
+fire_nothing_held	किछु रोकल नहि अछि — पहिने कोनो व्यंजन पर «रोकू» दबाउ, तखन «अगिला चरण» ओकरा पठा देत
+hold_already_sent	ओ व्यंजन पहिनहि रसोइमे अछि — ओकर बदला ओकरा रद्द करू
+split_keep_one	एहि बिलपर कमसँ कम एकटा व्यंजन छोड़ू
+split_counter_done	अलग बिल बनि गेल — ओ «ड्राफ्ट» मे अछि; भुगतान लेबाक लेल ओतए ओकरा दबाउ
+split_evenly_counter_done	{n} बिलमे बँटि गेल — बाँकी «ड्राफ्ट» मे अछि
 move_merge_table	टेबल हटाउ / मिलाउ
 move_help	एहि टेबलक ऑर्डर खाली टेबलपर हटाउ, वा चलैत ऑर्डरमे मिलाउ।
 move_target_ph	टेबलक नाम (जेना D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	एहि दोकानक कोनो क्ला
 msg_cloud_restore_ended	एहि दोकानक क्लाउड प्लान समाप्त भऽ गेल, तेँ एकर डेटा आब डाउनलोड नहि भऽ सकैत अछि। क्लाउड दोकानमे एकरा नवीकृत करू, फेर प्रयास करू।
 msg_cloud_restore_support_only	एहि दोकानक प्लान मात्र सहायताक अछि, तेँ क्लाउडमे एकर कोनो डेटा नहि अछि।
 msg_cloud_restore_failed	डाउनलोड पूरा होएबासँ पहिने रुकि गेल ({why})। एहि डिवाइस पर किछु नहि राखल गेल आ दोकानक डेटा क्लाउडमे सुरक्षित अछि। फेर प्रयास करू।
-msg_cloud_restore_done	दोकान खैंजो क्लाउडसँ घुरि आएल: {n} बदलाव डाउनलोड भेल। एकरा खोलबाक लेल मालिक पिन सेट करू।
+msg_cloud_restore_done	दोकान खैंजो क्लाउडसँ घुरि आएल: {n} बदलाव डाउनलोड भेल। एकरा खोलबाक लेल अपन मालिक PIN लिखू, वा नव चुनू।
 msg_cloud_restore_other_device	ई दोकान एखनहुँ दोसर डिवाइस पर खुजल अछि। जा धरि ओ डिवाइस बंद नहि होइत अछि, ई डिवाइस मात्र ओकर बदलाव पाओत।
 msg_cloud_restore_downloading	खैंजो क्लाउडसँ दोकान डाउनलोड भऽ रहल अछि…
 msg_cloud_restore_has_books	एहि दोकानक अपन हिसाब एतय पहिनहिसँ अछि, तेँ एहिमे दोसर दोकान घुरा नहि आनल जा सकैत अछि।
@@ -2515,3 +2543,99 @@ settings_grp_devices	डिवाइस आ डेटा
 settings_grp_cloud	संदेश आ क्लाउड
 settings_side_menu	साइडबार: कोन स्क्रीन देखाओत, आ ओकर क्रम
 settings_side_menu_title	साइडबार
+act_setup_loaded	सेटअप फाइल लोड भेल
+act_setup_undone	सेटअप इंपोर्ट वापस लेल गेल
+setup_files_title	दोकानक सेटअप फाइल
+setup_files_help	दोकानमे साइन इन केने बिना ओकर सेटअप एक डिवाइससँ दोसरपर लऽ जाउ: मेनू, दाम, फोटो, टेबल, कर्मचारी (हुनकर PIN कहियो नहि) आ सेटिंग। बिल वा भुगतान कहियो नहि।
+setup_save_btn	दोकानक सेटअप फाइलमे सेव करू…
+setup_help_btn	सेटअपमे मदति लेल कॉपी पठाउ…
+setup_load_btn	सेटअप फाइल लोड करू…
+setup_undo_btn	पछिला सेटअप इंपोर्ट वापस लिअ
+setup_changes_btn	हमर बदलाव फाइलमे सेव करू…
+setup_open_copy	सेटअप कॉपी खोलू…
+setup_copy_banner	ई {shop} क सेटअप कॉपी अछि। एहिमे बिल नहि बनैत अछि आ ई कहियो क्लाउडमे नहि जाइत अछि। बदलाव करू, फेर ओकरा फाइलमे सेव कऽ दोकानकेँ पठाउ।
+setup_review_title	देखू जे फाइल की-की बदलैत अछि
+setup_review_from	{who} सँ, {when} केँ बनल। ✓ लागल: {m} मेसँ {n} बदलाव।
+setup_review_before	ई फाइल एतय पहिनहुँ लोड भेल छल।
+setup_review_open_orders	किछु ऑर्डर खुजल अछि: कर दर ओकरा बंद भेलाक बादे बदलत।
+setup_review_tap	✓ वला पाँती लागू होएत: पाँतीपर टैप कऽ ओकर ✓ लगाउ वा हटाउ। ? वला पाँती पुछैत अछि जे कोन मतलब अछि: चुनबाक लेल ओहिपर टैप करू।
+setup_yes_off	⚠ लागल बदलाव (पाइ, कर, अधिकार) लेल सहमति देबाक लेल एतय टैप करू
+setup_yes_on	✓ अहाँ ⚠ लागल बदलाव (पाइ, कर, अधिकार) लेल सहमत छी
+setup_apply	चुनल बदलाव लागू करू ({n})
+setup_line_add	जोड़ू
+setup_line_remove	हटाउ
+setup_line_new	नव जकाँ जोड़ू
+setup_line_same	“{name}” जकाँ
+setup_line_conflict	एतहुँ बदलल: अहाँक रहत, जाबत ✓ नहि लगाएब
+setup_val_changed	बदलल
+setup_val_photo	नव फोटो
+setup_val_empty	खाली
+setup_val_on	चालू
+setup_val_off	बंद
+setup_applied	सेटअप लोड भेल ({n} बदलाव)। वापस लेबाक लेल: सेटिंग → बैकअप → पछिला सेटअप इंपोर्ट वापस लिअ।
+setup_saved	सेटअप फाइल सेव भेल।
+setup_save_failed	सेटअप फाइल सेव नहि भऽ सकल।
+setup_nothing	एहि फाइलमे किछु एहि दोकानकेँ नहि बदलैत अछि।
+setup_undone	सेटअप इंपोर्ट वापस लेल गेल: {n} पहिने जकाँ भेल, {k} रहल किएक तँ ओ बादमे बदलल छल।
+setup_first_summary	{who} क बनाओल “{shop}” क सेटअप लोड करू? ई एहि नव दोकानमे {n} बदलाव करत: {what}। कर्मचारीकेँ PIN बादमे अहाँसँ भेटत।
+setup_load_it	लोड करू
+setup_copy_opened	{shop} क सेटअप कॉपी खुजल। एकरा लेल PIN चुनू, बदलाव करू, फेर सेटिंग → बैकअपमे ओकरा फाइलमे सेव करू।
+setup_copy_name	{shop} (सेटअप कॉपी)
+setup_kind_unit	इकाई
+setup_kind_conversion	इकाई रूपांतरण
+setup_kind_tax_rate	कर दर
+setup_kind_station	भनसा स्टेशन
+setup_kind_category	श्रेणी
+setup_kind_area	क्षेत्र
+setup_kind_table	टेबल
+setup_kind_offer	ऑफर
+setup_kind_dish	व्यंजन
+setup_kind_staff	कर्मचारी
+setup_kind_customer	ग्राहक
+setup_kind_setting	दोकान सेटिंग
+setup_field_name	नाम
+setup_field_price	दाम
+setup_field_photo	फोटो
+setup_field_category	श्रेणी
+setup_field_station	भनसा स्टेशन
+setup_field_tax	कर
+setup_field_aliases	आन नाम
+setup_field_available	उपलब्ध
+setup_field_role	भूमिका
+setup_field_rights	अधिकार
+setup_field_phone	फोन
+setup_field_note	टिप्पणी
+setup_field_active	चालू वा बंद
+setup_field_recipe	रेसिपी
+setup_field_stock	स्टॉक हिसाब
+setup_field_order	क्रम
+setup_field_area	क्षेत्र
+setup_field_rate	दर
+setup_field_details	विवरण
+setup_set_bill	बिलक रूप
+setup_set_kot	भनसा टिकट
+setup_set_tax	कर
+setup_set_pay	भुगतान
+setup_set_shop	दोकानक नाम आ लोगो
+setup_set_screens	स्क्रीन आ साइड पट्टी
+setup_set_other	आन सेटिंग
+pin_hint_old_or_new	अहाँक मालिक PIN क्लाउडसँ घुरि आएल: ओकरा लिखू, वा नव चुनू
+msg_setup_photo_damaged	सेटअप फाइलमे एकटा फोटो खराब अछि। फाइल फेरसँ माँगू।
+msg_setup_copy_no_tills	सेटअप कॉपीमे अतिरिक्त काउंटर नहि भऽ सकैत अछि।
+msg_setup_copy_no_cloud	सेटअप कॉपी एहि डिवाइसपर रहैत अछि आ कहियो क्लाउडमे नहि जाइत अछि।
+msg_setup_open_orders	पहिने खुजल ऑर्डर पूरा करू: ऑर्डर खुजल रहैत कर दर नहि बदलि सकैत अछि।
+msg_xtill_load_setup_file	सेटअप फाइल लोड करू
+msg_setup_not_copy	मात्र सेटअप कॉपी अपन बदलाव फाइलमे सेव कऽ सकैत अछि।
+msg_xtill_save_setup_file	सेटअप फाइल सेव करू
+msg_setup_needs_yes	किछु बदलाव लेल पहिने अहाँक अलगसँ सहमति चाही।
+msg_setup_wrong_shop	ई बदलाव कोनो आन दोकान लेल बनल छल।
+msg_setup_is_copy	ई फाइल सेटअपमे मदति लेल दोकानक कॉपी अछि। एकरा मददगारक डिवाइसपर सेटअप कॉपी जकाँ खोलू।
+msg_setup_undone_already	ई इंपोर्ट पहिनहि वापस लेल जा चुकल अछि।
+msg_setup_copy_no_bills	ई सेटअप कॉपी अछि: एहिमे बिल नहि बनि सकैत अछि। अपन बदलाव फाइलमे सेव कऽ दोकानकेँ पठाउ।
+msg_setup_not_setup	ई Khaynjo सेटअप फाइल नहि अछि।
+msg_setup_unknown_kind	एहि सेटअप फाइलमे किछु एहन अछि जे ई Khaynjo नहि जनैत अछि। पहिने ऐप अपडेट करू।
+msg_setup_damaged	ई सेटअप फाइल खराब वा अधूरा अछि। एकरा फेरसँ माँगू।
+msg_setup_newer	ई सेटअप फाइल नवका Khaynjo सँ बनल अछि। पहिने ऐप अपडेट करू।
+msg_setup_not_fresh	एहि दोकानमे पहिनेसँ बिल अछि, तेँ एकरा नव दोकान जकाँ लोड नहि कऽ सकैत छी।
+msg_xtill_undo_setup_import	सेटअप इंपोर्ट वापस लिअ
+msg_setup_nothing_to_apply	लागू करबाक लेल किछु नहि

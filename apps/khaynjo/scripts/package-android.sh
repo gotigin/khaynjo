@@ -18,6 +18,10 @@ source "$ROOT/scripts/load-kumkaj-env.sh"
 # shellcheck source=../../../scripts/android-env.sh
 source "$ROOT/scripts/android-env.sh"
 export KUMKAJ_ROOT="$ROOT"
+# Play bundle for every phone: 64-bit and 32-bit ARM (and x86 for emulators).
+# Owner's yes, 2026-12-24. Play gives each phone only its own part.
+# KUMKAJ_ANDROID_ABI=aarch64 still builds a quick arm64-only package.
+export KUMKAJ_ANDROID_ABI="${KUMKAJ_ANDROID_ABI:-all}"
 load_kumkaj_env production
 resolve_makepad_root
 export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}}"
@@ -54,9 +58,17 @@ set -e
 # shellcheck source=../../../scripts/cargo-target-dir.sh
 source "$ROOT/scripts/cargo-target-dir.sh"
 TARGET_DIR="$(cargo_target_dir)"
+# cargo-makepad's own output root: <target>/android, except with
+# CARGO_TARGET_DIR set, where it writes straight into that folder
+# (tools/cargo_makepad/src/android/compile.rs).
+if [[ -n "${CARGO_TARGET_DIR:-}" ]]; then
+  MP_OUT="$CARGO_TARGET_DIR"
+else
+  MP_OUT="$TARGET_DIR/android"
+fi
 # This build's APK: named after the production label (not the dev one,
 # not another ABI's leftover).
-APK_DIR="$TARGET_DIR/android/makepad-android-apk/kumkaj_khaynjo/apk"
+APK_DIR="$MP_OUT/makepad-android-apk/kumkaj_khaynjo/apk"
 APK_LABEL="$(echo "$KUMKAJ_APP_LABEL" | tr -d ' ' | tr '[:upper:]' '[:lower:]').apk"
 APK="$APK_DIR/$APK_LABEL"
 if [[ ! -f "$APK" ]]; then
@@ -75,7 +87,7 @@ if android_release_keystore_set; then
   android_aab_sign_opts
   cargo run --manifest-path "$MAKEPAD_ROOT/tools/cargo_makepad/Cargo.toml" --release -- \
     android "${ANDROID_PKG_OPTS[@]}" "${ANDROID_AAB_SIGN_OPTS[@]}" build-aab -p kumkaj-khaynjo --release 2>&1 | tee -a "$LOG"
-  AAB="$(find "$TARGET_DIR/android/makepad-android-aab/kumkaj_khaynjo" -maxdepth 1 -name '*.aab' -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -1 | cut -d' ' -f2- || true)"
+  AAB="$(find "$MP_OUT/makepad-android-aab/kumkaj_khaynjo" -maxdepth 1 -name '*.aab' -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -1 | cut -d' ' -f2- || true)"
   if [[ -z "$AAB" ]]; then
     echo "Play bundle build did not complete. See $LOG" >&2
     exit 1
@@ -84,7 +96,7 @@ if android_release_keystore_set; then
   echo "Play bundle → $OUT/khaynjo.aab"
   android_assert_aab_launch_bg "$STAGE/khaynjo.aab"
   # Crash symbolication for Play Console (native .so + identity Java mapping).
-  AAB_LIBS="$TARGET_DIR/android/makepad-android-aab/kumkaj_khaynjo/lib"
+  AAB_LIBS="$MP_OUT/makepad-android-aab/kumkaj_khaynjo/lib"
   android_write_play_crash_files "$AAB_LIBS" "$STAGE/khaynjo.aab" "$STAGE"
 fi
 cat > "$STAGE/README.txt" <<EOF

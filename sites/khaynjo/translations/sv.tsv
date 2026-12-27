@@ -193,6 +193,7 @@ shop_cart_empty_hint	Your cart is empty. Choose live cloud storage (GB).
 shop_checkout	Till kassan
 shop_clear	Töm
 shop_checkout_next	Kassan fortsätter på din kontosida, där betalningsfönstret öppnas.
+pay_gst_hint	Köper du för ett GST-registrerat företag? Välj att lägga till ett skattenummer i betalningsfönstret och ange ditt GSTIN. Paddle, som säljer och fakturerar vår molntjänst åt oss, skriver då ditt företagsnamn och GSTIN på fakturan. Glömde du det? Skriv till support@gotigin.com med ditt GSTIN så lägger vi till det på den fakturan.
 shop_state_checking	Kontrollerar om du är inloggad…
 shop_state_sign_in	Logga in för att köpa med det Khaynjo-konto som din butiks app använder (i appen: Inställningar → Khaynjo-konto).
 shop_sign_in	Logga in för att köpa
@@ -324,3 +325,162 @@ plan_custom_blurb	Agreed storage and terms. Quote may be below the self-serve mi
 lang_search_placeholder	Sök bland {n} språk…
 lang_search_label	Sök språk
 lang_no_match	Inget språk matchar
+del_page_title	Ta bort ditt konto — Khaynjo
+del_heading	Ta bort ditt Khaynjo-konto
+del_lede	Logga in för att ta bort ditt konto, eller för att få tillbaka ett konto som du har tagit bort.
+del_done_heading	Ditt konto är borttaget
+del_code_save	Din återställningskod. Den visas bara en gång (vi har också mejlat den, om kontot hade en e-postadress). Spara den på ett säkert ställe:
+del_copy	Kopiera
+del_finish	Slutför borttagningen
+del_unfinished_text	Du har tagit bort kontot för den här inloggningen, men själva inloggningen togs inte bort. Tryck på Slutför borttagningen för att ta bort den.
+del_kept_heading	Ditt borttagna konto
+del_kept_fresh	Vill du börja om från början gör du ingenting: det nya kontot förblir tomt, och den sparade datan raderas ändå på sitt datum.
+del_code_heading	Har du en återställningskod?
+del_code_hint	Om du har tagit bort ett konto och inte längre har kvar dess e-postadress anger du återställningskoden som visades för dig.
+del_code_label	Återställningskod
+del_code_find	Sök
+del_card_heading	Ta bort det här kontot
+del_what_intro	Det här händer:
+del_what_signin	Kontot tas bort direkt. Du kan inte längre logga in med det.
+del_what_sync	Dina butiker slutar säkerhetskopieras till molnet, och andra enheter slutar synkronisera via det.
+del_what_device	Butiken på dina egna enheter finns kvar, med all försäljning. Du kan fortsätta använda den utan konto.
+del_what_payments	Vi sparar uppgifterna om dina betalningar, som lagen kräver för skatt.
+del_what_paid	Betald molntid som är kvar stannar hos sin butik tills den tar slut. Du kan få tillbaka den genom att skapa ett konto med samma e-postadress, eller med återställningskoden.
+del_choice_legend	Dina butikers molndata (försäljning, meny, foton, personal, kunder)
+del_purge_now	Radera den nu
+del_choice_keep	Spara den, låst, så att jag kan komma tillbaka efter den
+del_keep_for	Spara den i
+del_no_email	Den här inloggningen har ingen bekräftad e-postadress. För att komma tillbaka behöver du återställningskoden som visas efter borttagningen: spara den på ett säkert ställe.
+del_err_sign_in_again	Logga in igen precis innan du tar bort, så att vi vet att det är du.
+del_sign_in_again	Logga in igen
+del_type_delete	Skriv DELETE för att bekräfta
+del_button	Ta bort mitt konto
+del_link_hint	Ta bort ditt konto och dess molndata. Butiken på dina egna enheter finns kvar.
+del_link	Ta bort konto…
+del_copied	Kopierat.
+del_err_keep_too_long	Datan kan bara sparas tills ditt senaste betalda år tar slut, eller i 30 dagar om du inte har något.
+del_err_not_found	Inget är sparat för den här e-postadressen eller återställningskoden.
+del_err_generic	Molnet kunde inte göra det här just nu. Försök igen om en stund.
+del_kept_until	Du tog bort ett konto den {deleted}. Dess butikers molndata sparas till den {until}.
+del_kept_paid_only	Du tog bort ett konto den {deleted}. Dess molndata är borta, men det finns betald molntid kvar.
+del_shop_unnamed	Butik
+del_shop_paid	{name}: betald till {date}
+del_restore	Återställ min butik
+del_restored	Återställd. Din butik finns på det här kontot igen. Öppna appen på butikens enhet och logga in med det här kontot för att synkronisera den.
+del_restored_paid	Återställd. Den betalda molntiden finns på det här kontot igen. Öppna appen på butikens enhet och logga in med det här kontot: butiken fyller molnet igen.
+del_purge_confirm	Tryck igen för att radera den för gott
+del_purged	Raderad. Bara betalningsuppgifter och eventuell betald tid som är kvar sparas.
+del_shops_intro	Butiker på det här kontot:
+del_keep_until_paid	Tills mitt betalda år tar slut ({date})
+del_keep_days	{n} dagar
+del_keep_note	Sparas låst till den {date} och raderas sedan för gott. För att få tillbaka den skapar du ett konto med samma e-postadress och bekräftar det, eller använder återställningskoden.
+del_button_keep	Ta bort mitt konto, spara datan
+del_err_type_delete	Skriv DELETE (med versaler) för att bekräfta.
+del_done_kept	Dina butikers molndata sparas, låst, till den {date}. Sedan raderas den för gott.
+del_done_now	Dina butikers molndata är raderad.
+del_done_paid	Betald molntid gäller till den {date}. Fram till dess kan du få tillbaka den för samma butik.
+del_done_device	Butiken på dina egna enheter påverkas inte.
+del_signin_removed	Ditt konto och dess inloggning är borttagna.
+del_signin_left	Ditt konto är stängt, men dess inloggning kunde inte tas bort. Logga in igen på den här sidan och tryck på Slutför borttagningen.
+del_sign_in_now	Logga nu in igen för att fortsätta borttagningen.
+onsite_err_not_onsite	Den här representanten tar inte uppdrag på plats. Kontrollera id:t med representanten.
+onsite_err_too_many	Du har redan 5 öppna förfrågningar. Slutför eller avbryt en först.
+onsite_err_state	Det här steget går inte längre. Sidan visar nu var uppdraget står.
+onsite_err_fields	Fyll i alla fält.
+onsite_err_amount	Betaltjänsten kan inte ta emot det här beloppet. Vi har fått besked och kontaktar dig om offerten.
+onsite_err_pay_off	Betalning för hjälp på plats är inte öppen än. Försök igen senare.
+onsite_err_generic	Det fungerade inte. Försök igen om några minuter.
+onsite_no_shop_yet	Ingen butik än, eller inte i den här listan
+onsite_sent	Förfrågan har skickats. Representanten får ett mejl och skickar en offert till dig här.
+onsite_st_requested	Väntar på att {agent} ska skicka en offert.
+onsite_st_quoted	{agent} har skickat en offert. Gotigin granskar den.
+onsite_st_approved	Din offert är klar. Betala Gotigin för att bekräfta uppdraget.
+onsite_st_paid	Betalt. {agent} kommer och utför arbetet.
+onsite_st_done	{agent} säger att arbetet är klart. Är din butik i gång? Om du inte svarar senast {date} utgår vi från att den är det.
+onsite_st_running	Din butik är i gång. Support från {agent} till och med {date}.
+onsite_st_complaint	Vi har tagit emot ditt klagomål. Representantens återstående utbetalningar har stoppats, och vi kontaktar dig.
+onsite_st_refunded	Avslutat med en återbetalning på {amount} exkl. skatt (skatten på beloppet återbetalas också).
+onsite_st_closed	Klart.
+onsite_st_cancelled	Avbrutet.
+onsite_st_declined	{agent} kunde inte ta det här uppdraget. Inget har betalats.
+onsite_job_ref	Uppdrag {ref}
+onsite_note	Anteckning: {note}
+onsite_pay	Betala {amount} + skatt
+onsite_running	Min butik är i gång
+onsite_requote	Be om en ny offert
+onsite_cancel	Avbryt förfrågan
+onsite_complain	Jag är inte nöjd
+onsite_pay_rule4	Du betalar Gotigin, inte representanten. Om du inte är nöjd får du tillbaka den del som ännu inte har betalats till representanten. Om representanten aldrig kommer skickar vi en annan representant eller betalar tillbaka allt.
+pay_gst_hint_onsite	Köper du för ett GST-registrerat företag? Välj att lägga till ett skattenummer i betalningsfönstret och ange ditt GSTIN.
+onsite_q_work	Arbete
+onsite_q_travel	Resa
+onsite_q_other	Övriga kostnader
+onsite_q_total	Totalt exkl. skatt
+onsite_q_support	Inkluderar {days} dagars support efter att din butik är i gång.
+onsite_complain_what	Vad gick fel?
+onsite_complain_rule2	Representantens återstående utbetalningar stoppas direkt, och vi utreder saken. Om vi återbetalar får du tillbaka den del som ännu inte har betalats till representanten: just nu {amount} exkl. skatt. Om representanten aldrig kom skickar vi en annan representant eller betalar tillbaka allt.
+onsite_complain_send	Skicka klagomål
+onsite_complain_done	Klagomålet har skickats. Vi kontaktar dig.
+onsite_paid	Betalningen har tagits emot. Representanten har fått klartecken.
+onsite_paying	Betalningen har tagits emot. Bekräftar…
+onsite_pay_failed	Betalningen gick inte igenom, så inga pengar har dragits. Du kan försöka igen med ett annat kort eller en annan betalningsmetod.
+agent_err_link	Den här länken öppnar inget uppdrag. Den kan ha ersatts av en nyare: använd länken i det senaste mejlet från Gotigin.
+agent_err_quote2	Kontrollera beloppen: inget får vara under 0, totalen måste vara över 0 och supporten högst 45 dagar.
+agent_err_over_max	Totalen överstiger {max}. Kom överens om ett lägre pris med kunden, eller be Gotigin att tillåta ett högre belopp för det här jobbet.
+agent_st_requested	Prata med kunden, kom överens om priset och skicka din offert.
+agent_st_quoted	Offerten har skickats. Gotigin granskar den; fram till dess kan du fortfarande ändra den.
+agent_st_approved	Gotigin har godkänt din offert. Vänta tills kunden har betalat innan du börjar.
+agent_st_paid	Kunden har betalat Gotigin. Sätt i gång med arbetet.
+agent_st_done	Arbetet är markerat som klart. Väntar på att kunden bekräftar att butiken är i gång.
+agent_st_running	Butiken är i gång. Supporten fortsätter tills supportdagarna är slut.
+agent_st_complaint	Kunden har klagat. Dina återstående utbetalningar är pausade medan Gotigin utreder saken.
+agent_st_refunded	Avslutat med återbetalning till kunden.
+agent_st_closed	Klart: alla delar är utbetalda.
+agent_st_cancelled	Kunden har avbrutit förfrågan.
+agent_st_declined	Du har tackat nej till uppdraget.
+agent_preview	Totalt {total} exkl. skatt. Gotigin behåller {share} % ({gotigin}). Du får {agent}, i delar.
+agent_part_1	när kunden har betalat
+agent_part_2	när butiken är i gång
+agent_part_after	{days} dagar efter att butiken är i gång, utan öppet klagomål
+agent_part_paid_days	{days} dagar efter att kunden har betalat
+agent_ps_due	förfaller nu
+agent_ps_waiting	förfaller senare
+agent_ps_due_on	förfaller {date}
+agent_ps_held	pausad (klagomål)
+agent_ps_paid	utbetald
+agent_ps_refunded	återbetald till kunden
+agent_ps_reclaim	ska betalas tillbaka till Gotigin
+agent_ps_recovered	tillbakabetald
+agent_part_line	{percent} % · {amount} · {when}
+agent_pay_total	Totalt {total} exkl. skatt. Gotigin behåller {share} %. Du får {agent}.
+agent_quote_sent	Offerten har skickats till Gotigin.
+agent_done_sent	Tack. Kunden har ombetts att bekräfta.
+onsite_heading	Hjälp på plats från en representant
+onsite_hint	En representant kan komma till din butik för att installera programmet, lägga in din meny och dina mallar och hjälpa dig efteråt. Du och representanten kommer överens om priset. Du betalar Gotigin, aldrig representanten, och Gotigin betalar representanten i delar: om du inte är nöjd får du tillbaka den del som ännu inte har betalats till representanten.
+onsite_ask	Be en representant om hjälp
+onsite_your_name	Ditt namn
+onsite_phone	Telefonnummer till representanten
+onsite_place	Butikens adress
+onsite_shop	Vilken butik
+onsite_needs	Vad behöver du hjälp med?
+onsite_share_hint	Bara representanten du anger och Gotigin ser de här uppgifterna.
+onsite_send	Skicka förfrågan
+agent_page_title	Uppdrag på plats — Khaynjo
+agent_heading	Ditt uppdrag på plats
+agent_lede	Den här privata sidan är till för representanten som anges i uppdraget. Dela inte länken med någon.
+agent_loading	Öppnar uppdraget…
+agent_customer	Kund
+agent_quote_heading	Din offert
+agent_quote_hint	Ange priset du har kommit överens om med kunden, exkl. skatt. Paddle lägger till skatten när kunden betalar. Gotigin granskar offerten innan kunden ser den.
+agent_quote_max	Totalen får vara högst {max} exkl. skatt, inklusive resor.
+agent_work_rupees	Arbete (₹)
+agent_travel_rupees	Resa (₹)
+agent_other_rupees	Övriga kostnader (₹)
+agent_support_days	Antal supportdagar som ingår
+agent_note	Meddelande till kunden och Gotigin (valfritt)
+agent_send_quote	Skicka offert
+agent_decline	Jag kan inte ta det här uppdraget
+agent_pay_heading	Det här får du
+agent_done_heading	Efter besöket
+agent_done_hint	När arbetet är klart trycker du på Arbetet klart. Kunden ombeds då bekräfta att butiken är i gång.
+agent_done	Arbetet klart

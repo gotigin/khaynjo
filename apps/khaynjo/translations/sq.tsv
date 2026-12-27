@@ -191,6 +191,18 @@ settings_sec_bill	Formati i faturës dhe KOT-it
 settings_sec_selling	Ofertat dhe shitjet
 bill_kot_tab_bill	Fatura
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	Dërgohet në WhatsApp si PDF në faqe A4; një faturë e gjatë vazhdon në faqe të tjera. Derisa ta ndryshoni këtu, mbetet njësoj si fatura.
+wa_format_reset_done	Fatura e WhatsApp është përsëri njësoj si fatura
+bill_kot_tab_sms	SMS
+sms_bill_default	Faleminderit që vizituat {shop}. Fatura {bill_no}, gjithsej {total}, {date}.
+sms_format_note	Dërgohet si mesazh teksti nga telefoni SMS i dyqanit te numri i klientit. Shkruani tekstin tuaj ose mbajeni këtë; prekni një fushë për ta shtuar.
+sms_format_ph	Teksti i SMS-it të faturës
+sms_count_line	Çdo faturë përdor {n} SMS: {used} karaktere, një SMS mban {per}.
+sms_no_gateway	Ende nuk është çiftuar asnjë telefon SMS. Çiftojeni te Cilësimet → SMS; pastaj arka mund të shënojë SMS.
+sms_format_reset_done	SMS-i i faturës përdor sërish tekstin e gatshëm
+sms_send_bill	Dërgo SMS
+sms_bill_waits	SMS-i i faturës pret: telefoni SMS nuk përgjigjet
 settings_sec_alerts	Njoftimet
 alerts_help	Sa kohë qëndrojnë mesazhet e gjendjes në ekran për ju (kjo hyrje).
 snack_secs_ph	Sekonda (3–60, parazgjedhja 10)
@@ -336,6 +348,7 @@ device_use_q	Si do të përdoret kjo pajisje?
 choose_server	Zgjidhni një server
 choose_server_hint	Hapni një server ekzistues, ose krijoni një për një biznes tjetër.
 create_new_server	Krijo server të ri
+shop_open_elsewhere	Ky dyqan është tashmë i hapur në një dritare tjetër Khaynjo në këtë kompjuter. Përdorni atë dritare, ose mbylleni dhe provoni përsëri.
 open_server	Hap
 new_server_name_ph	Emri i serverit të ri (opsional)
 server_remove_pin_ph	PIN-i i pronarit për të hequr një server
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Lloji i palës së re (Furnitor)
 next_order	Porosia tjetër (pastro tavolinën)
 nav_drafts	Draftet
 park_draft	Lëre si draft
-drafts_help	Porosi në banak që i keni lënë mënjanë në mes — nuk hyjnë në libra deri te «Merr pagesën». Prekni një kartë për ta vazhduar te «Porosi»; «Hidhe draftin» e fshin draftin. «Mbyllja e ditës» nuk i fshin këto.
+drafts_help	Porosi në banak që i keni lënë mënjanë në mes — nuk hyjnë në libra deri te «Merr pagesën». Te «Porosi» («Banaku», «Për marrje» ose «Dërgesë»), «Lëre si draft» e sjell porosinë e hapur këtu, po ashtu edhe «Ndaj faturën». Prekni një kartë për ta vazhduar te «Porosi»; «Hidhe draftin» e fshin draftin. «Mbyllja e ditës» nuk i fshin këto.
 drafts_park_nothing	Nuk ka çfarë të lihet mënjanë — shtoni artikuj në shportë
 drafts_park_counter_only	«Lëre si draft» është vetëm për porositë në banak — dilni nga porosia e tavolinës ose përdorni «Salla»
 drafts_parked	U la te «Draftet» — banaku është i lirë
@@ -520,7 +533,7 @@ drafts_discard	Hidhe draftin
 drafts_discarded	Drafti u hodh
 drafts_gone	Ai draft nuk është më në listë
 drafts_closed	Ai draft është paguar ose hedhur tashmë
-drafts_empty	Ende nuk ka drafte. Te «Banaku», shtoni pjata dhe prekni «Lëre si draft».
+drafts_empty	Ende nuk ka drafte.
 drafts_card_kind	Draft
 drafts_card_no_lines	Asnjë rresht
 drafts_card_lines	rreshta
@@ -599,11 +612,13 @@ floor_zoom_auto	Auto
 backup_auto	Kopje rezervë automatike çdo ditë · e fundit {when} · 14 ditët e fundit mbahen në {dir}.
 backup_auto_none	Kopje rezervë automatike çdo ditë — e para nis pas pak.
 backup_copy_to	Kopjet shkojnë edhe te {dir}.
+backup_store_note	Ky është aplikacioni i Microsoft Store: çinstalimi i tij fshin këtë dyqan dhe kopjet e tij rezervë nga ky kompjuter. Për të mbajtur një kopje diku tjetër, përdorni Kopjo kopjet rezervë edhe në një dosje…
 backup_copy_btn	Kopjo kopjet rezervë edhe në një dosje…
 autostart_off	Fillo me këtë kompjuter
 autostart_on	Niset me këtë kompjuter ✓ — prekni për ta ndalur
 autostart_done_on	Ky kompjuter tani e hap aplikacionin kur niset — serveri i dyqanit kthehet pas një ndërprerjeje rryme.
 autostart_done_off	Ky kompjuter nuk e hap më aplikacionin kur niset.
+autostart_off_in_windows	Windows e ka çaktivizuar këtë. Aktivizoni Khaynjo te aplikacionet e nisjes.
 device_forgotten	Dyqani e harroi këtë pajisje — çiftojeni përsëri me kodin aktual të dyqanit. Porositë që presin në të mbahen.
 lan_offline	Serveri i dyqanit i paarritshëm
 forget_device	Harro
@@ -791,12 +806,19 @@ cloud_sending_code	Duke dërguar kodin…
 cloud_code_sent	Kodi u dërgua në {phone}. Shkruaje më poshtë.
 cloud_continue_with	Vazhdo me {provider}
 cloud_finish_in_browser	Përfundo hyrjen me {provider} në shfletues…
+cloud_browser_wait_left	Pritja ndalon pas {time}.
+cloud_open_page_again	Hape faqen përsëri
 cloud_shop	Dyqani cloud
+cloud_shop_on_web	Blini ose rinovoni Khaynjo Cloud në khaynjo.com
 cloud_sign_out	Dil
 cloud_signed_out	Dolët nga llogaria. Ky dyqan nuk sinkronizohet më nga kjo pajisje; kopja e tij në re ruhet.
 cloud_sign_out_shop_device	Nxirreni dyqanin nga llogaria në pajisjen e dyqanit
 cloud_sign_out_owner_only	Vetëm Pronari mund ta nxjerrë këtë dyqan nga reja Khaynjo
 cloud_sign_out_nothing	Ky dyqan nuk është i futur në renë Khaynjo
+cloud_delete_or_restore	Fshij ose rikthe llogarinë
+cloud_delete_or_restore_help	Hap khaynjo.com/account/delete, ku mund të fshini llogarinë tuaj Khaynjo dhe të dhënat e saj në re, ose të riktheni një llogari që keni fshirë. Dyqani në këtë pajisje mbetet.
+cloud_delete_opening	Po hapet faqja e llogarisë në shfletues…
+cloud_restore_deleted_first	Ky dyqan ishte në një llogari Khaynjo me emailin tuaj që ju e fshitë, dhe të dhënat e tij në re ruhen. Këtu nuk ndryshoi asgjë. Për ta përdorur me {user}, shtypni {button}, hyni atje me {user} dhe zgjidhni Rikthe dyqanin tim. Pastaj hyni përsëri këtu.
 unmark	Hiq shenjën
 update_my_password	Përditëso fjalëkalimin tim
 update_my_pin	Përditëso hyrjen time
@@ -1066,6 +1088,12 @@ servers_found_pick	Prekni dyqanin me të cilin doni të lidheni.
 server_host_selected	Po përdoret {host} — vendosni kodin e çiftimit, pastaj Çifto tani.
 print_bill	Shtyp faturën
 table_actions	Veprimet e tavolinës
+order_actions	Veprimet e porosisë
+fire_nothing_held	Asgjë nuk është mbajtur — fillimisht prekni «Mbaj» te një pjatë, pastaj «Nis radhën» e dërgon
+hold_already_sent	Ajo pjatë është tashmë në kuzhinë — anulojeni në vend të kësaj
+split_keep_one	Lini të paktën një pjatë në këtë faturë
+split_counter_done	Fatura e veçantë u bë — është te «Draftet»; prekeni aty për të marrë pagesën e saj
+split_evenly_counter_done	U nda në {n} fatura — të tjerat janë te «Draftet»
 move_merge_table	Zhvendos / bashko tavolinën
 move_help	Zhvendoseni porosinë e kësaj tavoline te një tavolinë e lirë, ose bashkojeni me një në vazhdim.
 move_target_ph	Emri i tavolinës (p.sh. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Ky dyqan nuk ka plan cloud, ndaj cloud-i nuk mban asnj
 msg_cloud_restore_ended	Plani cloud i këtij dyqani mbaroi, ndaj të dhënat e tij nuk mund të shkarkohen më. Rinovoje te Dyqani cloud dhe provo sërish.
 msg_cloud_restore_support_only	Plani i këtij dyqani përfshin vetëm mbështetje, ndaj cloud-i nuk mban asnjë të dhënë të tij.
 msg_cloud_restore_failed	Shkarkimi u ndal para se të mbaronte ({why}). Asgjë nuk u mbajt në këtë pajisje dhe të dhënat e dyqanit janë të sigurta në cloud. Provo sërish.
-msg_cloud_restore_done	Dyqani u kthye nga Khaynjo Cloud: u shkarkuan {n} ndryshime. Vendos një PIN pronari për ta hapur.
+msg_cloud_restore_done	Dyqani u kthye nga Khaynjo Cloud: u shkarkuan {n} ndryshime. Për ta hapur, vendosni PIN-in tuaj të pronarit, ose zgjidhni një të ri.
 msg_cloud_restore_other_device	Ky dyqan është ende i hapur në një pajisje tjetër. Derisa ajo pajisje të ndalet, kjo vetëm merr ndryshimet e saj.
 msg_cloud_restore_downloading	Po shkarkohet dyqani nga Khaynjo Cloud…
 msg_cloud_restore_has_books	Ky dyqan ka tashmë librat e vet këtu, ndaj nuk mund të rikthehet një dyqan tjetër në të.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Pajisjet dhe të dhënat
 settings_grp_cloud	Mesazhet dhe reja
 settings_side_menu	Shiriti anësor: cilat ekrane shfaqen dhe radha e tyre
 settings_side_menu_title	Shiriti anësor
+act_setup_loaded	Skedari i konfigurimit u ngarkua
+act_setup_undone	Importi i konfigurimit u zhbë
+setup_files_title	Skedari i konfigurimit të dyqanit
+setup_files_help	Kaloni konfigurimin e një dyqani mes pajisjeve pa hyrë në të: menuja, çmimet, fotot, tavolinat, stafi (kurrë PIN-et e tyre) dhe cilësimet. Kurrë fatura apo pagesa.
+setup_save_btn	Ruaj konfigurimin e dyqanit si skedar…
+setup_help_btn	Dërgo një kopje për ndihmë me konfigurimin…
+setup_load_btn	Ngarko një skedar konfigurimi…
+setup_undo_btn	Zhbëj importin e fundit të konfigurimit
+setup_changes_btn	Ruaj ndryshimet e mia si skedar…
+setup_open_copy	Hap një kopje konfigurimi…
+setup_copy_banner	Kjo është një kopje konfigurimi e {shop}. Nuk lëshon fatura dhe nuk shkon kurrë në re. Bëni ndryshimet, pastaj ruajini si skedar dhe dërgojeni te dyqani.
+setup_review_title	Kontrolloni çfarë ndryshon skedari
+setup_review_from	Nga {who}, bërë më {when}. Të shënuara me ✓: {n} nga {m} ndryshime.
+setup_review_before	Ky skedar është ngarkuar këtu më parë.
+setup_review_open_orders	Disa porosi janë të hapura: normat tatimore ndryshojnë vetëm pasi të mbyllen.
+setup_review_tap	Rreshtat me ✓ do të zbatohen: prekni një rresht për t'i shtuar ose hequr ✓. Një rresht me ? pyet cili nënkuptohet: prekeni për të zgjedhur.
+setup_yes_off	Prekni këtu për të pranuar ndryshimet e shënuara me ⚠ (para, taksa, të drejta)
+setup_yes_on	✓ Ju pranoni ndryshimet e shënuara me ⚠ (para, taksa, të drejta)
+setup_apply	Zbato ndryshimet e shënuara ({n})
+setup_line_add	shto
+setup_line_remove	hiq
+setup_line_new	shto si të ri
+setup_line_same	njësoj si “{name}”
+setup_line_conflict	ndryshuar edhe këtu: i yti mbetet, përveç nëse e shënon me ✓
+setup_val_changed	ndryshuar
+setup_val_photo	foto e re
+setup_val_empty	bosh
+setup_val_on	aktiv
+setup_val_off	joaktiv
+setup_applied	Konfigurimi u ngarkua ({n} ndryshime). Për ta zhbërë: Cilësimet → Kopja rezervë → Zhbëj importin e fundit të konfigurimit.
+setup_saved	Skedari i konfigurimit u ruajt.
+setup_save_failed	Skedari i konfigurimit nuk mund të ruhej.
+setup_nothing	Asgjë në këtë skedar nuk e ndryshon këtë dyqan.
+setup_undone	Importi i konfigurimit u zhbë: {n} u rikthyen, {k} u mbajtën sepse kanë ndryshuar që atëherë.
+setup_first_summary	Të ngarkohet konfigurimi i “{shop}” përgatitur nga {who}? Bën {n} ndryshime në këtë dyqan të ri: {what}. Stafi i merr PIN-et e tyre nga ju më vonë.
+setup_load_it	Ngarkoje
+setup_copy_opened	Kopja e konfigurimit të {shop} u hap. Zgjidhni një PIN për të, bëni ndryshimet, pastaj ruajini si skedar te Cilësimet → Kopja rezervë.
+setup_copy_name	{shop} (kopje konfigurimi)
+setup_kind_unit	Njësi
+setup_kind_conversion	Konvertim njësie
+setup_kind_tax_rate	Normë tatimore
+setup_kind_station	Stacion kuzhine
+setup_kind_category	Kategori
+setup_kind_area	Zonë
+setup_kind_table	Tavolinë
+setup_kind_offer	Ofertë
+setup_kind_dish	Pjatë
+setup_kind_staff	Staf
+setup_kind_customer	Klient
+setup_kind_setting	Cilësim dyqani
+setup_field_name	emri
+setup_field_price	çmimi
+setup_field_photo	foto
+setup_field_category	kategoria
+setup_field_station	stacioni i kuzhinës
+setup_field_tax	taksa
+setup_field_aliases	emra të tjerë
+setup_field_available	në dispozicion
+setup_field_role	roli
+setup_field_rights	të drejtat
+setup_field_phone	telefoni
+setup_field_note	shënim
+setup_field_active	aktiv ose joaktiv
+setup_field_recipe	receta
+setup_field_stock	ndjekja e stokut
+setup_field_order	radha
+setup_field_area	zona
+setup_field_rate	norma
+setup_field_details	detaje
+setup_set_bill	formati i faturës
+setup_set_kot	fletët e kuzhinës
+setup_set_tax	taksa
+setup_set_pay	pagesat
+setup_set_shop	emri dhe logoja e dyqanit
+setup_set_screens	ekranet dhe shiriti anësor
+setup_set_other	cilësime të tjera
+pin_hint_old_or_new	PIN-i juaj i pronarit u kthye nga reja: vendoseni, ose zgjidhni një të ri
+msg_setup_photo_damaged	Një foto në skedarin e konfigurimit është e dëmtuar. Kërkoni skedarin përsëri.
+msg_setup_copy_no_tills	Një kopje konfigurimi nuk mund të ketë kasa shtesë.
+msg_setup_copy_no_cloud	Një kopje konfigurimi mbetet në këtë pajisje dhe nuk shkon kurrë në re.
+msg_setup_open_orders	Përfundoni fillimisht porositë e hapura: normat tatimore nuk mund të ndryshojnë ndërsa ka porosi të hapura.
+msg_xtill_load_setup_file	Ngarko një skedar konfigurimi
+msg_setup_not_copy	Vetëm një kopje konfigurimi mund t'i ruajë ndryshimet e saj si skedar.
+msg_xtill_save_setup_file	Ruaj një skedar konfigurimi
+msg_setup_needs_yes	Disa ndryshime kanë nevojë fillimisht për miratimin tuaj të veçantë.
+msg_setup_wrong_shop	Këto ndryshime janë bërë për një dyqan tjetër.
+msg_setup_is_copy	Ky skedar është kopje e një dyqani për ndihmë me konfigurimin. Hapeni si kopje konfigurimi në pajisjen e ndihmësit.
+msg_setup_undone_already	Ky import është zhbërë tashmë.
+msg_setup_copy_no_bills	Kjo është një kopje konfigurimi: nuk mund të lëshojë fatura. Ruani ndryshimet si skedar dhe dërgojeni te dyqani.
+msg_setup_not_setup	Ky nuk është skedar konfigurimi i Khaynjo.
+msg_setup_unknown_kind	Ky skedar konfigurimi përmban diçka që ky Khaynjo nuk e njeh. Përditësoni fillimisht aplikacionin.
+msg_setup_damaged	Ky skedar konfigurimi është i dëmtuar ose i paplotë. Kërkojeni përsëri.
+msg_setup_newer	Ky skedar konfigurimi është bërë nga një Khaynjo më i ri. Përditësoni fillimisht aplikacionin.
+msg_setup_not_fresh	Ky dyqan ka tashmë fatura, prandaj nuk mund të ngarkohet si dyqan i ri.
+msg_xtill_undo_setup_import	Zhbëj një import konfigurimi
+msg_setup_nothing_to_apply	Asgjë për të zbatuar

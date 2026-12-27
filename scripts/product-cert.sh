@@ -349,7 +349,15 @@ run_visual() {
   while IFS= read -r -d '' ref; do
     local name dest
     name="$(basename "$ref")"
-    dest="$(find "$OUT/ui" "$out" -name "$name" 2>/dev/null | head -1 || true)"
+    # Baselines are 1280x900 desktop shots: take the peers run first,
+    # then the full run, then the desktop size. A bare find over $out
+    # could pick the 360x640 or 800x1280 shot of the same name.
+    dest=""
+    local d
+    for d in "$OUT/ui/peers" "$OUT/ui/full" "$out/size-1280x900"; do
+      dest="$(find "$d" -name "$name" 2>/dev/null | head -1 || true)"
+      [[ -n "$dest" ]] && break
+    done
     if [[ -z "$dest" || ! -f "$dest" ]]; then
       echo "missing shot for baseline $name" >>"$out/log.txt"
       failed=1
@@ -858,6 +866,18 @@ run_store() {
         source "$ROOT/scripts/android-env.sh"
         for aab in "${aabs[@]}"; do
           android_assert_aab_launch_bg "$aab"
+          # Khaynjo's Play bundle serves 32-bit phones too (owner, 2026-12-24).
+          if [[ "$app" == "khaynjo" ]]; then
+            for need_abi in arm64-v8a armeabi-v7a; do
+              # grep -q closes the pipe on the first hit; unzip then dies of
+              # SIGPIPE, and pipefail turns a present ABI into a store FAIL.
+              if ! unzip -l "$aab" | grep "base/lib/$need_abi/" >/dev/null; then
+                echo "FAIL: $aab has no $need_abi code (build with KUMKAJ_ANDROID_ABI=all, the package-android.sh default)" >&2
+                exit 1
+              fi
+            done
+            echo "AAB ABIs: $(unzip -l "$aab" | grep -o 'base/lib/[^/]*/' | sort -u | sed 's#base/lib/##; s#/##' | tr '\n' ' ')"
+          fi
         done
       fi
       [[ -f "$aab_dir/native-debug-symbols.zip" ]] && sym_found=1
@@ -878,6 +898,15 @@ run_store() {
       if [[ "$map_found" -ne 1 ]]; then
         echo "WARNING: mapping.txt missing under $aab_dir"
       fi
+    fi
+    # Release packages without Google sign-in still build (2026-12-26):
+    # refuse them here.
+    if [[ "$app" == "khaynjo" ]]; then
+      echo "== Google sign-in in release packages =="
+      shopt -s nullglob
+      sign_in_pkgs=("$aab_dir"/*.aab "$aab_dir"/*.apk dist/Khaynjo-*.msix dist/${app}-windows/kumkaj-khaynjo.exe)
+      shopt -u nullglob
+      bash "$ROOT/scripts/check-release-sign-in.sh" "${sign_in_pkgs[@]}"
     fi
     # Refuse store green if UI tier did not pass this run (launch+sidebar).
     if [[ ! -f "$OUT/ui.PASS" ]] && [[ ! -f "$OUT/ui/SKIP" ]]; then

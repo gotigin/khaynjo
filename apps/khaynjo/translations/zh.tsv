@@ -191,6 +191,18 @@ settings_sec_bill	账单与 KOT 格式
 settings_sec_selling	方案与销售
 bill_kot_tab_bill	账单
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	以 PDF 通过 WhatsApp 发送，使用 A4 页面；较长的账单会接续到下一页。在你于此处修改之前，它与账单相同。
+wa_format_reset_done	WhatsApp 账单已再次与账单相同
+bill_kot_tab_sms	SMS
+sms_bill_default	感谢光临 {shop}。账单 {bill_no}，合计 {total}，{date}。
+sms_format_note	从店里的 SMS 手机以短信发送到顾客的号码。可写自己的内容或保留这段；点一下字段即可加入。
+sms_format_ph	你的账单短信内容
+sms_count_line	每张账单使用 {n} 条短信：{used} 个字符，一条短信可容纳 {per} 个。
+sms_no_gateway	尚未配对 SMS 手机。请在 设置 → SMS 中配对；之后收银台就能勾选短信。
+sms_format_reset_done	账单短信已改回使用预设内容
+sms_send_bill	发送短信
+sms_bill_waits	账单短信等待中：SMS 手机没有响应
 settings_sec_alerts	提示
 alerts_help	状态消息为你在屏幕上停留多久（本次登录）。
 snack_secs_ph	秒数（3–60，默认 10）
@@ -336,6 +348,7 @@ device_use_q	此设备将如何使用？
 choose_server	选择服务器
 choose_server_hint	此设备已有服务器。打开一个，或为另一家企业创建新服务器。
 create_new_server	创建新服务器
+shop_open_elsewhere	此店铺已在这台电脑的另一个 Khaynjo 窗口中打开。请使用该窗口，或将其关闭后重试。
 open_server	打开
 new_server_name_ph	新服务器名称（可选）
 server_remove_pin_ph	删除服务器需 店主 PIN
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	新往来方类型（供应商）
 next_order	下一单（清空柜台）
 nav_drafts	草稿
 park_draft	存为草稿
-drafts_help	柜台上做到一半先搁下的订单 — 在「收款」之前不入账。点卡片可在「订单」继续；「丢弃草稿」会删除草稿。「日结」不会清除这些草稿。
+drafts_help	柜台上做到一半先搁下的订单 — 在「收款」之前不入账。在「订单」（「柜台」、「外带」或「外送」）点「存为草稿」会把当前购物车放到这里，「分单」也一样。点卡片可在「订单」继续；「丢弃草稿」会删除草稿。「日结」不会清除这些草稿。
 drafts_park_nothing	没有可搁置的内容 — 请先往购物车添加项目
 drafts_park_counter_only	「存为草稿」只用于柜台订单 — 请离开桌台订单，或使用「楼面」
 drafts_parked	已存入「草稿」 — 柜台已清空
@@ -520,7 +533,7 @@ drafts_discard	丢弃草稿
 drafts_discarded	草稿已丢弃
 drafts_gone	该草稿已不在列表中
 drafts_closed	该草稿已付款或已丢弃
-drafts_empty	还没有草稿。在「柜台」添加菜品，然后点「存为草稿」。
+drafts_empty	还没有草稿。
 drafts_card_kind	草稿
 drafts_card_no_lines	无项目
 drafts_card_lines	项
@@ -599,11 +612,13 @@ floor_zoom_auto	自动
 backup_auto	每天自动备份 · 上次 {when} · 最近 14 天保存在 {dir}。
 backup_auto_none	每天自动备份 — 第一次马上开始。
 backup_copy_to	副本也会存到 {dir}。
+backup_store_note	这是 Microsoft Store 版应用：卸载后，这台电脑上的这家店及其备份都会被删除。如需在别处保留一份副本，请使用“同时把备份复制到文件夹…”。
 backup_copy_btn	同时把备份复制到文件夹…
 autostart_off	随电脑启动
 autostart_on	随电脑启动 ✓ — 点按停止
 autostart_done_on	现在电脑开机就会打开应用 — 停电后店铺服务器也会恢复。
 autostart_done_off	电脑开机不再打开应用。
+autostart_off_in_windows	Windows 已关闭此项。请在“启动应用”中打开 Khaynjo。
 device_forgotten	店铺已移除此设备 — 请用店铺当前的配对码重新配对。等待中的订单会保留。
 lan_offline	离线
 forget_device	忘记
@@ -791,12 +806,19 @@ cloud_sending_code	正在发送验证码…
 cloud_code_sent	验证码已发送至 {phone}。请在下方输入。
 cloud_continue_with	使用 {provider} 继续
 cloud_finish_in_browser	请在浏览器中完成 {provider} 登录…
+cloud_browser_wait_left	将在 {time} 后停止等待。
+cloud_open_page_again	再次打开页面
 cloud_shop	云商店
+cloud_shop_on_web	在 khaynjo.com 购买或续订 Khaynjo Cloud
 cloud_sign_out	退出登录
 cloud_signed_out	已退出登录。此店铺不再从此设备同步；云端的副本会保留。
 cloud_sign_out_shop_device	请在店铺设备上将店铺退出登录
 cloud_sign_out_owner_only	只有店主可以将此店铺从 Khaynjo 云端退出登录
 cloud_sign_out_nothing	此店铺未登录 Khaynjo 云端
+cloud_delete_or_restore	删除或恢复账户
+cloud_delete_or_restore_help	打开 khaynjo.com/account/delete，您可以在那里删除您的 Khaynjo 账户及其云端数据，或找回您已删除的账户。此设备上的店铺会保留。
+cloud_delete_opening	正在浏览器中打开账户页面…
+cloud_restore_deleted_first	此店铺曾属于一个使用您电子邮箱、已被您删除的 Khaynjo 账户，其云端数据仍被保留。这里没有任何更改。要将它用于 {user}，请按 {button}，在那里用 {user} 登录并选择“恢复我的店铺”。然后在这里重新登录。
 unmark	取消标记
 update_my_password	修改我的密码
 update_my_pin	修改我的PIN
@@ -1066,6 +1088,12 @@ servers_found_pick	点按要连接的店铺。
 server_host_selected	正在使用 {host} — 输入配对码，然后点立即配对。
 print_bill	打印账单
 table_actions	桌台操作
+order_actions	订单操作
+fire_nothing_held	没有暂缓的菜 — 先在菜品上点「暂缓」，再点「上菜」送出
+hold_already_sent	这道菜已经送到厨房了 — 请改为取消
+split_keep_one	这张账单上至少要留一道菜
+split_counter_done	已生成单独账单 — 在「草稿」里；到那里点它即可收款
+split_evenly_counter_done	已拆成 {n} 张账单 — 其余的在「草稿」里
 move_merge_table	换桌 / 并桌
 move_help	把本桌订单移到空桌，或并入进行中的桌。
 move_target_ph	桌名（如 D5、P2）
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	此店铺没有云端方案，因此云端没有保存
 msg_cloud_restore_ended	此店铺的云端方案已结束，因此无法再下载它的数据。请在云商店续费后重试。
 msg_cloud_restore_support_only	此店铺的方案仅含支持服务，因此云端没有保存它的任何数据。
 msg_cloud_restore_failed	下载在完成前中断了（{why}）。此设备上没有保留任何内容，店铺数据在云端安全无恙。请重试。
-msg_cloud_restore_done	店铺已从 Khaynjo 云端恢复：已下载 {n} 项更改。请设置店主 PIN 后打开。
+msg_cloud_restore_done	店铺已从 Khaynjo 云端恢复：已下载 {n} 项更改。请输入您的店主 PIN，或选择新的 PIN，以打开店铺。
 msg_cloud_restore_other_device	此店铺仍在另一台设备上打开。在那台设备停止之前，此设备只接收它的更改。
 msg_cloud_restore_downloading	正在从 Khaynjo 云端下载店铺…
 msg_cloud_restore_has_books	此店铺在这里已有自己的账本，因此不能把另一家店铺恢复到其中。
@@ -2515,3 +2543,99 @@ settings_grp_devices	设备与数据
 settings_grp_cloud	消息与云端
 settings_side_menu	侧边栏：显示哪些页面及其顺序
 settings_side_menu_title	侧边栏
+act_setup_loaded	已加载设置文件
+act_setup_undone	已撤销设置导入
+setup_files_title	店铺设置文件
+setup_files_help	无需登录即可在设备之间转移店铺的设置：菜单、价格、照片、桌台、员工（绝不含他们的 PIN）和设置。绝不包含账单或付款。
+setup_save_btn	将店铺设置保存为文件…
+setup_help_btn	发送副本以获得设置帮助…
+setup_load_btn	加载设置文件…
+setup_undo_btn	撤销上一次设置导入
+setup_changes_btn	将我的更改保存为文件…
+setup_open_copy	打开设置副本…
+setup_copy_banner	这是 {shop} 的设置副本。它不能开账单，也绝不会上传到云端。请完成更改，然后保存为文件并发送给店铺。
+setup_review_title	检查文件会更改什么
+setup_review_from	来自 {who}，创建于 {when}。已标记 ✓：{m} 项更改中的 {n} 项。
+setup_review_before	此文件之前已在这里加载过。
+setup_review_open_orders	有些订单尚未结束：税率要等这些订单结束后才会更改。
+setup_review_tap	带 ✓ 的行将被应用：点按一行即可加上或去掉它的 ✓。带 ? 的行在询问指的是哪一个：点按它进行选择。
+setup_yes_off	点按此处，同意标记 ⚠ 的更改（金钱、税、权限）
+setup_yes_on	✓ 您已同意标记 ⚠ 的更改（金钱、税、权限）
+setup_apply	应用已标记的更改（{n}）
+setup_line_add	添加
+setup_line_remove	移除
+setup_line_new	作为新项添加
+setup_line_same	与“{name}”相同
+setup_line_conflict	这里也有更改：除非您标记 ✓，否则保留您的版本
+setup_val_changed	已更改
+setup_val_photo	新照片
+setup_val_empty	空
+setup_val_on	开
+setup_val_off	关
+setup_applied	设置已加载（{n} 项更改）。如需撤销：设置 → 备份 → 撤销上一次设置导入。
+setup_saved	设置文件已保存。
+setup_save_failed	无法保存设置文件。
+setup_nothing	此文件中没有任何内容会更改这家店铺。
+setup_undone	已撤销设置导入：{n} 项已还原，{k} 项因之后有更改而保留。
+setup_first_summary	要加载由 {who} 准备的“{shop}”设置吗？它会在这家新店铺中进行 {n} 项更改：{what}。员工的 PIN 稍后由您提供。
+setup_load_it	加载
+setup_copy_opened	已打开 {shop} 的设置副本。请为它选择一个 PIN，完成更改，然后在 设置 → 备份 中保存为文件。
+setup_copy_name	{shop}（设置副本）
+setup_kind_unit	单位
+setup_kind_conversion	单位换算
+setup_kind_tax_rate	税率
+setup_kind_station	厨房工位
+setup_kind_category	分类
+setup_kind_area	区域
+setup_kind_table	桌台
+setup_kind_offer	优惠
+setup_kind_dish	菜品
+setup_kind_staff	员工
+setup_kind_customer	顾客
+setup_kind_setting	店铺设置
+setup_field_name	名称
+setup_field_price	价格
+setup_field_photo	照片
+setup_field_category	分类
+setup_field_station	厨房工位
+setup_field_tax	税
+setup_field_aliases	别名
+setup_field_available	可供应
+setup_field_role	角色
+setup_field_rights	权限
+setup_field_phone	电话
+setup_field_note	备注
+setup_field_active	开或关
+setup_field_recipe	配方
+setup_field_stock	库存跟踪
+setup_field_order	排序
+setup_field_area	区域
+setup_field_rate	税率
+setup_field_details	详情
+setup_set_bill	账单格式
+setup_set_kot	厨房单
+setup_set_tax	税
+setup_set_pay	付款
+setup_set_shop	店名和标志
+setup_set_screens	界面和侧边栏
+setup_set_other	其他设置
+pin_hint_old_or_new	您的店主 PIN 已从云端恢复：请输入它，或选择新的 PIN
+msg_setup_photo_damaged	设置文件中的一张照片已损坏。请重新索取文件。
+msg_setup_copy_no_tills	设置副本不能有额外柜台。
+msg_setup_copy_no_cloud	设置副本只保留在此设备上，绝不会上传到云端。
+msg_setup_open_orders	请先结束未结订单：有未结订单时无法更改税率。
+msg_xtill_load_setup_file	加载设置文件
+msg_setup_not_copy	只有设置副本才能将其更改保存为文件。
+msg_xtill_save_setup_file	保存设置文件
+msg_setup_needs_yes	有些更改需要您先单独同意。
+msg_setup_wrong_shop	这些更改是为另一家店铺做的。
+msg_setup_is_copy	此文件是店铺用于设置帮助的副本。请在帮助者的设备上以设置副本打开。
+msg_setup_undone_already	此导入已被撤销过。
+msg_setup_copy_no_bills	这是设置副本：不能开账单。请将更改保存为文件并发送给店铺。
+msg_setup_not_setup	这不是 Khaynjo 设置文件。
+msg_setup_unknown_kind	此设置文件包含这个 Khaynjo 不认识的内容。请先更新应用。
+msg_setup_damaged	此设置文件已损坏或不完整。请重新索取。
+msg_setup_newer	此设置文件由较新版本的 Khaynjo 创建。请先更新应用。
+msg_setup_not_fresh	这家店铺已有账单，因此无法作为新店铺加载。
+msg_xtill_undo_setup_import	撤销设置导入
+msg_setup_nothing_to_apply	没有可应用的内容

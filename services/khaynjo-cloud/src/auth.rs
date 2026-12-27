@@ -16,6 +16,9 @@ pub struct FirebaseClaims {
     pub phone: Option<String>,
     pub name: Option<String>,
     pub email_verified: bool,
+    /// When the person last entered their sign-in (seconds since epoch), not
+    /// when this token was renewed. `None`: the token did not say.
+    pub auth_time: Option<i64>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -29,6 +32,8 @@ struct IdTokenClaims {
     name: Option<String>,
     #[serde(default)]
     email_verified: bool,
+    #[serde(default)]
+    auth_time: Option<i64>,
     aud: String,
     iss: String,
     /// Expiry (seconds since epoch). Emulator tokens must carry it; we reject missing/expired.
@@ -67,7 +72,23 @@ impl FirebaseVerifier {
             if let Some(rest) = token.strip_prefix("dev:") {
                 let mut parts = rest.splitn(2, ':');
                 let uid = parts.next().unwrap_or("").trim();
-                let email = parts.next().map(str::trim).filter(|s| !s.is_empty());
+                // Test flags after the email: `:unverified` (an email not
+                // proven yet), `:stale` (a sign-in entered an hour ago).
+                let mut rest = parts.next().unwrap_or("").trim();
+                let mut verified = true;
+                let mut stale = false;
+                loop {
+                    if let Some(r) = rest.strip_suffix(":unverified") {
+                        verified = false;
+                        rest = r;
+                    } else if let Some(r) = rest.strip_suffix(":stale") {
+                        stale = true;
+                        rest = r;
+                    } else {
+                        break;
+                    }
+                }
+                let email = Some(rest).filter(|s| !s.is_empty());
                 if uid.is_empty() {
                     return Err(
                         "dev token needs uid (Bearer dev:<uid> or dev:<uid>:<email>)".into(),
@@ -79,7 +100,15 @@ impl FirebaseVerifier {
                     email: email.map(str::to_string),
                     phone: None,
                     name: None,
-                    email_verified: email.is_some(),
+                    email_verified: email.is_some() && verified,
+                    // A dev token is made at the moment of use.
+                    auth_time: Some(
+                        std::time::SystemTime::now()
+                            .duration_since(std::time::UNIX_EPOCH)
+                            .map(|d| d.as_secs() as i64)
+                            .unwrap_or(0)
+                            - if stale { 3600 } else { 0 },
+                    ),
                 });
             }
         }
@@ -168,6 +197,7 @@ impl FirebaseVerifier {
             phone: c.phone_number,
             name: c.name,
             email_verified: c.email_verified,
+            auth_time: c.auth_time,
         })
     }
 

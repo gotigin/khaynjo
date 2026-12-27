@@ -50,6 +50,8 @@ pub mod code {
     // Billing and account.
     pub const BILLING_DISABLED: &str = "billing_disabled";
     pub const PROVIDER_UNAVAILABLE: &str = "provider_unavailable";
+    /// The Paddle webhook came from an address not on Paddle's list.
+    pub const NOT_PADDLE_SENDER: &str = "not_paddle_sender";
     pub const UNKNOWN_OFFER: &str = "unknown_offer";
     pub const BOOKS_ID_REQUIRED: &str = "books_id_required";
     pub const BOOKS_NOT_REGISTERED: &str = "books_not_registered";
@@ -80,6 +82,36 @@ pub mod code {
     /// Meta refused the message (a number not on WhatsApp, mostly).
     pub const WHATSAPP_REFUSED: &str = "whatsapp_refused";
 
+    // Deleting an account (`account_delete`).
+    /// Deleting needs a sign-in entered in the last 10 minutes.
+    pub const SIGN_IN_AGAIN: &str = "sign_in_again";
+    /// More days to keep than the account may (its latest paid year, or 30).
+    pub const KEEP_TOO_LONG: &str = "keep_too_long";
+    /// Nothing deleted is kept for this verified email or recovery code.
+    pub const DELETED_ACCOUNT_NOT_FOUND: &str = "deleted_account_not_found";
+
+    // Onsite agent jobs (`onsite`).
+    /// No onsite job with that id for this account (or that reference, for ops).
+    pub const JOB_NOT_FOUND: &str = "job_not_found";
+    /// The job is not at a step where that can be done.
+    pub const JOB_STATE: &str = "job_state";
+    /// The agent id names an agent who does not take onsite jobs.
+    pub const AGENT_NOT_ONSITE: &str = "agent_not_onsite";
+    /// The quote's amounts are missing or negative, or the total is 0.
+    pub const QUOTE_INVALID: &str = "quote_invalid";
+    /// The agent's private link is unknown or was replaced.
+    pub const AGENT_LINK_INVALID: &str = "agent_link_invalid";
+    /// Ops: that part of the agent's pay is not due (or already paid).
+    pub const PAYOUT_NOT_DUE: &str = "payout_not_due";
+    /// The account has as many open onsite jobs as it may.
+    pub const TOO_MANY_JOBS: &str = "too_many_jobs";
+    /// The payment service refused to charge this job's amount; support
+    /// has been told.
+    pub const AMOUNT_NOT_PAYABLE: &str = "amount_not_payable";
+    /// The quote's total is above the job's maximum (₹10,000 unless
+    /// Gotigin allowed more).
+    pub const QUOTE_OVER_MAX: &str = "quote_over_max";
+
     /// Every code there is (the README lists the same set; a test compares).
     #[cfg(test)]
     pub const ALL: &[&str] = &[
@@ -104,6 +136,7 @@ pub mod code {
         PHOTOS_OFF,
         BILLING_DISABLED,
         PROVIDER_UNAVAILABLE,
+        NOT_PADDLE_SENDER,
         UNKNOWN_OFFER,
         BOOKS_ID_REQUIRED,
         BOOKS_NOT_REGISTERED,
@@ -124,6 +157,18 @@ pub mod code {
         WHATSAPP_NOT_CONNECTED,
         WHATSAPP_TEMPLATE_PENDING,
         WHATSAPP_REFUSED,
+        SIGN_IN_AGAIN,
+        KEEP_TOO_LONG,
+        DELETED_ACCOUNT_NOT_FOUND,
+        JOB_NOT_FOUND,
+        JOB_STATE,
+        AGENT_NOT_ONSITE,
+        QUOTE_INVALID,
+        AGENT_LINK_INVALID,
+        PAYOUT_NOT_DUE,
+        TOO_MANY_JOBS,
+        AMOUNT_NOT_PAYABLE,
+        QUOTE_OVER_MAX,
     ];
 }
 

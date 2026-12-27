@@ -82,17 +82,23 @@ Sign-in is `Authorization: Bearer <Firebase ID token>` on every route except
 | GET | `/v1/me` | — | ensure account |
 | GET | `/v1/plans` | — | offer catalog (free / live_cloud / legacy support_only / custom); self-serve checkout is live_cloud only |
 | GET | `/v1/pricing` | — | configure rates (base for 10 GB, ₹ per extra GB, steps; speed is not priced) |
+| GET | `/v1/me/deletion` | — | for the deletion page: the account's shops, `max_keep_days`, `unfinished` (this sign-in's account was deleted but the sign-in was not), `kept` (deleted accounts this verified email may take back) |
+| POST | `/v1/me/delete` | — | delete the account now `{confirm: "DELETE", keep_days}` (fresh sign-in only); answers `data_kept_until`, `recovery_code` (once) — see "Deleting an account" |
+| POST | `/v1/me/deleted/find` | — | the deleted account a `recovery_code` opens |
+| POST | `/v1/me/deleted/restore` | — | `{deleted_account_id, recovery_code?}`: its shops (data, or the paid time left) move to the signed-in account |
+| GET | `/v1/sync/books/{books_id}/claim` | — | may the caller take this shop id: `yours`, `free` (no account holds it), `kept_for_you` (a deleted account of the caller's verified email keeps it: restore first), `taken` |
+| POST | `/v1/me/deleted/purge` | — | `{deleted_account_id, recovery_code?}`: delete its kept data now |
 | GET | `/v1/me/subscription` | — | the account's latest checkout (a template — **not** a shop's entitlement; read that from `/v1/sync/books`) |
 | GET | `/v1/agents/{agent_id}` | — | signed-in lookup: agent type + `allowed_roles` (optional `?books_id=` for already-purchased filter) |
 | POST | `/v1/ops/agents` | — | **ops** (`X-Ops-Token` / `Bearer ops:…` = `KHAYNJO_OPS_TOKEN`): create an internal agent |
 | GET | `/v1/ops/commissions` | — | **ops**: pending/owed commission ledger (read-only; payouts later) |
 | POST | `/v1/ops/entitlements/move` | — | **ops**: move a shop's paid year to another shop of the same account `{from_books_id, to_books_id}` (the target must have none) |
 | POST | `/v1/ops/entitlements/remove` | — | **ops**: remove a shop's entitlement `{books_id}` (after a refund) |
-| GET | `/v1/billing/config` | — | sandbox/live + providers |
+| GET | `/v1/billing/config` | — | sandbox/live + providers; `paddle_customer_id` (ctm_…) of the account's last paid Paddle checkout, for Paddle.js `pwCustomer` |
 | POST | `/v1/billing/checkout` | — | start Paddle (or mock): `plan_id`, and for `live_cloud` the shop's `books_id` (+ `quota_gb`, `speed_mbps`); optional `agent_id` + `purchase_role` |
 | POST | `/v1/billing/confirm` | — | activate after overlay pay: `transaction_id` of a checkout this account started here, then asked of Paddle's API; answers `ok`, `plan_id`, `ends_at`, `outcome` |
 | POST | `/v1/billing/sandbox/complete` | — | complete a mock checkout: `checkout_id` (sandbox + `BILLING_ALLOW_MOCK=1` only); answers `ok`, `plan_id`, `status`, `ends_at`, `outcome` |
-| POST | `/v1/billing/webhooks/paddle` | — | hosted/webhook activation (`Paddle-Signature`, no sign-in): `transaction.completed` of a checkout this service made; any other signed event is answered 200 and changes nothing |
+| POST | `/v1/billing/webhooks/paddle` | — | hosted/webhook activation (`Paddle-Signature`, no sign-in; sender must be on Paddle's `/ips` list, see below): `transaction.completed` of a checkout this service made; any other signed event is answered 200 and changes nothing |
 | GET | `/v1/sync/books` | open | the account's shops, each with its `entitlement` and `messaging_allowed` |
 | POST | `/v1/sync/books` | open | register a shop (`books_id`), keep its `display_name` |
 | POST | `/v1/sync/books/{books_id}/devices` | open | register a device for the shop |
@@ -200,6 +206,14 @@ row per photo.
 - `DELETE …/photos?device_id=…`: every photo of the shop (the owner's
   "Delete photos"). Push gate.
 
+### Staff PINs
+
+A `staff` row's `pin_hash` (a salted hash, never the PIN) is kept sealed
+with `PIN_SEAL_KEY` (64 hex characters; `src/pin_seal.rs`), bound to the shop
+and the person; only the newest per person stays, and only the shop's own
+pull opens it. Without the key it is not kept. A `password_hash` is never
+kept. Production key: `scripts/live-billing-flip.sh pins` (docs/LIVE_BILLING.md).
+
 ### Clearing part of the history
 
 `POST /v1/sync/books/{books_id}/clear` (push gate, a device that may push,
@@ -293,6 +307,19 @@ credit already taken off) — and nothing else. A Paddle transaction's
   NOT applied**: only a checkout made while the price was still recurring
   (before 2026-12-20) can renew; cancel that subscription in Paddle and
   refund the payment.
+- **Webhook sender:** the webhook is taken only from the addresses Paddle
+  lists at `GET {Paddle API}/ips` (`data.ipv4_cidrs`; live and sandbox have
+  their own lists), fetched by the service and refreshed hourly, never
+  written into the code. Behind the AWS load balancer the sender is the
+  LAST `X-Forwarded-For` entry (the one the balancer appended), and only
+  when the connection comes from a private address; a direct caller is
+  judged by its connection. An address not on the list is fetched for once
+  more (Paddle may just have added it) and then refused with 403
+  `not_paddle_sender`; a correctly signed event refused this way is logged
+  as an error. When the list cannot be fetched the signature alone decides
+  and that is logged: a real payment is never lost to the list. The
+  signature is checked in every case. `PADDLE_WEBHOOK_IP_CHECK=0` turns the
+  gate off.
 - **A year is prepaid once** (owner's decision 7, 2026-12-20): the Paddle
   price has no billing cycle, so Paddle never charges the card again by
   itself. A year bought while the shop's live cloud is still in its term
@@ -340,6 +367,84 @@ credit already taken off) — and nothing else. A Paddle transaction's
   against `PADDLE_PRODUCT_ID`; a `paddle_price_id` on the `live_cloud` row is
   ignored. Support only may use its fixed price id.
 
+### Onsite agent jobs
+
+Setup, templates and onsite help, sold by Gotigin and done by an agent
+(rules and settings: docs/CLOUD_PLANS.md §2.6; code `src/onsite.rs`).
+Customer routes need the sign-in; the agent has no sign-in and sends the
+token of their private link (`ONSITE_AGENT_URL#t=…`) in the body; ops routes
+take `X-Ops-Token` (`scripts/onsite-jobs.sh` wraps them).
+
+| Method | Path | Who | Purpose |
+| --- | --- | --- | --- |
+| GET | `/v1/onsite/jobs` | customer | their jobs (newest first) and the `rules`; the quote shows once Gotigin approved it, Gotigin's share never |
+| POST | `/v1/onsite/jobs` | customer | ask an agent `{agent_id, contact_name, contact_phone, place, needs, books_id?}`; the agent must be `support` or `sales_and_support` (`agent_not_onsite`), at most 5 open (`too_many_jobs`) |
+| POST | `/v1/onsite/jobs/{id}/cancel` · `requote` | customer | before paying: cancel, or ask the agent for a new quote |
+| POST | `/v1/onsite/jobs/{id}/checkout` | customer | Paddle transaction for the approved total (needs `PADDLE_ONSITE_PRODUCT_ID`), or mock in sandbox |
+| POST | `/v1/onsite/jobs/{id}/confirm` | customer | `{transaction_id}` after Paddle's window; the webhook does the same |
+| POST | `/v1/onsite/jobs/{id}/sandbox/complete` | customer | complete a mock payment (sandbox + `BILLING_ALLOW_MOCK=1`) |
+| POST | `/v1/onsite/jobs/{id}/running` | customer | "my shop is running": support days start; each part of the agent's pay that waits for "running" falls due its days later |
+| POST | `/v1/onsite/jobs/{id}/complaint` | customer | `{text}`: the agent's unpaid parts are held, support is mailed |
+| POST | `/v1/onsite/agent/view` · `quote` · `decline` · `done` | agent | `{token, …}`; quote = `{work_paise, travel_paise, other_paise, support_days, note}` |
+| GET | `/v1/ops/onsite/jobs?status=open\|due\|<status>` | ops | list (`due` = a part owed to an agent now) |
+| GET | `/v1/ops/onsite/jobs/{ref}` | ops | everything, with parts and events |
+| POST | `/v1/ops/onsite/jobs/{ref}/approve` · `send-back {note}` | ops | release the quote to the customer (`{note?, plan?}`: a plan here is this job's own), or back to the agent |
+| POST | `/v1/ops/onsite/jobs/{ref}/max` | ops | `{max_inr, note?}`: allow this job more (or less) than the usual maximum, before approval; 0 = the usual one |
+| POST | `/v1/ops/onsite/jobs/{ref}/payouts/{part}/due` | ops | `{due_at: "now"\|RFC 3339, note?}`: pay a part earlier or later, as agreed with the agent |
+| POST | `/v1/ops/onsite/jobs/{ref}/payouts/{part}/paid` · `recovered` | ops | `{reference}` of the bank / UPI payment (to, or back from, the agent) |
+| POST | `/v1/ops/onsite/jobs/{ref}/resume` | ops | `{note}`: close a complaint, held parts go on |
+| POST | `/v1/ops/onsite/jobs/{ref}/refund` | ops | `{note, no_show?, adjustment_id?}`: refund the held parts through Paddle (partial adjustment), or everything for a no-show |
+| POST | `/v1/ops/onsite/jobs/{ref}/agent-link` | ops | a new private link for the agent (the old one stops working) |
+| POST | `/v1/ops/onsite/jobs/{ref}/reassign` | ops | `{agent_id, note}`: the agent did not come (shop not yet running): the paid job goes to another agent at the same price; the first is paused |
+| POST | `/v1/ops/onsite/agents/{agent_id}/plan` | ops | `{plan}`: the payment plan agreed with this agent for jobs approved from now on; empty = the default |
+| POST | `/v1/ops/onsite/agents/{agent_id}/pause` · `unpause` | ops | a paused agent takes no new onsite jobs (a no-show refund or a reassign pauses them) |
+
+The agent's pay follows a payment plan (`ONSITE_PAYOUT_PLAN`, default
+`50@running+20,50@running+45`: nothing at payment, 50% 20 and 50% 45 days
+after the shop is running), replaced by the agent's own plan or the one
+the job was approved with. Each part waits for the payment (`paid`) or for
+"running", plus its days, and always while a complaint is open. A no-show
+refund is possible only before "running", so with the default plan Gotigin
+has paid the agent nothing; payouts plus refunds
+never exceed what the customer paid. Nothing is refunded without support's
+decision. An hourly run marks a job running after
+`ONSITE_AUTO_RUNNING_DAYS` of customer silence once the agent said done, and
+mails support once for each part that falls due. Live refunds need `adjustment.write` on the Paddle API
+key (Paddle approves live refunds before they go out); without it, refund in
+Paddle's dashboard and pass its `adj_…` as `adjustment_id`.
+
+### Deleting an account
+
+The website's `/account/delete` page (the app opens it) deletes an account.
+With a sign-in entered in the last 10 minutes it calls `POST /v1/me/delete`,
+then deletes the Firebase user itself (this service holds no Firebase admin
+key). At once the account row becomes a tombstone: its Firebase id,
+username, email, phone and name are taken off, so the same sign-in only ever
+makes a new, empty account. The person chooses `keep_days`: 0 deletes the
+shops' cloud data now; up to the latest paid year's end (30 days without
+one) keeps it locked until then. An hourly run (`account_delete::run`)
+purges what reached its day: events (sales, staff, sealed PINs, customers,
+settings), photos and their files, devices and leases, WhatsApp sends and the
+shop's link at Wadhu Connect, usage, reminders and shop names. Each step
+deletes what is still there, so a run stopped halfway is finished by the
+next.
+
+Kept for good: the tombstone and its payment records (`billing_checkouts`,
+`billing_events`). Kept while a paid year lasts: a bare shop row and its
+`shop_entitlements` row, the verified email (lower case) and the SHA-256 of
+the recovery code shown once at deletion, so the same person can take the
+remaining time back; when the year ends they go too.
+
+Coming back never happens by itself. `GET /v1/me/deletion` lists, under
+`kept`, deleted accounts whose kept email is the caller's **verified** email;
+a recovery code finds one for anyone holding it. A phone number never
+matches (numbers are given to other people again). `restore` moves the shops,
+their entitlements and devices to the caller's account; the app then finds
+the shop under the account (`GET /v1/sync/books`) and links it again. A
+sign-in whose Firebase user was never deleted (the page closed halfway) is
+recognised by `old_firebase_uid` and answered `unfinished: true`, so the
+page can finish.
+
 ### Error body
 
 Every answer that is not 2xx, from every route, is JSON:
@@ -378,6 +483,7 @@ the client gets `internal` or `gateway`.
 | `photos_off` | 503 | photo storage is not set up on this API (`PHOTO_BUCKET` / `PHOTO_DIR` unset) |
 | `billing_disabled` | 503 | billing is switched off on this API |
 | `provider_unavailable` | 503 or 400 | the payment provider (or the sandbox mock) is not set up on this API for what was asked |
+| `not_paddle_sender` | 403 | Paddle webhook from an address not on Paddle's `/ips` list (only when that list could be fetched) |
 | `unknown_offer` | 400 | not an offer sold through self-serve checkout (`live_cloud` only) |
 | `agent_not_found` | 400 / 404 | checkout named an agent id that is unknown, suspended, or not an agent; lookup 404 when no active agent |
 | `agent_role_not_allowed` | 400 | purchase role not allowed for that agent type and shop state |
@@ -398,6 +504,18 @@ the client gets `internal` or `gateway`.
 | `transaction_other_account` | 403 | confirm: the transaction's checkout belongs to another account (Paddle is not asked) |
 | `invalid_transaction_id` | 400 | confirm: not a Paddle transaction id (`txn_…`) |
 | `no_subscription` | 404 | `/v1/me/subscription`: the account has no row |
+| `sign_in_again` | 403 | `/v1/me/delete`: the sign-in was entered more than 10 minutes ago; sign in again first |
+| `keep_too_long` | 400 | `/v1/me/delete`: `keep_days` is negative or past the most allowed (the latest paid year's end, or 30 days) |
+| `deleted_account_not_found` | 404 | nothing deleted is kept for this verified email or recovery code (or it was restored or purged already) |
+| `job_not_found` | 404 | onsite job: no job with that id on this account (ops: no job with that reference) |
+| `job_state` | 409 | onsite job: the job is not at a step where that can be done (e.g. paying before Gotigin approved the quote) |
+| `agent_not_onsite` | 400 | onsite job: the agent id names a sales-only agent; onsite jobs need a support agent |
+| `quote_invalid` | 400 | onsite job: a quote line is negative, or the total is 0 |
+| `agent_link_invalid` | 404 | onsite job: the agent's private link is unknown or was replaced by a newer one |
+| `payout_not_due` | 409 | ops: that part of the agent's pay is not due yet, is held by a complaint, or was paid already |
+| `too_many_jobs` | 409 | onsite job: the account already has 5 open jobs |
+| `quote_over_max` | 400 | onsite job: the quote's total is above the job's maximum (`ONSITE_MAX_TOTAL_INR`, ₹10,000, unless support allowed more for the job) |
+| `amount_not_payable` | 422 | onsite job: Paddle refused to charge the approved amount; support is mailed and changes the quote with the agent |
 
 ## AWS deploy
 

@@ -326,7 +326,7 @@ async fn ops_remove_entitlement(
     }
 }
 
-fn require_ops(state: &AppState, headers: &HeaderMap) -> Result<(), Response> {
+pub(crate) fn require_ops(state: &AppState, headers: &HeaderMap) -> Result<(), Response> {
     let Some(expected) = state.ops_token.as_deref().filter(|s| !s.is_empty()) else {
         return Err(api::refuse(
             StatusCode::SERVICE_UNAVAILABLE,
@@ -557,9 +557,10 @@ async fn subscription(State(state): State<Arc<AppState>>, headers: HeaderMap) ->
 }
 
 async fn billing_config(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
-    if let Err(resp) = require_bearer(&state, &headers).await {
-        return resp;
-    }
+    let account = match authed_account(&state, &headers).await {
+        Ok(a) => a,
+        Err(resp) => return resp,
+    };
     let Some(cfg) = state.billing.as_ref() else {
         return Json(serde_json::json!({
             "enabled": false,
@@ -569,7 +570,11 @@ async fn billing_config(State(state): State<Arc<AppState>>, headers: HeaderMap) 
         }))
         .into_response();
     };
-    Json(billing::public_config(cfg)).into_response()
+    let customer = match db::latest_paddle_customer(&state.pool, account.account_id).await {
+        Ok(c) => c,
+        Err(e) => return api::internal("read the account's Paddle customer", e),
+    };
+    Json(billing::public_config(cfg, customer)).into_response()
 }
 
 async fn billing_checkout(
@@ -786,7 +791,7 @@ async fn require_bearer(
     state.verifier.verify(&token).await.map_err(api::unauthorized)
 }
 
-async fn authed_account(state: &AppState, headers: &HeaderMap) -> Result<db::Account, Response> {
+pub(crate) async fn authed_account(state: &AppState, headers: &HeaderMap) -> Result<db::Account, Response> {
     let claims = require_bearer(state, headers).await?;
     let account = db::ensure_account(
         &state.pool,
@@ -799,7 +804,7 @@ async fn authed_account(state: &AppState, headers: &HeaderMap) -> Result<db::Acc
     Ok(crate::house::on_sign_in(&state.house, &claims, account))
 }
 
-fn bearer_token(headers: &HeaderMap) -> Option<String> {
+pub(crate) fn bearer_token(headers: &HeaderMap) -> Option<String> {
     let raw = headers.get(header::AUTHORIZATION)?.to_str().ok()?;
     let token = raw
         .strip_prefix("Bearer ")

@@ -191,6 +191,18 @@ settings_sec_bill	Hisob va KOT formati
 settings_sec_selling	Sxemalar va savdo
 bill_kot_tab_bill	Hisob
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	WhatsApp orqali A4 sahifalarida PDF sifatida yuboriladi; uzun hisob keyingi sahifalarda davom etadi. Bu yerda oʻzgartirmaguningizcha, u hisob bilan bir xil qoladi.
+wa_format_reset_done	WhatsApp hisobi yana hisob bilan bir xil
+bill_kot_tab_sms	SMS
+sms_bill_default	{shop}ga tashrifingiz uchun rahmat. Hisob {bill_no}, jami {total}, {date}.
+sms_format_note	Doʻkonning SMS telefonidan mijoz raqamiga matnli xabar sifatida yuboriladi. Oʻz matningizni yozing yoki shuni qoldiring; qoʻshish uchun maydonga bosing.
+sms_format_ph	Hisob SMS matningiz
+sms_count_line	Har bir hisob {n} SMS oladi: {used} belgi, bitta SMSga {per} sigʻadi.
+sms_no_gateway	Hali SMS telefoni ulanmagan. Uni Sozlamalar → SMS boʻlimida ulang; keyin kassa SMSni belgilashi mumkin.
+sms_format_reset_done	Hisob SMSi yana tayyor matndan foydalanadi
+sms_send_bill	SMS yuborish
+sms_bill_waits	hisob SMSi kutmoqda: SMS telefoni javob bermayapti
 settings_sec_alerts	Ogohlantirishlar
 alerts_help	Holat xabarlari siz uchun ekranda qancha turadi (shu kirish).
 snack_secs_ph	Soniya (3–60, odatiy 10)
@@ -336,6 +348,7 @@ device_use_q	Bu qurilma qanday ishlatiladi?
 choose_server	Server tanlang
 choose_server_hint	Mavjud serverni oching yoki boshqa biznes uchun yangisini yarating.
 create_new_server	Yangi server yaratish
+shop_open_elsewhere	Bu do‘kon ushbu kompyuterdagi boshqa Khaynjo oynasida allaqachon ochiq. O‘sha oynadan foydalaning yoki uni yopib, qaytadan urinib ko‘ring.
 open_server	Ochish
 new_server_name_ph	Yangi server nomi (ixtiyoriy)
 server_remove_pin_ph	Serverni olib tashlash uchun eganing PIN kodi
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Yangi kontragent turi (Yetkazib beruvchi)
 next_order	Keyingi buyurtma (kassani tozalash)
 nav_drafts	Qoralamalar
 park_draft	Qoralamaga qoʻyish
-drafts_help	Kassada yarim yoʻlda chetga qoʻygan buyurtmalaringiz — «Toʻlov qabul qilish» qilinmaguncha daftarlarga kirmaydi. Kartani bosing — u «Buyurtma» boʻlimida davom etadi; «Qoralamani oʻchirish» qoralamani oʻchiradi. «Kunni yopish» ularni tozalamaydi.
+drafts_help	Kassada yarim yoʻlda chetga qoʻygan buyurtmalaringiz — «Toʻlov qabul qilish» qilinmaguncha daftarlarga kirmaydi. «Buyurtma» boʻlimida («Kassa», «Olib ketish» yoki «Yetkazib berish») «Qoralamaga qoʻyish» ochiq savatni shu yerga qoʻyadi, «Hisobni boʻlish» ham shunday. Kartani bosing — u «Buyurtma» boʻlimida davom etadi; «Qoralamani oʻchirish» qoralamani oʻchiradi. «Kunni yopish» ularni tozalamaydi.
 drafts_park_nothing	Chetga qoʻyadigan narsa yoʻq — savatga mahsulot qoʻshing
 drafts_park_counter_only	«Qoralamaga qoʻyish» faqat kassa buyurtmalari uchun — stol buyurtmasidan chiqing yoki «Zal» dan foydalaning
 drafts_parked	«Qoralamalar» ga qoʻyildi — kassa boʻsh
@@ -520,7 +533,7 @@ drafts_discard	Qoralamani oʻchirish
 drafts_discarded	Qoralama oʻchirildi
 drafts_gone	U qoralama endi roʻyxatda yoʻq
 drafts_closed	U qoralama allaqachon toʻlangan yoki oʻchirilgan
-drafts_empty	Hali qoralama yoʻq. «Kassa» boʻlimida taom qoʻshing va «Qoralamaga qoʻyish» ni bosing.
+drafts_empty	Hali qoralama yoʻq.
 drafts_card_kind	Qoralama
 drafts_card_no_lines	Qatorlar yoʻq
 drafts_card_lines	qator
@@ -599,11 +612,13 @@ floor_zoom_auto	Avto
 backup_auto	Har kuni avtomatik zaxira nusxa · oxirgisi {when} · oxirgi 14 kun {dir} da saqlanadi.
 backup_auto_none	Har kuni avtomatik zaxira nusxa — birinchisi birozdan ishga tushadi.
 backup_copy_to	Nusxa {dir} ga ham boradi.
+backup_store_note	Bu Microsoft Store ilovasi: uni o‘chirsangiz, ushbu do‘kon va uning zaxira nusxalari bu kompyuterdan o‘chib ketadi. Nusxani boshqa joyda saqlash uchun Zaxira nusxalarni jildga ham nusxalash… tugmasidan foydalaning.
 backup_copy_btn	Zaxira nusxalarni jildga ham nusxalash…
 autostart_off	Shu kompyuter bilan boshlash
 autostart_on	Shu kompyuter bilan ishga tushadi ✓ — toʻxtatish uchun bosing
 autostart_done_on	Bu kompyuter ishga tushganda ilovani ochadi — tok oʻchganidan keyin doʻkon serveri qaytadi.
 autostart_done_off	Bu kompyuter ishga tushganda ilovani endi ochmaydi.
+autostart_off_in_windows	Windows buni o‘chirib qo‘ygan. Ishga tushish ilovalarida Khaynjo’ni yoqing.
 device_forgotten	Doʻkon bu qurilmani unutdi — doʻkonning joriy kodi bilan qayta juftlang. Unda kutayotgan buyurtmalar saqlanadi.
 lan_offline	Doʻkon serveriga ulanib boʻlmaydi
 forget_device	Unutish
@@ -791,12 +806,19 @@ cloud_sending_code	Kod yuborilmoqda…
 cloud_code_sent	Kod {phone} raqamiga yuborildi. Uni pastga kiriting.
 cloud_continue_with	{provider} orqali davom etish
 cloud_finish_in_browser	Brauzeringizda {provider} orqali kirishni yakunlang…
+cloud_browser_wait_left	Kutish {time} dan keyin to'xtaydi.
+cloud_open_page_again	Sahifani qayta ochish
 cloud_shop	Bulut doʻkoni
+cloud_shop_on_web	Khaynjo Cloud’ni khaynjo.com saytida sotib oling yoki uzaytiring
 cloud_sign_out	Chiqish
 cloud_signed_out	Hisobdan chiqdingiz. Bu doʻkon endi shu qurilmadan sinxronlanmaydi; uning bulutdagi nusxasi saqlanadi.
 cloud_sign_out_shop_device	Doʻkondan chiqishni doʻkon qurilmasida bajaring
 cloud_sign_out_owner_only	Bu doʻkonni Khaynjo bulutidan faqat Egasi chiqara oladi
 cloud_sign_out_nothing	Bu doʻkon Khaynjo bulutiga kirmagan
+cloud_delete_or_restore	Hisobni oʻchirish yoki tiklash
+cloud_delete_or_restore_help	khaynjo.com/account/delete sahifasini ochadi, u yerda Khaynjo hisobingizni va uning bulut maʼlumotlarini oʻchirishingiz yoki oʻchirgan hisobingizni qaytarib olishingiz mumkin. Shu qurilmadagi doʻkon qoladi.
+cloud_delete_opening	Hisob sahifasi brauzeringizda ochilmoqda…
+cloud_restore_deleted_first	Bu doʻkon siz oʻchirgan, elektron pochtangiz bilan bogʻlangan Khaynjo hisobida edi, uning bulut maʼlumotlari saqlanmoqda. Bu yerda hech narsa oʻzgartirilmadi. Uni {user} bilan ishlatish uchun {button} tugmasini bosing, u yerda {user} bilan kiring va «Doʻkonimni tiklash» tugmasini tanlang. Keyin bu yerda qaytadan kiring.
 unmark	Belgini olish
 update_my_password	Parolimni yangilash
 update_my_pin	Kirishimni yangilash
@@ -1066,6 +1088,12 @@ servers_found_pick	Ulanmoqchi boʻlgan doʻkonni bosing.
 server_host_selected	{host} ishlatilmoqda — juftlash kodini kiriting, soʻng Hozir juftlash.
 print_bill	Hisob chop etish
 table_actions	Stol amallari
+order_actions	Buyurtma amallari
+fire_nothing_held	Hech narsa ushlab turilmagan — avval taomda «Ushlab tur» ni bosing, keyin «Taomni yuborish» uni yuboradi
+hold_already_sent	Bu taom allaqachon oshxonada — uning oʻrniga bekor qiling
+split_keep_one	Bu hisobda kamida bitta taom qoldiring
+split_counter_done	Alohida hisob qilindi — u «Qoralamalar» da; toʻlovini olish uchun u yerda uni bosing
+split_evenly_counter_done	{n} ta hisobga boʻlindi — qolganlari «Qoralamalar» da
 move_merge_table	Stolni koʻchirish / birlashtirish
 move_help	Bu stol buyurtmasini boʻsh stolga koʻchiring yoki ishlayotganiga birlashtiring.
 move_target_ph	Stol nomi (mas. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Bu doʻkonning bulut tarifi yoʻq, shuning uchun bulut
 msg_cloud_restore_ended	Bu doʻkonning bulut tarifi tugadi, shuning uchun uning maʼlumotlarini endi yuklab boʻlmaydi. Uni Bulut doʻkonida uzaytiring va qayta urinib koʻring.
 msg_cloud_restore_support_only	Bu doʻkonning tarifi faqat yordamdan iborat, shuning uchun bulutda uning hech qanday maʼlumoti yoʻq.
 msg_cloud_restore_failed	Yuklab olish tugamasdan toʻxtadi ({why}). Bu qurilmada hech narsa qoldirilmadi va doʻkon maʼlumotlari bulutda xavfsiz. Qayta urinib koʻring.
-msg_cloud_restore_done	Doʻkon Khaynjo Cloud'dan qaytdi: {n} ta oʻzgarish yuklandi. Ochish uchun Egasi PIN kodini oʻrnating.
+msg_cloud_restore_done	Doʻkon Khaynjo Cloud'dan qaytdi: {n} ta oʻzgarish yuklandi. Ochish uchun Egasi PIN kodingizni kiriting yoki yangisini tanlang.
 msg_cloud_restore_other_device	Bu doʻkon hali boshqa qurilmada ochiq. U qurilma toʻxtamaguncha, bu faqat uning oʻzgarishlarini oladi.
 msg_cloud_restore_downloading	Doʻkon Khaynjo Cloud'dan yuklanmoqda…
 msg_cloud_restore_has_books	Bu doʻkonning bu yerda oʻz hisob daftarlari bor, shuning uchun unga boshqa doʻkonni tiklab boʻlmaydi.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Qurilmalar va ma'lumotlar
 settings_grp_cloud	Xabarlar va bulut
 settings_side_menu	Yon panel: qaysi ekranlar ko'rinadi va ularning tartibi
 settings_side_menu_title	Yon panel
+act_setup_loaded	Sozlash fayli yuklandi
+act_setup_undone	Sozlash importi bekor qilindi
+setup_files_title	Doʻkon sozlash fayli
+setup_files_help	Doʻkonga kirmasdan uning sozlashini qurilmalar orasida koʻchiring: menyu, narxlar, rasmlar, stollar, xodimlar (ularning PIN kodlari hech qachon emas) va sozlamalar. Hisoblar yoki toʻlovlar hech qachon emas.
+setup_save_btn	Doʻkon sozlashini fayl sifatida saqlash…
+setup_help_btn	Sozlashda yordam uchun nusxa yuborish…
+setup_load_btn	Sozlash faylini yuklash…
+setup_undo_btn	Oxirgi sozlash importini bekor qilish
+setup_changes_btn	Oʻzgarishlarimni fayl sifatida saqlash…
+setup_open_copy	Sozlash nusxasini ochish…
+setup_copy_banner	Bu {shop} doʻkonining sozlash nusxasi. U hisob olmaydi va hech qachon bulutga chiqmaydi. Oʻzgarishlarni kiriting, soʻng ularni fayl sifatida saqlab, doʻkonga yuboring.
+setup_review_title	Fayl nimani oʻzgartirishini tekshiring
+setup_review_from	{who} dan, {when} da tayyorlangan. ✓ belgilangan: {m} ta oʻzgarishdan {n} tasi.
+setup_review_before	Bu fayl bu yerda avval ham yuklangan.
+setup_review_open_orders	Baʼzi buyurtmalar ochiq: soliq stavkalari ular yopilgandan keyingina oʻzgaradi.
+setup_review_tap	✓ belgili qatorlar qoʻllanadi: ✓ qoʻyish yoki olib tashlash uchun qatorga bosing. ? belgili qator qaysi biri nazarda tutilganini soʻraydi: tanlash uchun unga bosing.
+setup_yes_off	⚠ belgili oʻzgarishlarga rozi boʻlish uchun shu yerga bosing (pul, soliqlar, huquqlar)
+setup_yes_on	✓ Siz ⚠ belgili oʻzgarishlarga rozisiz (pul, soliqlar, huquqlar)
+setup_apply	Belgilangan oʻzgarishlarni qoʻllash ({n})
+setup_line_add	qoʻshish
+setup_line_remove	olib tashlash
+setup_line_new	yangi sifatida qoʻshish
+setup_line_same	“{name}” bilan bir xil
+setup_line_conflict	bu yerda ham oʻzgargan: ✓ qoʻymasangiz, sizniki qoladi
+setup_val_changed	oʻzgargan
+setup_val_photo	yangi rasm
+setup_val_empty	boʻsh
+setup_val_on	yoqilgan
+setup_val_off	oʻchirilgan
+setup_applied	Sozlash yuklandi ({n} ta oʻzgarish). Bekor qilish uchun: Sozlamalar → Zaxira nusxa → Oxirgi sozlash importini bekor qilish.
+setup_saved	Sozlash fayli saqlandi.
+setup_save_failed	Sozlash faylini saqlab boʻlmadi.
+setup_nothing	Bu fayldagi hech narsa bu doʻkonni oʻzgartirmaydi.
+setup_undone	Sozlash importi bekor qilindi: {n} tasi qaytarildi, {k} tasi qoldirildi, chunki ular shundan beri oʻzgargan.
+setup_first_summary	{who} tayyorlagan “{shop}” sozlashi yuklansinmi? U bu yangi doʻkonda {n} ta oʻzgarish qiladi: {what}. Xodimlar PIN kodlarini keyinroq sizdan oladi.
+setup_load_it	Yuklash
+setup_copy_opened	{shop} sozlash nusxasi ochildi. Unga PIN kod tanlang, oʻzgarishlarni kiriting, soʻng ularni Sozlamalar → Zaxira nusxa boʻlimida fayl sifatida saqlang.
+setup_copy_name	{shop} (sozlash nusxasi)
+setup_kind_unit	Birlik
+setup_kind_conversion	Birlik oʻgirish
+setup_kind_tax_rate	Soliq stavkasi
+setup_kind_station	Oshxona stansiyasi
+setup_kind_category	Toifa
+setup_kind_area	Hudud
+setup_kind_table	Stol
+setup_kind_offer	Taklif
+setup_kind_dish	Taom
+setup_kind_staff	Xodim
+setup_kind_customer	Mijoz
+setup_kind_setting	Doʻkon sozlamasi
+setup_field_name	nom
+setup_field_price	narx
+setup_field_photo	rasm
+setup_field_category	toifa
+setup_field_station	oshxona stansiyasi
+setup_field_tax	soliq
+setup_field_aliases	boshqa nomlar
+setup_field_available	mavjud
+setup_field_role	rol
+setup_field_rights	huquqlar
+setup_field_phone	telefon
+setup_field_note	izoh
+setup_field_active	yoqilgan yoki oʻchirilgan
+setup_field_recipe	retsept
+setup_field_stock	zaxira hisobi
+setup_field_order	tartib
+setup_field_area	hudud
+setup_field_rate	stavka
+setup_field_details	tafsilotlar
+setup_set_bill	hisob shakli
+setup_set_kot	oshxona cheklari
+setup_set_tax	soliq
+setup_set_pay	toʻlovlar
+setup_set_shop	doʻkon nomi va logotipi
+setup_set_screens	ekranlar va yon panel
+setup_set_other	boshqa sozlamalar
+pin_hint_old_or_new	Egasi PIN kodingiz bulutdan qaytdi: uni kiriting yoki yangisini tanlang
+msg_setup_photo_damaged	Sozlash faylidagi bitta rasm buzilgan. Faylni qayta soʻrang.
+msg_setup_copy_no_tills	Sozlash nusxasida qoʻshimcha kassalar boʻlishi mumkin emas.
+msg_setup_copy_no_cloud	Sozlash nusxasi shu qurilmada qoladi va hech qachon bulutga chiqmaydi.
+msg_setup_open_orders	Avval ochiq buyurtmalarni yakunlang: buyurtmalar ochiq turganda soliq stavkalarini oʻzgartirib boʻlmaydi.
+msg_xtill_load_setup_file	Sozlash faylini yuklash
+msg_setup_not_copy	Faqat sozlash nusxasi oʻz oʻzgarishlarini fayl sifatida saqlay oladi.
+msg_xtill_save_setup_file	Sozlash faylini saqlash
+msg_setup_needs_yes	Baʼzi oʻzgarishlar avval alohida roziligingizni talab qiladi.
+msg_setup_wrong_shop	Bu oʻzgarishlar boshqa doʻkon uchun qilingan.
+msg_setup_is_copy	Bu fayl sozlashda yordam uchun doʻkon nusxasi. Uni yordamchining qurilmasida sozlash nusxasi sifatida oching.
+msg_setup_undone_already	Bu import allaqachon bekor qilingan.
+msg_setup_copy_no_bills	Bu sozlash nusxasi: u hisob ola olmaydi. Oʻzgarishlaringizni fayl sifatida saqlab, doʻkonga yuboring.
+msg_setup_not_setup	Bu Khaynjo sozlash fayli emas.
+msg_setup_unknown_kind	Bu sozlash faylida bu Khaynjo bilmaydigan narsa bor. Avval ilovani yangilang.
+msg_setup_damaged	Bu sozlash fayli buzilgan yoki toʻliq emas. Uni qayta soʻrang.
+msg_setup_newer	Bu sozlash fayli yangiroq Khaynjo da tayyorlangan. Avval ilovani yangilang.
+msg_setup_not_fresh	Bu doʻkonda allaqachon hisoblar bor, shuning uchun uni yangi doʻkon sifatida yuklab boʻlmaydi.
+msg_xtill_undo_setup_import	Sozlash importini bekor qilish
+msg_setup_nothing_to_apply	Qoʻllash uchun hech narsa yoʻq

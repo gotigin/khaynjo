@@ -177,6 +177,7 @@ Each product API sends **its own** plan-activation mail. This is **not** a share
 | `MAIL_FROM` | Product From (e.g. `noreply@khaynjo.com`) |
 | `MAIL_PRODUCT_NAME` | Brand in subject/body |
 | `MAIL_ACCOUNT_URL` | Link to `/account` |
+| `MAIL_SHOP_URL` | Shop page for pay links in mail (default `https://khaynjo.com/shop`; the link adds `?books=<id>`). Shop-linked mail and renewal reminders (30, 7, 1 days before the year ends) go only when mail is on |
 
 When `MAIL_SMTP_URL` is unset, AWS SES is used (`ap-south-1`). Mail is **best-effort**: activation still succeeds if send fails (logged).
 

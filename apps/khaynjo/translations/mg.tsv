@@ -191,6 +191,18 @@ settings_sec_bill	Faktiora & endrika KOT
 settings_sec_selling	Drafitra sy fivarotana
 bill_kot_tab_bill	Faktiora
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	Alefa amin'ny WhatsApp ho PDF amin'ny pejy A4; mitohy amin'ny pejy hafa ny faktiora lava. Raha tsy ovainao eto izy, dia mitovy amin'ny faktiora foana.
+wa_format_reset_done	Mitovy amin'ny faktiora indray ny faktioran'ny WhatsApp
+bill_kot_tab_sms	SMS
+sms_bill_default	Misaotra nitsidika an'i {shop}. Faktiora {bill_no}, totaliny {total}, {date}.
+sms_format_note	Alefa ho hafatra an-tsoratra avy amin'ny findain'ny SMS an'ny fivarotana mankany amin'ny laharan'ny mpanjifa. Soraty ny lahatsoratrao na tazony ity; tsindrio ny saha iray hanampiana azy.
+sms_format_ph	Ny lahatsoratry ny SMS faktiora
+sms_count_line	Mampiasa SMS {n} ny faktiora tsirairay: litera {used}, mahazaka {per} ny SMS iray.
+sms_no_gateway	Mbola tsy misy findain'ny SMS mifandray. Ampifandraiso ao amin'ny Fikirana → SMS; avy eo afaka manamarika SMS ny kaontera.
+sms_format_reset_done	Mampiasa indray ny lahatsoratra efa vonona ny SMS faktiora
+sms_send_bill	Alefaso SMS
+sms_bill_waits	miandry ny SMS faktiora: tsy mamaly ny findain'ny SMS
 settings_sec_alerts	Fampandrenesana
 alerts_help	Mandra-pahoviana ny hafatra momba ny sata no mijanona eo amin'ny efijery ho anao (ity fidirana ity).
 snack_secs_ph	Segondra (3–60, default 10)
@@ -336,6 +348,7 @@ device_use_q	Ahoana no hampiasana ity fitaovana ity?
 choose_server	Fidio ny mpizara
 choose_server_hint	Sokafy ny mpizara efa misy, na mamorona iray ho an'ny orinasa hafa.
 create_new_server	Mametraha mpizara vaovao
+shop_open_elsewhere	Efa misokatra ao amin'ny varavarankely Khaynjo hafa amin'ity ordinatera ity ity fivarotana ity. Ampiasao io varavarankely io, na akatony izy ary andramo indray.
 open_server	Sokafy
 new_server_name_ph	Anaran'ny mpizara vaovao (tsy voatery)
 server_remove_pin_ph	Tompony PIN hanala mpizara
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Karazana mpifandray vaovao (Mpamatsy)
 next_order	Filaharana manaraka (latabatra madio)
 nav_drafts	Drafitra
 park_draft	Tehirizo ho drafitra
-drafts_help	Kaomandy tsy vita avy amin'ny kaontera natokanao ireo. Tsy tafiditra ao amin'ny kaonty izy ireo raha tsy manindry «Manaova fandoavam-bola». Tsindrio karatra iray hanohizana izany amin'ny «Baiko»; «Fafao ny drafitra» dia mamafa ny drafitra. «Fanakatonana ny andro» dia tsy manadio azy ireo.
+drafts_help	Kaomandy tsy vita avy amin'ny kaontera natokanao ireo. Tsy tafiditra ao amin'ny kaonty izy ireo raha tsy manindry «Manaova fandoavam-bola». Amin'ny «Baiko» («Kauntera», «Entina» na «Fanaterana»), ny «Tehirizo ho drafitra» dia mametraka eto ny baiko misokatra, ary toy izany koa ny «Fizarana faktiora». Tsindrio karatra iray hanohizana izany amin'ny «Baiko»; «Fafao ny drafitra» dia mamafa ny drafitra. «Fanakatonana ny andro» dia tsy manadio azy ireo.
 drafts_park_nothing	Tsy misy tehirizina ho drafitra — ampio entana ao anaty sarety
 drafts_park_counter_only	«Tehirizo ho drafitra» dia ho an'ny baiko eo amin'ny kaontera ihany — ilaozy ny baikon'ny latabatra, na ampiasao «Salon»
 drafts_parked	Voatahiry ao amin'ny «Drafitra» — foana ny kaontera ankehitriny
@@ -520,7 +533,7 @@ drafts_discard	Fafao ny drafitra
 drafts_discarded	Voafafa ny drafitra
 drafts_gone	Tsy ao anaty lisitra intsony io volavolan-dalàna io
 drafts_closed	Efa voaloa na voafafa io volavolan-dalàna io
-drafts_empty	Tsy mbola misy drafitra. Amin'ny «Kauntera», ampio sakafo ary kitiho ny «Tehirizo ho drafitra».
+drafts_empty	Tsy mbola misy drafitra.
 drafts_card_kind	Drafitra
 drafts_card_no_lines	Tsy misy entana
 drafts_card_lines	entana
@@ -599,11 +612,13 @@ floor_zoom_auto	Auto
 backup_auto	Voatahiry ho azy isan'andro · farany {when} · ny 14 andro farany dia voatahiry ao amin'ny {dir}.
 backup_auto_none	Voatahiry ho azy isan'andro — ny voalohany dia hanomboka vetivety.
 backup_copy_to	Ny dika koa dia alefa any {dir}.
+backup_store_note	Ity no fampiharana Microsoft Store: rehefa esorina izy dia voafafa amin'ity solosaina ity ity fivarotana ity sy ny tahiriny. Raha hitahiry dika any an-kafa, ampiasao ny Kopia koa ny tahiry amin'ny lahatahiry…
 backup_copy_btn	Kopia koa ny tahiry amin'ny lahatahiry…
 autostart_off	Atombohy amin'ity solosaina ity
 autostart_on	Manomboka amin'ity solosaina ity ✓ — kitiho raha hijanona
 autostart_done_on	Ity solosaina ity izao dia manokatra ny fampiharana rehefa manomboka — tafaverina ny mpizara fivarotana aorian'ny fahatapahan-jiro.
 autostart_done_off	Ity solosaina ity tsy manokatra ny fampiharana intsony rehefa manomboka.
+autostart_off_in_windows	Novonoin'ny Windows ity. Alefaso ny Khaynjo ao amin'ny rindranasa fanombohana.
 device_forgotten	Nadinoin'ny fivarotana ity fitaovana ity — avereno mampifandray amin'ny kaody vaovao an'ny fivarotana. Ny baiko miandry azy dia voatahiry.
 lan_offline	Tsy azo idirana ny serveran'ny fivarotana
 forget_device	Adino
@@ -791,12 +806,19 @@ cloud_sending_code	Mandefa kaody…
 cloud_code_sent	Nalefa any amin'ny {phone} ny kaody. Ampidiro eto ambany.
 cloud_continue_with	Tohizo amin'ny {provider}
 cloud_finish_in_browser	Vitao ny fidirana amin'ny {provider} ao amin'ny mpitety tranonkala…
+cloud_browser_wait_left	Hijanona ny fiandrasana afaka {time}.
+cloud_open_page_again	Sokafy indray ny pejy
 cloud_shop	Fivarotana rahona
+cloud_shop_on_web	Vidio na havaozy ny Khaynjo Cloud ao amin’ny khaynjo.com
 cloud_sign_out	Hivoaka
 cloud_signed_out	Nivoaka ianao. Ity fivarotana ity dia tsy ampifanarahina intsony avy amin'ity fitaovana ity; voatahiry kosa ny dika mitovy ao amin'ny rahona.
 cloud_sign_out_shop_device	Avoahy ny fivarotana amin'ny fitaovan'ny fivarotana
 cloud_sign_out_owner_only	Ny Tompony ihany no afaka mamoaka ity fivarotana ity amin'ny rahona Khaynjo
 cloud_sign_out_nothing	Tsy niditra tao amin'ny rahona Khaynjo ity fivarotana ity
+cloud_delete_or_restore	Fafao na avereno ny kaonty
+cloud_delete_or_restore_help	Manokatra ny khaynjo.com/account/delete, izay ahafahanao mamafa ny kaonty Khaynjo-nao sy ny angona rahonany, na mamerina kaonty efa nofafanao. Mijanona ny fivarotana ao amin'ity fitaovana ity.
+cloud_delete_opening	Manokatra ny pejin'ny kaonty ao amin'ny navigateur-nao…
+cloud_restore_deleted_first	Tao amin'ny kaonty Khaynjo misy ny mailakanao, izay nofafanao, ity fivarotana ity, ary voatahiry ny angona rahonany. Tsy nisy niova teto. Mba hampiasana azy amin'ny {user}, tsindrio ny {button}, midira any amin'ny {user} ary safidio ny Avereno ny fivarotako. Avy eo midira indray eto.
 unmark	Esory ny marika
 update_my_password	Vaovao ny tenimiafiko
 update_my_pin	Vaovao ny fidirako
@@ -1066,6 +1088,12 @@ servers_found_pick	Tsindrio ny fivarotana tianao hifandray.
 server_host_selected	Mampiasa {host} — ampidiro ny kaody fanamboarana, avy eo tsindrio Pair now.
 print_bill	Manonta faktiora
 table_actions	Hetra ho an'ny latabatra
+order_actions	Hetsika ho an'ny baiko
+fire_nothing_held	Tsy misy tazonina — tsindrio aloha ny «Tazony» amin'ny lovia iray, dia halefan'ny «Fandoroana taranja» izany
+hold_already_sent	Efa any an-dakozia io lovia io — foano kosa izy
+split_keep_one	Avelao lovia iray farafahakeliny amin'ity faktiora ity
+split_counter_done	Vita ny faktiora misaraka — ao amin'ny «Drafitra» izy; tsindrio any izy handraisana ny fandoavam-bola
+split_evenly_counter_done	Voazara ho faktiora {n} — ao amin'ny «Drafitra» ny sisa
 move_merge_table	Mifindra / mampifangaro latabatra
 move_help	Mampiditra ny filaharan'ity latabatra ity amin'ny latabatra malalaka, na mampifangaro azy amin'ny iray efa mandeha.
 move_target_ph	Anaran'ny latabatra (oh: D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Tsy manana drafitra rahona ity fivarotana ity, ka tsy 
 msg_cloud_restore_ended	Tapitra ny drafitra rahonan'ity fivarotana ity, ka tsy azo alaina intsony ny angon-drakiny. Havaozy ao amin'ny Fivarotana rahona izy dia andramo indray.
 msg_cloud_restore_support_only	Fanampiana ihany ny drafitr'ity fivarotana ity, ka tsy mitahiry ny angon-drakiny ny rahona.
 msg_cloud_restore_failed	Nijanona talohan'ny nahavitany ny fakana ({why}). Tsy nisy notehirizina tao amin'ity fitaovana ity ary voaaro ao amin'ny rahona ny angon-drakin'ny fivarotana. Andramo indray.
-msg_cloud_restore_done	Tafaverina avy amin'ny Khaynjo Cloud ny fivarotana: fiovana {n} no nalaina. Mametraha PIN tompony hanokafana azy.
+msg_cloud_restore_done	Tafaverina avy amin'ny Khaynjo Cloud ny fivarotana: fiovana {n} no nalaina. Ampidiro ny PIN tomponao, na misafidiana vaovao, hanokafana azy.
 msg_cloud_restore_other_device	Mbola misokatra amin'ny fitaovana hafa ity fivarotana ity. Mandra-pijanon'io fitaovana io, ity dia mandray ny fiovany ihany.
 msg_cloud_restore_downloading	Maka ny fivarotana avy amin'ny Khaynjo Cloud…
 msg_cloud_restore_has_books	Efa manana ny bokiny manokana eto ity fivarotana ity, ka tsy azo averina ao anatiny ny fivarotana hafa.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Fitaovana sy angona
 settings_grp_cloud	Hafatra sy rahona
 settings_side_menu	Bara sisiny: efijery aseho sy ny filaharany
 settings_side_menu_title	Bara sisiny
+act_setup_loaded	Voasokatra ny rakitra fanamboarana
+act_setup_undone	Nofoanana ny fanafarana fanamboarana
+setup_files_title	Rakitra fanamboarana ny fivarotana
+setup_files_help	Afindrao amin'ny fitaovana hafa ny fanamboarana ny fivarotana tsy mila miditra ao aminy: karazan-tsakafo, vidiny, sary, latabatra, mpiasa (tsy misy PIN-ny mihitsy) ary fikirana. Tsy misy faktiora na fandoavam-bola mihitsy.
+setup_save_btn	Tehirizo ho rakitra ny fanamboarana ny fivarotana…
+setup_help_btn	Alefaso dika hahazoana fanampiana amin'ny fanamboarana…
+setup_load_btn	Sokafy rakitra fanamboarana…
+setup_undo_btn	Foano ny fanafarana fanamboarana farany
+setup_changes_btn	Tehirizo ho rakitra ny fiovako…
+setup_open_copy	Sokafy dika fanamboarana…
+setup_copy_banner	Ity dia dika fanamboarana an'i {shop}. Tsy manao faktiora izy ary tsy mandeha any amin'ny rahona mihitsy. Ataovy ny fiovana, avy eo tehirizo ho rakitra izany ary alefaso any amin'ny fivarotana.
+setup_review_title	Jereo izay ovain'ny rakitra
+setup_review_from	Avy amin'i {who}, natao {when}. Misy ✓: fiovana {n} amin'ny {m}.
+setup_review_before	Efa nosokafana teto ity rakitra ity taloha.
+setup_review_open_orders	Misy baiko mbola misokatra: tsy miova ny tahan-ketra raha tsy efa voakatona ireo.
+setup_review_tap	Ampiharina ireo andalana misy ✓: tsindrio ny andalana iray hametrahana na hanesorana ny ✓ aminy. Ny andalana misy ? dia manontany hoe iza no tiana ho lazaina: tsindrio izy hisafidianana.
+setup_yes_off	Tsindrio eto raha manaiky ireo fiovana misy ⚠ (vola, hetra, zo)
+setup_yes_on	✓ Manaiky ireo fiovana misy ⚠ ianao (vola, hetra, zo)
+setup_apply	Ampiharo ireo fiovana voamarika ({n})
+setup_line_add	ampio
+setup_line_remove	esory
+setup_line_new	ampio ho vaovao
+setup_line_same	mitovy amin'i “{name}”
+setup_line_conflict	niova teto koa: ny anao no mijanona raha tsy asianao ✓
+setup_val_changed	niova
+setup_val_photo	sary vaovao
+setup_val_empty	foana
+setup_val_on	mandeha
+setup_val_off	maty
+setup_applied	Voasokatra ny fanamboarana (fiovana {n}). Raha hanafoana: Fikirana → Kopia → Foano ny fanafarana fanamboarana farany.
+setup_saved	Voatahiry ny rakitra fanamboarana.
+setup_save_failed	Tsy voatahiry ny rakitra fanamboarana.
+setup_nothing	Tsy misy na inona na inona amin'ity rakitra ity manova ity fivarotana ity.
+setup_undone	Nofoanana ny fanafarana fanamboarana: {n} naverina, {k} notazonina satria niova taorian'izay.
+setup_first_summary	Hosokafana ve ny fanamboarana an'i “{shop}” nomanin'i {who}? Manao fiovana {n} amin'ity fivarotana vaovao ity izy: {what}. Avy aminao any aoriana no hahazoan'ny mpiasa ny PIN-ny.
+setup_load_it	Sokafy
+setup_copy_opened	Nosokafana ny dika fanamboarana an'i {shop}. Misafidiana PIN ho azy, ataovy ny fiovana, avy eo tehirizo ho rakitra ao amin'ny Fikirana → Kopia.
+setup_copy_name	{shop} (dika fanamboarana)
+setup_kind_unit	Singa
+setup_kind_conversion	Fanovana singa
+setup_kind_tax_rate	Tahan-ketra
+setup_kind_station	Toeram-pahandroana
+setup_kind_category	Sokajy
+setup_kind_area	Faritra
+setup_kind_table	Latabatra
+setup_kind_offer	Tolotra
+setup_kind_dish	Sakafo
+setup_kind_staff	Mpiasa
+setup_kind_customer	Mpanjifa
+setup_kind_setting	Fikirana fivarotana
+setup_field_name	anarana
+setup_field_price	vidiny
+setup_field_photo	sary
+setup_field_category	sokajy
+setup_field_station	toeram-pahandroana
+setup_field_tax	hetra
+setup_field_aliases	anarana hafa
+setup_field_available	misy
+setup_field_role	andraikitra
+setup_field_rights	zo
+setup_field_phone	telefaonina
+setup_field_note	fanamarihana
+setup_field_active	mandeha na maty
+setup_field_recipe	fomba fahandro
+setup_field_stock	fanaraha-maso tahiry
+setup_field_order	filaharana
+setup_field_area	faritra
+setup_field_rate	taha
+setup_field_details	antsipiriany
+setup_set_bill	endrika faktiora
+setup_set_kot	tikety lakozia
+setup_set_tax	hetra
+setup_set_pay	fandoavam-bola
+setup_set_shop	anarana sy logo fivarotana
+setup_set_screens	efijery sy tsipika sisiny
+setup_set_other	fikirana hafa
+pin_hint_old_or_new	Tafaverina avy amin'ny rahona ny PIN tomponao: ampidiro izy, na misafidiana vaovao
+msg_setup_photo_damaged	Simba ny sary iray ao amin'ny rakitra fanamboarana. Angataho indray ny rakitra.
+msg_setup_copy_no_tills	Tsy afaka manana kauntera fanampiny ny dika fanamboarana.
+msg_setup_copy_no_cloud	Mijanona amin'ity fitaovana ity ny dika fanamboarana ary tsy mandeha any amin'ny rahona mihitsy.
+msg_setup_open_orders	Vitao aloha ireo baiko misokatra: tsy afaka miova ny tahan-ketra raha mbola misy baiko misokatra.
+msg_xtill_load_setup_file	Sokafy rakitra fanamboarana
+msg_setup_not_copy	Ny dika fanamboarana ihany no afaka mitahiry ho rakitra ny fiovany.
+msg_xtill_save_setup_file	Tehirizo rakitra fanamboarana
+msg_setup_needs_yes	Misy fiovana mila ny eken'ianao manokana aloha.
+msg_setup_wrong_shop	Natao ho an'ny fivarotana hafa ireo fiovana ireo.
+msg_setup_is_copy	Dika fivarotana hahazoana fanampiana amin'ny fanamboarana ity rakitra ity. Sokafy ho dika fanamboarana amin'ny fitaovan'ny mpanampy izy.
+msg_setup_undone_already	Efa nofoanana ity fanafarana ity.
+msg_setup_copy_no_bills	Dika fanamboarana ity: tsy afaka manao faktiora. Tehirizo ho rakitra ny fiovanao ary alefaso any amin'ny fivarotana.
+msg_setup_not_setup	Tsy rakitra fanamboarana Khaynjo ity.
+msg_setup_unknown_kind	Misy zavatra tsy fantatr'ity Khaynjo ity ao amin'ity rakitra fanamboarana ity. Havaozy aloha ny fampiharana.
+msg_setup_damaged	Simba na tsy feno ity rakitra fanamboarana ity. Angataho indray izy.
+msg_setup_newer	Khaynjo vaovao kokoa no nanao ity rakitra fanamboarana ity. Havaozy aloha ny fampiharana.
+msg_setup_not_fresh	Efa manana faktiora ity fivarotana ity, ka tsy azo sokafana ho fivarotana vaovao.
+msg_xtill_undo_setup_import	Foano ny fanafarana fanamboarana
+msg_setup_nothing_to_apply	Tsy misy ampiharina

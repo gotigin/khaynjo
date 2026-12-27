@@ -191,6 +191,18 @@ settings_sec_bill	বিল ও KOT বিন্যাস
 settings_sec_selling	স্কিম ও বিক্রি
 bill_kot_tab_bill	বিল
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	WhatsApp-এ A4 পাতায় PDF হিসেবে পাঠানো হয়; লম্বা বিল আরও পাতায় চলে যায়। এখানে না বদলানো পর্যন্ত এটি বিলের মতোই থাকে।
+wa_format_reset_done	WhatsApp বিল আবার বিলের মতোই হলো
+bill_kot_tab_sms	SMS
+sms_bill_default	{shop}-এ আসার জন্য ধন্যবাদ। বিল {bill_no}, মোট {total}, {date}।
+sms_format_note	দোকানের SMS ফোন থেকে গ্রাহকের নম্বরে টেক্সট মেসেজ হিসেবে পাঠানো হয়। নিজের লেখা লিখুন বা এটিই রাখুন; যোগ করতে একটি ঘর ট্যাপ করুন।
+sms_format_ph	আপনার বিল SMS লেখা
+sms_count_line	প্রতিটি বিলে {n}টি SMS লাগে: {used}টি অক্ষর, একটি SMS-এ {per}টি ধরে।
+sms_no_gateway	এখনো কোনো SMS ফোন জোড়া হয়নি। সেটিংস → SMS-এ জোড়া দিন; তারপর কাউন্টার SMS বেছে নিতে পারবে।
+sms_format_reset_done	বিল SMS আবার তৈরি লেখা ব্যবহার করছে
+sms_send_bill	SMS পাঠান
+sms_bill_waits	বিল SMS অপেক্ষায়: SMS ফোন সাড়া দিচ্ছে না
 settings_sec_alerts	সতর্কবার্তা
 alerts_help	অবস্থার বার্তা আপনার জন্য স্ক্রিনে কতক্ষণ থাকবে (এই লগইনে)।
 snack_secs_ph	সেকেন্ড (3–60, ডিফল্ট 10)
@@ -336,6 +348,7 @@ device_use_q	এই ডিভাইসটি কীভাবে ব্যবহ�
 choose_server	সার্ভার বাছুন
 choose_server_hint	এই ডিভাইসে ইতিমধ্যে সার্ভার আছে। একটি খুলুন, অথবা অন্য ব্যবসার জন্য নতুন সার্ভার তৈরি করুন।
 create_new_server	নতুন সার্ভার তৈরি করুন
+shop_open_elsewhere	এই দোকানটি এই কম্পিউটারে অন্য একটি Khaynjo উইন্ডোতে আগে থেকেই খোলা আছে। সেই উইন্ডোটি ব্যবহার করুন, অথবা সেটি বন্ধ করে আবার চেষ্টা করুন।
 open_server	খুলুন
 new_server_name_ph	নতুন সার্ভারের নাম (ঐচ্ছিক)
 server_remove_pin_ph	সার্ভার সরাতে Owner PIN
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	নতুন পার্টির ধরন (সর�
 next_order	পরের অর্ডার (ডেস্ক মুছুন)
 nav_drafts	খসড়া
 park_draft	খসড়ায় রাখুন
-drafts_help	কাউন্টারের যে অসম্পূর্ণ অর্ডারগুলো আপনি মাঝপথে সরিয়ে রেখেছেন — «পেমেন্ট নিন» না হওয়া পর্যন্ত এগুলো খাতায় ওঠে না। কার্ড চাপলে সেটি «অর্ডার»-এ আবার খুলবে; «খসড়া ফেলে দিন» দিলে খসড়া মুছে যায়। «দিন শেষ» এগুলো মোছে না।
+drafts_help	কাউন্টারের যে খোলা অসম্পূর্ণ অর্ডারগুলো আপনি মাঝপথে সরিয়ে রেখেছেন — «পেমেন্ট নিন» না হওয়া পর্যন্ত এগুলো খাতায় ওঠে না। «অর্ডার»-এ («কাউন্টার», «পার্সেল» বা «ডেলিভারি») «খসড়ায় রাখুন» খোলা কার্টটি এখানে রাখে, «বিল ভাগ করুন»-ও তাই করে। কার্ড চাপলে সেটি «অর্ডার»-এ আবার খুলবে; «খসড়া ফেলে দিন» দিলে খসড়া মুছে যায়। «দিন শেষ» এগুলো মোছে না।
 drafts_park_nothing	রাখার মতো কিছু নেই — কার্টে আইটেম যোগ করুন
 drafts_park_counter_only	«খসড়ায় রাখুন» শুধু কাউন্টারের অর্ডারের জন্য — টেবিলের অর্ডার ছেড়ে দিন অথবা «ফ্লোর» ব্যবহার করুন
 drafts_parked	«খসড়া»-এ রাখা হয়েছে — কাউন্টার খালি
@@ -520,7 +533,7 @@ drafts_discard	খসড়া ফেলে দিন
 drafts_discarded	খসড়া ফেলে দেওয়া হয়েছে
 drafts_gone	ওই খসড়া আর তালিকায় নেই
 drafts_closed	ওই খসড়ার পেমেন্ট হয়ে গেছে অথবা সেটি ফেলে দেওয়া হয়েছে
-drafts_empty	এখনও কোনো খসড়া নেই। «কাউন্টার»-এ পদ যোগ করে «খসড়ায় রাখুন» চাপুন।
+drafts_empty	এখনও কোনো খসড়া নেই।
 drafts_card_kind	খসড়া
 drafts_card_no_lines	কোনো আইটেম নেই
 drafts_card_lines	আইটেম
@@ -599,11 +612,13 @@ floor_zoom_auto	স্বয়ংক্রিয়
 backup_auto	প্রতিদিন স্বয়ংক্রিয় ব্যাকআপ · শেষ {when} · শেষ 14 দিন {dir}-এ রাখা হয়।
 backup_auto_none	প্রতিদিন স্বয়ংক্রিয় ব্যাকআপ — প্রথমটি একটু পরেই হবে।
 backup_copy_to	কপি {dir}-এও যায়।
+backup_store_note	এটি Microsoft Store অ্যাপ: এটি আনইনস্টল করলে এই দোকান ও এর ব্যাকআপগুলো এই কম্পিউটার থেকে মুছে যাবে। অন্য কোথাও একটি কপি রাখতে "ব্যাকআপ একটি ফোল্ডারেও কপি করুন…" ব্যবহার করুন।
 backup_copy_btn	ব্যাকআপ একটি ফোল্ডারেও কপি করুন…
 autostart_off	এই কম্পিউটারের সাথে চালু করুন
 autostart_on	এই কম্পিউটারের সাথে চালু হয় ✓ — বন্ধ করতে চাপুন
 autostart_done_on	এখন থেকে কম্পিউটার চালু হলেই অ্যাপ খুলবে — বিদ্যুৎ গেলেও দোকানের সার্ভার আবার চালু হবে।
 autostart_done_off	এখন থেকে কম্পিউটার চালু হলে অ্যাপ খুলবে না।
+autostart_off_in_windows	Windows এটি বন্ধ করে রেখেছে। স্টার্টআপ অ্যাপে Khaynjo চালু করুন।
 device_forgotten	দোকান এই ডিভাইসটি সরিয়ে দিয়েছে — দোকানের বর্তমান কোড দিয়ে আবার যুক্ত করুন। অপেক্ষমাণ অর্ডার রাখা আছে।
 lan_offline	অফলাইন
 forget_device	ভুলে যান
@@ -791,12 +806,19 @@ cloud_sending_code	কোড পাঠানো হচ্ছে...
 cloud_code_sent	{phone} নম্বরে কোড পাঠানো হয়েছে। নিচে লিখুন।
 cloud_continue_with	{provider} দিয়ে চালিয়ে যান
 cloud_finish_in_browser	আপনার ব্রাউজারে {provider} দিয়ে সাইন ইন শেষ করুন...
+cloud_browser_wait_left	{time} পরে অপেক্ষা বন্ধ হবে।
+cloud_open_page_again	পৃষ্ঠাটি আবার খুলুন
 cloud_shop	ক্লাউড শপ
+cloud_shop_on_web	khaynjo.com-এ Khaynjo Cloud কিনুন বা নবীকরণ করুন
 cloud_sign_out	সাইন আউট
 cloud_signed_out	সাইন আউট হয়েছে। এই দোকান এই ডিভাইস থেকে আর সিঙ্ক হবে না; ক্লাউডে এর কপি রাখা আছে।
 cloud_sign_out_shop_device	দোকানের ডিভাইসে দোকান সাইন আউট করুন
 cloud_sign_out_owner_only	শুধু মালিক এই দোকানকে খায়ঞ্জো ক্লাউড থেকে সাইন আউট করতে পারেন
 cloud_sign_out_nothing	এই দোকান খায়ঞ্জো ক্লাউডে সাইন ইন করা নেই
+cloud_delete_or_restore	খাতা মুছুন বা ফিরিয়ে আনুন
+cloud_delete_or_restore_help	khaynjo.com/account/delete খোলে, যেখানে আপনার Khaynjo খাতা ও তার ক্লাউড ডেটা মুছতে পারবেন, বা মুছে ফেলা খাতা ফিরে পেতে পারবেন। এই ডিভাইসের দোকান থেকে যাবে।
+cloud_delete_opening	আপনার ব্রাউজারে খাতার পাতা খোলা হচ্ছে…
+cloud_restore_deleted_first	এই দোকানটি আপনার ইমেইলের এমন একটি Khaynjo খাতায় ছিল যা আপনি মুছে ফেলেছেন, এবং এর ক্লাউড ডেটা রাখা আছে। এখানে কিছুই বদলানো হয়নি। {user} দিয়ে এটি ব্যবহার করতে {button} চাপুন, সেখানে {user} দিয়ে সাইন ইন করে «আমার দোকান ফিরিয়ে আনুন» বেছে নিন। তারপর এখানে আবার সাইন ইন করুন।
 unmark	চিহ্ন সরান
 update_my_password	আমার পাসওয়ার্ড বদলান
 update_my_pin	আমার PIN বদলান
@@ -1066,6 +1088,12 @@ servers_found_pick	যে দোকানে যুক্ত হতে চান
 server_host_selected	{host} ব্যবহার হচ্ছে — পেয়ারিং কোড দিন, তারপর এখনই পেয়ার করুন।
 print_bill	বিল প্রিন্ট
 table_actions	টেবিল কাজ
+order_actions	অর্ডার কাজ
+fire_nothing_held	কিছুই আটকানো নেই — আগে কোনো পদে «আটকান» চাপুন, তারপর «কোর্স পাঠান» সেটি পাঠাবে
+hold_already_sent	ওই পদ ইতিমধ্যে রান্নাঘরে আছে — বরং সেটি বাতিল করুন
+split_keep_one	এই বিলে অন্তত একটি পদ রাখুন
+split_counter_done	আলাদা বিল হয়েছে — সেটি «খসড়া»-য় আছে; পেমেন্ট নিতে সেখানে সেটি চাপুন
+split_evenly_counter_done	{n}টি বিলে ভাগ হয়েছে — বাকিগুলো «খসড়া»-য় আছে
 move_merge_table	টেবিল সরান / যুক্ত করুন
 move_help	এই টেবিলের অর্ডার খালি টেবিলে সরান, বা চলমান টেবিলের সাথে যুক্ত করুন।
 move_target_ph	টেবিলের নাম (যেমন D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	এই দোকানের কোনো ক্লা
 msg_cloud_restore_ended	এই দোকানের ক্লাউড প্ল্যান শেষ হয়েছে, তাই এর ডেটা আর ডাউনলোড করা যাবে না। ক্লাউড শপে নবীকরণ করে আবার চেষ্টা করুন।
 msg_cloud_restore_support_only	এই দোকানের প্ল্যান শুধু সহায়তার, তাই ক্লাউডে এর কোনো ডেটা নেই।
 msg_cloud_restore_failed	ডাউনলোড শেষ হওয়ার আগেই থেমে গেছে ({why})। এই ডিভাইসে কিছুই রাখা হয়নি এবং দোকানের ডেটা ক্লাউডে নিরাপদ আছে। আবার চেষ্টা করুন।
-msg_cloud_restore_done	দোকান খায়ঞ্জো ক্লাউড থেকে ফিরে এসেছে: {n}টি পরিবর্তন ডাউনলোড হয়েছে। খুলতে মালিকের পিন সেট করুন।
+msg_cloud_restore_done	দোকানটি Khaynjo ক্লাউড থেকে ফিরে এসেছে: {n}টি পরিবর্তন ডাউনলোড হয়েছে। খুলতে আপনার মালিক PIN দিন, অথবা নতুন একটি বেছে নিন।
 msg_cloud_restore_other_device	এই দোকান এখনও অন্য ডিভাইসে খোলা আছে। সেই ডিভাইস না থামা পর্যন্ত এটি শুধু তার পরিবর্তন পাবে।
 msg_cloud_restore_downloading	খায়ঞ্জো ক্লাউড থেকে দোকান ডাউনলোড হচ্ছে…
 msg_cloud_restore_has_books	এই দোকানের নিজস্ব খাতা এখানে আগে থেকেই আছে, তাই এতে অন্য দোকান ফিরিয়ে আনা যাবে না।
@@ -2515,3 +2543,99 @@ settings_grp_devices	ডিভাইস ও ডেটা
 settings_grp_cloud	বার্তা ও ক্লাউড
 settings_side_menu	সাইডবার: কোন স্ক্রিন দেখাবে এবং তাদের ক্রম
 settings_side_menu_title	সাইডবার
+act_setup_loaded	সেটআপ ফাইল লোড হয়েছে
+act_setup_undone	সেটআপ ইমপোর্ট ফিরিয়ে নেওয়া হয়েছে
+setup_files_title	দোকানের সেটআপ ফাইল
+setup_files_help	দোকানে সাইন ইন না করেই তার সেটআপ এক ডিভাইস থেকে অন্যটিতে নিন: মেনু, দাম, ছবি, টেবিল, কর্মী (তাদের PIN কখনও নয়) আর সেটিংস। বিল বা পেমেন্ট কখনও নয়।
+setup_save_btn	দোকানের সেটআপ ফাইলে সেভ করুন…
+setup_help_btn	সেটআপে সাহায্যের জন্য কপি পাঠান…
+setup_load_btn	সেটআপ ফাইল লোড করুন…
+setup_undo_btn	শেষ সেটআপ ইমপোর্ট ফিরিয়ে নিন
+setup_changes_btn	আমার পরিবর্তন ফাইলে সেভ করুন…
+setup_open_copy	সেটআপ কপি খুলুন…
+setup_copy_banner	এটি {shop}-এর সেটআপ কপি। এতে বিল হয় না এবং এটি কখনও ক্লাউডে যায় না। পরিবর্তন করুন, তারপর সেগুলো ফাইলে সেভ করে দোকানে পাঠান।
+setup_review_title	ফাইলটি কী বদলায় দেখুন
+setup_review_from	{who}-এর কাছ থেকে, {when}-এ তৈরি। ✓ দেওয়া: {m}টির মধ্যে {n}টি পরিবর্তন।
+setup_review_before	এই ফাইলটি এখানে আগেও লোড হয়েছিল।
+setup_review_open_orders	কিছু অর্ডার খোলা আছে: সেগুলো বন্ধ হওয়ার পরেই ট্যাক্সের হার বদলাবে।
+setup_review_tap	✓ দেওয়া লাইনগুলো প্রয়োগ হবে: ✓ দিতে বা সরাতে লাইনে ট্যাপ করুন। ? দেওয়া লাইন জানতে চায় কোনটি বোঝানো হয়েছে: বেছে নিতে তাতে ট্যাপ করুন।
+setup_yes_off	⚠ চিহ্নিত পরিবর্তনে (টাকা, ট্যাক্স, অধিকার) সম্মতি দিতে এখানে ট্যাপ করুন
+setup_yes_on	✓ আপনি ⚠ চিহ্নিত পরিবর্তনে (টাকা, ট্যাক্স, অধিকার) সম্মত
+setup_apply	✓ দেওয়া পরিবর্তন প্রয়োগ করুন ({n})
+setup_line_add	যোগ করুন
+setup_line_remove	সরান
+setup_line_new	নতুন হিসেবে যোগ করুন
+setup_line_same	“{name}”-এর মতোই
+setup_line_conflict	এখানেও বদলেছে: আপনি ✓ না দিলে আপনারটাই থাকবে
+setup_val_changed	বদলেছে
+setup_val_photo	নতুন ছবি
+setup_val_empty	খালি
+setup_val_on	চালু
+setup_val_off	বন্ধ
+setup_applied	সেটআপ লোড হয়েছে ({n}টি পরিবর্তন)। ফিরিয়ে নিতে: সেটিংস → ব্যাকআপ → শেষ সেটআপ ইমপোর্ট ফিরিয়ে নিন।
+setup_saved	সেটআপ ফাইল সেভ হয়েছে।
+setup_save_failed	সেটআপ ফাইল সেভ করা গেল না।
+setup_nothing	এই ফাইলে এই দোকানের কিছুই বদলায় না।
+setup_undone	সেটআপ ইমপোর্ট ফিরিয়ে নেওয়া হয়েছে: {n}টি আগের মতো করা হয়েছে, {k}টি রাখা হয়েছে কারণ সেগুলো পরে বদলেছে।
+setup_first_summary	{who}-এর তৈরি “{shop}”-এর সেটআপ লোড করবেন? এটি এই নতুন দোকানে {n}টি পরিবর্তন করবে: {what}। কর্মীরা পরে আপনার কাছ থেকে PIN পাবে।
+setup_load_it	লোড করুন
+setup_copy_opened	{shop}-এর সেটআপ কপি খোলা হয়েছে। এর জন্য একটি PIN বেছে নিন, পরিবর্তন করুন, তারপর সেটিংস → ব্যাকআপ-এ সেগুলো ফাইলে সেভ করুন।
+setup_copy_name	{shop} (সেটআপ কপি)
+setup_kind_unit	একক
+setup_kind_conversion	একক রূপান্তর
+setup_kind_tax_rate	ট্যাক্সের হার
+setup_kind_station	কিচেন স্টেশন
+setup_kind_category	বিভাগ
+setup_kind_area	এলাকা
+setup_kind_table	টেবিল
+setup_kind_offer	অফার
+setup_kind_dish	পদ
+setup_kind_staff	কর্মী
+setup_kind_customer	গ্রাহক
+setup_kind_setting	দোকানের সেটিং
+setup_field_name	নাম
+setup_field_price	দাম
+setup_field_photo	ছবি
+setup_field_category	বিভাগ
+setup_field_station	কিচেন স্টেশন
+setup_field_tax	ট্যাক্স
+setup_field_aliases	অন্য নাম
+setup_field_available	পাওয়া যায়
+setup_field_role	ভূমিকা
+setup_field_rights	অধিকার
+setup_field_phone	ফোন
+setup_field_note	নোট
+setup_field_active	চালু বা বন্ধ
+setup_field_recipe	রেসিপি
+setup_field_stock	স্টক গণনা
+setup_field_order	ক্রম
+setup_field_area	এলাকা
+setup_field_rate	হার
+setup_field_details	বিবরণ
+setup_set_bill	বিলের ফরম্যাট
+setup_set_kot	কিচেন টিকিট
+setup_set_tax	ট্যাক্স
+setup_set_pay	পেমেন্ট
+setup_set_shop	দোকানের নাম ও লোগো
+setup_set_screens	স্ক্রিন ও সাইডবার
+setup_set_other	অন্যান্য সেটিংস
+pin_hint_old_or_new	আপনার মালিক PIN ক্লাউড থেকে ফিরে এসেছে: সেটি দিন, অথবা নতুন একটি বেছে নিন
+msg_setup_photo_damaged	সেটআপ ফাইলের একটি ছবি নষ্ট। ফাইলটি আবার চেয়ে নিন।
+msg_setup_copy_no_tills	সেটআপ কপিতে অতিরিক্ত টিল থাকতে পারে না।
+msg_setup_copy_no_cloud	সেটআপ কপি এই ডিভাইসেই থাকে এবং কখনও ক্লাউডে যায় না।
+msg_setup_open_orders	আগে খোলা অর্ডারগুলো শেষ করুন: অর্ডার খোলা থাকলে ট্যাক্সের হার বদলানো যায় না।
+msg_xtill_load_setup_file	সেটআপ ফাইল লোড করা
+msg_setup_not_copy	শুধু সেটআপ কপিই তার পরিবর্তন ফাইলে সেভ করতে পারে।
+msg_xtill_save_setup_file	সেটআপ ফাইল সেভ করা
+msg_setup_needs_yes	কিছু পরিবর্তনের জন্য আগে আপনার আলাদা সম্মতি দরকার।
+msg_setup_wrong_shop	এই পরিবর্তনগুলো অন্য দোকানের জন্য করা হয়েছিল।
+msg_setup_is_copy	এই ফাইলটি সেটআপে সাহায্যের জন্য দোকানের কপি। এটি সাহায্যকারীর ডিভাইসে সেটআপ কপি হিসেবে খুলুন।
+msg_setup_undone_already	এই ইমপোর্ট আগেই ফিরিয়ে নেওয়া হয়েছে।
+msg_setup_copy_no_bills	এটি সেটআপ কপি: এতে বিল হয় না। আপনার পরিবর্তন ফাইলে সেভ করে দোকানে পাঠান।
+msg_setup_not_setup	এটি Khaynjo সেটআপ ফাইল নয়।
+msg_setup_unknown_kind	এই সেটআপ ফাইলে এমন কিছু আছে যা এই Khaynjo জানে না। আগে অ্যাপ আপডেট করুন।
+msg_setup_damaged	এই সেটআপ ফাইলটি নষ্ট বা অসম্পূর্ণ। আবার চেয়ে নিন।
+msg_setup_newer	এই সেটআপ ফাইলটি নতুন Khaynjo দিয়ে তৈরি। আগে অ্যাপ আপডেট করুন।
+msg_setup_not_fresh	এই দোকানে আগে থেকেই বিল আছে, তাই এটি নতুন দোকান হিসেবে লোড হতে পারে না।
+msg_xtill_undo_setup_import	সেটআপ ইমপোর্ট ফিরিয়ে নেওয়া
+msg_setup_nothing_to_apply	প্রয়োগ করার মতো কিছু নেই

@@ -40,6 +40,9 @@ pub enum Follow {
     BillText,
     /// The order moved: open this table once the Server agrees.
     OpenTable(String),
+    /// An order with no table changed on the Server (cancel, NC, to a
+    /// table): change the till's own cart the same way once it agrees.
+    Counter(crate::domain::CounterEdit),
     /// Saved in the background (Bill & KOT format autosave): say nothing
     /// when the Server agrees — only a refusal or "out of reach" is said.
     Quiet,

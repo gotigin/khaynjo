@@ -234,6 +234,13 @@ pub fn bilateral_catch_up(
         return Ok(report);
     }
 
+    // A setup copy is the agent's scratch: it never reaches any cloud.
+    if store.is_setup_copy() {
+        report.freshness = Some(store.sync_freshness()?);
+        report.blocked_reason = Some(crate::store::setup::MSG_COPY_NO_CLOUD.into());
+        return Ok(report);
+    }
+
     let books_id = store.books_id()?;
     let device_id = store.device_id()?;
     let local = store.local_books_fingerprint()?;

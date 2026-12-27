@@ -191,6 +191,18 @@ settings_sec_bill	बिल आनी KOT रूप
 settings_sec_selling	येवजणी आनी विक्री
 bill_kot_tab_bill	बिल
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	WhatsApp चेर A4 पानांचेर PDF म्हूण धाडटात; लांब बिल आनीक पानांचेर वता. तुमी हांगा बदल करीसर तें बिला सारकेंच उरता.
+wa_format_reset_done	WhatsApp बिल परत बिला सारकेंच जालें
+bill_kot_tab_sms	SMS
+sms_bill_default	{shop} हांगा आयिल्ले खातीर देव बरें करूं। बिल {bill_no}, एकूण {total}, {date}।
+sms_format_note	दुकानाच्या SMS फोनांतल्यान गिरायकाच्या नंबराचेर मजकूर संदेश म्हूण धाडटात। तुमचो स्वताचो मजकूर बरयात वा होच दवरात; जोडपाक एक फील्ड दाबात।
+sms_format_ph	तुमचो बिल SMS मजकूर
+sms_count_line	दर एका बिलाक {n} SMS लागतात: {used} अक्षरां, एका SMS त {per} मावतात।
+sms_no_gateway	अजून खंयचोच SMS फोन जोडूंक ना। सेटिंग्ज → SMS हांगा जोडात; मागीर काउंटर SMS वेंचूंक शकता।
+sms_format_reset_done	बिल SMS परत तयार मजकूर वापरता
+sms_send_bill	SMS धाडात
+sms_bill_waits	बिल SMS रावला: SMS फोन जाप दिना
 settings_sec_alerts	सावधान
 alerts_help	स्थितीचे संदेश तुमच्या पडद्याचेर कितलो वेळ उरतात (ही लॉगिन).
 snack_secs_ph	सेकंद (3–60, सामान्य 10)
@@ -336,6 +348,7 @@ device_use_q	हें साधन कशें वापरतले?
 choose_server	सर्वर निवडात
 choose_server_hint	सद्याचो सर्वर उगडात, वा दुसऱ्या वेवसायाक एक तयार करात.
 create_new_server	नवो सर्वर तयार करचो
+shop_open_elsewhere	हें दुकान ह्या कॉम्प्युटराचेर Khaynjo च्या दुसऱ्या विंडोंत आदींच उगतें आसा. ती विंडो वापरात, वा ती बंद करून परत यत्न करात.
 open_server	उकतें
 new_server_name_ph	नवें सर्वर नांव (पर्यायी) .
 server_remove_pin_ph	सर्वर काडून उडोवपाक मालक पिन
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	नवी पार्टी प्रकार (प�
 next_order	फुडलो ऑर्डर (क्लियर डेस्क)
 nav_drafts	ड्राफ्ट
 park_draft	ड्राफ्टांत दवरात
-drafts_help	गल्ल्यावयले तुमी मदींच कुशीक दवरिल्ले अर्दकुटे ऑर्डर — «फारीकणी घेवची» जायसर ते बहींत वचनात. कार्ड दामात, तें «क्रम» चेर परत उकतें जातलें; «ड्राफ्ट काडात» ड्राफ्ट काडटा. «दीस बंद» हे निवळ करिना.
+drafts_help	गल्ल्यावयले तुमी मदींच कुशीक दवरिल्ले अर्दकुटे ऑर्डर — «फारीकणी घेवची» जायसर ते बहींत वचनात. «ऑर्डर» चेर («गल्लो», «टेकअवे» वा «डिलिवरी») «ड्राफ्टांत दवरात» उकतो ऑर्डर हांगा दवरता, आनी «बिलाची वांटणी करची» लेगीत अशेंच करता. कार्ड दामात, तें «ऑर्डर» चेर परत उकतें जातलें; «ड्राफ्ट काडात» ड्राफ्ट काडटा. «दीस बंद» हे निवळ करिना.
 drafts_park_nothing	दवरपाक कांयच ना — कार्टांत वस्तू जोडात
 drafts_park_counter_only	«ड्राफ्टांत दवरात» फकत गल्ल्यावयल्या ऑर्डरा खातीर आसा — मेजाचो ऑर्डर सोडात वा «हॉल» वापरात
 drafts_parked	«ड्राफ्ट» हातूंत दवरलें — गल्लो रितो आसा
@@ -520,7 +533,7 @@ drafts_discard	ड्राफ्ट काडात
 drafts_discarded	ड्राफ्ट काडलो
 drafts_gone	तो ड्राफ्ट आतां वळेरेंत ना
 drafts_closed	त्या ड्राफ्टाचे पयशे पयलींच फारीक जाल्यात वा तो काडला
-drafts_empty	अजून ड्राफ्ट नात. «गल्लो» चेर पदार्थ जोडात आनी «ड्राफ्टांत दवरात» दामात.
+drafts_empty	अजून ड्राफ्ट नात.
 drafts_card_kind	ड्राफ्ट
 drafts_card_no_lines	वस्तू नात
 drafts_card_lines	वस्तू
@@ -599,11 +612,13 @@ floor_zoom_auto	ऑटो
 backup_auto	दर दिसा आपोआप बॅकअप घेतात · निमाणें {when} · निमाणे 14 दीस {dir} मदीं दवरतात.
 backup_auto_none	दर दिसा आपोआप बॅकअप घेता — पयलो खिणाक चलता.
 backup_copy_to	प्रतीय {dir} कडेन वतात.
+backup_store_note	हें Microsoft Store ॲप: तें अनइन्स्टॉल केल्यार हें दुकान आनी ताचे बॅकअप ह्या कॉम्प्युटराचेर सावन काडून उडयतले. दुसरेकडेन एक प्रत दवरपाक "तशेंच बॅकअप फोल्डरांत कॉपी करात..." वापरात.
 backup_copy_btn	तशेंच बॅकअप फोल्डरांत कॉपी करात...
 autostart_off	ह्या संगणका पासून सुरवात करात
 autostart_on	ह्या संगणका पासून सुरू जाता ✓ — थांबवपाक टॅप करात
 autostart_done_on	हो संगणक आतां सुरू जातकच अॅप उगडटा — वीज कापल्या उपरांत दुकानाचो सर्वर परतून आयला.
 autostart_done_off	हो संगणक आतां ऍप्लिकेशन सुरू जातकच उगडना.
+autostart_off_in_windows	Windows हांणी हें बंद केलां. स्टार्टअप ॲपांनी Khaynjo चालू करात.
 device_forgotten	दुकान हें साधन विसरलें — दुकानाच्या सद्याच्या कोडाक परतून जोडचें. ताचेर वाट पळोवपी ऑर्डर पाळटात.
 lan_offline	दुकान सर्वर पावपाक शकना
 forget_device	विसरप
@@ -791,12 +806,19 @@ cloud_sending_code	कोड धाडटा...
 cloud_code_sent	कोड {phone} चेर धाडला. सकयल घालात.
 cloud_continue_with	{provider} वांगडा फुडें वचात
 cloud_finish_in_browser	तुमच्या ब्राउझरांत {provider} वांगडा सायन इन पुराय करात...
+cloud_browser_wait_left	{time} उपरांत वाट पळोवप थांबता.
+cloud_open_page_again	पान परत उगडात
 cloud_shop	क्लावड दुकान
+cloud_shop_on_web	khaynjo.com चेर Khaynjo Cloud विकतें घेयात वा नवीकरण करात
 cloud_sign_out	साइन आउट
 cloud_signed_out	सायन आउट केलां. आतां हें दुकान ह्या साधनांतल्यान सिंक जायना; क्लावडांतली ताची प्रत तशीच उरता.
 cloud_sign_out_shop_device	दुकानाच्या डिव्हाइसाचेर दुकान सायन आउट करात
 cloud_sign_out_owner_only	फकत मालकाकच हें दुकान खायनजो क्लावडांतल्यान सायन आउट करपाक मेळटा
 cloud_sign_out_nothing	हें दुकान खायनजो क्लावडांत सायन इन केल्लें ना
+cloud_delete_or_restore	खातें काडून उडयात वा परत हाडात
+cloud_delete_or_restore_help	khaynjo.com/account/delete उगडटा, थंय तुमी तुमचें Khaynjo खातें आनी ताचो क्लावड डेटा काडून उडोवंक शकतात, वा काडून उडयिल्लें खातें परत मेळोवंक शकतात. ह्या डिव्हायसाचेर आशिल्लें दुकान उरता.
+cloud_delete_opening	तुमच्या ब्राउझरांत खात्याचें पान उगडटा…
+cloud_restore_deleted_first	हें दुकान तुमच्या ईमेलाच्या एका Khaynjo खात्यार आशिल्लें, तें खातें तुमी काडून उडयलां, आनी ताचो क्लावड डेटा दवरला. हांगा कांयच बदल्लें ना. {user} वांगडा तें वापरपाक, {button} दामात, थंय {user} न सायन इन करात आनी म्हजें दुकान परत हाडात वेंचात. मागीर हांगा परत सायन इन करात.
 unmark	अनमार्क करप
 update_my_password	म्हजो पासवर्ड अद्ययावत करचो
 update_my_pin	म्हजें सायन-इन अपडेट करचें
@@ -1066,6 +1088,12 @@ servers_found_pick	तुमकां जोडपाक जाय आशिल�
 server_host_selected	{host} वापरून — जोडणी कोड दाखयात, मागीर आतां जोडणी करात.
 print_bill	बिल छापचें
 table_actions	टेबलांतलीं कृती
+order_actions	ऑर्डरांतलीं कृती
+fire_nothing_held	कांयच धरून दवरूंक ना — पयलीं पदार्थाचेर «धर» दामात, मागीर «फायर कोर्स» तो धाडटलो
+hold_already_sent	तो पदार्थ आदींच रांदपाकुडींत पावला — ताचे बदला तो रद्द करात
+split_keep_one	ह्या बिलाचेर उण्यांत उणो एक पदार्थ दवरात
+split_counter_done	वेगळें बिल तयार जालें — तें «ड्राफ्ट» हांगा आसा; फारीकणी घेवपाक थंय तें दामात
+split_evenly_counter_done	{n} बिलांनी वांटलें — उरिल्लीं «ड्राफ्ट» हांगा आसात
 move_merge_table	टेबल हालयप / विलीन करप
 move_help	ह्या टेबलाची ऑर्डर मेकळ्या टेबलाचेर व्हरात, वा चलपी टेबलांत एकठांय करात.
 move_target_ph	टेबलाचें नांव (देखीक- D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	ह्या दुकानाक क्लावड 
 msg_cloud_restore_ended	ह्या दुकानाचो क्लावड प्लॅन सोंपला, देखून ताचो डेटा आतां डाउनलोड करूंक जायना. क्लावड दुकानांत तो नवो करात, मागीर परत यत्न करात.
 msg_cloud_restore_support_only	ह्या दुकानाचो प्लॅन फकत आदाराचो, देखून क्लावडांत ताचो खंयचोच डेटा ना.
 msg_cloud_restore_failed	डाउनलोड पुराय जावचे आदीं थांबलें ({why}). ह्या डिव्हायसाचेर कांयच दवरूंक ना आनी दुकानाचो डेटा क्लावडांत सुरक्षीत आसा. परत यत्न करात.
-msg_cloud_restore_done	दुकान खायनजो क्लावडांतल्यान परत आयलें: {n} बदल डाउनलोड जाले. तें उगडपाक मालक पिन सेट करात.
+msg_cloud_restore_done	दुकान खायनजो क्लावडांतल्यान परत आयलें: {n} बदल डाउनलोड जाले. तें उगडपाक तुमचो मालक पिन घालात, वा नवो वेंचात.
 msg_cloud_restore_other_device	हें दुकान अजून दुसऱ्या डिव्हायसाचेर उगडें आसा. तें डिव्हायस थांबमेरेन हें डिव्हायस फकत ताचे बदल घेतलें.
 msg_cloud_restore_downloading	खायनजो क्लावडांतल्यान दुकान डाउनलोड जाता…
 msg_cloud_restore_has_books	ह्या दुकानाचो स्वताचो हिशोब हांगा पयलींच आसा, देखून तातूंत दुसरें दुकान परत हाडूं येना.
@@ -2515,3 +2543,99 @@ settings_grp_devices	उपकरणां आनी डेटा
 settings_grp_cloud	संदेश आनी क्लाउड
 settings_side_menu	सायडबार: खंयचीं स्क्रिनां दिसतलीं, आनी तांचो क्रम
 settings_side_menu_title	सायडबार
+act_setup_loaded	सेटअप फायल लोड जाली
+act_setup_undone	सेटअप आयात पूर्ववत केलो
+setup_files_title	दुकान सेटअप फायल
+setup_files_help	दुकानांत सायन इन करिनासतना दुकानाचो सेटअप उपकरणां मदीं व्हरात: मेनू, दर, फोटो, टेबलां, कर्मचारीवर्ग (तांचे पिन केन्नाच न्हय) आनी सेटिंग्ज. बिलां वा पैशे केन्नाच न्हय.
+setup_save_btn	दुकान सेटअप फायल म्हणून सांबाळात…
+setup_help_btn	सेटअप मदती खातीर प्रत धाडात…
+setup_load_btn	सेटअप फायल लोड करात…
+setup_undo_btn	निमाणो सेटअप आयात पूर्ववत करात
+setup_changes_btn	म्हजे बदल फायल म्हणून सांबाळात…
+setup_open_copy	सेटअप प्रत उगडात…
+setup_copy_banner	ही {shop} ची सेटअप प्रत. हातूंत बिलां जायनात आनी ती केन्नाच क्लावडाक वचना. बदल करात, मागीर ते फायल म्हणून सांबाळात आनी दुकानाक धाडात.
+setup_review_title	फायल कितें बदलता तें पळयात
+setup_review_from	{who} कडल्यान, {when} केल्ली. ✓ खूण: {m} पैकी {n} बदल.
+setup_review_before	ही फायल हांगा आदीं लोड केल्ली.
+setup_review_open_orders	कांय ऑर्डरी उग्त्यो आसात: त्यो बंद जातकच कर दर बदलतले.
+setup_review_tap	✓ आशिल्ल्यो ओळी लागू जातल्यो: ✓ जोडूंक वा काडूंक ओळीचेर टॅप करात. ? आशिल्ली ओळ कोणतें म्हळ्ळें तें विचारता: वेंचूंक तिचेर टॅप करात.
+setup_yes_off	⚠ खूण आशिल्ल्या बदलांक मान्यताय दिवंक हांगा टॅप करात (पैशे, कर, हक्क)
+setup_yes_on	✓ ⚠ खूण आशिल्ल्या बदलांक तुमची मान्यताय (पैशे, कर, हक्क)
+setup_apply	खूण केल्ले बदल लागू करात ({n})
+setup_line_add	जोडप
+setup_line_remove	काडप
+setup_line_new	नवें म्हणून जोडप
+setup_line_same	“{name}” सारकें
+setup_line_conflict	हांगाय बदललां: तुमी ✓ खूण करिनात जाल्यार तुमचें उरता
+setup_val_changed	बदललां
+setup_val_photo	नवो फोटो
+setup_val_empty	रितें
+setup_val_on	चालू
+setup_val_off	बंद
+setup_applied	सेटअप लोड जालो ({n} बदल). पूर्ववत करपाक: सेटिंग्ज → बॅकअप → निमाणो सेटअप आयात पूर्ववत करात.
+setup_saved	सेटअप फायल सांबाळ्ळी.
+setup_save_failed	सेटअप फायल सांबाळूंक जाली ना.
+setup_nothing	ह्या फायलींतल्यान ह्या दुकानांत कांयच बदलना.
+setup_undone	सेटअप आयात पूर्ववत केलो: {n} परत दवरले, {k} उपरांत बदल्ल्यान तशेच दवरले.
+setup_first_summary	{who} न तयार केल्लो “{shop}” चो सेटअप लोड करचो? तो ह्या नव्या दुकानांत {n} बदल करता: {what}. कर्मचाऱ्यांक तांचे पिन उपरांत तुमचे कडल्यान मेळटले.
+setup_load_it	लोड करात
+setup_copy_opened	{shop} ची सेटअप प्रत उगडली. ताचे खातीर एक पिन वेंचात, बदल करात, मागीर सेटिंग्ज → बॅकअप हातूंत ते फायल म्हणून सांबाळात.
+setup_copy_name	{shop} (सेटअप प्रत)
+setup_kind_unit	एकक
+setup_kind_conversion	एकक रुपांतर
+setup_kind_tax_rate	कर दर
+setup_kind_station	किचन स्टेशन
+setup_kind_category	वर्ग
+setup_kind_area	वाठार
+setup_kind_table	टेबल
+setup_kind_offer	ऑफर
+setup_kind_dish	डिश
+setup_kind_staff	कर्मचारी
+setup_kind_customer	गिरायक
+setup_kind_setting	दुकान सेटिंग
+setup_field_name	नांव
+setup_field_price	दर
+setup_field_photo	फोटो
+setup_field_category	वर्ग
+setup_field_station	किचन स्टेशन
+setup_field_tax	कर
+setup_field_aliases	हेर नांवां
+setup_field_available	मेळटा
+setup_field_role	भूमिका
+setup_field_rights	हक्क
+setup_field_phone	फोन
+setup_field_note	टिपणी
+setup_field_active	चालू वा बंद
+setup_field_recipe	पाककृती
+setup_field_stock	साठो मागोवो
+setup_field_order	क्रम
+setup_field_area	वाठार
+setup_field_rate	दर
+setup_field_details	तपशील
+setup_set_bill	बिल स्वरूप
+setup_set_kot	किचन चिठ्ठ्यो
+setup_set_tax	कर
+setup_set_pay	पेमेंट
+setup_set_shop	दुकानाचें नांव आनी लोगो
+setup_set_screens	पडदे आनी सायडबार
+setup_set_other	हेर सेटिंग्ज
+pin_hint_old_or_new	तुमचो मालक पिन क्लावडांतल्यान परत आयलो: तो घालात, वा नवो वेंचात
+msg_setup_photo_damaged	सेटअप फायलींतलो एक फोटो खराब जाला. फायल परत मागात.
+msg_setup_copy_no_tills	सेटअप प्रतीक अतिरिक्त टिल आसूंक शकनात.
+msg_setup_copy_no_cloud	सेटअप प्रत ह्याच उपकरणार उरता आनी केन्नाच क्लावडाक वचना.
+msg_setup_open_orders	पयलीं उग्त्यो ऑर्डरी सोंपयात: ऑर्डरी उग्त्यो आसतना कर दर बदलूंक शकनात.
+msg_xtill_load_setup_file	सेटअप फायल लोड करप
+msg_setup_not_copy	फकत सेटअप प्रतूच आपले बदल फायल म्हणून सांबाळूंक शकता.
+msg_xtill_save_setup_file	सेटअप फायल सांबाळप
+msg_setup_needs_yes	कांय बदलांक पयलीं तुमची वेगळी मान्यताय जाय.
+msg_setup_wrong_shop	हे बदल दुसऱ्या दुकाना खातीर केल्ले.
+msg_setup_is_copy	ही फायल सेटअप मदती खातीर दुकानाची प्रत. ती मदत करपी व्यक्तीच्या उपकरणार सेटअप प्रत म्हणून उगडात.
+msg_setup_undone_already	हो आयात आदींच पूर्ववत केला.
+msg_setup_copy_no_bills	ही सेटअप प्रत: हातूंत बिलां जायनात. तुमचे बदल फायल म्हणून सांबाळात आनी दुकानाक धाडात.
+msg_setup_not_setup	ही खायनजो सेटअप फायल न्हय.
+msg_setup_unknown_kind	ह्या सेटअप फायलींत अशें कितें आसा जें हें खायनजो वळखना. पयलीं ॲप अपडेट करात.
+msg_setup_damaged	ही सेटअप फायल खराब वा अपुरी आसा. ती परत मागात.
+msg_setup_newer	ही सेटअप फायल नव्या खायनजोन तयार केल्या. पयलीं ॲप अपडेट करात.
+msg_setup_not_fresh	ह्या दुकानांत आदींच बिलां आसात, देखून तें नवें दुकान म्हणून लोड जावंक शकना.
+msg_xtill_undo_setup_import	सेटअप आयात पूर्ववत करप
+msg_setup_nothing_to_apply	लागू करपाक कांयच ना

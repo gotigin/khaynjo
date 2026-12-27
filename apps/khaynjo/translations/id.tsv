@@ -191,6 +191,18 @@ settings_sec_bill	Format tagihan & KOT
 settings_sec_selling	Skema & penjualan
 bill_kot_tab_bill	Tagihan
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	Dikirim lewat WhatsApp sebagai PDF di halaman A4; tagihan panjang berlanjut ke halaman berikutnya. Sampai Anda mengubahnya di sini, tetap sama dengan tagihan.
+wa_format_reset_done	Tagihan WhatsApp kembali sama dengan tagihan
+bill_kot_tab_sms	SMS
+sms_bill_default	Terima kasih telah berkunjung ke {shop}. Tagihan {bill_no}, total {total}, {date}.
+sms_format_note	Dikirim sebagai pesan teks dari ponsel SMS toko ke nomor pelanggan. Tulis teks Anda sendiri atau pakai yang ini; ketuk kolom untuk menambahkannya.
+sms_format_ph	Teks SMS tagihan Anda
+sms_count_line	Setiap tagihan memakai {n} SMS: {used} karakter, satu SMS memuat {per}.
+sms_no_gateway	Belum ada ponsel SMS yang dipasangkan. Pasangkan di Setelan → SMS; lalu kasir bisa mencentang SMS.
+sms_format_reset_done	SMS tagihan kembali memakai teks siap pakai
+sms_send_bill	Kirim SMS
+sms_bill_waits	SMS tagihan menunggu: ponsel SMS tidak menjawab
 settings_sec_alerts	Peringatan
 alerts_help	Berapa lama pesan status tetap di layar untuk Anda (login ini).
 snack_secs_ph	Detik (3–60, bawaan 10)
@@ -336,6 +348,7 @@ device_use_q	Bagaimana perangkat ini akan digunakan?
 choose_server	Pilih server
 choose_server_hint	Perangkat ini sudah memiliki server. Buka satu, atau buat server baru untuk usaha lain.
 create_new_server	Buat server baru
+shop_open_elsewhere	Toko ini sudah terbuka di jendela Khaynjo lain di komputer ini. Gunakan jendela itu, atau tutup lalu coba lagi.
 open_server	Buka
 new_server_name_ph	Nama server baru (opsional)
 server_remove_pin_ph	PIN Pemilik untuk hapus
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Jenis pihak baru (pemasok)
 next_order	Pesanan berikutnya (kosongkan meja)
 nav_drafts	Draf
 park_draft	Tunda sebagai draf
-drafts_help	Pesanan konter yang Anda tunda di tengah jalan — belum masuk pembukuan sampai «Terima pembayaran». Ketuk kartu untuk melanjutkannya di «Pesanan»; «Buang draf» menghapus draf. «Tutup hari» tidak menghapusnya.
+drafts_help	Pesanan konter yang Anda tunda di tengah jalan — belum masuk pembukuan sampai «Terima pembayaran». Di «Pesanan» («Konter», «Bawa pulang» atau «Antar»), «Tunda sebagai draf» memindahkan keranjang yang terbuka ke sini, begitu juga «Pisah tagihan». Ketuk kartu untuk melanjutkannya di «Pesanan»; «Buang draf» menghapus draf. «Tutup hari» tidak menghapusnya.
 drafts_park_nothing	Tidak ada yang bisa ditunda — tambahkan item ke keranjang
 drafts_park_counter_only	«Tunda sebagai draf» hanya untuk pesanan konter — keluar dari pesanan meja atau gunakan «Lantai»
 drafts_parked	Ditunda di «Draf» — konter kosong
@@ -520,7 +533,7 @@ drafts_discard	Buang draf
 drafts_discarded	Draf dibuang
 drafts_gone	Draf itu sudah tidak ada di daftar
 drafts_closed	Draf itu sudah dibayar atau dibuang
-drafts_empty	Belum ada draf. Di «Konter», tambahkan hidangan lalu ketuk «Tunda sebagai draf».
+drafts_empty	Belum ada draf.
 drafts_card_kind	Draf
 drafts_card_no_lines	Tidak ada item
 drafts_card_lines	item
@@ -599,11 +612,13 @@ floor_zoom_auto	Otomatis
 backup_auto	Dicadangkan otomatis setiap hari · terakhir {when} · 14 hari terakhir disimpan di {dir}.
 backup_auto_none	Dicadangkan otomatis setiap hari — yang pertama segera berjalan.
 backup_copy_to	Salinan juga ke {dir}.
+backup_store_note	Ini adalah aplikasi Microsoft Store: menghapus instalasinya akan menghapus toko ini beserta cadangannya dari komputer ini. Untuk menyimpan salinan di tempat lain, gunakan "Salin cadangan juga ke folder…"
 backup_copy_btn	Salin cadangan juga ke folder…
 autostart_off	Mulai bersama komputer ini
 autostart_on	Mulai bersama komputer ini ✓ — ketuk untuk berhenti
 autostart_done_on	Aplikasi kini terbuka saat komputer menyala — server kembali setelah listrik padam.
 autostart_done_off	Komputer tidak lagi membuka aplikasi saat menyala.
+autostart_off_in_windows	Windows mematikan ini. Nyalakan Khaynjo di Aplikasi startup.
 device_forgotten	Toko melupakan perangkat ini — pasangkan lagi dengan kode toko saat ini. Pesanan yang menunggu tetap tersimpan.
 lan_offline	Offline
 forget_device	Lupakan
@@ -791,12 +806,19 @@ cloud_sending_code	Mengirim kode…
 cloud_code_sent	Kode dikirim ke {phone}. Masukkan di bawah.
 cloud_continue_with	Lanjutkan dengan {provider}
 cloud_finish_in_browser	Selesaikan masuk dengan {provider} di browser Anda…
+cloud_browser_wait_left	Menunggu berhenti dalam {time}.
+cloud_open_page_again	Buka halaman lagi
 cloud_shop	Toko cloud
+cloud_shop_on_web	Beli atau perpanjang Khaynjo Cloud di khaynjo.com
 cloud_sign_out	Keluar
 cloud_signed_out	Anda sudah keluar. Toko ini tidak lagi disinkronkan dari perangkat ini; salinannya di cloud tetap tersimpan.
 cloud_sign_out_shop_device	Keluarkan toko dari akun di perangkat toko
 cloud_sign_out_owner_only	Hanya Pemilik yang dapat mengeluarkan toko ini dari cloud Khaynjo
 cloud_sign_out_nothing	Toko ini belum masuk ke cloud Khaynjo
+cloud_delete_or_restore	Hapus atau pulihkan akun
+cloud_delete_or_restore_help	Membuka khaynjo.com/account/delete, tempat Anda bisa menghapus akun Khaynjo dan data cloud-nya, atau mendapatkan kembali akun yang sudah Anda hapus. Toko di perangkat ini tetap ada.
+cloud_delete_opening	Membuka halaman akun di browser Anda…
+cloud_restore_deleted_first	Toko ini dulu ada di akun Khaynjo dengan email Anda yang sudah Anda hapus, dan data cloud-nya masih disimpan. Tidak ada yang diubah di sini. Untuk memakainya dengan {user}, tekan {button}, masuk di sana dengan {user} lalu pilih Pulihkan toko saya. Setelah itu masuk lagi di sini.
 unmark	Batalkan tanda
 update_my_password	Ubah kata sandi saya
 update_my_pin	Ubah PIN saya
@@ -1066,6 +1088,12 @@ servers_found_pick	Ketuk toko yang ingin Anda hubungkan.
 server_host_selected	Menggunakan {host} — masukkan kode pasangan, lalu Pair sekarang.
 print_bill	Cetak tagihan
 table_actions	Tindakan meja
+order_actions	Tindakan pesanan
+fire_nothing_held	Belum ada yang ditahan — ketuk «Tahan» pada hidangan dulu, lalu «Kirim course» akan mengirimnya
+hold_already_sent	Hidangan itu sudah di dapur — batalkan saja
+split_keep_one	Sisakan minimal satu hidangan di tagihan ini
+split_counter_done	Tagihan terpisah dibuat — ada di «Draf»; ketuk di sana untuk menerima pembayarannya
+split_evenly_counter_done	Dibagi menjadi {n} tagihan — sisanya ada di «Draf»
 move_merge_table	Pindah / gabung meja
 move_help	Pindahkan pesanan meja ini ke meja kosong, atau gabungkan ke meja yang berjalan.
 move_target_ph	Nama meja (mis. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Toko ini tidak punya paket cloud, jadi cloud tidak men
 msg_cloud_restore_ended	Paket cloud toko ini sudah berakhir, jadi datanya tidak bisa diunduh lagi. Perpanjang di Toko cloud, lalu coba lagi.
 msg_cloud_restore_support_only	Paket toko ini hanya untuk dukungan, jadi cloud tidak menyimpan datanya sama sekali.
 msg_cloud_restore_failed	Unduhan berhenti sebelum selesai ({why}). Tidak ada yang disimpan di perangkat ini dan data toko aman di cloud. Coba lagi.
-msg_cloud_restore_done	Toko sudah kembali dari Khaynjo Cloud: {n} perubahan diunduh. Atur PIN Pemilik untuk membukanya.
+msg_cloud_restore_done	Toko sudah kembali dari Khaynjo Cloud: {n} perubahan diunduh. Masukkan PIN Pemilik Anda, atau pilih yang baru, untuk membukanya.
 msg_cloud_restore_other_device	Toko ini masih terbuka di perangkat lain. Sampai perangkat itu berhenti, perangkat ini hanya menerima perubahannya.
 msg_cloud_restore_downloading	Mengunduh toko dari Khaynjo Cloud…
 msg_cloud_restore_has_books	Toko ini sudah punya pembukuan sendiri di sini, jadi toko lain tidak bisa dipulihkan ke dalamnya.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Perangkat & data
 settings_grp_cloud	Pesan & cloud
 settings_side_menu	Bilah sisi: layar mana yang tampil, dan urutannya
 settings_side_menu_title	Bilah sisi
+act_setup_loaded	File pengaturan dimuat
+act_setup_undone	Impor pengaturan dibatalkan
+setup_files_title	File pengaturan toko
+setup_files_help	Pindahkan pengaturan toko antarperangkat tanpa masuk ke toko itu: menu, harga, foto, meja, staf (tanpa PIN mereka) dan pengaturan. Tidak pernah tagihan atau pembayaran.
+setup_save_btn	Simpan pengaturan toko sebagai file…
+setup_help_btn	Kirim salinan untuk bantuan pengaturan…
+setup_load_btn	Muat file pengaturan…
+setup_undo_btn	Batalkan impor pengaturan terakhir
+setup_changes_btn	Simpan perubahan saya sebagai file…
+setup_open_copy	Buka salinan pengaturan…
+setup_copy_banner	Ini salinan pengaturan {shop}. Salinan ini tidak menerima tagihan dan tidak pernah masuk ke cloud. Lakukan perubahan, lalu simpan sebagai file dan kirim ke toko.
+setup_review_title	Periksa apa yang diubah file ini
+setup_review_from	Dari {who}, dibuat {when}. Ditandai ✓: {n} dari {m} perubahan.
+setup_review_before	File ini sudah pernah dimuat di sini.
+setup_review_open_orders	Ada pesanan yang masih terbuka: tarif pajak baru berubah setelah pesanan itu ditutup.
+setup_review_tap	Baris dengan ✓ akan diterapkan: ketuk baris untuk menambah atau menghapus ✓-nya. Baris dengan ? menanyakan mana yang dimaksud: ketuk untuk memilih.
+setup_yes_off	Ketuk di sini untuk menyetujui perubahan bertanda ⚠ (uang, pajak, hak)
+setup_yes_on	✓ Anda menyetujui perubahan bertanda ⚠ (uang, pajak, hak)
+setup_apply	Terapkan perubahan yang ditandai ({n})
+setup_line_add	tambah
+setup_line_remove	hapus
+setup_line_new	tambah sebagai baru
+setup_line_same	sama dengan “{name}”
+setup_line_conflict	juga diubah di sini: milik Anda tetap kecuali Anda menandainya ✓
+setup_val_changed	diubah
+setup_val_photo	foto baru
+setup_val_empty	kosong
+setup_val_on	aktif
+setup_val_off	nonaktif
+setup_applied	Pengaturan dimuat ({n} perubahan). Untuk membatalkan: Pengaturan → Cadangan → Batalkan impor pengaturan terakhir.
+setup_saved	File pengaturan disimpan.
+setup_save_failed	Tidak dapat menyimpan file pengaturan.
+setup_nothing	Tidak ada isi file ini yang mengubah toko ini.
+setup_undone	Impor pengaturan dibatalkan: {n} dikembalikan, {k} dipertahankan karena sudah berubah sejak itu.
+setup_first_summary	Muat pengaturan “{shop}” yang disiapkan oleh {who}? Ini membuat {n} perubahan di toko baru ini: {what}. Staf mendapat PIN mereka dari Anda nanti.
+setup_load_it	Muat
+setup_copy_opened	Salinan pengaturan {shop} dibuka. Pilih PIN untuknya, lakukan perubahan, lalu simpan sebagai file di Pengaturan → Cadangan.
+setup_copy_name	{shop} (salinan pengaturan)
+setup_kind_unit	Satuan
+setup_kind_conversion	Konversi satuan
+setup_kind_tax_rate	Tarif pajak
+setup_kind_station	Stasiun dapur
+setup_kind_category	Kategori
+setup_kind_area	Area
+setup_kind_table	Meja
+setup_kind_offer	Promo
+setup_kind_dish	Hidangan
+setup_kind_staff	Staf
+setup_kind_customer	Pelanggan
+setup_kind_setting	Pengaturan toko
+setup_field_name	nama
+setup_field_price	harga
+setup_field_photo	foto
+setup_field_category	kategori
+setup_field_station	stasiun dapur
+setup_field_tax	pajak
+setup_field_aliases	nama lain
+setup_field_available	tersedia
+setup_field_role	peran
+setup_field_rights	hak
+setup_field_phone	telepon
+setup_field_note	catatan
+setup_field_active	aktif atau nonaktif
+setup_field_recipe	resep
+setup_field_stock	pelacakan stok
+setup_field_order	urutan
+setup_field_area	area
+setup_field_rate	tarif
+setup_field_details	detail
+setup_set_bill	format tagihan
+setup_set_kot	tiket dapur
+setup_set_tax	pajak
+setup_set_pay	pembayaran
+setup_set_shop	nama dan logo toko
+setup_set_screens	layar dan bilah samping
+setup_set_other	pengaturan lain
+pin_hint_old_or_new	PIN Pemilik Anda kembali dari cloud: masukkan, atau pilih yang baru
+msg_setup_photo_damaged	Sebuah foto di file pengaturan rusak. Minta file itu lagi.
+msg_setup_copy_no_tills	Salinan pengaturan tidak boleh punya kasir tambahan.
+msg_setup_copy_no_cloud	Salinan pengaturan tetap di perangkat ini dan tidak pernah masuk ke cloud.
+msg_setup_open_orders	Selesaikan dulu pesanan yang terbuka: tarif pajak tidak bisa diubah selama ada pesanan terbuka.
+msg_xtill_load_setup_file	Muat file pengaturan
+msg_setup_not_copy	Hanya salinan pengaturan yang bisa menyimpan perubahannya sebagai file.
+msg_xtill_save_setup_file	Simpan file pengaturan
+msg_setup_needs_yes	Beberapa perubahan perlu persetujuan terpisah dari Anda dulu.
+msg_setup_wrong_shop	Perubahan ini dibuat untuk toko lain.
+msg_setup_is_copy	File ini adalah salinan toko untuk bantuan pengaturan. Buka sebagai salinan pengaturan di perangkat orang yang membantu.
+msg_setup_undone_already	Impor ini sudah dibatalkan.
+msg_setup_copy_no_bills	Ini salinan pengaturan: tidak bisa menerima tagihan. Simpan perubahan Anda sebagai file dan kirim ke toko.
+msg_setup_not_setup	Ini bukan file pengaturan Khaynjo.
+msg_setup_unknown_kind	File pengaturan ini berisi sesuatu yang tidak dikenal oleh Khaynjo ini. Perbarui aplikasi dulu.
+msg_setup_damaged	File pengaturan ini rusak atau tidak lengkap. Minta lagi.
+msg_setup_newer	File pengaturan ini dibuat oleh Khaynjo yang lebih baru. Perbarui aplikasi dulu.
+msg_setup_not_fresh	Toko ini sudah punya tagihan, jadi tidak bisa dimuat sebagai toko baru.
+msg_xtill_undo_setup_import	Batalkan impor pengaturan
+msg_setup_nothing_to_apply	Tidak ada yang diterapkan

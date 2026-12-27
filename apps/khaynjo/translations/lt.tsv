@@ -191,6 +191,18 @@ settings_sec_bill	Sąskaitos ir KOT formatas
 settings_sec_selling	Schemos ir pardavimai
 bill_kot_tab_bill	Sąskaita
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	Siunčiama per WhatsApp kaip PDF A4 puslapiuose; ilga sąskaita tęsiasi kituose puslapiuose. Kol čia jos nepakeisite, ji lieka tokia pati kaip sąskaita.
+wa_format_reset_done	WhatsApp sąskaita vėl tokia pati kaip sąskaita
+bill_kot_tab_sms	SMS
+sms_bill_default	Ačiū, kad apsilankėte {shop}. Sąskaita {bill_no}, iš viso {total}, {date}.
+sms_format_note	Siunčiama kaip SMS žinutė iš parduotuvės SMS telefono kliento numeriu. Parašykite savo tekstą arba palikite šį; bakstelėkite lauką, kad jį pridėtumėte.
+sms_format_ph	Jūsų sąskaitos SMS tekstas
+sms_count_line	Kiekviena sąskaita užima {n} SMS: {used} simbolių, vienoje SMS telpa {per}.
+sms_no_gateway	Dar nesusietas joks SMS telefonas. Susiekite jį Nustatymai → SMS; tada kasa galės pažymėti SMS.
+sms_format_reset_done	Sąskaitos SMS vėl naudoja paruoštą tekstą
+sms_send_bill	Siųsti SMS
+sms_bill_waits	sąskaitos SMS laukia: SMS telefonas neatsako
 settings_sec_alerts	Įspėjimai
 alerts_help	Kiek laiko būsenos pranešimai lieka ekrane jums (šis prisijungimas).
 snack_secs_ph	Sekundės (3–60, numatyta 10)
@@ -336,6 +348,7 @@ device_use_q	Kaip bus naudojamas šis įrenginys?
 choose_server	Pasirinkite serverį
 choose_server_hint	Atidarykite esamą serverį arba sukurkite kitam verslui.
 create_new_server	Sukurti naują serverį
+shop_open_elsewhere	Ši parduotuvė jau atidaryta kitame Khaynjo lange šiame kompiuteryje. Naudokite tą langą arba jį uždarykite ir bandykite dar kartą.
 open_server	Atidaryti
 new_server_name_ph	Naujo serverio pavadinimas (nebūtina)
 server_remove_pin_ph	Savininko PIN serveriui pašalinti
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Naujos šalies rūšis (Tiekėjas)
 next_order	Kitas užsakymas (išvalyti stalą)
 nav_drafts	Juodraščiai
 park_draft	Atidėti juodraštį
-drafts_help	Kasos užsakymai, kuriuos atidėjote nebaigtus — į apskaitą jie patenka tik po «Priimti mokėjimą». Bakstelėkite kortelę, kad tęstumėte skiltyje «Užsakymas»; «Atmesti juodraštį» pašalina juodraštį. «Dienos uždarymas» jų neišvalo.
+drafts_help	Kasos užsakymai, kuriuos atidėjote nebaigtus — į apskaitą jie patenka tik po «Priimti mokėjimą». Skiltyje «Užsakymas» («Kasa», «Išsinešti» ar «Pristatymas») «Atidėti juodraštį» perkelia atvirą krepšelį čia, taip pat ir «Padalyti sąskaitą». Bakstelėkite kortelę, kad tęstumėte skiltyje «Užsakymas»; «Atmesti juodraštį» pašalina juodraštį. «Dienos uždarymas» jų neišvalo.
 drafts_park_nothing	Nėra ko atidėti — įdėkite prekių į krepšelį
 drafts_park_counter_only	«Atidėti juodraštį» skirta tik kasos užsakymams — išeikite iš stalo užsakymo arba naudokite «Salė»
 drafts_parked	Atidėta į «Juodraščiai» — kasa laisva
@@ -520,7 +533,7 @@ drafts_discard	Atmesti juodraštį
 drafts_discarded	Juodraštis atmestas
 drafts_gone	Šio juodraščio sąraše nebėra
 drafts_closed	Šis juodraštis jau apmokėtas arba atmestas
-drafts_empty	Juodraščių dar nėra. Skiltyje «Kasa» pridėkite patiekalų ir bakstelėkite «Atidėti juodraštį».
+drafts_empty	Juodraščių dar nėra.
 drafts_card_kind	Juodraštis
 drafts_card_no_lines	Nėra eilučių
 drafts_card_lines	eil.
@@ -599,11 +612,13 @@ floor_zoom_auto	Automatiškai
 backup_auto	Automatinė atsarginė kopija kasdien · paskutinė {when} · paskutinės 14 dienų laikomos {dir}.
 backup_auto_none	Automatinė atsarginė kopija kasdien — pirmoji netrukus paleis.
 backup_copy_to	Kopijos taip pat eina į {dir}.
+backup_store_note	Tai „Microsoft Store“ programėlė: ją pašalinus, ši parduotuvė ir jos atsarginės kopijos ištrinamos iš šio kompiuterio. Kad kopija būtų laikoma kitur, naudokite „Atsargines kopijas kopijuoti ir į aplanką…“
 backup_copy_btn	Atsargines kopijas kopijuoti ir į aplanką…
 autostart_off	Pradėti su šiuo kompiuteriu
 autostart_on	Paleidžiama su šiuo kompiuteriu ✓ — bakstelėkite, kad sustabdytumėte
 autostart_done_on	Šis kompiuteris dabar atidaro programą paleidžiant — parduotuvės serveris grįžta po elektros dingimo.
 autostart_done_off	Šis kompiuteris paleidžiant programos nebeatidaro.
+autostart_off_in_windows	Windows tai išjungė. Įjunkite Khaynjo paleisties programose.
 device_forgotten	Parduotuvė pamiršo šį įrenginį — susiekite iš naujo su dabartiniu parduotuvės kodu. Jame laukiantys užsakymai išlieka.
 lan_offline	Parduotuvės serveris nepasiekiamas
 forget_device	Pamiršti
@@ -791,12 +806,19 @@ cloud_sending_code	Siunčiamas kodas…
 cloud_code_sent	Kodas išsiųstas į {phone}. Įveskite jį žemiau.
 cloud_continue_with	Tęsti su {provider}
 cloud_finish_in_browser	Baikite prisijungimą su {provider} naršyklėje…
+cloud_browser_wait_left	Laukimas baigsis po {time}.
+cloud_open_page_again	Atidaryti puslapį dar kartą
 cloud_shop	Debesies parduotuvė
+cloud_shop_on_web	Įsigykite arba pratęskite Khaynjo Cloud svetainėje khaynjo.com
 cloud_sign_out	Atsijungti
 cloud_signed_out	Atsijungta. Ši parduotuvė nebesinchronizuojama iš šio įrenginio; jos kopija debesyje išlieka.
 cloud_sign_out_shop_device	Atjunkite parduotuvę parduotuvės įrenginyje
 cloud_sign_out_owner_only	Tik Savininkas gali atjungti šią parduotuvę nuo Khaynjo debesies
 cloud_sign_out_nothing	Ši parduotuvė neprisijungusi prie Khaynjo debesies
+cloud_delete_or_restore	Ištrinti arba atkurti paskyrą
+cloud_delete_or_restore_help	Atidaro khaynjo.com/account/delete, kur galite ištrinti savo Khaynjo paskyrą ir jos debesies duomenis arba susigrąžinti ištrintą paskyrą. Parduotuvė šiame įrenginyje lieka.
+cloud_delete_opening	Paskyros puslapis atidaromas naršyklėje…
+cloud_restore_deleted_first	Ši parduotuvė buvo jūsų el. pašto Khaynjo paskyroje, kurią ištrynėte, o jos debesies duomenys išsaugoti. Čia niekas nepakeista. Norėdami ją naudoti su {user}, paspauskite {button}, ten prisijunkite su {user} ir pasirinkite „Atkurti mano parduotuvę“. Tada vėl prisijunkite čia.
 unmark	Nuimti žymą
 update_my_password	Atnaujinti mano slaptažodį
 update_my_pin	Atnaujinti mano prisijungimą
@@ -1066,6 +1088,12 @@ servers_found_pick	Bakstelėkite parduotuvę, prie kurios norite jungtis.
 server_host_selected	Naudojama {host} — įveskite susiejimo kodą, tada Susieti dabar.
 print_bill	Spausdinti sąskaitą
 table_actions	Stalo veiksmai
+order_actions	Užsakymo veiksmai
+fire_nothing_held	Niekas nesulaikyta — pirmiausia bakstelėkite «Sulaikyti» prie patiekalo, tada «Paleisti patiekalą» jį išsiųs
+hold_already_sent	Šis patiekalas jau virtuvėje — geriau jį atšaukite
+split_keep_one	Šioje sąskaitoje palikite bent vieną patiekalą
+split_counter_done	Atskira sąskaita sukurta — ji skiltyje «Juodraščiai»; bakstelėkite ją ten, kad priimtumėte mokėjimą
+split_evenly_counter_done	Padalyta į {n} sąskaitas — kitos yra skiltyje «Juodraščiai»
 move_merge_table	Perkelti / sujungti stalą
 move_help	Perkelkite šio stalo užsakymą prie laisvo stalo arba sujunkite su veikiančiu.
 move_target_ph	Stalo pavadinimas (pvz. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Ši parduotuvė neturi debesies plano, todėl debesyje
 msg_cloud_restore_ended	Šios parduotuvės debesies planas baigėsi, todėl jos duomenų nebegalima atsisiųsti. Pratęskite jį debesies parduotuvėje ir bandykite dar kartą.
 msg_cloud_restore_support_only	Šios parduotuvės planas apima tik pagalbą, todėl debesyje nėra jos duomenų.
 msg_cloud_restore_failed	Atsisiuntimas sustojo nepasibaigęs ({why}). Šiame įrenginyje nieko nepalikta, o parduotuvės duomenys debesyje saugūs. Bandykite dar kartą.
-msg_cloud_restore_done	Parduotuvė grįžo iš Khaynjo Cloud: atsisiųsta pakeitimų: {n}. Kad atidarytumėte, nustatykite savininko PIN.
+msg_cloud_restore_done	Parduotuvė grįžo iš Khaynjo Cloud: atsisiųsta pakeitimų: {n}. Kad atidarytumėte, įveskite savo savininko PIN arba pasirinkite naują.
 msg_cloud_restore_other_device	Ši parduotuvė dar atidaryta kitame įrenginyje. Kol tas įrenginys nesustos, šis tik gauna jo pakeitimus.
 msg_cloud_restore_downloading	Parduotuvė atsisiunčiama iš Khaynjo Cloud…
 msg_cloud_restore_has_books	Ši parduotuvė čia jau turi savo knygas, todėl į ją negalima atkurti kitos parduotuvės.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Įrenginiai ir duomenys
 settings_grp_cloud	Žinutės ir debesis
 settings_side_menu	Šoninė juosta: kurie ekranai rodomi ir jų tvarka
 settings_side_menu_title	Šoninė juosta
+act_setup_loaded	Sąrankos failas įkeltas
+act_setup_undone	Sąrankos importas anuliuotas
+setup_files_title	Parduotuvės sąrankos failas
+setup_files_help	Perkelkite parduotuvės sąranką tarp įrenginių neprisijungę prie jos: meniu, kainas, nuotraukas, stalus, personalą (niekada jų PIN) ir nustatymus. Niekada sąskaitų ar mokėjimų.
+setup_save_btn	Išsaugoti parduotuvės sąranką kaip failą…
+setup_help_btn	Siųsti kopiją pagalbai su sąranka…
+setup_load_btn	Įkelti sąrankos failą…
+setup_undo_btn	Anuliuoti paskutinį sąrankos importą
+setup_changes_btn	Išsaugoti mano pakeitimus kaip failą…
+setup_open_copy	Atidaryti sąrankos kopiją…
+setup_copy_banner	Tai parduotuvės {shop} sąrankos kopija. Ji neišrašo sąskaitų ir niekada nesiunčiama į debesį. Atlikite pakeitimus, tada išsaugokite juos kaip failą ir nusiųskite parduotuvei.
+setup_review_title	Patikrinkite, ką failas keičia
+setup_review_from	Nuo {who}, sukurta {when}. Pažymėta ✓: {n} iš {m} pakeitimų.
+setup_review_before	Šis failas čia jau buvo įkeltas.
+setup_review_open_orders	Kai kurie užsakymai atviri: mokesčių tarifai pasikeis tik juos uždarius.
+setup_review_tap	Eilutės su ✓ bus pritaikytos: bakstelėkite eilutę, kad pridėtumėte ar pašalintumėte ✓. Eilutė su ? klausia, kuris turimas omenyje: bakstelėkite ją ir pasirinkite.
+setup_yes_off	Bakstelėkite čia, kad sutiktumėte su ⚠ pažymėtais pakeitimais (pinigai, mokesčiai, teisės)
+setup_yes_on	✓ Jūs sutinkate su ⚠ pažymėtais pakeitimais (pinigai, mokesčiai, teisės)
+setup_apply	Pritaikyti pažymėtus pakeitimus ({n})
+setup_line_add	pridėti
+setup_line_remove	pašalinti
+setup_line_new	pridėti kaip naują
+setup_line_same	tas pats kaip „{name}“
+setup_line_conflict	pakeista ir čia: lieka jūsų, nebent pažymėsite ✓
+setup_val_changed	pakeista
+setup_val_photo	nauja nuotrauka
+setup_val_empty	tuščia
+setup_val_on	įjungta
+setup_val_off	išjungta
+setup_applied	Sąranka įkelta (pakeitimų: {n}). Norėdami anuliuoti: Nustatymai → Atsarginė kopija → Anuliuoti paskutinį sąrankos importą.
+setup_saved	Sąrankos failas išsaugotas.
+setup_save_failed	Nepavyko išsaugoti sąrankos failo.
+setup_nothing	Šis failas šioje parduotuvėje nieko nekeičia.
+setup_undone	Sąrankos importas anuliuotas: grąžinta {n}, palikta {k}, nes nuo to laiko pakeista.
+setup_first_summary	Įkelti „{shop}“ sąranką, kurią paruošė {who}? Ji atliks {n} pakeitimų šioje naujoje parduotuvėje: {what}. Personalas savo PIN gaus iš jūsų vėliau.
+setup_load_it	Įkelti
+setup_copy_opened	Atidaryta parduotuvės {shop} sąrankos kopija. Pasirinkite jai PIN, atlikite pakeitimus, tada išsaugokite juos kaip failą skiltyje Nustatymai → Atsarginė kopija.
+setup_copy_name	{shop} (sąrankos kopija)
+setup_kind_unit	Vienetas
+setup_kind_conversion	Vienetų perskaičiavimas
+setup_kind_tax_rate	Mokesčio tarifas
+setup_kind_station	Virtuvės stotis
+setup_kind_category	Kategorija
+setup_kind_area	Zona
+setup_kind_table	Stalas
+setup_kind_offer	Pasiūlymas
+setup_kind_dish	Patiekalas
+setup_kind_staff	Darbuotojas
+setup_kind_customer	Klientas
+setup_kind_setting	Parduotuvės nustatymas
+setup_field_name	pavadinimas
+setup_field_price	kaina
+setup_field_photo	nuotrauka
+setup_field_category	kategorija
+setup_field_station	virtuvės stotis
+setup_field_tax	mokestis
+setup_field_aliases	kiti pavadinimai
+setup_field_available	yra
+setup_field_role	vaidmuo
+setup_field_rights	teisės
+setup_field_phone	telefonas
+setup_field_note	pastaba
+setup_field_active	įjungta ar išjungta
+setup_field_recipe	receptas
+setup_field_stock	atsargų sekimas
+setup_field_order	eilės tvarka
+setup_field_area	zona
+setup_field_rate	tarifas
+setup_field_details	informacija
+setup_set_bill	sąskaitos formatas
+setup_set_kot	virtuvės lapeliai
+setup_set_tax	mokesčiai
+setup_set_pay	mokėjimai
+setup_set_shop	parduotuvės pavadinimas ir logotipas
+setup_set_screens	ekranai ir šoninė juosta
+setup_set_other	kiti nustatymai
+pin_hint_old_or_new	Jūsų savininko PIN grįžo iš debesies: įveskite jį arba pasirinkite naują
+msg_setup_photo_damaged	Sąrankos faile yra sugadinta nuotrauka. Paprašykite failo dar kartą.
+msg_setup_copy_no_tills	Sąrankos kopija negali turėti papildomų kasų.
+msg_setup_copy_no_cloud	Sąrankos kopija lieka šiame įrenginyje ir niekada nesiunčiama į debesį.
+msg_setup_open_orders	Pirmiausia užbaikite atvirus užsakymus: kol užsakymai atviri, mokesčių tarifų keisti negalima.
+msg_xtill_load_setup_file	Įkelti sąrankos failą
+msg_setup_not_copy	Tik sąrankos kopija gali išsaugoti savo pakeitimus kaip failą.
+msg_xtill_save_setup_file	Išsaugoti sąrankos failą
+msg_setup_needs_yes	Kai kuriems pakeitimams pirmiausia reikia atskiro jūsų sutikimo.
+msg_setup_wrong_shop	Šie pakeitimai buvo padaryti kitai parduotuvei.
+msg_setup_is_copy	Šis failas yra parduotuvės kopija pagalbai su sąranka. Atidarykite jį kaip sąrankos kopiją padėjėjo įrenginyje.
+msg_setup_undone_already	Šis importas jau anuliuotas.
+msg_setup_copy_no_bills	Tai sąrankos kopija: ji negali išrašyti sąskaitų. Išsaugokite pakeitimus kaip failą ir nusiųskite parduotuvei.
+msg_setup_not_setup	Tai ne Khaynjo sąrankos failas.
+msg_setup_unknown_kind	Šiame sąrankos faile yra kažkas, ko ši Khaynjo versija nežino. Pirmiausia atnaujinkite programėlę.
+msg_setup_damaged	Šis sąrankos failas sugadintas arba nepilnas. Paprašykite jo dar kartą.
+msg_setup_newer	Šis sąrankos failas sukurtas naujesne Khaynjo versija. Pirmiausia atnaujinkite programėlę.
+msg_setup_not_fresh	Šioje parduotuvėje jau yra sąskaitų, todėl jos negalima įkelti kaip naujos parduotuvės.
+msg_xtill_undo_setup_import	Anuliuoti sąrankos importą
+msg_setup_nothing_to_apply	Nėra ką pritaikyti

@@ -1,13 +1,15 @@
 // First run (and the server list): bring a shop back from Khaynjo Cloud.
 //
 // The owner signs in before any shop exists here, sees the account's shops
-// in the cloud, and picks one; `kumkaj_khaynjo::cloud_restore` makes the
+// in the cloud, and picks one; `cloud_restore` (the library module) makes the
 // shop and downloads it on the role-open worker, so the busy line, Cancel
 // and the Owner PIN that follows are the ones every other shop open uses.
 // The sign-in lives only in this panel's memory until a shop is restored:
 // then it is kept with that shop, which goes on syncing.
 
-use kumkaj_khaynjo::cloud_restore;
+// `cloud_restore` comes in with the other library modules at the top of
+// main.rs: a `use kumkaj_khaynjo::…` here does not build for Android, where
+// this file is part of the library itself.
 
 #[derive(Default)]
 struct CloudRestoreUi {
@@ -46,6 +48,10 @@ fn cloud_restore_once() -> &'static Mutex<Option<(u64, CloudRestoreAnswer)>> {
 
 fn cloud_restore_open() -> bool {
     cloud_restore_ui().try_lock().map(|ui| ui.open).unwrap_or(false)
+}
+
+fn cloud_restore_busy() -> bool {
+    cloud_restore_ui().try_lock().map(|ui| ui.open && ui.busy).unwrap_or(false)
 }
 
 /// Sign in (no account is ever created here), then read who it is and the
@@ -248,7 +254,11 @@ impl App {
         // Painted from the busy chrome too, which may run while the app
         // state is held: its words only when it is free.
         if let Ok(st) = app_state().try_lock() {
-            let progress = st.t("cloud_signing_in");
+            // A page open in the browser: its countdown, not a still line.
+            let progress = browser_sign_in_line(&*st)
+                .filter(|_| busy)
+                .unwrap_or_else(|| st.t("cloud_signing_in"));
+            self.ui.button(cx, ids!(cloud_restore_reopen)).set_text(cx, &st.t("cloud_open_page_again"));
             let who_line = who
                 .as_ref()
                 .map(|who| st.t("cloud_signed_in_as").replace("{user}", who))
@@ -258,6 +268,8 @@ impl App {
             self.ui.widget(cx, ids!(cloud_restore_who)).set_text(cx, &plain_display_text(&who_line));
         }
         self.ui.widget(cx, ids!(cloud_restore_progress)).set_visible(cx, show && busy);
+        let browser_open = browser_sign_in().lock().unwrap().is_some();
+        self.ui.button(cx, ids!(cloud_restore_reopen)).set_visible(cx, show && busy && browser_open);
         self.ui.widget(cx, ids!(cloud_restore_who)).set_visible(cx, show && signed_in);
         let show_list = show && signed_in && !empty && !viewing;
         self.ui.widget(cx, ids!(cloud_restore_pick)).set_visible(cx, show_list);
@@ -319,6 +331,9 @@ impl App {
         if !cloud_restore_open() {
             return;
         }
+        if self.ui.button(cx, ids!(cloud_restore_reopen)).clicked(actions) {
+            self.reopen_browser_sign_in(cx);
+        }
         if self.ui.button(cx, ids!(cloud_restore_back)).clicked(actions) {
             self.close_cloud_restore(cx);
             return;
@@ -358,9 +373,9 @@ impl App {
                 cloud_idp_cancel().store(false, std::sync::atomic::Ordering::SeqCst);
                 self.show_work_status(cx, app_t("cloud_finish_in_browser").replace("{provider}", provider.name()));
                 cloud_restore_sign_in_job(generation, move || {
-                    cloud_auth_inapp::sign_in_with_provider(provider, cloud_auth::open_url, cloud_idp_cancel())
-                        .map(|(session, _created)| session)
+                    sign_in_in_browser(provider).map(|(session, _created)| session)
                 });
+                self.start_browser_wait_ticks(cx);
             }
         }
         self.handle_cloud_view_actions(cx, actions);

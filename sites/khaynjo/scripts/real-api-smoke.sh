@@ -11,6 +11,26 @@ ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 SITE_ROOT="$ROOT/sites/khaynjo"
 CLOUD="$ROOT/services/khaynjo-cloud"
 WORK="$ROOT/target/real-api-smoke/run-$$"
+PUBLIC_SRC="$SITE_ROOT/public"
+
+# A built public/ older than its sources would test yesterday's site: missing
+# pages, false failures or false passes. Stop before starting anything.
+if [[ -d "$PUBLIC_SRC/shop" && -f "$PUBLIC_SRC/js/shop.js" ]]; then
+  stale=""
+  if [[ -f "$PUBLIC_SRC/build-id.txt" ]]; then
+    stale="$(find "$SITE_ROOT"/{static,translations,client,src,shell,resources} \
+      "$SITE_ROOT"/*-template.html "$SITE_ROOT/Cargo.toml" "$ROOT/sites/_shared" \
+      "$ROOT"/apps/khaynjo/docs/{PRIVACY,CANCELLATION}.md \
+      -type f -newer "$PUBLIC_SRC/build-id.txt" -print -quit)"
+  else
+    stale="public/build-id.txt is missing"
+  fi
+  if [[ -n "$stale" ]]; then
+    echo "error: sites/khaynjo/public is older than the site sources (${stale#"$ROOT"/})" >&2
+    echo "rebuild it first: ./sites/khaynjo/scripts/preview-web.sh --no-serve" >&2
+    exit 1
+  fi
+fi
 mkdir -p "$WORK"
 
 listening() { (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }
@@ -35,14 +55,20 @@ cleanup() {
   [[ -n "$SITE_PID" ]] && kill "$SITE_PID" 2>/dev/null || true
   [[ -n "$API_PID" ]] && kill "$API_PID" 2>/dev/null || true
   [[ -n "$EMU_PID" ]] && kill "$EMU_PID" 2>/dev/null || true
-  "$ROOT/scripts/throwaway-services.sh" stop "$SMOKE_DB" 2>/dev/null || true
+  [[ -n "${REAL_API_DATABASE_URL:-}" ]] || "$ROOT/scripts/throwaway-services.sh" stop "$SMOKE_DB" 2>/dev/null || true
 }
 trap cleanup EXIT
 
 echo "=== real-api smoke workdir $WORK ==="
 
 # --- throwaway Postgres ---
-DATABASE_URL="$("$ROOT/scripts/throwaway-services.sh" postgres "$SMOKE_DB" khaynjo khaynjo_cloud)"
+# REAL_API_DATABASE_URL: an empty database you made yourself (no docker, e.g.
+# a cloud container's own Postgres); otherwise a throwaway docker Postgres.
+if [[ -n "${REAL_API_DATABASE_URL:-}" ]]; then
+  DATABASE_URL="$REAL_API_DATABASE_URL"
+else
+  DATABASE_URL="$("$ROOT/scripts/throwaway-services.sh" postgres "$SMOKE_DB" khaynjo khaynjo_cloud)"
+fi
 echo "Postgres: $DATABASE_URL"
 
 # --- Auth Emulator (throwaway config under $WORK) ---
@@ -108,6 +134,7 @@ env \
   PUBLIC_API_BASE="http://127.0.0.1:$API_PORT" \
   MAIL_ENABLED=0 \
   KHAYNJO_OPS_TOKEN=real-api-smoke-ops \
+  ONSITE_AGENT_URL="http://127.0.0.1:$SITE_PORT/agent-job" \
   RUST_LOG=info \
   "$WORK/khaynjo-cloud" >"$WORK/api.log" 2>&1 &
 API_PID=$!
@@ -128,13 +155,17 @@ done
 echo "API: http://127.0.0.1:$API_PORT"
 
 # --- serve a copy of public/ with API + Auth overrides injected ---
-PUBLIC_SRC="$SITE_ROOT/public"
-[[ -d "$PUBLIC_SRC/shop" && -f "$PUBLIC_SRC/js/shop.js" ]] || {
-  echo "sites/khaynjo/public missing shop assets — run sites/khaynjo build / preview stage first" >&2
-  exit 1
-}
 rm -rf "$WORK/www"
-cp -a "$PUBLIC_SRC" "$WORK/www"
+if [[ -d "$PUBLIC_SRC/shop" && -f "$PUBLIC_SRC/js/shop.js" ]]; then
+  cp -a "$PUBLIC_SRC" "$WORK/www"
+else
+  # No wasm build here: the shop and account pages are plain HTML, so the
+  # static shell and its word lists are enough for this run.
+  echo "sites/khaynjo/public not built; using static/ (shop and account pages only)"
+  cp -a "$SITE_ROOT/static" "$WORK/www"
+  mkdir -p "$WORK/www/i18n"
+  cp "$SITE_ROOT"/translations/*.tsv "$WORK/www/i18n/"
+fi
 # Also pull static CSS if public is thin
 if [[ ! -f "$WORK/www/css/shop.css" && -f "$SITE_ROOT/static/css/shop.css" ]]; then
   mkdir -p "$WORK/www/css"

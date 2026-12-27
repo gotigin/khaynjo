@@ -27,6 +27,8 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
+# shellcheck source=cargo-target-dir.sh
+. "$ROOT/scripts/cargo-target-dir.sh"
 
 APP="${1:-all}"
 case "$APP" in
@@ -231,12 +233,10 @@ smoke_one() {
   echo "  building $bin…"
   cargo build -p "$crate" --bin "$bin" -q
 
-  local exe="$ROOT/target/debug/$bin"
-  if [[ ! -x "$exe" ]]; then
-    exe="$(cargo metadata --format-version 1 --no-deps 2>/dev/null \
-      | sed -n 's/.*"target_directory":"\([^"]*\)".*/\1/p' \
-      | head -1)/debug/$bin"
-  fi
+  # Where cargo just put it. With CARGO_TARGET_DIR set, $ROOT/target can hold
+  # a days-old app, and the smoke would pass or fail on that one.
+  local exe
+  exe="$(cargo_target_dir)/debug/$bin"
   if [[ ! -x "$exe" ]]; then
     echo "binary not found for $bin" >&2
     return 1

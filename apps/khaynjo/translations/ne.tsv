@@ -191,6 +191,18 @@ settings_sec_bill	बिल र KOT ढाँचा
 settings_sec_selling	योजना र बिक्री
 bill_kot_tab_bill	बिल
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	WhatsApp मा A4 पानाहरूमा PDF को रूपमा पठाइन्छ; लामो बिल थप पानाहरूमा जान्छ। तपाईंले यहाँ नबदलेसम्म यो बिलजस्तै रहन्छ।
+wa_format_reset_done	WhatsApp बिल फेरि बिलजस्तै भयो
+bill_kot_tab_sms	SMS
+sms_bill_default	{shop} आउनुभएकोमा धन्यवाद। बिल {bill_no}, जम्मा {total}, {date}।
+sms_format_note	पसलको SMS फोनबाट ग्राहकको नम्बरमा टेक्स्ट सन्देशको रूपमा पठाइन्छ। आफ्नै टेक्स्ट लेख्नुहोस् वा यही राख्नुहोस्; थप्न कुनै फिल्ड थिच्नुहोस्।
+sms_format_ph	तपाईंको बिल SMS टेक्स्ट
+sms_count_line	हरेक बिलमा {n} SMS लाग्छ: {used} अक्षर, एउटा SMS मा {per} अट्छ।
+sms_no_gateway	अहिलेसम्म कुनै SMS फोन जोडिएको छैन। सेटिङ → SMS मा जोड्नुहोस्; त्यसपछि काउन्टरले SMS छान्न सक्छ।
+sms_format_reset_done	बिल SMS ले फेरि तयारी टेक्स्ट प्रयोग गर्छ
+sms_send_bill	SMS पठाउनुहोस्
+sms_bill_waits	बिल SMS पर्खिरहेको छ: SMS फोनले जवाफ दिइरहेको छैन
 settings_sec_alerts	सूचना
 alerts_help	स्थिति सन्देश तपाईंका लागि स्क्रिनमा कति बेर रहन्छ (यो लगइन)।
 snack_secs_ph	सेकेन्ड (3–60, पूर्वनिर्धारित 10)
@@ -336,6 +348,7 @@ device_use_q	यो उपकरण कसरी प्रयोग हुन्
 choose_server	सर्भर छान्नुहोस्
 choose_server_hint	भइरहेको सर्भर खोल्नुहोस्, वा अर्को व्यवसायका लागि नयाँ बनाउनुहोस्।
 create_new_server	नयाँ सर्भर बनाउनुहोस्
+shop_open_elsewhere	यो पसल यही कम्प्युटरमा अर्को Khaynjo विन्डोमा पहिले नै खुला छ। त्यही विन्डो प्रयोग गर्नुहोस्, वा त्यसलाई बन्द गरेर फेरि प्रयास गर्नुहोस्।
 open_server	खोल्नुहोस्
 new_server_name_ph	नयाँ सर्भरको नाम (ऐच्छिक)
 server_remove_pin_ph	सर्भर हटाउन मालिकको PIN
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	नयाँ पार्टीको प्रका
 next_order	अर्को अर्डर (डेस्क खाली)
 nav_drafts	मस्यौदाहरू
 park_draft	मस्यौदामा राख्नुहोस्
-drafts_help	काउन्टरका ती अधुरा अर्डरहरू, जुन तपाईंले बीचमै छुट्याएर राख्नुभएको छ — «भुक्तानी लिनुहोस्» नभएसम्म यी बहीमा जाँदैनन्। कार्ड थिच्नुभयो भने त्यो «अर्डर» मा फेरि खुल्छ; «मस्यौदा हटाउनुहोस्» ले मस्यौदा हटाउँछ। «दिन बन्द» ले यी खाली गर्दैन।
+drafts_help	काउन्टरका ती अधुरा अर्डरहरू, जुन तपाईंले बीचमै छुट्याएर राख्नुभएको छ — «भुक्तानी लिनुहोस्» नभएसम्म यी बहीमा जाँदैनन्। «अर्डर» («काउन्टर», «लैजाने» वा «डेलिभरी») मा «मस्यौदामा राख्नुहोस्» ले खुला अर्डर यहाँ राख्छ, «बिल बाँड्नुहोस्» ले पनि। कार्ड थिच्नुभयो भने त्यो «अर्डर» मा फेरि खुल्छ; «मस्यौदा हटाउनुहोस्» ले मस्यौदा हटाउँछ। «दिन बन्द» ले यी खाली गर्दैन।
 drafts_park_nothing	राख्ने केही छैन — कार्टमा सामान थप्नुहोस्
 drafts_park_counter_only	«मस्यौदामा राख्नुहोस्» काउन्टरका अर्डरका लागि मात्र हो — टेबलको अर्डर छोड्नुहोस् वा «फ्लोर» प्रयोग गर्नुहोस्
 drafts_parked	«मस्यौदाहरू» मा राखियो — काउन्टर खाली छ
@@ -520,7 +533,7 @@ drafts_discard	मस्यौदा हटाउनुहोस्
 drafts_discarded	मस्यौदा हटाइयो
 drafts_gone	त्यो मस्यौदा अब सूचीमा छैन
 drafts_closed	त्यो मस्यौदाको भुक्तानी भइसकेको छ वा त्यो हटाइएको छ
-drafts_empty	अहिलेसम्म कुनै मस्यौदा छैन। «काउन्टर» मा परिकार थपेर «मस्यौदामा राख्नुहोस्» थिच्नुहोस्।
+drafts_empty	अहिलेसम्म कुनै मस्यौदा छैन।
 drafts_card_kind	मस्यौदा
 drafts_card_no_lines	कुनै सामान छैन
 drafts_card_lines	सामान
@@ -599,11 +612,13 @@ floor_zoom_auto	स्वतः
 backup_auto	हरेक दिन आफैं ब्याकअप हुन्छ · पछिल्लो {when} · पछिल्ला 14 दिन {dir} मा राखिन्छन्।
 backup_auto_none	हरेक दिन आफैं ब्याकअप हुन्छ — पहिलो एकछिनमै चल्छ।
 backup_copy_to	प्रतिहरू {dir} मा पनि जान्छन्।
+backup_store_note	यो Microsoft Store को एप हो: यसलाई हटाउँदा यो पसल र यसका ब्याकअपहरू यो कम्प्युटरबाट मेटिन्छन्। अर्को ठाउँमा प्रति राख्न, ब्याकअप फोल्डरमा पनि कपी गर्नुहोस्… प्रयोग गर्नुहोस्।
 backup_copy_btn	ब्याकअप फोल्डरमा पनि कपी गर्नुहोस्…
 autostart_off	यो कम्प्युटरसँगै सुरु गर्नुहोस्
 autostart_on	यो कम्प्युटरसँगै सुरु हुन्छ ✓ — रोक्न थिच्नुहोस्
 autostart_done_on	अब यो कम्प्युटर सुरु हुँदा एप खुल्छ — बत्ती गएपछि पसलको सर्भर फर्किन्छ।
 autostart_done_off	अब यो कम्प्युटर सुरु हुँदा एप खुल्दैन।
+autostart_off_in_windows	Windows ले यो बन्द गरेको छ। स्टार्टअप एपहरूमा Khaynjo सक्रिय गर्नुहोस्।
 device_forgotten	पसलले यो उपकरण बिर्स्यो — पसलको हालको कोडले फेरि जोड्नुहोस्। यसमा पर्खिरहेका अर्डर राखिन्छन्।
 lan_offline	पसलको सर्भरमा पुग्न सकिएन
 forget_device	बिर्सनुहोस्
@@ -791,12 +806,19 @@ cloud_sending_code	कोड पठाउँदै…
 cloud_code_sent	कोड {phone} मा पठाइयो। तल राख्नुहोस्।
 cloud_continue_with	{provider} सँग जारी राख्नुहोस्
 cloud_finish_in_browser	आफ्नो ब्राउजरमा {provider} सँग साइन इन पूरा गर्नुहोस्…
+cloud_browser_wait_left	{time} मा प्रतीक्षा रोकिनेछ।
+cloud_open_page_again	पृष्ठ फेरि खोल्नुहोस्
 cloud_shop	क्लाउड पसल
+cloud_shop_on_web	khaynjo.com मा Khaynjo Cloud किन्नुहोस् वा नवीकरण गर्नुहोस्
 cloud_sign_out	साइन आउट
 cloud_signed_out	साइन आउट भयो। अब यो पसल यस उपकरणबाट सिंक हुँदैन; क्लाउडमा यसको प्रति राखिन्छ।
 cloud_sign_out_shop_device	पसलको उपकरणमा पसल साइन आउट गर्नुहोस्
 cloud_sign_out_owner_only	मालिकले मात्र यो पसललाई खायन्जो क्लाउडबाट साइन आउट गर्न सक्छन्
 cloud_sign_out_nothing	यो पसल खायन्जो क्लाउडमा साइन इन गरिएको छैन
+cloud_delete_or_restore	खाता मेटाउनुहोस् वा फिर्ता ल्याउनुहोस्
+cloud_delete_or_restore_help	khaynjo.com/account/delete खोल्छ, जहाँ तपाईं आफ्नो Khaynjo खाता र यसको क्लाउड डेटा मेटाउन, वा मेटाएको खाता फिर्ता पाउन सक्नुहुन्छ। यो उपकरणमा भएको पसल रहन्छ।
+cloud_delete_opening	तपाईंको ब्राउजरमा खाताको पाना खुल्दैछ…
+cloud_restore_deleted_first	यो पसल तपाईंको इमेलको एउटा Khaynjo खातामा थियो जुन तपाईंले मेटाउनुभयो, र यसको क्लाउड डेटा राखिएको छ। यहाँ केही परिवर्तन गरिएको छैन। यसलाई {user} सँग प्रयोग गर्न {button} थिच्नुहोस्, त्यहाँ {user} बाट साइन इन गर्नुहोस् र «मेरो पसल फिर्ता ल्याउनुहोस्» छान्नुहोस्। त्यसपछि यहाँ फेरि साइन इन गर्नुहोस्।
 unmark	चिन्ह हटाउनुहोस्
 update_my_password	मेरो पासवर्ड अपडेट गर्नुहोस्
 update_my_pin	मेरो साइन-इन अपडेट गर्नुहोस्
@@ -1066,6 +1088,12 @@ servers_found_pick	जोडिन चाहेको पसलमा थिच�
 server_host_selected	{host} प्रयोग गर्दै — जोडा कोड हाल्नुहोस्, अनि अहिले जोड्नुहोस्।
 print_bill	बिल छाप्नुहोस्
 table_actions	टेबलका काम
+order_actions	अर्डरका काम
+fire_nothing_held	केही पनि रोकिएको छैन — पहिले परिकारमा «रोक्नुहोस्» थिच्नुहोस्, त्यसपछि «अर्को चरण» ले त्यसलाई पठाउँछ
+hold_already_sent	त्यो परिकार भान्सामा पुगिसक्यो — बरु रद्द गर्नुहोस्
+split_keep_one	यो बिलमा कम्तीमा एउटा परिकार छोड्नुहोस्
+split_counter_done	छुट्टै बिल बन्यो — यो «मस्यौदाहरू» मा छ; भुक्तानी लिन त्यहाँ थिच्नुहोस्
+split_evenly_counter_done	{n} बिलमा बाँडियो — बाँकी «मस्यौदाहरू» मा छन्
 move_merge_table	टेबल सार्ने / जोड्ने
 move_help	यो टेबलको अर्डर खाली टेबलमा सार्नुहोस्, वा चलिरहेकोमा जोड्नुहोस्।
 move_target_ph	टेबलको नाम (जस्तै D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	यो पसलको क्लाउड योजन
 msg_cloud_restore_ended	यो पसलको क्लाउड योजना सकिएको छ, त्यसैले यसको डाटा अब डाउनलोड गर्न सकिँदैन। क्लाउड पसलमा नवीकरण गरी फेरि प्रयास गर्नुहोस्।
 msg_cloud_restore_support_only	यो पसलको योजना सहयोग मात्र हो, त्यसैले क्लाउडमा यसको कुनै डाटा छैन।
 msg_cloud_restore_failed	डाउनलोड पूरा हुनुअघि रोकियो ({why})। यो उपकरणमा केही राखिएन र पसलको डाटा क्लाउडमा सुरक्षित छ। फेरि प्रयास गर्नुहोस्।
-msg_cloud_restore_done	पसल खायन्जो क्लाउडबाट फर्कियो: {n} परिवर्तन डाउनलोड भए। खोल्न मालिक पिन सेट गर्नुहोस्।
+msg_cloud_restore_done	पसल Khaynjo Cloud बाट फर्कियो: {n} परिवर्तन डाउनलोड भए। खोल्न आफ्नो मालिकको PIN हाल्नुहोस्, वा नयाँ छान्नुहोस्।
 msg_cloud_restore_other_device	यो पसल अझै अर्को उपकरणमा खुला छ। त्यो उपकरण नरोकिएसम्म यसले त्यसका परिवर्तन मात्र पाउँछ।
 msg_cloud_restore_downloading	खायन्जो क्लाउडबाट पसल डाउनलोड हुँदैछ…
 msg_cloud_restore_has_books	यो पसलको आफ्नै खाता यहाँ पहिल्यै छ, त्यसैले यसमा अर्को पसल फिर्ता ल्याउन सकिँदैन।
@@ -2515,3 +2543,99 @@ settings_grp_devices	उपकरण र डेटा
 settings_grp_cloud	सन्देश र क्लाउड
 settings_side_menu	साइडबार: कुन स्क्रिन देखिन्छन्, र तिनको क्रम
 settings_side_menu_title	साइडबार
+act_setup_loaded	सेटअप फाइल लोड भयो
+act_setup_undone	सेटअप आयात पूर्ववत् भयो
+setup_files_title	पसलको सेटअप फाइल
+setup_files_help	पसलमा साइन इन नगरी यसको सेटअप एउटा यन्त्रबाट अर्कोमा सार्नुहोस्: मेनु, मूल्य, फोटो, टेबल, कर्मचारी (उनीहरूको PIN कहिल्यै होइन) र सेटिङ। बिल वा भुक्तानी कहिल्यै होइन।
+setup_save_btn	पसलको सेटअप फाइलको रूपमा सेभ गर्नुहोस्…
+setup_help_btn	सेटअप सहयोगका लागि प्रति पठाउनुहोस्…
+setup_load_btn	सेटअप फाइल लोड गर्नुहोस्…
+setup_undo_btn	पछिल्लो सेटअप आयात पूर्ववत् गर्नुहोस्
+setup_changes_btn	मेरा परिवर्तनहरू फाइलको रूपमा सेभ गर्नुहोस्…
+setup_open_copy	सेटअप प्रति खोल्नुहोस्…
+setup_copy_banner	यो {shop} को सेटअप प्रति हो। यसले बिल लिँदैन र कहिल्यै क्लाउडमा जाँदैन। परिवर्तनहरू गर्नुहोस्, त्यसपछि फाइलको रूपमा सेभ गरेर पसलमा पठाउनुहोस्।
+setup_review_title	फाइलले के बदल्छ जाँच गर्नुहोस्
+setup_review_from	{who} बाट, {when} मा बनाइएको। ✓ चिन्ह लगाइएका: {m} मध्ये {n} परिवर्तन।
+setup_review_before	यो फाइल यहाँ पहिले पनि लोड गरिएको थियो।
+setup_review_open_orders	केही अर्डर खुला छन्: कर दर ती बन्द भएपछि मात्र बदलिन्छ।
+setup_review_tap	✓ भएका लाइनहरू लागू हुनेछन्: ✓ थप्न वा हटाउन लाइनमा थिच्नुहोस्। ? भएको लाइनले कुन चाहिएको हो भनेर सोध्छ: छान्न यसमा थिच्नुहोस्।
+setup_yes_off	⚠ चिन्ह लगाइएका परिवर्तनमा सहमति दिन यहाँ थिच्नुहोस् (पैसा, कर, अधिकार)
+setup_yes_on	✓ तपाईं ⚠ चिन्ह लगाइएका परिवर्तनमा सहमत हुनुहुन्छ (पैसा, कर, अधिकार)
+setup_apply	चिन्ह लगाइएका परिवर्तन लागू गर्नुहोस् ({n})
+setup_line_add	थप्ने
+setup_line_remove	हटाउने
+setup_line_new	नयाँको रूपमा थप्ने
+setup_line_same	“{name}” जस्तै
+setup_line_conflict	यहाँ पनि बदलियो: तपाईंले ✓ नलगाएसम्म तपाईंकै रहन्छ
+setup_val_changed	बदलियो
+setup_val_photo	नयाँ फोटो
+setup_val_empty	खाली
+setup_val_on	खुला
+setup_val_off	बन्द
+setup_applied	सेटअप लोड भयो ({n} परिवर्तन)। पूर्ववत् गर्न: सेटिङ → ब्याकअप → पछिल्लो सेटअप आयात पूर्ववत् गर्नुहोस्।
+setup_saved	सेटअप फाइल सेभ भयो।
+setup_save_failed	सेटअप फाइल सेभ गर्न सकिएन।
+setup_nothing	यो फाइलमा यो पसल बदल्ने केही छैन।
+setup_undone	सेटअप आयात पूर्ववत् भयो: {n} फिर्ता राखियो, {k} पछि बदलिएकाले राखियो।
+setup_first_summary	{who} ले तयार पारेको “{shop}” को सेटअप लोड गर्ने? यसले यो नयाँ पसलमा {n} परिवर्तन गर्छ: {what}। कर्मचारीले आफ्नो PIN पछि तपाईंबाट पाउनेछन्।
+setup_load_it	लोड गर्नुहोस्
+setup_copy_opened	{shop} को सेटअप प्रति खुल्यो। यसका लागि एउटा PIN छान्नुहोस्, परिवर्तनहरू गर्नुहोस्, त्यसपछि सेटिङ → ब्याकअपमा फाइलको रूपमा सेभ गर्नुहोस्।
+setup_copy_name	{shop} (सेटअप प्रति)
+setup_kind_unit	एकाइ
+setup_kind_conversion	एकाइ रूपान्तरण
+setup_kind_tax_rate	कर दर
+setup_kind_station	भान्सा स्टेसन
+setup_kind_category	वर्ग
+setup_kind_area	क्षेत्र
+setup_kind_table	टेबल
+setup_kind_offer	अफर
+setup_kind_dish	परिकार
+setup_kind_staff	कर्मचारी
+setup_kind_customer	ग्राहक
+setup_kind_setting	पसल सेटिङ
+setup_field_name	नाम
+setup_field_price	मूल्य
+setup_field_photo	फोटो
+setup_field_category	वर्ग
+setup_field_station	भान्सा स्टेसन
+setup_field_tax	कर
+setup_field_aliases	अरू नाम
+setup_field_available	उपलब्ध
+setup_field_role	भूमिका
+setup_field_rights	अधिकार
+setup_field_phone	फोन
+setup_field_note	टिप्पणी
+setup_field_active	खुला वा बन्द
+setup_field_recipe	विधि
+setup_field_stock	स्टक ट्र्याकिङ
+setup_field_order	क्रम
+setup_field_area	क्षेत्र
+setup_field_rate	दर
+setup_field_details	विवरण
+setup_set_bill	बिल ढाँचा
+setup_set_kot	भान्सा टिकट
+setup_set_tax	कर
+setup_set_pay	भुक्तानी
+setup_set_shop	पसलको नाम र लोगो
+setup_set_screens	स्क्रिन र साइडबार
+setup_set_other	अरू सेटिङ
+pin_hint_old_or_new	तपाईंको मालिकको PIN क्लाउडबाट फर्कियो: यो हाल्नुहोस्, वा नयाँ छान्नुहोस्
+msg_setup_photo_damaged	सेटअप फाइलको एउटा फोटो बिग्रिएको छ। फाइल फेरि माग्नुहोस्।
+msg_setup_copy_no_tills	सेटअप प्रतिमा अतिरिक्त टिल हुन सक्दैन।
+msg_setup_copy_no_cloud	सेटअप प्रति यही यन्त्रमा रहन्छ र कहिल्यै क्लाउडमा जाँदैन।
+msg_setup_open_orders	पहिले खुला अर्डरहरू सक्नुहोस्: अर्डर खुला हुँदा कर दर बदलिन सक्दैन।
+msg_xtill_load_setup_file	सेटअप फाइल लोड गर्नुहोस्
+msg_setup_not_copy	सेटअप प्रतिले मात्र आफ्ना परिवर्तनहरू फाइलको रूपमा सेभ गर्न सक्छ।
+msg_xtill_save_setup_file	सेटअप फाइल सेभ गर्नुहोस्
+msg_setup_needs_yes	केही परिवर्तनलाई पहिले तपाईंको छुट्टै सहमति चाहिन्छ।
+msg_setup_wrong_shop	यी परिवर्तनहरू अर्को पसलका लागि बनाइएका हुन्।
+msg_setup_is_copy	यो फाइल सेटअप सहयोगका लागि पसलको प्रति हो। सहयोगीको यन्त्रमा सेटअप प्रतिको रूपमा खोल्नुहोस्।
+msg_setup_undone_already	यो आयात पहिले नै पूर्ववत् गरिसकिएको छ।
+msg_setup_copy_no_bills	यो सेटअप प्रति हो: यसले बिल लिन सक्दैन। आफ्ना परिवर्तनहरू फाइलको रूपमा सेभ गरेर पसलमा पठाउनुहोस्।
+msg_setup_not_setup	यो Khaynjo सेटअप फाइल होइन।
+msg_setup_unknown_kind	यो सेटअप फाइलमा यो Khaynjo ले नचिनेको कुरा छ। पहिले एप अपडेट गर्नुहोस्।
+msg_setup_damaged	यो सेटअप फाइल बिग्रिएको वा अपूर्ण छ। फेरि माग्नुहोस्।
+msg_setup_newer	यो सेटअप फाइल नयाँ Khaynjo ले बनाएको हो। पहिले एप अपडेट गर्नुहोस्।
+msg_setup_not_fresh	यो पसलमा पहिले नै बिल छन्, त्यसैले नयाँ पसलको रूपमा लोड हुन सक्दैन।
+msg_xtill_undo_setup_import	सेटअप आयात पूर्ववत् गर्नुहोस्
+msg_setup_nothing_to_apply	लागू गर्न केही छैन

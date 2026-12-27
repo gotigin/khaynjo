@@ -191,6 +191,18 @@ settings_sec_bill	Faktuur- en KOT-formaat
 settings_sec_selling	Skemas en verkope
 bill_kot_tab_bill	Faktuur
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	Word as 'n PDF op A4-bladsye op WhatsApp gestuur; 'n lang rekening gaan voort op meer bladsye. Totdat jy dit hier verander, bly dit dieselfde as die rekening.
+wa_format_reset_done	Die WhatsApp-rekening is weer dieselfde as die rekening
+bill_kot_tab_sms	SMS
+sms_bill_default	Dankie vir jou besoek aan {shop}. Rekening {bill_no}, totaal {total}, {date}.
+sms_format_note	Word as 'n SMS van die winkel se SMS-foon na die klant se nommer gestuur. Skryf jou eie teks of hou hierdie een; tik 'n veld om dit by te voeg.
+sms_format_ph	Jou rekening-SMS-teks
+sms_count_line	Elke rekening gebruik {n} SMS: {used} karakters, een SMS hou {per}.
+sms_no_gateway	Nog geen SMS-foon gekoppel nie. Koppel dit in Instellings → SMS; dan kan die toonbank SMS merk.
+sms_format_reset_done	Die rekening-SMS gebruik weer die klaargemaakte teks
+sms_send_bill	Stuur SMS
+sms_bill_waits	die rekening-SMS wag: die SMS-foon antwoord nie
 settings_sec_alerts	Waarskuwingsberigte
 alerts_help	Hoe lank bly statusboodskappe op die skerm vir jou (hierdie aanmelding).
 snack_secs_ph	Sekondes (3–60, standaard 10)
@@ -336,6 +348,7 @@ device_use_q	Hoe sal hierdie toestel gebruik word?
 choose_server	Kies 'n bediener
 choose_server_hint	Open 'n bestaande bediener of skep een vir 'n ander besigheid.
 create_new_server	Skep nuwe bediener
+shop_open_elsewhere	Hierdie winkel is reeds oop in 'n ander Khaynjo-venster op hierdie rekenaar. Gebruik daardie venster, of maak dit toe en probeer weer.
 open_server	Maak oop
 new_server_name_ph	Nuwe bediener naam (opsioneel)
 server_remove_pin_ph	Eienaar se PIN om 'n bediener te verwyder
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Nuwe partytipe (Voorsienaar)
 next_order	Volgende bestelling (skoon skrifbord)
 nav_drafts	Konsepte
 park_draft	Sit konsep opsy
-drafts_help	Toonbankbestellings wat jy halfpad opsy gesit het — hulle kom eers in die boeke ná «Neem betaling aan». Tik op 'n kaart om in «Bestelling» voort te gaan; «Gooi konsep weg» verwyder die konsep. «Dag sluit» vee hulle nie uit nie.
+drafts_help	Oop toonbankbestellings wat jy halfpad opsy gesit het — hulle kom eers in die boeke ná «Neem betaling aan». In «Bestelling» («Toonbank», «Afhaal» of «Levering») sit «Sit konsep opsy» die oop mandjie hier, en «Verdeel rekening» ook. Tik op 'n kaart om in «Bestelling» voort te gaan; «Gooi konsep weg» verwyder die konsep. «Dag sluit» vee hulle nie uit nie.
 drafts_park_nothing	Niks om opsy te sit nie — voeg items by die mandjie
 drafts_park_counter_only	«Sit konsep opsy» is net vir toonbankbestellings — verlaat die tafelbestelling of gebruik «Saal»
 drafts_parked	Opsy gesit in «Konsepte» — die toonbank is vry
@@ -520,7 +533,7 @@ drafts_discard	Gooi konsep weg
 drafts_discarded	Konsep weggegooi
 drafts_gone	Daardie konsep is nie meer op die lys nie
 drafts_closed	Daardie konsep is reeds betaal of weggegooi
-drafts_empty	Nog geen konsepte nie. Voeg by «Toonbank» geregte by en tik op «Sit konsep opsy».
+drafts_empty	Nog geen konsepte nie.
 drafts_card_kind	Konsep
 drafts_card_no_lines	Geen reëls nie
 drafts_card_lines	reëls
@@ -599,11 +612,13 @@ floor_zoom_auto	Outomaties
 backup_auto	Word outomaties elke dag geback-up · laaste {when} · die laaste 14 dae word bewaar in {dir}.
 backup_auto_none	Word outomaties elke dag geback-up — die eerste een begin nou.
 backup_copy_to	Kopieë gaan ook na {dir}.
+backup_store_note	Dit is die Microsoft Store-toep: as jy dit deïnstalleer, word hierdie winkel en sy back-ups van hierdie rekenaar verwyder. Om 'n kopie elders te hou, gebruik "Kopieer ook back-ups na 'n map…".
 backup_copy_btn	Kopieer ook back-ups na 'n map…
 autostart_off	Begin met hierdie rekenaar
 autostart_on	Begin met hierdie rekenaar ✓ — tik om te stop
 autostart_done_on	Hierdie rekenaar open nou die app wanneer dit begin — die winkel se server is terug na 'n stroomonderbreek.
 autostart_done_off	Hierdie rekenaar open nie meer die app wanneer dit begin nie.
+autostart_off_in_windows	Windows het dit afgeskakel. Skakel Khaynjo aan in Opstartprogramme.
 device_forgotten	Die winkel het hierdie toestel vergeet — paar dit weer met die huidige kode van die winkel. Bestellings wat daarop wag, word bewaar.
 lan_offline	Winkel se server onbereikbaar
 forget_device	Vergeet
@@ -791,12 +806,19 @@ cloud_sending_code	Stuur tans kode …
 cloud_code_sent	Kode gestuur na {phone}. Voer dit hieronder in.
 cloud_continue_with	Gaan voort met {provider}
 cloud_finish_in_browser	Voltooi aanmelding met {provider} in jou blaaier …
+cloud_browser_wait_left	Die wag eindig oor {time}.
+cloud_open_page_again	Maak die bladsy weer oop
 cloud_shop	Wolkwinkel
+cloud_shop_on_web	Koop of hernu Khaynjo Cloud op khaynjo.com
 cloud_sign_out	Meld af
 cloud_signed_out	Afgemeld. Hierdie winkel sinkroniseer nie meer vanaf hierdie toestel nie; sy kopie in die wolk word bewaar.
 cloud_sign_out_shop_device	Meld die winkel af op die winkeltoestel
 cloud_sign_out_owner_only	Slegs die eienaar kan hierdie winkel by Khaynjo-wolk afmeld
 cloud_sign_out_nothing	Hierdie winkel is nie by Khaynjo-wolk aangeteken nie
+cloud_delete_or_restore	Skrap of herstel rekening
+cloud_delete_or_restore_help	Maak khaynjo.com/account/delete oop, waar jy jou Khaynjo-rekening en sy wolkdata kan skrap, of 'n rekening wat jy geskrap het, kan terugkry. Die winkel op hierdie toestel bly.
+cloud_delete_opening	Maak die rekeningbladsy in jou blaaier oop…
+cloud_restore_deleted_first	Hierdie winkel was op 'n Khaynjo-rekening met jou e-pos wat jy geskrap het, en sy wolkdata word bewaar. Niks hier is verander nie. Om dit met {user} te gebruik, druk {button}, meld daar aan met {user} en kies Herstel my winkel. Meld dan weer hier aan.
 unmark	Onmerk
 update_my_password	Update my wagwoord
 update_my_pin	Update my aanmelding
@@ -1066,6 +1088,12 @@ servers_found_pick	Tik die winkel wat jy wil verbind.
 server_host_selected	Gebruik {host} — voer die paaringskode in, dan Paar nou.
 print_bill	Druk rekening
 table_actions	Tabela aksies
+order_actions	Bestelling-aksies
+fire_nothing_held	Niks word gehou nie — tik eers op «Hou» by 'n gereg, dan stuur «Brand kursus» dit
+hold_already_sent	Daardie gereg is reeds by die kombuis — kanselleer dit eerder
+split_keep_one	Laat ten minste een gereg op hierdie rekening
+split_counter_done	Aparte rekening gemaak — dit is in «Konsepte»; tik dit daar om die betaling aan te neem
+split_evenly_counter_done	Verdeel in {n} rekeninge — die ander is in «Konsepte»
 move_merge_table	Verplaas / kombineer tafel
 move_help	Verplaas hierdie seël se bestelling na 'n vrye tafel, of kombineer dit met 'n lopende een.
 move_target_ph	Tafel naam (bv. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Hierdie winkel het geen wolkplan nie, so die wolk hou 
 msg_cloud_restore_ended	Hierdie winkel se wolkplan het verval, so sy data kan nie meer afgelaai word nie. Hernu dit in die Wolkwinkel en probeer weer.
 msg_cloud_restore_support_only	Hierdie winkel se plan dek net ondersteuning, so die wolk hou geen van sy data nie.
 msg_cloud_restore_failed	Die aflaai het gestop voordat dit klaar was ({why}). Niks is op hierdie toestel gehou nie en die winkel se data is veilig in die wolk. Probeer weer.
-msg_cloud_restore_done	Die winkel is terug uit Khaynjo Cloud: {n} verandering(e) afgelaai. Stel ’n eienaar-PIN om dit oop te maak.
+msg_cloud_restore_done	Die winkel is terug uit Khaynjo Cloud: {n} verandering(e) afgelaai. Voer jou eienaar-PIN in, of kies ’n nuwe een, om dit oop te maak.
 msg_cloud_restore_other_device	Hierdie winkel is nog op ’n ander toestel oop. Totdat daardie toestel stop, ontvang hierdie een net sy veranderinge.
 msg_cloud_restore_downloading	Laai die winkel af uit Khaynjo Cloud…
 msg_cloud_restore_has_books	Hierdie winkel het reeds sy eie boeke hier, so ’n ander winkel kan nie daarin herstel word nie.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Toestelle en data
 settings_grp_cloud	Boodskappe en wolk
 settings_side_menu	Sybalk: watter skerms wys, en hul volgorde
 settings_side_menu_title	Sybalk
+act_setup_loaded	Opstellingslêer gelaai
+act_setup_undone	Opstelling-invoer ongedaan gemaak
+setup_files_title	Winkel-opstellingslêer
+setup_files_help	Skuif ’n winkel se opstelling tussen toestelle sonder om daarby aan te meld: spyskaart, pryse, foto’s, tafels, personeel (nooit hul PIN’s nie) en instellings. Nooit rekeninge of betalings nie.
+setup_save_btn	Stoor winkel-opstelling as ’n lêer…
+setup_help_btn	Stuur ’n kopie vir hulp met opstelling…
+setup_load_btn	Laai ’n opstellingslêer…
+setup_undo_btn	Maak die laaste opstelling-invoer ongedaan
+setup_changes_btn	Stoor my veranderinge as ’n lêer…
+setup_open_copy	Maak ’n opstellingskopie oop…
+setup_copy_banner	Dit is ’n opstellingskopie van {shop}. Dit neem geen rekeninge nie en gaan nooit na die wolk nie. Maak die veranderinge, stoor dit dan as ’n lêer en stuur dit na die winkel.
+setup_review_title	Kyk wat die lêer verander
+setup_review_from	Van {who}, gemaak {when}. Gemerk ✓: {n} van {m} veranderinge.
+setup_review_before	Hierdie lêer is al voorheen hier gelaai.
+setup_review_open_orders	Sommige bestellings is oop: belastingkoerse verander eers nadat hulle gesluit is.
+setup_review_tap	Reëls met ✓ sal toegepas word: tik op ’n reël om sy ✓ by te voeg of te verwyder. ’n Reël met ? vra watter een bedoel word: tik daarop om te kies.
+setup_yes_off	Tik hier om in te stem tot die veranderinge gemerk ⚠ (geld, belasting, regte)
+setup_yes_on	✓ Jy stem in tot die veranderinge gemerk ⚠ (geld, belasting, regte)
+setup_apply	Pas die gemerkte veranderinge toe ({n})
+setup_line_add	byvoeg
+setup_line_remove	verwyder
+setup_line_new	as nuut byvoeg
+setup_line_same	dieselfde as “{name}”
+setup_line_conflict	ook hier verander: joune bly tensy jy dit ✓ merk
+setup_val_changed	verander
+setup_val_photo	nuwe foto
+setup_val_empty	leeg
+setup_val_on	aan
+setup_val_off	af
+setup_applied	Opstelling gelaai ({n} veranderinge). Om dit ongedaan te maak: Instellings → Back-up → Maak die laaste opstelling-invoer ongedaan.
+setup_saved	Opstellingslêer gestoor.
+setup_save_failed	Kon nie die opstellingslêer stoor nie.
+setup_nothing	Niks in hierdie lêer verander hierdie winkel nie.
+setup_undone	Opstelling-invoer ongedaan gemaak: {n} teruggesit, {k} behou omdat hulle sedertdien verander het.
+setup_first_summary	Laai die opstelling van “{shop}” wat deur {who} voorberei is? Dit maak {n} veranderinge in hierdie nuwe winkel: {what}. Personeel kry hul PIN’s later van jou.
+setup_load_it	Laai dit
+setup_copy_opened	Opstellingskopie van {shop} oopgemaak. Kies ’n PIN daarvoor, maak die veranderinge, en stoor dit dan as ’n lêer in Instellings → Back-up.
+setup_copy_name	{shop} (opstellingskopie)
+setup_kind_unit	Eenheid
+setup_kind_conversion	Eenheidsomskakeling
+setup_kind_tax_rate	Belastingkoers
+setup_kind_station	Keukenstasie
+setup_kind_category	Kategorie
+setup_kind_area	Area
+setup_kind_table	Tafel
+setup_kind_offer	Aanbod
+setup_kind_dish	Gereg
+setup_kind_staff	Personeel
+setup_kind_customer	Klant
+setup_kind_setting	Winkelinstelling
+setup_field_name	naam
+setup_field_price	prys
+setup_field_photo	foto
+setup_field_category	kategorie
+setup_field_station	keukenstasie
+setup_field_tax	belasting
+setup_field_aliases	ander name
+setup_field_available	beskikbaar
+setup_field_role	rol
+setup_field_rights	regte
+setup_field_phone	foon
+setup_field_note	nota
+setup_field_active	aan of af
+setup_field_recipe	resep
+setup_field_stock	voorraadopsporing
+setup_field_order	volgorde
+setup_field_area	area
+setup_field_rate	koers
+setup_field_details	besonderhede
+setup_set_bill	rekeningformaat
+setup_set_kot	kombuisbewyse
+setup_set_tax	belasting
+setup_set_pay	betalings
+setup_set_shop	winkelnaam en logo
+setup_set_screens	skerms en sybalk
+setup_set_other	ander instellings
+pin_hint_old_or_new	Jou eienaar-PIN het uit die wolk teruggekom: voer dit in, of kies ’n nuwe een
+msg_setup_photo_damaged	’n Foto in die opstellingslêer is beskadig. Vra weer vir die lêer.
+msg_setup_copy_no_tills	’n Opstellingskopie kan nie ekstra kasregisters hê nie.
+msg_setup_copy_no_cloud	’n Opstellingskopie bly op hierdie toestel en gaan nooit na die wolk nie.
+msg_setup_open_orders	Voltooi eers die oop bestellings: belastingkoerse kan nie verander terwyl bestellings oop is nie.
+msg_xtill_load_setup_file	’n Opstellingslêer laai
+msg_setup_not_copy	Slegs ’n opstellingskopie kan sy veranderinge as ’n lêer stoor.
+msg_xtill_save_setup_file	’n Opstellingslêer stoor
+msg_setup_needs_yes	Sommige veranderinge het eers jou aparte ja nodig.
+msg_setup_wrong_shop	Hierdie veranderinge is vir ’n ander winkel gemaak.
+msg_setup_is_copy	Hierdie lêer is ’n winkel se kopie vir hulp met opstelling. Maak dit oop as ’n opstellingskopie op ’n helper se toestel.
+msg_setup_undone_already	Hierdie invoer is reeds ongedaan gemaak.
+msg_setup_copy_no_bills	Dit is ’n opstellingskopie: dit kan nie rekeninge neem nie. Stoor jou veranderinge as ’n lêer en stuur dit na die winkel.
+msg_setup_not_setup	Dit is nie ’n Khaynjo-opstellingslêer nie.
+msg_setup_unknown_kind	Hierdie opstellingslêer bevat iets wat hierdie Khaynjo nie ken nie. Dateer eers die app op.
+msg_setup_damaged	Hierdie opstellingslêer is beskadig of onvolledig. Vra weer daarvoor.
+msg_setup_newer	Hierdie opstellingslêer is deur ’n nuwer Khaynjo gemaak. Dateer eers die app op.
+msg_setup_not_fresh	Hierdie winkel het reeds rekeninge, dus kan dit nie as ’n nuwe winkel laai nie.
+msg_xtill_undo_setup_import	’n Opstelling-invoer ongedaan maak
+msg_setup_nothing_to_apply	Niks om toe te pas nie

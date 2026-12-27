@@ -75,6 +75,10 @@ import {
 } from "./shop-catalog.js";
 // Local page → this machine's khaynjo-cloud API; the real domain → production.
 import { CLOUD_API_BASE } from "./site-env.js";
+// Deleting the account (/account/delete) and getting a deleted one back.
+import { initDeletion, onDeletePage, paintDeletion } from "./account-delete.js";
+// Onsite help from an agent: asking, the quote, paying Gotigin, complaints.
+import { initOnsite, paintOnsite } from "./onsite-jobs.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -846,8 +850,27 @@ const AGENT_ROLE_LABEL = {
   sales_and_support: () => T("acct_agent_role_sales_and_support", "Sales & Support"),
 };
 
+/** Where the agent card sits on the page when no checkout waits on it. */
+let agentCardHome = null;
+
+/** A checkout waits on the agent card: it is the next step, so it goes to
+ * the top of the signed-in page (below the account card would leave it
+ * halfway down, after the shop and offer cards). */
+function showAgentGateAtTop() {
+  const card = els.cardAgent;
+  const page = card?.parentElement;
+  if (!card || !page) return;
+  if (!agentCardHome) agentCardHome = { page, next: card.nextElementSibling };
+  page.insertBefore(card, page.firstElementChild);
+  card.hidden = false;
+  card.scrollIntoView({ block: "start", behavior: "smooth" });
+}
+
 function hideAgentGate() {
   if (els.cardAgent) els.cardAgent.hidden = true;
+  if (els.cardAgent && agentCardHome) {
+    agentCardHome.page.insertBefore(els.cardAgent, agentCardHome.next);
+  }
   agentGate = null;
   agentLookup = null;
   agentSelectedRole = "";
@@ -1073,8 +1096,7 @@ async function autoCheckout(user, markedLine) {
     }
     hideAgentGate();
     agentGate = { user, line, provider, markedLine: line };
-    els.cardAgent.hidden = false;
-    els.cardAgent.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    showAgentGateAtTop();
   } catch (err) {
     // The raw error is for developers (console); the customer reads it in
     // their language.
@@ -1188,9 +1210,21 @@ function onPaddleCompleted(ev) {
   })();
 }
 
+/** Paddle.js checkout settings: overlay, multi-page (never express), with
+ * the "add a tax number" option shown so a business can enter its GSTIN. */
+const CHECKOUT_SETTINGS = {
+  displayMode: "overlay",
+  theme: "light",
+  variant: "multi-page",
+  showAddTaxId: true,
+};
+
 /** Paddle.js overlay — keeps the account page; no full navigation. Paddle is
  * set up once per page: its callback reads who is signed in at the event. */
-async function openPaddleOverlay(transactionId, billingCfg) {
+async function openPaddleOverlay(transactionId, billingCfg, handler = null) {
+  // An onsite job's payment hands Paddle's events to its own handler; a
+  // cloud year's leaves it unset (the events below).
+  window.__kumkajPaddleHandler = handler;
   const token = billingCfg?.paddle_client_token;
   if (!token) throw new CloudRefusal({ error: "Paddle client token missing from billing config", code: "provider_unavailable" }, 0, "Billing config");
   // Blocked or unreachable Paddle.js (an ad blocker, a network filter):
@@ -1210,9 +1244,23 @@ async function openPaddleOverlay(transactionId, billingCfg) {
     if ((billingCfg.paddle_env || billingCfg.mode) === "sandbox") {
       Paddle.Environment.set("sandbox");
     }
+    // Paddle Retain knows a returning buyer by Paddle's own customer id
+    // (ctm_…, from their last paid checkout); never our id or the email.
+    const customer = billingCfg.paddle_customer_id;
     Paddle.Initialize({
       token,
+      // A checkout opened by transactionId takes its settings from here.
+      // showAddTaxId keeps "add a tax number" (an Indian buyer's GSTIN) on
+      // the payment window; it is never the express variant, which hides it.
+      checkout: { settings: { ...CHECKOUT_SETTINGS } },
+      ...(typeof customer === "string" && /^ctm_[A-Za-z0-9]+$/.test(customer)
+        ? { pwCustomer: { id: customer } }
+        : {}),
       eventCallback(ev) {
+        if (typeof window.__kumkajPaddleHandler === "function") {
+          window.__kumkajPaddleHandler(ev);
+          return;
+        }
         const name = ev?.name || ev?.type || "";
         if (name === "checkout.completed") onPaddleCompleted(ev);
         if (
@@ -1247,7 +1295,7 @@ async function openPaddleOverlay(transactionId, billingCfg) {
   }
   Paddle.Checkout.open({
     transactionId,
-    settings: { displayMode: "overlay", theme: "light" },
+    settings: { ...CHECKOUT_SETTINGS },
   });
 }
 
@@ -1570,6 +1618,13 @@ async function readCloudAccount(user) {
     // /v1/me first: it makes a new person's account. The rest only read it,
     // so they go together, not one after another.
     await Promise.all([paintShops(idToken), paintBillingPlans(user, idToken)]);
+    void paintOnsite(
+      user,
+      (accountShops || []).map((r) => ({
+        id: r.id,
+        label: r.name.key ? M(r.name.key, r.name.english, r.name.values) : r.name.text,
+      }))
+    );
     if (auto?.action === "start") await autoCheckout(user, auto.line);
   } catch (err) {
     if (els.cloudUser) els.cloudUser.textContent = T("acct_unavailable", "Unavailable");
@@ -1622,6 +1677,7 @@ function renderSession(user) {
     paintPasswordCard(user);
     paintSessionText(user);
     void paintCloudAccount(user);
+    void paintDeletion(user);
   } else {
     if (agentGate?.line) giveUpCheckoutMark(agentGate.line);
     hideAgentGate();
@@ -1629,6 +1685,8 @@ function renderSession(user) {
     els.session.hidden = true;
     paintSessionText(null);
     paintCloudPlaceholders();
+    void paintDeletion(null);
+    void paintOnsite(null);
   }
 }
 
@@ -2038,7 +2096,47 @@ function wire() {
     })());
   });
 
-  captureReturnTo();
+  if (onDeletePage()) {
+    // Deleting: never sent on to another page after signing in again.
+    try {
+      sessionStorage.removeItem(NEXT_KEY);
+    } catch (_) {}
+  } else {
+    captureReturnTo();
+  }
+  initDeletion({
+    api: CLOUD_API_BASE,
+    T,
+    M,
+    showError,
+    showOk,
+    setBusy,
+    friendlyError,
+    dateText,
+    currentUser: () => auth.currentUser,
+    signOutForFresh: async () => {
+      await doSignOut();
+      showOk(T("del_sign_in_now", "Now sign in again to continue deleting."));
+    },
+  });
+
+  initOnsite({
+    api: CLOUD_API_BASE,
+    T,
+    showError,
+    showOk,
+    setBusy,
+    dateText,
+    currentUser: () => auth.currentUser,
+    billingConfig: async (user) => {
+      const res = await fetch(`${CLOUD_API_BASE}/v1/billing/config`, {
+        headers: { Authorization: `Bearer ${await user.getIdToken()}` },
+      });
+      if (!res.ok) throw new CloudRefusal(await res.json().catch(() => ({})), res.status, "Billing config");
+      return res.json();
+    },
+    openPaddle: (transactionId, cfg, handler) => openPaddleOverlay(transactionId, cfg, handler),
+  });
 
   // Language picked or its pack arrived (site-i18n.js): repaint the words this
   // script wrote. No network: the cloud / checkout calls are not repeated.

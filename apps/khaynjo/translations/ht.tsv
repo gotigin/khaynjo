@@ -191,6 +191,18 @@ settings_sec_bill	Fòma kont ak KOT
 settings_sec_selling	Pwomosyon ak vant
 bill_kot_tab_bill	Kont
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	Li voye sou WhatsApp kòm PDF sou paj A4; yon fakti ki long kontinye sou lòt paj. Jiskaske ou chanje l isit la, li rete menm jan ak fakti a.
+wa_format_reset_done	Fakti WhatsApp la menm jan ak fakti a ankò
+bill_kot_tab_sms	SMS
+sms_bill_default	Mèsi paske ou vizite {shop}. Fakti {bill_no}, total {total}, {date}.
+sms_format_note	Li voye kòm mesaj tèks soti nan telefòn SMS magazen an pou nimewo kliyan an. Ekri pwòp tèks ou oswa kenbe sa a; tape yon chan pou ajoute l.
+sms_format_ph	Tèks SMS fakti ou
+sms_count_line	Chak fakti itilize {n} SMS: {used} karaktè, yon SMS kenbe {per}.
+sms_no_gateway	Poko gen okenn telefòn SMS ki konekte. Konekte l nan Paramèt → SMS; apre sa kontwa a ka make SMS.
+sms_format_reset_done	SMS fakti a itilize tèks ki pare a ankò
+sms_send_bill	Voye SMS
+sms_bill_waits	SMS fakti a ap tann: telefòn SMS la pa reponn
 settings_sec_alerts	Alèt
 alerts_help	Konbyen tan mesaj eta yo rete sou ekran pou ou (antre sa a).
 snack_secs_ph	Segond (3–60, default 10)
@@ -336,6 +348,7 @@ device_use_q	Kijan aparèy sa a pral sèvi?
 choose_server	Chwazi yon sèvè
 choose_server_hint	Louvri yon sèvè ki egziste, oswa kreye youn pou yon lòt biznis.
 create_new_server	Kreye nouvo sèvè
+shop_open_elsewhere	Boutik sa a deja louvri nan yon lòt fenèt Khaynjo sou òdinatè sa a. Sèvi ak fenèt sa a, oswa fèmen l epi eseye ankò.
 open_server	Louvri
 new_server_name_ph	Non nouvo sèvè (opsyonèl)
 server_remove_pin_ph	PIN pwopriyetè pou retire yon sèvè
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Kalite nouvo patnè (Founisè)
 next_order	Pwochen kòmand (efase biwo)
 nav_drafts	Bouyon
 park_draft	Sove kòm bouyon
-drafts_help	Kòmand kontwa ou te mete sou kote nan mitan — yo pa antre nan liv yo anvan «Pran peman». Tape yon kat pou kontinye nan «Kòmand»; «Efase bouyon» efase bouyon an. «Fèmti jounen» pa efase yo.
+drafts_help	Kòmand kontwa ou te mete sou kote nan mitan — yo pa antre nan liv yo anvan «Pran peman». Nan «Kòmand» («Kontwa», «Pou pote» oswa «Livrezon»), «Sove kòm bouyon» mete panye ki louvri a isit la, e «Separe kont» fè menm bagay la tou. Tape yon kat pou kontinye nan «Kòmand»; «Efase bouyon» efase bouyon an. «Fèmti jounen» pa efase yo.
 drafts_park_nothing	Pa gen anyen pou mete sou kote — ajoute atik nan panye a
 drafts_park_counter_only	«Sove kòm bouyon» se sèlman pou kòmand kontwa — kite kòmand tab la, oswa itilize «Sal»
 drafts_parked	Sove nan «Bouyon» — kontwa a lib
@@ -520,7 +533,7 @@ drafts_discard	Efase bouyon
 drafts_discarded	Bouyon efase
 drafts_gone	Bouyon sa a pa sou lis la ankò
 drafts_closed	Bouyon sa a te deja peye oswa efase
-drafts_empty	Poko gen bouyon. Nan «Kontwa», ajoute pla epi tape «Sove kòm bouyon».
+drafts_empty	Poko gen bouyon.
 drafts_card_kind	Bouyon
 drafts_card_no_lines	Pa gen liy
 drafts_card_lines	liy
@@ -599,11 +612,13 @@ floor_zoom_auto	Oto
 backup_auto	Sovgad otomatik chak jou · dènye {when} · 14 dènye jou yo kenbe nan {dir}.
 backup_auto_none	Sovgad otomatik chak jou — premye a ap fèt nan yon moman.
 backup_copy_to	Kopi yo ale tou nan {dir}.
+backup_store_note	Sa a se aplikasyon Microsoft Store la: si ou dezenstale l, li efase boutik sa a ak sovgad li yo sou òdinatè sa a. Pou kenbe yon kopi yon lòt kote, sèvi ak "Kopye sovgad nan yon dosye tou…"
 backup_copy_btn	Kopye sovgad nan yon dosye tou…
 autostart_off	Kòmanse ak òdinatè sa a
 autostart_on	Kòmanse ak òdinatè sa a ✓ — peze pou sispann
 autostart_done_on	Òdinatè sa a louvri aplikasyon an lè li kòmanse — sèvè boutik la tounen apre yon koupay kouran.
 autostart_done_off	Òdinatè sa a pa louvri aplikasyon an ankò lè li kòmanse.
+autostart_off_in_windows	Windows fèmen sa a. Limen Khaynjo nan aplikasyon demaraj yo.
 device_forgotten	Boutik la bliye aparèy sa a — makonnen l ankò ak kòd aktyèl boutik la. Kòmand k ap tann sou li kenbe.
 lan_offline	Sèvè boutik la pa ka jwenn
 forget_device	Bliye
@@ -791,12 +806,19 @@ cloud_sending_code	Ap voye kòd...
 cloud_code_sent	Kòd la voye bay {phone}. Antre l anba a.
 cloud_continue_with	Kontinye ak {provider}
 cloud_finish_in_browser	Fini konekte ak {provider} nan navigatè w...
+cloud_browser_wait_left	Atant lan ap sispann nan {time}.
+cloud_open_page_again	Louvri paj la ankò
 cloud_shop	Magazen nyaj
+cloud_shop_on_web	Achte oswa renouvle Khaynjo Cloud sou khaynjo.com
 cloud_sign_out	Dekonekte
 cloud_signed_out	Ou dekonekte. Boutik sa a p ap senkronize ankò depi aparèy sa a; kopi li nan nwaj la kenbe.
 cloud_sign_out_shop_device	Dekonekte boutik la sou aparèy boutik la
 cloud_sign_out_owner_only	Se sèl Pwopriyetè a ki ka dekonekte boutik sa a nan nwaj Khaynjo
 cloud_sign_out_nothing	Boutik sa a pa siyen an nan nwaj Khaynjo
+cloud_delete_or_restore	Efase oswa remete kont
+cloud_delete_or_restore_help	Louvri khaynjo.com/account/delete, kote ou ka efase kont Khaynjo ou ak done nwaj li yo, oswa reprann yon kont ou te efase. Boutik ki sou aparèy sa a rete.
+cloud_delete_opening	N ap louvri paj kont lan nan navigatè ou…
+cloud_restore_deleted_first	Boutik sa a te sou yon kont Khaynjo ak imèl ou ke ou te efase, epi done nwaj li yo kenbe. Pa gen anyen ki chanje isit la. Pou sèvi ak li ak {user}, peze {button}, konekte la ak {user} epi chwazi Remete boutik mwen. Apre sa konekte isit la ankò.
 unmark	Retire mak
 update_my_password	Mete modpas mwen ajou
 update_my_pin	Mete antre mwen ajou
@@ -1066,6 +1088,12 @@ servers_found_pick	Peze boutik ou vle konekte a.
 server_host_selected	Y ap sèvi ak {host} — antre kòd makonnen an, epi Makonnen kounye a.
 print_bill	Enprime kont
 table_actions	Aksyon tab
+order_actions	Aksyon kòmand
+fire_nothing_held	Pa gen anyen ki kenbe — tape «Kenbe» sou yon pla anvan, epi «Voye pwochen sèvis» ap voye l
+hold_already_sent	Pla sa a deja nan kizin nan — anile l pito
+split_keep_one	Kite omwen yon pla sou kont sa a
+split_counter_done	Kont apa a fèt — li nan «Bouyon»; tape l la pou pran peman l
+split_evenly_counter_done	Separe an {n} kont — lòt yo nan «Bouyon»
 move_merge_table	Deplase / mete tab ansanm
 move_help	Deplase kòmand tab sa a sou yon tab lib, oswa mete l ansanm ak youn k ap mache.
 move_target_ph	Non tab (pa egzanp D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Boutik sa a pa gen plan nwaj, kidonk nwaj la pa kenbe 
 msg_cloud_restore_ended	Plan nwaj boutik sa a fini, kidonk yo pa ka telechaje done li ankò. Renouvle l nan Boutik nwaj la epi eseye ankò.
 msg_cloud_restore_support_only	Plan boutik sa a se sipò sèlman, kidonk nwaj la pa kenbe okenn done li.
 msg_cloud_restore_failed	Telechajman an kanpe anvan li fini ({why}). Anyen pa rete sou aparèy sa a epi done boutik la an sekirite nan nwaj la. Eseye ankò.
-msg_cloud_restore_done	Boutik la tounen soti nan Khaynjo Cloud: {n} chanjman telechaje. Mete yon PIN mèt pou louvri l.
+msg_cloud_restore_done	Boutik la tounen soti nan Khaynjo Cloud: {n} chanjman telechaje. Antre PIN pwopriyetè ou a, oswa chwazi yon nouvo, pou louvri l.
 msg_cloud_restore_other_device	Boutik sa a toujou louvri sou yon lòt aparèy. Jiskaske aparèy sa a kanpe, sa a ap resevwa chanjman li yo sèlman.
 msg_cloud_restore_downloading	Ap telechaje boutik la depi Khaynjo Cloud…
 msg_cloud_restore_has_books	Boutik sa a deja gen pwòp liv li isit la, kidonk yo pa ka restore yon lòt boutik ladan l.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Aparèy ak done
 settings_grp_cloud	Mesaj ak nwaj
 settings_side_menu	Ba sou kote: ki ekran ki parèt, ak lòd yo
 settings_side_menu_title	Ba sou kote
+act_setup_loaded	Fichye konfigirasyon chaje
+act_setup_undone	Enpòtasyon konfigirasyon anile
+setup_files_title	Fichye konfigirasyon boutik
+setup_files_help	Deplase konfigirasyon yon boutik soti sou yon aparèy ale sou yon lòt san ou pa konekte ladan l: meni, pri, foto, tab, anplwaye (jamè PIN yo) ak paramèt. Jamè bòdwo oswa peman.
+setup_save_btn	Sove konfigirasyon boutik la kòm fichye…
+setup_help_btn	Voye yon kopi pou èd konfigirasyon…
+setup_load_btn	Chaje yon fichye konfigirasyon…
+setup_undo_btn	Anile dènye enpòtasyon konfigirasyon an
+setup_changes_btn	Sove chanjman mwen yo kòm fichye…
+setup_open_copy	Louvri yon kopi konfigirasyon…
+setup_copy_banner	Sa a se yon kopi konfigirasyon {shop}. Li pa pran bòdwo epi li pa janm ale nan nwaj la. Fè chanjman yo, apre sa sove yo kòm fichye epi voye l bay boutik la.
+setup_review_title	Gade sa fichye a chanje
+setup_review_from	Soti nan men {who}, fèt {when}. Make ✓: {n} sou {m} chanjman.
+setup_review_before	Fichye sa a te deja chaje isit la.
+setup_review_open_orders	Gen kòmand ki louvri: to taks yo ap chanje sèlman apre yo fin fèmen.
+setup_review_tap	Liy ki gen ✓ yo ap aplike: tape sou yon liy pou mete oswa retire ✓ li. Yon liy ki gen ? ap mande kilès ou vle di: tape l pou chwazi.
+setup_yes_off	Tape isit la pou dakò ak chanjman ki make ⚠ yo (lajan, taks, dwa)
+setup_yes_on	✓ Ou dakò ak chanjman ki make ⚠ yo (lajan, taks, dwa)
+setup_apply	Aplike chanjman ki make yo ({n})
+setup_line_add	ajoute
+setup_line_remove	retire
+setup_line_new	ajoute kòm nouvo
+setup_line_same	menm ak “{name}”
+setup_line_conflict	chanje isit la tou: pa w la rete sof si ou make l ✓
+setup_val_changed	chanje
+setup_val_photo	nouvo foto
+setup_val_empty	vid
+setup_val_on	limen
+setup_val_off	etenn
+setup_applied	Konfigirasyon chaje ({n} chanjman). Pou anile l: Paramèt → Sovgad → Anile dènye enpòtasyon konfigirasyon an.
+setup_saved	Fichye konfigirasyon sove.
+setup_save_failed	Pa t ka sove fichye konfigirasyon an.
+setup_nothing	Anyen nan fichye sa a pa chanje boutik sa a.
+setup_undone	Enpòtasyon konfigirasyon anile: {n} remete, {k} kenbe paske yo te chanje depi lè sa a.
+setup_first_summary	Chaje konfigirasyon “{shop}” {who} prepare a? Li fè {n} chanjman nan nouvo boutik sa a: {what}. Anplwaye yo ap jwenn PIN yo nan men ou pita.
+setup_load_it	Chaje l
+setup_copy_opened	Kopi konfigirasyon {shop} louvri. Chwazi yon PIN pou li, fè chanjman yo, apre sa sove yo kòm fichye nan Paramèt → Sovgad.
+setup_copy_name	{shop} (kopi konfigirasyon)
+setup_kind_unit	Inite
+setup_kind_conversion	Konvèsyon inite
+setup_kind_tax_rate	To taks
+setup_kind_station	Estasyon kwizin
+setup_kind_category	Kategori
+setup_kind_area	Zòn
+setup_kind_table	Tab
+setup_kind_offer	Pwomosyon
+setup_kind_dish	Plat
+setup_kind_staff	Anplwaye
+setup_kind_customer	Kliyan
+setup_kind_setting	Paramèt boutik
+setup_field_name	non
+setup_field_price	pri
+setup_field_photo	foto
+setup_field_category	kategori
+setup_field_station	estasyon kwizin
+setup_field_tax	taks
+setup_field_aliases	lòt non
+setup_field_available	disponib
+setup_field_role	wòl
+setup_field_rights	dwa
+setup_field_phone	telefòn
+setup_field_note	nòt
+setup_field_active	limen oswa etenn
+setup_field_recipe	resèt
+setup_field_stock	swivi stòk
+setup_field_order	lòd
+setup_field_area	zòn
+setup_field_rate	to
+setup_field_details	detay
+setup_set_bill	fòma bòdwo
+setup_set_kot	tikè kwizin
+setup_set_tax	taks
+setup_set_pay	peman
+setup_set_shop	non ak logo boutik
+setup_set_screens	ekran ak ba kote
+setup_set_other	lòt paramèt
+pin_hint_old_or_new	PIN pwopriyetè ou a tounen soti nan nwaj la: antre l, oswa chwazi yon nouvo
+msg_setup_photo_damaged	Yon foto nan fichye konfigirasyon an domaje. Mande fichye a ankò.
+msg_setup_copy_no_tills	Yon kopi konfigirasyon pa ka gen lòt kes.
+msg_setup_copy_no_cloud	Yon kopi konfigirasyon rete sou aparèy sa a epi li pa janm ale nan nwaj la.
+msg_setup_open_orders	Fini kòmand ki louvri yo anvan: to taks yo pa ka chanje pandan gen kòmand ki louvri.
+msg_xtill_load_setup_file	Chaje yon fichye konfigirasyon
+msg_setup_not_copy	Se sèlman yon kopi konfigirasyon ki ka sove chanjman li yo kòm fichye.
+msg_xtill_save_setup_file	Sove yon fichye konfigirasyon
+msg_setup_needs_yes	Gen chanjman ki bezwen yon wi apa nan men ou anvan.
+msg_setup_wrong_shop	Chanjman sa yo te fèt pou yon lòt boutik.
+msg_setup_is_copy	Fichye sa a se kopi yon boutik pou èd konfigirasyon. Louvri l kòm kopi konfigirasyon sou aparèy yon moun k ap ede.
+msg_setup_undone_already	Enpòtasyon sa a te deja anile.
+msg_setup_copy_no_bills	Sa a se yon kopi konfigirasyon: li pa ka pran bòdwo. Sove chanjman ou yo kòm fichye epi voye l bay boutik la.
+msg_setup_not_setup	Sa a se pa yon fichye konfigirasyon Khaynjo.
+msg_setup_unknown_kind	Fichye konfigirasyon sa a gen yon bagay Khaynjo sa a pa konnen. Mete aplikasyon an ajou anvan.
+msg_setup_damaged	Fichye konfigirasyon sa a domaje oswa li pa konplè. Mande l ankò.
+msg_setup_newer	Se yon Khaynjo pi nouvo ki fè fichye konfigirasyon sa a. Mete aplikasyon an ajou anvan.
+msg_setup_not_fresh	Boutik sa a gen bòdwo deja, kidonk li pa ka chaje kòm nouvo boutik.
+msg_xtill_undo_setup_import	Anile yon enpòtasyon konfigirasyon
+msg_setup_nothing_to_apply	Anyen pou aplike

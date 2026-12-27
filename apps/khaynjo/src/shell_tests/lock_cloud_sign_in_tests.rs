@@ -78,6 +78,7 @@ mod lock_cloud_sign_in_tests {
             billing: None,
             created_auth: false,
             shops: None,
+            claim: None,
         }
     }
 
@@ -508,6 +509,45 @@ mod lock_cloud_sign_in_tests {
         assert_eq!(verdict, cloud_auth::LockSignIn::OpenAsOwner);
     }
 
+    /// The account a shop was on was deleted (owner decisions 2026-12-24).
+    /// Kept for the person signing in (same verified email): nothing is
+    /// held or linked, and they are told to restore it on the website
+    /// first. Nothing kept: the shop is nobody's, and the Owner's PIN links
+    /// it to the new account, as a shop never linked.
+    #[test]
+    fn a_shop_whose_account_was_deleted() {
+        let mut shop = LockedShop::new();
+        {
+            let store = shop.st.store.as_ref().unwrap();
+            store.save_cloud_account_meta("acc-1", "asha", "old-uid", Some("asha@example.test")).unwrap();
+            store.note_cloud_owner("old-uid", Some("asha@example.test")).unwrap();
+        }
+        let mut back = signed_in("new-uid", "asha@example.test", &[]);
+        back.claim = Some("kept_for_you".into());
+        for owner_unlocked in [false, true] {
+            shop.st.set_session(owner_unlocked.then(|| shop.owner.clone()));
+            let (verdict, _) = shop.st.cloud_sign_in_verdict(&back).unwrap();
+            assert_eq!(verdict, cloud_auth::LockSignIn::RestoreDeletedFirst, "owner unlocked: {owner_unlocked}");
+        }
+        let line = shop.st.restore_deleted_first_line(&back);
+        assert!(line.contains("asha@example.test") && line.contains(&shop.st.t("cloud_delete_or_restore")), "{line}");
+        assert!(!line.contains('{'), "a hole was left: {line}");
+        assert_eq!(shop.st.store.as_ref().unwrap().cloud_firebase_uid().unwrap().as_deref(), Some("old-uid"), "the link moved");
+
+        back.claim = Some("free".into());
+        shop.st.set_session(None);
+        let (verdict, _) = shop.st.cloud_sign_in_verdict(&back).unwrap();
+        assert_eq!(verdict, cloud_auth::LockSignIn::WaitForOwnerPin);
+        shop.st.set_session(Some(shop.owner.clone()));
+        let (verdict, _) = shop.st.cloud_sign_in_verdict(&back).unwrap();
+        assert_eq!(verdict, cloud_auth::LockSignIn::LinkNow);
+
+        // Someone else's: as before.
+        back.claim = Some("taken".into());
+        let (verdict, _) = shop.st.cloud_sign_in_verdict(&back).unwrap();
+        assert_eq!(verdict, cloud_auth::LockSignIn::OtherAccountsShop);
+    }
+
     /// A shop an older build already linked to the second account: the
     /// second account no longer opens it once the cloud refused it, and the
     /// first account — the one the cloud lists it under — puts the link back
@@ -537,6 +577,9 @@ mod lock_cloud_sign_in_tests {
     #[test]
     fn the_lock_screen_holds_and_links_nothing_for_another_accounts_shop() {
         let ui = include_str!("../app/impl_06.rs");
+        let restore = ui.find("Ok((cloud_auth::LockSignIn::RestoreDeletedFirst, _)) => {").expect("the restore arm");
+        let arm = &ui[restore..restore + ui[restore..].find("Ok((cloud_auth::LockSignIn::WaitForOwnerPin").unwrap()];
+        assert!(arm.contains("pending_cloud_link = None") && !arm.contains("apply_cloud_link"), "{arm}");
         let at = ui.find("Ok((cloud_auth::LockSignIn::OtherAccountsShop, _)) => {").expect("the arm");
         let arm = &ui[at..at + 700];
         assert!(arm.contains("st.pending_cloud_link = None"), "{arm}");

@@ -103,7 +103,22 @@ These apply to **every** app in this workspace (Moklanjo, Kirano, Tabiyat, futur
 
 Workspace note: [`docs/DEV.md`](../../../docs/DEV.md) § Android packaging. Khaynjo and siblings all start at `version_code = 1`.
 
-**`targetSdkVersion`:** must be **≥ 36** (Play policy). Set in vendored cargo-makepad (`vendor/makepad-full/.../android/sdk.rs` `target_sdk_version`). `min_sdk_version` in Cargo stays lower (e.g. 26) for device reach.
+**`targetSdkVersion`:** must be **≥ 36** (Play policy since 2026-08-31). It comes from
+`patches/makepad/android-activity-bridge.patch` (cargo-makepad's `android/sdk.rs` and
+`mod.rs`), which `scripts/apply-android-activity-bridge.sh` applies on every package run —
+never a hand edit in `vendor/makepad-full`, which a fresh checkout does not have. The script
+also brings a tree bridged by an older version up to date (old copies go under `local/`).
+`min_sdk_version` in Cargo stays lower (e.g. 26) for device reach. Check a bundle with
+`bundletool dump manifest --bundle dist/khaynjo-android/khaynjo.aab`.
+
+**Back on Android 16 (targetSdk 36):** the system no longer calls `onBackPressed`; Back
+reaches the app through the `OnBackInvokedCallback` the bridge registers. Without it Back
+closed the app instead of going back a screen.
+
+**Payments policy:** Play requires its own billing for cloud storage and bans links from
+the app to a page that takes payment. The Android build names khaynjo.com in words and
+has no Cloud shop link (`cloud_auth::can_link_to_purchase`); the cloud emails the owner
+the pay link instead.
 
 **Each Play upload:**
 

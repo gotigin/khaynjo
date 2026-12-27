@@ -191,6 +191,18 @@ settings_sec_bill	Format notă și KOT
 settings_sec_selling	Scheme și vânzări
 bill_kot_tab_bill	Notă
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	Se trimite pe WhatsApp ca PDF pe pagini A4; o notă lungă continuă pe alte pagini. Până când o schimbați aici, rămâne la fel ca nota.
+wa_format_reset_done	Nota de pe WhatsApp este din nou la fel ca nota
+bill_kot_tab_sms	SMS
+sms_bill_default	Mulțumim că ați vizitat {shop}. Nota {bill_no}, total {total}, {date}.
+sms_format_note	Se trimite ca mesaj text de pe telefonul SMS al magazinului la numărul clientului. Scrieți propriul text sau păstrați-l pe acesta; atingeți un câmp pentru a-l adăuga.
+sms_format_ph	Textul SMS-ului cu nota
+sms_count_line	Fiecare notă folosește {n} SMS: {used} caractere, un SMS cuprinde {per}.
+sms_no_gateway	Niciun telefon SMS nu este asociat încă. Asociați-l în Setări → SMS; apoi casa poate bifa SMS.
+sms_format_reset_done	SMS-ul cu nota folosește din nou textul gata făcut
+sms_send_bill	Trimite SMS
+sms_bill_waits	SMS-ul cu nota așteaptă: telefonul SMS nu răspunde
 settings_sec_alerts	Alerte
 alerts_help	Cât rămân mesajele de stare pe ecran pentru tine (această autentificare).
 snack_secs_ph	Secunde (3–60, implicit 10)
@@ -336,6 +348,7 @@ device_use_q	Cum va fi folosit acest dispozitiv?
 choose_server	Alege un server
 choose_server_hint	Deschide un server existent sau creează unul pentru altă afacere.
 create_new_server	Creează server nou
+shop_open_elsewhere	Acest magazin este deja deschis într-o altă fereastră Khaynjo pe acest calculator. Folosiți acea fereastră sau închideți-o și încercați din nou.
 open_server	Deschide
 new_server_name_ph	Nume server nou (opțional)
 server_remove_pin_ph	PIN proprietar pentru a elimina un server
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Tip partener nou (Furnizor)
 next_order	Comanda următoare (golește tejgheaua)
 nav_drafts	Ciorne
 park_draft	Salvează ca ciornă
-drafts_help	Comenzi de la tejghea lăsate deoparte la jumătate — nu intră în evidență până la «Încasează plata». Apasă un card ca să-l reiei în «Comandă»; «Șterge ciorna» șterge ciorna. «Închidere de zi» nu le șterge.
+drafts_help	Comenzi de la tejghea lăsate deoparte la jumătate — nu intră în evidență până la «Încasează plata». În «Comandă» («Tejghea», «La pachet» sau «Livrare»), «Salvează ca ciornă» mută aici comanda deschisă, la fel și «Împarte nota». Apasă un card ca să-l reiei în «Comandă»; «Șterge ciorna» șterge ciorna. «Închidere de zi» nu le șterge.
 drafts_park_nothing	Nimic de salvat ca ciornă — adaugă articole în coș
 drafts_park_counter_only	«Salvează ca ciornă» este doar pentru comenzile de la tejghea — lasă comanda de la masă sau folosește «Sală»
 drafts_parked	Salvată în «Ciorne» — tejgheaua e liberă
@@ -520,7 +533,7 @@ drafts_discard	Șterge ciorna
 drafts_discarded	Ciornă ștearsă
 drafts_gone	Ciorna aceea nu mai este în listă
 drafts_closed	Ciorna aceea a fost deja plătită sau ștearsă
-drafts_empty	Nicio ciornă încă. În «Tejghea», adaugă preparate și apasă «Salvează ca ciornă».
+drafts_empty	Nicio ciornă încă.
 drafts_card_kind	Ciornă
 drafts_card_no_lines	Niciun articol
 drafts_card_lines	articole
@@ -599,11 +612,13 @@ floor_zoom_auto	Automat
 backup_auto	Copie de rezervă automată în fiecare zi · ultima {when} · ultimele 14 zile se păstrează în {dir}.
 backup_auto_none	Copie de rezervă automată în fiecare zi — prima pornește într-o clipă.
 backup_copy_to	Copiile merg și în {dir}.
+backup_store_note	Aceasta este aplicația din Microsoft Store: dacă o dezinstalați, acest magazin și copiile lui de rezervă se șterg de pe acest computer. Ca să păstrați o copie în altă parte, folosiți Copiază și copiile de rezervă într-un folder…
 backup_copy_btn	Copiază și copiile de rezervă într-un folder…
 autostart_off	Pornește cu acest calculator
 autostart_on	Pornește cu acest calculator ✓ — atinge ca să oprești
 autostart_done_on	Acest calculator deschide acum aplicația la pornire — serverul localului revine după o pană de curent.
 autostart_done_off	Acest calculator nu mai deschide aplicația la pornire.
+autostart_off_in_windows	Windows a dezactivat acest lucru. Activați Khaynjo în Aplicații de pornire.
 device_forgotten	Localul a uitat acest dispozitiv — împerechează-l din nou cu codul curent. Comenzile care așteaptă pe el se păstrează.
 lan_offline	Serverul localului e inaccesibil
 forget_device	Uită
@@ -791,12 +806,19 @@ cloud_sending_code	Se trimite codul…
 cloud_code_sent	Cod trimis la {phone}. Introduceți-l mai jos.
 cloud_continue_with	Continuați cu {provider}
 cloud_finish_in_browser	Finalizați conectarea cu {provider} în browser…
+cloud_browser_wait_left	Așteptarea se oprește în {time}.
+cloud_open_page_again	Deschide pagina din nou
 cloud_shop	Magazin cloud
+cloud_shop_on_web	Cumpărați sau reînnoiți Khaynjo Cloud pe khaynjo.com
 cloud_sign_out	Deconectare
 cloud_signed_out	V-ați deconectat. Acest magazin nu se mai sincronizează de pe acest dispozitiv; copia sa din cloud se păstrează.
 cloud_sign_out_shop_device	Deconectează localul de pe dispozitivul localului
 cloud_sign_out_owner_only	Doar Proprietarul poate deconecta acest local de la cloudul Khaynjo
 cloud_sign_out_nothing	Acest local nu este conectat la cloudul Khaynjo
+cloud_delete_or_restore	Șterge sau restaurează contul
+cloud_delete_or_restore_help	Deschide khaynjo.com/account/delete, unde vă puteți șterge contul Khaynjo și datele lui din cloud sau puteți recupera un cont pe care l-ați șters. Localul de pe acest dispozitiv rămâne.
+cloud_delete_opening	Se deschide pagina contului în browser…
+cloud_restore_deleted_first	Acest local era într-un cont Khaynjo cu e-mailul dumneavoastră, pe care l-ați șters, iar datele lui din cloud sunt păstrate. Nu s-a schimbat nimic aici. Ca să-l folosiți cu {user}, apăsați {button}, conectați-vă acolo cu {user} și alegeți Restaurează localul meu. Apoi conectați-vă din nou aici.
 unmark	Demarchează
 update_my_password	Actualizează parola mea
 update_my_pin	Actualizează autentificarea mea
@@ -1066,6 +1088,12 @@ servers_found_pick	Atinge localul la care vrei să te conectezi.
 server_host_selected	Se folosește {host} — introdu codul de împerechere, apoi Împerechează acum.
 print_bill	Tipărește nota
 table_actions	Acțiuni masă
+order_actions	Acțiuni comandă
+fire_nothing_held	Nimic nu e reținut — apasă mai întâi «Reține» pe un fel, apoi «Trimite felul» îl trimite
+hold_already_sent	Felul acesta e deja la bucătărie — anulează-l în schimb
+split_keep_one	Lasă cel puțin un fel pe această notă
+split_counter_done	Notă separată făcută — e în «Ciorne»; apasă-o acolo ca să încasezi plata
+split_evenly_counter_done	Împărțit în {n} note — celelalte sunt în «Ciorne»
 move_merge_table	Mută / unește masa
 move_help	Mută comanda acestei mese la o masă liberă sau unește-o cu una în curs.
 move_target_ph	Nume masă (ex. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Acest magazin nu are plan în cloud, deci cloudul nu p
 msg_cloud_restore_ended	Planul în cloud al acestui magazin s-a încheiat, deci datele lui nu mai pot fi descărcate. Reînnoiește-l în Magazinul cloud și încearcă din nou.
 msg_cloud_restore_support_only	Planul acestui magazin include doar asistență, deci cloudul nu păstrează nicio dată a lui.
 msg_cloud_restore_failed	Descărcarea s-a oprit înainte de final ({why}). Nimic nu a rămas pe acest dispozitiv, iar datele magazinului sunt în siguranță în cloud. Încearcă din nou.
-msg_cloud_restore_done	Magazinul a revenit din Khaynjo Cloud: {n} modificare/modificări descărcate. Setează un PIN de proprietar ca să-l deschizi.
+msg_cloud_restore_done	Magazinul a revenit din Khaynjo Cloud: {n} modificare/modificări descărcate. Introdu PIN-ul de proprietar sau alege unul nou ca să-l deschizi.
 msg_cloud_restore_other_device	Acest magazin este încă deschis pe alt dispozitiv. Până când acel dispozitiv se oprește, acesta doar îi primește modificările.
 msg_cloud_restore_downloading	Se descarcă magazinul din Khaynjo Cloud…
 msg_cloud_restore_has_books	Acest magazin are deja propriile registre aici, deci nu se poate restaura alt magazin în el.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Dispozitive și date
 settings_grp_cloud	Mesaje și cloud
 settings_side_menu	Bară laterală: ce ecrane apar și în ce ordine
 settings_side_menu_title	Bară laterală
+act_setup_loaded	Fișier de configurare încărcat
+act_setup_undone	Importul configurării anulat
+setup_files_title	Fișier de configurare a magazinului
+setup_files_help	Mută configurarea unui magazin între dispozitive fără să te conectezi la el: meniu, prețuri, poze, mese, personal (niciodată PIN-urile lor) și setări. Niciodată note sau plăți.
+setup_save_btn	Salvează configurarea magazinului ca fișier…
+setup_help_btn	Trimite o copie pentru ajutor la configurare…
+setup_load_btn	Încarcă un fișier de configurare…
+setup_undo_btn	Anulează ultimul import de configurare
+setup_changes_btn	Salvează modificările mele ca fișier…
+setup_open_copy	Deschide o copie de configurare…
+setup_copy_banner	Aceasta este o copie de configurare a {shop}. Nu încasează note și nu ajunge niciodată în cloud. Fă modificările, apoi salvează-le ca fișier și trimite-l magazinului.
+setup_review_title	Verifică ce schimbă fișierul
+setup_review_from	De la {who}, făcut {when}. Marcate ✓: {n} din {m} modificări.
+setup_review_before	Acest fișier a mai fost încărcat aici.
+setup_review_open_orders	Unele comenzi sunt deschise: cotele de taxă se schimbă doar după ce sunt închise.
+setup_review_tap	Rândurile cu ✓ vor fi aplicate: atinge un rând ca să adaugi sau să scoți ✓. Un rând cu ? întreabă la care te referi: atinge-l ca să alegi.
+setup_yes_off	Atinge aici ca să fii de acord cu modificările marcate ⚠ (bani, taxe, drepturi)
+setup_yes_on	✓ Ești de acord cu modificările marcate ⚠ (bani, taxe, drepturi)
+setup_apply	Aplică modificările marcate ({n})
+setup_line_add	adaugă
+setup_line_remove	elimină
+setup_line_new	adaugă ca nou
+setup_line_same	la fel ca „{name}”
+setup_line_conflict	schimbat și aici: al tău rămâne dacă nu îl marchezi ✓
+setup_val_changed	schimbat
+setup_val_photo	poză nouă
+setup_val_empty	gol
+setup_val_on	pornit
+setup_val_off	oprit
+setup_applied	Configurare încărcată ({n} modificări). Ca s-o anulezi: Setări → Copie de rezervă → Anulează ultimul import de configurare.
+setup_saved	Fișier de configurare salvat.
+setup_save_failed	Fișierul de configurare nu a putut fi salvat.
+setup_nothing	Nimic din acest fișier nu schimbă acest magazin.
+setup_undone	Import de configurare anulat: {n} puse înapoi, {k} păstrate pentru că s-au schimbat între timp.
+setup_first_summary	Încarci configurarea „{shop}” pregătită de {who}? Face {n} modificări în acest magazin nou: {what}. Personalul primește PIN-urile de la tine mai târziu.
+setup_load_it	Încarc-o
+setup_copy_opened	Copia de configurare a {shop} s-a deschis. Alege un PIN pentru ea, fă modificările, apoi salvează-le ca fișier în Setări → Copie de rezervă.
+setup_copy_name	{shop} (copie de configurare)
+setup_kind_unit	Unitate
+setup_kind_conversion	Conversie de unități
+setup_kind_tax_rate	Cotă de taxă
+setup_kind_station	Stație de bucătărie
+setup_kind_category	Categorie
+setup_kind_area	Zonă
+setup_kind_table	Masă
+setup_kind_offer	Ofertă
+setup_kind_dish	Fel
+setup_kind_staff	Personal
+setup_kind_customer	Client
+setup_kind_setting	Setare magazin
+setup_field_name	nume
+setup_field_price	preț
+setup_field_photo	poză
+setup_field_category	categorie
+setup_field_station	stație de bucătărie
+setup_field_tax	taxă
+setup_field_aliases	alte nume
+setup_field_available	disponibil
+setup_field_role	rol
+setup_field_rights	drepturi
+setup_field_phone	telefon
+setup_field_note	notiță
+setup_field_active	pornit sau oprit
+setup_field_recipe	rețetă
+setup_field_stock	urmărire stoc
+setup_field_order	ordine
+setup_field_area	zonă
+setup_field_rate	cotă
+setup_field_details	detalii
+setup_set_bill	format notă
+setup_set_kot	tichete bucătărie
+setup_set_tax	taxă
+setup_set_pay	plăți
+setup_set_shop	nume și logo magazin
+setup_set_screens	ecrane și bară laterală
+setup_set_other	alte setări
+pin_hint_old_or_new	PIN-ul de proprietar a revenit din cloud: introdu-l sau alege unul nou
+msg_setup_photo_damaged	O poză din fișierul de configurare este deteriorată. Cere din nou fișierul.
+msg_setup_copy_no_tills	O copie de configurare nu poate avea case suplimentare.
+msg_setup_copy_no_cloud	O copie de configurare rămâne pe acest dispozitiv și nu ajunge niciodată în cloud.
+msg_setup_open_orders	Închide mai întâi comenzile deschise: cotele de taxă nu se pot schimba cât timp sunt comenzi deschise.
+msg_xtill_load_setup_file	Încarcă un fișier de configurare
+msg_setup_not_copy	Doar o copie de configurare își poate salva modificările ca fișier.
+msg_xtill_save_setup_file	Salvează un fișier de configurare
+msg_setup_needs_yes	Unele modificări au nevoie mai întâi de acordul tău separat.
+msg_setup_wrong_shop	Aceste modificări au fost făcute pentru alt magazin.
+msg_setup_is_copy	Acest fișier este copia unui magazin pentru ajutor la configurare. Deschide-l ca copie de configurare pe dispozitivul unui ajutor.
+msg_setup_undone_already	Acest import a fost deja anulat.
+msg_setup_copy_no_bills	Aceasta este o copie de configurare: nu poate încasa note. Salvează modificările ca fișier și trimite-l magazinului.
+msg_setup_not_setup	Acesta nu este un fișier de configurare Khaynjo.
+msg_setup_unknown_kind	Acest fișier de configurare conține ceva ce acest Khaynjo nu cunoaște. Actualizează mai întâi aplicația.
+msg_setup_damaged	Acest fișier de configurare este deteriorat sau incomplet. Cere-l din nou.
+msg_setup_newer	Acest fișier de configurare a fost făcut de un Khaynjo mai nou. Actualizează mai întâi aplicația.
+msg_setup_not_fresh	Acest magazin are deja note, așa că nu se poate încărca drept magazin nou.
+msg_xtill_undo_setup_import	Anulează un import de configurare
+msg_setup_nothing_to_apply	Nimic de aplicat

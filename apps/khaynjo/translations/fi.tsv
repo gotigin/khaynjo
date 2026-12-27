@@ -191,6 +191,18 @@ settings_sec_bill	Laskun ja KOT:n muoto
 settings_sec_selling	Kampanjat ja myynti
 bill_kot_tab_bill	Lasku
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	Lähetetään WhatsAppissa PDF-tiedostona A4-sivuilla; pitkä lasku jatkuu seuraaville sivuille. Kunnes muutat sitä tässä, se pysyy samana kuin lasku.
+wa_format_reset_done	WhatsApp-lasku on taas sama kuin lasku
+bill_kot_tab_sms	SMS
+sms_bill_default	Kiitos käynnistä, {shop}. Lasku {bill_no}, yhteensä {total}, {date}.
+sms_format_note	Lähetetään tekstiviestinä myymälän SMS-puhelimesta asiakkaan numeroon. Kirjoita oma tekstisi tai pidä tämä; lisää kenttä napauttamalla sitä.
+sms_format_ph	Laskun tekstiviestin teksti
+sms_count_line	Jokainen lasku vie {n} tekstiviestiä: {used} merkkiä, yhteen viestiin mahtuu {per}.
+sms_no_gateway	SMS-puhelinta ei ole vielä yhdistetty. Yhdistä se kohdassa Asetukset → SMS; sitten kassa voi valita SMS:n.
+sms_format_reset_done	Laskun tekstiviesti käyttää taas valmista tekstiä
+sms_send_bill	Lähetä SMS
+sms_bill_waits	laskun tekstiviesti odottaa: SMS-puhelin ei vastaa
 settings_sec_alerts	Ilmoitukset
 alerts_help	Kuinka kauan tilaviestit pysyvät näytöllä sinulle (tämä kirjautuminen).
 snack_secs_ph	Sekuntia (3–60, oletus 10)
@@ -336,6 +348,7 @@ device_use_q	Miten tätä laitetta käytetään?
 choose_server	Valitse palvelin
 choose_server_hint	Avaa olemassa oleva palvelin tai luo uusi toiselle yritykselle.
 create_new_server	Luo uusi palvelin
+shop_open_elsewhere	Tämä kauppa on jo auki toisessa Khaynjo-ikkunassa tällä tietokoneella. Käytä sitä ikkunaa tai sulje se ja yritä uudelleen.
 open_server	Avaa
 new_server_name_ph	Uuden palvelimen nimi (valinnainen)
 server_remove_pin_ph	Omistajan PIN palvelimen poistoon
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Uuden osapuolen laji (toimittaja)
 next_order	Seuraava tilaus (tyhjennä pöytä)
 nav_drafts	Luonnokset
 park_draft	Siirrä luonnoksiin
-drafts_help	Tiskin tilaukset, jotka olet jättänyt kesken sivuun — ne kirjataan vasta, kun valitset «Ota maksu». Napauta korttia jatkaaksesi näkymässä «Tilaus»; «Hylkää luonnos» poistaa luonnoksen. «Päivän sulku» ei tyhjennä näitä.
+drafts_help	Tiskin tilaukset, jotka olet jättänyt kesken sivuun — ne kirjataan vasta, kun valitset «Ota maksu». Näkymässä «Tilaus» («Tiski», «Mukaan» tai «Kuljetus») «Siirrä luonnoksiin» tuo avoimen tilauksen tänne, samoin «Jaa lasku». Napauta korttia jatkaaksesi näkymässä «Tilaus»; «Hylkää luonnos» poistaa luonnoksen. «Päivän sulku» ei tyhjennä näitä.
 drafts_park_nothing	Ei mitään siirrettävää sivuun — lisää tuotteita koriin
 drafts_park_counter_only	«Siirrä luonnoksiin» on vain tiskin tilauksille — poistu pöytätilauksesta tai käytä näkymää «Sali»
 drafts_parked	Siirretty kohtaan «Luonnokset» — tiski on vapaa
@@ -520,7 +533,7 @@ drafts_discard	Hylkää luonnos
 drafts_discarded	Luonnos hylätty
 drafts_gone	Luonnosta ei enää ole luettelossa
 drafts_closed	Luonnos on jo maksettu tai hylätty
-drafts_empty	Ei vielä luonnoksia. Lisää annoksia näkymässä «Tiski» ja napauta «Siirrä luonnoksiin».
+drafts_empty	Ei vielä luonnoksia.
 drafts_card_kind	Luonnos
 drafts_card_no_lines	Ei rivejä
 drafts_card_lines	riviä
@@ -599,11 +612,13 @@ floor_zoom_auto	Automaattinen
 backup_auto	Varmuuskopioidaan automaattisesti joka päivä · viimeksi {when} · viimeiset 14 päivää säilytetään kansiossa {dir}.
 backup_auto_none	Varmuuskopioidaan automaattisesti joka päivä — ensimmäinen ajetaan hetken kuluttua.
 backup_copy_to	Kopiot menevät myös kansioon {dir}.
+backup_store_note	Tämä on Microsoft Store -sovellus: sen poistaminen poistaa tämän myymälän ja sen varmuuskopiot tältä tietokoneelta. Jos haluat säilyttää kopion muualla, käytä toimintoa ”Kopioi varmuuskopiot myös kansioon…”.
 backup_copy_btn	Kopioi varmuuskopiot myös kansioon…
 autostart_off	Käynnistä tämän tietokoneen kanssa
 autostart_on	Käynnistyy tämän tietokoneen kanssa ✓ — napauta pysäyttääksesi
 autostart_done_on	Tämä tietokone avaa nyt sovelluksen käynnistyessään — liikkeen palvelin palaa sähkökatkon jälkeen.
 autostart_done_off	Tämä tietokone ei enää avaa sovellusta käynnistyessään.
+autostart_off_in_windows	Windows on poistanut tämän käytöstä. Ota Khaynjo käyttöön käynnistyssovelluksissa.
 device_forgotten	Liike unohti tämän laitteen — parita se uudelleen liikkeen nykyisellä koodilla. Laitteella odottavat tilaukset säilyvät.
 lan_offline	Liikkeen palvelimeen ei saada yhteyttä
 forget_device	Unohda
@@ -791,12 +806,19 @@ cloud_sending_code	Lähetetään koodia…
 cloud_code_sent	Koodi lähetetty numeroon {phone}. Syötä se alle.
 cloud_continue_with	Jatka palvelulla {provider}
 cloud_finish_in_browser	Viimeistele kirjautuminen palvelulla {provider} selaimessasi…
+cloud_browser_wait_left	Odotus päättyy {time} kuluttua.
+cloud_open_page_again	Avaa sivu uudelleen
 cloud_shop	Pilvikauppa
+cloud_shop_on_web	Osta tai uusi Khaynjo Cloud osoitteessa khaynjo.com
 cloud_sign_out	Kirjaudu ulos
 cloud_signed_out	Olet kirjautunut ulos. Tätä kauppaa ei enää synkronoida tästä laitteesta; sen kopio pilvessä säilyy.
 cloud_sign_out_shop_device	Kirjaa liike ulos liikkeen laitteella
 cloud_sign_out_owner_only	Vain omistaja voi kirjata tämän liikkeen ulos Khaynjo-pilvestä
 cloud_sign_out_nothing	Tämä liike ei ole kirjautunut Khaynjo-pilveen
+cloud_delete_or_restore	Poista tai palauta tili
+cloud_delete_or_restore_help	Avaa sivun khaynjo.com/account/delete, jossa voit poistaa Khaynjo-tilisi ja sen pilvitiedot tai saada takaisin poistamasi tilin. Tämän laitteen liike säilyy.
+cloud_delete_opening	Avataan tilisivua selaimessa…
+cloud_restore_deleted_first	Tämä liike oli sähköpostiisi liitetyllä Khaynjo-tilillä, jonka poistit, ja sen pilvitiedot on säilytetty. Täällä ei muutettu mitään. Käyttääksesi sitä tilillä {user}, paina {button}, kirjaudu siellä tilillä {user} ja valitse Palauta liikkeeni. Kirjaudu sitten täällä uudelleen.
 unmark	Poista merkintä
 update_my_password	Päivitä salasanani
 update_my_pin	Päivitä kirjautumiseni
@@ -1066,6 +1088,12 @@ servers_found_pick	Napauta liikettä, johon haluat yhdistää.
 server_host_selected	Käytetään {host} — syötä parituskoodi ja sitten Parita nyt.
 print_bill	Tulosta lasku
 table_actions	Pöydän toimet
+order_actions	Tilauksen toimet
+fire_nothing_held	Mitään ei ole pidätetty — napauta ensin annoksessa «Pidätä», sitten «Lähetä ruokalaji» lähettää sen
+hold_already_sent	Annos on jo keittiössä — peru se sen sijaan
+split_keep_one	Jätä tähän laskuun vähintään yksi annos
+split_counter_done	Erillinen lasku tehty — se on näkymässä «Luonnokset»; napauta sitä siellä ottaaksesi maksun
+split_evenly_counter_done	Jaettu {n} laskuun — muut ovat näkymässä «Luonnokset»
 move_merge_table	Siirrä / yhdistä pöytä
 move_help	Siirrä tämän pöydän tilaus vapaaseen pöytään tai yhdistä se käynnissä olevaan.
 move_target_ph	Pöydän nimi (esim. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Tällä kaupalla ei ole pilvipakettia, joten pilvessä
 msg_cloud_restore_ended	Tämän kaupan pilvipaketti on päättynyt, joten sen tietoja ei voi enää ladata. Uusi se pilvikaupassa ja yritä uudelleen.
 msg_cloud_restore_support_only	Tämän kaupan paketti sisältää vain tuen, joten pilvessä ei ole sen tietoja.
 msg_cloud_restore_failed	Lataus pysähtyi ennen loppua ({why}). Tähän laitteeseen ei jäänyt mitään, ja kaupan tiedot ovat turvassa pilvessä. Yritä uudelleen.
-msg_cloud_restore_done	Kauppa palasi Khaynjo Cloudista: {n} muutos(ta) ladattu. Aseta omistajan PIN avataksesi sen.
+msg_cloud_restore_done	Kauppa palasi Khaynjo Cloudista: {n} muutos(ta) ladattu. Avataksesi sen syötä omistajan PIN tai valitse uusi.
 msg_cloud_restore_other_device	Tämä kauppa on yhä auki toisessa laitteessa. Kunnes se laite lopettaa, tämä vain vastaanottaa sen muutokset.
 msg_cloud_restore_downloading	Ladataan kauppaa Khaynjo Cloudista…
 msg_cloud_restore_has_books	Tällä kaupalla on jo omat kirjanpitonsa täällä, joten siihen ei voi palauttaa toista kauppaa.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Laitteet ja tiedot
 settings_grp_cloud	Viestit ja pilvi
 settings_side_menu	Sivupalkki: mitkä näkymät näkyvät ja missä järjestyksessä
 settings_side_menu_title	Sivupalkki
+act_setup_loaded	Asetustiedosto ladattu
+act_setup_undone	Asetusten tuonti peruttu
+setup_files_title	Kaupan asetustiedosto
+setup_files_help	Siirrä kaupan asetukset laitteelta toiselle kirjautumatta siihen: ruokalista, hinnat, kuvat, pöydät, henkilöstö (ei koskaan heidän PIN-koodejaan) ja asetukset. Ei koskaan laskuja tai maksuja.
+setup_save_btn	Tallenna kaupan asetukset tiedostoksi…
+setup_help_btn	Lähetä kopio asetusapua varten…
+setup_load_btn	Lataa asetustiedosto…
+setup_undo_btn	Peru viimeisin asetusten tuonti
+setup_changes_btn	Tallenna muutokseni tiedostoksi…
+setup_open_copy	Avaa asetuskopio…
+setup_copy_banner	Tämä on kaupan {shop} asetuskopio. Se ei tee laskuja eikä mene koskaan pilveen. Tee muutokset, tallenna ne tiedostoksi ja lähetä se kauppaan.
+setup_review_title	Tarkista, mitä tiedosto muuttaa
+setup_review_from	Lähettäjä {who}, tehty {when}. Merkitty ✓: {n}/{m} muutosta.
+setup_review_before	Tämä tiedosto on ladattu tänne aiemmin.
+setup_review_open_orders	Osa tilauksista on auki: verokannat muuttuvat vasta, kun ne on suljettu.
+setup_review_tap	Rivit, joilla on ✓, otetaan käyttöön: napauta riviä lisätäksesi tai poistaaksesi sen ✓. Rivi, jolla on ?, kysyy, kumpaa tarkoitetaan: napauta sitä valitaksesi.
+setup_yes_off	Napauta tästä hyväksyäksesi ⚠-merkityt muutokset (raha, verot, oikeudet)
+setup_yes_on	✓ Hyväksyt ⚠-merkityt muutokset (raha, verot, oikeudet)
+setup_apply	Ota merkityt muutokset käyttöön ({n})
+setup_line_add	lisää
+setup_line_remove	poista
+setup_line_new	lisää uutena
+setup_line_same	sama kuin ”{name}”
+setup_line_conflict	muutettu myös täällä: omasi säilyy, ellet merkitse sitä ✓
+setup_val_changed	muutettu
+setup_val_photo	uusi kuva
+setup_val_empty	tyhjä
+setup_val_on	päällä
+setup_val_off	pois
+setup_applied	Asetukset ladattu ({n} muutosta). Peruaksesi: Asetukset → Varmuuskopio → Peru viimeisin asetusten tuonti.
+setup_saved	Asetustiedosto tallennettu.
+setup_save_failed	Asetustiedostoa ei voitu tallentaa.
+setup_nothing	Mikään tässä tiedostossa ei muuta tätä kauppaa.
+setup_undone	Asetusten tuonti peruttu: {n} palautettu, {k} säilytetty, koska ne ovat muuttuneet sen jälkeen.
+setup_first_summary	Ladataanko kaupan ”{shop}” asetukset, jotka {who} on valmistellut? Ne tekevät {n} muutosta tähän uuteen kauppaan: {what}. Henkilöstö saa PIN-koodinsa sinulta myöhemmin.
+setup_load_it	Lataa
+setup_copy_opened	Kaupan {shop} asetuskopio avattu. Valitse sille PIN, tee muutokset ja tallenna ne tiedostoksi kohdassa Asetukset → Varmuuskopio.
+setup_copy_name	{shop} (asetuskopio)
+setup_kind_unit	Yksikkö
+setup_kind_conversion	Yksikkömuunnos
+setup_kind_tax_rate	Verokanta
+setup_kind_station	Keittiöasema
+setup_kind_category	Luokka
+setup_kind_area	Alue
+setup_kind_table	Pöytä
+setup_kind_offer	Tarjous
+setup_kind_dish	Ruokalaji
+setup_kind_staff	Työntekijä
+setup_kind_customer	Asiakas
+setup_kind_setting	Kaupan asetus
+setup_field_name	nimi
+setup_field_price	hinta
+setup_field_photo	kuva
+setup_field_category	luokka
+setup_field_station	keittiöasema
+setup_field_tax	vero
+setup_field_aliases	muut nimet
+setup_field_available	saatavilla
+setup_field_role	rooli
+setup_field_rights	oikeudet
+setup_field_phone	puhelin
+setup_field_note	huomautus
+setup_field_active	päällä tai pois
+setup_field_recipe	resepti
+setup_field_stock	varastoseuranta
+setup_field_order	järjestys
+setup_field_area	alue
+setup_field_rate	kanta
+setup_field_details	tiedot
+setup_set_bill	laskun muoto
+setup_set_kot	keittiöliput
+setup_set_tax	vero
+setup_set_pay	maksut
+setup_set_shop	kaupan nimi ja logo
+setup_set_screens	näkymät ja sivupalkki
+setup_set_other	muut asetukset
+pin_hint_old_or_new	Omistajan PIN palasi pilvestä: syötä se tai valitse uusi
+msg_setup_photo_damaged	Asetustiedoston kuva on vioittunut. Pyydä tiedosto uudelleen.
+msg_setup_copy_no_tills	Asetuskopiolla ei voi olla lisäkassoja.
+msg_setup_copy_no_cloud	Asetuskopio pysyy tässä laitteessa eikä mene koskaan pilveen.
+msg_setup_open_orders	Viimeistele ensin avoimet tilaukset: verokantoja ei voi muuttaa, kun tilauksia on auki.
+msg_xtill_load_setup_file	Lataa asetustiedosto
+msg_setup_not_copy	Vain asetuskopio voi tallentaa muutoksensa tiedostoksi.
+msg_xtill_save_setup_file	Tallenna asetustiedosto
+msg_setup_needs_yes	Jotkin muutokset tarvitsevat ensin erillisen hyväksyntäsi.
+msg_setup_wrong_shop	Nämä muutokset on tehty toiselle kaupalle.
+msg_setup_is_copy	Tämä tiedosto on kaupan kopio asetusapua varten. Avaa se asetuskopiona auttajan laitteella.
+msg_setup_undone_already	Tämä tuonti on jo peruttu.
+msg_setup_copy_no_bills	Tämä on asetuskopio: se ei voi tehdä laskuja. Tallenna muutoksesi tiedostoksi ja lähetä se kauppaan.
+msg_setup_not_setup	Tämä ei ole Khaynjo-asetustiedosto.
+msg_setup_unknown_kind	Tässä asetustiedostossa on jotain, mitä tämä Khaynjo ei tunne. Päivitä sovellus ensin.
+msg_setup_damaged	Tämä asetustiedosto on vioittunut tai puutteellinen. Pyydä se uudelleen.
+msg_setup_newer	Tämän asetustiedoston on tehnyt uudempi Khaynjo. Päivitä sovellus ensin.
+msg_setup_not_fresh	Tässä kaupassa on jo laskuja, joten sitä ei voi ladata uutena kauppana.
+msg_xtill_undo_setup_import	Peru asetusten tuonti
+msg_setup_nothing_to_apply	Ei mitään otettavaa käyttöön

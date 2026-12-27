@@ -191,6 +191,18 @@ settings_sec_bill	Bill & KOT ọna kika
 settings_sec_selling	Awọn ero & tita
 bill_kot_tab_bill	Ìwé-owó
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	A máa ń fi ránṣẹ́ lórí WhatsApp gẹ́gẹ́ bí PDF lórí ojú-ìwé A4; ìwé-owó gígùn máa ń bá a lọ sí ojú-ìwé mìíràn. Títí o fi yí i padà níbí, ó máa ń jẹ́ bákan náà pẹ̀lú ìwé-owó.
+wa_format_reset_done	Ìwé-owó WhatsApp tún jẹ́ bákan náà pẹ̀lú ìwé-owó
+bill_kot_tab_sms	SMS
+sms_bill_default	A dúpẹ́ pé o wá sí {shop}. Ìwé-owó {bill_no}, àpapọ̀ {total}, {date}.
+sms_format_note	A máa ń fi ránṣẹ́ gẹ́gẹ́ bí ìfiránṣẹ́ ọ̀rọ̀ láti fóònù SMS ilé ìtajà sí nọ́mbà oníbàárà. Kọ ọ̀rọ̀ tìrẹ tàbí fi èyí sílẹ̀; tẹ pápá kan láti fi kún un.
+sms_format_ph	Ọ̀rọ̀ SMS ìwé-owó rẹ
+sms_count_line	Ìwé-owó kọ̀ọ̀kan ń lo SMS {n}: lẹ́tà {used}, SMS kan gba {per}.
+sms_no_gateway	Kò sí fóònù SMS tí a so pọ̀ síbẹ̀. So ó pọ̀ ní Ètò → SMS; lẹ́yìn náà kántà lè yan SMS.
+sms_format_reset_done	SMS ìwé-owó tún ń lo ọ̀rọ̀ tí a ti pèsè
+sms_send_bill	Fi SMS ránṣẹ́
+sms_bill_waits	SMS ìwé-owó ń dúró: fóònù SMS kò dáhùn
 settings_sec_alerts	Awọn itaniji
 alerts_help	Bawo ni awọn ifiranṣẹ ipo ṣe pẹ to loju iboju fun ọ (iwọle yii).
 snack_secs_ph	Awọn aaya (3–60, aiyipada 10)
@@ -336,6 +348,7 @@ device_use_q	Bawo ni yoo ṣe lo ẹrọ yii?
 choose_server	Yan olupin kan
 choose_server_hint	Ṣii olupin ti o wa tẹlẹ, tabi ṣẹda ọkan fun iṣowo miiran.
 create_new_server	Ṣẹda titun olupin
+shop_open_elsewhere	Ṣọ́ọ̀bù yìí ti ṣí sílẹ̀ tẹ́lẹ̀ nínú fèrèsé Khaynjo mìíràn lórí kọ̀ǹpútà yìí. Lo fèrèsé yẹn, tàbí pa á dé kí o sì gbìyànjú lẹ́ẹ̀kan sí i.
 open_server	Ṣii
 new_server_name_ph	Orukọ olupin titun (aṣayan)
 server_remove_pin_ph	Olohun PIN lati yọ olupin kuro
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Onibara tuntun tabi iru olupese (Olupese)
 next_order	Ilana atẹle (tabili ti ko o)
 nav_drafts	Àwọn àkọsílẹ̀
 park_draft	Fi pamọ́ gẹ́gẹ́ bí àkọsílẹ̀
-drafts_help	Àwọn ìbéèrè orí káńtà tí o fi sí ẹ̀gbẹ́ ní àárín iṣẹ́ — wọn kì í wọ inú ìwé títí di «Gba owo sisan». Tẹ káàdì kan láti tẹ̀síwájú rẹ̀ nínú «Ile ounjẹ ibere»; «Sọ àkọsílẹ̀ nù» máa pa àkọsílẹ̀ náà rẹ́. «Ìparí ọjọ́» kì í pa ìwọ̀nyí rẹ́.
+drafts_help	Àwọn ìbéèrè orí káńtà tí o fi sí ẹ̀gbẹ́ ní àárín iṣẹ́ — wọn kì í wọ inú ìwé títí di «Gba owo sisan». Nínú «Ìbéèrè oúnjẹ» («Kántà», «Gbigba kuro» tàbí «Ifijiṣẹ»), «Fi pamọ́ gẹ́gẹ́ bí àkọsílẹ̀» máa gbé agbọ̀n tó ṣí sílẹ̀ wá síbí, «Pipin owo» náà sì ń ṣe bẹ́ẹ̀. Tẹ káàdì kan láti tẹ̀síwájú rẹ̀ nínú «Ìbéèrè oúnjẹ»; «Sọ àkọsílẹ̀ nù» máa pa àkọsílẹ̀ náà rẹ́. «Ìparí ọjọ́» kì í pa ìwọ̀nyí rẹ́.
 drafts_park_nothing	Kò sí ohun láti fi sí ẹ̀gbẹ́ — fi àwọn ohun kún apẹ̀rẹ̀
 drafts_park_counter_only	«Fi pamọ́ gẹ́gẹ́ bí àkọsílẹ̀» wà fún àwọn ìbéèrè orí káńtà nìkan — kúrò nínú ìbéèrè tábìlì tàbí lo «Ile ijeun»
 drafts_parked	A ti fi sí «Àwọn àkọsílẹ̀» — káńtà ṣófo
@@ -520,7 +533,7 @@ drafts_discard	Sọ àkọsílẹ̀ nù
 drafts_discarded	A ti sọ àkọsílẹ̀ nù
 drafts_gone	Àkọsílẹ̀ yẹn kò sí nínú àtòjọ mọ́
 drafts_closed	A ti san owó àkọsílẹ̀ yẹn tẹ́lẹ̀ tàbí a ti sọ ọ́ nù
-drafts_empty	Kò tíì sí àkọsílẹ̀. Nínú «Atako», fi oúnjẹ kún un kí o sì tẹ «Fi pamọ́ gẹ́gẹ́ bí àkọsílẹ̀».
+drafts_empty	Kò tíì sí àkọsílẹ̀.
 drafts_card_kind	Àkọsílẹ̀
 drafts_card_no_lines	Kò sí ìlà
 drafts_card_lines	ìlà
@@ -599,11 +612,13 @@ floor_zoom_auto	Aifọwọyi
 backup_auto	Ṣe afẹyinti laifọwọyi ni gbogbo ọjọ · kẹhin {when} · awọn ọjọ 14 to kẹhin ni a tọju ni {dir}.
 backup_auto_none	Ṣe afẹyinti laifọwọyi ni gbogbo ọjọ - akọkọ nṣiṣẹ ni iṣẹju kan.
 backup_copy_to	Awọn ẹda tun lọ si {dir}.
+backup_store_note	Èyí ni app Microsoft Store: tí o bá yọ ọ́ kúrò, ilé ìtajà yìí àti àwọn afẹ́yìntì rẹ̀ yóò parẹ́ lórí kọ̀ǹpútà yìí. Láti tọ́jú ẹ̀dà kan sí ibòmíràn, lo Bakannaa da awọn afẹyinti pada si folda kan…
 backup_copy_btn	Bakannaa da awọn afẹyinti pada si folda kan…
 autostart_off	Bẹrẹ pẹlu kọmputa yii
 autostart_on	Bẹrẹ pẹlu kọmputa yii ✓ - tẹ ni kia kia lati da
 autostart_done_on	Kọmputa yii ṣii app naa nigbati o bẹrẹ — olupin ile itaja ti pada lẹhin gige agbara kan.
 autostart_done_off	Kọmputa yii ko ṣi ohun elo naa mọ nigbati o bẹrẹ.
+autostart_off_in_windows	Windows ti pa èyí. Tan Khaynjo nínú àwọn ohun èlò ìbẹ̀rẹ̀.
 device_forgotten	Ile-itaja naa gbagbe ẹrọ yii — so pọ mọ pẹlu koodu lọwọlọwọ itaja. Awọn ibere nduro lori rẹ ti wa ni ipamọ.
 lan_offline	Olupin itaja ko le de ọdọ
 forget_device	Gbagbe
@@ -791,12 +806,19 @@ cloud_sending_code	Ń fi kóòdù ránṣẹ́…
 cloud_code_sent	A ti fi kóòdù ránṣẹ́ sí {phone}. Tẹ̀ ẹ́ sí ìsàlẹ̀.
 cloud_continue_with	Tẹ̀síwájú pẹ̀lú {provider}
 cloud_finish_in_browser	Parí wíwọlé pẹ̀lú {provider} nínú aṣàwákiri rẹ…
+cloud_browser_wait_left	Ìdúró yóò dúró ní {time}.
+cloud_open_page_again	Tún ojú-ìwé náà ṣí
 cloud_shop	Ṣọ́ọ̀bù ìkùukùu
+cloud_shop_on_web	Ra tàbí ṣe àtúnṣe Khaynjo Cloud lórí khaynjo.com
 cloud_sign_out	Jáde
 cloud_signed_out	O ti jáde. Ṣọ́ọ̀bù yìí kò ní múṣiṣẹ́pọ̀ láti ẹ̀rọ yìí mọ́; ẹ̀dà rẹ̀ tó wà nínú àwọsánmà ṣì wà ní ìpamọ́.
 cloud_sign_out_shop_device	Jáde fún itaja lori ẹrọ itaja
 cloud_sign_out_owner_only	Olohun nikan ni o le mú itaja yii jáde kúrò nínú àwọsánmà Khaynjo
 cloud_sign_out_nothing	Itaja yii kò tíì wọlé sí àwọsánmà Khaynjo
+cloud_delete_or_restore	Pa àkántì rẹ́ tàbí mú un padà
+cloud_delete_or_restore_help	Ó ń ṣí khaynjo.com/account/delete, níbi tí o ti lè pa àkántì Khaynjo rẹ àti dátà àwọsánmà rẹ̀ rẹ́, tàbí gba àkántì tí o ti parẹ́ padà. Ṣọ́ọ̀bù tó wà lórí ẹ̀rọ yìí yóò dúró.
+cloud_delete_opening	Ó ń ṣí ojú-ìwé àkántì nínú aṣàwákiri rẹ…
+cloud_restore_deleted_first	Ṣọ́ọ̀bù yìí wà lórí àkántì Khaynjo kan pẹ̀lú ímeèlì rẹ tí o ti parẹ́, a sì pa dátà àwọsánmà rẹ̀ mọ́. Kò sí ohun tí a yí padà níbí. Láti lò ó pẹ̀lú {user}, tẹ {button}, wọlé níbẹ̀ pẹ̀lú {user} kí o sì yan Mú ṣọ́ọ̀bù mi padà. Lẹ́yìn náà wọlé níbí lẹ́ẹ̀kan sí i.
 unmark	Yọ aami
 update_my_password	Ṣe imudojuiwọn ọrọ igbaniwọle mi
 update_my_pin	Ṣe imudojuiwọn iwọle mi
@@ -1066,6 +1088,12 @@ servers_found_pick	Fọwọ ba ile itaja ti o fẹ sopọ si.
 server_host_selected	Lilo {host} — tẹ koodu isọpọ sii, lẹhinna Sopọ ni bayi.
 print_bill	Owo titẹ sita
 table_actions	Ile ijeun tabili išë
+order_actions	Àwọn iṣẹ́ ìbéèrè oúnjẹ
+fire_nothing_held	Kò sí ohun tí a dá dúró — kọ́kọ́ tẹ «Mu lati ibi idana ounjẹ» lórí oúnjẹ kan, lẹ́yìn náà «Firanṣẹ dajudaju si idana» yóò fi ránṣẹ́
+hold_already_sent	Oúnjẹ yẹn ti wà ní ilé ìdáná tẹ́lẹ̀ — fagilé e dípò bẹ́ẹ̀
+split_keep_one	Fi oúnjẹ kan ó kéré tán sílẹ̀ lórí iwe-owo yìí
+split_counter_done	A ti ṣe iwe-owo lọtọ — ó wà nínú «Àwọn àkọsílẹ̀»; tẹ̀ ẹ́ níbẹ̀ láti gba owó rẹ̀
+split_evenly_counter_done	A ti pín in sí iwe-owo {n} — àwọn yòókù wà nínú «Àwọn àkọsílẹ̀»
 move_merge_table	Gbe / dapọ ile ijeun tabili
 move_help	Gbé àṣẹ tábílì oúnjẹ yìí lọ sí tábílì òfo, tàbí dapọ̀ mọ́ ọ̀kan tí ń ṣiṣẹ́.
 move_target_ph	Orukọ tabili ounjẹ (fun apẹẹrẹ D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Ṣọ́ọ̀bù yìí kò ní ètò àwọsánmà, n�
 msg_cloud_restore_ended	Ètò àwọsánmà ṣọ́ọ̀bù yìí ti parí, nítorí náà a kò lè gba dátà rẹ̀ sílẹ̀ mọ́. Sọ ọ́ dọ̀tun nínú Ṣọ́ọ̀bù àwọsánmà kí o sì gbìyànjú lẹ́ẹ̀kan sí i.
 msg_cloud_restore_support_only	Ètò ṣọ́ọ̀bù yìí jẹ́ ìrànlọ́wọ́ nìkan, nítorí náà àwọsánmà kò di dátà rẹ̀ kankan mú.
 msg_cloud_restore_failed	Gbígbà sílẹ̀ dúró kí ó tó parí ({why}). A kò fi nǹkan kan sílẹ̀ lórí ẹ̀rọ yìí, dátà ṣọ́ọ̀bù sì wà láìléwu nínú àwọsánmà. Gbìyànjú lẹ́ẹ̀kan sí i.
-msg_cloud_restore_done	Ṣọ́ọ̀bù ti padà láti Khaynjo Cloud: a gba àyípadà {n} sílẹ̀. Ṣètò PIN Olówó láti ṣí i.
+msg_cloud_restore_done	Ṣọ́ọ̀bù ti padà láti Khaynjo Cloud: a gba àyípadà {n} sílẹ̀. Tẹ PIN Olówó rẹ, tàbí yan tuntun, láti ṣí i.
 msg_cloud_restore_other_device	Ṣọ́ọ̀bù yìí ṣì ṣí sílẹ̀ lórí ẹ̀rọ mìíràn. Títí ẹ̀rọ yẹn yóò fi dúró, èyí yóò máa gba àwọn àyípadà rẹ̀ nìkan.
 msg_cloud_restore_downloading	A ń gba ṣọ́ọ̀bù sílẹ̀ láti Khaynjo Cloud…
 msg_cloud_restore_has_books	Ṣọ́ọ̀bù yìí ti ní àwọn ìwé àkọsílẹ̀ tirẹ̀ níbí, nítorí náà a kò lè mú ṣọ́ọ̀bù mìíràn padà sínú rẹ̀.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Àwọn ẹ̀rọ àti dátà
 settings_grp_cloud	Àwọn ìfiránṣẹ́ àti àwọsánmà
 settings_side_menu	Ọ̀pá ẹ̀gbẹ́: àwọn ojú-ìwé tí ó ń hàn, àti ètò wọn
 settings_side_menu_title	Ọ̀pá ẹ̀gbẹ́
+act_setup_loaded	A ti gbé fáìlì ìṣètò wọlé
+act_setup_undone	A ti yí ìkówọlé ìṣètò padà
+setup_files_title	Fáìlì ìṣètò ṣọ́ọ̀bù
+setup_files_help	Gbé ìṣètò ṣọ́ọ̀bù láti ẹ̀rọ kan sí òmíràn láìwọlé sínú rẹ̀: àkójọ oúnjẹ, iye owó, fọ́tò, tábìlì, òṣìṣẹ́ (kì í ṣe PIN wọn rárá) àti ètò. Kì í ṣe ìwé-owó tàbí ìsanwó rárá.
+setup_save_btn	Fi ìṣètò ṣọ́ọ̀bù pamọ́ bí fáìlì…
+setup_help_btn	Fi ẹ̀dà ránṣẹ́ fún ìrànlọ́wọ́ ìṣètò…
+setup_load_btn	Gbé fáìlì ìṣètò wọlé…
+setup_undo_btn	Yí ìkówọlé ìṣètò tó kẹ́yìn padà
+setup_changes_btn	Fi àwọn àyípadà mi pamọ́ bí fáìlì…
+setup_open_copy	Ṣí ẹ̀dà ìṣètò…
+setup_copy_banner	Èyí jẹ́ ẹ̀dà ìṣètò ti {shop}. Kò gba ìwé-owó, kò sì ń lọ sí àwọsánmà rárá. Ṣe àwọn àyípadà, lẹ́yìn náà fi wọ́n pamọ́ bí fáìlì kí o sì fi ránṣẹ́ sí ṣọ́ọ̀bù.
+setup_review_title	Wo ohun tí fáìlì náà yí padà
+setup_review_from	Láti ọ̀dọ̀ {who}, tí a ṣe ní {when}. Tí a sàmì ✓ sí: {n} nínú àyípadà {m}.
+setup_review_before	A ti gbé fáìlì yìí wọlé síbí tẹ́lẹ̀.
+setup_review_open_orders	Àwọn oúnjẹ tí a béèrè kan ṣì ṣí sílẹ̀: ìwọ̀n owó-orí yóò yí padà lẹ́yìn tí a bá pa wọ́n nìkan.
+setup_review_tap	Àwọn ìlà tó ní ✓ ni a ó lò: tẹ ìlà kan láti fi ✓ rẹ̀ kún tàbí yọ ọ́ kúrò. Ìlà tó ní ? ń béèrè èwo ni a ní lọ́kàn: tẹ̀ ẹ́ láti yàn.
+setup_yes_off	Tẹ ibí láti gbà sí àwọn àyípadà tí a sàmì ⚠ sí (owó, owó-orí, ẹ̀tọ́)
+setup_yes_on	✓ O gbà sí àwọn àyípadà tí a sàmì ⚠ sí (owó, owó-orí, ẹ̀tọ́)
+setup_apply	Lo àwọn àyípadà tí a sàmì sí ({n})
+setup_line_add	fi kún
+setup_line_remove	yọ kúrò
+setup_line_new	fi kún bí tuntun
+setup_line_same	bákan náà pẹ̀lú “{name}”
+setup_line_conflict	a yí i padà síbí náà: tìrẹ yóò dúró àyàfi tí o bá sàmì ✓ sí i
+setup_val_changed	ti yí padà
+setup_val_photo	fọ́tò tuntun
+setup_val_empty	òfo
+setup_val_on	tàn
+setup_val_off	pa
+setup_applied	A ti gbé ìṣètò wọlé (àyípadà {n}). Láti yí i padà: Eto → Afẹyinti → Yí ìkówọlé ìṣètò tó kẹ́yìn padà.
+setup_saved	A ti fi fáìlì ìṣètò pamọ́.
+setup_save_failed	Kò ṣeé ṣe láti fi fáìlì ìṣètò pamọ́.
+setup_nothing	Kò sí ohun kankan nínú fáìlì yìí tó yí ṣọ́ọ̀bù yìí padà.
+setup_undone	A ti yí ìkówọlé ìṣètò padà: a dá {n} padà, a pa {k} mọ́ nítorí wọ́n ti yí padà láti ìgbà náà.
+setup_first_summary	Ṣé kí a gbé ìṣètò “{shop}” tí {who} pèsè wọlé? Yóò ṣe àyípadà {n} nínú ṣọ́ọ̀bù tuntun yìí: {what}. Òṣìṣẹ́ yóò gba PIN wọn lọ́wọ́ rẹ lẹ́yìn náà.
+setup_load_it	Gbé e wọlé
+setup_copy_opened	A ti ṣí ẹ̀dà ìṣètò ti {shop}. Yan PIN fún un, ṣe àwọn àyípadà, lẹ́yìn náà fi wọ́n pamọ́ bí fáìlì ní Eto → Afẹyinti.
+setup_copy_name	{shop} (ẹ̀dà ìṣètò)
+setup_kind_unit	Ẹ̀yà
+setup_kind_conversion	Ìyípadà ẹ̀yà
+setup_kind_tax_rate	Ìwọ̀n owó-orí
+setup_kind_station	Ibùdó ilé ìdáná
+setup_kind_category	Ẹ̀ka oúnjẹ
+setup_kind_area	Agbègbè
+setup_kind_table	Tábìlì
+setup_kind_offer	Ìpèsè àkànṣe
+setup_kind_dish	Oúnjẹ
+setup_kind_staff	Òṣìṣẹ́
+setup_kind_customer	Oníbàárà
+setup_kind_setting	Ètò ṣọ́ọ̀bù
+setup_field_name	orúkọ
+setup_field_price	iye owó
+setup_field_photo	fọ́tò
+setup_field_category	ẹ̀ka oúnjẹ
+setup_field_station	ibùdó ilé ìdáná
+setup_field_tax	owó-orí
+setup_field_aliases	orúkọ mìíràn
+setup_field_available	wà
+setup_field_role	ipa
+setup_field_rights	ẹ̀tọ́
+setup_field_phone	fóònù
+setup_field_note	àkọsílẹ̀
+setup_field_active	tàn tàbí pa
+setup_field_recipe	ìlànà sísè
+setup_field_stock	títọpa ọjà
+setup_field_order	ètò ìtòlẹ́sẹẹsẹ
+setup_field_area	agbègbè
+setup_field_rate	ìwọ̀n
+setup_field_details	àlàyé
+setup_set_bill	ọ̀nà ìwé-owó
+setup_set_kot	ìwé ilé ìdáná
+setup_set_tax	owó-orí
+setup_set_pay	ìsanwó
+setup_set_shop	orúkọ àti àmì ṣọ́ọ̀bù
+setup_set_screens	ojú-ìwé àti ẹ̀gbẹ́
+setup_set_other	ètò mìíràn
+pin_hint_old_or_new	PIN Olówó rẹ ti padà láti àwọsánmà: tẹ̀ ẹ́, tàbí yan tuntun
+msg_setup_photo_damaged	Fọ́tò kan nínú fáìlì ìṣètò ti bàjẹ́. Béèrè fáìlì náà lẹ́ẹ̀kan sí i.
+msg_setup_copy_no_tills	Ẹ̀dà ìṣètò kò lè ní àwọn káńtà àfikún.
+msg_setup_copy_no_cloud	Ẹ̀dà ìṣètò ń wà lórí ẹ̀rọ yìí, kò sì ń lọ sí àwọsánmà rárá.
+msg_setup_open_orders	Kọ́kọ́ parí àwọn oúnjẹ tí a béèrè tó ṣì ṣí: ìwọ̀n owó-orí kò lè yí padà nígbà tí wọ́n ṣì ṣí.
+msg_xtill_load_setup_file	Gbé fáìlì ìṣètò wọlé
+msg_setup_not_copy	Ẹ̀dà ìṣètò nìkan ló lè fi àwọn àyípadà rẹ̀ pamọ́ bí fáìlì.
+msg_xtill_save_setup_file	Fi fáìlì ìṣètò pamọ́
+msg_setup_needs_yes	Àwọn àyípadà kan nílò bẹ́ẹ̀ni rẹ lọ́tọ̀ ná.
+msg_setup_wrong_shop	A ṣe àwọn àyípadà wọ̀nyí fún ṣọ́ọ̀bù mìíràn.
+msg_setup_is_copy	Fáìlì yìí jẹ́ ẹ̀dà ṣọ́ọ̀bù fún ìrànlọ́wọ́ ìṣètò. Ṣí i bí ẹ̀dà ìṣètò lórí ẹ̀rọ olùrànlọ́wọ́.
+msg_setup_undone_already	A ti yí ìkówọlé yìí padà tẹ́lẹ̀.
+msg_setup_copy_no_bills	Èyí jẹ́ ẹ̀dà ìṣètò: kò lè gba ìwé-owó. Fi àwọn àyípadà rẹ pamọ́ bí fáìlì kí o sì fi ránṣẹ́ sí ṣọ́ọ̀bù.
+msg_setup_not_setup	Èyí kì í ṣe fáìlì ìṣètò Khaynjo.
+msg_setup_unknown_kind	Fáìlì ìṣètò yìí ní ohun kan tí Khaynjo yìí kò mọ̀. Kọ́kọ́ ṣe àtúnṣe áàpù náà.
+msg_setup_damaged	Fáìlì ìṣètò yìí ti bàjẹ́ tàbí kò pé. Béèrè rẹ̀ lẹ́ẹ̀kan sí i.
+msg_setup_newer	Khaynjo tuntun jù ló ṣe fáìlì ìṣètò yìí. Kọ́kọ́ ṣe àtúnṣe áàpù náà.
+msg_setup_not_fresh	Ṣọ́ọ̀bù yìí ti ní ìwé-owó, nítorí náà kò lè gbé e wọlé bí ṣọ́ọ̀bù tuntun.
+msg_xtill_undo_setup_import	Yí ìkówọlé ìṣètò padà
+msg_setup_nothing_to_apply	Kò sí ohun tí a ó lò

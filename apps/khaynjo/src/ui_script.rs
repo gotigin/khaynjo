@@ -4262,6 +4262,29 @@ script_mod! {
         }
     }
 
+    // Settings → Backup → a setup file's review: one full-width row per
+    // change or question (a tap ticks / unticks, or picks which record).
+    mod.widgets.SetupChangeListBase = #(SetupChangeList::register_widget(vm))
+    mod.widgets.SetupChangeList = set_type_default() do mod.widgets.SetupChangeListBase{
+        width: Fill height: Fit
+        margin: Inset{top: 4. bottom: 4.}
+        list := PortalList{
+            width: Fill height: Fill
+            spacing: 6
+            drag_scrolling: false
+            bounce_at_start: false
+            bounce_at_end: false
+            capture_overload: false
+            scroll_bar: ScrollBar{bar_size: 0.}
+            Item := View{
+                width: Fill height: Fit
+                padding: Inset{bottom: 4.}
+                texture_caching: false
+                pick := FoundServerRow{text: "change"}
+            }
+        }
+    }
+
     // View on demand: the day's bills of a shop viewed from the cloud.
     mod.widgets.CloudBillListBase = #(CloudBillList::register_widget(vm))
     mod.widgets.CloudBillList = set_type_default() do mod.widgets.CloudBillListBase{
@@ -6435,6 +6458,9 @@ script_mod! {
                                             // (its own books). Quiet — opening the shop stays the
                                             // main action; this opens the server list.
                                             device_role_new_server := QuietFitBtn{text: "Create new server" visible: false}
+                                            // A helper opens a shop's copy sent for setup help
+                                            // (store_setup.rs): its own books, no bills, no cloud.
+                                            device_role_setup_copy := QuietFitBtn{text: "Open a setup copy…"}
                                             // Busy: replace Server/Client with status + Cancel
                                             // (DEV.md 7b — never set_text on wrapping Stack* faces).
                                             device_role_busy_label := WrapLabel{
@@ -6517,6 +6543,7 @@ script_mod! {
                                                     font_size: 13.
                                                     visible: false
                                                 }
+                                                cloud_restore_reopen := QuietFitBtn{text: "Open the page again" visible: false}
                                                 cloud_restore_who := WrapLabel{
                                                     body: " "
                                                     font_color: #x260B08
@@ -6614,6 +6641,10 @@ script_mod! {
                                 flow: Down spacing: 12
                                 padding: Inset{left: 22. right: 22. top: 16. bottom: 120.}
 
+                                // Back to Server / Client: another shop, Create new
+                                // server, Restore from Khaynjo Cloud (same as Esc,
+                                // mouse Back, Android Back).
+                                lock_back := BackBtn{text: "Back"}
                                 // Offline strip (Stitch screen 01)
                                 RoundedView{
                                     width: Fill height: Fit
@@ -6808,6 +6839,35 @@ script_mod! {
                                         }
                                     }
 
+                                    // A new shop, before its Owner PIN: load the setup someone
+                                    // prepared for it (store_setup.rs, fresh).
+                                    lock_setup_box := View{
+                                        width: Fill height: Fit
+                                        flow: Down spacing: 8
+                                        visible: false
+                                        lock_setup_load := QuietFitBtn{text: "Load a setup file…"}
+                                        lock_setup_card := RoundedView{
+                                            width: Fill height: Fit
+                                            visible: false
+                                            padding: Inset{left: 12. right: 12. top: 12. bottom: 12.}
+                                            flow: Down spacing: 8
+                                            draw_bg.color: #xffffff
+                                            draw_bg.border_radius: 12.
+                                            draw_bg.border_size: 1.
+                                            draw_bg.border_color: #xEFD2BC
+                                            lock_setup_summary := WrapLabel{
+                                                width: Fill
+                                                body: " "
+                                                font_color: #x260B08
+                                                font_size: 13.
+                                            }
+                                            ActionStack{
+                                                lock_setup_apply := StackPrimaryBtn{text: "Load it"}
+                                                lock_setup_skip := StackLightBtn{text: "Cancel"}
+                                            }
+                                        }
+                                    }
+
                                     // Cloud account (same Firebase project as khaynjo.com/account).
                                     View{
                                         width: Fill height: Fit
@@ -6832,11 +6892,17 @@ script_mod! {
                                         font_color: #x260B08
                                         font_size: 12.
                                     }
-                                    lock_cloud_name := FieldInput{empty_text: "Name (optional)"}
-                                    lock_cloud_email := FieldInput{empty_text: "Email"}
-                                    lock_cloud_password := FieldInput{
-                                        empty_text: "Password"
-                                        is_password: true
+                                    // One box, so the typed fields hide together (a TextInput has
+                                    // no visibility of its own).
+                                    lock_cloud_fields := View{
+                                        width: Fill height: Fit
+                                        flow: Down spacing: 12
+                                        lock_cloud_name := FieldInput{empty_text: "Name (optional)"}
+                                        lock_cloud_email := FieldInput{empty_text: "Email"}
+                                        lock_cloud_password := FieldInput{
+                                            empty_text: "Password"
+                                            is_password: true
+                                        }
                                     }
                                     lock_cloud_ok := StackPrimaryBtn{text: "Continue"}
                                     lock_cloud_progress := WrapLabel{
@@ -6846,6 +6912,7 @@ script_mod! {
                                         font_size: 15.
                                     }
                                     lock_cloud_cancel := QuietFitBtn{text: "Cancel" visible: false}
+                                    lock_cloud_reopen := QuietFitBtn{text: "Open the page again" visible: false}
                                     lock_cloud_forgot := QuietFitBtn{text: "Forgot password?"}
                                     // Phone (SMS code) and Google / Microsoft / GitHub, in the app
                                     // (cloud_auth_inapp). Shown only where this build can use them.
@@ -6867,6 +6934,12 @@ script_mod! {
                                     lock_cloud_microsoft := QuietFitBtn{text: "Continue with Microsoft" visible: false}
                                     lock_cloud_github := QuietFitBtn{text: "Continue with GitHub" visible: false}
                                     lock_cloud_shop := QuietFitBtn{text: "Cloud shop"}
+                                    // Android in place of the button (cloud_auth::can_link_to_purchase).
+                                    lock_cloud_shop_web := WrapLabel{
+                                        visible: false
+                                        width: Fill
+                                        body: "Buy or renew Khaynjo Cloud on khaynjo.com"
+                                    }
                                     // Same tip-row contract as pin_prompt (Fit + tip-only).
                                     View{
                                         width: Fill height: Fit
@@ -7021,11 +7094,11 @@ script_mod! {
                                     visible: false
                                     h_book_add_dish := WrapLabel{body: "Book — add dish / item" font_color: #x260B08 font_size: 15.}
                                     onboard_item_name := FieldInput{empty_text: "Item name"}
-                                    onboard_item_price := FieldInput{empty_text: "Price"}
+                                    onboard_item_price := FieldInput{empty_text: "Price" input_mode: InputMode.Decimal}
                                     onboard_add_item := NavBtn{text: "Add item"}
                                     h_book_opening_credit := WrapLabel{body: "Book — opening credit" font_color: #x260B08 font_size: 15.}
                                     onboard_cust_name := FieldInput{empty_text: "Customer name"}
-                                    onboard_cust_bal := FieldInput{empty_text: "Amount owed"}
+                                    onboard_cust_bal := FieldInput{empty_text: "Amount owed" input_mode: InputMode.Decimal}
                                     onboard_add_credit := NavBtn{text: "Add opening balance"}
                                 }
                                 onboard_done := PinOkKey{text: "Done — open books"}
@@ -8002,18 +8075,18 @@ script_mod! {
                                             font_size: 11.
                                             visible: false
                                         }
-                                        mix_cash_input := FieldInput{empty_text: "Cash amount"}
-                                        mix_upi_input := FieldInput{empty_text: "UPI amount"}
-                                        mix_card_input := FieldInput{empty_text: "Card amount"}
-                                        mix_credit_input := FieldInput{empty_text: "Credit / khata amount"}
+                                        mix_cash_input := FieldInput{empty_text: "Cash amount" input_mode: InputMode.Decimal}
+                                        mix_upi_input := FieldInput{empty_text: "UPI amount" input_mode: InputMode.Decimal}
+                                        mix_card_input := FieldInput{empty_text: "Card amount" input_mode: InputMode.Decimal}
+                                        mix_credit_input := FieldInput{empty_text: "Credit / khata amount" input_mode: InputMode.Decimal}
                                     }
                                     // Settle & Save: cash handed over → change to return;
                                     // tip is the staff's (not a sale).
                                     cash_panel := View{
                                         width: Fill height: Fit
                                         flow: Down spacing: 8
-                                        tendered_input := FieldInput{empty_text: "Customer paid"}
-                                        tip_input := FieldInput{empty_text: "Tip"}
+                                        tendered_input := FieldInput{empty_text: "Customer paid" input_mode: InputMode.Decimal}
+                                        tip_input := FieldInput{empty_text: "Tip" input_mode: InputMode.Decimal}
                                         change_label := WrapLabel{
                                             body: " "
                                             font_color: #x260B08
@@ -8039,24 +8112,106 @@ script_mod! {
                                         customer_phone_input := FieldInput{empty_text: "Phone"}
                                         customer_use := StackLightBtn{text: "Add / use this name"}
                                         customer_clear := StackLightBtn{text: "Clear customer"}
-                                        // Send this bill on WhatsApp on Take payment: once
-                                        // WhatsApp is connected and the customer has a phone.
-                                        till_wa_row := View{
+                                        // Send this bill on WhatsApp on Take payment: a tick
+                                        // this till keeps for the next bills, shown once
+                                        // WhatsApp is connected. A bill goes only to a
+                                        // customer with a number. One row of ticks, each
+                                        // half the width: room for SMS beside WhatsApp.
+                                        // One box per line: side by side, a phone cuts the labels.
+                                        till_send_row := View{
                                             width: Fill height: Fit
-                                            flow: Down spacing: 6
+                                            flow: Down spacing: 0
                                             visible: false
-                                            till_wa_label := WrapLabel{width: Fit body: "Send via WhatsApp" font_color: #x260B08 font_size: 14.}
-                                            View{
-                                                width: Fill height: Fit
-                                                flow: Right spacing: 6
-                                                View{width: Fill height: Fit flow: Overlay
-                                                    till_wa_off := SegBtn{text: "No"}
-                                                    till_wa_off_on := SegBtnOn{text: "No" visible: false}
+                                            till_wa_box := View{
+                                                width: Fill height: 40
+                                                flow: Overlay
+                                                View{
+                                                    width: Fill height: Fill
+                                                    flow: Right spacing: 8
+                                                    align: Align{y: 0.5}
+                                                    View{
+                                                        width: 22 height: 22
+                                                        flow: Overlay
+                                                        align: Align{x: 0.5 y: 0.5}
+                                                        till_wa_check_off := RoundedView{
+                                                            width: 20 height: 20
+                                                            draw_bg.color: #xffffff
+                                                            draw_bg.border_radius: 3.
+                                                            draw_bg.border_size: 1.5
+                                                            draw_bg.border_color: #x8A5A48
+                                                        }
+                                                        till_wa_check_on := RoundedView{
+                                                            width: 20 height: 20
+                                                            visible: false
+                                                            flow: Overlay
+                                                            align: Align{x: 0.5 y: 0.5}
+                                                            draw_bg.color: #x9A0E10
+                                                            draw_bg.border_radius: 3.
+                                                            draw_bg.border_size: 0.
+                                                            Label{
+                                                                width: Fit height: Fit
+                                                                padding: Inset{left: 0. right: 0. top: 0. bottom: 0.}
+                                                                margin: Inset{left: 0. right: 0. top: 0. bottom: 0.}
+                                                                text: "\u{2713}"
+                                                                draw_text.color: #xffffff
+                                                                draw_text.text_style.font_size: 12.
+                                                            }
+                                                        }
+                                                    }
+                                                    till_wa_label := Label{
+                                                        width: Fit
+                                                        text: "Send via WhatsApp"
+                                                        draw_text.color: #x260B08
+                                                        draw_text.text_style.font_size: 14.
+                                                    }
                                                 }
-                                                View{width: Fill height: Fit flow: Overlay
-                                                    till_wa_on := SegBtn{text: "Yes"}
-                                                    till_wa_on_on := SegBtnOn{text: "Yes" visible: false}
+                                                // The whole box ticks and unticks, label too.
+                                                till_wa_hit := SidebarToggleHit{text: ""}
+                                            }
+                                            till_sms_box := View{
+                                                width: Fill height: 40
+                                                flow: Overlay
+                                                View{
+                                                    width: Fill height: Fill
+                                                    flow: Right spacing: 8
+                                                    align: Align{y: 0.5}
+                                                    View{
+                                                        width: 22 height: 22
+                                                        flow: Overlay
+                                                        align: Align{x: 0.5 y: 0.5}
+                                                        till_sms_check_off := RoundedView{
+                                                            width: 20 height: 20
+                                                            draw_bg.color: #xffffff
+                                                            draw_bg.border_radius: 3.
+                                                            draw_bg.border_size: 1.5
+                                                            draw_bg.border_color: #x8A5A48
+                                                        }
+                                                        till_sms_check_on := RoundedView{
+                                                            width: 20 height: 20
+                                                            visible: false
+                                                            flow: Overlay
+                                                            align: Align{x: 0.5 y: 0.5}
+                                                            draw_bg.color: #x9A0E10
+                                                            draw_bg.border_radius: 3.
+                                                            draw_bg.border_size: 0.
+                                                            Label{
+                                                                width: Fit height: Fit
+                                                                padding: Inset{left: 0. right: 0. top: 0. bottom: 0.}
+                                                                margin: Inset{left: 0. right: 0. top: 0. bottom: 0.}
+                                                                text: "\u{2713}"
+                                                                draw_text.color: #xffffff
+                                                                draw_text.text_style.font_size: 12.
+                                                            }
+                                                        }
+                                                    }
+                                                    till_sms_label := Label{
+                                                        width: Fit
+                                                        text: "Send SMS"
+                                                        draw_text.color: #x260B08
+                                                        draw_text.text_style.font_size: 14.
+                                                    }
                                                 }
+                                                till_sms_hit := SidebarToggleHit{text: ""}
                                             }
                                         }
                                     }
@@ -8095,15 +8250,15 @@ script_mod! {
                                         }
                                         FormFieldRow{
                                             till_loyalty_input := FieldInput{empty_text: "Points to redeem"}
-                                            till_wallet_input := FieldInput{empty_text: "Wallet ₹ to spend"}
+                                            till_wallet_input := FieldInput{empty_text: "Wallet ₹ to spend" input_mode: InputMode.Decimal}
                                         }
                                         FormFieldRow{
                                             till_voucher_input := FieldInput{empty_text: "Voucher code"}
-                                            till_voucher_amt_input := FieldInput{empty_text: "Voucher ₹ (blank = all)"}
+                                            till_voucher_amt_input := FieldInput{empty_text: "Voucher ₹ (blank = all)" input_mode: InputMode.Decimal}
                                         }
                                         FormFieldRow{
-                                            till_wallet_topup_input := FieldInput{empty_text: "Top-up wallet ₹"}
-                                            till_voucher_issue_amt_input := FieldInput{empty_text: "Issue voucher ₹"}
+                                            till_wallet_topup_input := FieldInput{empty_text: "Top-up wallet ₹" input_mode: InputMode.Decimal}
+                                            till_voucher_issue_amt_input := FieldInput{empty_text: "Issue voucher ₹" input_mode: InputMode.Decimal}
                                         }
                                         till_voucher_issue_code := FieldInput{empty_text: "New voucher code"}
                                         ActionStack{
@@ -8911,7 +9066,7 @@ script_mod! {
                                     empty_text: "Aliases — other names, comma separated"
                                 }
                                 FormFieldRow{
-                                    menu_price_input := FieldInput{empty_text: "Price"}
+                                    menu_price_input := FieldInput{empty_text: "Price" input_mode: InputMode.Decimal}
                                     mod.widgets.ComboField{field: "menu_unit"
                                         menu_unit_input := ComboInput{empty_text: "Unit (blank = each)"}
                                     }
@@ -9189,13 +9344,13 @@ script_mod! {
                                     }
                                     buy_item_suggest := mod.widgets.SuggestList{field: "buy_item"}
                                     FormFieldRow{
-                                        buy_qty_input := FieldInput{empty_text: "Qty"}
+                                        buy_qty_input := FieldInput{empty_text: "Qty" input_mode: InputMode.Decimal}
                                         mod.widgets.ComboField{field: "buy_unit"
                                             buy_unit_input := ComboInput{empty_text: "Unit"}
                                         }
                                     }
                                     buy_unit_suggest := mod.widgets.SuggestList{field: "buy_unit"}
-                                    buy_cost_input := FieldInput{empty_text: "Unit cost"}
+                                    buy_cost_input := FieldInput{empty_text: "Unit cost" input_mode: InputMode.Decimal}
                                     mod.widgets.ComboField{field: "buy_supplier"
                                         buy_supplier_input := ComboInput{empty_text: "Supplier name (or party)"}
                                     }
@@ -9245,7 +9400,7 @@ script_mod! {
                                 }
                                 FormCard{
                                     h_buy_expense := WrapLabel{body: "Expense" font_color: #x260B08 font_size: 17.}
-                                    buy_expense_amount := FieldInput{empty_text: "Amount"}
+                                    buy_expense_amount := FieldInput{empty_text: "Amount" input_mode: InputMode.Decimal}
                                     buy_expense_note := FieldInput{empty_text: "Note (fuel, rent, …)"}
                                     // Paid in as many ways as it was: one row per way; a
                                     // blank amount takes what is left.
@@ -9604,7 +9759,7 @@ script_mod! {
                                     }
                                     FormCard{
                                     h_pay_selected_heading := WrapLabel{body: "Pay selected (settle debt / take advance)" font_color: #x260B08 font_size: 15.}
-                                    settle_amount_input := FieldInput{empty_text: "Amount received"}
+                                    settle_amount_input := FieldInput{empty_text: "Amount received" input_mode: InputMode.Decimal}
                                     View{
                                         width: Fill height: Fit
                                         flow: Right spacing: 8
@@ -9615,11 +9770,11 @@ script_mod! {
                                     settle_open_bills := mod.widgets.ReportText{}
                                     settle_bill_input := FieldInput{empty_text: "Against bill # above (optional)"}
                                     h_write_off_heading := WrapLabel{body: "Write off (clear without payment)" font_color: #x260B08 font_size: 15.}
-                                    writeoff_amount_input := FieldInput{empty_text: "Amount (blank = full balance)"}
+                                    writeoff_amount_input := FieldInput{empty_text: "Amount (blank = full balance)" input_mode: InputMode.Decimal}
                                     writeoff_reason_input := FieldInput{empty_text: "Reason (required)"}
                                     credit_writeoff := NavBtn{text: "Write off / nil balance"}
                                     h_pay_ap_heading := WrapLabel{body: "Pay what we owe them (AP)" font_color: #x260B08 font_size: 15.}
-                                    payable_amount_input := FieldInput{empty_text: "Amount we pay"}
+                                    payable_amount_input := FieldInput{empty_text: "Amount we pay" input_mode: InputMode.Decimal}
                                     View{
                                         width: Fill height: Fit
                                         flow: Right spacing: 8
@@ -9684,7 +9839,7 @@ script_mod! {
                                 FormCard{
                                 staff_name_input := FieldInput{empty_text: "Staff name"}
                                 staff_title_input := FieldInput{empty_text: "Role title (e.g. Captain, Head cook)"}
-                                staff_pin_input := FieldInput{empty_text: "Starting PIN (4–12 digits)"}
+                                staff_pin_input := FieldInput{empty_text: "Starting PIN (4–12 digits)" input_mode: InputMode.Numeric}
                                 h_permission_preset := WrapLabel{
                                     body: "Job"
                                     font_color: #x260B08
@@ -9699,28 +9854,31 @@ script_mod! {
                                 }
                                 // A restaurant's people: who takes orders, who takes
                                 // money, who cooks, who manages.
+                                // Wraps whole chips to a second line on a phone
+                                // instead of splitting "Manager" inside a narrow
+                                // fifth of the row (seen at 360 dp, 2026-12-24).
                                 View{
                                     width: Fill height: Fit
-                                    flow: Right spacing: 6
-                                    View{width: Fill height: Fit flow: Overlay
-                                        staff_role_waiter := SegBtn{text: "Waiter"}
-                                        staff_role_waiter_on := SegBtnOn{text: "Waiter" visible: false}
+                                    flow: Right{wrap: true} spacing: 6
+                                    View{width: Fit height: Fit flow: Overlay
+                                        staff_role_waiter := SegBtn{width: Fit text: "Waiter"}
+                                        staff_role_waiter_on := SegBtnOn{width: Fit text: "Waiter" visible: false}
                                     }
-                                    View{width: Fill height: Fit flow: Overlay
-                                        staff_role_cashier := SegBtn{text: "Cashier"}
-                                        staff_role_cashier_on := SegBtnOn{text: "Cashier" visible: false}
+                                    View{width: Fit height: Fit flow: Overlay
+                                        staff_role_cashier := SegBtn{width: Fit text: "Cashier"}
+                                        staff_role_cashier_on := SegBtnOn{width: Fit text: "Cashier" visible: false}
                                     }
-                                    View{width: Fill height: Fit flow: Overlay
-                                        staff_role_kitchen := SegBtn{text: "Kitchen"}
-                                        staff_role_kitchen_on := SegBtnOn{text: "Kitchen" visible: false}
+                                    View{width: Fit height: Fit flow: Overlay
+                                        staff_role_kitchen := SegBtn{width: Fit text: "Kitchen"}
+                                        staff_role_kitchen_on := SegBtnOn{width: Fit text: "Kitchen" visible: false}
                                     }
-                                    View{width: Fill height: Fit flow: Overlay
-                                        staff_role_manager := SegBtn{text: "Manager"}
-                                        staff_role_manager_on := SegBtnOn{text: "Manager" visible: false}
+                                    View{width: Fit height: Fit flow: Overlay
+                                        staff_role_manager := SegBtn{width: Fit text: "Manager"}
+                                        staff_role_manager_on := SegBtnOn{width: Fit text: "Manager" visible: false}
                                     }
-                                    View{width: Fill height: Fit flow: Overlay
-                                        staff_role_admin := SegBtn{text: "Admin"}
-                                        staff_role_admin_on := SegBtnOn{text: "Admin" visible: false}
+                                    View{width: Fit height: Fit flow: Overlay
+                                        staff_role_admin := SegBtn{width: Fit text: "Admin"}
+                                        staff_role_admin_on := SegBtnOn{width: Fit text: "Admin" visible: false}
                                     }
                                 }
                                 // Hire only: optional copy of role/title/rights into
@@ -9767,7 +9925,7 @@ script_mod! {
                                 staff_first_pin_row := View{width: Fill height: Fit visible: false
                                     staff_edit_pin_input := FieldInput{
                                         empty_text: "Starting PIN (4–12 digits)"
-                                        is_numeric_only: true
+                                        input_mode: InputMode.Numeric
                                     }
                                 }
                                 // Ids kept so an older session still finds them. Save does this work.
@@ -10671,7 +10829,7 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                 bulk_cat_suggest := mod.widgets.SuggestList{field: "bulk_cat"}
                                 FormFieldRow{
                                     bulk_pct_input := FieldInput{empty_text: "% change"}
-                                    bulk_set_input := FieldInput{empty_text: "Or set ₹"}
+                                    bulk_set_input := FieldInput{empty_text: "Or set ₹" input_mode: InputMode.Decimal}
                                 }
                                 ActionStack{
                                     bulk_price_apply := StackPrimaryBtn{text: "Apply bulk price"}
@@ -11091,7 +11249,20 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             bill_kot_tab_kot := SegBtn{text: "KOT"}
                                             bill_kot_tab_kot_on := SegBtnOn{text: "KOT" visible: false}
                                         }
+                                        // The bill sent on WhatsApp: its own format, on A4 pages.
+                                        View{width: Fill height: Fit flow: Overlay
+                                            bill_kot_tab_wa := SegBtn{text: "WhatsApp"}
+                                            bill_kot_tab_wa_on := SegBtnOn{text: "WhatsApp" visible: false}
+                                        }
+                                        View{width: Fill height: Fit flow: Overlay
+                                            bill_kot_tab_sms := SegBtn{text: "SMS"}
+                                            bill_kot_tab_sms_on := SegBtnOn{text: "SMS" visible: false}
+                                        }
                                     }
+                                    // A WhatsApp bill is always a page wide: no width to pick.
+                                    content_width_block := View{
+                                    width: Fill height: Fit
+                                    flow: Down spacing: 12
                                     View{
                                         width: Fill height: Fit
                                         flow: Right spacing: 0
@@ -11134,10 +11305,17 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                     content_width_input := FieldInput{
                                         empty_text: "Or type a content width, 40–210 mm"
                                     }
+                                    } // content_width_block
                                 bill_format_body := View{
                                     width: Fill height: Fit
                                     flow: Down spacing: 12
-                                FormCard{
+                                wa_format_note := WrapLabel{
+                                    body: ""
+                                    font_color: #x6B4A3F
+                                    font_size: 13.
+                                    visible: false
+                                }
+                                bill_print_card := FormCard{
                                 h_bill_layout := WrapLabel{body: "Layout" font_color: #x260B08 font_size: 14.}
                                 View{width: Fill height: Fit flow: Right spacing: 6
                                     View{width: Fill height: Fit flow: Overlay
@@ -12108,6 +12286,8 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                 // Which printer's paper the preview is drawn on — every saved
                                 // printer; picking one changes the preview only (docs/PRINTER.md
                                 // § Paper and preview).
+                                // Hidden on the WhatsApp tab: that bill is an A4 PDF.
+                                bill_paper_block := View{width: Fill height: Fit flow: Down spacing: 14
                                 mod.widgets.ComboField{field: "bill_preview_paper"
                                     bill_preview_paper_dd := ComboFace{text: "Paper"}
                                 }
@@ -12169,6 +12349,7 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                         }
                                     }
                                 }
+                                } // bill_paper_block
                                 bill_format_preview_card := View{
                                     width: Fill height: Fit
                                     bill_format_preview := mod.widgets.KotSlipPreview{}
@@ -12715,6 +12896,53 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                 } // kot_preview_col
                                 } // kot_split
                                 } // kot_format_body
+                                // The bill as an SMS: a short text with ready-made
+                                // fields, sent from the shop's own SMS phone.
+                                sms_format_body := View{
+                                    width: Fill height: Fit
+                                    flow: Down spacing: 12
+                                    visible: false
+                                FormCard{
+                                    sms_format_note := WrapLabel{
+                                        body: ""
+                                        font_color: #x6B4A3F
+                                        font_size: 13.
+                                    }
+                                    sms_no_gateway := WrapLabel{
+                                        body: ""
+                                        font_color: #x9A0E10
+                                        font_size: 13.
+                                        visible: false
+                                    }
+                                    sms_text_input := FieldInput{empty_text: "Your bill SMS text"}
+                                    // Tap a field: it goes at the end of the text.
+                                    View{
+                                        width: Fill height: Fit
+                                        flow: Right{wrap: true} spacing: 6
+                                        sms_field_shop := QuietFitBtn{text: "Shop name"}
+                                        sms_field_bill_no := QuietFitBtn{text: "Bill number"}
+                                        sms_field_total := QuietFitBtn{text: "Total"}
+                                        sms_field_date := QuietFitBtn{text: "Date"}
+                                    }
+                                    RoundedView{
+                                        width: Fill height: Fit
+                                        padding: Inset{left: 14. right: 14. top: 12. bottom: 12.}
+                                        draw_bg.color: #xF7EFE8
+                                        draw_bg.border_radius: 12.
+                                        sms_preview := WrapLabel{
+                                            body: ""
+                                            font_color: #x260B08
+                                            font_size: 14.
+                                        }
+                                    }
+                                    sms_count := WrapLabel{
+                                        body: ""
+                                        font_color: #x6B4A3F
+                                        font_size: 12.
+                                    }
+                                    sms_format_reset := StackSecondaryBtn{text: "Reset to default"}
+                                }
+                                } // sms_format_body
                                                                 }
                                 settings_panel_selling := View{
                                     width: Fill height: Fit
@@ -12908,11 +13136,17 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                         // The Owner, on the shop device, when signed in or linked
                                         // (cloud_auth::may_sign_out): drops the session and the link here.
                                         settings_cloud_sign_out := QuietFitBtn{text: "Sign out" visible: false}
-                                        settings_cloud_name := FieldInput{empty_text: "Name (optional)"}
-                                        settings_cloud_email := FieldInput{empty_text: "Email"}
-                                        settings_cloud_password := FieldInput{
-                                            empty_text: "Password"
-                                            is_password: true
+                                        // One box, so the typed fields hide together (a TextInput has
+                                        // no visibility of its own).
+                                        settings_cloud_fields := View{
+                                            width: Fill height: Fit
+                                            flow: Down spacing: 14
+                                            settings_cloud_name := FieldInput{empty_text: "Name (optional)"}
+                                            settings_cloud_email := FieldInput{empty_text: "Email"}
+                                            settings_cloud_password := FieldInput{
+                                                empty_text: "Password"
+                                                is_password: true
+                                            }
                                         }
                                         settings_cloud_ok := StackPrimaryBtn{text: "Continue"}
                                         settings_cloud_progress := WrapLabel{
@@ -12922,6 +13156,7 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             font_size: 15.
                                         }
                                         settings_cloud_cancel := QuietFitBtn{text: "Cancel" visible: false}
+                                        settings_cloud_reopen := QuietFitBtn{text: "Open the page again" visible: false}
                                         settings_cloud_forgot := QuietFitBtn{text: "Forgot password?"}
                                         // Phone (SMS code) and Google / Microsoft / GitHub, in the app
                                         // (cloud_auth_inapp). Shown only where this build can use them.
@@ -12943,6 +13178,15 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                         settings_cloud_microsoft := QuietFitBtn{text: "Continue with Microsoft" visible: false}
                                         settings_cloud_github := QuietFitBtn{text: "Continue with GitHub" visible: false}
                                         settings_cloud_shop := QuietFitBtn{text: "Cloud shop"}
+                                        // Android in place of the button (cloud_auth::can_link_to_purchase).
+                                        settings_cloud_shop_web := WrapLabel{
+                                            visible: false
+                                            width: Fill
+                                            body: "Buy or renew Khaynjo Cloud on khaynjo.com"
+                                        }
+                                        // Delete the account, or get a deleted one back: the website's
+                                        // page (sells nothing; Google Play asks for this in the app).
+                                        settings_cloud_delete := QuietFitBtn{text: "Delete or restore account"}
                                     }
                                 }
                                 settings_panel_backup := View{
@@ -12950,6 +13194,61 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                     flow: Down spacing: 12
                                     visible: false
 h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
+                                // Shop setup files (store_setup.rs): config only, never bills.
+                                setup_files_box := View{
+                                    width: Fill height: Fit
+                                    flow: Down spacing: 8
+                                    View{
+                                        width: Fill height: Fit
+                                        flow: Right spacing: 0
+                                        align: Align{y: 0.5}
+                                        h_setup_files := WrapLabel{
+                                            width: Fit
+                                            body: "Shop setup file"
+                                            font_color: #x260B08
+                                            font_size: 15.
+                                        }
+                                        setup_files_help := InfoHelp{tip: ""}
+                                    }
+                                    setup_copy_banner := WrapLabel{
+                                        width: Fill
+                                        visible: false
+                                        body: " "
+                                        font_color: #xB43A12
+                                        font_size: 13.
+                                    }
+                                    setup_actions := ActionStack{
+                                        setup_changes_btn := StackPrimaryBtn{text: "Save my changes as a file…" visible: false}
+                                        setup_save_btn := NavBtn{text: "Save shop setup as a file…"}
+                                        setup_help_btn := NavBtn{text: "Send a copy for setup help…"}
+                                        setup_load_btn := NavBtn{text: "Load a setup file…"}
+                                        setup_undo_btn := NavBtn{text: "Undo the last setup import" visible: false}
+                                    }
+                                    // The review of a picked file: what it changes here.
+                                    setup_review := View{
+                                        width: Fill height: Fit
+                                        flow: Down spacing: 8
+                                        visible: false
+                                        setup_review_title := WrapLabel{
+                                            width: Fill
+                                            body: "Check what the file changes"
+                                            font_color: #x260B08
+                                            font_size: 15.
+                                        }
+                                        setup_review_summary := WrapLabel{
+                                            width: Fill
+                                            body: " "
+                                            font_color: #x6B4A3F
+                                            font_size: 12.
+                                        }
+                                        setup_review_list := mod.widgets.SetupChangeList{}
+                                        setup_review_yes := FoundServerRow{text: " " visible: false}
+                                        ActionStack{
+                                            setup_apply_btn := StackPrimaryBtn{text: "Apply"}
+                                            setup_review_cancel := StackLightBtn{text: "Cancel"}
+                                        }
+                                    }
+                                }
                                 backup_auto_label := WrapLabel{
                                     width: Fill
                                     body: ""
@@ -13313,7 +13612,7 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                 }
                                 expense_attach_list := mod.widgets.ReportText{}
                                 reports_bank_heading := WrapLabel{body: "Bank / cashbook" font_color: #x260B08 font_size: 15.}
-                                bank_amount_input := FieldInput{empty_text: "Amount"}
+                                bank_amount_input := FieldInput{empty_text: "Amount" input_mode: InputMode.Decimal}
                                 bank_note_input := FieldInput{empty_text: "Note (deposit, withdrawal, …)"}
                                 ActionStack{
                                     bank_till_to_bank := RowSecondaryBtn{text: "Till → bank"}

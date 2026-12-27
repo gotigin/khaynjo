@@ -191,6 +191,18 @@ settings_sec_bill	Kontu eta KOT formatua
 settings_sec_selling	Eskemak eta salmentak
 bill_kot_tab_bill	Kontua
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	WhatsApp bidez bidaltzen da PDF gisa A4 orrietan; faktura luzea orri gehiagotan jarraitzen du. Hemen aldatu arte, fakturaren berdina izaten jarraitzen du.
+wa_format_reset_done	WhatsApp faktura berriro fakturaren berdina da
+bill_kot_tab_sms	SMS
+sms_bill_default	Eskerrik asko {shop} bisitatzeagatik. Faktura {bill_no}, guztira {total}, {date}.
+sms_format_note	Testu-mezu gisa bidaltzen da dendaren SMS telefonotik bezeroaren zenbakira. Idatzi zure testua edo utzi hau; sakatu eremu bat gehitzeko.
+sms_format_ph	Fakturaren SMS testua
+sms_count_line	Faktura bakoitzak {n} SMS erabiltzen ditu: {used} karaktere, SMS batean {per} sartzen dira.
+sms_no_gateway	Oraindik ez dago SMS telefonorik parekatuta. Parekatu Ezarpenak → SMS atalean; orduan kutxak SMS marka dezake.
+sms_format_reset_done	Fakturaren SMSak berriro testu prestatua erabiltzen du
+sms_send_bill	Bidali SMSa
+sms_bill_waits	fakturaren SMSa zain dago: SMS telefonoak ez du erantzuten
 settings_sec_alerts	Abisuak
 alerts_help	Zenbat denboran geratzen diren egoera-mezuak pantailan zuretzat (saio hasiera hau).
 snack_secs_ph	Segundoak (3–60, lehenetsia 10)
@@ -336,6 +348,7 @@ device_use_q	Nola erabiliko da gailu hau?
 choose_server	Aukeratu zerbitzari bat
 choose_server_hint	Ireki dagoen zerbitzari bat, edo sortu bat beste negozio baterako.
 create_new_server	Sortu zerbitzari berria
+shop_open_elsewhere	Denda hau dagoeneko irekita dago ordenagailu honetako beste Khaynjo leiho batean. Erabili leiho hori, edo itxi eta saiatu berriro.
 open_server	Ireki
 new_server_name_ph	Zerbitzari berriaren izena (aukerakoa)
 server_remove_pin_ph	Jabearen PINa zerbitzari bat kentzeko
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Alde berriaren mota (Hornitzailea)
 next_order	Hurrengo eskaera (garbitu mahaia)
 nav_drafts	Zirriborroak
 park_draft	Gorde zirriborro gisa
-drafts_help	Erdizka albo batera utzi dituzun mostradoreko eskaerak — ez dira liburuetan sartzen «Kobratu» egin arte. Sakatu txartel bat hemen jarraitzeko: «Eskaera». Zirriborroa ezabatzeko: «Ezabatu zirriborroa». Hau eginda ere ez dira garbitzen: «Egunaren itxiera».
+drafts_help	Erdizka albo batera utzi dituzun mostradoreko eskaerak — ez dira liburuetan sartzen «Kobratu» egin arte. «Eskaera» atalean («Kutxatila», «Eramateko» edo «Banaketa»), «Gorde zirriborro gisa» sakatuz gero eskaera irekia hona dator, baita «Zatitu kontua» sakatuz gero ere. Sakatu txartel bat hemen jarraitzeko: «Eskaera». Zirriborroa ezabatzeko: «Ezabatu zirriborroa». Hau eginda ere ez dira garbitzen: «Egunaren itxiera».
 drafts_park_nothing	Ez dago ezer albo batera uzteko: gehitu elementuak saskira
 drafts_park_counter_only	Mostradoreko eskaeretarako soilik da hau: «Gorde zirriborro gisa» — irten mahaiko eskaeratik edo erabili «Aretoa»
 drafts_parked	Gordeta: «Zirriborroak» — mostradorea libre dago
@@ -520,7 +533,7 @@ drafts_discard	Ezabatu zirriborroa
 drafts_discarded	Zirriborroa ezabatu da
 drafts_gone	Zirriborro hori jada ez dago zerrendan
 drafts_closed	Zirriborro hori jada ordaindu edo ezabatu zen
-drafts_empty	Oraindik ez dago zirriborrorik. «Kutxatila» atalean, gehitu platerak eta sakatu «Gorde zirriborro gisa».
+drafts_empty	Oraindik ez dago zirriborrorik.
 drafts_card_kind	Zirriborroa
 drafts_card_no_lines	Lerrorik ez
 drafts_card_lines	lerro
@@ -599,11 +612,13 @@ floor_zoom_auto	Automatikoa
 backup_auto	Egunero automatikoki babeskopia · azkena {when} · azken 14 egunak {dir}-(e)n gordetzen dira.
 backup_auto_none	Egunero automatikoki babeskopia — lehena berehala hasiko da.
 backup_copy_to	Kopia ere {dir}-(e)ra doa.
+backup_store_note	Hau Microsoft Store-ko aplikazioa da: desinstalatzen baduzu, denda hau eta bere babeskopiak ordenagailu honetatik ezabatuko dira. Kopia bat beste nonbait gordetzeko, erabili «Babeskopiak karpeta batera ere kopiatu…».
 backup_copy_btn	Babeskopiak karpeta batera ere kopiatu…
 autostart_off	Hasi ordenagailu honekin
 autostart_on	Ordenagailu honekin hasten da ✓ — sakatu gelditzeko
 autostart_done_on	Ordenagailu honek aplikazioa irekitzen du abiatzean — dendaren zerbitzaria itzultzen da argia joan ondoren.
 autostart_done_off	Ordenagailu honek jada ez du aplikazioa irekitzen abiatzean.
+autostart_off_in_windows	Windowsek desaktibatu egin du. Aktibatu Khaynjo abioko aplikazioetan.
 device_forgotten	Dendak gailu hau ahaztu du — parekatu berriro dendaren uneko kodearekin. Bertan itxaroten duten eskaerak gordetzen dira.
 lan_offline	Dendako zerbitzaria eskuraezina
 forget_device	Ahaztu
@@ -791,12 +806,19 @@ cloud_sending_code	Kodea bidaltzen…
 cloud_code_sent	Kodea {phone} zenbakira bidali da. Idatzi behean.
 cloud_continue_with	Jarraitu {provider} erabiliz
 cloud_finish_in_browser	Amaitu saioa hastea {provider} bidez zure arakatzailean…
+cloud_browser_wait_left	Itxaronaldia {time} barru amaituko da.
+cloud_open_page_again	Ireki orria berriro
 cloud_shop	Hodeiko denda
+cloud_shop_on_web	Erosi edo berritu Khaynjo Cloud khaynjo.com webgunean
 cloud_sign_out	Amaitu saioa
 cloud_signed_out	Saioa amaitu da. Denda hau jada ez da gailu honetatik sinkronizatzen; hodeian duen kopia gordeta geratzen da.
 cloud_sign_out_shop_device	Amaitu dendaren saioa dendako gailuan
 cloud_sign_out_owner_only	Jabeak soilik amai dezake denda honen saioa Khaynjo hodeian
 cloud_sign_out_nothing	Denda honek ez du saiorik hasi Khaynjo hodeian
+cloud_delete_or_restore	Ezabatu edo leheneratu kontua
+cloud_delete_or_restore_help	khaynjo.com/account/delete irekitzen du; han zure Khaynjo kontua eta haren hodeiko datuak ezaba ditzakezu, edo ezabatu zenuen kontu bat berreskura dezakezu. Gailu honetako denda geratzen da.
+cloud_delete_opening	Kontuaren orria arakatzailean irekitzen…
+cloud_restore_deleted_first	Denda hau zure posta elektronikoa zuen eta ezabatu zenuen Khaynjo kontu batean zegoen, eta haren hodeiko datuak gordeta daude. Hemen ez da ezer aldatu. {user}-rekin erabiltzeko, sakatu {button}, hasi saioa han {user}-rekin eta aukeratu Leheneratu nire denda. Gero hasi saioa berriro hemen.
 unmark	Desmarkatu
 update_my_password	Eguneratu nire pasahitza
 update_my_pin	Eguneratu nire saio-hasiera
@@ -1066,6 +1088,12 @@ servers_found_pick	Sakatu konektatu nahi duzun denda.
 server_host_selected	{host} erabiltzen — sartu parekatze-kodea, gero Parekatu orain.
 print_bill	Inprimatu kontua
 table_actions	Mahai-ekintzak
+order_actions	Eskaera-ekintzak
+fire_nothing_held	Ez dago ezer atxikita — sakatu lehenik «Eutsi» plater batean, eta gero «Platera jaurti» botoiak bidaliko du
+hold_already_sent	Plater hori sukaldean dago jada — ezeztatu, horren ordez
+split_keep_one	Utzi gutxienez plater bat kontu honetan
+split_counter_done	Kontu bereizia eginda — «Zirriborroak» atalean dago; sakatu han kobratzeko
+split_evenly_counter_done	{n} kontutan zatituta — besteak «Zirriborroak» atalean daude
 move_merge_table	Mugitu / batu mahaia
 move_help	Mugitu mahai honen eskaera mahai libre batera, edo batu martxan dagoen batera.
 move_target_ph	Mahaiaren izena (adib. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Denda honek ez du hodeiko planik, beraz hodeiak ez du 
 msg_cloud_restore_ended	Denda honen hodeiko plana amaitu da, beraz haren datuak ezin dira gehiago deskargatu. Berritu Hodeiko dendan eta saiatu berriro.
 msg_cloud_restore_support_only	Denda honen planak laguntza baino ez du, beraz hodeiak ez du haren daturik gordetzen.
 msg_cloud_restore_failed	Deskarga amaitu aurretik gelditu da ({why}). Ez da ezer gorde gailu honetan eta dendaren datuak seguru daude hodeian. Saiatu berriro.
-msg_cloud_restore_done	Denda Khaynjo Cloud-etik itzuli da: {n} aldaketa deskargatu dira. Ezarri jabearen PIN bat irekitzeko.
+msg_cloud_restore_done	Denda Khaynjo Cloud-etik itzuli da: {n} aldaketa deskargatu dira. Irekitzeko, sartu zure jabearen PINa edo aukeratu berri bat.
 msg_cloud_restore_other_device	Denda hau beste gailu batean irekita dago oraindik. Gailu hori gelditu arte, honek haren aldaketak baino ez ditu jasotzen.
 msg_cloud_restore_downloading	Denda Khaynjo Cloud-etik deskargatzen…
 msg_cloud_restore_has_books	Denda honek dagoeneko bere liburuak ditu hemen, beraz ezin da beste denda bat leheneratu bertan.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Gailuak eta datuak
 settings_grp_cloud	Mezuak eta hodeia
 settings_side_menu	Alboko barra: zein pantaila erakusten diren eta haien ordena
 settings_side_menu_title	Alboko barra
+act_setup_loaded	Konfigurazio-fitxategia kargatu da
+act_setup_undone	Konfigurazio-inportazioa desegin da
+setup_files_title	Dendaren konfigurazio-fitxategia
+setup_files_help	Eraman denda baten konfigurazioa gailu batetik bestera, bertan saioa hasi gabe: menua, prezioak, argazkiak, mahaiak, langileak (inoiz ez haien PINak) eta ezarpenak. Inoiz ez kontuak edo ordainketak.
+setup_save_btn	Gorde dendaren konfigurazioa fitxategi gisa…
+setup_help_btn	Bidali kopia bat konfigurazio-laguntzarako…
+setup_load_btn	Kargatu konfigurazio-fitxategi bat…
+setup_undo_btn	Desegin azken konfigurazio-inportazioa
+setup_changes_btn	Gorde nire aldaketak fitxategi gisa…
+setup_open_copy	Ireki konfigurazio-kopia bat…
+setup_copy_banner	Hau {shop} dendaren konfigurazio-kopia bat da. Ez du konturik egiten eta ez da inoiz hodeira joaten. Egin aldaketak, gorde fitxategi gisa eta bidali dendara.
+setup_review_title	Egiaztatu fitxategiak zer aldatzen duen
+setup_review_from	Egilea: {who}, data: {when}. ✓ markatuta: {m} aldaketetatik {n}.
+setup_review_before	Fitxategi hau lehen ere kargatu zen hemen.
+setup_review_open_orders	Eskaera batzuk irekita daude: zerga-tasak itxi ondoren bakarrik aldatuko dira.
+setup_review_tap	✓ duten lerroak aplikatuko dira: sakatu lerro bat haren ✓ gehitzeko edo kentzeko. ? duen lerro batek zein den galdetzen du: sakatu aukeratzeko.
+setup_yes_off	Sakatu hemen ⚠ markatutako aldaketak onartzeko (dirua, zergak, baimenak)
+setup_yes_on	✓ ⚠ markatutako aldaketak onartzen dituzu (dirua, zergak, baimenak)
+setup_apply	Aplikatu markatutako aldaketak ({n})
+setup_line_add	gehitu
+setup_line_remove	kendu
+setup_line_new	gehitu berri gisa
+setup_line_same	“{name}” bera
+setup_line_conflict	hemen ere aldatua: zurea geratzen da ✓ markatzen ez baduzu
+setup_val_changed	aldatua
+setup_val_photo	argazki berria
+setup_val_empty	hutsik
+setup_val_on	aktibatuta
+setup_val_off	desaktibatuta
+setup_applied	Konfigurazioa kargatu da ({n} aldaketa). Desegiteko: Ezarpenak → Babeskopia → Desegin azken konfigurazio-inportazioa.
+setup_saved	Konfigurazio-fitxategia gorde da.
+setup_save_failed	Ezin izan da konfigurazio-fitxategia gorde.
+setup_nothing	Fitxategi honetako ezerk ez du denda hau aldatzen.
+setup_undone	Konfigurazio-inportazioa desegin da: {n} leheneratu dira, {k} mantendu dira ordutik aldatu direlako.
+setup_first_summary	Kargatu {who}(e)k prestatutako “{shop}” dendaren konfigurazioa? {n} aldaketa egingo ditu denda berri honetan: {what}. Langileek zuregandik jasoko dituzte PINak geroago.
+setup_load_it	Kargatu
+setup_copy_opened	{shop} dendaren konfigurazio-kopia ireki da. Aukeratu PIN bat harentzat, egin aldaketak eta gorde fitxategi gisa Ezarpenak → Babeskopia atalean.
+setup_copy_name	{shop} (konfigurazio-kopia)
+setup_kind_unit	Unitatea
+setup_kind_conversion	Unitate-bihurketa
+setup_kind_tax_rate	Zerga-tasa
+setup_kind_station	Sukaldeko geltokia
+setup_kind_category	Kategoria
+setup_kind_area	Eremua
+setup_kind_table	Mahaia
+setup_kind_offer	Eskaintza
+setup_kind_dish	Platera
+setup_kind_staff	Langilea
+setup_kind_customer	Bezeroa
+setup_kind_setting	Dendaren ezarpena
+setup_field_name	izena
+setup_field_price	prezioa
+setup_field_photo	argazkia
+setup_field_category	kategoria
+setup_field_station	sukaldeko geltokia
+setup_field_tax	zerga
+setup_field_aliases	beste izenak
+setup_field_available	eskuragarri
+setup_field_role	rola
+setup_field_rights	baimenak
+setup_field_phone	telefonoa
+setup_field_note	oharra
+setup_field_active	aktibatuta edo ez
+setup_field_recipe	errezeta
+setup_field_stock	stockaren jarraipena
+setup_field_order	ordena
+setup_field_area	eremua
+setup_field_rate	tasa
+setup_field_details	xehetasunak
+setup_set_bill	kontuaren formatua
+setup_set_kot	sukaldeko txartelak
+setup_set_tax	zerga
+setup_set_pay	ordainketak
+setup_set_shop	dendaren izena eta logoa
+setup_set_screens	pantailak eta alboko barra
+setup_set_other	beste ezarpenak
+pin_hint_old_or_new	Zure jabearen PINa hodeitik itzuli da: sartu edo aukeratu berri bat
+msg_setup_photo_damaged	Konfigurazio-fitxategiko argazki bat hondatuta dago. Eskatu fitxategia berriro.
+msg_setup_copy_no_tills	Konfigurazio-kopia batek ezin du kutxa gehigarririk izan.
+msg_setup_copy_no_cloud	Konfigurazio-kopia gailu honetan geratzen da eta ez da inoiz hodeira joaten.
+msg_setup_open_orders	Amaitu lehenik irekitako eskaerak: zerga-tasak ezin dira aldatu eskaerak irekita dauden bitartean.
+msg_xtill_load_setup_file	Kargatu konfigurazio-fitxategia
+msg_setup_not_copy	Konfigurazio-kopia batek bakarrik gorde ditzake bere aldaketak fitxategi gisa.
+msg_xtill_save_setup_file	Gorde konfigurazio-fitxategia
+msg_setup_needs_yes	Aldaketa batzuek zure baiezko bereizia behar dute lehenik.
+msg_setup_wrong_shop	Aldaketa hauek beste denda baterako egin ziren.
+msg_setup_is_copy	Fitxategi hau denda baten kopia da konfigurazio-laguntzarako. Ireki konfigurazio-kopia gisa laguntzaile baten gailuan.
+msg_setup_undone_already	Inportazio hau dagoeneko desegin da.
+msg_setup_copy_no_bills	Hau konfigurazio-kopia bat da: ezin du konturik egin. Gorde zure aldaketak fitxategi gisa eta bidali dendara.
+msg_setup_not_setup	Hau ez da Khaynjo konfigurazio-fitxategi bat.
+msg_setup_unknown_kind	Konfigurazio-fitxategi honek Khaynjo honek ezagutzen ez duen zerbait dauka. Eguneratu aplikazioa lehenik.
+msg_setup_damaged	Konfigurazio-fitxategi hau hondatuta edo osatu gabe dago. Eskatu berriro.
+msg_setup_newer	Konfigurazio-fitxategi hau Khaynjo berriago batek egin zuen. Eguneratu aplikazioa lehenik.
+msg_setup_not_fresh	Denda honek kontuak ditu dagoeneko, beraz ezin da denda berri gisa kargatu.
+msg_xtill_undo_setup_import	Desegin konfigurazio-inportazioa
+msg_setup_nothing_to_apply	Ez dago ezer aplikatzeko

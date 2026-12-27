@@ -191,6 +191,18 @@ settings_sec_bill	ਬਿੱਲ ਅਤੇ KOT ਫਾਰਮੈਟ
 settings_sec_selling	ਸਕੀਮਾਂ ਤੇ ਵਿਕਰੀ
 bill_kot_tab_bill	ਬਿੱਲ
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	WhatsApp 'ਤੇ A4 ਪੰਨਿਆਂ 'ਤੇ PDF ਵਜੋਂ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ; ਲੰਮਾ ਬਿੱਲ ਹੋਰ ਪੰਨਿਆਂ 'ਤੇ ਜਾਂਦਾ ਹੈ। ਜਦ ਤੱਕ ਤੁਸੀਂ ਇੱਥੇ ਨਹੀਂ ਬਦਲਦੇ, ਇਹ ਬਿੱਲ ਵਰਗਾ ਹੀ ਰਹਿੰਦਾ ਹੈ।
+wa_format_reset_done	WhatsApp ਬਿੱਲ ਫਿਰ ਤੋਂ ਬਿੱਲ ਵਰਗਾ ਹੀ ਹੈ
+bill_kot_tab_sms	SMS
+sms_bill_default	{shop} ਆਉਣ ਲਈ ਧੰਨਵਾਦ। ਬਿੱਲ {bill_no}, ਕੁੱਲ {total}, {date}।
+sms_format_note	ਦੁਕਾਨ ਦੇ SMS ਫ਼ੋਨ ਤੋਂ ਗਾਹਕ ਦੇ ਨੰਬਰ 'ਤੇ ਟੈਕਸਟ ਸੁਨੇਹੇ ਵਜੋਂ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ। ਆਪਣਾ ਟੈਕਸਟ ਲਿਖੋ ਜਾਂ ਇਹੀ ਰੱਖੋ; ਜੋੜਨ ਲਈ ਕੋਈ ਖੇਤਰ ਦਬਾਓ।
+sms_format_ph	ਤੁਹਾਡਾ ਬਿੱਲ SMS ਟੈਕਸਟ
+sms_count_line	ਹਰ ਬਿੱਲ ਵਿੱਚ {n} SMS ਲੱਗਦੇ ਹਨ: {used} ਅੱਖਰ, ਇੱਕ SMS ਵਿੱਚ {per} ਆਉਂਦੇ ਹਨ।
+sms_no_gateway	ਅਜੇ ਕੋਈ SMS ਫ਼ੋਨ ਜੋੜਿਆ ਨਹੀਂ ਗਿਆ। ਸੈਟਿੰਗਾਂ → SMS ਵਿੱਚ ਜੋੜੋ; ਫਿਰ ਕਾਊਂਟਰ SMS ਚੁਣ ਸਕਦਾ ਹੈ।
+sms_format_reset_done	ਬਿੱਲ SMS ਫਿਰ ਤੋਂ ਤਿਆਰ ਟੈਕਸਟ ਵਰਤਦਾ ਹੈ
+sms_send_bill	SMS ਭੇਜੋ
+sms_bill_waits	ਬਿੱਲ SMS ਰੁਕਿਆ ਹੈ: SMS ਫ਼ੋਨ ਜਵਾਬ ਨਹੀਂ ਦੇ ਰਿਹਾ
 settings_sec_alerts	ਸੂਚਨਾਵਾਂ
 alerts_help	ਸਥਿਤੀ ਸੁਨੇਹੇ ਤੁਹਾਡੇ ਲਈ ਸਕ੍ਰੀਨ 'ਤੇ ਕਿੰਨੀ ਦੇਰ ਰਹਿਣ (ਇਸ ਲੌਗਇਨ ਲਈ)।
 snack_secs_ph	ਸਕਿੰਟ (3–60, ਮੂਲ 10)
@@ -336,6 +348,7 @@ device_use_q	ਇਹ ਡਿਵਾਈਸ ਕਿਵੇਂ ਵਰਤੀ ਜਾਵੇ
 choose_server	ਸਰਵਰ ਚੁਣੋ
 choose_server_hint	ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਪਹਿਲਾਂ ਹੀ ਸਰਵਰ ਹਨ। ਇੱਕ ਖੋਲ੍ਹੋ, ਜਾਂ ਦੂਜੇ ਕਾਰੋਬਾਰ ਲਈ ਨਵਾਂ ਸਰਵਰ ਬਣਾਓ।
 create_new_server	ਨਵਾਂ ਸਰਵਰ ਬਣਾਓ
+shop_open_elsewhere	ਇਹ ਦੁਕਾਨ ਇਸ ਕੰਪਿਊਟਰ 'ਤੇ ਕਿਸੇ ਹੋਰ Khaynjo ਵਿੰਡੋ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਖੁੱਲ੍ਹੀ ਹੈ। ਉਹ ਵਿੰਡੋ ਵਰਤੋ, ਜਾਂ ਉਸਨੂੰ ਬੰਦ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
 open_server	ਖੋਲ੍ਹੋ
 new_server_name_ph	ਨਵੇਂ ਸਰਵਰ ਦਾ ਨਾਂ (ਵਿਕਲਪਿਕ)
 server_remove_pin_ph	ਸਰਵਰ ਹਟਾਉਣ ਲਈ Owner PIN
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	ਨਵੀਂ ਪਾਰਟੀ ਦੀ ਕਿਸਮ (ਸ
 next_order	ਅਗਲਾ ਆਰਡਰ (ਡੈਸਕ ਸਾਫ਼)
 nav_drafts	ਡਰਾਫਟ
 park_draft	ਡਰਾਫਟ ਵਿੱਚ ਰੱਖੋ
-drafts_help	ਕਾਊਂਟਰ ਦੇ ਉਹ ਅਧੂਰੇ ਆਰਡਰ ਜੋ ਤੁਸੀਂ ਵਿਚਕਾਰ ਰੋਕ ਕੇ ਰੱਖੇ ਹਨ — «ਭੁਗਤਾਨ ਲਓ» ਹੋਣ ਤੱਕ ਇਹ ਬਹੀ ਵਿੱਚ ਨਹੀਂ ਜਾਂਦੇ। ਕਾਰਡ ਦਬਾਓ ਤਾਂ ਉਹ «ਆਰਡਰ» 'ਤੇ ਮੁੜ ਖੁੱਲ੍ਹੇਗਾ; «ਡਰਾਫਟ ਹਟਾਓ» ਨਾਲ ਡਰਾਫਟ ਹਟ ਜਾਂਦਾ ਹੈ। «ਦਿਨ ਬੰਦ» ਨਾਲ ਇਹ ਸਾਫ਼ ਨਹੀਂ ਹੁੰਦੇ।
+drafts_help	ਕਾਊਂਟਰ ਦੇ ਉਹ ਅਧੂਰੇ ਆਰਡਰ ਜੋ ਤੁਸੀਂ ਵਿਚਕਾਰ ਰੋਕ ਕੇ ਰੱਖੇ ਹਨ — «ਭੁਗਤਾਨ ਲਓ» ਹੋਣ ਤੱਕ ਇਹ ਬਹੀ ਵਿੱਚ ਨਹੀਂ ਜਾਂਦੇ। «ਆਰਡਰ» («ਕਾਊਂਟਰ», «ਪਾਰਸਲ» ਜਾਂ «ਡਿਲਿਵਰੀ») 'ਤੇ «ਡਰਾਫਟ ਵਿੱਚ ਰੱਖੋ» ਖੁੱਲ੍ਹਾ ਆਰਡਰ ਇੱਥੇ ਰੱਖਦਾ ਹੈ, ਅਤੇ «ਬਿੱਲ ਵੰਡੋ» ਵੀ। ਕਾਰਡ ਦਬਾਓ ਤਾਂ ਉਹ «ਆਰਡਰ» 'ਤੇ ਮੁੜ ਖੁੱਲ੍ਹੇਗਾ; «ਡਰਾਫਟ ਹਟਾਓ» ਨਾਲ ਡਰਾਫਟ ਹਟ ਜਾਂਦਾ ਹੈ। «ਦਿਨ ਬੰਦ» ਨਾਲ ਇਹ ਸਾਫ਼ ਨਹੀਂ ਹੁੰਦੇ।
 drafts_park_nothing	ਰੱਖਣ ਲਈ ਕੁਝ ਨਹੀਂ — ਕਾਰਟ ਵਿੱਚ ਆਈਟਮ ਜੋੜੋ
 drafts_park_counter_only	«ਡਰਾਫਟ ਵਿੱਚ ਰੱਖੋ» ਸਿਰਫ਼ ਕਾਊਂਟਰ ਦੇ ਆਰਡਰ ਲਈ ਹੈ — ਮੇਜ਼ ਦਾ ਆਰਡਰ ਛੱਡੋ ਜਾਂ «ਫ਼ਲੋਰ» ਵਰਤੋ
 drafts_parked	«ਡਰਾਫਟ» ਵਿੱਚ ਰੱਖ ਦਿੱਤਾ — ਕਾਊਂਟਰ ਖਾਲੀ ਹੈ
@@ -520,7 +533,7 @@ drafts_discard	ਡਰਾਫਟ ਹਟਾਓ
 drafts_discarded	ਡਰਾਫਟ ਹਟਾ ਦਿੱਤਾ
 drafts_gone	ਉਹ ਡਰਾਫਟ ਹੁਣ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ ਹੈ
 drafts_closed	ਉਸ ਡਰਾਫਟ ਦਾ ਭੁਗਤਾਨ ਹੋ ਚੁੱਕਾ ਹੈ ਜਾਂ ਉਹ ਹਟਾਇਆ ਜਾ ਚੁੱਕਾ ਹੈ
-drafts_empty	ਅਜੇ ਕੋਈ ਡਰਾਫਟ ਨਹੀਂ। «ਕਾਊਂਟਰ» 'ਤੇ ਪਕਵਾਨ ਜੋੜੋ ਅਤੇ «ਡਰਾਫਟ ਵਿੱਚ ਰੱਖੋ» ਦਬਾਓ।
+drafts_empty	ਅਜੇ ਕੋਈ ਡਰਾਫਟ ਨਹੀਂ।
 drafts_card_kind	ਡਰਾਫਟ
 drafts_card_no_lines	ਕੋਈ ਆਈਟਮ ਨਹੀਂ
 drafts_card_lines	ਆਈਟਮ
@@ -599,11 +612,13 @@ floor_zoom_auto	ਆਪਣੇ ਆਪ
 backup_auto	ਹਰ ਰੋਜ਼ ਆਪਣੇ-ਆਪ ਬੈਕਅੱਪ · ਆਖ਼ਰੀ {when} · ਆਖ਼ਰੀ 14 ਦਿਨ {dir} ਵਿੱਚ ਰੱਖੇ ਜਾਂਦੇ ਹਨ।
 backup_auto_none	ਹਰ ਰੋਜ਼ ਆਪਣੇ-ਆਪ ਬੈਕਅੱਪ — ਪਹਿਲਾ ਥੋੜ੍ਹੀ ਦੇਰ ਵਿੱਚ ਚੱਲੇਗਾ।
 backup_copy_to	ਕਾਪੀਆਂ {dir} ਵਿੱਚ ਵੀ ਜਾਂਦੀਆਂ ਹਨ।
+backup_store_note	ਇਹ Microsoft Store ਵਾਲੀ ਐਪ ਹੈ: ਇਸਨੂੰ ਅਣਇੰਸਟਾਲ ਕਰਨ ਨਾਲ ਇਹ ਦੁਕਾਨ ਅਤੇ ਇਸਦੇ ਬੈਕਅੱਪ ਇਸ ਕੰਪਿਊਟਰ ਤੋਂ ਮਿਟ ਜਾਂਦੇ ਹਨ। ਕਿਤੇ ਹੋਰ ਕਾਪੀ ਰੱਖਣ ਲਈ, ਬੈਕਅੱਪ ਇੱਕ ਫੋਲਡਰ ਵਿੱਚ ਵੀ ਕਾਪੀ ਕਰੋ… ਵਰਤੋ।
 backup_copy_btn	ਬੈਕਅੱਪ ਇੱਕ ਫੋਲਡਰ ਵਿੱਚ ਵੀ ਕਾਪੀ ਕਰੋ…
 autostart_off	ਇਸ ਕੰਪਿਊਟਰ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ
 autostart_on	ਇਸ ਕੰਪਿਊਟਰ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ ✓ — ਬੰਦ ਕਰਨ ਲਈ ਦਬਾਓ
 autostart_done_on	ਹੁਣ ਕੰਪਿਊਟਰ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹੀ ਐਪ ਖੁੱਲ੍ਹੇਗੀ — ਬਿਜਲੀ ਜਾਣ ਤੋਂ ਬਾਅਦ ਵੀ ਦੁਕਾਨ ਦਾ ਸਰਵਰ ਮੁੜ ਚੱਲੇਗਾ।
 autostart_done_off	ਹੁਣ ਕੰਪਿਊਟਰ ਸ਼ੁਰੂ ਹੋਣ 'ਤੇ ਐਪ ਨਹੀਂ ਖੁੱਲ੍ਹੇਗੀ।
+autostart_off_in_windows	Windows ਨੇ ਇਸਨੂੰ ਬੰਦ ਕੀਤਾ ਹੋਇਆ ਹੈ। ਸਟਾਰਟਅੱਪ ਐਪਾਂ ਵਿੱਚ Khaynjo ਚਾਲੂ ਕਰੋ।
 device_forgotten	ਦੁਕਾਨ ਨੇ ਇਹ ਡਿਵਾਈਸ ਹਟਾ ਦਿੱਤੀ — ਦੁਕਾਨ ਦੇ ਮੌਜੂਦਾ ਕੋਡ ਨਾਲ ਮੁੜ ਜੋੜੋ। ਉਡੀਕਦੇ ਆਰਡਰ ਸਾਂਭੇ ਹੋਏ ਹਨ।
 lan_offline	ਆਫ਼ਲਾਈਨ
 forget_device	ਭੁੱਲ ਜਾਓ
@@ -791,12 +806,19 @@ cloud_sending_code	ਕੋਡ ਭੇਜਿਆ ਜਾ ਰਿਹਾ ਹੈ…
 cloud_code_sent	ਕੋਡ {phone} 'ਤੇ ਭੇਜਿਆ ਗਿਆ। ਹੇਠਾਂ ਦਰਜ ਕਰੋ।
 cloud_continue_with	{provider} ਨਾਲ ਜਾਰੀ ਰੱਖੋ
 cloud_finish_in_browser	ਆਪਣੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ {provider} ਨਾਲ ਸਾਈਨ ਇਨ ਪੂਰਾ ਕਰੋ…
+cloud_browser_wait_left	{time} ਵਿੱਚ ਉਡੀਕ ਬੰਦ ਹੋ ਜਾਵੇਗੀ।
+cloud_open_page_again	ਪੰਨਾ ਮੁੜ ਖੋਲ੍ਹੋ
 cloud_shop	ਕਲਾਊਡ ਸ਼ਾਪ
+cloud_shop_on_web	khaynjo.com 'ਤੇ Khaynjo Cloud ਖਰੀਦੋ ਜਾਂ ਰੀਨਿਊ ਕਰੋ
 cloud_sign_out	ਸਾਈਨ ਆਊਟ
 cloud_signed_out	ਸਾਈਨ ਆਊਟ ਹੋ ਗਿਆ। ਹੁਣ ਇਹ ਦੁਕਾਨ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਸਿੰਕ ਨਹੀਂ ਹੋਵੇਗੀ; ਕਲਾਊਡ ਵਿੱਚ ਇਸ ਦੀ ਕਾਪੀ ਸਾਂਭੀ ਹੋਈ ਹੈ।
 cloud_sign_out_shop_device	ਦੁਕਾਨ ਦੇ ਡਿਵਾਈਸ ਉੱਤੇ ਦੁਕਾਨ ਸਾਈਨ ਆਊਟ ਕਰੋ
 cloud_sign_out_owner_only	ਸਿਰਫ਼ ਮਾਲਕ ਇਸ ਦੁਕਾਨ ਨੂੰ ਖਾਇੰਜੋ ਕਲਾਊਡ ਤੋਂ ਸਾਈਨ ਆਊਟ ਕਰ ਸਕਦਾ ਹੈ
 cloud_sign_out_nothing	ਇਹ ਦੁਕਾਨ ਖਾਇੰਜੋ ਕਲਾਊਡ ਵਿੱਚ ਸਾਈਨ ਇਨ ਨਹੀਂ ਹੈ
+cloud_delete_or_restore	ਖਾਤਾ ਮਿਟਾਓ ਜਾਂ ਵਾਪਸ ਲਿਆਓ
+cloud_delete_or_restore_help	khaynjo.com/account/delete ਖੋਲ੍ਹਦਾ ਹੈ, ਜਿੱਥੇ ਤੁਸੀਂ ਆਪਣਾ Khaynjo ਖਾਤਾ ਅਤੇ ਉਸਦਾ ਕਲਾਊਡ ਡਾਟਾ ਮਿਟਾ ਸਕਦੇ ਹੋ, ਜਾਂ ਮਿਟਾਇਆ ਹੋਇਆ ਖਾਤਾ ਵਾਪਸ ਲੈ ਸਕਦੇ ਹੋ। ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ ਦੁਕਾਨ ਰਹਿੰਦੀ ਹੈ।
+cloud_delete_opening	ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਖਾਤਾ ਪੰਨਾ ਖੁੱਲ੍ਹ ਰਿਹਾ ਹੈ…
+cloud_restore_deleted_first	ਇਹ ਦੁਕਾਨ ਤੁਹਾਡੀ ਈਮੇਲ ਵਾਲੇ ਉਸ Khaynjo ਖਾਤੇ ਵਿੱਚ ਸੀ ਜੋ ਤੁਸੀਂ ਮਿਟਾ ਦਿੱਤਾ ਸੀ, ਅਤੇ ਇਸਦਾ ਕਲਾਊਡ ਡਾਟਾ ਰੱਖਿਆ ਹੋਇਆ ਹੈ। ਇੱਥੇ ਕੁਝ ਨਹੀਂ ਬਦਲਿਆ ਗਿਆ। ਇਸਨੂੰ {user} ਨਾਲ ਵਰਤਣ ਲਈ, {button} ਦਬਾਓ, ਉੱਥੇ {user} ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ ਅਤੇ ਮੇਰੀ ਦੁਕਾਨ ਵਾਪਸ ਲਿਆਓ ਚੁਣੋ। ਫਿਰ ਇੱਥੇ ਦੁਬਾਰਾ ਸਾਈਨ ਇਨ ਕਰੋ।
 unmark	ਨਿਸ਼ਾਨ ਹਟਾਓ
 update_my_password	ਮੇਰਾ ਪਾਸਵਰਡ ਬਦਲੋ
 update_my_pin	ਮੇਰਾ PIN ਬਦਲੋ
@@ -1066,6 +1088,12 @@ servers_found_pick	ਜਿਸ ਦੁਕਾਨ ਨਾਲ ਜੁੜਨਾ ਹੈ �
 server_host_selected	{host} ਵਰਤ ਰਹੇ ਹਾਂ — ਪੇਅਰਿੰਗ ਕੋਡ ਭਰੋ, ਫਿਰ ਹੁਣ ਪੇਅਰ ਕਰੋ।
 print_bill	ਬਿੱਲ ਛਾਪੋ
 table_actions	ਮੇਜ਼ ਕਾਰਵਾਈਆਂ
+order_actions	ਆਰਡਰ ਕਾਰਵਾਈਆਂ
+fire_nothing_held	ਕੁਝ ਵੀ ਰੋਕਿਆ ਨਹੀਂ — ਪਹਿਲਾਂ ਕਿਸੇ ਪਕਵਾਨ 'ਤੇ «ਰੋਕੋ» ਦਬਾਓ, ਫਿਰ «ਕੋਰਸ ਭੇਜੋ» ਉਸਨੂੰ ਭੇਜਦਾ ਹੈ
+hold_already_sent	ਉਹ ਪਕਵਾਨ ਪਹਿਲਾਂ ਹੀ ਰਸੋਈ ਵਿੱਚ ਹੈ — ਇਸਦੀ ਥਾਂ ਉਸਨੂੰ ਰੱਦ ਕਰੋ
+split_keep_one	ਇਸ ਬਿੱਲ 'ਤੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਪਕਵਾਨ ਰਹਿਣ ਦਿਓ
+split_counter_done	ਵੱਖਰਾ ਬਿੱਲ ਬਣ ਗਿਆ — ਇਹ «ਡਰਾਫਟ» ਵਿੱਚ ਹੈ; ਭੁਗਤਾਨ ਲੈਣ ਲਈ ਉੱਥੇ ਇਸਨੂੰ ਦਬਾਓ
+split_evenly_counter_done	{n} ਬਿੱਲਾਂ ਵਿੱਚ ਵੰਡਿਆ ਗਿਆ — ਬਾਕੀ «ਡਰਾਫਟ» ਵਿੱਚ ਹਨ
 move_merge_table	ਟੇਬਲ ਬਦਲੋ / ਜੋੜੋ
 move_help	ਇਸ ਟੇਬਲ ਦਾ ਆਰਡਰ ਖਾਲੀ ਟੇਬਲ 'ਤੇ ਲਿਜਾਓ, ਜਾਂ ਚੱਲ ਰਹੀ ਟੇਬਲ ਵਿੱਚ ਜੋੜੋ।
 move_target_ph	ਟੇਬਲ ਦਾ ਨਾਮ (ਜਿਵੇਂ D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	ਇਸ ਦੁਕਾਨ ਦਾ ਕੋਈ ਕਲਾਊ�
 msg_cloud_restore_ended	ਇਸ ਦੁਕਾਨ ਦਾ ਕਲਾਊਡ ਪਲਾਨ ਖ਼ਤਮ ਹੋ ਗਿਆ ਹੈ, ਇਸ ਲਈ ਇਸ ਦਾ ਡਾਟਾ ਹੁਣ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਕਲਾਊਡ ਸ਼ਾਪ ਵਿੱਚ ਇਸ ਨੂੰ ਨਵਾਂ ਕਰੋ, ਫਿਰ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
 msg_cloud_restore_support_only	ਇਸ ਦੁਕਾਨ ਦਾ ਪਲਾਨ ਸਿਰਫ਼ ਸਹਾਇਤਾ ਦਾ ਹੈ, ਇਸ ਲਈ ਕਲਾਊਡ ਵਿੱਚ ਇਸ ਦਾ ਕੋਈ ਡਾਟਾ ਨਹੀਂ ਹੈ।
 msg_cloud_restore_failed	ਡਾਊਨਲੋਡ ਪੂਰਾ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਰੁਕ ਗਿਆ ({why})। ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਕੁਝ ਨਹੀਂ ਰੱਖਿਆ ਗਿਆ ਅਤੇ ਦੁਕਾਨ ਦਾ ਡਾਟਾ ਕਲਾਊਡ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੈ। ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
-msg_cloud_restore_done	ਦੁਕਾਨ ਖਾਇੰਜੋ ਕਲਾਊਡ ਤੋਂ ਵਾਪਸ ਆ ਗਈ: {n} ਬਦਲਾਅ ਡਾਊਨਲੋਡ ਹੋਏ। ਖੋਲ੍ਹਣ ਲਈ ਮਾਲਕ ਪਿੰਨ ਸੈੱਟ ਕਰੋ।
+msg_cloud_restore_done	ਦੁਕਾਨ Khaynjo ਕਲਾਊਡ ਤੋਂ ਵਾਪਸ ਆ ਗਈ: {n} ਤਬਦੀਲੀ(ਆਂ) ਡਾਊਨਲੋਡ ਹੋਈਆਂ। ਇਸਨੂੰ ਖੋਲ੍ਹਣ ਲਈ ਆਪਣਾ ਮਾਲਕ PIN ਪਾਓ, ਜਾਂ ਨਵਾਂ ਚੁਣੋ।
 msg_cloud_restore_other_device	ਇਹ ਦੁਕਾਨ ਅਜੇ ਵੀ ਦੂਜੇ ਡਿਵਾਈਸ 'ਤੇ ਖੁੱਲ੍ਹੀ ਹੈ। ਜਦ ਤੱਕ ਉਹ ਡਿਵਾਈਸ ਬੰਦ ਨਹੀਂ ਹੁੰਦਾ, ਇਹ ਸਿਰਫ਼ ਉਸ ਦੇ ਬਦਲਾਅ ਪ੍ਰਾਪਤ ਕਰੇਗਾ।
 msg_cloud_restore_downloading	ਖਾਇੰਜੋ ਕਲਾਊਡ ਤੋਂ ਦੁਕਾਨ ਡਾਊਨਲੋਡ ਹੋ ਰਹੀ ਹੈ…
 msg_cloud_restore_has_books	ਇਸ ਦੁਕਾਨ ਦੇ ਆਪਣੇ ਖਾਤੇ ਇੱਥੇ ਪਹਿਲਾਂ ਹੀ ਹਨ, ਇਸ ਲਈ ਇਸ ਵਿੱਚ ਦੂਜੀ ਦੁਕਾਨ ਵਾਪਸ ਨਹੀਂ ਲਿਆਂਦੀ ਜਾ ਸਕਦੀ।
@@ -2515,3 +2543,99 @@ settings_grp_devices	ਡਿਵਾਈਸ ਅਤੇ ਡਾਟਾ
 settings_grp_cloud	ਸੁਨੇਹੇ ਅਤੇ ਕਲਾਊਡ
 settings_side_menu	ਸਾਈਡਬਾਰ: ਕਿਹੜੀਆਂ ਸਕ੍ਰੀਨਾਂ ਦਿਖਣ, ਅਤੇ ਉਹਨਾਂ ਦਾ ਕ੍ਰਮ
 settings_side_menu_title	ਸਾਈਡਬਾਰ
+act_setup_loaded	ਸੈੱਟਅੱਪ ਫ਼ਾਈਲ ਲੋਡ ਹੋਈ
+act_setup_undone	ਸੈੱਟਅੱਪ ਇੰਪੋਰਟ ਵਾਪਸ ਲਿਆ
+setup_files_title	ਦੁਕਾਨ ਸੈੱਟਅੱਪ ਫ਼ਾਈਲ
+setup_files_help	ਦੁਕਾਨ ਵਿੱਚ ਸਾਈਨ ਇਨ ਕੀਤੇ ਬਿਨਾਂ ਉਸਦਾ ਸੈੱਟਅੱਪ ਇੱਕ ਡਿਵਾਈਸ ਤੋਂ ਦੂਜੀ ਤੇ ਲੈ ਜਾਓ: ਮੀਨੂ, ਕੀਮਤਾਂ, ਫ਼ੋਟੋਆਂ, ਮੇਜ਼, ਸਟਾਫ਼ (ਉਨ੍ਹਾਂ ਦੇ PIN ਕਦੇ ਨਹੀਂ) ਅਤੇ ਸੈਟਿੰਗਾਂ। ਬਿੱਲ ਜਾਂ ਭੁਗਤਾਨ ਕਦੇ ਨਹੀਂ।
+setup_save_btn	ਦੁਕਾਨ ਦਾ ਸੈੱਟਅੱਪ ਫ਼ਾਈਲ ਵਿੱਚ ਸੇਵ ਕਰੋ…
+setup_help_btn	ਸੈੱਟਅੱਪ ਮਦਦ ਲਈ ਕਾਪੀ ਭੇਜੋ…
+setup_load_btn	ਸੈੱਟਅੱਪ ਫ਼ਾਈਲ ਲੋਡ ਕਰੋ…
+setup_undo_btn	ਪਿਛਲਾ ਸੈੱਟਅੱਪ ਇੰਪੋਰਟ ਵਾਪਸ ਲਓ
+setup_changes_btn	ਮੇਰੀਆਂ ਤਬਦੀਲੀਆਂ ਫ਼ਾਈਲ ਵਿੱਚ ਸੇਵ ਕਰੋ…
+setup_open_copy	ਸੈੱਟਅੱਪ ਕਾਪੀ ਖੋਲ੍ਹੋ…
+setup_copy_banner	ਇਹ {shop} ਦੀ ਸੈੱਟਅੱਪ ਕਾਪੀ ਹੈ। ਇਸ ਵਿੱਚ ਬਿੱਲ ਨਹੀਂ ਬਣਦੇ ਅਤੇ ਇਹ ਕਦੇ ਕਲਾਊਡ ਤੇ ਨਹੀਂ ਜਾਂਦੀ। ਤਬਦੀਲੀਆਂ ਕਰੋ, ਫਿਰ ਉਨ੍ਹਾਂ ਨੂੰ ਫ਼ਾਈਲ ਵਿੱਚ ਸੇਵ ਕਰਕੇ ਦੁਕਾਨ ਨੂੰ ਭੇਜੋ।
+setup_review_title	ਵੇਖੋ ਕਿ ਫ਼ਾਈਲ ਕੀ ਬਦਲਦੀ ਹੈ
+setup_review_from	{who} ਵੱਲੋਂ, {when} ਨੂੰ ਬਣੀ। ✓ ਲੱਗੇ: {m} ਵਿੱਚੋਂ {n} ਤਬਦੀਲੀਆਂ।
+setup_review_before	ਇਹ ਫ਼ਾਈਲ ਇੱਥੇ ਪਹਿਲਾਂ ਵੀ ਲੋਡ ਹੋਈ ਸੀ।
+setup_review_open_orders	ਕੁਝ ਆਰਡਰ ਖੁੱਲ੍ਹੇ ਹਨ: ਟੈਕਸ ਦਰਾਂ ਉਨ੍ਹਾਂ ਦੇ ਬੰਦ ਹੋਣ ਤੋਂ ਬਾਅਦ ਹੀ ਬਦਲਣਗੀਆਂ।
+setup_review_tap	✓ ਵਾਲੀਆਂ ਲਾਈਨਾਂ ਲਾਗੂ ਹੋਣਗੀਆਂ: ✓ ਲਾਉਣ ਜਾਂ ਹਟਾਉਣ ਲਈ ਲਾਈਨ ਤੇ ਟੈਪ ਕਰੋ। ? ਵਾਲੀ ਲਾਈਨ ਪੁੱਛਦੀ ਹੈ ਕਿ ਕਿਹੜਾ ਮਤਲਬ ਹੈ: ਚੁਣਨ ਲਈ ਉਸ ਤੇ ਟੈਪ ਕਰੋ।
+setup_yes_off	⚠ ਵਾਲੀਆਂ ਤਬਦੀਲੀਆਂ (ਪੈਸਾ, ਟੈਕਸ, ਅਧਿਕਾਰ) ਨਾਲ ਸਹਿਮਤ ਹੋਣ ਲਈ ਇੱਥੇ ਟੈਪ ਕਰੋ
+setup_yes_on	✓ ਤੁਸੀਂ ⚠ ਵਾਲੀਆਂ ਤਬਦੀਲੀਆਂ (ਪੈਸਾ, ਟੈਕਸ, ਅਧਿਕਾਰ) ਨਾਲ ਸਹਿਮਤ ਹੋ
+setup_apply	✓ ਲੱਗੀਆਂ ਤਬਦੀਲੀਆਂ ਲਾਗੂ ਕਰੋ ({n})
+setup_line_add	ਜੋੜੋ
+setup_line_remove	ਹਟਾਓ
+setup_line_new	ਨਵਾਂ ਜੋੜੋ
+setup_line_same	“{name}” ਵਰਗਾ ਹੀ
+setup_line_conflict	ਇੱਥੇ ਵੀ ਬਦਲਿਆ: ਜਦ ਤੱਕ ਤੁਸੀਂ ✓ ਨਾ ਲਾਓ, ਤੁਹਾਡਾ ਹੀ ਰਹੇਗਾ
+setup_val_changed	ਬਦਲਿਆ
+setup_val_photo	ਨਵੀਂ ਫ਼ੋਟੋ
+setup_val_empty	ਖਾਲੀ
+setup_val_on	ਚਾਲੂ
+setup_val_off	ਬੰਦ
+setup_applied	ਸੈੱਟਅੱਪ ਲੋਡ ਹੋਇਆ ({n} ਤਬਦੀਲੀਆਂ)। ਵਾਪਸ ਲੈਣ ਲਈ: ਸੈਟਿੰਗਾਂ → ਬੈਕਅੱਪ → ਪਿਛਲਾ ਸੈੱਟਅੱਪ ਇੰਪੋਰਟ ਵਾਪਸ ਲਓ।
+setup_saved	ਸੈੱਟਅੱਪ ਫ਼ਾਈਲ ਸੇਵ ਹੋਈ।
+setup_save_failed	ਸੈੱਟਅੱਪ ਫ਼ਾਈਲ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕੀ।
+setup_nothing	ਇਸ ਫ਼ਾਈਲ ਨਾਲ ਇਸ ਦੁਕਾਨ ਵਿੱਚ ਕੁਝ ਨਹੀਂ ਬਦਲਦਾ।
+setup_undone	ਸੈੱਟਅੱਪ ਇੰਪੋਰਟ ਵਾਪਸ ਲਿਆ: {n} ਪਹਿਲਾਂ ਵਰਗੇ ਕੀਤੇ, {k} ਰੱਖੇ ਕਿਉਂਕਿ ਉਹ ਬਾਅਦ ਵਿੱਚ ਬਦਲੇ।
+setup_first_summary	{who} ਵੱਲੋਂ ਤਿਆਰ ਕੀਤਾ “{shop}” ਦਾ ਸੈੱਟਅੱਪ ਲੋਡ ਕਰਨਾ ਹੈ? ਇਹ ਇਸ ਨਵੀਂ ਦੁਕਾਨ ਵਿੱਚ {n} ਤਬਦੀਲੀਆਂ ਕਰੇਗਾ: {what}। ਸਟਾਫ਼ ਨੂੰ PIN ਬਾਅਦ ਵਿੱਚ ਤੁਸੀਂ ਦਿਓਗੇ।
+setup_load_it	ਲੋਡ ਕਰੋ
+setup_copy_opened	{shop} ਦੀ ਸੈੱਟਅੱਪ ਕਾਪੀ ਖੁੱਲ੍ਹ ਗਈ। ਇਸ ਲਈ PIN ਚੁਣੋ, ਤਬਦੀਲੀਆਂ ਕਰੋ, ਫਿਰ ਸੈਟਿੰਗਾਂ → ਬੈਕਅੱਪ ਵਿੱਚ ਉਨ੍ਹਾਂ ਨੂੰ ਫ਼ਾਈਲ ਵਿੱਚ ਸੇਵ ਕਰੋ।
+setup_copy_name	{shop} (ਸੈੱਟਅੱਪ ਕਾਪੀ)
+setup_kind_unit	ਇਕਾਈ
+setup_kind_conversion	ਇਕਾਈ ਬਦਲਾਅ
+setup_kind_tax_rate	ਟੈਕਸ ਦਰ
+setup_kind_station	ਰਸੋਈ ਸਟੇਸ਼ਨ
+setup_kind_category	ਸ਼੍ਰੇਣੀ
+setup_kind_area	ਖੇਤਰ
+setup_kind_table	ਮੇਜ਼
+setup_kind_offer	ਆਫ਼ਰ
+setup_kind_dish	ਪਕਵਾਨ
+setup_kind_staff	ਸਟਾਫ਼
+setup_kind_customer	ਗਾਹਕ
+setup_kind_setting	ਦੁਕਾਨ ਸੈਟਿੰਗ
+setup_field_name	ਨਾਂ
+setup_field_price	ਕੀਮਤ
+setup_field_photo	ਫ਼ੋਟੋ
+setup_field_category	ਸ਼੍ਰੇਣੀ
+setup_field_station	ਰਸੋਈ ਸਟੇਸ਼ਨ
+setup_field_tax	ਟੈਕਸ
+setup_field_aliases	ਹੋਰ ਨਾਂ
+setup_field_available	ਉਪਲਬਧ
+setup_field_role	ਭੂਮਿਕਾ
+setup_field_rights	ਅਧਿਕਾਰ
+setup_field_phone	ਫ਼ੋਨ
+setup_field_note	ਨੋਟ
+setup_field_active	ਚਾਲੂ ਜਾਂ ਬੰਦ
+setup_field_recipe	ਰੈਸਿਪੀ
+setup_field_stock	ਸਟਾਕ ਗਿਣਤੀ
+setup_field_order	ਕ੍ਰਮ
+setup_field_area	ਖੇਤਰ
+setup_field_rate	ਦਰ
+setup_field_details	ਵੇਰਵੇ
+setup_set_bill	ਬਿੱਲ ਫ਼ਾਰਮੈਟ
+setup_set_kot	ਰਸੋਈ ਟਿਕਟਾਂ
+setup_set_tax	ਟੈਕਸ
+setup_set_pay	ਭੁਗਤਾਨ
+setup_set_shop	ਦੁਕਾਨ ਦਾ ਨਾਂ ਅਤੇ ਲੋਗੋ
+setup_set_screens	ਸਕ੍ਰੀਨਾਂ ਅਤੇ ਸਾਈਡਬਾਰ
+setup_set_other	ਹੋਰ ਸੈਟਿੰਗਾਂ
+pin_hint_old_or_new	ਤੁਹਾਡਾ ਮਾਲਕ PIN ਕਲਾਊਡ ਤੋਂ ਵਾਪਸ ਆ ਗਿਆ: ਉਹ ਪਾਓ, ਜਾਂ ਨਵਾਂ ਚੁਣੋ
+msg_setup_photo_damaged	ਸੈੱਟਅੱਪ ਫ਼ਾਈਲ ਦੀ ਇੱਕ ਫ਼ੋਟੋ ਖ਼ਰਾਬ ਹੈ। ਫ਼ਾਈਲ ਦੁਬਾਰਾ ਮੰਗੋ।
+msg_setup_copy_no_tills	ਸੈੱਟਅੱਪ ਕਾਪੀ ਵਿੱਚ ਵਾਧੂ ਟਿੱਲ ਨਹੀਂ ਹੋ ਸਕਦੇ।
+msg_setup_copy_no_cloud	ਸੈੱਟਅੱਪ ਕਾਪੀ ਇਸੇ ਡਿਵਾਈਸ ਤੇ ਰਹਿੰਦੀ ਹੈ ਅਤੇ ਕਦੇ ਕਲਾਊਡ ਤੇ ਨਹੀਂ ਜਾਂਦੀ।
+msg_setup_open_orders	ਪਹਿਲਾਂ ਖੁੱਲ੍ਹੇ ਆਰਡਰ ਪੂਰੇ ਕਰੋ: ਆਰਡਰ ਖੁੱਲ੍ਹੇ ਹੋਣ ਤੇ ਟੈਕਸ ਦਰਾਂ ਨਹੀਂ ਬਦਲ ਸਕਦੀਆਂ।
+msg_xtill_load_setup_file	ਸੈੱਟਅੱਪ ਫ਼ਾਈਲ ਲੋਡ ਕਰਨਾ
+msg_setup_not_copy	ਸਿਰਫ਼ ਸੈੱਟਅੱਪ ਕਾਪੀ ਹੀ ਆਪਣੀਆਂ ਤਬਦੀਲੀਆਂ ਫ਼ਾਈਲ ਵਿੱਚ ਸੇਵ ਕਰ ਸਕਦੀ ਹੈ।
+msg_xtill_save_setup_file	ਸੈੱਟਅੱਪ ਫ਼ਾਈਲ ਸੇਵ ਕਰਨਾ
+msg_setup_needs_yes	ਕੁਝ ਤਬਦੀਲੀਆਂ ਲਈ ਪਹਿਲਾਂ ਤੁਹਾਡੀ ਵੱਖਰੀ ਹਾਂ ਚਾਹੀਦੀ ਹੈ।
+msg_setup_wrong_shop	ਇਹ ਤਬਦੀਲੀਆਂ ਕਿਸੇ ਹੋਰ ਦੁਕਾਨ ਲਈ ਕੀਤੀਆਂ ਗਈਆਂ ਸਨ।
+msg_setup_is_copy	ਇਹ ਫ਼ਾਈਲ ਸੈੱਟਅੱਪ ਮਦਦ ਲਈ ਦੁਕਾਨ ਦੀ ਕਾਪੀ ਹੈ। ਇਸਨੂੰ ਮਦਦਗਾਰ ਦੀ ਡਿਵਾਈਸ ਤੇ ਸੈੱਟਅੱਪ ਕਾਪੀ ਵਜੋਂ ਖੋਲ੍ਹੋ।
+msg_setup_undone_already	ਇਹ ਇੰਪੋਰਟ ਪਹਿਲਾਂ ਹੀ ਵਾਪਸ ਲਿਆ ਜਾ ਚੁੱਕਾ ਹੈ।
+msg_setup_copy_no_bills	ਇਹ ਸੈੱਟਅੱਪ ਕਾਪੀ ਹੈ: ਇਸ ਵਿੱਚ ਬਿੱਲ ਨਹੀਂ ਬਣਦੇ। ਆਪਣੀਆਂ ਤਬਦੀਲੀਆਂ ਫ਼ਾਈਲ ਵਿੱਚ ਸੇਵ ਕਰਕੇ ਦੁਕਾਨ ਨੂੰ ਭੇਜੋ।
+msg_setup_not_setup	ਇਹ Khaynjo ਸੈੱਟਅੱਪ ਫ਼ਾਈਲ ਨਹੀਂ ਹੈ।
+msg_setup_unknown_kind	ਇਸ ਸੈੱਟਅੱਪ ਫ਼ਾਈਲ ਵਿੱਚ ਕੁਝ ਅਜਿਹਾ ਹੈ ਜੋ ਇਹ Khaynjo ਨਹੀਂ ਜਾਣਦਾ। ਪਹਿਲਾਂ ਐਪ ਅੱਪਡੇਟ ਕਰੋ।
+msg_setup_damaged	ਇਹ ਸੈੱਟਅੱਪ ਫ਼ਾਈਲ ਖ਼ਰਾਬ ਜਾਂ ਅਧੂਰੀ ਹੈ। ਇਸਨੂੰ ਦੁਬਾਰਾ ਮੰਗੋ।
+msg_setup_newer	ਇਹ ਸੈੱਟਅੱਪ ਫ਼ਾਈਲ ਨਵੇਂ Khaynjo ਨਾਲ ਬਣੀ ਹੈ। ਪਹਿਲਾਂ ਐਪ ਅੱਪਡੇਟ ਕਰੋ।
+msg_setup_not_fresh	ਇਸ ਦੁਕਾਨ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਬਿੱਲ ਹਨ, ਇਸ ਲਈ ਇਹ ਨਵੀਂ ਦੁਕਾਨ ਵਜੋਂ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਦੀ।
+msg_xtill_undo_setup_import	ਸੈੱਟਅੱਪ ਇੰਪੋਰਟ ਵਾਪਸ ਲੈਣਾ
+msg_setup_nothing_to_apply	ਲਾਗੂ ਕਰਨ ਲਈ ਕੁਝ ਨਹੀਂ

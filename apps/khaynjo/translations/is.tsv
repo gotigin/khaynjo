@@ -191,6 +191,18 @@ settings_sec_bill	Bill & KOT snið
 settings_sec_selling	Skipur & sala
 bill_kot_tab_bill	Reikningur
 bill_kot_tab_kot	KOT
+bill_kot_tab_wa	WhatsApp
+wa_format_note	Sendur á WhatsApp sem PDF á A4-síðum; langur reikningur heldur áfram á fleiri síðum. Þar til þú breytir honum hér er hann eins og reikningurinn.
+wa_format_reset_done	WhatsApp-reikningurinn er aftur eins og reikningurinn
+bill_kot_tab_sms	SMS
+sms_bill_default	Takk fyrir komuna til {shop}. Reikningur {bill_no}, samtals {total}, {date}.
+sms_format_note	Sent sem textaskilaboð úr SMS-síma verslunarinnar í númer viðskiptavinarins. Skrifaðu þinn eigin texta eða haltu þessum; ýttu á reit til að bæta honum við.
+sms_format_ph	SMS-texti reikningsins
+sms_count_line	Hver reikningur notar {n} SMS: {used} stafir, eitt SMS rúmar {per}.
+sms_no_gateway	Enginn SMS-sími er paraður enn. Paraðu hann í Stillingar → SMS; þá getur afgreiðslan hakað við SMS.
+sms_format_reset_done	SMS reikningsins notar aftur tilbúna textann
+sms_send_bill	Senda SMS
+sms_bill_waits	SMS reikningsins bíður: SMS-síminn svarar ekki
 settings_sec_alerts	Viðvaranir
 alerts_help	Hversu lengi stöðuskilaboð eru á skjánum fyrir þig (þessi innskráning).
 snack_secs_ph	Sekúndur (3–60, sjálfgefið 10)
@@ -336,6 +348,7 @@ device_use_q	Hvernig verður þetta tæki notað?
 choose_server	Veldu netþjón
 choose_server_hint	Opnaðu núverandi netþjón eða búðu til einn fyrir annað fyrirtæki.
 create_new_server	Búðu til nýjan netþjón
+shop_open_elsewhere	Þessi verslun er þegar opin í öðrum Khaynjo-glugga á þessari tölvu. Notaðu þann glugga eða lokaðu honum og reyndu aftur.
 open_server	Opið
 new_server_name_ph	Nýtt nafn netþjóns (valfrjálst)
 server_remove_pin_ph	Eigandi PIN til að fjarlægja netþjón
@@ -512,7 +525,7 @@ new_party_kind_supplier_ph	Nýr viðskiptavinur eða birgir (birgir)
 next_order	Næsta pöntun (laust skrifborð)
 nav_drafts	Drög
 park_draft	Vista sem drög
-drafts_help	Ókláraðar pantanir frá afgreiðsluborðinu sem þú lagðir til hliðar — þær fara ekki í bókhaldið fyrr en við «Taktu við greiðslu». Pikkaðu á spjald til að halda áfram í «Veitingahúspöntun»; «Eyða drögum» eyðir drögunum. «Dagslok» hreinsar þær ekki.
+drafts_help	Ókláraðar pantanir frá afgreiðsluborðinu sem þú lagðir til hliðar — þær fara ekki í bókhaldið fyrr en við «Taktu við greiðslu». Á «Veitingahúspöntun» («Afgreiðsluborð», «Með út» eða «Afhending») setur «Vista sem drög» opnu körfuna hingað, og það gerir «Skiptur reikningur» líka. Pikkaðu á spjald til að halda áfram í «Veitingahúspöntun»; «Eyða drögum» eyðir drögunum. «Dagslok» hreinsar þær ekki.
 drafts_park_nothing	Ekkert til að leggja til hliðar — bættu vörum í körfuna
 drafts_park_counter_only	«Vista sem drög» er aðeins fyrir pantanir sem teknar eru við afgreiðsluborðið — farðu úr borðpöntuninni eða notaðu «Matsalur»
 drafts_parked	Vistað í «Drög» — afgreiðsluborðið er laust
@@ -520,7 +533,7 @@ drafts_discard	Eyða drögum
 drafts_discarded	Drögum eytt
 drafts_gone	Þau drög eru ekki lengur á listanum
 drafts_closed	Þau drög voru þegar greidd eða þeim eytt
-drafts_empty	Engin drög ennþá. Á «Afgreiðsluborð» skaltu bæta við réttum og ýta á «Vista sem drög».
+drafts_empty	Engin drög ennþá.
 drafts_card_kind	Drög
 drafts_card_no_lines	Engar línur
 drafts_card_lines	línur
@@ -599,11 +612,13 @@ floor_zoom_auto	Sjálfvirk
 backup_auto	Afritað sjálfkrafa á hverjum degi · síðustu {when} · síðustu 14 dagar eru geymdir í {dir}.
 backup_auto_none	Tekið afrit sjálfkrafa á hverjum degi - sá fyrsti keyrir eftir augnablik.
 backup_copy_to	Afrit fara einnig á {dir}.
+backup_store_note	Þetta er Microsoft Store-forritið: ef þú fjarlægir það eyðast þessi verslun og afrit hennar af þessari tölvu. Til að geyma afrit annars staðar skaltu nota „Afritaðu líka afrit í möppu...“
 backup_copy_btn	Afritaðu líka afrit í möppu...
 autostart_off	Byrjaðu á þessari tölvu
 autostart_on	Byrjar með þessari tölvu ✓ — pikkaðu á til að hætta
 autostart_done_on	Þessi tölva opnar nú appið þegar það ræsir — netþjónn búðarinnar er kominn aftur eftir rafmagnsleysi.
 autostart_done_off	Þessi tölva opnar ekki lengur appið þegar það ræsist.
+autostart_off_in_windows	Windows hefur slökkt á þessu. Kveiktu á Khaynjo í ræsiforritum.
 device_forgotten	Verslunin gleymdi þessu tæki — paraðu það aftur við núverandi kóða verslunarinnar. Pantanir sem bíða eftir því eru geymdar.
 lan_offline	Ekki er hægt að ná í verslunarþjón
 forget_device	Gleymdu
@@ -791,12 +806,19 @@ cloud_sending_code	Sendi kóða…
 cloud_code_sent	Kóði sendur á {phone}. Sláðu hann inn hér fyrir neðan.
 cloud_continue_with	Halda áfram með {provider}
 cloud_finish_in_browser	Ljúktu innskráningu með {provider} í vafranum…
+cloud_browser_wait_left	Biðin hættir eftir {time}.
+cloud_open_page_again	Opna síðuna aftur
 cloud_shop	Skýjaverslun
+cloud_shop_on_web	Keyptu eða endurnýjaðu Khaynjo Cloud á khaynjo.com
 cloud_sign_out	Skrá út
 cloud_signed_out	Skráð út. Þessi verslun samstillist ekki lengur frá þessu tæki; afrit hennar í skýinu er geymt.
 cloud_sign_out_shop_device	Skráðu verslunina út á tæki verslunarinnar
 cloud_sign_out_owner_only	Aðeins eigandinn getur skráð þessa verslun út úr Khaynjo-skýinu
 cloud_sign_out_nothing	Þessi verslun er ekki skráð inn í Khaynjo-skýið
+cloud_delete_or_restore	Eyða eða endurheimta reikning
+cloud_delete_or_restore_help	Opnar khaynjo.com/account/delete, þar sem þú getur eytt Khaynjo-reikningnum þínum og skýjagögnum hans, eða fengið aftur reikning sem þú eyddir. Verslunin á þessu tæki helst.
+cloud_delete_opening	Opna reikningssíðuna í vafranum…
+cloud_restore_deleted_first	Þessi verslun var á Khaynjo-reikningi með netfanginu þínu sem þú eyddir, og skýjagögn hennar eru geymd. Engu var breytt hér. Til að nota hana með {user} skaltu ýta á {button}, skrá þig inn þar með {user} og velja Endurheimta verslunina mína. Skráðu þig svo aftur inn hér.
 unmark	Afmerkja
 update_my_password	Uppfærðu lykilorðið mitt
 update_my_pin	Uppfærðu innskráninguna mína
@@ -1066,6 +1088,12 @@ servers_found_pick	Pikkaðu á búðina sem þú vilt tengjast.
 server_host_selected	Notaðu {host} — sláðu inn pörunarkóðann og síðan Pöraðu núna.
 print_bill	Prenta reikning
 table_actions	Aðgerðir á borðstofuborði
+order_actions	Aðgerðir á pöntun
+fire_nothing_held	Ekkert er í bið — pikkaðu fyrst á «Haltu frá eldhúsi» á rétti, þá sendir «Sendu námskeið í eldhús» hann
+hold_already_sent	Þessi réttur er þegar kominn í eldhúsið — hættu frekar við hann
+split_keep_one	Skildu að minnsta kosti einn rétt eftir á þessum reikningi
+split_counter_done	Sérstakur reikningur gerður — hann er í «Drög»; pikkaðu á hann þar til að taka við greiðslu
+split_evenly_counter_done	Skipt í {n} reikninga — hinir eru í «Drög»
 move_merge_table	Færa / sameina borðstofuborð
 move_help	Færðu pöntun þessa borðstofuborðs yfir á ókeypis borðstofuborð eða sameinaðu það í hlaupandi.
 move_target_ph	Nafn borðstofuborðs (t.d. D5, P2)
@@ -2376,7 +2404,7 @@ msg_cloud_restore_no_plan	Þessi verslun er ekki með skýjaáskrift, svo skýi�
 msg_cloud_restore_ended	Skýjaáskrift þessarar verslunar er lokið, svo ekki er lengur hægt að sækja gögn hennar. Endurnýjaðu hana í Skýjaversluninni og reyndu aftur.
 msg_cloud_restore_support_only	Áskrift þessarar verslunar nær aðeins til aðstoðar, svo skýið geymir engin gögn hennar.
 msg_cloud_restore_failed	Niðurhalið stöðvaðist áður en því lauk ({why}). Ekkert var geymt í þessu tæki og gögn verslunarinnar eru örugg í skýinu. Reyndu aftur.
-msg_cloud_restore_done	Verslunin er komin aftur úr Khaynjo Cloud: {n} breyting(ar) sóttar. Stilltu PIN eiganda til að opna hana.
+msg_cloud_restore_done	Verslunin er komin aftur úr Khaynjo Cloud: {n} breyting(ar) sóttar. Sláðu inn PIN eiganda eða veldu nýtt til að opna hana.
 msg_cloud_restore_other_device	Þessi verslun er enn opin í öðru tæki. Þar til það tæki hættir tekur þetta aðeins við breytingum þess.
 msg_cloud_restore_downloading	Sæki verslunina úr Khaynjo Cloud…
 msg_cloud_restore_has_books	Þessi verslun er þegar með eigin bækur hér, svo ekki er hægt að endurheimta aðra verslun inn í hana.
@@ -2515,3 +2543,99 @@ settings_grp_devices	Tæki og gögn
 settings_grp_cloud	Skilaboð og ský
 settings_side_menu	Hliðarstika: hvaða skjáir sjást og í hvaða röð
 settings_side_menu_title	Hliðarstika
+act_setup_loaded	Uppsetningarskrá hlaðið inn
+act_setup_undone	Innflutningur uppsetningar afturkallaður
+setup_files_title	Uppsetningarskrá verslunar
+setup_files_help	Færðu uppsetningu verslunar á milli tækja án þess að skrá þig inn í hana: matseðill, verð, myndir, borð, starfsfólk (aldrei PIN þess) og stillingar. Aldrei reikningar eða greiðslur.
+setup_save_btn	Vista uppsetningu verslunar sem skrá…
+setup_help_btn	Senda afrit til að fá aðstoð við uppsetningu…
+setup_load_btn	Hlaða inn uppsetningarskrá…
+setup_undo_btn	Afturkalla síðasta innflutning uppsetningar
+setup_changes_btn	Vista breytingarnar mínar sem skrá…
+setup_open_copy	Opna uppsetningarafrit…
+setup_copy_banner	Þetta er uppsetningarafrit af {shop}. Það tekur enga reikninga og fer aldrei í skýið. Gerðu breytingarnar, vistaðu þær svo sem skrá og sendu hana til verslunarinnar.
+setup_review_title	Athugaðu hverju skráin breytir
+setup_review_from	Frá {who}, gert {when}. Merkt ✓: {n} af {m} breytingum.
+setup_review_before	Þessari skrá hefur verið hlaðið inn hér áður.
+setup_review_open_orders	Sumar pantanir eru opnar: skatthlutföll breytast aðeins eftir að þeim er lokað.
+setup_review_tap	Línur með ✓ verða notaðar: ýttu á línu til að bæta við eða fjarlægja ✓. Lína með ? spyr hvað sé átt við: ýttu á hana til að velja.
+setup_yes_off	Ýttu hér til að samþykkja breytingarnar merktar ⚠ (peningar, skattar, réttindi)
+setup_yes_on	✓ Þú samþykkir breytingarnar merktar ⚠ (peningar, skattar, réttindi)
+setup_apply	Nota merktar breytingar ({n})
+setup_line_add	bæta við
+setup_line_remove	fjarlægja
+setup_line_new	bæta við sem nýju
+setup_line_same	sama og „{name}“
+setup_line_conflict	breytt hér líka: þitt helst nema þú merkir það ✓
+setup_val_changed	breytt
+setup_val_photo	ný mynd
+setup_val_empty	tómt
+setup_val_on	kveikt
+setup_val_off	slökkt
+setup_applied	Uppsetningu hlaðið inn ({n} breytingar). Til að afturkalla: Stillingar → Afritun → Afturkalla síðasta innflutning uppsetningar.
+setup_saved	Uppsetningarskrá vistuð.
+setup_save_failed	Ekki tókst að vista uppsetningarskrána.
+setup_nothing	Ekkert í þessari skrá breytir þessari verslun.
+setup_undone	Innflutningur uppsetningar afturkallaður: {n} sett til baka, {k} haldið af því að þeim var breytt síðan.
+setup_first_summary	Hlaða inn uppsetningu „{shop}“ sem {who} útbjó? Hún gerir {n} breytingar í þessari nýju verslun: {what}. Starfsfólk fær PIN sitt frá þér síðar.
+setup_load_it	Hlaða inn
+setup_copy_opened	Uppsetningarafrit af {shop} opnað. Veldu PIN fyrir það, gerðu breytingarnar og vistaðu þær svo sem skrá í Stillingar → Afritun.
+setup_copy_name	{shop} (uppsetningarafrit)
+setup_kind_unit	Eining
+setup_kind_conversion	Umreikningur eininga
+setup_kind_tax_rate	Skatthlutfall
+setup_kind_station	Eldhússtöð
+setup_kind_category	Flokkur
+setup_kind_area	Svæði
+setup_kind_table	Borð
+setup_kind_offer	Tilboð
+setup_kind_dish	Réttur
+setup_kind_staff	Starfsmaður
+setup_kind_customer	Viðskiptavinur
+setup_kind_setting	Stilling verslunar
+setup_field_name	heiti
+setup_field_price	verð
+setup_field_photo	mynd
+setup_field_category	flokkur
+setup_field_station	eldhússtöð
+setup_field_tax	skattur
+setup_field_aliases	önnur heiti
+setup_field_available	í boði
+setup_field_role	hlutverk
+setup_field_rights	réttindi
+setup_field_phone	sími
+setup_field_note	athugasemd
+setup_field_active	kveikt eða slökkt
+setup_field_recipe	uppskrift
+setup_field_stock	birgðaeftirlit
+setup_field_order	röð
+setup_field_area	svæði
+setup_field_rate	hlutfall
+setup_field_details	upplýsingar
+setup_set_bill	snið reiknings
+setup_set_kot	eldhúsmiðar
+setup_set_tax	skattur
+setup_set_pay	greiðslur
+setup_set_shop	heiti og merki verslunar
+setup_set_screens	skjáir og hliðarstika
+setup_set_other	aðrar stillingar
+pin_hint_old_or_new	PIN eiganda kom aftur úr skýinu: sláðu það inn eða veldu nýtt
+msg_setup_photo_damaged	Mynd í uppsetningarskránni er skemmd. Biddu um skrána aftur.
+msg_setup_copy_no_tills	Uppsetningarafrit getur ekki haft fleiri kassa.
+msg_setup_copy_no_cloud	Uppsetningarafrit helst á þessu tæki og fer aldrei í skýið.
+msg_setup_open_orders	Ljúktu fyrst við opnu pantanirnar: skatthlutföll geta ekki breyst meðan pantanir eru opnar.
+msg_xtill_load_setup_file	Hlaða inn uppsetningarskrá
+msg_setup_not_copy	Aðeins uppsetningarafrit getur vistað breytingar sínar sem skrá.
+msg_xtill_save_setup_file	Vista uppsetningarskrá
+msg_setup_needs_yes	Sumar breytingar þurfa fyrst sérstakt já frá þér.
+msg_setup_wrong_shop	Þessar breytingar voru gerðar fyrir aðra verslun.
+msg_setup_is_copy	Þessi skrá er afrit verslunar til aðstoðar við uppsetningu. Opnaðu hana sem uppsetningarafrit á tæki þess sem aðstoðar.
+msg_setup_undone_already	Þessi innflutningur hefur þegar verið afturkallaður.
+msg_setup_copy_no_bills	Þetta er uppsetningarafrit: það getur ekki tekið reikninga. Vistaðu breytingarnar þínar sem skrá og sendu hana til verslunarinnar.
+msg_setup_not_setup	Þetta er ekki uppsetningarskrá frá Khaynjo.
+msg_setup_unknown_kind	Þessi uppsetningarskrá inniheldur eitthvað sem þessi Khaynjo þekkir ekki. Uppfærðu forritið fyrst.
+msg_setup_damaged	Þessi uppsetningarskrá er skemmd eða ófullgerð. Biddu um hana aftur.
+msg_setup_newer	Þessi uppsetningarskrá var gerð af nýrri Khaynjo. Uppfærðu forritið fyrst.
+msg_setup_not_fresh	Þessi verslun er þegar með reikninga og því er ekki hægt að hlaða henni inn sem nýrri verslun.
+msg_xtill_undo_setup_import	Afturkalla innflutning uppsetningar
+msg_setup_nothing_to_apply	Ekkert til að nota
