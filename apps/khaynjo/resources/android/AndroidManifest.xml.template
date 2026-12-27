@@ -35,6 +35,19 @@
             <intent-filter>
                 <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
             </intent-filter>
+            <!-- The way back from the browser after a Google sign-in: the page
+                 the app shows there links to {url}://signed-in (an intent: link
+                 by package, so no other app answers it). Android lets an app
+                 come to the front only from something the person does, so the
+                 page is the way back (cloud_auth_inapp.rs, done_page). The
+                 already running app comes to the front (singleTask): nothing
+                 is read from the link. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="{url}" android:host="signed-in" />
+            </intent-filter>
         </activity>
         <!-- Keeps the app from being frozen while a sign-in page is open in the
              browser: the page answers a listener inside the app

@@ -1370,9 +1370,14 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             cx,
             &{
                 // Choosing a new PIN saves it; "Unlock" read as if a PIN
-                // were already set.
+                // were already set. A restore that brought the Owner's PIN
+                // back asks to "Enter Owner PIN": that one unlocks, the
+                // same word as every other unlock (it said "Save",
+                // 2026-12-27). Same test as `lock_prompt` above.
                 let st = app_state().lock().unwrap();
-                let choosing = !st.owner_setup_complete || st.pin_reset_required;
+                let pin_back = !st.owner_setup_complete
+                    && st.store.as_ref().is_some_and(|s| s.owner_pin_came_back());
+                let choosing = !pin_back && (!st.owner_setup_complete || st.pin_reset_required);
                 locale::t(&st.locale.language, if choosing { "save" } else { "unlock" })
             },
         );

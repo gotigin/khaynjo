@@ -2343,6 +2343,8 @@ impl App {
         };
         let progress = app_t("cloud_signing_in");
         *cloud_auth_progress().lock().unwrap() = progress.clone();
+        // A new try: the last try's error toast no longer speaks for it.
+        self.clear_snack(cx);
         self.show_work_status(cx, progress);
         self.paint_cloud_auth_busy_chrome(cx);
         let open_books = open_books_id();
@@ -2383,6 +2385,7 @@ impl App {
         let request = begin_cloud_auth_request();
         let progress = app_t("cloud_sending_code");
         *cloud_auth_progress().lock().unwrap() = progress.clone();
+        self.clear_snack(cx);
         self.show_work_status(cx, progress);
         self.paint_cloud_auth_busy_chrome(cx);
         std::thread::spawn(move || {
@@ -2474,6 +2477,7 @@ impl App {
             return;
         };
         *cloud_auth_progress().lock().unwrap() = progress.clone();
+        self.clear_snack(cx);
         self.show_work_status(cx, progress);
         self.paint_cloud_auth_busy_chrome(cx);
         std::thread::spawn(move || {
@@ -2494,6 +2498,7 @@ impl App {
         };
         let progress = app_t("cloud_sending_reset");
         *cloud_auth_progress().lock().unwrap() = progress.clone();
+        self.clear_snack(cx);
         self.show_work_status(cx, progress);
         self.paint_cloud_auth_busy_chrome(cx);
         std::thread::spawn(move || {

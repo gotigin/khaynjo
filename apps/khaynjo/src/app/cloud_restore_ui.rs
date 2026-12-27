@@ -320,6 +320,8 @@ impl App {
             ui.busy = true;
             ui.generation
         };
+        // A new try: the last one's toast (an error) no longer speaks for it.
+        self.clear_snack(cx);
         self.paint_cloud_restore(cx);
         Some(generation)
     }
@@ -345,6 +347,9 @@ impl App {
             let password = self.ui.text_input(cx, ids!(cloud_restore_password)).text();
             if let Some(generation) = self.begin_cloud_restore_sign_in(cx) {
                 self.ui.text_input(cx, ids!(cloud_restore_password)).set_text(cx, "");
+                // The last try's "Email or password is wrong." goes now:
+                // this try's own answer is the one shown when it comes.
+                self.show_work_status(cx, app_t("cloud_signing_in"));
                 cloud_restore_sign_in_job(generation, move || cloud_auth::sign_in_email(&email, &password));
             }
         }

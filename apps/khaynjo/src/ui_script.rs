@@ -6484,6 +6484,8 @@ script_mod! {
                                                     flow: Right spacing: 0
                                                     align: Align{y: 0.5}
                                                     server_pick_title := WrapLabel{
+                                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                        wrap_long: true beside: 38.
                                                         width: Fit
                                                         body: "Choose a server"
                                                         font_color: #x260B08
@@ -6514,6 +6516,8 @@ script_mod! {
                                                     flow: Right spacing: 0
                                                     align: Align{y: 0.5}
                                                     cloud_restore_title := WrapLabel{
+                                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                        wrap_long: true beside: 38.
                                                         width: Fit
                                                         body: "Restore a shop from Khaynjo Cloud"
                                                         font_color: #x260B08
@@ -6808,6 +6812,8 @@ script_mod! {
                                             flow: Right spacing: 0
                                             align: Align{y: 0.5}
                                             pin_prompt := WrapLabel{
+                                                // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                wrap_long: true beside: 38.
                                                 width: Fit
                                                 body: "ENTER OWNER PIN"
                                                 font_color: #x260B08
@@ -6874,6 +6880,8 @@ script_mod! {
                                         flow: Right spacing: 0
                                         align: Align{y: 0.5}
                                         lock_cloud_title := WrapLabel{
+                                            // Long words (a phone, a longer language) wrap beside the ℹ.
+                                            wrap_long: true beside: 38.
                                             width: Fit
                                             body: "Khaynjo account"
                                             font_color: #x260B08
@@ -6946,6 +6954,8 @@ script_mod! {
                                         flow: Right spacing: 0
                                         align: Align{y: 0.5}
                                         lock_login_title := WrapLabel{
+                                            // Long words (a phone, a longer language) wrap beside the ℹ.
+                                            wrap_long: true beside: 38.
                                             width: Fit
                                             body: "Or unlock with shop login"
                                             font_color: #x260B08
@@ -6988,6 +6998,8 @@ script_mod! {
                                     flow: Right spacing: 0
                                     align: Align{y: 0.5}
                                     h_setup_app_khaynjo := WrapLabel{
+                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                        wrap_long: true beside: 38.
                                         width: Fit
                                         body: "Set up Khaynjo"
                                         font_color: #x260B08
@@ -7025,6 +7037,8 @@ script_mod! {
                                             flow: Right spacing: 0
                                             align: Align{y: 0.5}
                                             h_shop_logo_optional := WrapLabel{
+                                                // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                wrap_long: true beside: 38.
                                                     width: Fit
                                                 body: "Shop logo (optional)"
                                                 font_color: #x260B08
@@ -7057,6 +7071,8 @@ script_mod! {
                                     flow: Right spacing: 0
                                     align: Align{y: 0.5}
                                     h_how_start := WrapLabel{
+                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                        wrap_long: true beside: 38.
                                         width: Fit
                                         body: "How do you want to start?"
                                         font_color: #x260B08
@@ -7126,6 +7142,8 @@ script_mod! {
                                     flow: Right spacing: 0
                                     align: Align{y: 0.5}
                                     h_connect_to_server := WrapLabel{
+                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                        wrap_long: true beside: 38.
                                         width: Fit
                                         body: "Connect to the Server"
                                         font_color: #x260B08
@@ -7739,6 +7757,8 @@ script_mod! {
                                                 flow: Right spacing: 0
                                                 align: Align{x: 0.0 y: 0.5}
                                                 h_split_bill := WrapLabel{
+                                                    // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                    wrap_long: true beside: 38.
                                                     width: Fit
                                                     body: "Split bill"
                                                     font_color: #x260B08
@@ -7773,6 +7793,8 @@ script_mod! {
                                                 flow: Right spacing: 0
                                                 align: Align{x: 0.0 y: 0.5}
                                                 h_move_table := WrapLabel{
+                                                    // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                    wrap_long: true beside: 38.
                                                     width: Fit
                                                     body: "Move / merge"
                                                     font_color: #x260B08
@@ -8060,6 +8082,8 @@ script_mod! {
                                             flow: Right spacing: 0
                                             align: Align{x: 0.0 y: 0.5}
                                             h_split_payment := WrapLabel{
+                                                // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                wrap_long: true beside: 38.
                                                     width: Fit
                                                 body: "Split"
                                                 font_color: #x260B08
@@ -8969,6 +8993,8 @@ script_mod! {
                                             flow: Right spacing: 0
                                             align: Align{y: 0.5}
                                             h_station_print := WrapLabel{
+                                                // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                wrap_long: true beside: 38.
                                                 width: Fit
                                                 body: "Printers for this station"
                                                 font_color: #x260B08
@@ -9110,6 +9136,8 @@ script_mod! {
                                     flow: Right spacing: 0
                                     align: Align{y: 0.5}
                                     h_item_photo := WrapLabel{
+                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                        wrap_long: true beside: 38.
                                                     width: Fit
                                         body: "Photo"
                                         font_color: #x260B08
@@ -9147,6 +9175,8 @@ script_mod! {
                                         flow: Right spacing: 0
                                         align: Align{y: 0.5}
                                         h_food_photos := WrapLabel{
+                                            // Long words (a phone, a longer language) wrap beside the ℹ.
+                                            wrap_long: true beside: 38.
                                             width: Fit
                                             body: "Food photos"
                                             font_color: #x260B08
@@ -9633,7 +9663,11 @@ script_mod! {
                                         width: Fill height: Fit
                                         flow: Right spacing: 0
                                         align: Align{y: 0.5}
-                                        party_wa_ok_label := WrapLabel{width: Fit body: "WhatsApp OK" font_color: #x260B08 font_size: 14.}
+                                        party_wa_ok_label := WrapLabel{
+                                            // Long words (a phone, a longer language) wrap beside the ℹ.
+                                            wrap_long: true beside: 38.
+                                            width: Fit body: "WhatsApp OK" font_color: #x260B08 font_size: 14.
+                                        }
                                         party_wa_ok_help := InfoHelp{
                                             tip: "Guest agreed to receive WhatsApp messages. A phone number alone is not consent."
                                         }
@@ -10166,6 +10200,8 @@ script_mod! {
                                     flow: Right spacing: 0
                                     align: Align{y: 0.5}
                                     h_duress_heading := WrapLabel{
+                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                        wrap_long: true beside: 38.
                                         width: Fit
                                         body: "Emergency unlock PIN (Owner only)"
                                         font_color: #x260B08
@@ -10196,6 +10232,8 @@ script_mod! {
                                     flow: Right spacing: 0
                                     align: Align{y: 0.5}
                                     h_duress_cloud_heading := WrapLabel{
+                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                        wrap_long: true beside: 38.
                                         width: Fit
                                         body: "Emergency server login (Owner only)"
                                         font_color: #x260B08
@@ -10416,6 +10454,8 @@ script_mod! {
                                             flow: Right spacing: 0
                                             align: Align{x: 0.0 y: 0.5}
                                             h_tax_chrome := WrapLabel{
+                                                // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                wrap_long: true beside: 38.
                                                 width: Fit
                                                 body: "Tax labels on till"
                                                 font_color: #x260B08
@@ -10442,6 +10482,8 @@ script_mod! {
                                             flow: Right spacing: 0
                                             align: Align{x: 0.0 y: 0.5}
                                             h_tax_invoice := WrapLabel{
+                                                // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                wrap_long: true beside: 38.
                                                 width: Fit
                                                 body: "Tax invoice on till"
                                                 font_color: #x260B08
@@ -10468,6 +10510,8 @@ script_mod! {
                                             flow: Right spacing: 0
                                             align: Align{x: 0.0 y: 0.5}
                                             h_pay_methods := WrapLabel{
+                                                // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                wrap_long: true beside: 38.
                                                 width: Fit
                                                 body: "Payment methods"
                                                 font_color: #x260B08
@@ -10532,6 +10576,8 @@ script_mod! {
                                         flow: Right spacing: 0
                                         align: Align{y: 0.5}
                                         h_datetime_appearance := WrapLabel{
+                                            // Long words (a phone, a longer language) wrap beside the ℹ.
+                                            wrap_long: true beside: 38.
                                             width: Fit
                                             body: "Date & time appearance"
                                             font_color: #x260B08
@@ -10588,6 +10634,8 @@ View{
                                     flow: Right spacing: 0
                                     align: Align{y: 0.5}
                                     h_extra_tills_heading := WrapLabel{
+                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                        wrap_long: true beside: 38.
                                         width: Fit
                                         body: "Extra tills"
                                         font_color: #x260B08
@@ -10671,6 +10719,8 @@ h_your_brand := WrapLabel{body: "Your brand (in-app)" font_color: #x260B08 font_
                                     flow: Right spacing: 0
                                     align: Align{y: 0.5}
                                     h_venue_icon := WrapLabel{
+                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                        wrap_long: true beside: 38.
                                                     width: Fit
                                         body: "App icon"
                                         font_color: #x260B08
@@ -10700,6 +10750,8 @@ h_your_brand := WrapLabel{body: "Your brand (in-app)" font_color: #x260B08 font_
                                     flow: Right spacing: 0
                                     align: Align{y: 0.5}
                                     h_print_brand := WrapLabel{
+                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                        wrap_long: true beside: 38.
                                                     width: Fit
                                                     body: "Print brand kit" font_color: #x260B08 font_size: 18.}
                                     print_brand_help := InfoHelp{
@@ -10711,6 +10763,8 @@ h_your_brand := WrapLabel{body: "Your brand (in-app)" font_color: #x260B08 font_
                                     flow: Right spacing: 0
                                     align: Align{y: 0.5}
                                     h_stamp := WrapLabel{
+                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                        wrap_long: true beside: 38.
                                                     width: Fit
                                                     body: "Stamp" font_color: #x260B08 font_size: 15.}
                                     print_stamp_help := InfoHelp{
@@ -10731,6 +10785,8 @@ h_your_brand := WrapLabel{body: "Your brand (in-app)" font_color: #x260B08 font_
                                     flow: Right spacing: 0
                                     align: Align{y: 0.5}
                                     h_payment_qr := WrapLabel{
+                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                        wrap_long: true beside: 38.
                                                     width: Fit
                                                     body: "Payment QR" font_color: #x260B08 font_size: 15.}
                                     payment_qr_image_help := InfoHelp{
@@ -10880,7 +10936,11 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                         draw_bg.border_size: 1.5
                                         draw_bg.border_color: #x9A0E10
                                         View{width: Fill height: Fit flow: Right spacing: 0 align: Align{y: 0.5}
-                                            h_printer_paper := WrapLabel{width: Fit body: "Virtual paper" font_color: #x260B08 font_size: 14.}
+                                            h_printer_paper := WrapLabel{
+                                                // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                wrap_long: true beside: 38.
+                                                width: Fit body: "Virtual paper" font_color: #x260B08 font_size: 14.
+                                            }
                                             printer_paper_help := InfoHelp{tip: " "}
                                         }
                                         // Row by row — what the printer's driver reports (read-only; "N/A"
@@ -10912,7 +10972,11 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                         View{width: Fill height: Fit flow: Down spacing: 4
                                             margin: Inset{left: 0. right: 0. top: 8. bottom: 0.}
                                             View{width: Fill height: Fit flow: Right spacing: 0 align: Align{y: 0.5}
-                                                h_printer_head := WrapLabel{width: Fit body: "Print head width (dots)" font_color: #x6B4A3F font_size: 12.}
+                                                h_printer_head := WrapLabel{
+                                                    // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                    wrap_long: true beside: 38.
+                                                    width: Fit body: "Print head width (dots)" font_color: #x6B4A3F font_size: 12.
+                                                }
                                                 printer_head_help := InfoHelp{tip: " "}
                                             }
                                             View{width: Fill height: Fit flow: Right{wrap: true} spacing: 8 align: Align{y: 0.5}
@@ -11078,6 +11142,8 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                         flow: Right spacing: 0
                                         align: Align{y: 0.5}
                                         h_vp_paper_width := WrapLabel{
+                                            // Long words (a phone, a longer language) wrap beside the ℹ.
+                                            wrap_long: true beside: 38.
                                             width: Fit
                                             body: "Content width (mm)"
                                             font_color: #x260B08
@@ -11117,6 +11183,8 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                         flow: Right spacing: 0
                                         align: Align{y: 0.5}
                                         h_vp_delivery := WrapLabel{
+                                            // Long words (a phone, a longer language) wrap beside the ℹ.
+                                            wrap_long: true beside: 38.
                                             width: Fit
                                             body: "Delivery"
                                             font_color: #x260B08
@@ -11268,6 +11336,8 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                         flow: Right spacing: 0
                                         align: Align{y: 0.5}
                                         h_content_width := WrapLabel{
+                                            // Long words (a phone, a longer language) wrap beside the ℹ.
+                                            wrap_long: true beside: 38.
                                             width: Fit
                                             body: "Content width (mm)"
                                             font_color: #x260B08
@@ -11328,7 +11398,11 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                     }
                                 }
                                 View{width: Fill height: Fit flow: Right spacing: 0 align: Align{y: 0.5}
-                                    h_bill_delivery := WrapLabel{width: Fit body: "How the job is sent" font_color: #x260B08 font_size: 14.}
+                                    h_bill_delivery := WrapLabel{
+                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                        wrap_long: true beside: 38.
+                                        width: Fit body: "How the job is sent" font_color: #x260B08 font_size: 14.
+                                    }
                                     bill_delivery_help := InfoHelp{tip: "Fallback for printers that have no send method yet. Prefer Settings → Printers — each device has its own. Bill and kitchen tickets may use any printer."}
                                 }
                                 bill_deliv_row := View{width: Fill height: Fit flow: Down spacing: 6
@@ -11562,7 +11636,11 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                     // Logo open: its picture, box size and greys (docs/PRINTER.md "Logo").
                                     bill_logo_pieces := View{width: Fill height: Fit flow: Down spacing: 8 visible: false
                                         bill_logo_head := View{width: Fill height: Fit flow: Right spacing: 0 align: Align{y: 0.5}
-                                            h_bill_logo_picture := WrapLabel{width: Fit body: "Picture" font_color: #x260B08 font_size: 14.}
+                                            h_bill_logo_picture := WrapLabel{
+                                                // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                wrap_long: true beside: 38.
+                                                width: Fit body: "Picture" font_color: #x260B08 font_size: 14.
+                                            }
                                             bill_logo_help := InfoHelp{tip: ""}
                                             bill_logo_status := WrapLabel{width: Fill body: "" font_color: #x6B4A3F font_size: 13.}
                                         }
@@ -11575,7 +11653,11 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             bill_logo_height_input := FieldInput{width: Fill empty_text: "Height (px)"}
                                         }
                                         View{width: Fill height: Fit flow: Right spacing: 0 align: Align{y: 0.5}
-                                            h_bill_logo_tones := WrapLabel{width: Fit body: "Greys" font_color: #x260B08 font_size: 14.}
+                                            h_bill_logo_tones := WrapLabel{
+                                                // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                wrap_long: true beside: 38.
+                                                width: Fit body: "Greys" font_color: #x260B08 font_size: 14.
+                                            }
                                             bill_logo_tones_help := InfoHelp{tip: ""}
                                         }
                                         bill_logo_tones := View{width: Fill height: Fit flow: Right spacing: 6
@@ -11687,7 +11769,11 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             }
                                         }
                                         View{width: Fill height: Fit flow: Right spacing: 0 align: Align{y: 0.5}
-                                            h_bill_item_col_order := WrapLabel{width: Fit body: "Columns" font_color: #x260B08 font_size: 14.}
+                                            h_bill_item_col_order := WrapLabel{
+                                                // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                wrap_long: true beside: 38.
+                                                width: Fit body: "Columns" font_color: #x260B08 font_size: 14.
+                                            }
                                             bill_columns_help := InfoHelp{tip: ""}
                                         }
                                         bill_col_row_0 := View{width: Fill height: Fit flow: Down spacing: 6
@@ -11895,7 +11981,11 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             padding: Inset{left: 0. right: 0. top: 0. bottom: 2.}
                                             visible: false
                                             View{width: Fill height: Fit flow: Right spacing: 0 align: Align{y: 0.5}
-                                                tp_number_h := WrapLabel{width: Fit body: "Number under" font_color: #x260B08 font_size: 14.}
+                                                tp_number_h := WrapLabel{
+                                                    // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                    wrap_long: true beside: 38.
+                                                    width: Fit body: "Number under" font_color: #x260B08 font_size: 14.
+                                                }
                                                 tp_help := InfoHelp{tip: ""}
                                             }
                                             tp_number_segs := View{width: Fill height: Fit flow: Right{wrap: true} spacing: 6
@@ -11996,7 +12086,11 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             padding: Inset{left: 0. right: 0. top: 0. bottom: 2.}
                                             visible: false
                                             View{width: Fill height: Fit flow: Right spacing: 0 align: Align{y: 0.5}
-                                                tp_number_h := WrapLabel{width: Fit body: "Number under" font_color: #x260B08 font_size: 14.}
+                                                tp_number_h := WrapLabel{
+                                                    // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                    wrap_long: true beside: 38.
+                                                    width: Fit body: "Number under" font_color: #x260B08 font_size: 14.
+                                                }
                                                 tp_help := InfoHelp{tip: ""}
                                             }
                                             tp_number_segs := View{width: Fill height: Fit flow: Right{wrap: true} spacing: 6
@@ -12099,7 +12193,11 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             padding: Inset{left: 0. right: 0. top: 0. bottom: 2.}
                                             visible: false
                                             View{width: Fill height: Fit flow: Right spacing: 0 align: Align{y: 0.5}
-                                                tp_number_h := WrapLabel{width: Fit body: "Number under" font_color: #x260B08 font_size: 14.}
+                                                tp_number_h := WrapLabel{
+                                                    // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                    wrap_long: true beside: 38.
+                                                    width: Fit body: "Number under" font_color: #x260B08 font_size: 14.
+                                                }
                                                 tp_help := InfoHelp{tip: ""}
                                             }
                                             tp_number_segs := View{width: Fill height: Fit flow: Right{wrap: true} spacing: 6
@@ -12270,7 +12368,11 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                 bill_preview_lead := View{width: Fill height: 0}
                                 FormCard{
                                 View{width: Fill height: Fit flow: Right spacing: 0 align: Align{y: 0.5}
-                                    h_bill_preview := WrapLabel{width: Fit body: "Preview" font_color: #x260B08 font_size: 14.}
+                                    h_bill_preview := WrapLabel{
+                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                        wrap_long: true beside: 38.
+                                        width: Fit body: "Preview" font_color: #x260B08 font_size: 14.
+                                    }
                                     bill_preview_help := InfoHelp{tip: " "}
                                 }
                                 mod.widgets.ComboField{field: "bill_preview_source"
@@ -12366,6 +12468,8 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                     flow: Right spacing: 0
                                     align: Align{x: 0.0 y: 0.5}
                                     h_std_print := WrapLabel{
+                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                        wrap_long: true beside: 38.
                                                     width: Fit
                                                     body: "Bill print size" font_color: #x260B08 font_size: 16.}
                                     std_print_help := InfoHelp{
@@ -12407,7 +12511,11 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                     }
                                 }
                                 View{width: Fill height: Fit flow: Right spacing: 0 align: Align{y: 0.5}
-                                    h_kot_delivery := WrapLabel{width: Fit body: "How the job is sent" font_color: #x260B08 font_size: 14.}
+                                    h_kot_delivery := WrapLabel{
+                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                        wrap_long: true beside: 38.
+                                        width: Fit body: "How the job is sent" font_color: #x260B08 font_size: 14.
+                                    }
                                     kot_delivery_help := InfoHelp{tip: "Fallback for printers that have no send method yet. Prefer Settings → Printers — each device has its own. Bill and kitchen tickets may use any printer."}
                                 }
                                 kot_deliv_row := View{width: Fill height: Fit flow: Down spacing: 6
@@ -12473,7 +12581,11 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                 // edited hides its own button).
                                 kot_copy_row := View{width: Fill height: Fit flow: Right spacing: 6 align: Align{y: 0.5}
                                     View{width: Fit height: Fit flow: Right spacing: 0 align: Align{y: 0.5}
-                                        h_kot_copy_from := WrapLabel{width: Fit body: "Copy from" font_color: #x260B08 font_size: 14.}
+                                        h_kot_copy_from := WrapLabel{
+                                            // Long words (a phone, a longer language) wrap beside the ℹ.
+                                            wrap_long: true beside: 38.
+                                            width: Fit body: "Copy from" font_color: #x260B08 font_size: 14.
+                                        }
                                         kot_copy_from_help := InfoHelp{tip: ""}
                                     }
                                     View{width: Fill height: Fit flow: Right spacing: 6
@@ -12667,7 +12779,11 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             kot_item_prefix_input := FieldInput{width: Fill empty_text: "Item prefix"}
                                         }
                                         View{width: Fill height: Fit flow: Right spacing: 0 align: Align{y: 0.5}
-                                            h_kot_item_cols := WrapLabel{width: Fit body: "Columns" font_color: #x260B08 font_size: 14.}
+                                            h_kot_item_cols := WrapLabel{
+                                                // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                wrap_long: true beside: 38.
+                                                width: Fit body: "Columns" font_color: #x260B08 font_size: 14.
+                                            }
                                             kot_columns_help := InfoHelp{tip: ""}
                                         }
                                         kot_col_row_0 := View{width: Fill height: Fit flow: Down spacing: 6
@@ -12799,7 +12915,11 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                 kot_preview_lead := View{width: Fill height: 0}
                                 FormCard{
                                 View{width: Fill height: Fit flow: Right spacing: 0 align: Align{y: 0.5}
-                                    h_kot_preview := WrapLabel{width: Fit body: "Preview" font_color: #x260B08 font_size: 14.}
+                                    h_kot_preview := WrapLabel{
+                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                        wrap_long: true beside: 38.
+                                        width: Fit body: "Preview" font_color: #x260B08 font_size: 14.
+                                    }
                                     kot_preview_help := InfoHelp{tip: " "}
                                 }
                                 mod.widgets.ComboField{field: "kot_preview_source"
@@ -12954,6 +13074,8 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             flow: Right spacing: 0
                                             align: Align{x: 0.0 y: 0.5}
                                             h_schemes := WrapLabel{
+                                                // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                wrap_long: true beside: 38.
                                                 width: Fit
                                                 body: "Schemes / offers" font_color: #x260B08 font_size: 16.}
                                             settings_schemes_help := InfoHelp{
@@ -12970,6 +13092,8 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             flow: Right spacing: 0
                                             align: Align{x: 0.0 y: 0.5}
                                             h_zero_sales := WrapLabel{
+                                                // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                wrap_long: true beside: 38.
                                                 width: Fit
                                                 body: "Zero-value sales" font_color: #x260B08 font_size: 16.}
                                             settings_zero_sales_help := InfoHelp{
@@ -12995,6 +13119,8 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             flow: Right spacing: 0
                                             align: Align{x: 0.0 y: 0.5}
                                             h_aggregator_import := WrapLabel{
+                                                // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                wrap_long: true beside: 38.
                                                 width: Fit
                                                 body: "Aggregator orders (file)" font_color: #x260B08 font_size: 18.}
                                             settings_aggregator_help := InfoHelp{
@@ -13018,7 +13144,11 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             width: Fill height: Fit
                                             flow: Right spacing: 0
                                             align: Align{y: 0.5}
-                                            h_alerts := WrapLabel{width: Fit body: "Alerts" font_color: #x260B08 font_size: 16.}
+                                            h_alerts := WrapLabel{
+                                                // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                wrap_long: true beside: 38.
+                                                width: Fit body: "Alerts" font_color: #x260B08 font_size: 16.
+                                            }
                                             h_alerts_help := InfoHelp{
                                                 tip: "How long status messages stay on screen for you (this login)."
                                             }
@@ -13036,7 +13166,11 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             width: Fill height: Fit
                                             flow: Right spacing: 0
                                             align: Align{y: 0.5}
-                                            h_whatsapp := WrapLabel{width: Fit body: "WhatsApp" font_color: #x260B08 font_size: 16.}
+                                            h_whatsapp := WrapLabel{
+                                                // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                wrap_long: true beside: 38.
+                                                width: Fit body: "WhatsApp" font_color: #x260B08 font_size: 16.
+                                            }
                                             h_whatsapp_help := InfoHelp{
                                                 tip: "Connect the shop's own WhatsApp Business number. Bills then go to customers as a PDF from that number. Comes with a live cloud year; Meta bills WhatsApp messages to the shop directly."
                                             }
@@ -13077,7 +13211,11 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             width: Fill height: Fit
                                             flow: Right spacing: 0
                                             align: Align{y: 0.5}
-                                            h_sms := WrapLabel{width: Fit body: "Local SMS" font_color: #x260B08 font_size: 16.}
+                                            h_sms := WrapLabel{
+                                                // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                wrap_long: true beside: 38.
+                                                width: Fit body: "Local SMS" font_color: #x260B08 font_size: 16.
+                                            }
                                             h_sms_help := InfoHelp{
                                                 tip: "On the phone: SMS Gateway, Allow a new app, then type that 6-digit code here. Same Wi-Fi. With no phone paired, SMS stays queued and the counter keeps working."
                                             }
@@ -13105,7 +13243,11 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             width: Fill height: Fit
                                             flow: Right spacing: 0
                                             align: Align{y: 0.5}
-                                            h_cloud := WrapLabel{width: Fit body: "Khaynjo account" font_color: #x260B08 font_size: 16.}
+                                            h_cloud := WrapLabel{
+                                                // Long words (a phone, a longer language) wrap beside the ℹ.
+                                                wrap_long: true beside: 38.
+                                                width: Fit body: "Khaynjo account" font_color: #x260B08 font_size: 16.
+                                            }
                                             h_cloud_help := InfoHelp{
                                                 tip: "Sign in with the same account as khaynjo.com/account. Links this shop for live cloud sync."
                                             }
@@ -13203,6 +13345,8 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                         flow: Right spacing: 0
                                         align: Align{y: 0.5}
                                         h_setup_files := WrapLabel{
+                                            // Long words (a phone, a longer language) wrap beside the ℹ.
+                                            wrap_long: true beside: 38.
                                             width: Fit
                                             body: "Shop setup file"
                                             font_color: #x260B08
@@ -13283,6 +13427,8 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                     flow: Right spacing: 0
                                     align: Align{y: 0.5}
                                     h_history_retention := WrapLabel{
+                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                        wrap_long: true beside: 38.
                                         width: Fit
                                         body: "Trading history"
                                         font_color: #x260B08
@@ -13315,6 +13461,8 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                     flow: Right spacing: 0
                                     align: Align{y: 0.5}
                                     h_cloud_wipe_policy := WrapLabel{
+                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                        wrap_long: true beside: 38.
                                         width: Fit
                                         body: "Cloud after Backup wipe"
                                         font_color: #x260B08
@@ -13352,6 +13500,8 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                     flow: Right spacing: 0
                                     align: Align{y: 0.5}
                                     h_wipe_data := WrapLabel{
+                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                        wrap_long: true beside: 38.
                                         width: Fit
                                         body: "Delete local data"
                                         font_color: #x260B08
@@ -13388,6 +13538,8 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                     flow: Right spacing: 0
                                     align: Align{y: 0.5}
                                     h_cloud_copy := WrapLabel{
+                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                        wrap_long: true beside: 38.
                                         width: Fit
                                         body: "Cloud copy"
                                         font_color: #x260B08
@@ -13419,6 +13571,8 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                         flow: Right spacing: 0
                                         align: Align{y: 0.5}
                                         h_diag := WrapLabel{
+                                            // Long words (a phone, a longer language) wrap beside the ℹ.
+                                            wrap_long: true beside: 38.
                                                     width: Fit
                                                     body: "Diagnostics" font_color: #x260B08 font_size: 16.}
                                         diag_privacy_help := InfoHelp{
@@ -13490,6 +13644,8 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                         flow: Right spacing: 0
                                         align: Align{y: 0.5}
                                         h_privacy := WrapLabel{
+                                            // Long words (a phone, a longer language) wrap beside the ℹ.
+                                            wrap_long: true beside: 38.
                                             width: Fit
                                             body: "Privacy"
                                             font_color: #x260B08
@@ -14636,6 +14792,8 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                     flow: Right spacing: 0
                                     align: Align{x: 0.0 y: 0.5}
                                     pm_title := WrapLabel{
+                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                        wrap_long: true beside: 38.
                                         width: Fit
                                         body: "Printers" font_color: #x260B08 font_size: 16.}
                                     pm_title_help := InfoHelp{
@@ -14683,6 +14841,8 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                     flow: Right spacing: 0
                                     align: Align{x: 0.0 y: 0.5}
                                     upi_qr_title := WrapLabel{
+                                        // Long words (a phone, a longer language) wrap beside the ℹ.
+                                        wrap_long: true beside: 38.
                                                     width: Fit
                                                     body: "UPI" font_color: #x260B08 font_size: 16.}
                                     upi_qr_title_help := InfoHelp{
