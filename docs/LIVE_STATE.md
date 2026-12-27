@@ -32,9 +32,11 @@ value here, only where it lives. No costs or margins (AGENTS.md, Confidential).
   4. If anything goes wrong on the way, restore the snapshot below instead of
      editing a merged migration.
 
-  A later cloud release should let an older version start on a newer
-  database (`sqlx` `Migrator::set_ignore_missing(true)`), so this step goes
-  away for the versions after it.
+  From the cloud build after f3aaac0 on (`db::migrator()`, sqlx
+  `set_ignore_missing`), an older version starts on a newer database, so
+  this step is needed only when going back to a revision that runs image
+  f3aaac0 or older (rev 22 and before) after a newer version added
+  migrations; set aside only the versions that older image does not know.
 
   Going back from rev 19 to rev 18 needs none of this (same code, rev 19
   only adds `PIN_SEAL_KEY`); rev 18 just keeps no new PINs.
@@ -66,15 +68,28 @@ value here, only where it lives. No costs or margins (AGENTS.md, Confidential).
   definition **rev 20** (= rev 19 + that value). Live since 2026-12-27 07:16
   UTC: `/healthz` ok, billing live, staff PIN backup on, onsite payments
   open (billing on, Paddle provider, product id set).
-  **Current live: rev 20. Fall back to rev 19** (same code, onsite payments
-  closed again), rev 18 (also no PIN backup), or rev 17 (old code; see
-  "Going back" above).
-- Website: _pending_ — the deploy from `main` stopped at its own check
-  (cancellation page without `local-links.js`), before any upload. Fix in
-  PR 99; then `pre-production` into `main` again and deploy.
+  Fall back to rev 19 (same code, onsite payments closed again), rev 18
+  (also no PIN backup), or rev 17 (old code; see "Going back" above).
+- Google Play review account (owner approved 2026-12-27, 15:00 IST):
+  rev 21 = rev 20 + `HOUSE_ACCOUNTS=support@gotigin.com,mearajbhagad+khaynjoreview@gmail.com`;
+  the review account took a ₹0 house year for its shop "Play Review Cafe"
+  (books id 42090354-daf1-4c64-933d-0c4777091038; 10 GB, until
+  2027-12-27; log "house checkout: free … outcome=activated"); then
+  **rev 22** = rev 21 without `HOUSE_ACCOUNTS` (same settings as rev 20, so
+  the list is the default `support@gotigin.com` again). The bought year
+  stays. Made-up data only: 3 dishes, 3 bills (₹270). Restore on a fresh
+  device tested: PIN came back. Reviewer path: Restore from Khaynjo Cloud →
+  Sign in → Restore here → Play Review Cafe → Owner PIN → Save. The review
+  account's password is the owner's, never in the repo; the Owner PIN is in
+  Play Console's app-access answer. Never put `mearaj+khaynjoreview@…`
+  (without "bhagad") on any list: that mailbox is not ours.
+  **Current live: rev 22. Fall back to rev 20** (identical settings).
+- Website: deployed from `main` bb10541 (PR 100) on 2026-12-27 about
+  08:05 UTC; live link check: all 112 links and buttons answer.
 - Owner, Paddle dashboard, 2026-12-27: added `customer.read` +
   `customer.write` (email prefill at checkout) and `adjustment.read` +
   `adjustment.write` (onsite refunds from support's tool) to the live key
   "khaynjo-cloud live", edited in place (not rotated).
-- Store uploads (Play testing track first, then Microsoft Store): _not
-  started._
+- Google Play: 1.0.11 (version code 9) uploaded 2026-12-27; production
+  release with full rollout prepared; the owner submits it for review.
+  Microsoft Store: _not started_.

@@ -32,6 +32,12 @@ cat >"$work/bin/curl" <<'STUB'
 echo "curl $*" >>"$CALLS"
 case "$*" in
   *healthz*) echo '{"ok":true,"billing_year":"prepaid"}' ;;
+  *"-X POST"*/products*)
+    if [[ -n "${STUB_PADDLE_FAIL:-}" ]]; then
+      echo '{"error":{"type":"request_error","code":"bad_request","detail":"Invalid request.","errors":[{"field":"tax_category","message":"tax category not approved"}]}}'
+      echo "curl: (22) The requested URL returned error: 400" >&2; exit 22
+    fi
+    echo '{"data":{"id":"pro_01onsite"}}' ;;
   *"-X POST"*notification-settings*) echo '{"data":{"endpoint_secret_key":"pdl_ntfset_01new"}}' ;;
   *notification-settings*) echo '{"data":[{"id":"ntfset_01","destination":"https://api.khaynjo.com/v1/billing/webhooks/paddle","active":true,"subscribed_events":[{"name":"transaction.completed"}],"endpoint_secret_key":"pdl_ntfset_01live"}]}' ;;
 esac
@@ -62,6 +68,23 @@ grep -q '^aws iam put-role-policy' "$calls" || fail "photos step did not set the
 grep -q '^input {"family":"khaynjo-cloud".*"env":\[.*"PHOTO_BUCKET"\]' "$calls" || fail "photos step did not set PHOTO_BUCKET"
 grep -q '^aws ecs update-service --cluster c --service s' "$calls" || fail "photos step did not deploy"
 
+: >"$calls"
+printf 'pdl_live_apikey_x\nyes\nyes\n' | "$here/live-billing-flip.sh" onsite --cluster c --service s >/dev/null \
+  || fail "onsite step"
+grep -q '^input {"family":"khaynjo-cloud".*"env":\[.*"PADDLE_ONSITE_PRODUCT_ID"\]' "$calls" || fail "onsite step did not set PADDLE_ONSITE_PRODUCT_ID"
+grep -q '^aws ecs update-service --cluster c --service s' "$calls" || fail "onsite step did not deploy"
+grep -q 'pdl_live_apikey_x' "$calls" && fail "the Paddle key reached a command line"
+
+: >"$calls"
+if out="$(printf 'pdl_live_apikey_x\nyes\nyes\n' | STUB_PADDLE_FAIL=1 "$here/live-billing-flip.sh" onsite --cluster c --service s 2>&1)"; then
+  fail "onsite step reported success after Paddle refused"
+fi
+grep -q 'code: bad_request' <<<"$out" || fail "onsite step hid Paddle's error code: $out"
+grep -q 'field tax_category: tax category not approved' <<<"$out" || fail "onsite step hid Paddle's field message: $out"
+grep -q 'pdl_live_apikey_x' <<<"$out" && fail "the Paddle key was printed"
+grep -q '^aws ecs register-task-definition' "$calls" && fail "onsite step registered a revision after Paddle refused"
+
+
 leftover="$(find "${TMPDIR:-/tmp}" -maxdepth 2 -name input.json -newer "$calls" 2>/dev/null || true)"
 [[ -z "$leftover" ]] || fail "temp input files were left behind: $leftover"
-echo "live-billing-flip: paddle, ecs and photos steps OK"
+echo "live-billing-flip: paddle, ecs, photos and onsite steps OK"

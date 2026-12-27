@@ -169,6 +169,15 @@ for site in khaynjo; do
     fi
   done < <(find "$ROOT/sites/$site/static" -name '*.html' -print0 2>/dev/null)
 done
+# 9b. Pages built from a pandoc template (privacy, cancellation) carry the
+# markdown's khaynjo.com links, so the template itself must load local-links.js.
+for site in khaynjo; do
+  for f in "$ROOT/sites/$site"/*-template.html; do
+    [[ -f "$f" ]] || continue
+    grep -q 'local-links\.js' "$f" \
+      || bad "$site: $(basename "$f") builds a page with production hrefs but does not load local-links.js"
+  done
+done
 
 if [[ "$fail" -ne 0 ]]; then
   echo "check-dev-prod-split: FAILED"
