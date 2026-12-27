@@ -187,7 +187,9 @@ None of this ever reaches the till: local and LAN work the same, paid or not.
 ### Photos
 
 A shop's photos (`item`: dish and category photos; `brand`: logo, stamp,
-payment QR) are files in object storage: S3 when `PHOTO_BUCKET` is set
+payment QR) and, since 2026-12-27, its attached files (`attachment`: bill
+photos, PDFs and text files of sales, parties, expenses and purchases,
+named `<entity>.<entity_id>.<file>`) are files in object storage: S3 when `PHOTO_BUCKET` is set
 (region from the usual AWS settings; the task role needs `s3:PutObject`,
 `s3:GetObject` and `s3:DeleteObject` on `shops/*`), else the folder
 `PHOTO_DIR`, else off (503 `photos_off`). The table `shop_photos` keeps one
@@ -199,12 +201,16 @@ row per photo.
   its bytes, at most 500 KB, a plain name ending in `.webp` / `.avif`
   (`photo_invalid` otherwise); 5,000 photos a shop at most. Push gate, and
   the device must be allowed to push (registered, not revoked, no other
-  lease). The same bytes again change nothing (`stored: false`).
+  lease). The same bytes again change nothing (`stored: false`). An
+  `attachment` is WebP, PDF (`%PDF-`) or UTF-8 text by its bytes, matching
+  its name, at most 5 MB (`MAX_ATTACHMENT_BYTES`; the route takes bodies up
+  to that), 100,000 a shop; photos are counted apart.
 - `GET …/photos/{kind}/{name}`: the file, with `Content-Type` and
   `x-photo-sha256`. Pull gate.
 - `DELETE …/photos/{kind}/{name}?device_id=…`: push gate.
 - `DELETE …/photos?device_id=…`: every photo of the shop (the owner's
-  "Delete photos"). Push gate.
+  "Delete photos"); attached files stay. Push gate. Deleting the shop's
+  copy or the account takes attached files too.
 
 ### Staff PINs
 
