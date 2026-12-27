@@ -18,7 +18,10 @@ Claude has taken over from Cursor; Cursor has stopped.
   Live cloud is ECS rev 22 (rev 20 settings; fall back to rev 20; old code
   is rev 17). Site deployed from `main` bb10541. Play 1.0.11 prepared for
   production; Microsoft Store still to do.
-- FOUND 2026-12-27 for the next version (not fixed): (1) Android with a
+- FOUND 2026-12-27; the owner wants every one fixed BEFORE 1.0.11 is
+  released (no known bug ships). The Play submission is on hold until
+  then, and the packages are rebuilt (Play `version_code` 10) after the
+  fixes merge. App items (thread "Fix all known bugs before release"): (1) Android with a
   hardware keyboard (Gboard): normal text boxes double the last letter
   typed (password boxes and on-screen taps are fine); (2) the restore
   panel keeps an old "Email or password is wrong." after a later sign-in
@@ -28,7 +31,8 @@ Claude has taken over from Cursor; Cursor has stopped.
   (5) `live-billing-flip.sh` hides Paddle's error body on failure;
   (6) sqlx `set_ignore_missing` so an older cloud can start on a newer
   database; (7) cancellation/privacy pages built from templates lack
-  `local-links.js`. What is live, the permanent PIN key and how to go back:
+  `local-links.js`. Items 5–7 are fixed in the cloud, script and site PR from
+  `claude/project-thread-fdco76`. What is live, the permanent PIN key and how to go back:
   [`LIVE_STATE.md`](LIVE_STATE.md). Live app is still 1.0.10.
 - FINAL store packages built from 2a275d6 on 2026-12-27 in
   `local/wt-final-2026-12-27/dist`, copied with SHA256SUMS.txt to

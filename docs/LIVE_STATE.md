@@ -32,9 +32,11 @@ value here, only where it lives. No costs or margins (AGENTS.md, Confidential).
   4. If anything goes wrong on the way, restore the snapshot below instead of
      editing a merged migration.
 
-  A later cloud release should let an older version start on a newer
-  database (`sqlx` `Migrator::set_ignore_missing(true)`), so this step goes
-  away for the versions after it.
+  From the cloud build after f3aaac0 on (`db::migrator()`, sqlx
+  `set_ignore_missing`), an older version starts on a newer database, so
+  this step is needed only when going back to a revision that runs image
+  f3aaac0 or older (rev 22 and before) after a newer version added
+  migrations; set aside only the versions that older image does not know.
 
   Going back from rev 19 to rev 18 needs none of this (same code, rev 19
   only adds `PIN_SEAL_KEY`); rev 18 just keeps no new PINs.

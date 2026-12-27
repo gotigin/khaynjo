@@ -10,8 +10,33 @@ pub async fn connect_and_migrate(database_url: &str) -> Result<PgPool, sqlx::Err
         .max_connections(10)
         .connect(database_url)
         .await?;
-    sqlx::migrate!("./migrations").run(&pool).await?;
+    let migrator = migrator();
+    migrator.run(&pool).await?;
+    let known = migrator.iter().map(|m| m.version).max().unwrap_or(0);
+    let newer: i64 = sqlx::query_scalar("SELECT count(*) FROM _sqlx_migrations WHERE version > $1")
+        .bind(known)
+        .fetch_one(&pool)
+        .await?;
+    if newer > 0 {
+        tracing::warn!(
+            newer,
+            known,
+            "database has changes from a newer cloud version; running as the older version (a rollback)"
+        );
+    }
     Ok(pool)
+}
+
+/// The cloud's migrations. A database that already holds migrations this
+/// build does not know (a newer version ran, then the service went back to
+/// this one) is accepted: every migration only adds tables and columns, so an
+/// older version runs on the newer schema. Without this, going back to the
+/// previous task definition needed rows set aside by hand first
+/// (docs/LIVE_STATE.md, "Going back").
+pub fn migrator() -> sqlx::migrate::Migrator {
+    let mut migrator = sqlx::migrate!("./migrations");
+    migrator.set_ignore_missing(true);
+    migrator
 }
 
 #[derive(Debug, Clone)]
@@ -1841,6 +1866,31 @@ mod pg_tests {
         let url = std::env::var("KHAYNJO_TEST_DATABASE_URL")
             .expect("set KHAYNJO_TEST_DATABASE_URL to an empty local Postgres database");
         connect_and_migrate(&url).await.expect("connect + migrate")
+    }
+
+    /// Going back to an older cloud: the database already holds a migration
+    /// this build does not know, and the start still succeeds.
+    #[tokio::test]
+    #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+    async fn pg_starts_on_a_database_with_newer_migrations() {
+        let url = std::env::var("KHAYNJO_TEST_DATABASE_URL").unwrap();
+        let pool = pool().await;
+        let future = migrator().iter().map(|m| m.version).max().unwrap() + 1000;
+        sqlx::query(
+            "INSERT INTO _sqlx_migrations (version, description, success, checksum, execution_time) \
+             VALUES ($1, 'from a newer cloud', true, '\\x00'::bytea, 0)",
+        )
+        .bind(future)
+        .execute(&pool)
+        .await
+        .unwrap();
+        let again = connect_and_migrate(&url).await;
+        sqlx::query("DELETE FROM _sqlx_migrations WHERE version = $1")
+            .bind(future)
+            .execute(&pool)
+            .await
+            .unwrap();
+        again.expect("an older cloud starts on a newer database");
     }
 
     async fn account(pool: &PgPool) -> Uuid {
