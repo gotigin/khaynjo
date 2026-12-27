@@ -104,11 +104,20 @@ value here, only where it lives. No costs or margins (AGENTS.md, Confidential).
 - Google Play: version code 9 was uploaded but never published. **1.0.11
   (version code 10)**, built from 23ea645 (same tree as main 6c0e646), was
   submitted for review on 2026-12-27 at 17:26 IST, production, full
-  rollout. Packages: `khaynjo-wack/final-1.0.11-code10-2026-12-27` (the
-  code 9 folder is renamed `OLD-NOT-FOR-UPLOAD-…`).
+  rollout. **Published on Google Play 2026-12-27** (Play Console: "Last
+  published on 27 December 2026", nothing waiting, by 19:05 IST); real
+  Google sign-in check on the owner's phone with code 10 passed at 18:58
+  IST. Packages: `khaynjo-wack/final-1.0.11-code10-2026-12-27` (the code 9
+  folder is renamed `OLD-NOT-FOR-UPLOAD-…`). Git tag **`v1.0.11`** on
+  `main` 6c0e646.
 - Microsoft Store: moving to the company's Partner Center account. The old
   personal app (`MearajBhagad.Khaynjo`) reserved the name "KhaynjoOldApp"
   so "Khaynjo" can be freed; its update package (same identity, every
   display name "KhaynjoOldApp", version 1.0.11.0) is in
   `khaynjo-wack/OLDAPP-KhaynjoOldApp-1.0.11-personal-account-2026-12-27`.
-  Nothing uploaded to Microsoft yet.
+  Submitted to the personal Partner Center account on 2026-12-27 at 18:11
+  IST; Microsoft mailed about 18:50 that it was processed. At 18:51 the
+  name "Khaynjo" still showed "Currently in use" there.
+  The company's package waits until that name is free: its display name
+  must be exactly "Khaynjo" (build it with the `KUMKAJ_MSIX_*` settings in
+  PUBLISH_WINDOWS_STORE.md, "Another Store app or account").
