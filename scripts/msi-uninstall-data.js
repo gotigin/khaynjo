@@ -11,6 +11,16 @@ function PromptDeleteBooksData() {
     try {
         var shell = new ActiveXObject("WScript.Shell");
         var fso = new ActiveXObject("Scripting.FileSystemObject");
+        // "Start with this computer" in the installer build is a value the
+        // app writes in HKCU Run (src/startup.rs ENTRY "Kumkaj <label>"), so
+        // the MSI does not know it. Left behind, it points at a deleted exe,
+        // or starts an old copy beside the Store app (2026-12-26 test).
+        // Uninstall only: this action never runs on an upgrade.
+        try {
+            shell.RegDelete(
+                "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Kumkaj __APP_LABEL__"
+            );
+        } catch (eRun) {}
         // Drop Desktop / taskbar-pin copies if a prior Setup.bat or pin fallback left them
         // (WiX also removes its own Desktop shortcut with the product).
         try {
@@ -160,7 +170,7 @@ function promptWipeCheckboxes(shell, fso, dir) {
             .replace(/>/g, "&gt;");
         var html =
             "<html><head><meta http-equiv='X-UA-Compatible' content='IE=edge'/>" +
-            "<title>Uninstall __APP_LABEL__ — local data</title>" +
+            "<title>Uninstall __APP_LABEL__ &#8212; local data</title>" +
             "<HTA:APPLICATION ID='KumkajWipe' APPLICATIONNAME='__APP_LABEL__' " +
             "BORDER='dialog' SCROLL='no' SINGLEINSTANCE='yes' SYSMENU='yes'/>" +
             "<style>body{font:13px Segoe UI,sans-serif;margin:16px;}" +
@@ -178,9 +188,9 @@ function promptWipeCheckboxes(shell, fso, dir) {
             "<p><b>Choose what to remove from this computer.</b><br/>" +
             dirHtml +
             "<br/>Nothing is deleted until you confirm. Leave all unchecked to keep everything.</p>" +
-            "<label><input type='checkbox' id='r'/> Business records — sales, payments, day books (shop setup stays)</label>" +
-            "<label><input type='checkbox' id='s'/> Shop setup — products, rates, staff, brand, empty books (also clears records)</label>" +
-            "<label><input type='checkbox' id='u'/> Screen preferences — sidebar, amounts, window size, language</label>" +
+            "<label><input type='checkbox' id='r'/> Business records &#8212; sales, payments, day books (shop setup stays)</label>" +
+            "<label><input type='checkbox' id='s'/> Shop setup &#8212; products, rates, staff, brand, empty books (also clears records)</label>" +
+            "<label><input type='checkbox' id='u'/> Screen preferences &#8212; sidebar, amounts, window size, language</label>" +
             "<p style='margin-top:18px'>" +
             "<button onclick='finish(true)'>Continue</button>" +
             "<button onclick='finish(false)'>Keep all data</button></p>" +
