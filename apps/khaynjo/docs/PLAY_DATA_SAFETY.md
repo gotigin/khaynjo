@@ -37,9 +37,21 @@ the recovery code. Database backups hold deleted rows up to 7 days.
 |---|---|
 | Does your app collect or share any of the required user data types? | **Yes** |
 | Is all of the user data collected by your app encrypted in transit? | **Yes** (HTTPS / TLS to Khaynjo Cloud, Firebase Auth, Wadhu Connect) |
-| Which of the following methods of account creation does your app support? | **Username and password**, **OAuth** (Google, Microsoft, GitHub) |
+| Which of the following methods of account creation does your app support? | **Username and password**, **Username and other authentication**, **OAuth** (Google, Microsoft, GitHub) |
 | Delete account URL | `https://khaynjo.com/account/delete` |
-| Can users request that some or all of their data is deleted? | **Yes** (account deletion deletes the shop's cloud data too, at once or on the day the person picks) |
+| Do you provide a way for users to request that some or all of their data be deleted, **without requiring them to delete their account**? (Optional) | **Leave unanswered** ("Remove answers"). Our only path deletes the account; the shop's cloud data goes with it, at once or on the day the person picks |
+
+Why **Username and other authentication**: Google counts accounts made on
+a web page the app sends people to. The app opens khaynjo.com/account/delete,
+and that page (like khaynjo.com/account) also signs people in by mobile
+number with an SMS code, which creates the account if the number is new
+(`signInWithPhoneNumber` in `sites/khaynjo/client/account-app.js`). The app's
+own phone sign-in is only in development builds
+(`cloud_auth_inapp::phone_available`), so store builds don't show it.
+
+When importing the Play CSV: leave `PSL_HAS_OUTSIDE_APP_ACCOUNTS` empty
+(Google refuses an answer when the app creates accounts itself), and leave
+`PSL_SUPPORT_DATA_DELETION_BY_USER` and `PSL_DATA_DELETION_URL` empty too.
 
 ## Data types
 
