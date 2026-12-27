@@ -1,3 +1,40 @@
+--- a/platform/src/os/windows/file_dialog.rs
++++ b/platform/src/os/windows/file_dialog.rs
+@@ -172,6 +172,16 @@
+ 
+ const CLSCTX_INPROC_SERVER: u32 = 0x1;
+ 
++/// The app's main window, set when it is created: the picker's owner.
++/// Shown without one, the picker could open behind the app (it did when
++/// the touch keyboard closed at the same moment) and a till with no
++/// keyboard or mouse had no way to bring it forward.
++pub static OWNER_HWND: std::sync::atomic::AtomicIsize = std::sync::atomic::AtomicIsize::new(0);
++
++fn owner_hwnd() -> *mut c_void {
++    OWNER_HWND.load(std::sync::atomic::Ordering::Relaxed) as *mut c_void
++}
++
+ /// Opens the native file picker on its own STA thread and posts the answer
+ /// as a [`FileDialogAction`].
+ pub fn open_select_file_dialog(settings: FileDialog) {
+@@ -334,7 +344,7 @@
+                 specs.as_ptr() as *const c_void,
+             );
+         }
+-        let hr = ((*vtbl).show)(raw, std::ptr::null_mut());
++        let hr = ((*vtbl).show)(raw, owner_hwnd());
+         if hr == HR_CANCELLED {
+             return Vec::new();
+         }
+@@ -421,7 +431,7 @@
+                 }
+             }
+         }
+-        let hr = ((*vtbl).show)(raw, std::ptr::null_mut());
++        let hr = ((*vtbl).show)(raw, owner_hwnd());
+         if hr == HR_CANCELLED {
+             return None;
+         }
 --- a/platform/src/os/windows/mod.rs
 +++ b/platform/src/os/windows/mod.rs
 @@ -14,6 +14,7 @@
@@ -52,7 +89,7 @@
                          PostMessageW,
                          SetLayeredWindowAttributes, SetWindowLongPtrW, SetWindowPos,
                          ShowWindow,
-@@ -199,6 +200,62 @@
+@@ -199,6 +200,65 @@
      unsafe { (GetMessageExtraInfo().0 & 0xFFFFFF00) == TOUCH_OR_PEN }
  }
  
@@ -78,6 +115,7 @@
 +const TOUCH_KEYBOARD_HIDE_DELAY: f64 = 0.15;
 +
 +windows_core::link!("user32.dll" "system" fn GetPointerType(pointer_id: u32, pointer_type: *mut u32) -> i32);
++windows_core::link!("user32.dll" "system" fn GetForegroundWindow() -> HWND);
 +windows_core::link!("user32.dll" "system" fn ClientToScreen(hwnd: HWND, point: *mut POINT) -> i32);
 +windows_core::link!("user32.dll" "system" fn SetWindowFeedbackSetting(hwnd: HWND, feedback: i32, flags: u32, size: u32, config: *const c_void) -> i32);
 +
@@ -110,12 +148,14 @@
 +    /// The field let go of the IME while the touch keyboard was up: the input
 +    /// context is detached together with the keyboard's hide.
 +    ime_detach_pending: bool,
++    /// Where the last finger or pen event was, in screen pixels.
++    last_screen: Option<(i32, i32)>,
 +}
 +
  //#[derive(Clone)]
  pub struct Win32Window {
      pub window_id: WindowId,
-@@ -209,6 +266,7 @@
+@@ -209,6 +269,7 @@
      /// signature). Moves and the lift are delivered as touch, not as a mouse
      /// drag that selects text and steals the tap.
      touch_finger: bool,
@@ -123,7 +163,7 @@
      pub last_key_mod: KeyModifiers,
      // Caret/composition line rect in window-relative logical points (size
      // includes the line height); used to keep the IME candidate off the line.
-@@ -624,6 +682,7 @@
+@@ -624,6 +685,7 @@
              window_id,
              mouse_buttons_down: 0,
              touch_finger: false,
@@ -131,7 +171,7 @@
              last_window_geom: WindowGeom::default(),
              last_key_mod: KeyModifiers::default(),
              ime_rect: Rect::default(),
-@@ -689,6 +748,7 @@
+@@ -689,6 +751,7 @@
              window_id,
              mouse_buttons_down: 0,
              touch_finger: false,
@@ -139,10 +179,18 @@
              last_window_geom: WindowGeom::default(),
              last_key_mod: KeyModifiers::default(),
              ime_rect: Rect::default(),
-@@ -716,6 +776,20 @@
+@@ -716,6 +779,28 @@
  
          with_win32_app(|app| app.dpi_functions.enable_non_client_dpi_scaling(self.hwnd));
          with_win32_app(|app| app.all_windows.push(self.hwnd));
++        if !self.is_popup {
++            let _ = super::file_dialog::OWNER_HWND.compare_exchange(
++                0,
++                self.hwnd.0 as isize,
++                std::sync::atomic::Ordering::Relaxed,
++                std::sync::atomic::Ordering::Relaxed,
++            );
++        }
 +        // No press-and-hold ring or right-tap visual: a hold is the app's
 +        // long press, not Windows' right click.
 +        for feedback in [4, 5, 7, 8, 11] {
@@ -160,7 +208,7 @@
  
          if !self.is_popup {
              // CreateWindow ran NCCALCSIZE via DefWindowProc (no USERDATA yet).
-@@ -863,6 +937,28 @@
+@@ -863,6 +948,35 @@
                  return window.hit_test_extended_client(lparam);
              }
              WM_ERASEBKGND => return LRESULT(1),
@@ -186,10 +234,17 @@
 +            {
 +                return LRESULT(0);
 +            }
++            // Windows parks the (hidden) cursor where the finger was, and
++            // sends an untagged move there whenever the window changes under
++            // it (the touch keyboard resizing it): the field last tapped lit up
++            // as hovered. A real mouse is never exactly on that spot.
++            WM_MOUSEMOVE if window.cursor_parked_by_touch(lparam) => {
++                return LRESULT(0);
++            }
              WM_MOUSEMOVE => {
                  if with_win32_app(|app| app.start_dragging_items.is_some()) {
                      return LRESULT(0);
-@@ -1923,8 +2019,11 @@
+@@ -1923,8 +2037,11 @@
                  }
              }
              self.emit_touch(TouchState::Start, modifiers);
@@ -201,7 +256,7 @@
          if self.mouse_buttons_down == 0 {
              unsafe {
                  SetCapture(self.hwnd);
-@@ -1986,6 +2085,248 @@
+@@ -1986,6 +2103,268 @@
      }
  
      fn emit_touch(&mut self, state: TouchState, modifiers: KeyModifiers) {
@@ -232,6 +287,7 @@
 +            x: (lparam.0 & 0xffff) as u16 as i16 as i32,
 +            y: ((lparam.0 >> 16) & 0xffff) as u16 as i16 as i32,
 +        };
++        self.touch.last_screen = Some((pt.x, pt.y));
 +        unsafe {
 +            let _ = ScreenToClient(self.hwnd, &mut pt);
 +        }
@@ -279,6 +335,21 @@
 +            }
 +        }
 +        true
++    }
++
++    /// A mouse move that only reports the cursor Windows left at the last
++    /// touch point (screen pixels, 2 px slack).
++    fn cursor_parked_by_touch(&self, lparam: LPARAM) -> bool {
++        let Some((tx, ty)) = self.touch.last_screen else { return false };
++        if !self.touch.last_press_touch {
++            return false;
++        }
++        let mut pt = POINT {
++            x: (lparam.0 & 0xffff) as u16 as i16 as i32,
++            y: ((lparam.0 >> 16) & 0xffff) as u16 as i16 as i32,
++        };
++        unsafe { ClientToScreen(self.hwnd, &mut pt) };
++        (pt.x - tx).abs() <= 2 && (pt.y - ty).abs() <= 2
 +    }
 +
 +    /// Touch uids stay clear of the legacy synthesized-mouse finger (uid 1).
@@ -371,7 +442,11 @@
 +                if self.touch.ime_detach_pending {
 +                    self.detach_ime();
 +                }
-+                if self.touch.kbd.is_on_screen(hwnd, dpi)
++                // A picker or other window the tap opened owns the keyboard now:
++                // toggling TabTip from here brought our window over it.
++                let ours = unsafe { GetForegroundWindow() } == hwnd;
++                if ours
++                    && self.touch.kbd.is_on_screen(hwnd, dpi)
 +                    && !self.touch.kbd.try_hide(hwnd)
 +                    && self.touch.kbd_toggled
 +                {
@@ -450,7 +525,7 @@
          let time = self.time_now();
          self.do_callback(Win32Event::Touch(TouchUpdateEvent {
              time,
-@@ -1993,9 +2334,9 @@
+@@ -1993,9 +2372,9 @@
              modifiers,
              touches: vec![TouchPoint {
                  state,
@@ -462,7 +537,7 @@
                  rotation_angle: 0.0,
                  force: 1.0,
                  radius: dvec2(1.0, 1.0),
-@@ -2057,14 +2398,27 @@
+@@ -2057,14 +2436,27 @@
  
      pub fn set_ime_active(&mut self, active: bool) {
          if active {

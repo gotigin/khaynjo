@@ -431,11 +431,27 @@ menus. The app itself never needs right-click, hover or pinch (Floor zoom has
    10), else the keyboard's own window. A 100 ms timer turns the part that
    covers our window into `VirtualKeyboardEvent::DidShow / DidHide`, so
    `KeyboardView` lifts the field exactly as on Android.
-5. **Windows 10 shrinks windows above a docked keyboard** (maximized and
+5. **No hover from a parked cursor**: Windows leaves its hidden cursor where
+   the finger was and sends an untagged mouse move there whenever the window
+   changes under it (the keyboard resizing it), which lit the last tapped field
+   as hovered. A move exactly at the last touch point is dropped
+   (`cursor_parked_by_touch`).
+6. **File pickers are owned by the main window** (`file_dialog::OWNER_HWND`).
+   Shown without an owner, a picker opened while the keyboard closed went
+   behind the app, out of reach without a keyboard or mouse. A TabTip hide
+   toggle is also skipped when another window has the foreground.
+7. **Windows 10 shrinks windows above a docked keyboard** (maximized and
    floating). The keyboard then covers nothing, but the field just tapped can
    be below the new bottom. The app scrolls the focused field back into view
    whenever the window gets shorter while a field has focus
    (`reveal_focused_field`, `field_reveal_frame`).
+
+**Finger-sized targets** (2026-12-28): nothing tappable under 36 px. Step
+buttons (− / +) 40, floor tile icons 40, eye toggles 36, station order arrows
+36, the paper-place grid 40 × 32, chips and quiet buttons ~40 tall (padding
+11). The lock screen's Owner / Staff tabs set only left / right padding and
+were 22 px tall; an `Inset{left: … right: …}` sets top / bottom to 0, so give
+all four.
 
 **Every touch platform** (patch `text_input_touch_focus_handoff`): a touch
 focuses a field on its finger-up, the same touch end the previously focused
@@ -454,8 +470,18 @@ keyboard is. Start it once in watch mode (`touch-inject.exe --watch DIR`) and
 drop step files into `DIR\next.txt`: starting it per step needs key presses,
 which close the touch keyboard. Verified on win11-2 (Windows 10 19045,
 2026-12-28): PIN set and unlock, menu item added, counter order with − / +,
-cash payment with change, Sales bill, Floor fling, dropdown, Settings, backup —
-all by injected touch with the TabTip keyboard. Not verified on Windows 11
+cash payment with change, Sales bill, Floor fling, dropdown, Settings, backup;
+a table order from dishes to kitchen to paid bill, move to another table,
+kitchen Start / Ready / Done, area tabs dragged to a new order, Columns list,
+add a table, dish photo from the gallery and from a file, add staff and change
+a right, reports and hiding amounts, add a party, an expense with a picked
+file, printer setup — all by injected touch with the TabTip keyboard.
+
+**Known**: a swipe that *starts on a button* ends typing (the button takes key
+focus on press, as everywhere); tap the field again. When the closing keyboard
+or a closing suggestion list moves the page, the next tap can need repeating.
+The Menu form inserts a hint line after the name, moving the fields under the
+finger (mouse too). Not verified on Windows 11
 (no VM): there TryShow should show the keyboard itself and the window is not
 resized, so the `DidShow` lift path is the one in use. The "i" tips, the
 dropdowns and every row tap are plain taps already.

@@ -836,7 +836,7 @@ script_mod! {
     // Icon-only eye next to a money figure (or the screen-level header eye).
     // FA glyph (eye ↔ lock via set_text); ink_centered keeps it in the face.
     let EyeIconBtn = Button{
-        width: 28 height: 28
+        width: 36 height: 36
         margin: Inset{left: 0. right: 0. top: 0. bottom: 0.}
         padding: Inset{left: 0. right: 0. top: 0. bottom: 0.}
         align: Align{x: 0.5 y: 0.5}
@@ -957,7 +957,7 @@ script_mod! {
     let QuietFitBtn = Button{
         width: Fit height: Fit
         margin: Inset{left: 0. right: 0. top: 0. bottom: 0.}
-        padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
+        padding: Inset{left: 14. right: 14. top: 11. bottom: 11.}
         align: Center
         label_walk: Walk{
             width: Fit
@@ -1337,12 +1337,12 @@ script_mod! {
     // One square of the 3 × 3 "where on the paper" grid beside a preview
     // (owner, 2026-11-17): the chips' own look, idle and picked.
     let PlaceCell = SegBtn{
-        width: 34 height: 26
+        width: 40 height: 32
         padding: Inset{left: 0. right: 0. top: 0. bottom: 0.}
         text: ""
     }
     let PlaceCellOn = SegBtnOn{
-        width: 34 height: 26
+        width: 40 height: 32
         padding: Inset{left: 0. right: 0. top: 0. bottom: 0.}
         text: ""
     }
@@ -1427,7 +1427,7 @@ script_mod! {
     let ChipBtn = Button{
         width: Fit height: Fit
         margin: Inset{left: 0. right: 0. top: 0. bottom: 0.}
-        padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}
+        padding: Inset{left: 12. right: 12. top: 11. bottom: 11.}
         align: Align{x: 0.5 y: 0.5}
         flow: Right{wrap: true}
         label_walk: Walk{
@@ -1461,7 +1461,7 @@ script_mod! {
     let ChipBtnActive = Button{
         width: Fit height: Fit
         margin: Inset{left: 0. right: 0. top: 0. bottom: 0.}
-        padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}
+        padding: Inset{left: 12. right: 12. top: 11. bottom: 11.}
         align: Align{x: 0.5 y: 0.5}
         flow: Right{wrap: true}
         label_walk: Walk{
@@ -1683,7 +1683,7 @@ script_mod! {
     let RoleChip = Button{
         width: Fill height: Fit
         margin: Inset{left: 0. right: 0. top: 0. bottom: 0.}
-        padding: Inset{left: 10. right: 10. top: 8. bottom: 8.}
+        padding: Inset{left: 10. right: 10. top: 11. bottom: 11.}
         align: Align{x: 0.5 y: 0.5}
         flow: Right{wrap: true}
         label_walk: Walk{
@@ -1718,7 +1718,7 @@ script_mod! {
     let RoleChipActive = Button{
         width: Fill height: Fit
         margin: Inset{left: 0. right: 0. top: 0. bottom: 0.}
-        padding: Inset{left: 10. right: 10. top: 8. bottom: 8.}
+        padding: Inset{left: 10. right: 10. top: 11. bottom: 11.}
         align: Align{x: 0.5 y: 0.5}
         flow: Right{wrap: true}
         label_walk: Walk{
@@ -2300,7 +2300,7 @@ script_mod! {
     // − / + on dish cards. Drawn mark (`draw_bg.mark`: 3 = +, 4 = −) — glyphs
     // sit low in the circle even with ink_centered.
     let CardStepBtn = Button{
-        width: 34 height: 34
+        width: 40 height: 40
         padding: Inset{left: 0. right: 0. top: 0. bottom: 0.}
         align: Align{x: 0.5 y: 0.5}
         text: ""
@@ -2321,7 +2321,7 @@ script_mod! {
             border_color_hover: #xB43A12
             border_color_down: #x69090C
             border_color_focus: #x9A0E10
-            border_radius: 17.
+            border_radius: 20.
             border_size: 0.
             pixel: fn() {
                 let sdf = Sdf2d.viewport(self.pos * self.rect_size)
@@ -2421,12 +2421,12 @@ script_mod! {
                             flow: Right
                             align: Align{y: 0.5}
                             draw_bg.color: #x9A0E10
-                            draw_bg.border_radius: 19.
+                            draw_bg.border_radius: 22.
                             draw_bg.border_size: 1.5
                             draw_bg.border_color: #xF69D2C
                             minus := CardStepBtn{draw_bg.mark: 4.0}
                             View{
-                                width: Fit{min: FitBound.Abs(26.)} height: 34
+                                width: Fit{min: FitBound.Abs(26.)} height: 40
                                 align: Align{x: 0.5 y: 0.5}
                                 step_qty := Label{
                                     width: Fit height: Fit
@@ -2515,7 +2515,7 @@ script_mod! {
         // Floor tab: one card per dining table — colour = visit state.
     // Icon actions only (no "Seat guests" text). Focus = stronger border.
     let FloorTileIconBtn = Button{
-        width: 36 height: 32
+        width: 40 height: 40
         padding: Inset{left: 0. right: 0. top: 0. bottom: 0.}
         align: Align{x: 0.5 y: 0.5}
         grab_key_focus: false
@@ -3009,7 +3009,7 @@ script_mod! {
     // Square ± only — never put a word label in this face (it clips).
     // Drawn mark (`draw_bg.mark`: 3 = +, 4 = −).
     let TicketStepBtn = Button{
-        width: 34 height: 34
+        width: 40 height: 40
         padding: Inset{left: 0. right: 0. top: 0. bottom: 0.}
         align: Align{x: 0.5 y: 0.5}
         text: ""
@@ -3073,7 +3073,7 @@ script_mod! {
     let TicketHoldBtn = Button{
         width: Fit height: Fit
         margin: Inset{left: 0. right: 0. top: 0. bottom: 0.}
-        padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}
+        padding: Inset{left: 12. right: 12. top: 11. bottom: 11.}
         align: Align{x: 0.5 y: 0.5}
         flow: Right{wrap: true}
         label_walk: Walk{
@@ -3172,7 +3172,7 @@ script_mod! {
                     minus := TicketStepBtn{draw_bg.mark: 4.0}
                     // Centred in a fixed box so 1 and 12 sit in the same place.
                     View{
-                        width: 36 height: 34
+                        width: 36 height: 40
                         align: Align{x: 0.5 y: 0.5}
                         qty_label := Label{
                             width: Fit
@@ -4644,7 +4644,7 @@ script_mod! {
     // Kitchen station row: drawn box + ✓ (Noto has ✓; ☐ was missing → tofu).
     // ↑↓ swap print order.
     let StationPrioBtn = Button{
-        width: 28 height: 28
+        width: 36 height: 36
         padding: Inset{left: 0. right: 0. top: 0. bottom: 0.}
         align: Align{x: 0.5 y: 0.5}
         grab_key_focus: false
@@ -6742,24 +6742,24 @@ script_mod! {
                                                 View{width: Fit height: Fit flow: Overlay
                                                     role_owner := ChipBtn{
                                                         text: "Owner"
-                                                        padding: Inset{left: 18. right: 18.}
+                                                        padding: Inset{left: 18. right: 18. top: 11. bottom: 11.}
                                                     }
                                                     role_owner_on := ChipBtnActive{
                                                         text: "Owner"
                                                         visible: false
-                                                        padding: Inset{left: 18. right: 18.}
+                                                        padding: Inset{left: 18. right: 18. top: 11. bottom: 11.}
                                                     }
                                                 }
                                                 View{width: Fit height: Fit flow: Overlay
                                                     role_staff := ChipBtn{
                                                         text: "Staff"
                                                         visible: false
-                                                        padding: Inset{left: 18. right: 18.}
+                                                        padding: Inset{left: 18. right: 18. top: 11. bottom: 11.}
                                                     }
                                                     role_staff_on := ChipBtnActive{
                                                         text: "Staff"
                                                         visible: false
-                                                        padding: Inset{left: 18. right: 18.}
+                                                        padding: Inset{left: 18. right: 18. top: 11. bottom: 11.}
                                                     }
                                                 }
                                             }
