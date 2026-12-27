@@ -45,7 +45,7 @@ For Khaynjo, this section wins where they differ. Checked on
 | Decision 14 (relink a shop to another account) | Decided: one shop, one account; a second account never takes over a shop (PR 44) |
 | W4 two tags for one shop | The tag is gone from the header; the full shop id is in Settings → Khaynjo account (PR 46) |
 | A4 WACK on real Windows | Passed twice in the owner's Windows 10 VM on 1.0.11 (2026-12-23) |
-| A6 version | 1.0.11 / Play code 9 is set |
+| A6 version | 1.0.11 / Play code 10 is set (9 uploaded, never published) |
 | S1 grievance details | In the privacy page |
 | Social sign-in | Google, Microsoft and GitHub in the app (PRs 14-16, 30, 54) |
 

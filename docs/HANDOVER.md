@@ -9,7 +9,7 @@ Claude has taken over from Cursor; Cursor has stopped.
 
 ## Where things stand
 
-- Release 1.0.11 (Play `version_code` 9). Release-day order:
+- Release 1.0.11 (Play `version_code` 10; 9 was uploaded but not published). Release-day order:
   [`RELEASE_1_0_11.md`](RELEASE_1_0_11.md).
 - `pre-production` at 2a275d6 (PRs 94, 95, 96 merged 2026-12-26). PRs 73–77, 79,
   81–85, 87, 88 and 91–96 are in. PR 86 is closed. Agent mailbox is draft PR 78.

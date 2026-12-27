@@ -6,7 +6,7 @@ in the order things must happen, from "all agent work merged" to "published".
 **Agent** = Claude does it; anything on the owner's PC runs through Remote
 Control, which the owner approves.
 
-Version: Cargo `1.0.11`, Play `version_code` 9 (1.0.10 / 8 is live). Books
+Version: Cargo `1.0.11`, Play `version_code` 10 (9 was uploaded on 2026-12-27 but never published; rebuilt after the pre-release bug fixes. 1.0.10 / 8 is live). Books
 schema 2 (`migrate_1_to_2`, snapshot first). Branch rules:
 [`BRANCHES.md`](BRANCHES.md). Release texts:
 [`PLAY_STORE_LISTING.md`](../apps/khaynjo/docs/PLAY_STORE_LISTING.md),
