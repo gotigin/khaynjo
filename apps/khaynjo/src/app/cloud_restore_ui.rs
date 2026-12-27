@@ -510,12 +510,12 @@ impl App {
             }
             None => done,
         };
-        // Khaynjo Cloud keeps dish photos and shop pictures but not the files
-        // attached to sales, parties and expenses: say how many did not come
-        // back, so the owner does not find out only when opening one.
+        // Attached files the cloud never held do not come back: say how many,
+        // so the owner does not find out only when opening one. The rest
+        // come down with the photos over the next sync rounds.
         let missing = {
             let st = app_state().lock().unwrap();
-            let n = st.store.as_ref().and_then(|s| s.missing_attachment_count().ok()).unwrap_or(0);
+            let n = st.store.as_ref().and_then(|s| s.take_files_missing_after_cloud_restore().ok()).unwrap_or(0);
             (n > 0).then(|| st.t("cloud_restore_files_missing").replace("{n}", &n.to_string()))
         };
         match missing {

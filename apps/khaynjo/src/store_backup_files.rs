@@ -23,6 +23,7 @@ use std::path::{Component, Path, PathBuf};
 const TABLE: &str = "backup_files";
 /// Meta key: pictures the books point to that an old backup did not have.
 const META_MISSING: &str = "restore_pictures_missing";
+const META_FILES_MISSING: &str = "restore_files_missing_cloud";
 
 /// One kind of file a backup carries, and the folder it lives in beside the books.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -280,6 +281,12 @@ impl Store {
     /// Attached files (bill photos, PDFs, notes files) of sales, parties and
     /// expenses that are not here.
     pub fn missing_attachment_count(&self) -> Result<usize, String> {
+        Ok(self.missing_attachment_names()?.len())
+    }
+
+    /// The missing attached files, by the cloud's name for each
+    /// (`sale.<id>.<file>`); one the cloud cannot name is listed as its path.
+    pub fn missing_attachment_names(&self) -> Result<Vec<String>, String> {
         let shop = self.shop_dir();
         let exists = |kind: Kind, name: &str| safe_relative(name).is_some_and(|rel| kind.dir(&shop).join(rel).is_file());
         let files: Vec<(String, String, String)> = {
@@ -295,7 +302,11 @@ impl Store {
         Ok(files
             .iter()
             .filter(|(kind, id, name)| !exists(Kind::Attachment, &format!("{kind}/{}/{name}", id.trim())))
-            .count())
+            .map(|(kind, id, name)| {
+                super::photos::cloud_attachment_name(kind, id.trim(), name)
+                    .unwrap_or_else(|| format!("{kind}/{}/{name}", id.trim()))
+            })
+            .collect())
     }
 
     /// After restoring a backup made before backups carried the shop's
@@ -310,6 +321,33 @@ impl Store {
                 .map(|_| ())
                 .map_err(|e| e.to_string())
         }
+    }
+
+    /// After a restore from Khaynjo Cloud: how many attached files the cloud
+    /// does not hold either, for the restore to say once.
+    pub fn note_files_missing_after_cloud_restore(&self, n: usize) -> Result<(), String> {
+        if n > 0 {
+            self.meta_set(META_FILES_MISSING, &n.to_string())
+        } else {
+            self.conn
+                .execute("DELETE FROM meta WHERE key = ?1", params![META_FILES_MISSING])
+                .map(|_| ())
+                .map_err(|e| e.to_string())
+        }
+    }
+
+    /// [`Self::note_files_missing_after_cloud_restore`], read once.
+    pub fn take_files_missing_after_cloud_restore(&self) -> Result<usize, String> {
+        let n = self
+            .meta_get(META_FILES_MISSING)?
+            .and_then(|v| v.trim().parse::<usize>().ok())
+            .unwrap_or(0);
+        if n > 0 {
+            self.conn
+                .execute("DELETE FROM meta WHERE key = ?1", params![META_FILES_MISSING])
+                .map_err(|e| e.to_string())?;
+        }
+        Ok(n)
     }
 
     /// Pictures a just-restored old backup did not have, once: the restore's

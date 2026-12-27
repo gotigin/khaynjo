@@ -1689,8 +1689,8 @@ the books and drops the table (`store_backup_files.rs`). `printers.json` is only
 written when the till has no printers of its own. Books restored by an older
 build keep the table until this build opens them. A backup made before this has
 no table: the restore warns how many photos or attached files are missing
-(`restore_pictures_missing`) and points to a setup file or Khaynjo Cloud, which
-both carry dish photos and shop pictures (not attachments).
+(`restore_pictures_missing`): Khaynjo Cloud brings back what it holds (photos,
+shop pictures and, since 2026-12-27, attached files); a setup file only photos.
 
 That means:
 

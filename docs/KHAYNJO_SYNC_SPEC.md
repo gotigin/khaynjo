@@ -257,8 +257,9 @@ diary. Code: `apps/khaynjo/src/cloud_photos.rs`, `store_photos.rs`; cloud
 |------|-----------|-------------------|
 | Dish and category photos | `item_images/` (top level) | `item` |
 | Logo, bill logo, stamp, payment QR | `brand_images/` | `brand` |
+| Bill photos, PDFs and text files attached to sales, parties, expenses, purchases (2026-12-27) | `attachments/<entity>/<id>/<file>` | `attachment`, named `<entity>.<id>.<file>` |
 
-- **Only WebP and AVIF, at most 500 KB.** The app stores photos as WebP
+- **Photos: only WebP and AVIF, at most 500 KB.** The app stores photos as WebP
   sized to fit, so this is every photo it makes. Any other file stays on
   the device and is counted as skipped.
 - **Sent once, again when changed.** `cloud_photo_state` keeps, per shop id,
@@ -279,6 +280,17 @@ diary. Code: `apps/khaynjo/src/cloud_photos.rs`, `store_photos.rs`; cloud
   back within 30 days of its change is normal sync, older is a copy.
 - **Deleting the cloud copy deletes its photos**, and the till sends them all
   again when sync starts again.
+- **Attached files (2026-12-27)** go after the photos, at most 5 MB each,
+  WebP, PDF or UTF-8 text (`MAX_ATTACHMENT_BYTES` in the cloud,
+  `MAX_CLOUD_ATTACHMENT_BYTES` in the app). Their records and the notes
+  travel as `row.put` / `row.del` of `entry_attachments` (queued once for
+  older shops, `cloud_rows_added_v3`). "Delete photos" leaves them; deleting
+  the cloud copy or the account takes them. A cloud from before them answers
+  `photo_invalid`: the app leaves attached files for a day
+  (`cloud_attachments_refused_at`) and tries again, and the rest syncs as
+  before. An app from before them skips the kind when it lists and ignores
+  the rows. After a restore the owner is told how many attached files are
+  neither on the device nor in the cloud (`cloud_restore_files_missing`).
 
 ## Clearing cloud history (built 2026-12-21)
 

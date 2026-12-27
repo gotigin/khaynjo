@@ -174,7 +174,10 @@ pub use backup_files::backup_has_files;
 #[path = "store_cloud_clear.rs"]
 mod cloud_clear;
 pub use cloud_clear::{CloudClearPlan, CLOUD_OPENING};
-pub use photos::{cloud_photo_name as cloud_photo_name_ok, is_webp_or_avif, LocalPhoto, SentPhotos, MAX_CLOUD_PHOTO_BYTES};
+pub use photos::{
+    cloud_file_ok, cloud_photo_name as cloud_photo_name_ok, is_webp_or_avif, max_cloud_bytes, LocalPhoto, SentPhotos,
+    MAX_CLOUD_PHOTO_BYTES,
+};
 #[path = "store_ops.rs"]
 mod ops;
 #[path = "store_whatsapp.rs"]

@@ -44,10 +44,12 @@ const META_ROWS_QUEUED: &str = "cloud_rows_queued_v1";
 const META_RESTORE_SEED: &str = "cloud_restore_seed_v1";
 /// Meta flag: tables added to the rows after a shop's first upload have
 /// gone up once too (`stock_levels`, 2026-12-24).
-const META_ROWS_ADDED_QUEUED: &str = "cloud_rows_added_v2";
+const META_ROWS_ADDED_QUEUED: &str = "cloud_rows_added_v3";
 /// Tables synced as rows since after `cloud_rows_queued_v1`.
 /// `staff` again: since 2026-12-24 its rows carry the PIN's hash.
-const ADDED_LATER: &[&str] = &["stock_levels", "staff"];
+/// `entry_attachments` since 2026-12-27 (v3): notes and the records of
+/// attached files, so a restore brings them back with their files.
+const ADDED_LATER: &[&str] = &["stock_levels", "staff", "entry_attachments"];
 const PIN_FIELD: &str = "pin_hash";
 /// Meta flag: a restore brought the Owner's PIN back; until the Owner opens
 /// the shop, either that PIN or a new one is taken.
@@ -102,6 +104,10 @@ const SPECS: &[Spec] = &[
         only: "",
     },
     Spec { table: "customers", deletes: true, local: NONE, only: "" },
+    // Notes and attached files on sales, parties, expenses and purchases
+    // (2026-12-27). Removing one is the owner's choice and travels; the
+    // file itself goes to the cloud with the photos (`cloud_photos`).
+    Spec { table: "entry_attachments", deletes: true, local: NONE, only: "" },
     Spec { table: "gift_vouchers", deletes: false, local: NONE, only: "" },
     // Ledgers and history: added to, never deleted through sync.
     // A void's credit reversal travels with its `sale.void`.
@@ -875,6 +881,33 @@ mod tests {
             b.store.delete_table(&t.id).unwrap()
         });
         assert!(waiting(&b.store).iter().any(|(ty, tb, _)| ty == ROW_DEL && tb == "tables_dining"));
+    }
+
+    #[test]
+    fn notes_and_attached_files_travel_and_a_removed_one_goes() {
+        use crate::domain::AttachmentEntity;
+        let a = books();
+        let here = books();
+        here.store.adopt_cloud_branch_id(&a.store.active_branch_id().unwrap()).unwrap();
+        sent_all(&here.store);
+        let mut seq = 0;
+        let actor = owner(&a.store);
+        let note = a.store.add_attachment_note(AttachmentEntity::Sale, "s-1", "Note", "paid by UPI", &actor).unwrap();
+        let pdf = crate::test_dirs::run_root().join(format!("bill-{}.pdf", crate::domain::new_id()));
+        std::fs::write(&pdf, b"%PDF-1.7 bill").unwrap();
+        let file = a.store.add_attachment_file(AttachmentEntity::Expense, "e-1", &pdf, "Bill", &actor).unwrap();
+        assert!(waiting(&a.store).iter().any(|(ty, tb, v)| ty == ROW_PUT && tb == "entry_attachments" && v["row"]["id"] == file.id.as_str()));
+        carry(&a.store, &here.store, "device-a", &mut seq);
+        let notes = here.store.list_attachments(AttachmentEntity::Sale, "s-1").unwrap();
+        assert_eq!(notes.iter().map(|n| n.body.as_str()).collect::<Vec<_>>(), ["paid by UPI"]);
+        let files = here.store.list_attachments(AttachmentEntity::Expense, "e-1").unwrap();
+        assert_eq!(files.len(), 1);
+        assert_eq!(files[0].stored_name, file.stored_name);
+        // The record came; its file comes with the photos (`cloud_photos`).
+        // Removed there: removed here.
+        a.store.delete_attachment(&note.id).unwrap();
+        carry(&a.store, &here.store, "device-a", &mut seq);
+        assert!(here.store.list_attachments(AttachmentEntity::Sale, "s-1").unwrap().is_empty());
     }
 
     #[test]

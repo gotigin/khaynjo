@@ -4475,8 +4475,11 @@ impl App {
                     "Restored from cloud: received {} · applied {}",
                     report.pulled, report.applied
                 );
-                // The cloud keeps no attached files: say how many are not here.
-                let missing = store.missing_attachment_count().unwrap_or(0);
+                // Attached files neither here nor in the cloud: say how many.
+                let missing = store
+                    .books_id()
+                    .map(|b| cloud_photos::attachments_not_in_cloud(&store, &session.id_token, &b))
+                    .unwrap_or(0);
                 if missing > 0 {
                     done = format!(
                         "{done}. {}",
