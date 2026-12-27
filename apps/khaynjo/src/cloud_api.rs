@@ -165,13 +165,49 @@ fn agent() -> &'static ureq::Agent {
     AGENT.get_or_init(|| ureq::AgentBuilder::new().build())
 }
 
+/// Send a request, and once more if the connection broke under it. A kept
+/// connection can be dead when it is picked up again: the phone was in the
+/// background (Android cuts a backgrounded app's sockets), or the cloud's
+/// load balancer closed it while idle. `ureq` sends such a request again by
+/// itself only for a GET with no body, so a sync push or a sign-in step
+/// right after coming back failed as "Can't reach Khaynjo Cloud" while the
+/// internet was fine (vivo, 2026-12-27). The second try opens a fresh
+/// connection. Safe to repeat: the cloud keeps each pushed event once
+/// (`ON CONFLICT (books_id, event_id) DO NOTHING`), and the other calls
+/// read, put or delete the same thing again.
+fn send_twice_on_broken_connection(
+    send: impl Fn() -> Result<ureq::Response, ureq::Error>,
+) -> Result<ureq::Response, ureq::Error> {
+    match send() {
+        Err(ureq::Error::Transport(t)) if broken_connection(&t) => {
+            crate::diag::info(
+                crate::diag::Cat::Sync,
+                "cloud_retry",
+                format!("{} — sending again on a fresh connection", t.kind()),
+            );
+            send()
+        }
+        other => other,
+    }
+}
+
+/// The connection broke while the request was on it (reset, closed, broken
+/// pipe): not a sign that the internet is down. No answer at all (no
+/// network, a name that does not resolve, a refused connection) is not
+/// tried again here.
+fn broken_connection(t: &ureq::Transport) -> bool {
+    matches!(t.kind(), ureq::ErrorKind::Io)
+}
+
 fn bearer_get<T: for<'de> Deserialize<'de>>(path: &str, id_token: &str) -> Result<T, CloudError> {
     let url = format!("{}{path}", api_base());
-    let resp = agent()
-        .get(&url)
-        .set("Authorization", &format!("Bearer {id_token}"))
-        .set("Accept", "application/json")
-        .call()
+    let resp = send_twice_on_broken_connection(|| {
+        agent()
+            .get(&url)
+            .set("Authorization", &format!("Bearer {id_token}"))
+            .set("Accept", "application/json")
+            .call()
+    })
         .map_err(|e| map_ureq_err(e, crate::endpoints::CLOUD_API_BASE_ENV))?;
     resp.into_json::<T>()
         .map_err(bad_response)
@@ -183,12 +219,14 @@ fn bearer_post_json<T: for<'de> Deserialize<'de>, B: Serialize>(
     body: &B,
 ) -> Result<T, CloudError> {
     let url = format!("{}{path}", api_base());
-    let resp = agent()
-        .post(&url)
-        .set("Authorization", &format!("Bearer {id_token}"))
-        .set("Accept", "application/json")
-        .set("Content-Type", "application/json")
-        .send_json(body)
+    let resp = send_twice_on_broken_connection(|| {
+        agent()
+            .post(&url)
+            .set("Authorization", &format!("Bearer {id_token}"))
+            .set("Accept", "application/json")
+            .set("Content-Type", "application/json")
+            .send_json(body)
+    })
         .map_err(|e| map_ureq_err(e, crate::endpoints::CLOUD_API_BASE_ENV))?;
     resp.into_json::<T>()
         .map_err(bad_response)
@@ -196,11 +234,13 @@ fn bearer_post_json<T: for<'de> Deserialize<'de>, B: Serialize>(
 
 fn bearer_delete_json<T: for<'de> Deserialize<'de>>(path: &str, id_token: &str) -> Result<T, CloudError> {
     let url = format!("{}{path}", api_base());
-    let resp = agent()
-        .delete(&url)
-        .set("Authorization", &format!("Bearer {id_token}"))
-        .set("Accept", "application/json")
-        .call()
+    let resp = send_twice_on_broken_connection(|| {
+        agent()
+            .delete(&url)
+            .set("Authorization", &format!("Bearer {id_token}"))
+            .set("Accept", "application/json")
+            .call()
+    })
         .map_err(|e| map_ureq_err(e, crate::endpoints::CLOUD_API_BASE_ENV))?;
     resp.into_json::<T>()
         .map_err(bad_response)
@@ -211,6 +251,11 @@ fn bearer_delete_json<T: for<'de> Deserialize<'de>>(path: &str, id_token: &str) 
 /// the token refresh and the sync line all say it (`msg_cloud_unreachable`
 /// translates it).
 pub const CLOUD_UNREACHABLE: &str = "Can't reach Khaynjo Cloud — check the internet connection";
+
+/// The cloud gave no answer at all (an error that is, or ends with, [`CLOUD_UNREACHABLE`]).
+pub fn is_unreachable(err: &str) -> bool {
+    err.contains(CLOUD_UNREACHABLE)
+}
 
 /// [`CLOUD_UNREACHABLE`] for a request that got no answer. What went wrong
 /// goes to the device log for support, never to the screen: the raw error
@@ -653,12 +698,14 @@ pub fn sync_put_photo(
         api_base()
     );
     let content_type = if name.ends_with(".avif") { "image/avif" } else { "image/webp" };
-    agent()
-        .put(&url)
-        .set("Authorization", &format!("Bearer {id_token}"))
-        .set("Accept", "application/json")
-        .set("Content-Type", content_type)
-        .send_bytes(bytes)
+    send_twice_on_broken_connection(|| {
+        agent()
+            .put(&url)
+            .set("Authorization", &format!("Bearer {id_token}"))
+            .set("Accept", "application/json")
+            .set("Content-Type", content_type)
+            .send_bytes(bytes)
+    })
         .map_err(|e| map_ureq_err(e, crate::endpoints::CLOUD_API_BASE_ENV))?
         .into_json()
         .map_err(bad_response)
@@ -668,10 +715,12 @@ pub fn sync_put_photo(
 pub fn sync_get_photo(id_token: &str, books_id: &str, kind: &str, name: &str) -> Result<Vec<u8>, CloudError> {
     use std::io::Read;
     let url = format!("{}/v1/sync/books/{books_id}/photos/{kind}/{name}", api_base());
-    let resp = agent()
-        .get(&url)
-        .set("Authorization", &format!("Bearer {id_token}"))
-        .call()
+    let resp = send_twice_on_broken_connection(|| {
+        agent()
+            .get(&url)
+            .set("Authorization", &format!("Bearer {id_token}"))
+            .call()
+    })
         .map_err(|e| map_ureq_err(e, crate::endpoints::CLOUD_API_BASE_ENV))?;
     let mut bytes = Vec::new();
     resp.into_reader()
@@ -786,6 +835,64 @@ pub fn whatsapp_send_bill(
 
 #[cfg(test)]
 mod tests {
+
+    /// A kept connection that died while the app was away: the first send
+    /// of a push breaks on it and the push goes again on a fresh one, so the
+    /// owner never reads "Can't reach Khaynjo Cloud" for it. No answer at
+    /// all is not tried again.
+    #[test]
+    fn a_broken_connection_is_tried_once_more() {
+        use std::io::{BufRead, BufReader, Read, Write};
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let accepted = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+        let seen = accepted.clone();
+        std::thread::spawn(move || {
+            for stream in listener.incoming() {
+                let Ok(stream) = stream else { break };
+                let n = seen.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+                let mut reader = BufReader::new(stream.try_clone().unwrap());
+                let mut out = stream;
+                let mut len = 0usize;
+                loop {
+                    let mut line = String::new();
+                    if reader.read_line(&mut line).unwrap_or(0) == 0 || line == "\r\n" {
+                        break;
+                    }
+                    if let Some(v) = line.to_ascii_lowercase().strip_prefix("content-length:") {
+                        len = v.trim().parse().unwrap_or(0);
+                    }
+                }
+                let mut body = vec![0u8; len];
+                let _ = reader.read_exact(&mut body);
+                if n == 0 {
+                    // The first connection dies with the request on it.
+                    drop(out);
+                    continue;
+                }
+                let _ = out.write_all(b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: 2\r\n\r\n{}");
+            }
+        });
+        let url = format!("http://127.0.0.1:{port}/v1/sync/books/x/push");
+        let resp = send_twice_on_broken_connection(|| {
+            agent().post(&url).send_json(serde_json::json!({ "events": [] }))
+        })
+        .expect("sent again on a fresh connection");
+        assert_eq!(resp.status(), 200);
+        assert_eq!(accepted.load(std::sync::atomic::Ordering::SeqCst), 2);
+
+        // Nothing listens: no answer at all, one try only.
+        let closed = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let dead = closed.local_addr().unwrap().port();
+        drop(closed);
+        let tries = std::cell::Cell::new(0);
+        let err = send_twice_on_broken_connection(|| {
+            tries.set(tries.get() + 1);
+            agent().get(&format!("http://127.0.0.1:{dead}/v1/me")).call()
+        });
+        assert!(err.is_err());
+        assert_eq!(tries.get(), 1, "a refused connection is not a broken one");
+    }
     use super::*;
 
     #[test]

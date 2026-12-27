@@ -90,10 +90,23 @@ mod cloud_client_tests {
     fn coming_back_to_the_window_asks_a_waiting_shop_again() {
         let t0 = std::time::Instant::now();
         let later = |s| t0 + Duration::from_secs(s);
-        assert!(should_wake_on_return(true, None, t0), "first return after a refusal");
-        assert!(!should_wake_on_return(true, Some(t0), later(30)), "twice in a minute");
-        assert!(should_wake_on_return(true, Some(t0), later(60)));
-        assert!(!should_wake_on_return(false, None, t0), "a syncing shop needs no wake");
+        assert!(should_wake_on_return(true, false, None, t0), "first return after a refusal");
+        assert!(!should_wake_on_return(true, false, Some(t0), later(30)), "twice in a minute");
+        assert!(should_wake_on_return(true, false, Some(t0), later(60)));
+        assert!(!should_wake_on_return(false, false, None, t0), "a syncing shop needs no wake");
+    }
+
+    /// Back from a Google sign-in in the browser, the last round had no
+    /// answer (the phone's network was not up for the app while it was in
+    /// the background): coming back asks again at once, so the account line
+    /// does not say "Can't reach Khaynjo Cloud" for a whole wait.
+    #[test]
+    fn coming_back_after_no_answer_asks_again_at_once() {
+        let t0 = std::time::Instant::now();
+        let later = |s| t0 + Duration::from_secs(s);
+        assert!(should_wake_on_return(false, true, None, t0));
+        assert!(!should_wake_on_return(false, true, Some(t0), later(2)), "not on every focus flicker");
+        assert!(should_wake_on_return(false, true, Some(t0), later(5)));
     }
 
     /// Settings → Khaynjo account → Sign out (privacy policy: "Sign out and

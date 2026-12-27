@@ -461,9 +461,78 @@ fn read_redirect_any(listeners: &[TcpListener], cancel: &AtomicBool, deadline: I
     }
 }
 
-const DONE_PAGE: &str = "<!doctype html><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Khaynjo</title>\
-<body style=\"font-family:system-ui,sans-serif;padding:3rem;text-align:center;color:#260B08\">\
-<h1>Khaynjo</h1><p>Signed in. You can close this tab and go back to Khaynjo.</p>";
+/// The words of the page the browser shows once the provider has answered,
+/// in the person's language (`set_done_words`, from the app before it opens
+/// the browser). English until then.
+#[derive(Clone)]
+pub struct DoneWords {
+    /// "Signed in"
+    pub signed_in: String,
+    /// "You can close this tab and go back to Khaynjo." (computers)
+    pub close_tab: String,
+    /// "Open Khaynjo" (Android: the way back from the browser)
+    pub open_app: String,
+}
+
+fn done_words() -> &'static std::sync::Mutex<DoneWords> {
+    static WORDS: std::sync::OnceLock<std::sync::Mutex<DoneWords>> = std::sync::OnceLock::new();
+    WORDS.get_or_init(|| {
+        std::sync::Mutex::new(DoneWords {
+            signed_in: "Signed in".into(),
+            close_tab: "You can close this tab and go back to Khaynjo.".into(),
+            open_app: "Open Khaynjo".into(),
+        })
+    })
+}
+
+pub fn set_done_words(words: DoneWords) {
+    *done_words().lock().unwrap() = words;
+}
+
+fn html_text(s: &str) -> String {
+    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
+}
+
+/// The link that brings this app back to the front on Android: its own
+/// `<package>://signed-in` (AndroidManifest.xml.template), as an `intent:`
+/// link by package so the browser hands it to no other app. Android lets an app in the background come to the front only from
+/// something the person does, so the app cannot pull itself back once the
+/// provider answers: the page tries this link at once (browsers that allow
+/// it switch straight back) and shows it as a large button for the others.
+fn android_back_link(package: &str) -> String {
+    format!(
+        "intent://signed-in#Intent;scheme={package};package={package};end"
+    )
+}
+
+/// The page the browser shows once the provider has answered.
+fn done_page(words: &DoneWords, android_package: Option<&str>) -> String {
+    let head = "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Khaynjo</title></head>\
+<body style=\"font-family:system-ui,sans-serif;padding:3rem 1.5rem;text-align:center;color:#260B08;background:#FBF7F3\">\
+<h1>Khaynjo</h1>";
+    let signed_in = html_text(&words.signed_in);
+    match android_package {
+        Some(package) => {
+            let link = html_text(&android_back_link(package));
+            format!(
+                "{head}<p style=\"font-size:1.2rem\">{signed_in} ✓</p>\
+<p><a id=back href=\"{link}\" style=\"display:inline-block;margin-top:1rem;padding:1rem 2.5rem;border-radius:2rem;background:#9A0E10;color:#fff;font-size:1.25rem;text-decoration:none\">{open}</a></p>\
+<script>location.replace(document.getElementById('back').href)</script></body></html>",
+                open = html_text(&words.open_app),
+            )
+        }
+        None => format!("{head}<p>{signed_in}. {}</p></body></html>", html_text(&words.close_tab)),
+    }
+}
+
+/// The Android package to bring back, on Android only.
+fn this_android_package() -> Option<&'static str> {
+    if cfg!(target_os = "android") {
+        Some(crate::store::APP_ID)
+    } else {
+        None
+    }
+}
 
 fn answer_browser(mut stream: TcpStream) -> Result<Option<String>, String> {
     let _ = stream.set_nonblocking(false);
@@ -489,10 +558,12 @@ fn answer_browser(mut stream: TcpStream) -> Result<Option<String>, String> {
         let _ = stream.write_all(b"HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
         return Ok(None);
     }
+    let words = done_words().lock().unwrap().clone();
+    let page = done_page(&words, this_android_package());
     let _ = stream.write_all(
         format!(
-            "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{DONE_PAGE}",
-            DONE_PAGE.len()
+            "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{page}",
+            page.len()
         )
         .as_bytes(),
     );
@@ -715,6 +786,29 @@ fn sign_in_via_firebase(
 
 #[cfg(test)]
 mod tests {
+
+    /// The page at the end of a browser sign-in. On Android it is the way
+    /// back to this app (a phone keeps the browser in front: the app may not
+    /// pull itself back), by its own package, in the person's language. On a
+    /// computer it says the tab can be closed.
+    #[test]
+    fn the_page_after_sign_in_leads_back_to_the_app() {
+        let words = DoneWords {
+            signed_in: "Angemeldet".into(),
+            close_tab: "Tab <schließen>".into(),
+            open_app: "Khaynjo öffnen".into(),
+        };
+        let phone = done_page(&words, Some("com.khaynjo"));
+        assert!(phone.contains("Angemeldet") && phone.contains("Khaynjo öffnen"));
+        assert!(phone.contains(
+            "intent://signed-in#Intent;scheme=com.khaynjo;package=com.khaynjo;end"
+        ));
+        assert!(phone.contains("location.replace"), "tries the way back at once");
+        assert!(!phone.contains("schließen"), "no \"close the tab\" on a phone");
+        let computer = done_page(&words, None);
+        assert!(computer.contains("Tab &lt;schließen&gt;"), "words are escaped");
+        assert!(!computer.contains("intent:"));
+    }
     use super::*;
 
     #[test]

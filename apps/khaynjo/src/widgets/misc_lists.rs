@@ -114,6 +114,15 @@ impl Widget for CurrencyList {
 /// Selectable display text (Markdown) with Label-like `visible` support.
 /// Stock Markdown/TextFlow ignore `set_visible`, which left empty-state copy
 /// on screen after products/cart lines appeared.
+///
+/// A `width: Fit` label (a heading beside its ℹ) cannot wrap: a long one —
+/// "Restore a shop from Khaynjo Cloud" on a phone, or any longer
+/// translation — ran off the row and was cut (2026-12-27). So a Fit label
+/// that is drawn wider than its row (keeping `beside` for what follows it,
+/// such as the ℹ) is drawn as wide as the row allows when `wrap_long` is set,
+/// from the next frame on, and wraps; it goes back to Fit once the row is
+/// wide enough again. The same rule as `InfoHelp`'s own title
+/// (`title_wraps`).
 #[derive(Script, ScriptHook, Widget)]
 struct WrapLabel {
     #[source]
@@ -123,6 +132,22 @@ struct WrapLabel {
     #[live(true)]
     #[visible]
     visible: bool,
+    /// Turns the rule above on (headings set it; `InfoHelp`'s own title
+    /// keeps its own rule).
+    #[live(false)]
+    wrap_long: bool,
+    /// Width the row keeps after a Fit label for what follows it (the ℹ).
+    #[live(0.0)]
+    beside: f64,
+    /// The Fit label is drawn to the row's width (wraps): it was wider
+    /// than its row.
+    #[rust]
+    fit_wraps: bool,
+    /// The label's width as last drawn as Fit (0 = not drawn yet).
+    #[rust]
+    fit_w: f64,
+    #[rust]
+    fit_settle: NextFrame,
 }
 
 impl Widget for WrapLabel {
@@ -131,6 +156,9 @@ impl Widget for WrapLabel {
     }
 
     fn handle_event(&mut self, cx: &mut Cx, event: &Event, scope: &mut Scope) {
+        if self.fit_settle.is_event(event).is_some() {
+            self.markdown.redraw(cx);
+        }
         if !self.visible && event.requires_visibility() {
             return;
         }
@@ -145,7 +173,41 @@ impl Widget for WrapLabel {
         if self.markdown.text_flow.is_drag_selecting() {
             cx.block_scrolling_except_within(Area::Empty);
         }
-        self.markdown.draw_walk(cx, scope, walk)
+        if !self.wrap_long || !walk.width.is_fit() {
+            return self.markdown.draw_walk(cx, scope, walk);
+        }
+        let row = cx.turtle().inner_rect();
+        let start_x = cx.turtle().pos().x;
+        // The width left on the row after `beside` (Fill would take the ℹ's
+        // room too and push it off the row).
+        let room = row.pos.x + row.size.x - start_x - walk.margin.width() - self.beside;
+        let drawn = if self.fit_wraps && room.is_finite() && room > 1.0 {
+            Walk {
+                width: Size::Fixed(room),
+                ..walk
+            }
+        } else {
+            walk
+        };
+        let step = self.markdown.draw_walk(cx, scope, drawn);
+        if row.size.x.is_nan() || row.size.x <= 1.0 {
+            return step;
+        }
+        let row_right = row.pos.x + row.size.x;
+        let me = self.markdown.area().rect(cx);
+        if !self.fit_wraps {
+            if me.size.x > 1.0 {
+                self.fit_w = me.size.x;
+                if me.pos.x + me.size.x + self.beside > row_right + 0.5 {
+                    self.fit_wraps = true;
+                    self.fit_settle = cx.new_next_frame();
+                }
+            }
+        } else if self.fit_w > 1.0 && start_x + self.fit_w + self.beside <= row_right - 0.5 {
+            self.fit_wraps = false;
+            self.fit_settle = cx.new_next_frame();
+        }
+        step
     }
 
     fn text(&self) -> String {
@@ -153,6 +215,11 @@ impl Widget for WrapLabel {
     }
 
     fn set_text(&mut self, cx: &mut Cx, v: &str) {
+        if self.markdown.text() != v {
+            // New words are measured afresh, as Fit first.
+            self.fit_wraps = false;
+            self.fit_w = 0.0;
+        }
         self.markdown.set_text(cx, v);
     }
 }

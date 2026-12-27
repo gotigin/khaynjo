@@ -1,7 +1,7 @@
 --- a/tools/cargo_makepad/src/android/compile.rs
 +++ b/tools/cargo_makepad/src/android/compile.rs
-@@ -1118,6 +1118,10 @@
-         makepad_java_classes_dir.join("MakepadShaderCompileScreen.java"),
+@@ -1120,6 +1120,10 @@
+         makepad_java_classes_dir.join("KumkajBrowserHoldJob.java"),
          // OS-document page layout for the print dialog (plain arithmetic).
          makepad_java_classes_dir.join("KumkajSlipLayout.java"),
 +        // API 26–29 soft-keyboard height probe (adjustNothing hides the IME).
@@ -11,7 +11,7 @@
          makepad_java_classes_dir.join("MakepadInputConnection.java"),
          makepad_java_classes_dir.join("MakepadNetwork.java"),
          makepad_java_classes_dir.join("MakepadSocketStream.java"),
-@@ -1728,6 +1732,27 @@
+@@ -1730,6 +1734,27 @@
          config,
      )?;
  
@@ -39,7 +39,7 @@
      let deps = get_crate_dep_dirs(build_crate, &build_dir, &android_targets[0].toolchain());
      for (name, dep_dir) in deps.iter() {
          add_assets_dir_to_apk(
-@@ -1783,6 +1808,79 @@
+@@ -1785,6 +1810,79 @@
      Ok(())
  }
  
@@ -119,7 +119,7 @@
  // resources/ios is iOS-only; resources/android ships as runtime assets minus
  // the packaging inputs (manifest template, res/) already compiled into the package
  fn cp_android_runtime_assets(source_dir: &Path, dst_dir: &Path) -> Result<(), String> {
-@@ -1815,6 +1913,7 @@
+@@ -1817,6 +1915,7 @@
      let dst_dir = out_dir.join(format!("assets/makepad/{crate_name}/{asset_subdir}"));
      mkdir(&dst_dir)?;
      cp_android_runtime_assets(source_dir, &dst_dir)?;
@@ -127,7 +127,7 @@
      if config.small_fonts && asset_subdir == "resources" {
          for (target_name, replacement_name) in SMALL_FONT_REPLACEMENTS {
              let replacement = source_dir.join(replacement_name);
-@@ -1846,6 +1945,11 @@
+@@ -1848,6 +1947,11 @@
      }
  
      let crate_name = crate_name.replace('-', "_");
@@ -139,7 +139,7 @@
      let dst_dir = out_dir.join(format!("assets/makepad/{crate_name}/fonts"));
      let assets = ls(source_dir)?;
      for path in &assets {
-@@ -2012,6 +2116,7 @@
+@@ -2014,6 +2118,7 @@
      let dst_dir = assets_root.join(format!("makepad/{crate_name}/{asset_subdir}"));
      mkdir(&dst_dir)?;
      cp_android_runtime_assets(source_dir, &dst_dir)?;
@@ -147,7 +147,7 @@
      if config.small_fonts && asset_subdir == "resources" {
          for (target_name, replacement_name) in SMALL_FONT_REPLACEMENTS {
              let replacement = source_dir.join(replacement_name);
-@@ -2036,6 +2141,9 @@
+@@ -2038,6 +2143,9 @@
          return Ok(());
      }
      let crate_name = crate_name.replace('-', "_");
@@ -157,7 +157,7 @@
      let dst_dir = assets_root.join(format!("makepad/{crate_name}/fonts"));
      let assets = ls(source_dir)?;
      for path in &assets {
-@@ -2045,8 +2153,7 @@
+@@ -2047,8 +2155,7 @@
              .map(|ext| ext.to_ascii_lowercase());
          if !matches!(
              ext.as_deref(),
@@ -167,7 +167,7 @@
              continue;
          }
          if resource_dir.join(path).is_file() {
-@@ -2101,6 +2208,25 @@
+@@ -2103,6 +2210,25 @@
          config,
      )?;
  
@@ -262,7 +262,35 @@
          if (event.getAction() == KeyEvent.ACTION_DOWN && keyCode != 0) {
              int metaState = event.getMetaState();
              boolean isRepeat = event.getRepeatCount() > 0;
-@@ -927,6 +957,42 @@
+@@ -583,7 +613,17 @@
+             MakepadNative.surfaceOnKeyUp(keyCode, metaState);
+         }
+ 
+-        if (event.getAction() == KeyEvent.ACTION_UP || event.getAction() == KeyEvent.ACTION_MULTIPLE) {
++        // The letter goes in on the key's press, as in any Android text box,
++        // never on its release. With a hardware keyboard Gboard takes the
++        // press itself (it types the letter into the box through the input
++        // connection) and lets only the release reach this view: typing on
++        // the release then put every letter in twice, and the last one stayed
++        // doubled ("gmail.com" became "gmail.comm"; Gboard, hardware keyboard,
++        // 2026-12-27). A press that reaches this view is one no keyboard app
++        // has typed, so it is the only one to type here. Holding a key types
++        // it again on each repeat. Ctrl or Meta with a letter is a shortcut
++        // (Ctrl+C, Ctrl+V, Ctrl+A …), never a letter in the box.
++        if (event.getAction() == KeyEvent.ACTION_DOWN || event.getAction() == KeyEvent.ACTION_MULTIPLE) {
+             int character = event.getUnicodeChar();
+             if (character == 0) {
+                 String characters = event.getCharacters();
+@@ -592,7 +632,7 @@
+                 }
+             }
+ 
+-            if (character != 0) {
++            if (character != 0 && !event.isCtrlPressed() && !event.isMetaPressed()) {
+                 MakepadNative.surfaceOnCharacter(character);
+             }
+         }
+@@ -927,6 +967,42 @@
      }
  }
  
@@ -305,7 +333,7 @@
  class ResizingLayout
      extends
          LinearLayout
-@@ -937,54 +1003,19 @@
+@@ -937,54 +1013,19 @@
          super(context);
          // Keep a stable non-black fallback behind the SurfaceView for task snapshots
          // and system transition frames that cannot capture the separate surface layer.
@@ -370,7 +398,7 @@
          }
      }
  
-@@ -1022,6 +1053,8 @@
+@@ -1022,6 +1063,8 @@
      //% MAIN_ACTIVITY_BODY
  
      private MakepadSurface view;
@@ -379,7 +407,7 @@
      private final Handler mHandler = new Handler(Looper.getMainLooper());
      private InputManager mInputManager;
      private InputManager.InputDeviceListener mInputDeviceListener;
-@@ -1042,7 +1075,9 @@
+@@ -1042,7 +1085,9 @@
  
      // Desired system-bar (status/navigation bar) icon tint, set from Rust via
      // setSystemBarAppearance(). true = dark icons (for light app backgrounds).
@@ -390,7 +418,7 @@
  
      // File/folder dialogs (Storage Access Framework). Request codes we handed
      // out and are still waiting on; anything else arriving in onActivityResult
-@@ -1052,6 +1087,8 @@
+@@ -1052,6 +1097,8 @@
      // clipboard actions (ActionMode for copy/paste/cut)
      private ActionMode mActionMode;
      private boolean mHasSelection = false;
@@ -399,7 +427,7 @@
      private int[] mSelectionBounds = new int[4]; // left, top, right, bottom
      private int mKeyboardShift = 0; // keyboard shift amount from Rust
  
-@@ -1066,6 +1103,12 @@
+@@ -1066,6 +1113,12 @@
      private int mLatestSurfaceSnapshotOrientation = android.content.res.Configuration.ORIENTATION_UNDEFINED;
      private boolean mSurfaceSnapshotCopyInFlight = false;
      private boolean mSurfaceRecoveryOverlayVisible = false;
@@ -412,7 +440,7 @@
  
      // selection handles overlay
      private static final int SELECTION_HANDLE_START = 0;
-@@ -1083,10 +1126,15 @@
+@@ -1083,10 +1136,15 @@
      }
  
      private boolean isPhysicalTextKeyboard(InputDevice device) {
@@ -432,7 +460,7 @@
              && device.getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC;
      }
  
-@@ -1239,7 +1287,10 @@
+@@ -1239,7 +1297,10 @@
          // the window below the status bar, conflicting with the modern WindowInsetsController.
          // Switch from the launch theme to the app theme and handle fullscreen programmatically.
          if (Build.VERSION.SDK_INT >= 30) {
@@ -444,7 +472,7 @@
          }
          
          super.onCreate(savedInstanceState);
-@@ -1250,9 +1301,10 @@
+@@ -1250,9 +1311,10 @@
                  | LayoutParams.SOFT_INPUT_STATE_UNCHANGED
          );
  
@@ -458,7 +486,7 @@
  
          view = new MakepadSurface(this);
          // Put it inside a parent layout which can resize it using padding
-@@ -1262,14 +1314,14 @@
+@@ -1262,14 +1324,14 @@
              ViewGroup.LayoutParams.MATCH_PARENT,
              ViewGroup.LayoutParams.MATCH_PARENT
          ));
@@ -475,7 +503,7 @@
          mSurfaceSnapshotBackdrop.setScaleType(ImageView.ScaleType.FIT_CENTER);
          mSurfaceSnapshotBackdrop.setClickable(false);
          mSurfaceSnapshotBackdrop.setFocusable(false);
-@@ -1291,19 +1343,33 @@
+@@ -1291,19 +1353,33 @@
              ViewGroup.LayoutParams.MATCH_PARENT,
              ViewGroup.LayoutParams.MATCH_PARENT
          ));
@@ -512,7 +540,7 @@
          mSurfaceSnapshotOverlay.setScaleType(ImageView.ScaleType.FIT_CENTER);
          mSurfaceSnapshotOverlay.setClickable(false);
          mSurfaceSnapshotOverlay.setFocusable(false);
-@@ -1337,6 +1403,11 @@
+@@ -1337,6 +1413,11 @@
          updateTaskDescription();
  
          MakepadNative.activityOnCreate(this);
@@ -524,7 +552,7 @@
          registerPhysicalKeyboardListener();
  
          mVideoPlaybackThread = new HandlerThread("VideoPlayerThread");
-@@ -1400,6 +1471,10 @@
+@@ -1400,6 +1481,10 @@
  
      @Override
      protected void onDestroy() {
@@ -535,7 +563,7 @@
          unregisterPhysicalKeyboardListener();
          if (mCameraPreviewOverlay != null) {
              for (Long videoId : mCameraPreviewViews.keySet()) {
-@@ -1462,13 +1537,51 @@
+@@ -1462,13 +1547,51 @@
          trimSurfaceSnapshotCaches();
      }
  
@@ -588,7 +616,7 @@
      @Override
      public void onWindowFocusChanged(boolean hasFocus) {
          super.onWindowFocusChanged(hasFocus);
-@@ -1685,15 +1798,36 @@
+@@ -1685,15 +1808,36 @@
      // applyFullScreen(), because the legacy (pre-API-30) fullscreen path
      // rewrites the whole systemUiVisibility bitmask and would otherwise drop
      // the light-status/navigation-bar bits.
@@ -625,7 +653,7 @@
                  int mask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
                      | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
                  controller.setSystemBarsAppearance(mSystemBarDarkIcons ? mask : 0, mask);
-@@ -1702,11 +1836,11 @@
+@@ -1702,11 +1846,11 @@
              View decorView = window.getDecorView();
              int lightBars = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
                  | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
@@ -640,7 +668,7 @@
              }
              decorView.setSystemUiVisibility(flags);
          }
-@@ -1880,6 +2014,12 @@
+@@ -1880,6 +2024,12 @@
          if (mSurfaceCoverOverlay == null || mSurfaceSnapshotOverlay == null) {
              return;
          }
@@ -653,7 +681,7 @@
  
          boolean wasRecoveryOverlayVisible = mSurfaceRecoveryOverlayVisible;
          if (visible && !hasRecoverySnapshotAvailable()) {
-@@ -1920,6 +2060,7 @@
+@@ -1920,6 +2070,7 @@
              return;
          }
  
@@ -661,7 +689,7 @@
          if (mSurfaceCoverOverlay.getVisibility() != View.VISIBLE
              && mSurfaceSnapshotOverlay.getVisibility() != View.VISIBLE) {
              mSurfaceCoverOverlay.setAlpha(1.0f);
-@@ -1991,68 +2132,81 @@
+@@ -1991,68 +2142,81 @@
  
      public void requestSurfaceSnapshotRefresh() {
          if (Looper.myLooper() == Looper.getMainLooper()) {
@@ -787,7 +815,7 @@
          if (view != null) {
              view.requestLayout();
          }
-@@ -2170,7 +2324,20 @@
+@@ -2170,7 +2334,20 @@
                      // constructor, which is not guaranteed.
                      view.requestFocus();
                      InputMethodManager imm = (InputMethodManager)getSystemService(Context.INPUT_METHOD_SERVICE);
@@ -809,7 +837,7 @@
                  } else {
                      // Hiding the IME via the legacy InputMethodManager
                      // .hideSoftInputFromWindow() is unreliable on modern Android:
-@@ -3027,21 +3194,27 @@
+@@ -3034,21 +3211,27 @@
          return applicationInfo.icon;
      }
  
@@ -843,7 +871,7 @@
  
                  // Start ActionMode with our callback
                  // Use TYPE_FLOATING (API 23+) to show near finger, falls back to primary for older versions
-@@ -3150,8 +3323,8 @@
+@@ -3157,8 +3340,8 @@
          MenuItem pasteItem = menu.findItem(android.R.id.paste);
  
          if (copyItem != null) copyItem.setVisible(hasSelection);
@@ -854,7 +882,7 @@
  
          return true;
      }
-@@ -3184,8 +3357,12 @@
+@@ -3191,8 +3374,12 @@
      }
  
      private void onDestroyActionModeInternal(ActionMode mode) {
@@ -869,7 +897,7 @@
      }
  
      private View.OnTouchListener createSelectionHandleDragListener(final int handleKind) {
-@@ -3495,12 +3672,14 @@
+@@ -3502,12 +3689,14 @@
                      MakepadNative.onLocationError(2, "no location service");
                      return;
                  }
