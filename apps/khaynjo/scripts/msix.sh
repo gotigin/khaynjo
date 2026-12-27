@@ -12,7 +12,10 @@ export KUMKAJ_BIN_NAME=kumkaj-khaynjo
 # defaults are the published app; set the variables to build for another
 # Partner Center app or account (apps/khaynjo/docs/PUBLISH_WINDOWS_STORE.md,
 # "Another Store app or account"):
-#   KUMKAJ_MSIX_NAME              display name (Store name, tile, Start menu)
+#   KUMKAJ_MSIX_NAME              name people see: Start menu, tile, splash,
+#                                 "Start with this computer" (keep it Khaynjo)
+#   KUMKAJ_MSIX_STORE_NAME        Properties/DisplayName = the reserved Store
+#                                 name, if it is not KUMKAJ_MSIX_NAME
 #   KUMKAJ_MSIX_IDENTITY          Package/Identity/Name (never rename after publish)
 #   KUMKAJ_MSIX_PUBLISHER         Package/Identity/Publisher, "CN=…"
 #   KUMKAJ_MSIX_PUBLISHER_DISPLAY Package/Properties/PublisherDisplayName
