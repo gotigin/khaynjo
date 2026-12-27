@@ -190,6 +190,15 @@ fn sign_in_in_browser(
         makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
         cloud_auth::open_url(url)
     };
+    // The page the browser shows at the end speaks the person's language
+    // (the words it had last time while the state is busy).
+    if let Ok(st) = app_state().try_lock() {
+        cloud_auth_inapp::set_done_words(cloud_auth_inapp::DoneWords {
+            signed_in: st.t("act_signed_in"),
+            close_tab: st.t("cloud_browser_close_tab"),
+            open_app: st.t("cloud_browser_open_app"),
+        });
+    }
     let result = cloud_auth_inapp::sign_in_with_provider(provider, open, cloud_idp_cancel());
     *browser_sign_in().lock().unwrap() = None;
     makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
@@ -300,6 +309,19 @@ const CLOUD_SYNC_INTERVAL_SECS: u64 = 20;
 /// Another shop being opened or a forced catch-up cuts any wait short.
 const CLOUD_SYNC_NOT_ENTITLED_SECS: u64 = 900;
 
+/// A round the cloud did not answer is tried once more after this many
+/// seconds before the account line says "Can't reach Khaynjo Cloud".
+const CLOUD_SYNC_UNREACHABLE_RETRY_SECS: u64 = 3;
+
+/// The last round got no answer from the cloud. Coming back to the app then
+/// asks again at once (`wake_cloud_sync_on_return`), so the line does not
+/// keep saying the cloud is out of reach for a whole wait after the phone's
+/// network is back.
+fn cloud_sync_unreachable() -> &'static std::sync::atomic::AtomicBool {
+    static UNREACHABLE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+    &UNREACHABLE
+}
+
 /// Keep a long-lived sync loop while this install has a cloud session.
 /// Push/pull + lease renew every ~20s (not only on UI Signals).
 ///
@@ -321,9 +343,21 @@ fn ensure_cloud_sync_loop(db_path: PathBuf) {
         .spawn(|| loop {
             let path = cloud_sync_loop_target().lock().unwrap().0.clone();
             let mut wait = CLOUD_SYNC_INTERVAL_SECS;
-            let later = path.is_some_and(|path| match run_cloud_sync_round(&path) {
+            let round = |path: &Path| match run_cloud_sync_round(path) {
+                // No answer from the cloud: the phone may have just come
+                // back from the background with its network not up yet.
+                // One more try a moment later before the line says so.
+                Err(e) if cloud_api::is_unreachable(&e) => {
+                    std::thread::sleep(Duration::from_secs(CLOUD_SYNC_UNREACHABLE_RETRY_SECS));
+                    run_cloud_sync_round(path)
+                }
+                other => other,
+            };
+            let mut unreachable = false;
+            let later = path.is_some_and(|path| match round(&path) {
                 Ok(later) => later,
                 Err(e) => {
+                    unreachable = cloud_api::is_unreachable(&e);
                     // Offline is normal for a till; the line says the last
                     // round did not get through, and the loop tries again.
                     // (Not for a shop signed out while the round ran.)
@@ -334,6 +368,7 @@ fn ensure_cloud_sync_loop(db_path: PathBuf) {
                 }
             });
             cloud_sync_asks_later().store(later, std::sync::atomic::Ordering::SeqCst);
+            cloud_sync_unreachable().store(unreachable, std::sync::atomic::Ordering::SeqCst);
             if later {
                 wait = CLOUD_SYNC_NOT_ENTITLED_SECS;
             }
@@ -459,14 +494,17 @@ fn cloud_sync_asks_later() -> &'static std::sync::atomic::AtomicBool {
     LATER.get_or_init(|| std::sync::atomic::AtomicBool::new(false))
 }
 
-/// Ask again now? Only while the loop waits a quarter of an hour, and at most
-/// once a minute however often the window comes back.
+/// Ask again now? While the loop waits a quarter of an hour, at most once a
+/// minute however often the window comes back; after a round the cloud did
+/// not answer, at most once every five seconds.
 fn should_wake_on_return(
     asks_later: bool,
+    unreachable: bool,
     last: Option<std::time::Instant>,
     now: std::time::Instant,
 ) -> bool {
-    asks_later && last.is_none_or(|t| now.saturating_duration_since(t) >= Duration::from_secs(60))
+    let since = |secs| last.is_none_or(|t| now.saturating_duration_since(t) >= Duration::from_secs(secs));
+    (asks_later && since(60)) || (unreachable && since(5))
 }
 
 /// The window is in front again (desktop focus, Android resume). The owner
@@ -477,9 +515,10 @@ fn wake_cloud_sync_on_return() {
     static LAST: OnceLock<Mutex<Option<std::time::Instant>>> = OnceLock::new();
     let now = std::time::Instant::now();
     let later = cloud_sync_asks_later().load(std::sync::atomic::Ordering::SeqCst);
+    let unreachable = cloud_sync_unreachable().load(std::sync::atomic::Ordering::SeqCst);
     {
         let mut last = LAST.get_or_init(|| Mutex::new(None)).lock().unwrap();
-        if !should_wake_on_return(later, *last, now) {
+        if !should_wake_on_return(later, unreachable, *last, now) {
             return;
         }
         *last = Some(now);

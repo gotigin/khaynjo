@@ -59,17 +59,29 @@ put_secret() { # parameter name, value
     ssm put-parameter >/dev/null || die "could not store $1 in SSM (see above)"
   echo "   stored $1"
 }
+paddle_said() { # Paddle's error body -> its reason on stderr (never the key)
+  echo "   Paddle said:" >&2
+  jq -r '.error | "   code: \(.code // "?")\n   detail: \(.detail // "?")"
+    + ((.errors // []) | map("\n   field \(.field): \(.message)") | join(""))' <<<"$1" >&2 2>/dev/null \
+    || echo "   (no readable error body)" >&2
+}
+paddle_call() { # curl args... — prints the body on success; on failure prints Paddle's
+  # reason on stderr and fails, so a caller's `|| die` stops before anything else runs.
+  local out rc=0
+  out="$(curl -sS --fail-with-body "$@" -K <(printf 'header = "Authorization: Bearer %s"\n' "$PADDLE_KEY"))" || rc=$?
+  if [[ $rc -ne 0 ]]; then
+    paddle_said "$out"
+    return "$rc"
+  fi
+  printf '%s' "$out"
+}
 paddle_post() { # path, json body; API key in $PADDLE_KEY
-  curl -sS --fail-with-body -X POST "$PADDLE_API$1" \
-    -H "Content-Type: application/json" -H "Paddle-Version: 1" \
-    -K <(printf 'header = "Authorization: Bearer %s"\n' "$PADDLE_KEY") \
+  paddle_call -X POST "$PADDLE_API$1" -H "Content-Type: application/json" -H "Paddle-Version: 1" \
     --data-binary "$2"
 }
 
 paddle_get() { # path; API key in $PADDLE_KEY
-  curl -sS --fail-with-body "$PADDLE_API$1" \
-    -H "Paddle-Version: 1" \
-    -K <(printf 'header = "Authorization: Bearer %s"\n' "$PADDLE_KEY")
+  paddle_call "$PADDLE_API$1" -H "Paddle-Version: 1"
 }
 
 cmd_check() {

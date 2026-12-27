@@ -1,4 +1,4 @@
-# Release notes — Khaynjo 1.0.11 (`version_code` 9)
+# Release notes — Khaynjo 1.0.11 (`version_code` 10)
 
 **Bundle:** `dist/khaynjo-android/khaynjo.aab`  
 **Also upload:** `native-debug-symbols.zip`, `mapping.txt` (same folder)  

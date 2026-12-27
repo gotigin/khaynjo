@@ -9,15 +9,34 @@ Claude has taken over from Cursor; Cursor has stopped.
 
 ## Where things stand
 
-- Release 1.0.11 (Play `version_code` 9). Release-day order:
+- Release 1.0.11 (Play `version_code` 10; 9 was uploaded but not published). Release-day order:
   [`RELEASE_1_0_11.md`](RELEASE_1_0_11.md).
 - `pre-production` at 2a275d6 (PRs 94, 95, 96 merged 2026-12-26). PRs 73–77, 79,
   81–85, 87, 88 and 91–96 are in. PR 86 is closed. Agent mailbox is draft PR 78.
   Never merge it. No other pull request is open.
 - GO-LIVE 2026-12-27: `pre-production` merged into `main` (PR 98, f3aaac0).
-  Live cloud is ECS rev 20 (staff PIN key and onsite payments on; fall
-  back to rev 19; old code is rev 17). Site deploy (blocked by PR 99) and
-  store uploads still to do. What is live, the permanent PIN key and how to go back:
+  Live cloud is ECS rev 22 (rev 20 settings; fall back to rev 20; old code
+  is rev 17). Site deployed from `main` bb10541. Play 1.0.11 prepared for
+  production; Microsoft Store still to do.
+- FOUND 2026-12-27; the owner wants every one fixed BEFORE 1.0.11 is
+  released (no known bug ships). The Play submission is on hold until
+  then, and the packages are rebuilt (Play `version_code` 10) after the
+  fixes merge. App items (thread "Fix all known bugs before release"): (1) Android with a
+  hardware keyboard (Gboard): normal text boxes double the last letter
+  typed (password boxes and on-screen taps are fine); (2) the restore
+  panel keeps an old "Email or password is wrong." after a later sign-in
+  succeeds (`cloud_restore_ui.rs` never clears the status on Sign in);
+  (3) "Restore a shop from Khaynjo Cloud" is cut off on phones; (4) the
+  Enter Owner PIN button says "Save" where "Unlock" reads better;
+  (5) `live-billing-flip.sh` hides Paddle's error body on failure;
+  (6) sqlx `set_ignore_missing` so an older cloud can start on a newer
+  database; (7) cancellation/privacy pages built from templates lack
+  `local-links.js`. Items 5–7 are fixed in the cloud, script and site PR from
+  `claude/project-thread-fdco76` (PR 102, merged). Items 1–4, and two seen on
+  the vivo (the app did not come back after Google sign-in; "Can't reach
+  Khaynjo Cloud" for a minute right after), are fixed on
+  `claude/project-thread-agvfo8` (app PR, also carries PR 103's
+  `version_code` 10). What is live, the permanent PIN key and how to go back:
   [`LIVE_STATE.md`](LIVE_STATE.md). Live app is still 1.0.10.
 - FINAL store packages built from 2a275d6 on 2026-12-27 in
   `local/wt-final-2026-12-27/dist`, copied with SHA256SUMS.txt to
@@ -80,6 +99,7 @@ Claude has taken over from Cursor; Cursor has stopped.
 
 | Agent | Branch | Work | State |
 |---|---|---|---|
+| Claude | `claude/project-thread-agvfo8` | The six app bugs found 2026-12-27 (hardware keyboard doubled letter, old sign-in error, cut-off headings, "Unlock" on Enter Owner PIN, the way back after Google sign-in on Android, false "Can't reach Khaynjo Cloud") | PR open into `pre-production` |
 | Claude | `claude/project-thread-ubqd3b` | Order actions box (Print bill, Cancel, NC, Split, Split evenly, Fire course, Hold, Move/merge) on Counter, Takeaway and Delivery, not only Table; Drafts empty text; kitchen ticket line in the text inventory | PR open into `pre-production` |
 | Claude | `claude/project-thread-r4lb0r` | Took over; reviewed Cursor's work; this note | Waiting for the owner's final test |
 | Claude | `claude/project-thread-8w835r` | Owner's final Windows test (test-signed MSIX in `Z:\khaynjo-wack\final-test-1.0.11`); PR 91: Store build shows the real backup folder (`…\Packages\MearajBhagad.Khaynjo_661bt7pvxaxg0\LocalCache\…`) and says uninstall removes the shop | Windows test going on; store packages to be rebuilt after PR 91 and the Counter-tab order fix |

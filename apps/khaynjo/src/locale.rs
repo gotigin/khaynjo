@@ -1531,6 +1531,8 @@ fn en(key: &str) -> String {
         "cloud_finish_in_browser" => "Finish signing in with {provider} in your browser…",
         "cloud_browser_wait_left" => "Waiting stops in {time}.",
         "cloud_open_page_again" => "Open the page again",
+        "cloud_browser_close_tab" => "You can close this tab and go back to Khaynjo.",
+        "cloud_browser_open_app" => "Open Khaynjo",
         "cloud_shop" => "Cloud shop",
         "cloud_shop_on_web" => "Buy or renew Khaynjo Cloud on khaynjo.com",
         "cloud_sign_out" => "Sign out",
