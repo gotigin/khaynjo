@@ -134,6 +134,9 @@ value here, only where it lives. No costs or margins (AGENTS.md, Confidential).
   KUMKAJ_MSIX_IDENTITY=Gotigin.KhaynjoPinjo
   KUMKAJ_MSIX_PUBLISHER='CN=133AEBB7-60E1-4947-BB31-A7C8E52EAB8A'
   KUMKAJ_MSIX_PUBLISHER_DISPLAY=Gotigin ./apps/khaynjo/scripts/msix.sh`.
+  Partner Center accepted this split (Store name KhaynjoPinjo, Khaynjo on
+  the PC) on upload of trial 2 at 23:59 IST on 2026-12-27, with only the
+  usual runFullTrust warning; that draft was not submitted.
   A trial build (no dish photo fix, not for upload) is in
   `khaynjo-wack/TRIAL-NOT-FOR-UPLOAD-KhaynjoPinjo-1.0.11-2026-12-27`. The
   upload package is built after the dish photo fix is merged. Listing text
