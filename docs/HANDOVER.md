@@ -4,7 +4,7 @@ Read this first; update it when you stop. Rules for this note are in
 [`AGENTS.md`](../AGENTS.md). Keep it short: current state only, history is in git.
 No costs, margins or profit here (see AGENTS.md, Confidential).
 
-Last updated: 2026-12-27 11:10 IST, by Claude (FINAL 1.0.11 rebuild from 2a275d6).
+Last updated: 2026-12-27 12:30 IST, by Claude (1.0.11 go-live in progress).
 Claude has taken over from Cursor; Cursor has stopped.
 
 ## Where things stand
@@ -14,8 +14,11 @@ Claude has taken over from Cursor; Cursor has stopped.
 - `pre-production` at 2a275d6 (PRs 94, 95, 96 merged 2026-12-26). PRs 73–77, 79,
   81–85, 87, 88 and 91–96 are in. PR 86 is closed. Agent mailbox is draft PR 78.
   Never merge it. No other pull request is open.
-- `main` is still the live tree (PR 53, 2d6043d). Live cloud is ECS
-  rev 17 (rollback rev 16). Live app is still 1.0.10.
+- GO-LIVE 2026-12-27: `pre-production` merged into `main` (PR 98, f3aaac0).
+  Live cloud is ECS rev 19 (rev 18 + staff PIN key; old code is rev 17).
+  Onsite payments, site deploy (blocked by PR 99) and store uploads still
+  to do. What is live, the permanent PIN key and how to go back:
+  [`LIVE_STATE.md`](LIVE_STATE.md). Live app is still 1.0.10.
 - FINAL store packages built from 2a275d6 on 2026-12-27 in
   `local/wt-final-2026-12-27/dist`, copied with SHA256SUMS.txt to
   `Z:\khaynjo-wack\final-1.0.11-2026-12-27\`. Bundle signed with the release
