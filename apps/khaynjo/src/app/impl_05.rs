@@ -56,6 +56,57 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
         cx.text_ime_was_dismissed();
     }
 
+    /// Scroll the active page so the focused field is inside the window again
+    /// (scheduled when the window got shorter while a field had focus). Waits
+    /// up to `left` more frames for the shorter layout to be drawn.
+    fn reveal_focused_field(&mut self, cx: &mut Cx, left: u8) {
+        *field_reveal_frame().lock().unwrap() = None;
+        if !self.text_field_has_focus(cx) {
+            return;
+        }
+        let field = cx.get_ime_area_rect();
+        let screen = app_state().lock().unwrap().screen;
+        let scroll = self.ui.view(cx, Self::screen_scroll_view(screen));
+        let view = scroll.area().rect(cx);
+        if view.size.y <= 1.0 || field.size.y <= 0.0 {
+            if left > 0 {
+                *field_reveal_frame().lock().unwrap() = Some((cx.new_next_frame(), left - 1));
+            }
+            return;
+        }
+        // Only a field that lives in this page's scroll view.
+        if field.pos.x + field.size.x <= view.pos.x || field.pos.x >= view.pos.x + view.size.x {
+            return;
+        }
+        const MARGIN: f64 = 16.0;
+        let window_h = cx.windows[CxWindowPool::id_zero()].window_geom.inner_size.y;
+        let view_bottom = view.pos.y + view.size.y;
+        let visible_bottom = if window_h > 1.0 { view_bottom.min(window_h) } else { view_bottom };
+        let bottom_limit = visible_bottom - MARGIN;
+        let top_limit = view.pos.y + MARGIN;
+        let field_bottom = field.pos.y + field.size.y;
+        let delta = if field_bottom > bottom_limit {
+            field_bottom - bottom_limit
+        } else if field.pos.y < top_limit {
+            field.pos.y - top_limit
+        } else {
+            0.0
+        };
+        let y = scroll.get_scroll_pos().y;
+        let seen = scroll.get_scroll_view_visible().y.max(view.size.y);
+        let max_y = (scroll.get_scroll_view_total().y - seen).max(0.0);
+        let want = (y + delta).clamp(0.0, max_y);
+        if (want - y).abs() > 0.5 {
+            scroll.set_scroll_pos(cx, dvec2(scroll.get_scroll_pos().x, want));
+            scroll.redraw(cx);
+        }
+        // The first pass can still see the taller layout: check again on the
+        // next frames until it settles.
+        if left > 0 {
+            *field_reveal_frame().lock().unwrap() = Some((cx.new_next_frame(), left - 1));
+        }
+    }
+
     /// If any of these FieldInputs hold key focus, drop IME + focus so a
     /// soft-keyboard `sync_chrome` early-return cannot latch a closed panel.
     fn dismiss_if_fields_focused(&mut self, cx: &mut Cx, fields: &[&[LiveId]]) {

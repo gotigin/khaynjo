@@ -395,6 +395,78 @@ on (pressed again), tap fast (pressed flash), start typing in a field and
 swipe the page from a label (keyboard stays up), open a busy job and let it
 finish (progress line clears).
 
+## Touch-only tills (Windows, Android, Linux)
+
+A shop may run Khaynjo on a touch-screen PC, laptop, till or tablet with **no
+keyboard and no mouse**. Everything must work by finger: taps, scrolling and
+flinging, long press, every field with the on-screen keyboard, dialogs and
+menus. The app itself never needs right-click, hover or pinch (Floor zoom has
+− / + / Auto buttons; tables move with buttons, not drag and drop).
+
+**Windows** (patch `windows_touch_pointer_keyboard`, 2026-12-28):
+
+1. **Fingers and pens are read as `WM_POINTER*`** (`Win32Window::on_pointer`)
+   and sent as `TouchUpdate`, one uid per finger. Before, Makepad only saw the
+   mouse messages Windows makes up from a finger: they come late and partial,
+   press-and-hold turned into a right click, and the control the finger lifted
+   over stayed lit as hovered. Mouse messages that still carry the touch
+   signature (`message_from_touch`) are dropped. Press-and-hold / right-tap
+   visuals are off (`SetWindowFeedbackSetting`).
+2. **Long press**: a single finger held still for 500 ms (inside
+   `TOUCH_SCROLL_SLOP`) sends `Event::LongPress`, as Android and iOS do
+   (`fire_long_press`). A field's long press selects the word.
+3. **Touch keyboard** (`touch_keyboard.rs`): when a field takes the IME
+   (`ShowTextIME`) and the last press was a finger or pen, the window asks
+   `InputPane.TryShow`; if nothing appears within 0.8 s it toggles TabTip
+   (`ITipInvocation::Toggle`) **once** per tap (a second toggle on a keyboard
+   still sliding in took it away again). On Windows 10 in desktop mode TryShow
+   says yes and shows nothing, so TabTip is the path there. A mouse click never
+   brings the keyboard up. A field-to-field move keeps it; leaving the field
+   hides it 150 ms after the finger is up. The input context is detached with
+   that hide, not when the field lets go: Windows 10 drops its keyboard the
+   moment the context goes, which resized the window under the finger and lost
+   the tap on Unlock / Save.
+4. **Where the keyboard is**: `InputPane.OccludedRect`, else
+   `IFrameworkInputPane::Location` (the only one that reports TabTip on Windows
+   10), else the keyboard's own window. A 100 ms timer turns the part that
+   covers our window into `VirtualKeyboardEvent::DidShow / DidHide`, so
+   `KeyboardView` lifts the field exactly as on Android.
+5. **Windows 10 shrinks windows above a docked keyboard** (maximized and
+   floating). The keyboard then covers nothing, but the field just tapped can
+   be below the new bottom. The app scrolls the focused field back into view
+   whenever the window gets shorter while a field has focus
+   (`reveal_focused_field`, `field_reveal_frame`).
+
+**Every touch platform** (patch `text_input_touch_focus_handoff`): a touch
+focuses a field on its finger-up, the same touch end the previously focused
+field reads as "tapped outside"; when the new field ran first, the old one
+cleared focus and **no** field was left focused (tap Name → tap Email did
+nothing). The old field now leaves focus alone when another field already
+took it in that event (`Cx::next_key_focus`). And only a *tap* outside ends
+typing: a swipe of the page (to reach the next field or Pay) keeps the field
+and its keyboard.
+
+**Testing without a touch screen.** A mouse click in a VM proves nothing about
+touch. `scripts/windows/touch_inject.rs` is a tiny Windows program (build line
+in its header) that sends real touch input with `InjectTouchInput`: taps,
+holds, drags, flings, pinches, and a `kbd` step that logs where the touch
+keyboard is. Start it once in watch mode (`touch-inject.exe --watch DIR`) and
+drop step files into `DIR\next.txt`: starting it per step needs key presses,
+which close the touch keyboard. Verified on win11-2 (Windows 10 19045,
+2026-12-28): PIN set and unlock, menu item added, counter order with − / +,
+cash payment with change, Sales bill, Floor fling, dropdown, Settings, backup —
+all by injected touch with the TabTip keyboard. Not verified on Windows 11
+(no VM): there TryShow should show the keyboard itself and the window is not
+resized, so the `DidShow` lift path is the one in use. The "i" tips, the
+dropdowns and every row tap are plain taps already.
+
+**Linux**: on Wayland a focused field enables `zwp_text_input_v3`, which is
+what GNOME and KDE use to bring up their on-screen keyboard for a touch tap;
+X11 has no such protocol, so a touch-only Linux till should run a Wayland
+session (or keep an always-shown on-screen keyboard such as Onboard). Not
+verified on a Linux touch screen yet. **Android** keeps its own IME path; the
+shared `TextInput` fixes above apply there too.
+
 ## Text selection (agent guide — every app and site)
 
 Product rule: [`DESIGN.md`](DESIGN.md) § Text selection & copy. Makepad

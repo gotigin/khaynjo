@@ -1,0 +1,836 @@
+--- a/platform/src/os/windows/mod.rs
++++ b/platform/src/os/windows/mod.rs
+@@ -14,6 +14,7 @@
+ pub mod win32_event;
+ pub mod win32_screen;
+ pub mod win32_window;
++pub mod touch_keyboard;
+ pub mod windows_media;
+ pub mod windows_media_engine_notify;
+ pub mod windows_mf_source_reader;
+--- a/platform/src/os/windows/win32_event.rs
++++ b/platform/src/os/windows/win32_event.rs
+@@ -1,9 +1,9 @@
+ use crate::{
+     event::{
+-        DragEvent, DropEvent, KeyEvent, MouseDownEvent, MouseLeaveEvent, MouseMoveEvent,
++        DragEvent, DropEvent, KeyEvent, LongPressEvent, MouseDownEvent, MouseLeaveEvent, MouseMoveEvent,
+         MouseUpEvent, PopupDismissedEvent, ScrollEvent, TextClipboardEvent, TextInputEvent,
+         TimerEvent, TouchUpdateEvent, WindowCloseRequestedEvent, WindowClosedEvent,
+-        WindowDragQueryEvent, WindowGeomChangeEvent,
++        WindowDragQueryEvent, WindowGeomChangeEvent, VirtualKeyboardEvent,
+     },
+     window::WindowId,
+ };
+@@ -39,6 +39,10 @@
+     /// touch signature and send this instead, so text selection and scroll
+     /// capture were treating every tap as a mouse drag.
+     Touch(TouchUpdateEvent),
++    /// A finger held still (Windows sends none of its own; see `fire_long_press`).
++    LongPress(LongPressEvent),
++    /// The touch keyboard covering part of the window, as on Android.
++    VirtualKeyboard(VirtualKeyboardEvent),
+ 
+     WindowDragQuery(WindowDragQueryEvent),
+     WindowCloseRequested(WindowCloseRequestedEvent),
+--- a/platform/src/os/windows/win32_window.rs
++++ b/platform/src/os/windows/win32_window.rs
+@@ -11,6 +11,7 @@
+             win32_app::{encode_wide, with_win32_app, Win32App},
+             win32_event::*,
+             win32_screen::{win32_screens, workspace_rect_to_screen},
++            touch_keyboard::TouchKeyboard,
+         },
+         screen::{clamp_point_to_screens, fit_window_rect_to_screens},
+         window::{WindowBackdrop, WindowId, WindowVisuals},
+@@ -77,7 +78,7 @@
+                     },
+                     WindowsAndMessaging::{
+                         CreateWindowExW, DefWindowProcW, DestroyWindow, GetClientRect,
+-                        GetWindowLongPtrW, GetWindowRect, MoveWindow,
++                        GetWindowLongPtrW, GetWindowRect, KillTimer, MoveWindow, SetTimer,
+                         PostMessageW,
+                         SetLayeredWindowAttributes, SetWindowLongPtrW, SetWindowPos,
+                         ShowWindow,
+@@ -199,6 +200,62 @@
+     unsafe { (GetMessageExtraInfo().0 & 0xFFFFFF00) == TOUCH_OR_PEN }
+ }
+ 
++// Kumkaj touch (`windows_pointer_touch`): fingers and pens arrive as
++// WM_POINTER*, read directly. Left to DefWindowProc they turn into Windows'
++// gestures and then late, partial mouse messages: no long press, the press-and
++// -hold right click, a hover left on whatever the finger lifted over.
++const WM_POINTERUPDATE: u32 = 0x0245;
++const WM_POINTERDOWN: u32 = 0x0246;
++const WM_POINTERUP: u32 = 0x0247;
++const WM_POINTERCAPTURECHANGED: u32 = 0x024C;
++const WM_TIMER: u32 = 0x0113;
++const PT_TOUCH: u32 = 2;
++const PT_PEN: u32 = 3;
++const POINTER_FLAG_INCONTACT: u32 = 0x0004;
++/// SetTimer ids on our own window (app timers are thread timers, id 0).
++const TIMER_LONG_PRESS: usize = 0x4B50_0001;
++const TIMER_TOUCH_KEYBOARD: usize = 0x4B50_0002;
++/// Android's long-press timeout.
++const LONG_PRESS_MS: u32 = 500;
++/// A field-to-field move hides and shows the IME in one go; the keyboard
++/// only goes down when no field asked for it again within this time.
++const TOUCH_KEYBOARD_HIDE_DELAY: f64 = 0.15;
++
++windows_core::link!("user32.dll" "system" fn GetPointerType(pointer_id: u32, pointer_type: *mut u32) -> i32);
++windows_core::link!("user32.dll" "system" fn ClientToScreen(hwnd: HWND, point: *mut POINT) -> i32);
++windows_core::link!("user32.dll" "system" fn SetWindowFeedbackSetting(hwnd: HWND, feedback: i32, flags: u32, size: u32, config: *const c_void) -> i32);
++
++/// Fingers, pens and the touch keyboard of one window.
++#[derive(Default)]
++struct WinTouch {
++    /// Fingers / pens in contact: pointer id and last position (logical).
++    points: Vec<(u32, Vec2d)>,
++    /// The single finger being timed for a long press, and where it went down.
++    long_press: Option<(u32, Vec2d)>,
++    /// The last press was a finger or pen, not a mouse: a field it focuses
++    /// asks for the touch keyboard (Windows' own rule for its controls).
++    last_press_touch: bool,
++    /// Counts touch presses. The keyboard is asked for once per press, so a
++    /// keyboard the user closed comes back when they tap the field again.
++    press_seq: u64,
++    kbd: TouchKeyboard,
++    kbd_for_seq: u64,
++    /// A field focused by touch holds the IME.
++    kbd_wanted: bool,
++    /// When to check that the keyboard really came up (TabTip fallback).
++    kbd_check_at: Option<f64>,
++    kbd_tries: u8,
++    /// TabTip was toggled on by us, so hiding may need a toggle too.
++    kbd_toggled: bool,
++    kbd_hide_at: Option<f64>,
++    /// Keyboard height over the window last sent to the app (layout points).
++    kbd_height: f64,
++    kbd_timer: bool,
++    /// The field let go of the IME while the touch keyboard was up: the input
++    /// context is detached together with the keyboard's hide.
++    ime_detach_pending: bool,
++}
++
+ //#[derive(Clone)]
+ pub struct Win32Window {
+     pub window_id: WindowId,
+@@ -209,6 +266,7 @@
+     /// signature). Moves and the lift are delivered as touch, not as a mouse
+     /// drag that selects text and steals the tap.
+     touch_finger: bool,
++    touch: WinTouch,
+     pub last_key_mod: KeyModifiers,
+     // Caret/composition line rect in window-relative logical points (size
+     // includes the line height); used to keep the IME candidate off the line.
+@@ -624,6 +682,7 @@
+             window_id,
+             mouse_buttons_down: 0,
+             touch_finger: false,
++            touch: WinTouch::default(),
+             last_window_geom: WindowGeom::default(),
+             last_key_mod: KeyModifiers::default(),
+             ime_rect: Rect::default(),
+@@ -689,6 +748,7 @@
+             window_id,
+             mouse_buttons_down: 0,
+             touch_finger: false,
++            touch: WinTouch::default(),
+             last_window_geom: WindowGeom::default(),
+             last_key_mod: KeyModifiers::default(),
+             ime_rect: Rect::default(),
+@@ -716,6 +776,20 @@
+ 
+         with_win32_app(|app| app.dpi_functions.enable_non_client_dpi_scaling(self.hwnd));
+         with_win32_app(|app| app.all_windows.push(self.hwnd));
++        // No press-and-hold ring or right-tap visual: a hold is the app's
++        // long press, not Windows' right click.
++        for feedback in [4, 5, 7, 8, 11] {
++            let off: i32 = 0;
++            unsafe {
++                SetWindowFeedbackSetting(
++                    self.hwnd,
++                    feedback,
++                    0,
++                    mem::size_of::<i32>() as u32,
++                    &off as *const i32 as *const c_void,
++                )
++            };
++        }
+ 
+         if !self.is_popup {
+             // CreateWindow ran NCCALCSIZE via DefWindowProc (no USERDATA yet).
+@@ -863,6 +937,28 @@
+                 return window.hit_test_extended_client(lparam);
+             }
+             WM_ERASEBKGND => return LRESULT(1),
++            WM_POINTERDOWN | WM_POINTERUPDATE | WM_POINTERUP | WM_POINTERCAPTURECHANGED => {
++                if window.on_pointer(msg, wparam, lparam) {
++                    return LRESULT(0);
++                }
++                return DefWindowProcW(hwnd, msg, wparam, lparam);
++            }
++            WM_TIMER if wparam.0 == TIMER_LONG_PRESS => {
++                window.fire_long_press();
++                return LRESULT(0);
++            }
++            WM_TIMER if wparam.0 == TIMER_TOUCH_KEYBOARD => {
++                window.touch_keyboard_tick();
++                return LRESULT(0);
++            }
++            // A finger's synthesized mouse moves and press-and-hold right
++            // clicks are not a mouse: they left the control the finger lifted
++            // over lit as hovered.
++            WM_MOUSEMOVE | WM_RBUTTONDOWN | WM_RBUTTONUP
++                if message_from_touch() && !window.touch_finger =>
++            {
++                return LRESULT(0);
++            }
+             WM_MOUSEMOVE => {
+                 if with_win32_app(|app| app.start_dragging_items.is_some()) {
+                     return LRESULT(0);
+@@ -1923,8 +2019,11 @@
+                 }
+             }
+             self.emit_touch(TouchState::Start, modifiers);
++            self.touch.last_press_touch = true;
++            self.touch.press_seq += 1;
+             return;
+         }
++        self.touch.last_press_touch = false;
+         if self.mouse_buttons_down == 0 {
+             unsafe {
+                 SetCapture(self.hwnd);
+@@ -1986,6 +2085,248 @@
+     }
+ 
+     fn emit_touch(&mut self, state: TouchState, modifiers: KeyModifiers) {
++        self.emit_touch_at(state, self.last_mouse_pos, 1, modifiers);
++    }
++
++    /// One WM_POINTER message from a finger or pen. False: not ours (a mouse
++    /// or touchpad pointer), DefWindowProc handles it.
++    fn on_pointer(&mut self, msg: u32, wparam: WPARAM, lparam: LPARAM) -> bool {
++        let id = (wparam.0 & 0xffff) as u32;
++        let known = self.touch.points.iter().position(|p| p.0 == id);
++        if msg == WM_POINTERCAPTURECHANGED {
++            // Another window took the finger: it ends here.
++            if let Some(i) = known {
++                let (_, abs) = self.touch.points.remove(i);
++                self.end_long_press_of(id);
++                self.emit_touch_at(TouchState::Stop, abs, Self::pointer_uid(id), Self::get_key_modifiers());
++                return true;
++            }
++            return false;
++        }
++        let mut kind = 0u32;
++        if unsafe { GetPointerType(id, &mut kind) } == 0 || (kind != PT_TOUCH && kind != PT_PEN) {
++            return false;
++        }
++        let flags = ((wparam.0 >> 16) & 0xffff) as u32;
++        let mut pt = POINT {
++            x: (lparam.0 & 0xffff) as u16 as i16 as i32,
++            y: ((lparam.0 >> 16) & 0xffff) as u16 as i16 as i32,
++        };
++        unsafe {
++            let _ = ScreenToClient(self.hwnd, &mut pt);
++        }
++        let dpi = self.get_dpi_factor();
++        let abs = dvec2(pt.x as f64 / dpi, pt.y as f64 / dpi);
++        let uid = Self::pointer_uid(id);
++        let modifiers = Self::get_key_modifiers();
++        match msg {
++            WM_POINTERDOWN => {
++                if flags & POINTER_FLAG_INCONTACT == 0 || known.is_some() {
++                    return true;
++                }
++                self.touch.points.push((id, abs));
++                self.touch.last_press_touch = true;
++                self.touch.press_seq += 1;
++                with_win32_app(|app| app.currently_clicked_window_id = Some(self.window_id));
++                if self.touch.points.len() == 1 {
++                    self.touch.long_press = Some((id, abs));
++                    unsafe { SetTimer(Some(self.hwnd), TIMER_LONG_PRESS, LONG_PRESS_MS, None) };
++                } else {
++                    // A second finger is not a long press of the first.
++                    self.cancel_long_press();
++                }
++                self.emit_touch_at(TouchState::Start, abs, uid, modifiers);
++            }
++            WM_POINTERUPDATE => {
++                // A pen hovering, or a finger that went down elsewhere.
++                let Some(i) = known else { return true };
++                if self.touch.points[i].1 == abs {
++                    return true;
++                }
++                self.touch.points[i].1 = abs;
++                if let Some((lp_id, start)) = self.touch.long_press {
++                    if lp_id == id && (abs - start).length() > TOUCH_SCROLL_SLOP {
++                        self.cancel_long_press();
++                    }
++                }
++                self.emit_touch_at(TouchState::Move, abs, uid, modifiers);
++            }
++            _ => {
++                let Some(i) = known else { return true };
++                self.touch.points.remove(i);
++                self.end_long_press_of(id);
++                self.emit_touch_at(TouchState::Stop, abs, uid, modifiers);
++            }
++        }
++        true
++    }
++
++    /// Touch uids stay clear of the legacy synthesized-mouse finger (uid 1).
++    fn pointer_uid(id: u32) -> u64 {
++        0x1000 + id as u64
++    }
++
++    fn cancel_long_press(&mut self) {
++        if self.touch.long_press.take().is_some() {
++            unsafe {
++                let _ = KillTimer(Some(self.hwnd), TIMER_LONG_PRESS);
++            }
++        }
++    }
++
++    fn end_long_press_of(&mut self, id: u32) {
++        if self.touch.long_press.map(|l| l.0) == Some(id) {
++            self.cancel_long_press();
++        }
++    }
++
++    /// A single finger held still for `LONG_PRESS_MS`: the same
++    /// `Event::LongPress` Android and iOS send, so `Hit::FingerLongPress`
++    /// (text fields' select, copy) works on a Windows touch screen too.
++    fn fire_long_press(&mut self) {
++        unsafe {
++            let _ = KillTimer(Some(self.hwnd), TIMER_LONG_PRESS);
++        }
++        let Some((id, _)) = self.touch.long_press.take() else { return };
++        let Some(&(_, abs)) = self.touch.points.iter().find(|p| p.0 == id) else { return };
++        let time = self.time_now();
++        self.do_callback(Win32Event::LongPress(LongPressEvent {
++            window_id: self.window_id,
++            abs,
++            uid: Self::pointer_uid(id),
++            time,
++        }));
++    }
++
++    /// A text field took the IME (`CxOsOp::ShowTextIME`). If a finger or pen
++    /// focused it, bring up the touch keyboard.
++    pub fn touch_keyboard_for_ime(&mut self) {
++        self.touch.kbd_hide_at = None;
++        if !self.touch.last_press_touch || self.touch.kbd_for_seq == self.touch.press_seq {
++            return;
++        }
++        self.touch.kbd_for_seq = self.touch.press_seq;
++        self.touch.kbd_wanted = true;
++        let dpi = self.get_dpi_factor();
++        if !self.touch.kbd.is_on_screen(self.hwnd, dpi) {
++            let promised = self.touch.kbd.try_show(self.hwnd);
++            // TryShow can say yes and show nothing (Windows 10 desktop mode).
++            crate::log!("touch keyboard: asked InputPane, it says {}", if promised { "it will show" } else { "no" });
++            let wait = if promised { 0.8 } else { 0.0 };
++            self.touch.kbd_check_at = Some(self.time_now() + wait);
++            self.touch.kbd_tries = 0;
++        }
++        self.start_touch_keyboard_timer();
++    }
++
++    /// The field let go of the IME (`CxOsOp::HideTextIME`).
++    pub fn touch_keyboard_ime_gone(&mut self) {
++        if self.touch.kbd_wanted && self.touch.kbd_hide_at.is_none() {
++            self.touch.kbd_hide_at = Some(self.time_now() + TOUCH_KEYBOARD_HIDE_DELAY);
++            self.start_touch_keyboard_timer();
++        }
++    }
++
++    fn start_touch_keyboard_timer(&mut self) {
++        if !self.touch.kbd_timer {
++            self.touch.kbd_timer = true;
++            unsafe { SetTimer(Some(self.hwnd), TIMER_TOUCH_KEYBOARD, 100, None) };
++        }
++    }
++
++    /// Every 100 ms while a touch-focused field has the IME (and until the
++    /// keyboard is gone): hide when due, fall back to TabTip when TryShow did
++    /// nothing, and tell the app how much of the window the keyboard covers.
++    fn touch_keyboard_tick(&mut self) {
++        let now = self.time_now();
++        let dpi = self.get_dpi_factor();
++        let hwnd = self.hwnd;
++        if let Some(at) = self.touch.kbd_hide_at {
++            // Never while a finger is down: hiding resizes the window under
++            // it (Windows shrinks windows above a docked keyboard).
++            if now >= at && self.touch.points.is_empty() {
++                self.touch.kbd_hide_at = None;
++                self.touch.kbd_wanted = false;
++                self.touch.kbd_check_at = None;
++                if self.touch.ime_detach_pending {
++                    self.detach_ime();
++                }
++                if self.touch.kbd.is_on_screen(hwnd, dpi)
++                    && !self.touch.kbd.try_hide(hwnd)
++                    && self.touch.kbd_toggled
++                {
++                    TouchKeyboard::toggle_tabtip(hwnd);
++                }
++                self.touch.kbd_toggled = false;
++            }
++        }
++        if let Some(at) = self.touch.kbd_check_at {
++            if now >= at {
++                // TabTip's Toggle is a toggle, and where the keyboard is shows up
++                // late: a second toggle on a keyboard still sliding in took it
++                // away again. So it is toggled once per tap; a keyboard that
++                // still did not come comes on the next tap of the field.
++                if self.touch.kbd.is_on_screen(hwnd, dpi) || self.touch.kbd_tries >= 2 {
++                    self.touch.kbd_check_at = None;
++                } else {
++                    self.touch.kbd_tries += 1;
++                    crate::log!("touch keyboard: not on screen after asking; trying TabTip");
++                    if TouchKeyboard::toggle_tabtip(hwnd) {
++                        self.touch.kbd_toggled = true;
++                        self.touch.kbd_check_at = None;
++                    } else {
++                        // TabTip was not running and has just been started (which
++                        // shows the keyboard by itself on most systems): look again.
++                        self.touch.kbd_check_at = Some(now + 1.5);
++                    }
++                }
++            }
++        }
++        let height = self.touch_keyboard_overlap(dpi);
++        if (height - self.touch.kbd_height).abs() > 0.5 {
++            self.touch.kbd_height = height;
++            let e = if height > 0.0 {
++                VirtualKeyboardEvent::DidShow { time: now, height }
++            } else {
++                VirtualKeyboardEvent::DidHide { time: now }
++            };
++            self.do_callback(Win32Event::VirtualKeyboard(e));
++        }
++        if !self.touch.kbd_wanted
++            && self.touch.kbd_height == 0.0
++            && self.touch.kbd_hide_at.is_none()
++            && self.touch.kbd_check_at.is_none()
++        {
++            self.touch.kbd_timer = false;
++            unsafe {
++                let _ = KillTimer(Some(hwnd), TIMER_TOUCH_KEYBOARD);
++            }
++        }
++    }
++
++    /// How far up from the bottom of our client area the keyboard reaches, in
++    /// layout points (0 when it is off screen or beside the window).
++    fn touch_keyboard_overlap(&mut self, dpi: f64) -> f64 {
++        let Some(k) = self.touch.kbd.occluded(self.hwnd, dpi) else { return 0.0 };
++        let mut rc = RECT::default();
++        if unsafe { GetClientRect(self.hwnd, &mut rc) }.is_err() {
++            return 0.0;
++        }
++        let mut top_left = POINT { x: rc.left, y: rc.top };
++        let mut bottom_right = POINT { x: rc.right, y: rc.bottom };
++        unsafe {
++            ClientToScreen(self.hwnd, &mut top_left);
++            ClientToScreen(self.hwnd, &mut bottom_right);
++        }
++        let (left, top) = (top_left.x as f64, top_left.y as f64);
++        let (right, bottom) = (bottom_right.x as f64, bottom_right.y as f64);
++        if k.right <= left || k.left >= right || k.bottom <= top || k.top >= bottom {
++            return 0.0;
++        }
++        (bottom - k.top.max(top)).max(0.0) / dpi
++    }
++
++    fn emit_touch_at(&mut self, state: TouchState, abs: Vec2d, uid: u64, modifiers: KeyModifiers) {
+         let time = self.time_now();
+         self.do_callback(Win32Event::Touch(TouchUpdateEvent {
+             time,
+@@ -1993,9 +2334,9 @@
+             modifiers,
+             touches: vec![TouchPoint {
+                 state,
+-                abs: self.last_mouse_pos,
++                abs,
+                 time,
+-                uid: 1,
++                uid,
+                 rotation_angle: 0.0,
+                 force: 1.0,
+                 radius: dvec2(1.0, 1.0),
+@@ -2057,14 +2398,27 @@
+ 
+     pub fn set_ime_active(&mut self, active: bool) {
+         if active {
++            self.touch.ime_detach_pending = false;
+             if !self.ime_saved_himc.is_invalid() {
+                 unsafe { ImmAssociateContext(self.hwnd, self.ime_saved_himc) };
+                 self.ime_saved_himc = HIMC::default();
+             }
++        } else if self.touch.kbd_wanted {
++            // Windows 10's touch keyboard drops the moment the input
++            // context goes. A button's press takes focus from the field, so
++            // it dropped under the finger, the window grew back mid-tap and
++            // the tap (Unlock, Save) was lost. Detach with the keyboard's
++            // own hide instead, after the finger is up.
++            self.touch.ime_detach_pending = true;
+         } else {
+-            if self.ime_saved_himc.is_invalid() {
+-                self.ime_saved_himc = unsafe { ImmAssociateContext(self.hwnd, HIMC::default()) };
+-            }
++            self.detach_ime();
++        }
++    }
++
++    fn detach_ime(&mut self) {
++        self.touch.ime_detach_pending = false;
++        if self.ime_saved_himc.is_invalid() {
++            self.ime_saved_himc = unsafe { ImmAssociateContext(self.hwnd, HIMC::default()) };
+         }
+     }
+ 
+--- a/platform/src/os/windows/windows.rs
++++ b/platform/src/os/windows/windows.rs
+@@ -298,6 +298,13 @@
+                 self.call_event_handler(&Event::TouchUpdate(e));
+                 self.fingers.process_touch_update_end(&touches);
+             }
++            Win32Event::LongPress(mut e) => {
++                self.dpi_override_scale(&mut e.abs, e.window_id);
++                self.call_event_handler(&Event::LongPress(e));
++            }
++            Win32Event::VirtualKeyboard(e) => {
++                self.call_event_handler(&Event::VirtualKeyboard(e));
++            }
+             Win32Event::MouseDown(mut e) => {
+                 self.dpi_override_scale(&mut e.abs, e.window_id);
+                 self.fingers.process_tap_count(e.abs, e.time);
+@@ -1139,12 +1146,16 @@
+                     d3d11_windows.iter_mut().for_each(|w| {
+                         w.win32_window.set_ime_active(true);
+                         w.win32_window.set_ime_rect(ime_rect);
++                        if w.window_id == window_id {
++                            w.win32_window.touch_keyboard_for_ime();
++                        }
+                     });
+                 }
+                 CxOsOp::HideTextIME => {
+                     d3d11_windows.iter_mut().for_each(|w| {
+                         w.win32_window.set_ime_active(false);
+                         w.win32_window.set_ime_rect(Rect::default());
++                        w.win32_window.touch_keyboard_ime_gone();
+                     });
+                 }
+                 CxOsOp::CheckPermission {
+--- /dev/null
++++ b/platform/src/os/windows/touch_keyboard.rs
+@@ -0,0 +1,305 @@
++//! The Windows touch keyboard, for a till or tablet with no hardware keyboard.
++//!
++//! A Win32 window gets no on-screen keyboard by itself: Windows only shows it
++//! on its own for controls that expose a UI Automation text pattern, which
++//! Makepad's drawn fields do not. So a field tapped with a finger asks for it:
++//!
++//! 1. `InputPane.TryShow` through `IInputPaneInterop::GetForWindow` — the
++//!    documented API for desktop apps (Windows 10 1803+, Windows 11). It
++//!    honours the user's touch keyboard settings.
++//! 2. If nothing appeared, `ITipInvocation::Toggle` — the touch keyboard's own
++//!    COM entry (TabTip), which Windows 10 in desktop mode still needs. It
++//!    toggles, so it is only called while the keyboard is seen to be hidden.
++//!
++//! Where the keyboard sits comes from `InputPane.OccludedRect` (screen DIPs),
++//! else `IFrameworkInputPane::Location` (screen pixels; the only one that
++//! reports the TabTip keyboard on Windows 10 in desktop mode), else the
++//! keyboard's own window. The window turns it into `VirtualKeyboardEvent`s, so
++//! `KeyboardView` lifts the focused field above the keyboard as on Android.
++//! Windows 10 also shrinks windows above a docked keyboard; the app scrolls
++//! the focused field back into view for that case.
++//!
++//! The bindings are written out by hand: the vendored `windows` crate carries
++//! neither `UI_ViewManagement` nor these interfaces.
++#![allow(non_snake_case)]
++
++use {
++    crate::windows::{
++        core::{GUID, HRESULT, HSTRING},
++        Win32::Foundation::{HWND, RECT},
++    },
++    std::ffi::c_void,
++};
++
++windows_core::link!("combase.dll" "system" fn RoGetActivationFactory(class_id: *mut c_void, iid: *const GUID, factory: *mut *mut c_void) -> HRESULT);
++windows_core::link!("ole32.dll" "system" fn CoCreateInstance(clsid: *const GUID, outer: *mut c_void, context: u32, iid: *const GUID, out: *mut *mut c_void) -> HRESULT);
++windows_core::link!("user32.dll" "system" fn FindWindowW(class: *const u16, title: *const u16) -> isize);
++windows_core::link!("user32.dll" "system" fn FindWindowExW(parent: isize, after: isize, class: *const u16, title: *const u16) -> isize);
++windows_core::link!("user32.dll" "system" fn IsWindowVisible(hwnd: isize) -> i32);
++windows_core::link!("user32.dll" "system" fn GetWindowLongW(hwnd: isize, index: i32) -> i32);
++windows_core::link!("user32.dll" "system" fn GetWindowRect(hwnd: isize, rect: *mut RECT) -> i32);
++windows_core::link!("dwmapi.dll" "system" fn DwmGetWindowAttribute(hwnd: isize, attr: u32, out: *mut c_void, size: u32) -> HRESULT);
++windows_core::link!("shell32.dll" "system" fn ShellExecuteW(hwnd: isize, op: *const u16, file: *const u16, params: *const u16, dir: *const u16, show: i32) -> isize);
++
++const IID_IINPUT_PANE_INTEROP: GUID = GUID::from_u128(0x75CF2C57_9195_4931_8332_F0B409E916AF);
++const IID_IINPUT_PANE: GUID = GUID::from_u128(0x640ADA70_06F3_4C87_A678_9829C9127C28);
++const IID_IINPUT_PANE2: GUID = GUID::from_u128(0x8A6B3F26_7090_4793_944C_C3F2CDE26276);
++const CLSID_UIHOST_NO_LAUNCH: GUID = GUID::from_u128(0x4CE576FA_83DC_4F88_951C_9D0782B4E376);
++const IID_ITIP_INVOCATION: GUID = GUID::from_u128(0x37C994E7_432B_4834_A2F7_DCE1F13B834B);
++const CLSID_FRAMEWORK_INPUT_PANE: GUID = GUID::from_u128(0xD5120AA3_46BA_44C5_822D_CA8092C1FC72);
++const IID_IFRAMEWORK_INPUT_PANE: GUID = GUID::from_u128(0x5752238B_24F0_495A_82F1_2FD593056796);
++const CLSCTX_ALL: u32 = 0x17;
++const CLSCTX_INPROC_HANDLER: u32 = 0x2;
++const CLSCTX_LOCAL_SERVER: u32 = 0x4;
++const GWL_STYLE: i32 = -16;
++const WS_DISABLED: i32 = 0x0800_0000;
++const DWMWA_CLOAKED: u32 = 14;
++
++/// A COM pointer we own one reference to.
++struct Com(*mut c_void);
++
++impl Com {
++    /// Entry `index` of the object's vtable (IUnknown = 0..3, IInspectable = 3..6).
++    unsafe fn method<T: Copy>(&self, index: usize) -> T {
++        let vtbl = *(self.0 as *const *const *const c_void);
++        std::mem::transmute_copy(&*vtbl.add(index))
++    }
++
++    unsafe fn query(&self, iid: &GUID) -> Option<Com> {
++        type Qi = unsafe extern "system" fn(*mut c_void, *const GUID, *mut *mut c_void) -> HRESULT;
++        let mut out = std::ptr::null_mut();
++        let hr = (self.method::<Qi>(0))(self.0, iid, &mut out);
++        (hr.is_ok() && !out.is_null()).then(|| Com(out))
++    }
++}
++
++impl Drop for Com {
++    fn drop(&mut self) {
++        type Release = unsafe extern "system" fn(*mut c_void) -> u32;
++        unsafe { (self.method::<Release>(2))(self.0) };
++    }
++}
++
++/// Windows.Foundation.Rect, in DIPs.
++#[repr(C)]
++#[derive(Default, Clone, Copy)]
++struct WinRtRect {
++    x: f32,
++    y: f32,
++    width: f32,
++    height: f32,
++}
++
++fn wide(s: &str) -> Vec<u16> {
++    s.encode_utf16().chain(std::iter::once(0)).collect()
++}
++
++/// The keyboard rectangle on screen, in physical pixels.
++#[derive(Clone, Copy, Debug, Default, PartialEq)]
++pub struct ScreenRect {
++    pub left: f64,
++    pub top: f64,
++    pub right: f64,
++    pub bottom: f64,
++}
++
++#[derive(Default)]
++pub struct TouchKeyboard {
++    /// IInputPane for our window, and its IInputPane2 (TryShow / TryHide).
++    pane: Option<(Com, Option<Com>)>,
++    /// GetForWindow failed once (older Windows): don't ask again.
++    pane_failed: bool,
++    /// IFrameworkInputPane (Windows 8+): `Location` is the keyboard's screen
++    /// rect, also for the TabTip keyboard that InputPane does not report on
++    /// Windows 10 in desktop mode. Kept alive: it follows the keyboard.
++    framework: Option<Com>,
++    framework_failed: bool,
++}
++
++impl TouchKeyboard {
++    fn pane(&mut self, hwnd: HWND) -> Option<&(Com, Option<Com>)> {
++        if self.pane.is_none() && !self.pane_failed {
++            self.pane = unsafe { Self::pane_for(hwnd) };
++            self.pane_failed = self.pane.is_none();
++            if self.pane_failed {
++                crate::log!("touch keyboard: no InputPane for this window; using TabTip only");
++            }
++        }
++        self.pane.as_ref()
++    }
++
++    unsafe fn pane_for(hwnd: HWND) -> Option<(Com, Option<Com>)> {
++        let class = HSTRING::from("Windows.UI.ViewManagement.InputPane");
++        let raw: *mut c_void = std::mem::transmute_copy(&class);
++        let mut factory = std::ptr::null_mut();
++        if RoGetActivationFactory(raw, &IID_IINPUT_PANE_INTEROP, &mut factory).is_err()
++            || factory.is_null()
++        {
++            return None;
++        }
++        let interop = Com(factory);
++        type GetForWindow =
++            unsafe extern "system" fn(*mut c_void, HWND, *const GUID, *mut *mut c_void) -> HRESULT;
++        let mut pane = std::ptr::null_mut();
++        let hr = (interop.method::<GetForWindow>(6))(interop.0, hwnd, &IID_IINPUT_PANE, &mut pane);
++        if hr.is_err() || pane.is_null() {
++            return None;
++        }
++        let pane = Com(pane);
++        let pane2 = pane.query(&IID_IINPUT_PANE2);
++        Some((pane, pane2))
++    }
++
++    /// Ask for the keyboard. True when Windows says it will show it.
++    pub fn try_show(&mut self, hwnd: HWND) -> bool {
++        let Some((_, Some(pane2))) = self.pane(hwnd) else {
++            return false;
++        };
++        type TryShow = unsafe extern "system" fn(*mut c_void, *mut u8) -> HRESULT;
++        let mut shown = 0u8;
++        let hr = unsafe { (pane2.method::<TryShow>(6))(pane2.0, &mut shown) };
++        hr.is_ok() && shown != 0
++    }
++
++    pub fn try_hide(&mut self, hwnd: HWND) -> bool {
++        let Some((_, Some(pane2))) = self.pane(hwnd) else {
++            return false;
++        };
++        type TryHide = unsafe extern "system" fn(*mut c_void, *mut u8) -> HRESULT;
++        let mut hidden = 0u8;
++        let hr = unsafe { (pane2.method::<TryHide>(7))(pane2.0, &mut hidden) };
++        hr.is_ok() && hidden != 0
++    }
++
++    /// Where the keyboard is, in screen pixels, if it is on screen and docked.
++    /// `dpi` turns InputPane's DIPs into pixels.
++    pub fn occluded(&mut self, hwnd: HWND, dpi: f64) -> Option<ScreenRect> {
++        if let Some((pane, _)) = self.pane(hwnd) {
++            type GetOccludedRect = unsafe extern "system" fn(*mut c_void, *mut WinRtRect) -> HRESULT;
++            let mut r = WinRtRect::default();
++            let hr = unsafe { (pane.method::<GetOccludedRect>(10))(pane.0, &mut r) };
++            if hr.is_ok() && r.width > 0.0 && r.height > 0.0 {
++                return Some(ScreenRect {
++                    left: r.x as f64 * dpi,
++                    top: r.y as f64 * dpi,
++                    right: (r.x + r.width) as f64 * dpi,
++                    bottom: (r.y + r.height) as f64 * dpi,
++                });
++            }
++        }
++        if let Some(r) = self.framework_location() {
++            return Some(r);
++        }
++        Self::keyboard_window_rect()
++    }
++
++    fn framework_location(&mut self) -> Option<ScreenRect> {
++        if self.framework.is_none() && !self.framework_failed {
++            let mut p = std::ptr::null_mut();
++            let hr = unsafe {
++                CoCreateInstance(
++                    &CLSID_FRAMEWORK_INPUT_PANE,
++                    std::ptr::null_mut(),
++                    CLSCTX_ALL,
++                    &IID_IFRAMEWORK_INPUT_PANE,
++                    &mut p,
++                )
++            };
++            if hr.is_ok() && !p.is_null() {
++                self.framework = Some(Com(p));
++            } else {
++                self.framework_failed = true;
++            }
++        }
++        let framework = self.framework.as_ref()?;
++        type Location = unsafe extern "system" fn(*mut c_void, *mut RECT) -> HRESULT;
++        let mut r = RECT::default();
++        let hr = unsafe { (framework.method::<Location>(6))(framework.0, &mut r) };
++        (hr.is_ok() && r.right > r.left && r.bottom > r.top).then(|| ScreenRect {
++            left: r.left as f64,
++            top: r.top as f64,
++            right: r.right as f64,
++            bottom: r.bottom as f64,
++        })
++    }
++
++    /// The keyboard's own window, when InputPane reports nothing (Windows 10
++    /// desktop mode with the TabTip keyboard).
++    fn keyboard_window_rect() -> Option<ScreenRect> {
++        let rect_of = |hwnd: isize| {
++            let mut r = RECT::default();
++            (unsafe { GetWindowRect(hwnd, &mut r) } != 0 && r.bottom > r.top).then(|| ScreenRect {
++                left: r.left as f64,
++                top: r.top as f64,
++                right: r.right as f64,
++                bottom: r.bottom as f64,
++            })
++        };
++        unsafe {
++            let tip = FindWindowW(wide("IPTip_Main_Window").as_ptr(), std::ptr::null());
++            if tip != 0
++                && IsWindowVisible(tip) != 0
++                && GetWindowLongW(tip, GWL_STYLE) & WS_DISABLED == 0
++            {
++                return rect_of(tip);
++            }
++            // Newer Windows 10 / 11: a CoreWindow that is cloaked while hidden.
++            let class = wide("Windows.UI.Core.CoreWindow");
++            let title = wide("Microsoft Text Input Application");
++            let core = FindWindowExW(0, 0, class.as_ptr(), title.as_ptr());
++            if core != 0 && IsWindowVisible(core) != 0 {
++                let mut cloaked = 0u32;
++                let hr = DwmGetWindowAttribute(
++                    core,
++                    DWMWA_CLOAKED,
++                    &mut cloaked as *mut u32 as *mut c_void,
++                    4,
++                );
++                if hr.is_ok() && cloaked == 0 {
++                    return rect_of(core);
++                }
++            }
++        }
++        None
++    }
++
++    /// Whether any touch keyboard is on screen (docked or floating).
++    pub fn is_on_screen(&mut self, hwnd: HWND, dpi: f64) -> bool {
++        self.occluded(hwnd, dpi).is_some()
++    }
++
++    /// TabTip's toggle. Starts TabTip first when it is not running; the
++    /// caller tries again on its next check.
++    pub fn toggle_tabtip(hwnd: HWND) -> bool {
++        unsafe {
++            let mut tip = std::ptr::null_mut();
++            let hr = CoCreateInstance(
++                &CLSID_UIHOST_NO_LAUNCH,
++                std::ptr::null_mut(),
++                CLSCTX_INPROC_HANDLER | CLSCTX_LOCAL_SERVER,
++                &IID_ITIP_INVOCATION,
++                &mut tip,
++            );
++            if hr.is_ok() && !tip.is_null() {
++                let tip = Com(tip);
++                type Toggle = unsafe extern "system" fn(*mut c_void, HWND) -> HRESULT;
++                return (tip.method::<Toggle>(3))(tip.0, hwnd).is_ok();
++            }
++            let common = std::env::var("CommonProgramW6432")
++                .or_else(|_| std::env::var("CommonProgramFiles"))
++                .unwrap_or_else(|_| r"C:\Program Files\Common Files".to_string());
++            let exe = format!(r"{common}\microsoft shared\ink\TabTip.exe");
++            if std::path::Path::new(&exe).exists() {
++                ShellExecuteW(
++                    0,
++                    wide("open").as_ptr(),
++                    wide(&exe).as_ptr(),
++                    std::ptr::null(),
++                    std::ptr::null(),
++                    1,
++                );
++            }
++            false
++        }
++    }
++}

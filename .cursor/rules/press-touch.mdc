@@ -25,6 +25,14 @@ Shared Makepad patches (all four apps): `press_capture_cancel`,
 - WrapLabel copy takes key focus on a tap or long-press, not on press.
 - Path lookups use a name index + re-validated remembered answers; the walk
   only runs for ambiguous or unknown names.
+- Windows reads fingers / pens as `WM_POINTER` (`windows_touch_pointer_keyboard`):
+  one uid per finger, a 500 ms still hold sends `Event::LongPress`, and a
+  field focused by a finger or pen brings up the touch keyboard (InputPane,
+  else TabTip once per tap); its height comes back as `VirtualKeyboard`
+  events. Mouse messages Windows makes up from a finger are dropped.
+- A touch tap moves focus field to field (`text_input_touch_focus_handoff`):
+  the old field never clears focus another field took in the same event, and
+  only a tap outside - not a page swipe - ends typing.
 - Every app logs `Kumkaj stall:` (≥ 250 ms per event, with `stall_span`
   breakdown and widget-tree counters) and `ui_stall` in diagnostics.
 
@@ -36,6 +44,10 @@ Shared Makepad patches (all four apps): `press_capture_cancel`,
 - Leave a widget's pressed / armed state to "the next FingerUp" — it may
   never come (promotion, hidden mid-press). Heal from draw or the cancel.
 - Call `cx.set_key_focus` on a touch FingerDown for copy / labels.
+- Show or hide the Windows touch keyboard from app code, or toggle TabTip
+  more than once per tap (the toggle on a keyboard still sliding in hid it).
+- Detach the Windows IME context while a finger is down: Windows 10 drops its
+  keyboard with it, the window grows back under the finger, the tap is lost.
 - Call JNI from a thread without the detach guard (`attach_jni_env` now
   arms it) — ART aborts when an attached native thread exits.
 - Spawn a process, open a socket, run heavy SQL or walk files from a paint
@@ -47,6 +59,8 @@ Shared Makepad patches (all four apps): `press_capture_cancel`,
 
 ## Check
 
+Touch without a touch screen: `scripts/windows/touch_inject.rs` (real
+`InjectTouchInput` on a Windows VM; DEV.md § Touch-only tills).
 `./scripts/run-ui-smoke-isolated.sh <app>` then
 `grep "Kumkaj stall" <out>/<app>.log` — a release-build stall ≥ 1 s is a
 bug: move it to a worker with Progress + Cancel (`busy-action-chrome.mdc`).
