@@ -4,28 +4,38 @@ Read this first; update it when you stop. Rules for this note are in
 [`AGENTS.md`](../AGENTS.md). Keep it short: current state only, history is in git.
 No costs, margins or profit here (see AGENTS.md, Confidential).
 
-Last updated: 2026-12-26 16:40 IST, by Claude (store rebuild from f347681).
+Last updated: 2026-12-27 11:10 IST, by Claude (FINAL 1.0.11 rebuild from 2a275d6).
 Claude has taken over from Cursor; Cursor has stopped.
 
 ## Where things stand
 
 - Release 1.0.11 (Play `version_code` 9). Release-day order:
   [`RELEASE_1_0_11.md`](RELEASE_1_0_11.md).
-- `pre-production` at f17433d (PR 88, merged 2026-12-26). PRs 73–77, 79,
-  81–85, 87 and 88 are in. PR 86 is closed. Agent mailbox is draft PR 78.
+- `pre-production` at 2a275d6 (PRs 94, 95, 96 merged 2026-12-26). PRs 73–77, 79,
+  81–85, 87, 88 and 91–96 are in. PR 86 is closed. Agent mailbox is draft PR 78.
   Never merge it. No other pull request is open.
 - `main` is still the live tree (PR 53, 2d6043d). Live cloud is ECS
   rev 17 (rollback rev 16). Live app is still 1.0.10.
-- Play bundle, test APK, MSIX and MSI REBUILT from f347681 (PR 93) on
-  2026-12-26 in `local/wt-store-2026-12-26/dist`. Bundle signed with the
-  release key, `versionCode` 9, all ABIs. `product-cert.sh khaynjo
-  --tier=fast` PASS; `--tier=store` PASS (fast, ui, visual, resilience,
-  xcomp, android, wack, store; linux skipped, no Linux package built).
-  sha256: aab cd6abef9…389c, apk fbdbef9d…c88c, msix 44b0b859…d6ad,
-  msi 318867f1…8438.
-- WACK on the new MSIX, 2026-12-26 16:09 IST: overall PASS, 23 of 24 (the
-  same optional Blocked executables FAIL). Report:
-  `Z:\khaynjo-wack\Khaynjo-1.0.11-20261226-160937.xml`.
+- FINAL store packages built from 2a275d6 on 2026-12-27 in
+  `local/wt-final-2026-12-27/dist`, copied with SHA256SUMS.txt to
+  `Z:\khaynjo-wack\final-1.0.11-2026-12-27\`. Bundle signed with the release
+  key, `versionCode` 9, all four ABIs. Google client id is in the AAB, APK,
+  MSIX exe and MSI exe (`check-release-sign-in.sh` OK). `product-cert.sh
+  khaynjo --tier=fast` PASS; `--tier=store` PASS with `ANDROID_SERIAL` on a
+  throwaway emulator (linux skipped). sha256: aab ef949ec1…2110, apk
+  a4e2b434…bd5, msix 6cef9e2f…633f, msi 1176e4a2…73eb. Logs:
+  `local/build-logs-2026-12-27/`. The 2026-12-26 packages lack Google
+  sign-in: never upload them.
+- WACK on the final MSIX, 2026-12-27 10:41 IST: overall PASS, 23 of 24 (the
+  optional Blocked executables note). Report:
+  `Z:\khaynjo-wack\final-test-2026-12-27\wack\Khaynjo-1.0.11-20261227-104148.xml`.
+- Win11-2 final checks 2026-12-27 (`Z:\khaynjo-wack\final-test-2026-12-27\`):
+  Store copy 1.0.11.0 lock screen shows Continue with Google; a second
+  window on the same shop says it is already open and the first keeps
+  working; one Khaynjo window after sign-out/in. MSI: Google button, "Start
+  with this computer" writes the Run value, uninstall with Keep all data
+  removes it and leaves Rajdhani byte-identical. Rajdhani copies:
+  `Z:\khaynjo-wack\backup-rajdhani-20261227-*`.
 - Win11-2 test of the new MSIX (test-signed, installed): Rajdhani opens,
   Counter shows the full Order actions box, fresh Store install keeps the
   shop in `…\Packages\MearajBhagad.Khaynjo_661bt7pvxaxg0\LocalCache\…`
