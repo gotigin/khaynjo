@@ -125,12 +125,12 @@ cafe billing
 table orders
 ```
 
-## Notes for certification (≤2,000 characters, 1046 now)
+## Notes for certification (≤2,000 characters, 1129 now)
 
 ```text
 KhaynjoPinjo is the Windows app of Khaynjo, a restaurant till by Gotigin Software & Hardware Private Limited. KhaynjoPinjo is its name in the Store only; once installed, the Start menu and the app say Khaynjo, our product name.
 
-No account is needed. On first start choose to create a new shop, enter any shop name, set an Owner PIN, then add a dish and take an order on the Order desk.
+No account is needed. On first start choose Server, set an Owner PIN, type any restaurant name, choose Start fresh, then Done — open books. Add a dish on the Menu screen and take an order on the Order screen.
 
 Capabilities:
 - runFullTrust: a desktop (Win32) app, packaged as a classic desktop app.
