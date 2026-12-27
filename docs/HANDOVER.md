@@ -15,9 +15,10 @@ Claude has taken over from Cursor; Cursor has stopped.
   81–85, 87, 88 and 91–96 are in. PR 86 is closed. Agent mailbox is draft PR 78.
   Never merge it. No other pull request is open.
 - GO-LIVE 2026-12-27: `pre-production` merged into `main` (PR 98, f3aaac0).
-  Live cloud is ECS rev 22 (rev 20 settings; fall back to rev 20; old code
-  is rev 17). Site deployed from `main` bb10541. Play 1.0.11 prepared for
-  production; Microsoft Store still to do.
+  Bug-fix release in `main` (PR 105, 6c0e646). Live cloud is ECS rev 23
+  (fall back to rev 22). Site deployed from `main` 6c0e646. Play 1.0.11
+  (code 10) submitted for review 17:26 IST. Microsoft Store moves to the
+  company account (LIVE_STATE.md).
 - FOUND 2026-12-27; the owner wants every one fixed BEFORE 1.0.11 is
   released (no known bug ships). The Play submission is on hold until
   then, and the packages are rebuilt (Play `version_code` 10) after the

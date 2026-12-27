@@ -83,13 +83,32 @@ value here, only where it lives. No costs or margins (AGENTS.md, Confidential).
   account's password is the owner's, never in the repo; the Owner PIN is in
   Play Console's app-access answer. Never put `mearaj+khaynjoreview@…`
   (without "bhagad") on any list: that mailbox is not ours.
-  **Current live: rev 22. Fall back to rev 20** (identical settings).
+  Rev 22 was live until the bug-fix release below.
+- Bug-fix release (owner: no known bug ships), merged into `main` as PR 105
+  (6c0e646, tree 6349d98d). Cloud image `khaynjo-cloud:6c0e646`, task
+  definition **rev 23** = rev 22 with the new image (no new migrations; an
+  older version now starts on a newer database). Live since 2026-12-27
+  11:58 UTC: `/healthz` ok, billing live, staff PIN backup on, house
+  accounts 1 (support@ only), onsite product id kept.
+  **Current live: rev 23. Fall back to rev 22** (image f3aaac0, same
+  settings).
 - Website: deployed from `main` bb10541 (PR 100) on 2026-12-27 about
   08:05 UTC; live link check: all 112 links and buttons answer.
 - Owner, Paddle dashboard, 2026-12-27: added `customer.read` +
   `customer.write` (email prefill at checkout) and `adjustment.read` +
   `adjustment.write` (onsite refunds from support's tool) to the live key
   "khaynjo-cloud live", edited in place (not rotated).
-- Google Play: 1.0.11 (version code 9) uploaded 2026-12-27; production
-  release with full rollout prepared; the owner submits it for review.
-  Microsoft Store: _not started_.
+- Website: deployed again from `main` 6c0e646 on 2026-12-27 about 12:05
+  UTC (Cancellation and Privacy now load local-links.js); live link check:
+  all 112 links and buttons answer.
+- Google Play: version code 9 was uploaded but never published. **1.0.11
+  (version code 10)**, built from 23ea645 (same tree as main 6c0e646), was
+  submitted for review on 2026-12-27 at 17:26 IST, production, full
+  rollout. Packages: `khaynjo-wack/final-1.0.11-code10-2026-12-27` (the
+  code 9 folder is renamed `OLD-NOT-FOR-UPLOAD-…`).
+- Microsoft Store: moving to the company's Partner Center account. The old
+  personal app (`MearajBhagad.Khaynjo`) reserved the name "KhaynjoOldApp"
+  so "Khaynjo" can be freed; its update package (same identity, every
+  display name "KhaynjoOldApp", version 1.0.11.0) is in
+  `khaynjo-wack/OLDAPP-KhaynjoOldApp-1.0.11-personal-account-2026-12-27`.
+  Nothing uploaded to Microsoft yet.

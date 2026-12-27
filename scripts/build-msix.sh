@@ -14,6 +14,8 @@
 #
 # Publisher CN must match Partner Center. Override:
 #   KUMKAJ_MSIX_PUBLISHER='CN=…' KUMKAJ_MSIX_PUBLISHER_DISPLAY='…'
+# Package version (must be higher than the one live in that Store app):
+#   KUMKAJ_MSIX_VERSION=1.0.12   (default: the app's Cargo version)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -71,8 +73,9 @@ if [[ ! -f "$PKG/$EXE" ]]; then
   exit 1
 fi
 
-# Cargo package version 
-VER="$(
+# Cargo package version, unless KUMKAJ_MSIX_VERSION says otherwise
+VER="${KUMKAJ_MSIX_VERSION:-}"
+[[ -n "$VER" ]] || VER="$(
   grep -E '^version[[:space:]]*=' "$KUMKAJ_APP_DIR/Cargo.toml" | head -1 \
     | sed -E 's/^version[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/'
 )"
