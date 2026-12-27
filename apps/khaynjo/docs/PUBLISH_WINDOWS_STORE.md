@@ -97,19 +97,25 @@ The Store settings are build settings (`apps/khaynjo/scripts/msix.sh`). Copy
 each value from Partner Center → the app → **Product Identity**:
 
 ```bash
-KUMKAJ_MSIX_NAME='<display name>' \
+KUMKAJ_MSIX_NAME='<name people see on Windows>' \
+KUMKAJ_MSIX_STORE_NAME='<reserved Store name, if different>' \
 KUMKAJ_MSIX_IDENTITY='<Package/Identity/Name>' \
 KUMKAJ_MSIX_PUBLISHER='<Package/Identity/Publisher, CN=…>' \
 KUMKAJ_MSIX_PUBLISHER_DISPLAY='<Package/Properties/PublisherDisplayName>' \
 KUMKAJ_MSIX_VERSION=1.0.12 \
   ./apps/khaynjo/scripts/msix.sh
-# → dist/<display name>-<version>.msix
+# → dist/<Store name>-<version>.msix
 ```
 
 Unset, they build the published app (`MearajBhagad.Khaynjo`, publisher
-`Mearaj Bhagad`, Cargo version). The display name is used for the package,
-the Start menu tile, the splash screen and the "Start with this computer"
-entry. The app code has no identity in it: it reads its own package name
+`Mearaj Bhagad`, Cargo version). `KUMKAJ_MSIX_NAME` is the name people see
+on Windows: Start menu, tile, splash screen and the "Start with this
+computer" entry. `KUMKAJ_MSIX_STORE_NAME` (default: the same) goes only into
+Properties/DisplayName, the name Partner Center matches against the app's
+reserved names. The company app is reserved as KhaynjoPinjo, and the owner
+wants that name in the Store only, so it is built with
+`KUMKAJ_MSIX_NAME=Khaynjo KUMKAJ_MSIX_STORE_NAME=KhaynjoPinjo` (values in
+`docs/LIVE_STATE.md`). The app code has no identity in it: it reads its own package name
 at run time (`store_package.rs`, `startup.rs`).
 
 **A new identity is a new app on Windows.** What that means for a shop:

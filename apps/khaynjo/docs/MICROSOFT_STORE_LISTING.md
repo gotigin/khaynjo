@@ -11,9 +11,13 @@ English. Identity `Gotigin.KhaynjoPinjo`, publisher
 and unavailable to new customers. Privacy policy URL:
 https://khaynjo.com/privacy · Website: https://khaynjo.com
 
-The Store and the Start menu say KhaynjoPinjo; screens inside the app say
-Khaynjo. The description says so in its first line, so nobody thinks it is a
-different product.
+Owner's rule (2026-12-27): the name KhaynjoPinjo is for the Microsoft Store
+only; everywhere else the app is Khaynjo. The package's Store name
+(Properties/DisplayName) is KhaynjoPinjo, which Partner Center checks
+against the reserved name; the Start menu, tile, splash screen and "Start
+with this computer" say Khaynjo (`KUMKAJ_MSIX_STORE_NAME`, see
+PUBLISH_WINDOWS_STORE.md). The description says in its first line that it is
+Khaynjo, so nobody thinks it is a different product.
 
 Same text as the Play listing ([`PLAY_STORE_LISTING.md`](PLAY_STORE_LISTING.md)),
 with the update line for Windows. The Microsoft Store lets non-game apps take
@@ -124,7 +128,7 @@ table orders
 ## Notes for certification (≤2,000 characters, 1046 now)
 
 ```text
-KhaynjoPinjo is the Windows app of Khaynjo, a restaurant till by Gotigin Software & Hardware Private Limited. The Store name is KhaynjoPinjo; screens inside the app say Khaynjo, our product name.
+KhaynjoPinjo is the Windows app of Khaynjo, a restaurant till by Gotigin Software & Hardware Private Limited. KhaynjoPinjo is its name in the Store only; once installed, the Start menu and the app say Khaynjo, our product name.
 
 No account is needed. On first start choose to create a new shop, enter any shop name, set an Owner PIN, then add a dish and take an order on the Order desk.
 

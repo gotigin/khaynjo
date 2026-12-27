@@ -5,17 +5,23 @@
 # Usage (normally via scripts/build-msix.sh):
 #   pack_msix.sh --payload DIR --out FILE.msix --layout DIR \
 #     --name Identity --publisher 'CN=…' --publisher-display NAME \
-#     --display LABEL --version 1.0.0 --exe app.exe --description TEXT \
+#     --display LABEL [--store-display NAME] --version 1.0.0 --exe app.exe \
+#     --description TEXT \
 #     --icon-png PATH
+#
+# --display is the name people see on Windows (Start menu, tile, splash,
+# "Start with this computer"). --store-display is Properties/DisplayName,
+# the name Partner Center checks against the reserved Store name; it
+# defaults to --display.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 
 PAYLOAD="" OUT="" LAYOUT="" NAME="" PUBLISHER="" PUBLISHER_DISPLAY="Mearaj Bhagad"
-DISPLAY="" VERSION="" EXE="" DESCRIPTION="" ICON=""
+DISPLAY="" STORE_DISPLAY="" VERSION="" EXE="" DESCRIPTION="" ICON=""
 
 usage() {
-  sed -n '2,12p' "$0" | tr -d '#'
+  sed -n '2,17p' "$0" | tr -d '#'
   exit 2
 }
 
@@ -28,6 +34,7 @@ while [[ $# -gt 0 ]]; do
     --publisher) PUBLISHER="$2"; shift 2 ;;
     --publisher-display) PUBLISHER_DISPLAY="$2"; shift 2 ;;
     --display) DISPLAY="$2"; shift 2 ;;
+    --store-display) STORE_DISPLAY="$2"; shift 2 ;;
     --version) VERSION="$2"; shift 2 ;;
     --exe) EXE="$2"; shift 2 ;;
     --description) DESCRIPTION="$2"; shift 2 ;;
@@ -40,6 +47,7 @@ done
 : "${PAYLOAD:?}" "${OUT:?}" "${LAYOUT:?}" "${NAME:?}" "${PUBLISHER:?}"
 : "${DISPLAY:?}" "${VERSION:?}" "${EXE:?}" "${ICON:?}"
 DESCRIPTION="${DESCRIPTION:-$DISPLAY}"
+STORE_DISPLAY="${STORE_DISPLAY:-$DISPLAY}"
 
 if [[ ! -d "$PAYLOAD" ]]; then
   echo "payload not a directory: $PAYLOAD" >&2
@@ -84,6 +92,7 @@ xml_esc() {
 N_ESC="$(xml_esc "$NAME")"
 P_ESC="$(xml_esc "$PUBLISHER")"
 D_ESC="$(xml_esc "$DISPLAY")"
+SD_ESC="$(xml_esc "$STORE_DISPLAY")"
 PD_ESC="$(xml_esc "$PUBLISHER_DISPLAY")"
 E_ESC="$(xml_esc "$EXE")"
 DESC_ESC="$(xml_esc "$DESCRIPTION")"
@@ -147,7 +156,7 @@ cat >"$STAGE/AppxManifest.xml" <<EOF
   IgnorableNamespaces="uap uap10 desktop rescap">
   <Identity Name="${N_ESC}" Publisher="${P_ESC}" Version="${VER}" ProcessorArchitecture="x64" />
   <Properties>
-    <DisplayName>${D_ESC}</DisplayName>
+    <DisplayName>${SD_ESC}</DisplayName>
     <PublisherDisplayName>${PD_ESC}</PublisherDisplayName>
     <Description>${DESC_ESC}</Description>
     <Logo>Assets\\StoreLogo.png</Logo>

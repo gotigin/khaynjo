@@ -127,9 +127,11 @@ value here, only where it lives. No costs or margins (AGENTS.md, Confidential).
   instead of waiting for "Khaynjo"). Product Identity: name
   `Gotigin.KhaynjoPinjo`, publisher `CN=133AEBB7-60E1-4947-BB31-A7C8E52EAB8A`,
   publisher display `Gotigin`, family `Gotigin.KhaynjoPinjo_c2rthac0dwa0a`,
-  Store id `9P797D4TZJ9R`. Store and Start menu say KhaynjoPinjo; screens in
-  the app say Khaynjo. Build:
-  `KUMKAJ_MSIX_NAME=KhaynjoPinjo KUMKAJ_MSIX_IDENTITY=Gotigin.KhaynjoPinjo
+  Store id `9P797D4TZJ9R`. Owner's rule (2026-12-27, 23:41 IST): KhaynjoPinjo
+  is the Microsoft Store name only; everywhere else it is Khaynjo, including
+  the Start menu, tile and "Start with this computer". Build:
+  `KUMKAJ_MSIX_NAME=Khaynjo KUMKAJ_MSIX_STORE_NAME=KhaynjoPinjo
+  KUMKAJ_MSIX_IDENTITY=Gotigin.KhaynjoPinjo
   KUMKAJ_MSIX_PUBLISHER='CN=133AEBB7-60E1-4947-BB31-A7C8E52EAB8A'
   KUMKAJ_MSIX_PUBLISHER_DISPLAY=Gotigin ./apps/khaynjo/scripts/msix.sh`.
   A trial build (no dish photo fix, not for upload) is in
