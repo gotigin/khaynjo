@@ -56,6 +56,7 @@ pub mod schemes;
 pub mod snack;
 pub mod startup;
 pub mod store_package;
+pub mod shop_lock;
 pub mod store;
 pub mod suggest;
 #[doc(hidden)]

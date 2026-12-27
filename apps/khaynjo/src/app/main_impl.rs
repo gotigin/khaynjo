@@ -844,6 +844,14 @@ impl App {
             if floor_ours {
                 self.floor_area_drag_autoscroll(cx);
             }
+            let reveal = line_action_reveal_frame()
+                .lock()
+                .unwrap()
+                .filter(|(frame, _)| e.set.contains(frame))
+                .map(|(_, left)| left);
+            if let Some(left) = reveal {
+                self.reveal_line_action_panel(cx, left);
+            }
             let accordion_ours = accordion_frame()
                 .lock()
                 .unwrap()

@@ -299,8 +299,11 @@ fn set_status(&mut self, cx: &mut Cx, msg: impl Into<String>) {
                             .unwrap_or(false)
                     });
                 }
+                // Another copy of the app that already has this shop open
+                // runs its cloud sync: never two at once (shop_lock.rs).
                 if let Some(db) = db_path
-                    && cloud_auth::load_session(&db).is_some() {
+                    && cloud_auth::load_session(&db).is_some()
+                    && db.parent().is_none_or(|dir| shop_lock::claim(dir).is_ok()) {
                         ensure_cloud_sync_loop(db);
                     }
             }
@@ -327,7 +330,12 @@ fn set_status(&mut self, cx: &mut Cx, msg: impl Into<String>) {
             let server_books = {
                 let st = app_state().lock().unwrap();
                 match st.store.as_ref() {
-                    Some(store) if store.device_role().ok().flatten().as_deref() == Some("server") => {
+                    // Started with the computer while another copy already
+                    // serves this shop: leave it to that one (shop_lock.rs).
+                    Some(store)
+                        if store.device_role().ok().flatten().as_deref() == Some("server")
+                            && store.db_path().parent().is_none_or(|dir| shop_lock::claim(dir).is_ok()) =>
+                    {
                         let path = store.db_path().to_path_buf();
                         if store.extra_tills_allowed().unwrap_or(false) && net::ensure_server(path.clone()).is_ok() {
                             firewall_job(|| Ok(net::firewall_allows_phones()));

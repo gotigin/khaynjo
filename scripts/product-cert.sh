@@ -899,6 +899,15 @@ run_store() {
         echo "WARNING: mapping.txt missing under $aab_dir"
       fi
     fi
+    # Release packages without Google sign-in still build (2026-12-26):
+    # refuse them here.
+    if [[ "$app" == "khaynjo" ]]; then
+      echo "== Google sign-in in release packages =="
+      shopt -s nullglob
+      sign_in_pkgs=("$aab_dir"/*.aab "$aab_dir"/*.apk dist/Khaynjo-*.msix dist/${app}-windows/kumkaj-khaynjo.exe)
+      shopt -u nullglob
+      bash "$ROOT/scripts/check-release-sign-in.sh" "${sign_in_pkgs[@]}"
+    fi
     # Refuse store green if UI tier did not pass this run (launch+sidebar).
     if [[ ! -f "$OUT/ui.PASS" ]] && [[ ! -f "$OUT/ui/SKIP" ]]; then
       echo "FAIL: UI tier not green — refuse Play-ready claim" >&2
