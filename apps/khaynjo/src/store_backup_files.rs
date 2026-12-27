@@ -248,6 +248,11 @@ impl Store {
     /// Photos and attached files the books point to that are not on this
     /// device: dish and category photos, shop pictures, attachments.
     pub fn missing_picture_count(&self) -> Result<usize, String> {
+        Ok(self.missing_photo_count()? + self.missing_attachment_count()?)
+    }
+
+    /// Dish, category and shop pictures the books point to that are not here.
+    pub fn missing_photo_count(&self) -> Result<usize, String> {
         let shop = self.shop_dir();
         let exists = |kind: Kind, name: &str| safe_relative(name).is_some_and(|rel| kind.dir(&shop).join(rel).is_file());
         let mut missing = 0;
@@ -269,6 +274,14 @@ impl Store {
             stmt.query_map([], |r| r.get(0)).map_err(|e| e.to_string())?.collect::<Result<_, _>>().map_err(|e| e.to_string())?
         };
         missing += brand.iter().filter(|k| !exists(Kind::Brand, &k["custom:".len()..])).count();
+        Ok(missing)
+    }
+
+    /// Attached files (bill photos, PDFs, notes files) of sales, parties and
+    /// expenses that are not here.
+    pub fn missing_attachment_count(&self) -> Result<usize, String> {
+        let shop = self.shop_dir();
+        let exists = |kind: Kind, name: &str| safe_relative(name).is_some_and(|rel| kind.dir(&shop).join(rel).is_file());
         let files: Vec<(String, String, String)> = {
             let mut stmt = self
                 .conn
@@ -279,11 +292,10 @@ impl Store {
                 .collect::<Result<_, _>>()
                 .map_err(|e| e.to_string())?
         };
-        missing += files
+        Ok(files
             .iter()
             .filter(|(kind, id, name)| !exists(Kind::Attachment, &format!("{kind}/{}/{name}", id.trim())))
-            .count();
-        Ok(missing)
+            .count())
     }
 
     /// After restoring a backup made before backups carried the shop's
@@ -425,6 +437,21 @@ mod tests {
         let books = old.join("khaynjo.sqlite3");
         let same = Store::restore_from_to_path(&backup, &books).unwrap();
         assert_eq!(same.take_pictures_missing_after_restore().unwrap(), 0);
+    }
+
+    #[test]
+    fn missing_photos_and_attached_files_are_counted_apart() {
+        // A cloud restore brings photos back but no attached files: the
+        // warning after it counts only the attached files.
+        let (store, shop) = shop_with_files();
+        assert_eq!(store.missing_photo_count().unwrap(), 0);
+        assert_eq!(store.missing_attachment_count().unwrap(), 0);
+        fs::remove_dir_all(shop.join("attachments")).unwrap();
+        assert_eq!(store.missing_attachment_count().unwrap(), 1);
+        assert_eq!(store.missing_photo_count().unwrap(), 0);
+        fs::remove_dir_all(shop.join("brand_images")).unwrap();
+        assert_eq!(store.missing_photo_count().unwrap(), 1);
+        assert_eq!(store.missing_picture_count().unwrap(), 2);
     }
 
     #[test]

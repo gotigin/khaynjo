@@ -510,7 +510,25 @@ impl App {
             }
             None => done,
         };
-        app_state().lock().unwrap().status = shown.text.clone();
-        self.show_shown(cx, shown);
+        // Khaynjo Cloud keeps dish photos and shop pictures but not the files
+        // attached to sales, parties and expenses: say how many did not come
+        // back, so the owner does not find out only when opening one.
+        let missing = {
+            let st = app_state().lock().unwrap();
+            let n = st.store.as_ref().and_then(|s| s.missing_attachment_count().ok()).unwrap_or(0);
+            (n > 0).then(|| st.t("cloud_restore_files_missing").replace("{n}", &n.to_string()))
+        };
+        match missing {
+            Some(warn) => {
+                let text = format!("{} {}", shown.text, warn);
+                app_state().lock().unwrap().status = text.clone();
+                self.put_status_line(cx, &text);
+                self.put_snack(cx, SnackKind::Warn, text);
+            }
+            None => {
+                app_state().lock().unwrap().status = shown.text.clone();
+                self.show_shown(cx, shown);
+            }
+        }
     }
 }

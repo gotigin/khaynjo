@@ -4471,10 +4471,19 @@ impl App {
                 if let Some(reason) = report.blocked_reason {
                     return Ok(reason);
                 }
-                Ok(format!(
+                let mut done = format!(
                     "Restored from cloud: received {} · applied {}",
                     report.pulled, report.applied
-                ))
+                );
+                // The cloud keeps no attached files: say how many are not here.
+                let missing = store.missing_attachment_count().unwrap_or(0);
+                if missing > 0 {
+                    done = format!(
+                        "{done}. {}",
+                        app_t("cloud_restore_files_missing").replace("{n}", &missing.to_string())
+                    );
+                }
+                Ok(done)
             })();
             post_cloud_sync_note(msg);
         });
