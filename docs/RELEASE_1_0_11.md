@@ -110,7 +110,7 @@ schema 2 (`migrate_1_to_2`, snapshot first). Branch rules:
 15. **Owner**, Partner Center: upload the MSIX, What's new, description,
     **manual publish** (held until certification passes).
 16. **Owner**: when both stores have passed review, publish both.
-17. **Agent**: tag `v1.0.11` on `main`; update
+17. **Agent**: tag `v1.0.11` on `main` (done 2026-12-27, on 6c0e646, after Play published code 10; Microsoft Store still to come); update
     [`PRODUCTION_READINESS.md`](PRODUCTION_READINESS.md) and project memory
     with the live revisions.
 

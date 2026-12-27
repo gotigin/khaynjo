@@ -16,9 +16,11 @@ Claude has taken over from Cursor; Cursor has stopped.
   Never merge it. No other pull request is open.
 - GO-LIVE 2026-12-27: `pre-production` merged into `main` (PR 98, f3aaac0).
   Bug-fix release in `main` (PR 105, 6c0e646). Live cloud is ECS rev 23
-  (fall back to rev 22). Site deployed from `main` 6c0e646. Play 1.0.11
-  (code 10) submitted for review 17:26 IST. Microsoft Store moves to the
-  company account (LIVE_STATE.md).
+  (fall back to rev 22). Site deployed from `main` 6c0e646. **Play 1.0.11
+  (code 10) is published** (27 Dec); tag `v1.0.11` on 6c0e646. Microsoft
+  Store moves to the company account: KhaynjoOldApp submitted to the
+  personal account, the company package waits for the name "Khaynjo"
+  (LIVE_STATE.md).
 - FOUND 2026-12-27; the owner wants every one fixed BEFORE 1.0.11 is
   released (no known bug ships). The Play submission is on hold until
   then, and the packages are rebuilt (Play `version_code` 10) after the
