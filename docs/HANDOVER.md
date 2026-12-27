@@ -15,9 +15,9 @@ Claude has taken over from Cursor; Cursor has stopped.
   81–85, 87, 88 and 91–96 are in. PR 86 is closed. Agent mailbox is draft PR 78.
   Never merge it. No other pull request is open.
 - GO-LIVE 2026-12-27: `pre-production` merged into `main` (PR 98, f3aaac0).
-  Live cloud is ECS rev 19 (rev 18 + staff PIN key; old code is rev 17).
-  Onsite payments, site deploy (blocked by PR 99) and store uploads still
-  to do. What is live, the permanent PIN key and how to go back:
+  Live cloud is ECS rev 20 (staff PIN key and onsite payments on; fall
+  back to rev 19; old code is rev 17). Site deploy (blocked by PR 99) and
+  store uploads still to do. What is live, the permanent PIN key and how to go back:
   [`LIVE_STATE.md`](LIVE_STATE.md). Live app is still 1.0.10.
 - FINAL store packages built from 2a275d6 on 2026-12-27 in
   `local/wt-final-2026-12-27/dist`, copied with SHA256SUMS.txt to
