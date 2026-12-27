@@ -1679,6 +1679,19 @@ runs `VACUUM INTO`, so the file is one self-contained `.sqlite3` with every sale
 customer, credit balance, staff row and PIN *hash* in it. There is no password on
 the file and no encryption at rest.
 
+**The shop's files are in it too** (Khaynjo, 2026-12-27). After `VACUUM INTO`,
+`backup_to` adds a `backup_files` table (`kind`, `path`, `bytes`) holding dish and
+category photos (`item_images/`, top level only — `item_images/lan/` is a till's
+cache), shop pictures (`brand_images/`: logo, stamp, payment QR, shop mark),
+attachments (`attachments/<entity>/<id>/…`) and `printers.json`. A restore copies
+the whole file into the books; the next `Store` open writes the files out beside
+the books and drops the table (`store_backup_files.rs`). `printers.json` is only
+written when the till has no printers of its own. Books restored by an older
+build keep the table until this build opens them. A backup made before this has
+no table: the restore warns how many photos or attached files are missing
+(`restore_pictures_missing`) and points to a setup file or Khaynjo Cloud, which
+both carry dish photos and shop pictures (not attachments).
+
 That means:
 
 - Anyone who can read the backup file can read the shop's whole trading history.
