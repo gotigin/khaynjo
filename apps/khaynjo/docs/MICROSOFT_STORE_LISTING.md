@@ -1,8 +1,19 @@
 # Khaynjo — Microsoft Store listing (en-IN)
 
-Partner Center → Khaynjo → Store listings → English. Identity
-`MearajBhagad.Khaynjo`, Store id `9n89hx706mqt`. Privacy policy URL:
+The Windows app is published as **KhaynjoPinjo** from the company account
+(owner's choice, 2026-12-27; the name "Khaynjo" stays held by the old
+personal-account app). Partner Center → KhaynjoPinjo → Store listings →
+English. Identity `Gotigin.KhaynjoPinjo`, publisher
+`CN=133AEBB7-60E1-4947-BB31-A7C8E52EAB8A` (display `Gotigin`), package family
+`Gotigin.KhaynjoPinjo_c2rthac0dwa0a`, Store id `9P797D4TZJ9R`
+(https://apps.microsoft.com/detail/9P797D4TZJ9R). The old personal app
+(`MearajBhagad.Khaynjo`, Store id `9n89hx706mqt`) is renamed KhaynjoOldApp
+and unavailable to new customers. Privacy policy URL:
 https://khaynjo.com/privacy · Website: https://khaynjo.com
+
+The Store and the Start menu say KhaynjoPinjo; screens inside the app say
+Khaynjo. The description says so in its first line, so nobody thinks it is a
+different product.
 
 Same text as the Play listing ([`PLAY_STORE_LISTING.md`](PLAY_STORE_LISTING.md)),
 with the update line for Windows. The Microsoft Store lets non-game apps take
@@ -16,10 +27,10 @@ their own payments, so this one may say where to buy a cloud year
 Restaurant Business Management System
 ```
 
-## Description (≤10,000 characters, 3778 now)
+## Description (≤10,000 characters, 3990 now)
 
 ```
-Khaynjo is a restaurant operating system for dine-in restaurants, cafés, QSRs, counter shops, bakeries and cloud kitchens — built so lunch and dinner keep moving when the internet does not.
+KhaynjoPinjo is Khaynjo for Windows, from Gotigin. Khaynjo is a restaurant operating system for dine-in restaurants, cafés, QSRs, counter shops, bakeries and cloud kitchens — built so lunch and dinner keep moving when the internet does not.
 
 Your books live on the devices you install. No account is needed for day-to-day service, and the app is free forever on your own devices. Khaynjo Cloud is optional: it backs a shop up and brings it back, and is never needed to take an order or close a bill.
 
@@ -72,7 +83,7 @@ KHAYNJO CLOUD (OPTIONAL)
 Sign in with email, Google, Microsoft or GitHub and link your shop. It backs up as you work, restores the whole shop after a reinstall or a new phone, and lets you view its sales from another device. Buy or renew a cloud year for your shop at khaynjo.com.
 
 BACKUP & UPDATES
-To update, use the Microsoft Store’s Update — never uninstall and reinstall to get a new version. Save a backup from Settings before you move to a new computer. A backup file is not encrypted — keep it only where the owner trusts.
+To update, use the Microsoft Store’s Update — never uninstall and reinstall to get a new version. Save a backup from Settings before you move to a new computer. Coming from the earlier Windows app (KhaynjoOldApp)? Save a backup file there or let Khaynjo Cloud back up, restore it here, and only then uninstall the old app. A backup file is not encrypted — keep it only where the owner trusts.
 
 START
 Install → create your shop on the main till (or join an existing shop, or restore one from Khaynjo Cloud) → set the Owner PIN → add your menu and start service.
@@ -93,4 +104,34 @@ Setup files: get help setting up your shop without sharing a password
 Optional Khaynjo Cloud: backup, restore after a reinstall, view sales
 Works offline; your books stay on your own devices
 110 languages, including right-to-left
+```
+
+## Keywords (up to 7, ≤30 characters each to be safe, ≤21 words in all)
+
+Not shown to customers. "Khaynjo" first, so a search for it finds
+KhaynjoPinjo.
+
+```
+Khaynjo
+restaurant POS
+restaurant billing
+KOT kitchen order ticket
+GST billing
+cafe billing
+table orders
+```
+
+## Notes for certification (≤2,000 characters, 1046 now)
+
+```text
+KhaynjoPinjo is the Windows app of Khaynjo, a restaurant till by Gotigin Software & Hardware Private Limited. The Store name is KhaynjoPinjo; screens inside the app say Khaynjo, our product name.
+
+No account is needed. On first start choose to create a new shop, enter any shop name, set an Owner PIN, then add a dish and take an order on the Order desk.
+
+Capabilities:
+- runFullTrust: a desktop (Win32) app, packaged as a classic desktop app.
+- internetClientServer and privateNetworkClientServer: phones and tablets on the shop's Wi-Fi connect to this computer (the main till) to send orders, and printers on the shop network are reached from here.
+- Startup task: off by default. It runs only if the user turns on "Start with this computer" in Settings, so the main till keeps serving the shop's other devices.
+
+Khaynjo Cloud (backup and restore) is optional and needs a sign-in. A cloud year is bought on our website, khaynjo.com; the app has no in-app purchases. Test sign-in details, if you need them, are in Additional testing information.
 ```

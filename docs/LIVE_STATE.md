@@ -118,6 +118,24 @@ value here, only where it lives. No costs or margins (AGENTS.md, Confidential).
   Submitted to the personal Partner Center account on 2026-12-27 at 18:11
   IST; Microsoft mailed about 18:50 that it was processed. At 18:51 the
   name "Khaynjo" still showed "Currently in use" there.
-  The company's package waits until that name is free: its display name
-  must be exactly "Khaynjo" (build it with the `KUMKAJ_MSIX_*` settings in
-  PUBLISH_WINDOWS_STORE.md, "Another Store app or account").
+  At 20:57 IST it was still "in use"; the uploaded package has no display
+  name "Khaynjo" left (only the fixed identity, the startup task's internal
+  id and the program file's own details), so Microsoft's side holds it.
+  The old app was made unavailable to new customers that night, so its
+  Store page (9n89hx706mqt) now says KhaynjoOldApp, unavailable.
+- **Company Store app: KhaynjoPinjo** (owner's choice, 2026-12-27 22:54 IST,
+  instead of waiting for "Khaynjo"). Product Identity: name
+  `Gotigin.KhaynjoPinjo`, publisher `CN=133AEBB7-60E1-4947-BB31-A7C8E52EAB8A`,
+  publisher display `Gotigin`, family `Gotigin.KhaynjoPinjo_c2rthac0dwa0a`,
+  Store id `9P797D4TZJ9R`. Store and Start menu say KhaynjoPinjo; screens in
+  the app say Khaynjo. Build:
+  `KUMKAJ_MSIX_NAME=KhaynjoPinjo KUMKAJ_MSIX_IDENTITY=Gotigin.KhaynjoPinjo
+  KUMKAJ_MSIX_PUBLISHER='CN=133AEBB7-60E1-4947-BB31-A7C8E52EAB8A'
+  KUMKAJ_MSIX_PUBLISHER_DISPLAY=Gotigin ./apps/khaynjo/scripts/msix.sh`.
+  A trial build (no dish photo fix, not for upload) is in
+  `khaynjo-wack/TRIAL-NOT-FOR-UPLOAD-KhaynjoPinjo-1.0.11-2026-12-27`. The
+  upload package is built after the dish photo fix is merged. Listing text
+  and certification notes: `apps/khaynjo/docs/MICROSOFT_STORE_LISTING.md`.
+  When it is live, the website's Microsoft Store button
+  (`sites/khaynjo/src/main.rs` MICROSOFT_STORE_URL) moves to
+  https://apps.microsoft.com/detail/9P797D4TZJ9R (needs a site deploy).
