@@ -475,13 +475,27 @@ a table order from dishes to kitchen to paid bill, move to another table,
 kitchen Start / Ready / Done, area tabs dragged to a new order, Columns list,
 add a table, dish photo from the gallery and from a file, add staff and change
 a right, reports and hiding amounts, add a party, an expense with a picked
-file, printer setup — all by injected touch with the TabTip keyboard.
+file, printer setup, first start with a fresh data folder (language list,
+owner PIN, shop name, logo picker, start fresh), a bill photo attached to a
+saved expense - all by injected touch with the TabTip keyboard. The button
+and Menu fixes were also checked on Linux (remote `/touch`) and the Android
+emulator.
 
-**Known**: a swipe that *starts on a button* ends typing (the button takes key
-focus on press, as everywhere); tap the field again. When the closing keyboard
-or a closing suggestion list moves the page, the next tap can need repeating.
-The Menu form inserts a hint line after the name, moving the fields under the
-finger (mouse too). Not verified on Windows 11
+**A swipe that starts on a button keeps typing**: a mouse press on a button
+takes key focus at once; a finger takes it on the tap — at FingerUp, before
+`Clicked` (`Button::touch_focus_pending`, `take_press_focus`). A swipe never
+taps, so the field keeps focus and, on Android, its keyboard (a blur on the
+press hid it there before the page took the gesture). A tap on the button
+still blurs the field. Fields that commit on blur already apply as typed, so
+the click sees the value.
+
+**Layout that moves after a tap** never moves under that tap: the Windows
+keyboard hides only after the finger is up, the Menu status line keeps one
+line even when empty (`menu_status` in a `Fit{min: 20}` view), and the Menu
+name picker opens and closes as the user watches (a tap on Price while it is
+open focuses Price, then the form closes up under the focused field).
+
+Not verified on Windows 11
 (no VM): there TryShow should show the keyboard itself and the window is not
 resized, so the `DidShow` lift path is the one in use. The "i" tips, the
 dropdowns and every row tap are plain taps already.

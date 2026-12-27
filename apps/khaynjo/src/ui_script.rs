@@ -9057,10 +9057,16 @@ script_mod! {
                                 // where the form is: this screen had no status line,
                                 // so "Name required" / "Set a price …" failed
                                 // silently (2026-10-22).
-                                menu_status := WrapLabel{
-                                    body: " "
-                                    font_color: #x69090C
-                                    font_size: 13.
+                                // One line is kept for it even when empty: it appeared
+                                // after the name was typed and pushed every field down
+                                // under a finger on its way to Price (touch, 2026-12-28).
+                                View{
+                                    width: Fill height: Fit{min: FitBound.Abs(20.)}
+                                    menu_status := WrapLabel{
+                                        body: " "
+                                        font_color: #x69090C
+                                        font_size: 13.
+                                    }
                                 }
                                 menu_mode_label := WrapLabel{body: "Adding a new item" font_color: #x69090C font_size: 14.}
                                 menu_name_input := FieldInput{

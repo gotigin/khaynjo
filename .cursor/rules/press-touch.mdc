@@ -33,6 +33,9 @@ Shared Makepad patches (all four apps): `press_capture_cancel`,
 - A touch tap moves focus field to field (`text_input_touch_focus_handoff`):
   the old field never clears focus another field took in the same event, and
   only a tap outside - not a page swipe - ends typing.
+- A mouse press on a button takes key focus; a finger takes it on the tap
+  (FingerUp, before Clicked), so a swipe that began on a button keeps the
+  field being typed in and, on Android, its keyboard.
 - Every app logs `Kumkaj stall:` (≥ 250 ms per event, with `stall_span`
   breakdown and widget-tree counters) and `ui_stall` in diagnostics.
 

@@ -154,7 +154,7 @@ PATCHES=(
   pointer_leave_and_wheel_release   # X11: the wheel's button release is not a mouse-up (it wiped hover: rows that slid under a still pointer stayed lit); X11 + Wayland: the pointer leaving the window sends MouseLeave, as on Windows (the last hovered row stayed lit)
   # Touch screens with no keyboard or mouse (docs/DEV.md § Touch-only tills).
   windows_touch_pointer_keyboard    # Windows: fingers / pens via WM_POINTER (no gesture lag, no press-and-hold right click, no hover left behind), long press, touch keyboard on a tapped field (InputPane / TabTip) with its height as VirtualKeyboard events
-  text_input_touch_focus_handoff    # touch: tapping field to field keeps the new field focused; a page swipe no longer ends typing
+  text_input_touch_focus_handoff    # touch: tapping field to field keeps the new field focused; a page swipe (also one starting on a button) no longer ends typing
 )
 for name in "${PATCHES[@]}"; do
   patch -p1 --forward --fuzz=0 --no-backup-if-mismatch --quiet -d "$VENDOR" \
