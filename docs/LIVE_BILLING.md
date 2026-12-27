@@ -127,7 +127,7 @@ Makes `PIN_SEAL_KEY` in SSM (only if there is none; it is never replaced,
 since a new key would leave every PIN sealed so far unreadable), adds it to
 the task definition as a secret and deploys. Until it is set the API keeps
 no staff PINs (its log says so at start), and a restored shop's team sets
-PINs again. Later `ecs` runs keep it.
+PINs again. Later `ecs` runs keep it. Turned on 2026-12-27; see [`LIVE_STATE.md`](LIVE_STATE.md).
 
 ### 5. Sandbox clean-up (dashboard, 1 minute)
 
