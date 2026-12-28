@@ -155,6 +155,7 @@ PATCHES=(
   # Touch screens with no keyboard or mouse (docs/DEV.md § Touch-only tills).
   windows_touch_pointer_keyboard    # Windows: fingers / pens via WM_POINTER (no gesture lag, no press-and-hold right click, no hover left behind), long press, touch keyboard on a tapped field (InputPane / TabTip) with its height as VirtualKeyboard events
   text_input_touch_focus_handoff    # touch: tapping field to field keeps the new field focused; a page swipe (also one starting on a button) no longer ends typing
+  android_content_uri_name          # Android: Cx::content_uri_name, the picked file's own name (MakepadActivity-share.java contentUriName)
 )
 for name in "${PATCHES[@]}"; do
   patch -p1 --forward --fuzz=0 --no-backup-if-mismatch --quiet -d "$VENDOR" \
