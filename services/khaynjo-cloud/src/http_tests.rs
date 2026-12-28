@@ -1989,6 +1989,31 @@ async fn pg_agent_attribution_and_commission() {
         400,
         "agent_role_not_allowed",
     );
+
+    // An agent's own sales part (owner, 2026-12-28: it may differ from
+    // agent to agent). It counts for purchases started from now on; the
+    // one already paid keeps its 10%.
+    api.ops_ok("POST", "/v1/ops/agents/ag_demo/terms", Some(json!({ "sales_percent": 15 }))).await;
+    let second = api.shop(owner, Some("Second agent shop")).await;
+    let started = api
+        .ok(
+            "POST",
+            "/v1/billing/checkout",
+            owner,
+            Some(json!({ "plan_id": "live_cloud", "books_id": second, "quota_gb": 12, "agent_id": "ag_demo", "purchase_role": "sales" })),
+        )
+        .await;
+    // A change after the checkout started does not touch it.
+    api.ops_ok("POST", "/v1/ops/agents/ag_demo/terms", Some(json!({ "sales_percent": 5 }))).await;
+    api.ok("POST", "/v1/billing/sandbox/complete", owner, Some(json!({ "checkout_id": started["checkout_id"] }))).await;
+    let owed: Vec<i64> = sqlx::query_scalar(
+        "SELECT owed_paise FROM agent_commission_entries WHERE books_id = ANY($1) ORDER BY owed_paise",
+    )
+    .bind(vec![shop, second])
+    .fetch_all(&api.pool)
+    .await
+    .unwrap();
+    assert_eq!(owed, vec![50_000, 84_000], "10% of ₹5,000 kept; 15% of ₹5,600 for the second");
 }
 
 /// The agent role matrix of CLOUD_PLANS.md §2.5 end to end: which roles the
@@ -4004,6 +4029,61 @@ async fn pg_onsite_payment_plan_per_agent_and_job() {
     let ops = api.ops_ok("GET", &format!("/v1/ops/onsite/jobs/{job_ref2}"), None).await;
     assert_eq!(ops["job"]["payouts"].as_array().unwrap().len(), 1);
     assert_eq!(ops["job"]["payout_plan"], "100@running+10");
+
+    // The share and the quote maximum are defaults too (owner, 2026-12-28:
+    // such values change and differ from agent to agent): 25% to Gotigin
+    // unless agreed otherwise with one agent, or for one job at approval.
+    // The agent sees their own before quoting; an approved job keeps what
+    // it was approved with.
+    let terms_path = format!("/v1/ops/agents/{agent}/terms");
+    let terms = |body: Value| api.ops("POST", &terms_path, Some(body));
+    refused("a share above 90%", terms(json!({ "gotigin_share_percent": 95 })).await, 400, "bad_request");
+    refused("a sales part above 50%", terms(json!({ "sales_percent": 60 })).await, 400, "bad_request");
+    refused("a reset of nothing known", terms(json!({ "reset": ["days"] })).await, 400, "bad_request");
+    refused("terms for nobody", api.ops("POST", "/v1/ops/agents/AG-NOPE/terms", Some(json!({ "gotigin_share_percent": 30 }))).await, 404, "agent_not_found");
+    refused("terms without the ops token", api.send("POST", &format!("/v1/ops/agents/{agent}/terms"), None, Some(json!({ "gotigin_share_percent": 0 }))).await, 401, "unauthorized");
+    let now = api.ops_ok("GET", &format!("/v1/ops/agents/{agent}/terms"), None).await;
+    assert_eq!((now["terms"]["gotigin_share_percent"].as_f64(), now["terms"]["share_own"].as_bool()), (Some(25.0), Some(false)), "{now}");
+    assert_eq!(now["terms"]["sales_percent"].as_f64(), Some(10.0));
+    let own = api.ops_ok("POST", &format!("/v1/ops/agents/{agent}/terms"), Some(json!({ "gotigin_share_percent": 30, "max_inr": 15_000 }))).await;
+    assert_eq!((own["terms"]["gotigin_share_percent"].as_f64(), own["terms"]["agent_share_percent"].as_f64()), (Some(30.0), Some(70.0)), "{own}");
+    assert_eq!(own["terms"]["max_total_paise"], 1_500_000);
+    let (_id3, job_ref3, token3) = onsite_job(api, customer, &agent).await;
+    // Without the job's own maximum, the agent's ₹15,000 lets ₹12,000 through.
+    api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref3}/max"), Some(json!({ "max_inr": 0 }))).await;
+    let quoted = onsite_quote(api, &token3).await;
+    assert_eq!(quoted["job"]["agent_paise"], 840_000, "70% of ₹12,000 before approval: {quoted}");
+    assert_eq!(quoted["job"]["rules"]["share_percent"].as_f64(), Some(30.0));
+    assert_eq!(quoted["job"]["rules"]["max_total_paise"], 1_500_000, "the agent's own maximum");
+    let approved = api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref3}/approve"), Some(json!({}))).await;
+    assert_eq!((approved["job"]["gotigin_paise"].as_i64(), approved["job"]["agent_paise"].as_i64()), (Some(360_000), Some(840_000)));
+    // One job with its own share, agreed for this job only.
+    let (_id4, job_ref4, token4) = onsite_job(api, customer, &agent).await;
+    onsite_quote(api, &token4).await;
+    refused("a bad share at approval", api.ops("POST", &format!("/v1/ops/onsite/jobs/{job_ref4}/approve"), Some(json!({ "gotigin_share_percent": -1 }))).await, 400, "bad_request");
+    let approved = api.ops_ok("POST", &format!("/v1/ops/onsite/jobs/{job_ref4}/approve"), Some(json!({ "gotigin_share_percent": 40 }))).await;
+    assert_eq!((approved["job"]["gotigin_paise"].as_i64(), approved["job"]["agent_paise"].as_i64()), (Some(480_000), Some(720_000)));
+    let seen = api.ok_as("POST", "/v1/onsite/agent/view", "unused:x@example.test", Some(json!({ "token": token4 }))).await;
+    assert_eq!((seen["job"]["gotigin_share_percent"].as_f64(), seen["job"]["agent_paise"].as_i64()), (Some(40.0), Some(720_000)), "{seen}");
+    assert_eq!(seen["job"]["rules"]["share_percent"].as_f64(), Some(40.0), "the agent page shows the job's own share");
+    // Back to the defaults for later jobs; approved jobs keep theirs.
+    let back = api.ops_ok("POST", &format!("/v1/ops/agents/{agent}/terms"), Some(json!({ "reset": ["share", "max"] }))).await;
+    assert_eq!((back["terms"]["gotigin_share_percent"].as_f64(), back["terms"]["share_own"].as_bool()), (Some(25.0), Some(false)));
+    assert_eq!(back["terms"]["max_total_paise"], 1_000_000);
+    let ops3 = api.ops_ok("GET", &format!("/v1/ops/onsite/jobs/{job_ref3}"), None).await;
+    assert_eq!((ops3["job"]["gotigin_share_bps"].as_i64(), ops3["job"]["agent_paise"].as_i64()), (Some(3_000), Some(840_000)));
+    let ops4 = api.ops_ok("GET", &format!("/v1/ops/onsite/jobs/{job_ref4}"), None).await;
+    assert_eq!(ops4["job"]["agent_paise"], 720_000);
+    let (_id5, _job_ref5, token5) = onsite_job(api, customer, &agent).await;
+    let quoted = onsite_quote(api, &token5).await;
+    assert_eq!(quoted["job"]["agent_paise"], 900_000, "the default 75% again: {quoted}");
+    // The customer never sees a share.
+    let mine = api.ok("GET", "/v1/onsite/jobs", customer, None).await;
+    for j in mine["jobs"].as_array().unwrap() {
+        for k in ["gotigin_share_bps", "gotigin_paise", "agent_paise", "gotigin_share_percent"] {
+            assert!(j.get(k).is_none(), "{k} shown to the customer: {j}");
+        }
+    }
 }
 
 /// Quotes: any total above 0, at most ₹10,000 before tax unless Gotigin
