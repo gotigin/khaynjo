@@ -14,7 +14,12 @@
 //!   agent works for Gotigin, which Paddle's rules allow (a marketplace,
 //!   where the agent would be the seller, they do not).
 //! - Gotigin keeps a share of the whole total, travel included
-//!   (`ONSITE_GOTIGIN_SHARE_BPS`, 25%). The rest is the agent's.
+//!   (`ONSITE_GOTIGIN_SHARE_BPS`, 25%). The rest is the agent's. Like the
+//!   payment days and the quote maximum, the share is a default that
+//!   Gotigin may change for one agent (`agent_terms`, owner 2026-12-28:
+//!   such values change and differ from agent to agent) and for one job
+//!   when approving its quote. A job keeps what it was approved with. The
+//!   customer never sees the split.
 //! - The agent is paid by Gotigin in parts, outside Paddle, by a payment
 //!   plan that is an understanding with each agent (owner, 2026-12-25:
 //!   pay later, it prevents abuse; the days may differ by agent). The
@@ -89,7 +94,8 @@ const OPEN_STATUSES: &[&str] = &["requested", "quoted", "approved", "paid", "don
 /// The owner's numbers, read once at start (`from_env`).
 #[derive(Debug, Clone, PartialEq)]
 pub struct Settings {
-    /// Gotigin's share of the whole total, in basis points (2500 = 25%).
+    /// Gotigin's share of the whole total, in basis points (2500 = 25%),
+    /// unless the agent has their own or the job was approved with another.
     pub share_bps: i32,
     /// The default payment plan for an agent's pay (`ONSITE_PAYOUT_PLAN`);
     /// an agent's own plan, or the one a job is approved with, replaces it.
@@ -290,6 +296,12 @@ pub fn job_plan(job: &Job, s: &Settings) -> Plan {
         .unwrap_or_else(|| s.plan.clone())
 }
 
+/// Gotigin's share for this job: what it was approved with, else the one
+/// agreed with its agent, else the default.
+pub fn job_share(job: &Job, s: &Settings) -> i32 {
+    job.gotigin_share_bps.or(job.agent_share_bps).unwrap_or(s.share_bps)
+}
+
 /// Gotigin's share and the agent's amount of `total` (half a paisa rounds
 /// up to Gotigin). They always add up to `total`.
 pub fn split(total_paise: i64, share_bps: i32) -> (i64, i64) {
@@ -441,6 +453,10 @@ pub struct Job {
     pub approved_at: Option<DateTime<Utc>>,
     pub payout_plan: Option<String>,
     pub agent_plan: Option<String>,
+    /// Gotigin's share agreed with this agent, when it is not the default.
+    pub agent_share_bps: Option<i32>,
+    /// The quote maximum agreed with this agent, when it is not the default.
+    pub agent_max_paise: Option<i64>,
     pub last_note: String,
     pub provider: Option<String>,
     pub payment_ref: Option<String>,
@@ -496,11 +512,13 @@ impl Payout {
 
 const JOB_SELECT: &str = r#"
     SELECT j.*, p.agent_id, p.display_name AS agent_name, p.login_email AS agent_email,
-           a.email AS customer_email, ap.plan AS agent_plan
+           a.email AS customer_email, ap.plan AS agent_plan,
+           t.gotigin_share_bps AS agent_share_bps, t.max_total_paise AS agent_max_paise
     FROM onsite_jobs j
     JOIN internal_people p ON p.person_id = j.agent_person_id
     JOIN accounts a ON a.account_id = j.account_id
     LEFT JOIN onsite_agent_plans ap ON ap.person_id = j.agent_person_id
+    LEFT JOIN agent_terms t ON t.person_id = j.agent_person_id
 "#;
 
 fn job_from(r: &sqlx::postgres::PgRow) -> Job {
@@ -534,6 +552,8 @@ fn job_from(r: &sqlx::postgres::PgRow) -> Job {
         approved_at: r.get("approved_at"),
         payout_plan: r.get("payout_plan"),
         agent_plan: r.get("agent_plan"),
+        agent_share_bps: r.get("agent_share_bps"),
+        agent_max_paise: r.get("agent_max_paise"),
         last_note: r.get("last_note"),
         provider: r.get("provider"),
         payment_ref: r.get("payment_ref"),
@@ -711,7 +731,7 @@ fn planned_parts(job: &Job, s: &Settings) -> Value {
     let agent = match job.agent_paise {
         Some(a) => a,
         None => match job.total_paise {
-            Some(t) => split(t, s.share_bps).1,
+            Some(t) => split(t, job_share(job, s)).1,
             None => return Value::Array(vec![]),
         },
     };
@@ -798,7 +818,7 @@ fn customer_json(job: &Job, payouts: &[Payout], s: &Settings) -> Value {
 /// The agent's view: the customer's request and contact, the quote, what
 /// the agent receives and in which parts.
 fn agent_json(job: &Job, payouts: &[Payout], s: &Settings, now: DateTime<Utc>) -> Value {
-    let share_bps = job.gotigin_share_bps.unwrap_or(s.share_bps);
+    let share_bps = job_share(job, s);
     let cancelled = matches!(job.status.as_str(), "cancelled" | "declined");
     json!({
         "job_ref": job.job_ref,
@@ -827,7 +847,7 @@ fn agent_json(job: &Job, payouts: &[Payout], s: &Settings, now: DateTime<Utc>) -
             "done": job.status == "paid",
         },
         "rules": {
-            "share_percent": f64::from(s.share_bps) / 100.0,
+            "share_percent": f64::from(share_bps) / 100.0,
             "payout_plan": job_plan(job, s).to_string(),
             "max_total_paise": job_max(job, s),
             "max_support_days": s.max_support_days,
@@ -864,6 +884,7 @@ async fn ops_json(pool: &PgPool, job: &Job, payouts: &[Payout], s: &Settings, no
     v["customer_email"] = json!(job.customer_email);
     v["agent"]["email"] = json!(job.agent_email);
     v["gotigin_share_bps"] = json!(job.gotigin_share_bps);
+    v["share_bps_now"] = json!(job_share(job, s));
     v["gotigin_paise"] = json!(job.gotigin_paise);
     v["agent_paise"] = json!(job.agent_paise);
     v["provider"] = json!(job.provider);
@@ -955,6 +976,7 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/v1/ops/onsite/jobs/{job_ref}/reassign", post(ops_reassign))
         .route("/v1/ops/onsite/agents/{agent_id}/pause", post(ops_pause))
         .route("/v1/ops/onsite/agents/{agent_id}/plan", post(ops_agent_plan))
+        .route("/v1/ops/agents/{agent_id}/terms", get(ops_agent_terms_get).post(ops_agent_terms))
         .route("/v1/ops/onsite/jobs/{job_ref}/payouts/{part}/due", post(ops_payout_due))
         .route("/v1/ops/onsite/agents/{agent_id}/unpause", post(ops_unpause))
 }
@@ -1133,7 +1155,7 @@ Gotigin keeps {share}% of the total, travel included; the page shows what you re
 Gotigin checks the quote, the customer pays Gotigin, and Gotigin pays you in parts. \
 Keep this link to yourself: it is how you see and update the job.\n\n{company}\n",
             facts = job_facts(&job),
-            share = f64::from(state.onsite.share_bps) / 100.0,
+            share = f64::from(job_share(&job, &state.onsite)) / 100.0,
             company = state.mail.company_name,
         );
         mail(&state.mail, Some(&job.agent_email), &format!("New onsite job {} for you", job.job_ref), &text).await;
@@ -1166,7 +1188,7 @@ async fn customer_list(State(state): State<Arc<AppState>>, headers: HeaderMap) -
 /// What the customer page says about how jobs work.
 /// The most this job's quote may total before tax.
 pub fn job_max(job: &Job, s: &Settings) -> i64 {
-    job.max_total_paise.unwrap_or(s.max_total_paise)
+    job.max_total_paise.or(job.agent_max_paise).unwrap_or(s.max_total_paise)
 }
 
 fn rules_json(s: &Settings) -> Value {
@@ -1574,7 +1596,7 @@ pub async fn record_payment(
     .bind(txn)
     .execute(&mut *tx)
     .await?;
-    let agent = job.agent_paise.unwrap_or_else(|| split(total, job.gotigin_share_bps.unwrap_or(s.share_bps)).1);
+    let agent = job.agent_paise.unwrap_or_else(|| split(total, job_share(&job, s)).1);
     // The plan the job was approved with. A part that waits for "running"
     // gets its day when the shop runs (mark_running); with the default
     // plan nothing is due at payment, so an agent who never comes has been
@@ -1956,7 +1978,8 @@ async fn agent_quote(State(state): State<Arc<AppState>>, ApiJson(body): ApiJson<
         return api::internal("quote an onsite job", e);
     }
     if let Ok(Some(job)) = job_by_id(&state.pool, job.job_id).await {
-        let (g, a) = split(total, state.onsite.share_bps);
+        let share_bps = job_share(&job, &state.onsite);
+        let (g, a) = split(total, share_bps);
         mail_support(
             &state,
             &format!("[action] onsite job {} quote to check: {}", job.job_ref, rupees(total)),
@@ -1968,7 +1991,7 @@ Check it with the customer if needed, then approve it or send it back (scripts/o
                 job.job_ref,
                 job_facts(&job),
                 quote_lines(&job),
-                format!("{}%", f64::from(state.onsite.share_bps) / 100.0),
+                format!("{}%", f64::from(share_bps) / 100.0),
                 rupees(g),
                 rupees(a),
                 job.job_ref,
@@ -2144,6 +2167,18 @@ struct ApproveBody {
     /// agent's usual one (e.g. "25@paid,75@running+30").
     #[serde(default)]
     plan: Option<String>,
+    /// Gotigin's share for this job only, in percent (e.g. 35), when it
+    /// differs from the agent's usual one.
+    #[serde(default)]
+    gotigin_share_percent: Option<f64>,
+}
+
+/// A share in percent (0 to 90, two decimals at most) as basis points.
+pub fn share_bps_of(percent: f64) -> Option<i32> {
+    if !percent.is_finite() || !(0.0..=90.0).contains(&percent) {
+        return None;
+    }
+    Some((percent * 100.0).round() as i32)
 }
 
 async fn ops_approve(
@@ -2166,11 +2201,17 @@ async fn ops_approve(
             &format!("the quote is above this job's maximum of {}; allow more first (max) or send it back", rupees(job_max(&job, s))),
         );
     }
-    let (g, a) = split(total, s.share_bps);
-    let sets = format!(
-        ", approved_at = now(), gotigin_share_bps = {}, gotigin_paise = {g}, agent_paise = {a}",
-        s.share_bps
-    );
+    // This job's own share when Gotigin agreed one with the agent, else the
+    // agent's usual one, else the default.
+    let share_bps = match body.gotigin_share_percent {
+        None => job_share(&job, s),
+        Some(p) => match share_bps_of(p) {
+            Some(b) => b,
+            None => return bad("gotigin_share_percent: a number from 0 to 90"),
+        },
+    };
+    let (g, a) = split(total, share_bps);
+    let sets = format!(", approved_at = now(), gotigin_share_bps = {share_bps}, gotigin_paise = {g}, agent_paise = {a}");
     let plan = match body.plan.as_deref().map(str::trim).filter(|p| !p.is_empty()) {
         None => job_plan(&job, s),
         Some(raw) => match Plan::parse(raw) {
@@ -2178,7 +2219,7 @@ async fn ops_approve(
             None => return bad("plan: parts like 50@running+20,50@running+45 that add up to 100"),
         },
     };
-    let kind_detail = format!("share_bps={} gotigin={g} agent={a} plan={plan} {note}", s.share_bps);
+    let kind_detail = format!("share_bps={share_bps} gotigin={g} agent={a} plan={plan} {note}");
     let mut tx = match state.pool.begin().await {
         Ok(t) => t,
         Err(e) => return api::internal("approve an onsite job", e),
@@ -2920,6 +2961,136 @@ async fn ops_agent_plan(
         .flatten();
     let plan = plan.as_deref().and_then(Plan::parse).unwrap_or_else(|| state.onsite.plan.clone());
     Json(json!({ "ok": true, "agent_id": agent.agent_id, "plan": plan.to_string(), "plan_text": plan.describe() })).into_response()
+}
+
+#[derive(Deserialize)]
+struct TermsBody {
+    /// Gotigin's share of this agent's onsite jobs, in percent (0 to 90).
+    #[serde(default)]
+    gotigin_share_percent: Option<f64>,
+    /// The most this agent's quotes may total before tax, in rupees.
+    #[serde(default)]
+    max_inr: Option<i64>,
+    /// This agent's part of a shop's first cloud year, in percent (0 to 50).
+    #[serde(default)]
+    sales_percent: Option<f64>,
+    /// Back to the default: any of "share", "max", "sales".
+    #[serde(default)]
+    reset: Vec<String>,
+}
+
+/// One agent's terms (share, quote maximum, sales part) as they stand,
+/// each with whether it is the agent's own or the default.
+async fn terms_json(state: &AppState, person_id: Uuid, agent_id: &str) -> Result<Value, sqlx::Error> {
+    let row = sqlx::query("SELECT gotigin_share_bps, max_total_paise, sales_rate_bps FROM agent_terms WHERE person_id = $1")
+        .bind(person_id)
+        .fetch_optional(&state.pool)
+        .await?;
+    let get_i32 = |k: &str| row.as_ref().and_then(|r| r.get::<Option<i32>, _>(k));
+    let share = get_i32("gotigin_share_bps");
+    let max = row.as_ref().and_then(|r| r.get::<Option<i64>, _>("max_total_paise"));
+    let sales = get_i32("sales_rate_bps");
+    let plan: Option<String> = sqlx::query_scalar("SELECT plan FROM onsite_agent_plans WHERE person_id = $1")
+        .bind(person_id)
+        .fetch_optional(&state.pool)
+        .await?;
+    let share_bps = share.unwrap_or(state.onsite.share_bps);
+    let plan_now = plan.as_deref().and_then(Plan::parse).unwrap_or_else(|| state.onsite.plan.clone());
+    Ok(json!({
+        "agent_id": agent_id,
+        "gotigin_share_percent": f64::from(share_bps) / 100.0,
+        "agent_share_percent": f64::from(10_000 - share_bps) / 100.0,
+        "share_own": share.is_some(),
+        "max_total_paise": max.unwrap_or(state.onsite.max_total_paise),
+        "max_own": max.is_some(),
+        "sales_percent": f64::from(sales.unwrap_or_else(crate::agents::default_sales_rate_bps)) / 100.0,
+        "sales_own": sales.is_some(),
+        "payout_plan": plan_now.to_string(),
+        "payout_plan_text": plan_now.describe(),
+        "plan_own": plan.is_some(),
+    }))
+}
+
+/// What is agreed with one agent now.
+async fn ops_agent_terms_get(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(agent_id): Path<String>) -> Response {
+    if let Err(r) = require_ops(&state, &headers) {
+        return r;
+    }
+    let agent = match crate::db::active_agent_by_public_id(&state.pool, &agent_id).await {
+        Ok(Some(a)) => a,
+        Ok(None) => return api::refuse(StatusCode::NOT_FOUND, code::AGENT_NOT_FOUND, "no active agent with that agent id"),
+        Err(e) => return api::internal("look up the agent", e),
+    };
+    match terms_json(&state, agent.person_id, &agent.agent_id).await {
+        Ok(v) => Json(json!({ "ok": true, "terms": v })).into_response(),
+        Err(e) => api::internal("read an agent's terms", e),
+    }
+}
+
+/// Set or reset what is agreed with one agent, for what is agreed from now
+/// on: onsite jobs approved later, purchases started later. Jobs already
+/// approved and purchases already made keep theirs.
+async fn ops_agent_terms(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    Path(agent_id): Path<String>,
+    ApiJson(body): ApiJson<TermsBody>,
+) -> Response {
+    if let Err(r) = require_ops(&state, &headers) {
+        return r;
+    }
+    let agent = match crate::db::active_agent_by_public_id(&state.pool, &agent_id).await {
+        Ok(Some(a)) => a,
+        Ok(None) => return api::refuse(StatusCode::NOT_FOUND, code::AGENT_NOT_FOUND, "no active agent with that agent id"),
+        Err(e) => return api::internal("look up the agent", e),
+    };
+    {
+        let share = match body.gotigin_share_percent.map(share_bps_of) {
+            Some(None) => return bad("gotigin_share_percent: a number from 0 to 90"),
+            v => v.flatten(),
+        };
+        let max = match body.max_inr {
+            Some(m) if !(1..=1_00_00_000).contains(&m) => return bad("max_inr: whole rupees above 0"),
+            m => m.map(|m| m * 100),
+        };
+        let sales = match body.sales_percent {
+            Some(p) if !p.is_finite() || !(0.0..=50.0).contains(&p) => return bad("sales_percent: a number from 0 to 50"),
+            p => p.map(|p| (p * 100.0).round() as i32),
+        };
+        let mut reset = [false; 3];
+        for r in &body.reset {
+            match r.trim() {
+                "share" => reset[0] = true,
+                "max" => reset[1] = true,
+                "sales" => reset[2] = true,
+                _ => return bad("reset: any of share, max, sales"),
+            }
+        }
+        let res = sqlx::query(
+            "INSERT INTO agent_terms (person_id, gotigin_share_bps, max_total_paise, sales_rate_bps) VALUES ($1, $2, $3, $4) \
+             ON CONFLICT (person_id) DO UPDATE SET \
+               gotigin_share_bps = CASE WHEN $5 THEN NULL ELSE COALESCE($2, agent_terms.gotigin_share_bps) END, \
+               max_total_paise = CASE WHEN $6 THEN NULL ELSE COALESCE($3, agent_terms.max_total_paise) END, \
+               sales_rate_bps = CASE WHEN $7 THEN NULL ELSE COALESCE($4, agent_terms.sales_rate_bps) END, \
+               updated_at = now()",
+        )
+        .bind(agent.person_id)
+        .bind(if reset[0] { None } else { share })
+        .bind(if reset[1] { None } else { max })
+        .bind(if reset[2] { None } else { sales })
+        .bind(reset[0])
+        .bind(reset[1])
+        .bind(reset[2])
+        .execute(&state.pool)
+        .await;
+        if let Err(e) = res {
+            return api::internal("set an agent's terms", e);
+        }
+    }
+    match terms_json(&state, agent.person_id, &agent.agent_id).await {
+        Ok(v) => Json(json!({ "ok": true, "terms": v })).into_response(),
+        Err(e) => api::internal("read an agent's terms", e),
+    }
 }
 
 #[derive(Deserialize)]

@@ -643,6 +643,15 @@ pub async fn active_agent_by_public_id(
     }))
 }
 
+/// The sales rate agreed with this agent, when it is not the default.
+pub async fn agent_sales_rate_bps(pool: &PgPool, person_id: Uuid) -> Result<Option<i32>, sqlx::Error> {
+    let v: Option<Option<i32>> = sqlx::query_scalar("SELECT sales_rate_bps FROM agent_terms WHERE person_id = $1")
+        .bind(person_id)
+        .fetch_optional(pool)
+        .await?;
+    Ok(v.flatten())
+}
+
 /// Insert an active agent (ops / local seed). Fails if agent_id or login_email collide.
 pub async fn insert_internal_agent(
     pool: &PgPool,

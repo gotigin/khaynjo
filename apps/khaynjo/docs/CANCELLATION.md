@@ -60,7 +60,7 @@ counted from that confirmation).
   its support days end. The agent's payments not yet made stop at once, and
   we speak to you and the agent. No refund is made without our decision. If
   we agree to a refund, you get back **the part not yet paid to the agent**,
-  with the tax on it. Gotigin's 25% share of the job and the parts already
+  with the tax on it. Gotigin's share of the job and the parts already
   paid to the agent are not refunded.
 - **If the agent never came** (tell us before you confirm your shop is
   running), we first send you another agent at the price you paid. If we

@@ -76,6 +76,27 @@ impl PurchaseRole {
     }
 }
 
+/// The sales agent's part of a shop's first cloud year when nothing else
+/// is agreed with that agent (`SALES_COMMISSION_BPS`, 1000 = 10%; 0 to
+/// 5000). Read once. An agent's own rate is in `agent_terms`.
+pub fn default_sales_rate_bps() -> i32 {
+    static RATE: std::sync::OnceLock<i32> = std::sync::OnceLock::new();
+    *RATE.get_or_init(|| parse_sales_rate(std::env::var("SALES_COMMISSION_BPS").ok().as_deref()))
+}
+
+pub fn parse_sales_rate(raw: Option<&str>) -> i32 {
+    match raw.map(str::trim).filter(|v| !v.is_empty()) {
+        None => PurchaseRole::Sales.rate_bps(),
+        Some(v) => match v.parse::<i32>() {
+            Ok(n) if (0..=5_000).contains(&n) => n,
+            _ => {
+                tracing::error!(value = %v, "SALES_COMMISSION_BPS not understood (0 to 5000); 10% is used");
+                PurchaseRole::Sales.rate_bps()
+            }
+        },
+    }
+}
+
 /// Roles the customer may pick for this agent + shop state.
 ///
 /// `already_purchased`: shop already has live cloud in term or grace.
@@ -111,6 +132,14 @@ mod tests {
         PurchaseRole::Support,
         PurchaseRole::SalesAndSupport,
     ];
+
+    #[test]
+    fn the_sales_rate_setting() {
+        assert_eq!(parse_sales_rate(None), 1_000);
+        assert_eq!(parse_sales_rate(Some(" 1500 ")), 1_500);
+        assert_eq!(parse_sales_rate(Some("9000")), 1_000);
+        assert_eq!(parse_sales_rate(Some("ten")), 1_000);
+    }
 
     #[test]
     fn old_rows_keep_their_rates() {

@@ -4,8 +4,9 @@
 #
 #   ./scripts/onsite-jobs.sh list [due|open|<status>]   jobs (default: open)
 #   ./scripts/onsite-jobs.sh show <ref>                  one job, its parts and events
-#   ./scripts/onsite-jobs.sh approve <ref> [plan]        let the customer see and pay the quote;
-#        a plan here is this job's own (else the agent's, else the default)
+#   ./scripts/onsite-jobs.sh approve <ref> [plan] [--share <percent>]
+#        let the customer see and pay the quote; a plan or a share here is
+#        this job's own (else the agent's, else the default)
 #   ./scripts/onsite-jobs.sh send-back <ref> <note>      ask the agent for a new quote
 #   ./scripts/onsite-jobs.sh max <ref> <rupees> [note]   allow this job more than the usual
 #        ₹10,000 before tax (only Gotigin can; 0 = back to the usual)
@@ -27,6 +28,13 @@
 #        on; no plan = back to the default. A plan is parts like
 #        50@running+20,50@running+45 (50% 20 days after the shop is running)
 #        or 25@paid,75@running+30 (25% at payment); they add up to 100.
+#   ./scripts/onsite-jobs.sh terms <agent_id> [--share <percent>] [--max <rupees>]
+#        [--sales <percent>] [--reset share,max,sales]
+#        what is agreed with one agent, for what is agreed from now on:
+#        Gotigin's share of their onsite jobs, the most their quote may be
+#        before tax, their part of a shop's first cloud year. No option =
+#        show them. Jobs already approved and purchases already made keep
+#        theirs. (The payment days: `plan` above.)
 #   ./scripts/onsite-jobs.sh due <ref> <part> <now|2027-01-20T10:00:00+05:30> [note]
 #        pay a part earlier or later, as agreed with the agent (an open
 #        complaint still holds it)
@@ -42,7 +50,7 @@
 set -euo pipefail
 
 API="${KHAYNJO_CLOUD_API:-https://api.khaynjo.com}"
-usage() { sed -n '2,41p' "$0"; exit 2; }
+usage() { sed -n '2,48p' "$0"; exit 2; }
 [[ $# -ge 1 ]] || usage
 [[ "$1" == "-h" || "$1" == "--help" ]] && usage
 : "${KHAYNJO_OPS_TOKEN:?set KHAYNJO_OPS_TOKEN}"
@@ -72,7 +80,41 @@ case "$cmd" in
   show)
     call GET "/v1/ops/onsite/jobs/$(ref_of "${1:-}")" ;;
   approve)
-    call POST "/v1/ops/onsite/jobs/$(ref_of "${1:-}")/approve" "$(jq -n --arg p "${2:-}" '{plan:$p}')" ;;
+    [[ $# -ge 1 ]] || usage
+    ref="$1"; shift
+    plan="" share=""
+    while [[ $# -gt 0 ]]; do
+      case "$1" in
+        --share) share="${2:?--share needs a percent}"; shift 2 ;;
+        *) plan="$1"; shift ;;
+      esac
+    done
+    [[ -z "$share" || "$share" =~ ^[0-9]+(\.[0-9]+)?$ ]] || { echo "error: --share is a percent like 25" >&2; exit 2; }
+    call POST "/v1/ops/onsite/jobs/$(ref_of "$ref")/approve" \
+      "$(jq -n --arg p "$plan" --arg s "$share" '{plan:$p} + (if $s == "" then {} else {gotigin_share_percent:($s|tonumber)} end)')" ;;
+  terms)
+    [[ $# -ge 1 ]] || usage
+    agent="$(ref_of "$1")"; shift
+    [[ $# -eq 0 ]] && { call GET "/v1/ops/agents/$agent/terms"; exit 0; }
+    share="" max="" sales="" reset=""
+    while [[ $# -gt 0 ]]; do
+      case "$1" in
+        --share) share="${2:?}"; shift 2 ;;
+        --max) max="${2:?}"; shift 2 ;;
+        --sales) sales="${2:?}"; shift 2 ;;
+        --reset) reset="${2:?}"; shift 2 ;;
+        *) echo "unknown arg: $1" >&2; usage ;;
+      esac
+    done
+    for v in "$share" "$sales"; do
+      [[ -z "$v" || "$v" =~ ^[0-9]+(\.[0-9]+)?$ ]] || { echo "error: a percent is a number like 25" >&2; exit 2; }
+    done
+    [[ -z "$max" || "$max" =~ ^[0-9]+$ ]] || { echo "error: --max is whole rupees" >&2; exit 2; }
+    call POST "/v1/ops/agents/$agent/terms" "$(jq -n --arg s "$share" --arg m "$max" --arg l "$sales" --arg r "$reset" '
+      (if $s == "" then {} else {gotigin_share_percent:($s|tonumber)} end)
+      + (if $m == "" then {} else {max_inr:($m|tonumber)} end)
+      + (if $l == "" then {} else {sales_percent:($l|tonumber)} end)
+      + {reset: ($r | split(",") | map(select(. != "")))}')" ;;
   max)
     [[ $# -ge 2 && "$2" =~ ^[0-9]+$ ]] || usage
     call POST "/v1/ops/onsite/jobs/$(ref_of "$1")/max" "$(jq -n --argjson m "$2" --arg n "${3:-}" '{max_inr:$m,note:$n}')" ;;
