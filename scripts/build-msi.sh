@@ -149,6 +149,12 @@ emit_tree() {
   printf '    <MediaTemplate EmbedCab="yes"/>\n'
   printf '    <Property Id="ALLUSERS" Value="2"/>\n'
   printf '    <Property Id="MSIINSTALLPERUSER" Value="1"/>\n'
+  # A rebuilt package with the SAME version over an installed one: Windows
+  # costs the files before the old product is removed, sees the same exe
+  # version, skips it, then the removal deletes it — the app folder was left
+  # without kumkaj-khaynjo.exe (win11-2, 1.0.12 over 1.0.12, 2026-12-28).
+  # "amus" copies every file regardless of version.
+  printf '    <Property Id="REINSTALLMODE" Value="amus"/>\n'
   # ARPNOMODIFY is defined by WixUI_Minimal - defining it again breaks wixl.
   printf '    <Property Id="ARPNOREPAIR" Value="1"/>\n'
   # AllowSameVersionUpgrades: Product Id="*" makes a new ProductCode every
