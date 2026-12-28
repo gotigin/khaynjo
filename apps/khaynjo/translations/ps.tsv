@@ -235,6 +235,42 @@ settings_sec_backup	بیک اپ او بیا رغونه
 settings_cloud_help	دلته په برېښنالیک او پټنوم ننوځئ. دا هټۍ د ژوندۍ ورېځې همغږۍ لپاره نښلوي. که هټۍ لا نه وي نښلول شوې، د مالک PIN پوښتل کیږي.
 settings_sec_diag	تشخیص
 settings_sec_privacy	محرميت
+settings_sec_updates	د اپ تازه کول
+upd_help	Khaynjo په ورځ کې دوه ځله نوې نسخه لټوي. تر هغو چې تاسو ټک ونه کړئ هیڅ نه نصبېږي. د بیا پیل کېدو دمخه د حسابونو یوه کاپي خوندي کېږي، او له دې سره نښلول شوي نور وسایل پخپله بیا نښلي.
+upd_from_play	له Google Play څخه
+upd_from_apk	د Google Play څخه بهر نصب شوی
+upd_from_msstore	له Microsoft Store څخه
+upd_from_msi	د Windows له نصبوونکي څخه
+upd_from_linux	د Linux لپاره
+upd_from_dev	د پراختیا نسخه
+upd_this_version	دا وسیله Khaynjo {version} لري، {source}.
+upd_checking	د نوې نسخې لټون کېږي…
+upd_up_to_date	Khaynjo تازه دی.
+upd_available	{name} شتون لري.
+upd_new_khaynjo	نوی Khaynjo
+upd_bar_downloading	{name} ترلاسه کېږي… {pct}%
+upd_bar_ready	{name} چمتو دی. چې یوه دقیقه وخت مو و، Khaynjo بیا پیل کړئ.
+upd_bar_installing	تازه نسخه نصبېږي. Khaynjo پخپله بیا خلاصېږي.
+upd_last_checked	وروستی لټون: {time}
+upd_note_dev	د پراختیا نسخې د بیا جوړولو له لارې تازه کېږي.
+upd_note_restart	بیا پیل کول Khaynjo شاوخوا یوه دقیقه بندوي. لومړی د حسابونو یوه کاپي خوندي کېږي. له دې سره نښلول شوي نور وسایل انتظار کوي او بیا نښلي.
+upd_note_listing	د پلورنځي پاڼه خلاصېږي، چې د تازه کولو تڼۍ پکې ده.
+upd_note_play	Google Play یې په شالید کې ډاونلوډ کوي. په دې وخت کې فرمایشونه روان وي.
+upd_note_store	Microsoft Store یې په شالید کې ډاونلوډ کوي. په دې وخت کې فرمایشونه روان وي.
+upd_note_download	دا په شالید کې ډاونلوډ کېږي او د هر څه له نصبېدو دمخه کتل کېږي. په دې وخت کې فرمایشونه روان وي.
+upd_btn_update	تازه کول
+upd_btn_restart	اوس بیا پیل کړئ
+upd_btn_check	تازه نسخه وګورئ
+upd_btn_open_play	Google Play خلاص کړئ
+upd_btn_open_store	Microsoft Store خلاص کړئ
+upd_finish_order_first	لومړی په دې وسیله کې فرمایش بشپړ کړئ یا یې وځنډوئ، بیا د تازه کولو لپاره بیا پیل کړئ.
+upd_backup_failed	تازه کول انتظار کوي: د حسابونو کاپي خوندي نه شوه ({error}).
+upd_err_check	د تازه نسخې لټون ونه شو. انټرنیټ وګورئ او بیا هڅه وکړئ.
+upd_err_download	تازه نسخه بشپړه ډاونلوډ نه شوه. بیا هڅه وکړئ.
+upd_err_install	تازه کول پیل نه شول. لږ وروسته بیا هڅه وکړئ.
+upd_err_untrusted	د تازه نسخې په فایل باور ونه شو، نو هیڅ شی نصب نه شو. وروسته بیا هڅه وکړئ.
+upd_err_unavailable	د تازه کولو معلومات اوس شتون نه لري. وروسته بیا هڅه وکړئ.
+upd_err_store	Microsoft Store ونه کولای شول Khaynjo د اپ له دننه تازه کړي. د تازه کولو لپاره Store خلاص کړئ.
 diag_privacy_help	څرګند تصویب ته اړتیا لري - هیڅکله نه پلورل کیږي یا دریمې ډلې ته نه ورکول کیږي.
 diag_level	د تفصیل کچه
 diag_level_error	تېروتنې
@@ -1238,6 +1274,8 @@ opening_server	د سرور پرانیستل...
 creating_server	سرور جوړول...
 setup_restoring	بیک اپ بیرته راګرځول کیږي…
 setup_restored	بیرته راوګرځېد — د هغه بیک اپ د خاوند PIN سره خلاص یې کړئ.
+restore_pictures_missing	په دې بیک اپ کې هېڅ عکس یا نښلول شوې فایل نشته: {n} ورک دي. Khaynjo Cloud هغه څه بېرته راوړي چې ساتي یې؛ د دوکان د تنظیم فایل یوازې عکسونه بېرته راوړي.
+cloud_restore_files_missing	{n} نښلول شوې فایلونه بېرته رانغلل: هېڅکله په Khaynjo Cloud کې نه وو خوندي شوي.
 split_help	هغه لوښي ټایپ کړئ چې یو مېلمه یې تادیه کوي · {n} غوره شوی
 split_send_first	لومړی واستوئ - یوازې هغه لوښي چې پخلنځي لري کولی شي جال بیل ته الړ شي KOT
 split_pick_some	لومړی د جال بیل لپاره لوښي ټپ کړئ

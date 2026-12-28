@@ -1,0 +1,159 @@
+--- a/platform/src/cx_api.rs
++++ b/platform/src/cx_api.rs
+@@ -1671,6 +1671,12 @@
+         self.keyboard.key_focus()
+     }
+ 
++    /// The focus this event has asked for so far; `key_focus` changes to it
++    /// once the event is handled.
++    pub fn next_key_focus(&self) -> Area {
++        self.keyboard.next_key_focus()
++    }
++
+     pub fn revert_key_focus(&mut self) {
+         self.keyboard.revert_key_focus();
+     }
+--- a/platform/src/event/keyboard.rs
++++ b/platform/src/event/keyboard.rs
+@@ -54,6 +54,11 @@
+         self.key_focus
+     }
+ 
++    /// The focus this event has asked for so far (applied after the event).
++    pub fn next_key_focus(&self) -> Area {
++        self.next_key_focus
++    }
++
+     pub fn revert_key_focus(&mut self) {
+         self.next_key_focus = self.prev_key_focus;
+     }
+--- a/widgets/src/text_input.rs
++++ b/widgets/src/text_input.rs
+@@ -666,7 +666,7 @@
+     touch_focus_pending: bool,
+     /// Touch that started outside this input while focused and may blur on release.
+     #[rust]
+-    pending_outside_focus_loss_touch: Option<u64>,
++    pending_outside_focus_loss_touch: Option<(u64, Vec2d)>,
+     /// IME composition tracking - byte index where composition starts
+     #[rust]
+     composition_start: usize,
+@@ -2452,12 +2452,16 @@
+                                 if rect.contains(touch.abs) {
+                                     self.pending_outside_focus_loss_touch = None;
+                                 } else {
+-                                    self.pending_outside_focus_loss_touch = Some(touch.uid);
++                                    self.pending_outside_focus_loss_touch = Some((touch.uid, touch.abs));
+                                 }
+                             }
+                             TouchState::Stop => {
+-                                if self.pending_outside_focus_loss_touch == Some(touch.uid) {
+-                                    should_lose_focus = !rect.contains(touch.abs);
++                                if let Some((_, start)) = self.pending_outside_focus_loss_touch.filter(|p| p.0 == touch.uid) {
++                                    // Only a tap outside ends typing. A swipe of the page (to
++                                    // reach the next field or the Pay button) keeps the field
++                                    // and its soft keyboard, the way phones do.
++                                    should_lose_focus = !rect.contains(touch.abs)
++                                        && (touch.abs - start).length() < TOUCH_TAP_DISTANCE;
+                                     self.pending_outside_focus_loss_touch = None;
+                                 }
+                             }
+@@ -2470,8 +2474,15 @@
+             };
+ 
+             if should_lose_focus {
+-                // Update focus state in cx
+-                cx.set_key_focus(Area::Empty);
++                // Update focus state in cx - unless another field already took
++                // it in this event. A touch tap focuses on its FingerUp, the
++                // same touch Stop this field reads as "tapped outside": when
++                // the tapped field ran first, clearing here left no field
++                // focused (touch field-to-field never moved, 2026-12-28).
++                let next = cx.next_key_focus();
++                if next == self.draw_bg.area() || next == cx.key_focus() {
++                    cx.set_key_focus(Area::Empty);
++                }
+                 // Handle focus loss locally
+                 self.handle_focus_lost(cx, uid);
+             }
+--- a/widgets/src/button.rs
++++ b/widgets/src/button.rs
+@@ -560,6 +560,10 @@
+     /// The next key focus comes from a press, not the keyboard.
+     #[rust]
+     focus_by_pointer: bool,
++    /// Touch: what held key focus before this press took it (a field being
++    /// typed in). A swipe that started on the button gives it back.
++    #[rust]
++    touch_focus_pending: bool,
+ }
+ 
+ /// How long a finger must rest on a button before it paints pressed. A tap
+@@ -584,6 +588,20 @@
+     /// mouse released over it). `cut_off`: snap to idle (a click on a
+     /// `reset_hover_on_click` face). `acknowledge`: a tap released before
+     /// the delayed touch face showed flashes it so the tap is visibly taken.
++    /// Focus-visible: a press still takes key focus (a field blurs, Enter /
++    /// Space act here next) but the focus face is for keyboard arrivals only.
++    /// A tapped / clicked button kept a dark focus outline until something
++    /// else took focus - on a touch screen that read as "still pressed".
++    fn take_press_focus(&mut self, cx: &mut Cx) {
++        if cx.has_key_focus(self.draw_bg.area()) {
++            self.animator_play(cx, ids!(focus.off));
++        } else {
++            self.focus_by_pointer = true;
++        }
++        cx.set_key_focus(self.draw_bg.area());
++        self.set_key_focus(cx);
++    }
++
+     fn end_press(&mut self, cx: &mut Cx, hover_after: bool, cut_off: bool, acknowledge: bool) {
+         cx.stop_timer(self.press_timer);
+         self.press_timer = Timer::default();
+@@ -726,18 +744,16 @@
+                 // the search field, the button moved, and the finger-up never
+                 // counted as a click.
+                 if self.grab_key_focus {
+-                    // Focus-visible: a press still takes key focus (a field
+-                    // blurs, Enter/Space act here next) but the focus face is
+-                    // for keyboard arrivals only. A tapped / clicked button
+-                    // kept a dark focus outline until something else took
+-                    // focus — on a touch screen that read as "still pressed".
+-                    if cx.has_key_focus(self.draw_bg.area()) {
+-                        self.animator_play(cx, ids!(focus.off));
++                    // A finger takes focus on the tap (FingerUp), not the
++                    // press: a swipe of the page that began on a button left
++                    // the field being typed in without focus, and on Android
++                    // without its keyboard (the blur hid it before the page
++                    // took the gesture). A mouse press takes it at once.
++                    if fe.device.is_touch() {
++                        self.touch_focus_pending = true;
+                     } else {
+-                        self.focus_by_pointer = true;
++                        self.take_press_focus(cx);
+                     }
+-                    cx.set_key_focus(self.draw_bg.area());
+-                    self.set_key_focus(cx);
+                 }
+                 cx.widget_action_with_data(
+                     &self.action_data,
+@@ -774,6 +790,8 @@
+             }
+             Hit::FingerCancel(_) => {
+                 // A scrolling parent took the gesture: no click, no pressed face.
++                // Nor a focus change: a finger only takes focus on a tap.
++                self.touch_focus_pending = false;
+                 if self.pressed {
+                     self.end_press(cx, false, false, false);
+                     cx.widget_action_with_data(
+@@ -814,6 +832,10 @@
+                     } else {
+                         true
+                     };
++                if std::mem::take(&mut self.touch_focus_pending) && was_clicked {
++                    // Before Clicked, as the mouse press did.
++                    self.take_press_focus(cx);
++                }
+                 if was_clicked {
+                     cx.widget_action_with_data(
+                         &self.action_data,

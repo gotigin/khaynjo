@@ -235,6 +235,42 @@ settings_sec_backup	备份与恢复
 settings_cloud_help	在此使用电子邮箱和密码登录。将此店铺连接以进行实时云同步。若店铺尚未连接，会要求输入店主 PIN。
 settings_sec_diag	诊断
 settings_sec_privacy	隐私
+settings_sec_updates	应用更新
+upd_help	Khaynjo 每天检查两次有没有新版本。您点按之前不会安装任何东西。重启前会先保存一份账本副本，连接到本设备的其他设备会自动重新连接。
+upd_from_play	来自 Google Play
+upd_from_apk	在 Google Play 以外安装
+upd_from_msstore	来自 Microsoft Store
+upd_from_msi	通过 Windows 安装程序安装
+upd_from_linux	Linux 版
+upd_from_dev	开发版本
+upd_this_version	此设备使用的是 Khaynjo {version}，{source}。
+upd_checking	正在检查新版本…
+upd_up_to_date	Khaynjo 已是最新版本。
+upd_available	{name} 可以更新了。
+upd_new_khaynjo	全新的 Khaynjo
+upd_bar_downloading	正在下载 {name}… {pct}%
+upd_bar_ready	{name} 已准备好。有空时请重启 Khaynjo。
+upd_bar_installing	正在安装更新。Khaynjo 会自动重新打开。
+upd_last_checked	上次检查：{time}
+upd_note_dev	开发版本需重新构建才能更新。
+upd_note_restart	重启会让 Khaynjo 关闭约一分钟。会先保存一份账本副本。连接到本设备的其他设备会等待并重新连接。
+upd_note_listing	将打开商店页面，请点按上面的“更新”按钮。
+upd_note_play	Google Play 会在后台下载。期间可照常接单。
+upd_note_store	Microsoft Store 会在后台下载。期间可照常接单。
+upd_note_download	更新会在后台下载，安装前会先检查。期间可照常接单。
+upd_btn_update	更新
+upd_btn_restart	立即重启
+upd_btn_check	检查更新
+upd_btn_open_play	打开 Google Play
+upd_btn_open_store	打开 Microsoft Store
+upd_finish_order_first	请先完成本设备上的订单或存为草稿，再重启以更新。
+upd_backup_failed	更新暂缓：无法保存账本副本（{error}）。
+upd_err_check	无法检查更新。请检查网络后重试。
+upd_err_download	更新未下载完整。请重试。
+upd_err_install	更新无法开始。请稍后重试。
+upd_err_untrusted	更新文件无法信任，因此未安装任何内容。请稍后重试。
+upd_err_unavailable	目前无法获取更新信息。请稍后重试。
+upd_err_store	Microsoft Store 无法在应用内更新 Khaynjo。请打开 Microsoft Store 进行更新。
 diag_privacy_help	日志保留在此设备上。密钥（PIN、密码）从不存储。每次共享设备外的包都需要您明确批准 — 绝不出售或提供给第三方
 diag_level	详细级别
 diag_level_error	错误
@@ -1238,6 +1274,8 @@ opening_server	正在打开服务员…
 creating_server	正在创建服务员…
 setup_restoring	正在恢复备份…
 setup_restored	已恢复 — 用该备份中的店主 PIN 解锁。
+restore_pictures_missing	此备份中没有照片或附件文件：缺少 {n} 个。Khaynjo Cloud 可以找回它保存的内容；店铺设置文件只能找回照片。
+cloud_restore_files_missing	{n} 个附件文件没有回来：它们从未保存到 Khaynjo Cloud。
 split_help	点选一位客人要付的菜 · 已选 {n}
 split_send_first	先送厨房单 — 只有已下厨的菜能分单
 split_pick_some	请先点选要分出的菜

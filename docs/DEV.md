@@ -111,6 +111,7 @@ Loads [`apps/moklanjo/env/development.env`](../apps/moklanjo/env/development.env
   - First time / after clean: `./scripts/setup-makepad.sh`
   - Path-dep from each app (`apps/moklanjo`, `apps/khaynjo`). The script rebuilds the tree from the pinned upstream commit (`MAKEPAD_REV`) and applies every patch in `patches/makepad/` in the order its `PATCHES` list gives; any patch that fails stops the script. Patches apply with `--fuzz=0` (2026-11-30, as in Wadhu): a hunk whose context no longer matches fails instead of landing somewhere else. Six that needed fuzz (`android_api26_render_loop`, `android_post_layout_redraw`, `android_load_asset_pub`, `drag_scroll_touch_only`, `mouse_cursor_state`, `scroll_axis_lock`) were regenerated from real before/after trees then; the tree they build is byte for byte the one fuzz built
   - After patches, `scripts/fix-makepad-rust-deprecations.sh` migrates deprecated `std::u64::MAX` / `core::usize::MAX` / `Atomic::fetch_update` → associated `MAX`/`MIN` and `try_update` (real API updates, not `allow(deprecated)`); the setup passes it `vendor/makepad` only. Android scripts also run it on `MAKEPAD_ROOT` (`vendor/makepad-full`, used only for `cargo-makepad`) so device builds stay clean
+  - Android builds use only a cargo-makepad tree at `MAKEPAD_REV` (`scripts/android-env.sh`): `vendor/makepad-full` or `../makepad` when at that commit, else it is fetched into `vendor/makepad-full` (a git worktree gets its own). A tree at another commit (an old `~/.cargo/git/checkouts/makepad-*`, a `MAKEPAD_ROOT` set by hand) stops the build with the fix; `KUMKAJ_ALLOW_OTHER_MAKEPAD=1` allows it on purpose.
   - `vendor/makepad` is gitignored: **an edit there is lost on the next setup unless it is also a patch in `patches/makepad/` listed in `PATCHES`**. After changing a vendor file, regenerate its patch, then rerun the setup in a scratch copy and diff it against `vendor/makepad`. (2026-11-09: desktop touch / Wayland SSD / tooltip / button hand-edits that had lived only in vendor are now patches — `wayland_wl_touch`, `win32_touch_mouse_filter`, `callout_tooltip_wrap_cap`, … — so a fresh setup matches the live tree for `platform/` + `widgets/`.)
   - Nested Settings lists claim wheel events so the page does not scroll with the list
   - Page `ScrollYView` keyboard: ↑/↓ step, PgUp → top, PgDn → bottom (`App::handle_scroll_key`). Skipped while a TextInput has key focus.
@@ -394,6 +395,118 @@ press a button and drag off it (face drops, release does nothing), drag back
 on (pressed again), tap fast (pressed flash), start typing in a field and
 swipe the page from a label (keyboard stays up), open a busy job and let it
 finish (progress line clears).
+
+## Touch-only tills (Windows, Android, Linux)
+
+A shop may run Khaynjo on a touch-screen PC, laptop, till or tablet with **no
+keyboard and no mouse**. Everything must work by finger: taps, scrolling and
+flinging, long press, every field with the on-screen keyboard, dialogs and
+menus. The app itself never needs right-click, hover or pinch (Floor zoom has
+− / + / Auto buttons; tables move with buttons, not drag and drop).
+
+**Windows** (patch `windows_touch_pointer_keyboard`, 2026-12-28):
+
+1. **Fingers and pens are read as `WM_POINTER*`** (`Win32Window::on_pointer`)
+   and sent as `TouchUpdate`, one uid per finger. Before, Makepad only saw the
+   mouse messages Windows makes up from a finger: they come late and partial,
+   press-and-hold turned into a right click, and the control the finger lifted
+   over stayed lit as hovered. Mouse messages that still carry the touch
+   signature (`message_from_touch`) are dropped. Press-and-hold / right-tap
+   visuals are off (`SetWindowFeedbackSetting`).
+2. **Long press**: a single finger held still for 500 ms (inside
+   `TOUCH_SCROLL_SLOP`) sends `Event::LongPress`, as Android and iOS do
+   (`fire_long_press`). A field's long press selects the word.
+3. **Touch keyboard** (`touch_keyboard.rs`): when a field takes the IME
+   (`ShowTextIME`) and the last press was a finger or pen, the window asks
+   `InputPane.TryShow`; if nothing appears within 0.8 s it toggles TabTip
+   (`ITipInvocation::Toggle`) **once** per tap (a second toggle on a keyboard
+   still sliding in took it away again). On Windows 10 in desktop mode TryShow
+   says yes and shows nothing, so TabTip is the path there. A mouse click never
+   brings the keyboard up. A field-to-field move keeps it; leaving the field
+   hides it 150 ms after the finger is up. The input context is detached with
+   that hide, not when the field lets go: Windows 10 drops its keyboard the
+   moment the context goes, which resized the window under the finger and lost
+   the tap on Unlock / Save.
+4. **Where the keyboard is**: `InputPane.OccludedRect`, else
+   `IFrameworkInputPane::Location` (the only one that reports TabTip on Windows
+   10), else the keyboard's own window. A 100 ms timer turns the part that
+   covers our window into `VirtualKeyboardEvent::DidShow / DidHide`, so
+   `KeyboardView` lifts the field exactly as on Android.
+5. **No hover from a parked cursor**: Windows leaves its hidden cursor where
+   the finger was and sends an untagged mouse move there whenever the window
+   changes under it (the keyboard resizing it), which lit the last tapped field
+   as hovered. A move exactly at the last touch point is dropped
+   (`cursor_parked_by_touch`).
+6. **File pickers are owned by the main window** (`file_dialog::OWNER_HWND`).
+   Shown without an owner, a picker opened while the keyboard closed went
+   behind the app, out of reach without a keyboard or mouse. A TabTip hide
+   toggle is also skipped when another window has the foreground.
+7. **Windows 10 shrinks windows above a docked keyboard** (maximized and
+   floating). The keyboard then covers nothing, but the field just tapped can
+   be below the new bottom. The app scrolls the focused field back into view
+   whenever the window gets shorter while a field has focus
+   (`reveal_focused_field`, `field_reveal_frame`).
+
+**Finger-sized targets** (2026-12-28): nothing tappable under 36 px. Step
+buttons (− / +) 40, floor tile icons 40, eye toggles 36, station order arrows
+36, the paper-place grid 40 × 32, chips and quiet buttons ~40 tall (padding
+11). The lock screen's Owner / Staff tabs set only left / right padding and
+were 22 px tall; an `Inset{left: … right: …}` sets top / bottom to 0, so give
+all four.
+
+**Every touch platform** (patch `text_input_touch_focus_handoff`): a touch
+focuses a field on its finger-up, the same touch end the previously focused
+field reads as "tapped outside"; when the new field ran first, the old one
+cleared focus and **no** field was left focused (tap Name → tap Email did
+nothing). The old field now leaves focus alone when another field already
+took it in that event (`Cx::next_key_focus`). And only a *tap* outside ends
+typing: a swipe of the page (to reach the next field or Pay) keeps the field
+and its keyboard.
+
+**Testing without a touch screen.** A mouse click in a VM proves nothing about
+touch. `scripts/windows/touch_inject.rs` is a tiny Windows program (build line
+in its header) that sends real touch input with `InjectTouchInput`: taps,
+holds, drags, flings, pinches, and a `kbd` step that logs where the touch
+keyboard is. Start it once in watch mode (`touch-inject.exe --watch DIR`) and
+drop step files into `DIR\next.txt`: starting it per step needs key presses,
+which close the touch keyboard. Verified on win11-2 (Windows 10 19045,
+2026-12-28): PIN set and unlock, menu item added, counter order with − / +,
+cash payment with change, Sales bill, Floor fling, dropdown, Settings, backup;
+a table order from dishes to kitchen to paid bill, move to another table,
+kitchen Start / Ready / Done, area tabs dragged to a new order, Columns list,
+add a table, dish photo from the gallery and from a file, add staff and change
+a right, reports and hiding amounts, add a party, an expense with a picked
+file, printer setup, first start with a fresh data folder (language list,
+owner PIN, shop name, logo picker, start fresh), a bill photo attached to a
+saved expense - all by injected touch with the TabTip keyboard. The button
+and Menu fixes were also checked on Linux (remote `/touch`) and the Android
+emulator.
+
+**A swipe that starts on a button keeps typing**: a mouse press on a button
+takes key focus at once; a finger takes it on the tap — at FingerUp, before
+`Clicked` (`Button::touch_focus_pending`, `take_press_focus`). A swipe never
+taps, so the field keeps focus and, on Android, its keyboard (a blur on the
+press hid it there before the page took the gesture). A tap on the button
+still blurs the field. Fields that commit on blur already apply as typed, so
+the click sees the value.
+
+**Layout that moves after a tap** never moves under that tap: the Windows
+keyboard hides only after the finger is up, the Menu status line keeps one
+line even when empty (`menu_status` in a `Fit{min: 20}` view), and the Menu
+name picker opens and closes as the user watches (a tap on Price while it is
+open focuses Price, then the form closes up under the focused field).
+
+Not verified on Windows 11
+(no VM): there TryShow should show the keyboard itself and the window is not
+resized, so the `DidShow` lift path is the one in use. The "i" tips, the
+dropdowns and every row tap are plain taps already.
+
+**Linux**: on Wayland a focused field enables `zwp_text_input_v3`, which is
+what GNOME and KDE use to bring up their on-screen keyboard for a touch tap;
+X11 has no such protocol, so a touch-only Linux till should run a Wayland
+session (or keep an always-shown on-screen keyboard such as Onboard). Not
+verified on a Linux touch screen yet. **Android** keeps its own IME path; the
+shared `TextInput` fixes above apply there too.
 
 ## Text selection (agent guide — every app and site)
 
@@ -1678,6 +1791,19 @@ See **Platform naming** / **Data directories** above. Short form: DB and backups
 runs `VACUUM INTO`, so the file is one self-contained `.sqlite3` with every sale,
 customer, credit balance, staff row and PIN *hash* in it. There is no password on
 the file and no encryption at rest.
+
+**The shop's files are in it too** (Khaynjo, 2026-12-27). After `VACUUM INTO`,
+`backup_to` adds a `backup_files` table (`kind`, `path`, `bytes`) holding dish and
+category photos (`item_images/`, top level only — `item_images/lan/` is a till's
+cache), shop pictures (`brand_images/`: logo, stamp, payment QR, shop mark),
+attachments (`attachments/<entity>/<id>/…`) and `printers.json`. A restore copies
+the whole file into the books; the next `Store` open writes the files out beside
+the books and drops the table (`store_backup_files.rs`). `printers.json` is only
+written when the till has no printers of its own. Books restored by an older
+build keep the table until this build opens them. A backup made before this has
+no table: the restore warns how many photos or attached files are missing
+(`restore_pictures_missing`): Khaynjo Cloud brings back what it holds (photos,
+shop pictures and, since 2026-12-27, attached files); a setup file only photos.
 
 That means:
 

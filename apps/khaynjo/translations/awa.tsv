@@ -235,6 +235,42 @@ settings_sec_backup	बैकअप अउर बहाली
 settings_cloud_help	इहाँ ईमेल अउर पासवर्ड से साइन इन करौ। ई दुकान का लाइव क्लाउड सिंक से जोड़त है। दुकान अबहिन न जुड़ी होय तौ मालिक PIN पूछा जात है।
 settings_sec_diag	जाँच
 settings_sec_privacy	गोपनीयता
+settings_sec_updates	ऐप अपडेट
+upd_help	Khaynjo दिन मा दुइ बार नवा संस्करन खोजत है। जब तक आप न दबावौ, कुछ इंस्टॉल नाहीं होत। रीस्टार्ट से पहिले बही कै एक कॉपी सहेजी जात है, अउर एसे जुड़े दूसर डिवाइस अपने आप फिर जुड़ि जात हैं।
+upd_from_play	Google Play से
+upd_from_apk	Google Play के बाहर से इंस्टॉल कीन
+upd_from_msstore	Microsoft Store से
+upd_from_msi	Windows इंस्टॉलर से
+upd_from_linux	Linux खातिर
+upd_from_dev	डेवलपमेंट वाला संस्करन
+upd_this_version	ई डिवाइस मा Khaynjo {version} है, {source}।
+upd_checking	नवा संस्करन खोजा जात है…
+upd_up_to_date	Khaynjo एकदम ताजा है।
+upd_available	{name} आय गवा है।
+upd_new_khaynjo	एक नवा Khaynjo
+upd_bar_downloading	{name} लावा जात है… {pct}%
+upd_bar_ready	{name} तैयार है। फुरसत मिलै पै Khaynjo रीस्टार्ट करौ।
+upd_bar_installing	अपडेट इंस्टॉल होत है। Khaynjo अपने आप फिर खुलि जाई।
+upd_last_checked	पिछली बार देखा: {time}
+upd_note_dev	डेवलपमेंट वाले संस्करन दुबारा बनाय के अपडेट कीन जात हैं।
+upd_note_restart	रीस्टार्ट से Khaynjo करीब एक मिनट खातिर बंद होत है। पहिले बही कै कॉपी सहेजी जात है। एसे जुड़े दूसर डिवाइस रुकत हैं अउर फिर जुड़त हैं।
+upd_note_listing	स्टोर कै पन्ना खुलत है, ओकरे अपडेट बटन के साथे।
+upd_note_play	Google Play एका पीछे-पीछे डाउनलोड करत है। तब तक ऑर्डर चलत रहत हैं।
+upd_note_store	Microsoft Store एका पीछे-पीछे डाउनलोड करत है। तब तक ऑर्डर चलत रहत हैं।
+upd_note_download	ई पीछे-पीछे डाउनलोड होत है अउर कुछ इंस्टॉल करै से पहिले जाँचा जात है। तब तक ऑर्डर चलत रहत हैं।
+upd_btn_update	अपडेट करौ
+upd_btn_restart	अबहीं रीस्टार्ट करौ
+upd_btn_check	अपडेट खोजौ
+upd_btn_open_play	Google Play खोलौ
+upd_btn_open_store	Microsoft Store खोलौ
+upd_finish_order_first	पहिले ई डिवाइस कै ऑर्डर पूरा करौ या रोक कै रखौ, फिर अपडेट खातिर रीस्टार्ट करौ।
+upd_backup_failed	अपडेट रुका है: बही कै कॉपी सहेजी नाहीं जाय सकी ({error})।
+upd_err_check	अपडेट नाहीं खोजा जाय सका। इंटरनेट जाँचौ अउर फिर कोसिस करौ।
+upd_err_download	अपडेट पूरा डाउनलोड नाहीं भवा। फिर कोसिस करौ।
+upd_err_install	अपडेट सुरू नाहीं होइ सका। तनिक देर बाद फिर कोसिस करौ।
+upd_err_untrusted	अपडेट फाइल पर भरोसा नाहीं कीन जाय सका, यहिसे कुछू इंस्टॉल नाहीं भवा। बाद मा फिर कोसिस करौ।
+upd_err_unavailable	अपडेट कै जानकारी अबहीं नाहीं मिलत अहै। बाद मा फिर कोसिस करौ।
+upd_err_store	Microsoft Store ऐप के अंदर से Khaynjo अपडेट नाहीं कै सका। अपडेट करै खातिर Store खोलौ।
 diag_privacy_help	लॉग एही डिवाइस पै रहत हैं। गुप्त बात (PIN, पासवर्ड) कबहूँ नाहीं सहेजी जात। डिवाइस से बाहर पैकेज भेजै खातिर हर बार आपकी साफ मंजूरी चाही — कबहूँ नाहीं बेचा जात, न तीसर पक्ष का दीन जात।
 diag_level	ब्यौरा कै स्तर
 diag_level_error	गलती
@@ -1238,6 +1274,8 @@ opening_server	सर्वर खुलत है…
 creating_server	सर्वर बनत है…
 setup_restoring	बैकअप बहाल होत है…
 setup_restored	बहाल — ओ बैकअप के मालिक PIN से अनलॉक करौ।
+restore_pictures_missing	ई बैकअप मा कउनो फोटो या जुड़ी फाइल नाहीं: {n} गायब हैं। Khaynjo Cloud जउन रखत है ऊ वापस लावत है; दुकान कै सेटअप फाइल सिरफ फोटो वापस लावत है।
+cloud_restore_files_missing	{n} जुड़ी फाइल वापस नाहीं आईं: ई कबहूँ Khaynjo Cloud मा सहेजी नाहीं गईं।
 split_help	एक मेहमान जउन बेंजन कै भुगतान करिहैं ऊ दबावौ · {n} चुने
 split_send_first	पहिले KOT भेजौ — बस रसोई तक पहुँचे बेंजन अलग बिल मा जाय सकत हैं
 split_pick_some	पहिले अलग बिल कै बेंजन दबावौ

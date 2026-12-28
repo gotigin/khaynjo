@@ -64,6 +64,7 @@ pub mod test_dirs;
 pub mod thumbs;
 pub mod uninstall_wipe;
 pub mod upi_qr;
+pub mod app_update;
 
 // Android packaging compiles this library as the cdylib. The desktop
 // binary's `app_main!` is not in that library, so Activity.onCreate

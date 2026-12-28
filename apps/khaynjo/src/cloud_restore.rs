@@ -282,6 +282,10 @@ fn fill_from_cloud(
     cloud_auth::save_session(store.db_path(), session)?;
     let status = MSG_DONE.replace("{n}", &report.pulled.to_string());
     let note = writer_note(store, &session.id_token, report.not_entitled);
+    // Attached files that are neither here nor in the cloud never come back:
+    // the restore says how many once it is open.
+    let lost = crate::cloud_photos::attachments_not_in_cloud(store, &session.id_token, &shop.books_id);
+    store.note_files_missing_after_cloud_restore(lost)?;
     Ok((report.pulled, status, note))
 }
 
@@ -579,6 +583,61 @@ mod local_cloud_tests {
         out
     }
 
+    /// This app against a cloud from before attached files (today's live
+    /// cloud until it is updated): photos and records still sync, the file
+    /// is refused once and then left for a day, and a restore says it did
+    /// not come back. Run it against the older cloud only:
+    /// KHAYNJO_OLD_CLOUD=1 KHAYNJO_CLOUD_API_BASE=… cargo test … -- --ignored
+    #[test]
+    #[ignore = "needs an isolated cloud API from before attached files: KHAYNJO_OLD_CLOUD=1"]
+    fn a_cloud_without_attached_files_still_syncs_the_rest() {
+        local_api();
+        if std::env::var("KHAYNJO_OLD_CLOUD").as_deref() != Ok("1") {
+            return;
+        }
+        use crate::domain::AttachmentEntity;
+        let n = nanos();
+        let token = format!("dev:oldcloud-{n}:oldcloud-{n}@example.test");
+        let me = cloud_api::fetch_me(&token).expect("the account");
+        let first = crate::test_dirs::run_root().join(format!("oldcloud-first-{n}"));
+        let (_info, shop) = local_servers::create_local_server(&first, "Old Cloud Cafe").unwrap();
+        let mut photo = b"RIFF\0\0\0\0WEBPVP8 ".to_vec();
+        photo.resize(10_000, 9);
+        std::fs::write(shop.item_images_dir().unwrap().join("dish.webp"), &photo).unwrap();
+        let owner = shop.list_staff().unwrap().into_iter().find(|s| s.is_owner()).unwrap();
+        let bill_src = first.join("bill.pdf");
+        std::fs::write(&bill_src, b"%PDF-1.7 gas bill").unwrap();
+        shop.add_attachment_file(AttachmentEntity::Expense, "e-1", &bill_src, "Gas bill", &owner).unwrap();
+        shop.add_attachment_note(AttachmentEntity::Sale, "s-1", "Note", "paid by UPI", &owner).unwrap();
+        let books_id = shop.books_id().unwrap();
+        cloud_sync::bilateral_catch_up(&shop, &token, true, false).expect("known to the cloud");
+        let checkout =
+            cloud_api::start_checkout_configure(&token, "live_cloud", "mock", Some(10), Some(2.5), Some(&books_id)).unwrap();
+        cloud_api::sandbox_complete(&token, &checkout.checkout_id).unwrap();
+        let round = cloud_sync::bilateral_catch_up(&shop, &token, true, false).expect("a paid shop syncs");
+        // The photo went; the bill was refused once and is resting.
+        assert_eq!((round.photos.sent, round.photos.skipped), (1, 1), "{round:?}");
+        assert!(round.pushed >= 2, "{round:?}");
+        let again = cloud_sync::bilateral_catch_up(&shop, &token, true, false).expect("the next round");
+        assert_eq!((again.photos.sent, again.photos.skipped), (0, 0), "the bill was tried again at once: {again:?}");
+        assert_eq!(crate::cloud_photos::waiting(&shop, &books_id).unwrap(), 0);
+        drop(shop);
+        let _ = std::fs::remove_dir_all(&first);
+
+        // Restored on a new device: the note and the bill's record come
+        // back; the bill PDF cannot, and the restore counts it.
+        let second = crate::test_dirs::run_root().join(format!("oldcloud-second-{n}"));
+        let shops = cloud_api::sync_list_books(&token).unwrap();
+        let paid = shops.iter().find(|s| s.books_id == books_id).unwrap().clone();
+        let restored = restore_cloud_shop(&second, &session(&token), &me, &paid, &|| false).expect("restored");
+        let store = restored.store;
+        assert!(store.item_images_dir().unwrap().join("dish.webp").is_file(), "the photo is not back");
+        let notes = store.list_attachments(AttachmentEntity::Sale, "s-1").unwrap();
+        assert_eq!(notes.iter().map(|n| n.body.as_str()).collect::<Vec<_>>(), ["paid by UPI"]);
+        assert_eq!(store.list_attachments(AttachmentEntity::Expense, "e-1").unwrap().len(), 1);
+        assert_eq!(store.take_files_missing_after_cloud_restore().unwrap(), 1);
+    }
+
     #[test]
     #[ignore = "needs an isolated cloud API: KHAYNJO_CLOUD_API_BASE=http://127.0.0.1:<port>"]
     fn a_reinstalled_app_brings_the_shop_back_from_the_cloud() {
@@ -612,6 +671,17 @@ mod local_cloud_tests {
             shop.finalize_sale(&cart.to_sale_draft().unwrap(), PayMethod::Cash, None, None, &owner).unwrap();
         }
         shop.set_org_name("Asha Tea Stall").unwrap();
+        // Attached files: a bill PDF on an expense and a note on a sale go
+        // to the cloud; a file already lost on this device cannot.
+        use crate::domain::AttachmentEntity;
+        let bill_src = first.join("bill.pdf");
+        let mut bill = b"%PDF-1.7\n".to_vec();
+        bill.resize(1_200_000, b"x"[0]);
+        std::fs::write(&bill_src, &bill).unwrap();
+        let bill_att = shop.add_attachment_file(AttachmentEntity::Expense, "e-1", &bill_src, "Gas bill", &owner).unwrap();
+        shop.add_attachment_note(AttachmentEntity::Sale, "s-1", "Note", "paid by UPI", &owner).unwrap();
+        let lost = shop.add_attachment_file(AttachmentEntity::Party, "p-1", &bill_src, "Old", &owner).unwrap();
+        std::fs::remove_file(shop.attachment_abs_path(&lost).unwrap()).unwrap();
         let books_id = shop.books_id().unwrap();
         cloud_sync::bilateral_catch_up(&shop, &token, true, false).expect("the shop is known to the cloud");
         let checkout =
@@ -620,7 +690,8 @@ mod local_cloud_tests {
         cloud_api::sandbox_complete(&token, &checkout.checkout_id).expect("mock payment");
         let round = cloud_sync::bilateral_catch_up(&shop, &token, true, false).expect("a paid shop syncs");
         assert!(round.pushed >= 4, "{round:?}");
-        assert_eq!((round.photos.sent, round.photos.skipped), (2, 1), "{round:?}");
+        // Two photos and the bill PDF; the PNG stays here.
+        assert_eq!((round.photos.sent, round.photos.skipped), (3, 1), "{round:?}");
         let again = cloud_sync::bilateral_catch_up(&shop, &token, true, false).unwrap();
         assert_eq!(again.photos.sent, 0, "an unchanged photo went up again: {again:?}");
         let products_before: Vec<String> = {
@@ -679,6 +750,16 @@ mod local_cloud_tests {
         assert_eq!(std::fs::read(store.brand_images_dir().unwrap().join("bill_logo.webp")).unwrap(), &photo[..2_000]);
         assert!(!store.item_images_dir().unwrap().join("odd.webp").exists());
         assert!(!store.photos_fetch_wanted().unwrap(), "photos are still waiting to be fetched");
+        // The attached files came back with their records; the one lost on
+        // the old device is counted for the owner to be told.
+        let bills = store.list_attachments(AttachmentEntity::Expense, "e-1").unwrap();
+        assert_eq!(bills.len(), 1, "the bill's record is not back");
+        let back = std::fs::read(store.attachment_abs_path(&bills[0]).unwrap()).unwrap();
+        assert!(back == bill, "the bill PDF is not back: {} of {} bytes", back.len(), bill.len());
+        assert_eq!(bills[0].id, bill_att.id);
+        let notes = store.list_attachments(AttachmentEntity::Sale, "s-1").unwrap();
+        assert_eq!(notes.iter().map(|n| n.body.as_str()).collect::<Vec<_>>(), ["paid by UPI"]);
+        assert_eq!(store.take_files_missing_after_cloud_restore().unwrap(), 1);
         assert_eq!(store.sync_freshness().unwrap().unapplied_inbox, 0);
         assert!(cloud_auth::load_session(store.db_path()).is_some(), "the shop is not signed in");
         assert_eq!(store.cloud_firebase_uid().unwrap().as_deref(), Some(session(&token).local_id.as_str()));
@@ -702,7 +783,7 @@ mod local_cloud_tests {
         assert_eq!((next.photos.sent, next.photos.deleted), (0, 1), "{next:?}");
         let left: Vec<String> =
             cloud_api::sync_list_photos(&token, &books_id).unwrap().into_iter().map(|p| p.name).collect();
-        assert_eq!(left, ["bill_logo.webp"]);
+        assert_eq!(left, [format!("expense.e-1.{}", bill_att.stored_name), "bill_logo.webp".to_string()]);
         assert_eq!(store.sync_freshness().unwrap().unsent_outbox, 0);
         let fp = cloud_api::sync_fingerprint(&token, &books_id).unwrap();
         assert_eq!(fp.event_count, paid.event_count + next.pushed as i64);

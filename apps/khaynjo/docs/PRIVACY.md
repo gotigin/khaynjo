@@ -1,6 +1,6 @@
 # Khaynjo privacy policy
 
-_Last updated: 24 December 2026_
+_Last updated: 28 December 2026_
 
 ## Who we are
 
@@ -27,6 +27,7 @@ Typical data on the device includes:
 - Business setup (shop name, tax / country settings, printers)
 - Menu, prices, photos you add
 - Orders, payments, party credit, expenses, stock figures
+- Notes and files you attach to bills, expenses and other records (photos, PDFs, text files)
 - Staff names, roles, and **PIN / password hashes** (not plaintext PINs)
 - Local backup copies under the app’s data folder
 
@@ -77,8 +78,9 @@ Data leaves the device only when **you** choose to, for example:
   from the cloud opens with the PINs its team already knows; the cloud keeps
   them encrypted with a key held outside its database and gives them back
   only to the shop's own account. Sign-in passwords' hashes stay on the
-  device. The synced books include your customers' names and phone numbers
-  and the menu photos you add. Sign out and unlink stop new sync; deleting the
+  device. The synced books include your customers' names and phone numbers,
+  the menu photos you add, and the notes and files you attach to bills,
+  expenses and other records (each file at most 5 MB). Sign out and unlink stop new sync; deleting the
   account (below) removes it. Account
   email / phone / OAuth identity for that login are processed by Firebase
   Auth for Khaynjo (project for khaynjo.com). The cloud emails the account
@@ -116,13 +118,13 @@ emails stop, and the shop's WhatsApp connection stops sending. The shop on
 your own devices is **not** touched: it keeps all its books and works offline
 without an account. We email you a confirmation, if the account had an email.
 
-**Your choice for your shops' cloud data** (sales, menu, photos, staff and
+**Your choice for your shops' cloud data** (sales, menu, photos, attached files and notes, staff and
 their PIN hashes, customers and their phone numbers, settings): delete it now,
 or keep it, locked and unused, for a number of days you choose — at most until
 your latest paid cloud year ends, or 30 days if none is running. While kept,
 nobody can read or change it. On the day you chose (or at once, if you chose
 "delete now", or when you come back and choose **Delete it now**) we delete
-it for good: the synced books, every photo file, the devices and leases, the
+it for good: the synced books, every photo and attached file, the devices and leases, the
 WhatsApp sends and the shop's connection at Wadhu Connect, and the shops'
 names.
 
@@ -148,8 +150,8 @@ to new people.
 
 **Backups:** the cloud database keeps automatic backups for 7 days, so deleted
 data can remain in a backup for up to 7 days after it is deleted, and is then
-gone. Backups are used only to recover from a failure. Deleted photo files are
-removed at once; no older copies are kept.
+gone. Backups are used only to recover from a failure. Deleted photo and attached
+files are removed at once; no older copies are kept.
 
 Questions, or you can no longer sign in to delete: write to
 [support@gotigin.com](mailto:support@gotigin.com) from the account's email.

@@ -14,6 +14,11 @@
 #
 # Publisher CN must match Partner Center. Override:
 #   KUMKAJ_MSIX_PUBLISHER='CN=…' KUMKAJ_MSIX_PUBLISHER_DISPLAY='…'
+# Package version (must be higher than the one live in that Store app):
+#   KUMKAJ_MSIX_VERSION=1.0.12   (default: the app's Cargo version)
+# Store name, when it differs from the name people see on Windows (Start
+# menu, tile, "Start with this computer" stay KUMKAJ_MSIX_NAME):
+#   KUMKAJ_MSIX_STORE_NAME=KhaynjoPinjo   (Properties/DisplayName; default: KUMKAJ_MSIX_NAME)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -38,6 +43,7 @@ case "$MODE" in
     PACKAGE_SCRIPT="$KUMKAJ_MSI_PACKAGE_PROD"
     IDENTITY="$KUMKAJ_MSIX_IDENTITY"
     LABEL="$KUMKAJ_MSIX_NAME"
+    STORE_LABEL="${KUMKAJ_MSIX_STORE_NAME:-$LABEL}"
     ;;
   dev|development)
     PKG="$KUMKAJ_MSI_PKG_DEV"
@@ -51,6 +57,7 @@ case "$MODE" in
     fi
     IDENTITY="${KUMKAJ_MSIX_IDENTITY_DEV:-$KUMKAJ_MSIX_IDENTITY}"
     LABEL="${KUMKAJ_MSIX_NAME}Dev"
+    STORE_LABEL="${KUMKAJ_MSIX_STORE_NAME:-$KUMKAJ_MSIX_NAME}Dev"
     ;;
   *)
     echo "usage: msix.sh [prod|dev]" >&2
@@ -71,8 +78,9 @@ if [[ ! -f "$PKG/$EXE" ]]; then
   exit 1
 fi
 
-# Cargo package version 
-VER="$(
+# Cargo package version, unless KUMKAJ_MSIX_VERSION says otherwise
+VER="${KUMKAJ_MSIX_VERSION:-}"
+[[ -n "$VER" ]] || VER="$(
   grep -E '^version[[:space:]]*=' "$KUMKAJ_APP_DIR/Cargo.toml" | head -1 \
     | sed -E 's/^version[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/'
 )"
@@ -93,8 +101,10 @@ if [[ -z "$ICON" ]]; then
   exit 1
 fi
 
-OUT="$ROOT/dist/${LABEL}-${VER}.msix"
-LAYOUT="$ROOT/dist/${LABEL}-${VER}-msix-layout"
+# Named after the Store name, so a build for another Store app never
+# overwrites the default one.
+OUT="$ROOT/dist/${STORE_LABEL}-${VER}.msix"
+LAYOUT="$ROOT/dist/${STORE_LABEL}-${VER}-msix-layout"
 
 echo "==> Packing MSIX (makemsix)"
 bash "$ROOT/scripts/msix/pack_msix.sh" \
@@ -105,6 +115,7 @@ bash "$ROOT/scripts/msix/pack_msix.sh" \
   --publisher "$PUBLISHER" \
   --publisher-display "$PUBLISHER_DISPLAY" \
   --display "$LABEL" \
+  --store-display "$STORE_LABEL" \
   --version "$VER" \
   --exe "$EXE" \
   --description "$LABEL business books" \

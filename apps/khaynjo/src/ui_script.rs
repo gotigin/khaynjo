@@ -836,7 +836,7 @@ script_mod! {
     // Icon-only eye next to a money figure (or the screen-level header eye).
     // FA glyph (eye ↔ lock via set_text); ink_centered keeps it in the face.
     let EyeIconBtn = Button{
-        width: 28 height: 28
+        width: 36 height: 36
         margin: Inset{left: 0. right: 0. top: 0. bottom: 0.}
         padding: Inset{left: 0. right: 0. top: 0. bottom: 0.}
         align: Align{x: 0.5 y: 0.5}
@@ -957,7 +957,7 @@ script_mod! {
     let QuietFitBtn = Button{
         width: Fit height: Fit
         margin: Inset{left: 0. right: 0. top: 0. bottom: 0.}
-        padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
+        padding: Inset{left: 14. right: 14. top: 11. bottom: 11.}
         align: Center
         label_walk: Walk{
             width: Fit
@@ -1337,12 +1337,12 @@ script_mod! {
     // One square of the 3 × 3 "where on the paper" grid beside a preview
     // (owner, 2026-11-17): the chips' own look, idle and picked.
     let PlaceCell = SegBtn{
-        width: 34 height: 26
+        width: 40 height: 32
         padding: Inset{left: 0. right: 0. top: 0. bottom: 0.}
         text: ""
     }
     let PlaceCellOn = SegBtnOn{
-        width: 34 height: 26
+        width: 40 height: 32
         padding: Inset{left: 0. right: 0. top: 0. bottom: 0.}
         text: ""
     }
@@ -1427,7 +1427,7 @@ script_mod! {
     let ChipBtn = Button{
         width: Fit height: Fit
         margin: Inset{left: 0. right: 0. top: 0. bottom: 0.}
-        padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}
+        padding: Inset{left: 12. right: 12. top: 11. bottom: 11.}
         align: Align{x: 0.5 y: 0.5}
         flow: Right{wrap: true}
         label_walk: Walk{
@@ -1461,7 +1461,7 @@ script_mod! {
     let ChipBtnActive = Button{
         width: Fit height: Fit
         margin: Inset{left: 0. right: 0. top: 0. bottom: 0.}
-        padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}
+        padding: Inset{left: 12. right: 12. top: 11. bottom: 11.}
         align: Align{x: 0.5 y: 0.5}
         flow: Right{wrap: true}
         label_walk: Walk{
@@ -1683,7 +1683,7 @@ script_mod! {
     let RoleChip = Button{
         width: Fill height: Fit
         margin: Inset{left: 0. right: 0. top: 0. bottom: 0.}
-        padding: Inset{left: 10. right: 10. top: 8. bottom: 8.}
+        padding: Inset{left: 10. right: 10. top: 11. bottom: 11.}
         align: Align{x: 0.5 y: 0.5}
         flow: Right{wrap: true}
         label_walk: Walk{
@@ -1718,7 +1718,7 @@ script_mod! {
     let RoleChipActive = Button{
         width: Fill height: Fit
         margin: Inset{left: 0. right: 0. top: 0. bottom: 0.}
-        padding: Inset{left: 10. right: 10. top: 8. bottom: 8.}
+        padding: Inset{left: 10. right: 10. top: 11. bottom: 11.}
         align: Align{x: 0.5 y: 0.5}
         flow: Right{wrap: true}
         label_walk: Walk{
@@ -2300,7 +2300,7 @@ script_mod! {
     // − / + on dish cards. Drawn mark (`draw_bg.mark`: 3 = +, 4 = −) — glyphs
     // sit low in the circle even with ink_centered.
     let CardStepBtn = Button{
-        width: 34 height: 34
+        width: 40 height: 40
         padding: Inset{left: 0. right: 0. top: 0. bottom: 0.}
         align: Align{x: 0.5 y: 0.5}
         text: ""
@@ -2321,7 +2321,7 @@ script_mod! {
             border_color_hover: #xB43A12
             border_color_down: #x69090C
             border_color_focus: #x9A0E10
-            border_radius: 17.
+            border_radius: 20.
             border_size: 0.
             pixel: fn() {
                 let sdf = Sdf2d.viewport(self.pos * self.rect_size)
@@ -2421,12 +2421,12 @@ script_mod! {
                             flow: Right
                             align: Align{y: 0.5}
                             draw_bg.color: #x9A0E10
-                            draw_bg.border_radius: 19.
+                            draw_bg.border_radius: 22.
                             draw_bg.border_size: 1.5
                             draw_bg.border_color: #xF69D2C
                             minus := CardStepBtn{draw_bg.mark: 4.0}
                             View{
-                                width: Fit{min: FitBound.Abs(26.)} height: 34
+                                width: Fit{min: FitBound.Abs(26.)} height: 40
                                 align: Align{x: 0.5 y: 0.5}
                                 step_qty := Label{
                                     width: Fit height: Fit
@@ -2515,7 +2515,7 @@ script_mod! {
         // Floor tab: one card per dining table — colour = visit state.
     // Icon actions only (no "Seat guests" text). Focus = stronger border.
     let FloorTileIconBtn = Button{
-        width: 36 height: 32
+        width: 40 height: 40
         padding: Inset{left: 0. right: 0. top: 0. bottom: 0.}
         align: Align{x: 0.5 y: 0.5}
         grab_key_focus: false
@@ -3009,7 +3009,7 @@ script_mod! {
     // Square ± only — never put a word label in this face (it clips).
     // Drawn mark (`draw_bg.mark`: 3 = +, 4 = −).
     let TicketStepBtn = Button{
-        width: 34 height: 34
+        width: 40 height: 40
         padding: Inset{left: 0. right: 0. top: 0. bottom: 0.}
         align: Align{x: 0.5 y: 0.5}
         text: ""
@@ -3073,7 +3073,7 @@ script_mod! {
     let TicketHoldBtn = Button{
         width: Fit height: Fit
         margin: Inset{left: 0. right: 0. top: 0. bottom: 0.}
-        padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}
+        padding: Inset{left: 12. right: 12. top: 11. bottom: 11.}
         align: Align{x: 0.5 y: 0.5}
         flow: Right{wrap: true}
         label_walk: Walk{
@@ -3172,7 +3172,7 @@ script_mod! {
                     minus := TicketStepBtn{draw_bg.mark: 4.0}
                     // Centred in a fixed box so 1 and 12 sit in the same place.
                     View{
-                        width: 36 height: 34
+                        width: 36 height: 40
                         align: Align{x: 0.5 y: 0.5}
                         qty_label := Label{
                             width: Fit
@@ -4644,7 +4644,7 @@ script_mod! {
     // Kitchen station row: drawn box + ✓ (Noto has ✓; ☐ was missing → tofu).
     // ↑↓ swap print order.
     let StationPrioBtn = Button{
-        width: 28 height: 28
+        width: 36 height: 36
         padding: Inset{left: 0. right: 0. top: 0. bottom: 0.}
         align: Align{x: 0.5 y: 0.5}
         grab_key_focus: false
@@ -6125,6 +6125,22 @@ script_mod! {
                                         }
                                     }
                                 }
+                                rail_x32_slot := View{
+                                    visible: false
+                                    width: Fill height: Fit
+                                    flow: Overlay
+                                    rail_x32 := TabBtn{text: ""}
+                                    rail_x32_on := TabBtnActive{text: "" visible: false}
+                                    View{
+                                        width: Fit height: 40
+                                        align: Align{x: 0.0 y: 0.5}
+                                        padding: Inset{left: 10. right: 0. top: 0. bottom: 0.}
+                                        rail_x32_icon := Image{
+                                            width: 22 height: 22
+                                            fit: ImageFit.Stretch
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -6742,24 +6758,24 @@ script_mod! {
                                                 View{width: Fit height: Fit flow: Overlay
                                                     role_owner := ChipBtn{
                                                         text: "Owner"
-                                                        padding: Inset{left: 18. right: 18.}
+                                                        padding: Inset{left: 18. right: 18. top: 11. bottom: 11.}
                                                     }
                                                     role_owner_on := ChipBtnActive{
                                                         text: "Owner"
                                                         visible: false
-                                                        padding: Inset{left: 18. right: 18.}
+                                                        padding: Inset{left: 18. right: 18. top: 11. bottom: 11.}
                                                     }
                                                 }
                                                 View{width: Fit height: Fit flow: Overlay
                                                     role_staff := ChipBtn{
                                                         text: "Staff"
                                                         visible: false
-                                                        padding: Inset{left: 18. right: 18.}
+                                                        padding: Inset{left: 18. right: 18. top: 11. bottom: 11.}
                                                     }
                                                     role_staff_on := ChipBtnActive{
                                                         text: "Staff"
                                                         visible: false
-                                                        padding: Inset{left: 18. right: 18.}
+                                                        padding: Inset{left: 18. right: 18. top: 11. bottom: 11.}
                                                     }
                                                 }
                                             }
@@ -9057,10 +9073,16 @@ script_mod! {
                                 // where the form is: this screen had no status line,
                                 // so "Name required" / "Set a price …" failed
                                 // silently (2026-10-22).
-                                menu_status := WrapLabel{
-                                    body: " "
-                                    font_color: #x69090C
-                                    font_size: 13.
+                                // One line is kept for it even when empty: it appeared
+                                // after the name was typed and pushed every field down
+                                // under a finger on its way to Price (touch, 2026-12-28).
+                                View{
+                                    width: Fill height: Fit{min: FitBound.Abs(20.)}
+                                    menu_status := WrapLabel{
+                                        body: " "
+                                        font_color: #x69090C
+                                        font_size: 13.
+                                    }
                                 }
                                 menu_mode_label := WrapLabel{body: "Adding a new item" font_color: #x69090C font_size: 14.}
                                 menu_name_input := FieldInput{
@@ -10312,6 +10334,7 @@ script_mod! {
                                             sg_head_devices := WrapLabel{body: "" font_color: #x9A0E10 font_size: 15.}
                                             sg_tills := SettingsGroupRow{}
                                             sg_backup := SettingsGroupRow{}
+                                            sg_updates := SettingsGroupRow{}
                                             sg_diag := SettingsGroupRow{}
                                             sg_alerts := SettingsGroupRow{}
                                         }
@@ -13562,6 +13585,34 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                 cloud_photos_btn := DangerBtn{text: "Delete photos · DELETE PHOTOS"}
                                 cloud_shop_btn := DangerBtn{text: "Delete cloud shop · DELETE CLOUD SHOP"}
                                 }
+                                // Settings → App updates (app_update.rs): this
+                                // copy's version and where it came from, the
+                                // newest one, and the buttons. Nothing installs
+                                // or restarts without a tap here or on the bar.
+                                settings_panel_updates := View{
+                                    width: Fill height: Fit
+                                    flow: Down spacing: 12
+                                    visible: false
+                                    View{
+                                        width: Fill height: Fit
+                                        flow: Right spacing: 0
+                                        align: Align{y: 0.5}
+                                        h_updates := WrapLabel{
+                                            wrap_long: true beside: 38.
+                                            width: Fit
+                                            body: "App updates" font_color: #x260B08 font_size: 16.}
+                                        updates_help := InfoHelp{
+                                            tip: "Khaynjo looks for a new version twice a day. Nothing is installed until you tap. Before it restarts, a copy of the books is saved, and other devices connected to this one reconnect by themselves."
+                                        }
+                                    }
+                                    upd_version_label := WrapLabel{width: Fill body: "" font_color: #x260B08 font_size: 14.}
+                                    upd_status_label := WrapLabel{width: Fill body: "" font_color: #x260B08 font_size: 14.}
+                                    upd_note_label := WrapLabel{width: Fill body: "" font_color: #x6B4A3F font_size: 13.}
+                                    ActionStack{
+                                        upd_action := StackPrimaryBtn{text: "Update" visible: false}
+                                        upd_check := StackSecondaryBtn{text: "Check for updates"}
+                                    }
+                                }
                                 settings_panel_diag := View{
                                     width: Fill height: Fit
                                     flow: Down spacing: 12
@@ -13998,6 +14049,54 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                             snack_dismiss_err := CloseIconBtn{
                                 draw_bg +: { mark_color: #xffffff color: #xB43A12 color_hover: #xB43A12 color_down: #x69090C color_focus: #xB43A12 color_2: #xB43A12 color_2_hover: #xB43A12 color_2_down: #x69090C color_2_focus: #xB43A12 border_radius: 10. border_size: 0. }
                             }
+                        }
+                    }
+
+                    // A new Khaynjo (app_update.rs): shown to people who may
+                    // change Settings, above the tabs, until Update or Later.
+                    // Info slate like the info snack: news, not a fault.
+                    update_bar := RoundedView{
+                        visible: false
+                        width: Fill height: Fit
+                        padding: Inset{left: 12. right: 8. top: 10. bottom: 10.}
+                        margin: Inset{left: 8. right: 8. bottom: 4.}
+                        flow: Right spacing: 8
+                        align: Align{y: 0.5}
+                        draw_bg.color: #x33414F
+                        draw_bg.border_radius: 12.
+                        update_bar_label := WrapLabel{
+                            width: Fill
+                            body: ""
+                            font_color: #ffffff
+                            font_size: 13.
+                            selectable: false
+                        }
+                        update_bar_btn := Button{
+                            text: "Update"
+                            width: Fit height: 36
+                            padding: Inset{left: 14. right: 14.}
+                            draw_bg +: {
+                                color: #xF7B043
+                                color_hover: #xffffff
+                                color_down: #xEFD2BC
+                                color_focus: #xF7B043
+                                color_2: #xF7B043
+                                color_2_hover: #xffffff
+                                color_2_down: #xEFD2BC
+                                color_2_focus: #xF7B043
+                                border_radius: 10.
+                                border_size: 0.
+                            }
+                            draw_text +: {
+                                color: #x69090C
+                                color_hover: #x69090C
+                                color_down: #x69090C
+                                color_focus: #x69090C
+                                text_style +: {font_size: 13.}
+                            }
+                        }
+                        update_bar_later := CloseIconBtn{
+                            draw_bg +: { mark_color: #xffffff color: #x4A5866 color_hover: #x4A5866 color_down: #x24303B color_focus: #x4A5866 color_2: #x4A5866 color_2_hover: #x4A5866 color_2_down: #x24303B color_2_focus: #x4A5866 border_radius: 10. border_size: 0. }
                         }
                     }
 
@@ -14621,6 +14720,22 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                             align: Align{x: 0.0 y: 0.5}
                                             padding: Inset{left: 10. right: 0. top: 0. bottom: 0.}
                                             nav_x31_icon := Image{
+                                                width: 22 height: 22
+                                                fit: ImageFit.Stretch
+                                            }
+                                        }
+                                    }
+                                    nav_x32_slot := View{
+                                        visible: false
+                                        width: Fit{min: FitBound.Abs(72.)} height: Fit
+                                        flow: Overlay
+                                        nav_x32 := NavChip{text: ""}
+                                        nav_x32_on := NavChipActive{text: "" visible: false}
+                                        View{
+                                            width: Fit height: Fill
+                                            align: Align{x: 0.0 y: 0.5}
+                                            padding: Inset{left: 10. right: 0. top: 0. bottom: 0.}
+                                            nav_x32_icon := Image{
                                                 width: 22 height: 22
                                                 fit: ImageFit.Stretch
                                             }

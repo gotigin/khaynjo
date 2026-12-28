@@ -114,6 +114,18 @@ rsync -a "$SITE/static/" "$OUT/"
 mkdir -p "$OUT/i18n"
 cp "$SITE"/translations/*.tsv "$OUT/i18n/"
 "$SITE/scripts/patch-web-shell.sh" "$OUT/index.html"
+# App update file (apps/khaynjo/scripts/make-update-manifest.sh): the apps
+# read /updates/latest.json. A deploy replaces the whole site, so without
+# dist/updates the apps would stop hearing about new versions.
+UPDATES="${KHAYNJO_UPDATES_DIR:-$ROOT/dist/updates}"
+if [[ -f "$UPDATES/latest.json" && -f "$UPDATES/latest.json.sig" ]]; then
+  rsync -a --exclude='.*' "$UPDATES/" "$OUT/updates/"
+  echo "  app update file: $(jq -r '[.latest | to_entries[] | .key + " " + .value.version] | join(", ")' "$UPDATES/latest.json" 2>/dev/null || echo present)"
+elif [[ -z "${KHAYNJO_DEPLOY_NO_UPDATES:-}" ]]; then
+  echo "error: no app update file in $UPDATES (run apps/khaynjo/scripts/make-update-manifest.sh," >&2
+  echo "       or set KHAYNJO_DEPLOY_NO_UPDATES=1 to deploy without one)" >&2
+  exit 1
+fi
 # Fonts: only the characters this site draws (the repo keeps them whole).
 "$SITE/scripts/subset-fonts.sh" "$OUT"
 

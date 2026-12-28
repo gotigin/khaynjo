@@ -168,10 +168,16 @@ pub mod setup;
 pub use rows::{ROW_DEL, ROW_PUT};
 #[path = "store_photos.rs"]
 mod photos;
+#[path = "store_backup_files.rs"]
+mod backup_files;
+pub use backup_files::backup_has_files;
 #[path = "store_cloud_clear.rs"]
 mod cloud_clear;
 pub use cloud_clear::{CloudClearPlan, CLOUD_OPENING};
-pub use photos::{cloud_photo_name as cloud_photo_name_ok, is_webp_or_avif, LocalPhoto, SentPhotos, MAX_CLOUD_PHOTO_BYTES};
+pub use photos::{
+    cloud_file_ok, cloud_photo_name as cloud_photo_name_ok, is_webp_or_avif, max_cloud_bytes, LocalPhoto, SentPhotos,
+    MAX_CLOUD_PHOTO_BYTES,
+};
 #[path = "store_ops.rs"]
 mod ops;
 #[path = "store_whatsapp.rs"]
@@ -431,6 +437,9 @@ impl Store {
         if stamp != SCHEMA_VERSION || !migrated_paths().lock().unwrap().contains(path) {
             store.bring_up_to_date()?;
         }
+        // Books just restored from a backup that carries the shop's files
+        // (or restored by an older build that left them in): write them out.
+        store.unpack_backup_files()?;
         Ok(store)
     }
 
@@ -14196,6 +14205,9 @@ impl Store {
             .conn
             .execute("VACUUM INTO ?1", params![dest.to_string_lossy().as_ref()])
             .map_err(|e| format!("Could not write the backup to {}: {e}", dest.display()))
+            // The shop's photos, attached files and printer setup go in too:
+            // the books alone gave a shop restored on a new device no photos.
+            .and_then(|_| self.add_files_to_backup(dest))
             .and_then(|_| check_backup_file(dest));
         if written.is_err() {
             let _ = fs::remove_file(dest);
@@ -14349,8 +14361,10 @@ impl Store {
         }
         // What the backup holds may be an older build's schema.
         migrated_paths().lock().unwrap().remove(dest);
+        // Opening writes out the photos and files the backup carries.
         let store = Self::open_path(dest)?;
         store.hold_messages_after_restore()?;
+        store.note_pictures_missing_after_restore(backup_has_files(backup))?;
         Ok(store)
     }
 
@@ -15871,7 +15885,13 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .unwrap()
             .as_nanos();
-        crate::test_dirs::run_root().join(format!("kumkaj-smoke-{n}-{}.sqlite3", new_id()))
+        // Each test's books get a folder of their own: a shop's photos and
+        // attached files live beside its books, and a backup carries them, so
+        // books sharing one folder would pick up (and race on) another test's
+        // files.
+        let dir = crate::test_dirs::run_root().join(format!("shop-{n}-{}", new_id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        dir.join(format!("kumkaj-smoke-{n}.sqlite3"))
     }
 
     /// The lock screen names the cloud account a shop is linked to — only

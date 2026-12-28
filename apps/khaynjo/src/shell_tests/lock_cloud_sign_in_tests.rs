@@ -117,6 +117,21 @@ mod lock_cloud_sign_in_tests {
         assert!(shop.st.take_cloud_sign_in(&ticket));
     }
 
+    /// A shop switch leaves the expense with its one blank Cash way. It was
+    /// emptied: a new shop showed no Cash / UPI under Expense and the first
+    /// Save said "The ways add up to 0.00".
+    #[test]
+    fn a_shop_switch_keeps_one_cash_way_for_the_expense() {
+        let mut shop = LockedShop::new();
+        shop.st.pay_parts.push(PayPart { method: PayMethod::Upi, amount: "5".into() });
+        shop.st.reset_for_other_books();
+        assert_eq!(shop.st.pay_parts.len(), 1);
+        assert_eq!(shop.st.pay_parts[0].method, PayMethod::Cash);
+        assert!(shop.st.pay_parts[0].amount.is_empty());
+        let parts = settle_pay_parts(600, &shop.st.pay_parts, "INR").unwrap();
+        assert_eq!(parts, vec![(PayMethod::Cash, 600)]);
+    }
+
     /// Item 52. Continue, Cancel, Continue with another account: only the
     /// latest sign-in's answer counts, and only once; a cancelled one counts
     /// for nothing whenever its answer comes.

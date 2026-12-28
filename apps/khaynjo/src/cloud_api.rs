@@ -724,7 +724,7 @@ pub fn sync_get_photo(id_token: &str, books_id: &str, kind: &str, name: &str) ->
         .map_err(|e| map_ureq_err(e, crate::endpoints::CLOUD_API_BASE_ENV))?;
     let mut bytes = Vec::new();
     resp.into_reader()
-        .take(crate::store::MAX_CLOUD_PHOTO_BYTES + 1)
+        .take(crate::store::max_cloud_bytes(kind) + 1)
         .read_to_end(&mut bytes)
         .map_err(bad_response)?;
     Ok(bytes)

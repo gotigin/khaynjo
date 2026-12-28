@@ -235,6 +235,42 @@ settings_sec_backup	Rezervna kopija i povrat
 settings_cloud_help	Ovdje se prijavite e-poštom i lozinkom. Povezuje ovu radnju za sinhronizaciju s oblakom uživo. PIN vlasnika se traži ako radnja još nije povezana.
 settings_sec_diag	Dijagnostika
 settings_sec_privacy	Privatnost
+settings_sec_updates	Ažuriranja
+upd_help	Khaynjo dvaput dnevno provjerava ima li nova verzija. Ništa se ne instalira dok ne dodirnete. Prije ponovnog pokretanja sprema se kopija knjiga, a drugi uređaji povezani s ovim sami se ponovo povežu.
+upd_from_play	s Google Playa
+upd_from_apk	instaliran izvan Google Playa
+upd_from_msstore	iz Microsoft Store
+upd_from_msi	iz Windows instalera
+upd_from_linux	za Linux
+upd_from_dev	razvojna verzija
+upd_this_version	Na ovom uređaju je Khaynjo {version}, {source}.
+upd_checking	Tražimo novu verziju…
+upd_up_to_date	Khaynjo je ažuran.
+upd_available	{name} je dostupan.
+upd_new_khaynjo	Novi Khaynjo
+upd_bar_downloading	Preuzimanje: {name}… {pct}%
+upd_bar_ready	{name} je spreman. Ponovo pokrenite Khaynjo kad budete imali minut.
+upd_bar_installing	Ažuriranje se instalira. Khaynjo će se sam ponovo otvoriti.
+upd_last_checked	Zadnja provjera: {time}
+upd_note_dev	Razvojne verzije se ažuriraju tako da se ponovo izgrade.
+upd_note_restart	Ponovno pokretanje zatvara Khaynjo na oko minut. Prvo se sprema kopija knjiga. Drugi uređaji povezani s ovim čekaju i ponovo se povežu.
+upd_note_listing	Otvara se stranica trgovine s dugmetom za ažuriranje.
+upd_note_play	Google Play preuzima u pozadini. Narudžbe se za to vrijeme primaju dalje.
+upd_note_store	Microsoft Store preuzima u pozadini. Narudžbe se za to vrijeme primaju dalje.
+upd_note_download	Preuzima se u pozadini i provjerava prije nego što se išta instalira. Narudžbe se za to vrijeme primaju dalje.
+upd_btn_update	Ažuriraj
+upd_btn_restart	Pokreni ponovo
+upd_btn_check	Provjeri ažuriranja
+upd_btn_open_play	Otvori Google Play
+upd_btn_open_store	Otvori Microsoft Store
+upd_finish_order_first	Prvo završite ili odložite narudžbu na ovom uređaju, pa ponovo pokrenite radi ažuriranja.
+upd_backup_failed	Ažuriranje čeka: kopiju knjiga nije bilo moguće spremiti ({error}).
+upd_err_check	Nije bilo moguće provjeriti ažuriranja. Provjerite internet i pokušajte ponovo.
+upd_err_download	Ažuriranje nije potpuno preuzeto. Pokušajte ponovo.
+upd_err_install	Ažuriranje se nije moglo pokrenuti. Pokušajte ponovo malo kasnije.
+upd_err_untrusted	Datoteci ažuriranja se nije moglo vjerovati, pa ništa nije instalirano. Pokušajte ponovo kasnije.
+upd_err_unavailable	Informacije o ažuriranju trenutno nisu dostupne. Pokušajte ponovo kasnije.
+upd_err_store	Microsoft Store nije mogao ažurirati Khaynjo iz aplikacije. Otvorite Store da ažurirate.
 diag_privacy_help	Zapisnici ostaju na ovom uređaju. Tajne (PIN, lozinke) se nikad ne čuvaju. Dijeljenje paketa van uređaja svaki put treba vaše izričito odobrenje — nikad se ne prodaje ni ne daje trećima.
 diag_level	Nivo detalja
 diag_level_error	Greške
@@ -1238,6 +1274,8 @@ opening_server	Otvaram server…
 creating_server	Pravim server…
 setup_restoring	Vraćanje rezervne kopije…
 setup_restored	Vraćeno — otključajte vlasničkim PIN-om iz te kopije.
+restore_pictures_missing	Ova sigurnosna kopija nema fotografija ni priloženih datoteka: nedostaje {n}. Khaynjo Cloud vraća ono što čuva; datoteka postavki radnje vraća samo fotografije.
+cloud_restore_files_missing	{n} priložen(ih) datotek(a) nije vraćeno: nikada nisu sačuvane u Khaynjo Cloudu.
 split_help	Dodirnite jela koja jedan gost plaća · odabrano {n}
 split_send_first	Prvo pošaljite KOT — na zaseban račun mogu samo jela koja kuhinja već ima
 split_pick_some	Prvo dodirnite jela za zaseban račun

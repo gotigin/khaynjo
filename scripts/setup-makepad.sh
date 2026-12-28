@@ -152,6 +152,11 @@ PATCHES=(
   row_hanging_space_align           # a wrapped row's hanging spaces are left out of its alignment (right end LTR, left end RTL): right/centred rows end at their edge or sit exactly centred
   web_manifest_dir_no_host_path     # wasm: script_mod!/script! keep env!("CARGO_MANIFEST_DIR") on native only; wasm32 gets a host-free stand-in (/makepad/<dir>, /workspace/<dir>, /crate/<name>) that keeps the layout resource paths are matched against, and crate_resource_unmapped no longer prints abs_path (was 4 /home/… strings per site .wasm and in its console)
   pointer_leave_and_wheel_release   # X11: the wheel's button release is not a mouse-up (it wiped hover: rows that slid under a still pointer stayed lit); X11 + Wayland: the pointer leaving the window sends MouseLeave, as on Windows (the last hovered row stayed lit)
+  # Touch screens with no keyboard or mouse (docs/DEV.md § Touch-only tills).
+  windows_touch_pointer_keyboard    # Windows: fingers / pens via WM_POINTER (no gesture lag, no press-and-hold right click, no hover left behind), long press, touch keyboard on a tapped field (InputPane / TabTip) with its height as VirtualKeyboard events
+  text_input_touch_focus_handoff    # touch: tapping field to field keeps the new field focused; a page swipe (also one starting on a button) no longer ends typing
+  android_content_uri_name          # Android: Cx::content_uri_name, the picked file's own name (MakepadActivity-share.java contentUriName)
+  android_app_update                # Android: android_jni::to_java_app_update — Google Play in-app updates (MakepadActivity-app-update.java)
 )
 for name in "${PATCHES[@]}"; do
   patch -p1 --forward --fuzz=0 --no-backup-if-mismatch --quiet -d "$VENDOR" \

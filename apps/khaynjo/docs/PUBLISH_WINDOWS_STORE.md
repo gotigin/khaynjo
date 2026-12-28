@@ -88,7 +88,56 @@ Uninstall keeps books by default; wipe is an explicit checkbox dialog.
 ## After upload
 
 - Install from Store (or sideload signed MSIX); create books; upgrade once and confirm `%APPDATA%\com.khaynjo\` survives
-- Never change Identity Name `MearajBhagad.Khaynjo` after the first Store publish
+- Never change the Identity Name of a published Store app (`MearajBhagad.Khaynjo`); a
+  new identity is a new app (see "Another Store app or account")
+
+## Another Store app or account
+
+The Store settings are build settings (`apps/khaynjo/scripts/msix.sh`). Copy
+each value from Partner Center → the app → **Product Identity**:
+
+```bash
+KUMKAJ_MSIX_NAME='<name people see on Windows>' \
+KUMKAJ_MSIX_STORE_NAME='<reserved Store name, if different>' \
+KUMKAJ_MSIX_IDENTITY='<Package/Identity/Name>' \
+KUMKAJ_MSIX_PUBLISHER='<Package/Identity/Publisher, CN=…>' \
+KUMKAJ_MSIX_PUBLISHER_DISPLAY='<Package/Properties/PublisherDisplayName>' \
+KUMKAJ_MSIX_VERSION=1.0.12 \
+  ./apps/khaynjo/scripts/msix.sh
+# → dist/<Store name>-<version>.msix
+```
+
+Unset, they build the published app (`MearajBhagad.Khaynjo`, publisher
+`Mearaj Bhagad`, Cargo version). `KUMKAJ_MSIX_NAME` is the name people see
+on Windows: Start menu, tile, splash screen and the "Start with this
+computer" entry. `KUMKAJ_MSIX_STORE_NAME` (default: the same) goes only into
+Properties/DisplayName, the name Partner Center matches against the app's
+reserved names. The company app is reserved as KhaynjoPinjo, and the owner
+wants that name in the Store only, so it is built with
+`KUMKAJ_MSIX_NAME=Khaynjo KUMKAJ_MSIX_STORE_NAME=KhaynjoPinjo` (values in
+`docs/LIVE_STATE.md`). The app code has no identity in it: it reads its own package name
+at run time (`store_package.rs`, `startup.rs`).
+
+**A new identity is a new app on Windows.** What that means for a shop:
+
+- **Data:** a Store install keeps a new shop in its own package folder
+  (`%LOCALAPPDATA%\Packages\<package family>\LocalCache\…`), which Windows
+  deletes when that app is uninstalled. A shop that came from the installer
+  (MSI) copy stays in `%APPDATA%\com.khaynjo`, which both apps can see.
+  The new app does **not** see the old Store app's package folder.
+- **Side by side:** both apps can be installed at once (different
+  identities). Never run both on the same shop.
+- **Moving a shop:** in the old app, Settings → Backup & restore → save a
+  backup file somewhere outside the app (Documents or a USB drive), or let
+  Khaynjo Cloud take a backup. In the new app: Restore backup with that
+  file, or Restore from Khaynjo Cloud. Check that the sales, menu and staff
+  PINs are there. Only then uninstall the old app: its package folder goes
+  with it.
+- **Google sign-in** works the same (the browser comes back to the app on
+  this computer; nothing depends on the package identity). The shop owner
+  signs in again in the new app.
+- **Start with this computer** is per app: turn it on again in the new app,
+  and off in the old one before uninstalling it.
 
 ## Related
 

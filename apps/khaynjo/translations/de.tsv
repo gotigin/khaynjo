@@ -235,6 +235,42 @@ settings_sec_backup	Sicherung & Wiederherstellung
 settings_cloud_help	Hier mit E-Mail und Passwort anmelden. Verbindet diesen Laden für Live-Cloud-Sync. Die Inhaber-PIN wird abgefragt, wenn der Laden noch nicht verbunden ist.
 settings_sec_diag	Diagnose
 settings_sec_privacy	Datenschutz
+settings_sec_updates	App-Updates
+upd_help	Khaynjo sucht zweimal am Tag nach einer neuen Version. Installiert wird erst, wenn Sie tippen. Vor dem Neustart wird eine Kopie der Bücher gespeichert, und andere mit diesem Gerät verbundene Geräte verbinden sich von selbst wieder.
+upd_from_play	von Google Play
+upd_from_apk	außerhalb von Google Play installiert
+upd_from_msstore	aus dem Microsoft Store
+upd_from_msi	vom Windows-Installationsprogramm
+upd_from_linux	für Linux
+upd_from_dev	eine Entwicklerversion
+upd_this_version	Auf diesem Gerät läuft Khaynjo {version}, {source}.
+upd_checking	Suche nach neuer Version…
+upd_up_to_date	Khaynjo ist auf dem neuesten Stand.
+upd_available	{name} ist verfügbar.
+upd_new_khaynjo	Ein neues Khaynjo
+upd_bar_downloading	Lädt: {name}… {pct}%
+upd_bar_ready	{name} ist bereit. Starten Sie Khaynjo neu, wenn Sie kurz Zeit haben.
+upd_bar_installing	Update wird installiert. Khaynjo öffnet sich von selbst wieder.
+upd_last_checked	Zuletzt geprüft: {time}
+upd_note_dev	Entwicklerversionen werden durch neues Bauen aktualisiert.
+upd_note_restart	Beim Neustart ist Khaynjo etwa eine Minute geschlossen. Zuerst wird eine Kopie der Bücher gespeichert. Andere mit diesem Gerät verbundene Geräte warten und verbinden sich wieder.
+upd_note_listing	Die Seite im Store öffnet sich, mit der Schaltfläche zum Aktualisieren.
+upd_note_play	Google Play lädt es im Hintergrund herunter. Bestellungen laufen weiter.
+upd_note_store	Der Microsoft Store lädt es im Hintergrund herunter. Bestellungen laufen weiter.
+upd_note_download	Es wird im Hintergrund heruntergeladen und geprüft, bevor etwas installiert wird. Bestellungen laufen weiter.
+upd_btn_update	Aktualisieren
+upd_btn_restart	Jetzt neu starten
+upd_btn_check	Nach Updates suchen
+upd_btn_open_play	Google Play öffnen
+upd_btn_open_store	Microsoft Store öffnen
+upd_finish_order_first	Schließen oder parken Sie zuerst die Bestellung auf diesem Gerät und starten Sie dann zum Aktualisieren neu.
+upd_backup_failed	Das Update wartet: Die Kopie der Bücher konnte nicht gespeichert werden ({error}).
+upd_err_check	Nach Updates konnte nicht gesucht werden. Prüfen Sie das Internet und versuchen Sie es erneut.
+upd_err_download	Das Update wurde nicht vollständig heruntergeladen. Versuchen Sie es erneut.
+upd_err_install	Das Update konnte nicht starten. Versuchen Sie es in Kürze erneut.
+upd_err_untrusted	Der Update-Datei konnte nicht vertraut werden, daher wurde nichts installiert. Versuchen Sie es später erneut.
+upd_err_unavailable	Update-Informationen sind gerade nicht verfügbar. Versuchen Sie es später erneut.
+upd_err_store	Der Microsoft Store konnte Khaynjo nicht aus der App heraus aktualisieren. Öffnen Sie den Store zum Aktualisieren.
 diag_privacy_help	Verbleiben Protokolle auf diesem Gerät. Geheimnisse (PIN, Passwörter) werden niemals gespeichert. Das Teilen eines Pakets vom Gerät erfordert Ihre ausdrückliche Genehmigung jedes Mal — niemals an Dritte verkauft oder übergeben.
 diag_level	Detailstufe
 diag_level_error	Fehler
@@ -1238,6 +1274,8 @@ opening_server	Bedienung wird geöffnet…
 creating_server	Bedienung wird erstellt…
 setup_restoring	Sicherung wird wiederhergestellt…
 setup_restored	Wiederhergestellt — mit der Inhaber-PIN aus dieser Sicherung entsperren.
+restore_pictures_missing	Diese Sicherung enthält keine Fotos oder angehängten Dateien: {n} fehlen. Khaynjo Cloud bringt zurück, was es speichert; eine Shop-Einrichtungsdatei bringt nur Fotos zurück.
+cloud_restore_files_missing	{n} angehängte Datei(en) kamen nicht zurück: Sie wurden nie in Khaynjo Cloud gespeichert.
 split_help	Gerichte antippen, die ein Gast zahlt · {n} gewählt
 split_send_first	Erst Bon senden — nur Gerichte in der Küche können auf eine eigene Rechnung
 split_pick_some	Erst die Gerichte für die eigene Rechnung antippen

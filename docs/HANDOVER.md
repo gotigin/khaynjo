@@ -15,9 +15,12 @@ Claude has taken over from Cursor; Cursor has stopped.
   81–85, 87, 88 and 91–96 are in. PR 86 is closed. Agent mailbox is draft PR 78.
   Never merge it. No other pull request is open.
 - GO-LIVE 2026-12-27: `pre-production` merged into `main` (PR 98, f3aaac0).
-  Live cloud is ECS rev 22 (rev 20 settings; fall back to rev 20; old code
-  is rev 17). Site deployed from `main` bb10541. Play 1.0.11 prepared for
-  production; Microsoft Store still to do.
+  Bug-fix release in `main` (PR 105, 6c0e646). Live cloud is ECS rev 23
+  (fall back to rev 22). Site deployed from `main` 6c0e646. **Play 1.0.11
+  (code 10) is published** (27 Dec); tag `v1.0.11` on 6c0e646. Microsoft
+  Store moves to the company account: KhaynjoOldApp submitted to the
+  personal account, the company package waits for the name "Khaynjo"
+  (LIVE_STATE.md).
 - FOUND 2026-12-27; the owner wants every one fixed BEFORE 1.0.11 is
   released (no known bug ships). The Play submission is on hold until
   then, and the packages are rebuilt (Play `version_code` 10) after the
@@ -99,12 +102,14 @@ Claude has taken over from Cursor; Cursor has stopped.
 
 | Agent | Branch | Work | State |
 |---|---|---|---|
-| Claude | `claude/project-thread-agvfo8` | The six app bugs found 2026-12-27 (hardware keyboard doubled letter, old sign-in error, cut-off headings, "Unlock" on Enter Owner PIN, the way back after Google sign-in on Android, false "Can't reach Khaynjo Cloud") | PR open into `pre-production` |
+| Claude | `claude/project-thread-agvfo8` | PR 109: backups carry photos, shop pictures, attachments and printer setup; Khaynjo Cloud keeps notes and attached files (migration 0027, 5 MB cap). Tested on Android emulator and Linux, and app/cloud old-new combinations on local services. Not deployed: the cloud update needs the owner's yes (order and undo in the PR). Windows run waits for the owner's OK to use win11-2 | PR open into `pre-production` |
 | Claude | `claude/project-thread-ubqd3b` | Order actions box (Print bill, Cancel, NC, Split, Split evenly, Fire course, Hold, Move/merge) on Counter, Takeaway and Delivery, not only Table; Drafts empty text; kitchen ticket line in the text inventory | PR open into `pre-production` |
 | Claude | `claude/project-thread-r4lb0r` | Took over; reviewed Cursor's work; this note | Waiting for the owner's final test |
 | Claude | `claude/project-thread-8w835r` | Owner's final Windows test (test-signed MSIX in `Z:\khaynjo-wack\final-test-1.0.11`); PR 91: Store build shows the real backup folder (`…\Packages\MearajBhagad.Khaynjo_661bt7pvxaxg0\LocalCache\…`) and says uninstall removes the shop | Windows test going on; store packages to be rebuilt after PR 91 and the Counter-tab order fix |
+| Claude | `claude/project-thread-4wwfoy` | Touch-only tills: Windows touch keyboard on a tapped field and field kept in view, WM_POINTER fingers, long press, touch field-to-field focus and swipe-keeps-typing (DEV.md § Touch-only tills) | PR open into `pre-production` |
 
 | Claude | `claude/project-thread-swkfs5` | Android part of the 1.0.11 final test on the owner's vivo (Android 15). PR 95: Cancel/NC/Move box scrolls into view on a phone; release builds in a git worktree keep Google sign-in. Passed: install, Counter/Takeaway/Delivery orders and order actions, cash payment, Back gesture, setup file save/load on Android, Google lock-screen sign-in (build from PR 95), cloud shop list. Not done: install over the Play copy (Play live is 1.0.8, Google-signed: needs a Play testing track); PINs-back restore (the only cloud shop has no plan); SMS bill (the phone's SMS Gateway, 2026-12-20 build, freezes in the background so pairing fails). Android sign-in page hang (app frozen while the browser is open) fixed in PR 96 (branch `claude/android-signin-awake`, JobScheduler hold, no Play declaration). SMS bill passed after updating SMS Gateway on the phone to a build from Wadhu main 2ae192d | PRs 95 and 96 open |
+| Claude | `claude/project-thread-xb7ulp` | In-app updates for 1.0.12 on every platform: Play in-app update (Android), Microsoft Store update, signed `khaynjo.com/updates/latest.json` for the Windows installer and Linux (download, check, backup, install after the app closes, reopen; never during an open order). Signing key: owner PC `local/khaynjo-update-signing.pem` (must be backed up; never in the repo). Make the file with `apps/khaynjo/scripts/make-update-manifest.sh`; the site deploy now refuses to run without `dist/updates` (or `KHAYNJO_DEPLOY_NO_UPDATES=1`) | PR open into `pre-production` |
 Add a row before you start; remove it once the PR is merged.
 
 ## Next

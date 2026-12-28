@@ -235,6 +235,42 @@ settings_sec_backup	Backup e ripristino
 settings_cloud_help	Accedi qui con email e password. Collega questo negozio per la sincronizzazione cloud in tempo reale. Il PIN del titolare viene chiesto se il negozio non è ancora collegato.
 settings_sec_diag	Diagnostica
 settings_sec_privacy	Privacy
+settings_sec_updates	Aggiornamenti app
+upd_help	Khaynjo cerca una nuova versione due volte al giorno. Non si installa nulla finché non tocchi. Prima del riavvio viene salvata una copia dei libri, e gli altri dispositivi collegati a questo si ricollegano da soli.
+upd_from_play	da Google Play
+upd_from_apk	installato fuori da Google Play
+upd_from_msstore	dal Microsoft Store
+upd_from_msi	dal programma di installazione per Windows
+upd_from_linux	per Linux
+upd_from_dev	versione di sviluppo
+upd_this_version	Su questo dispositivo c’è Khaynjo {version}, {source}.
+upd_checking	Ricerca di una nuova versione…
+upd_up_to_date	Khaynjo è aggiornato.
+upd_available	{name} è disponibile.
+upd_new_khaynjo	Un nuovo Khaynjo
+upd_bar_downloading	Scaricamento di {name}… {pct}%
+upd_bar_ready	{name} è pronto. Riavvia Khaynjo quando hai un minuto.
+upd_bar_installing	Installazione dell’aggiornamento. Khaynjo si riapre da solo.
+upd_last_checked	Ultimo controllo: {time}
+upd_note_dev	Le versioni di sviluppo si aggiornano compilandole di nuovo.
+upd_note_restart	Il riavvio chiude Khaynjo per circa un minuto. Prima viene salvata una copia dei libri. Gli altri dispositivi collegati a questo aspettano e si ricollegano.
+upd_note_listing	Si apre la pagina dello store, con il suo pulsante di aggiornamento.
+upd_note_play	Google Play lo scarica in background. Intanto gli ordini continuano.
+upd_note_store	Il Microsoft Store lo scarica in background. Intanto gli ordini continuano.
+upd_note_download	Si scarica in background e viene controllato prima di installare qualsiasi cosa. Intanto gli ordini continuano.
+upd_btn_update	Aggiorna
+upd_btn_restart	Riavvia ora
+upd_btn_check	Cerca aggiornamenti
+upd_btn_open_play	Apri Google Play
+upd_btn_open_store	Apri Microsoft Store
+upd_finish_order_first	Prima concludi o metti da parte l’ordine su questo dispositivo, poi riavvia per aggiornare.
+upd_backup_failed	L’aggiornamento aspetta: non è stato possibile salvare la copia dei libri ({error}).
+upd_err_check	Impossibile cercare aggiornamenti. Controlla la connessione a Internet e riprova.
+upd_err_download	L’aggiornamento non è stato scaricato del tutto. Riprova.
+upd_err_install	Non è stato possibile avviare l’aggiornamento. Riprova tra un po’.
+upd_err_untrusted	Non è stato possibile considerare attendibile il file di aggiornamento, quindi non è stato installato nulla. Riprova più tardi.
+upd_err_unavailable	Le informazioni sugli aggiornamenti non sono disponibili al momento. Riprova più tardi.
+upd_err_store	Il Microsoft Store non è riuscito ad aggiornare Khaynjo dall’app. Apri lo Store per aggiornare.
 diag_privacy_help	I log rimangono su questo dispositivo. I segreti (PIN, password) non sono mai archiviati. La condivisione di un pacchetto fuori dal dispositivo richiede la tua approvazione esplicita ogni volta — mai venduto o fornito a terze parti.
 diag_level	Livello di dettaglio
 diag_level_error	Errori
@@ -1238,6 +1274,8 @@ opening_server	Apertura server…
 creating_server	Creazione server…
 setup_restoring	Ripristino del backup…
 setup_restored	Ripristinato — sblocca con il PIN proprietario di quel backup.
+restore_pictures_missing	Questo backup non contiene foto né file allegati: ne mancano {n}. Khaynjo Cloud recupera ciò che conserva; un file di configurazione del negozio recupera solo le foto.
+cloud_restore_files_missing	{n} file allegato/i non sono tornati: non sono mai stati salvati in Khaynjo Cloud.
 split_help	Tocca i piatti pagati da un ospite · {n} scelti
 split_send_first	Invia prima la comanda — solo i piatti in cucina vanno su un conto separato
 split_pick_some	Prima tocca i piatti del conto separato

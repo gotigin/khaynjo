@@ -454,6 +454,21 @@ impl App {
         self.maybe_smoke_auto_unlock(cx);
     }
 
+    /// A backup made before backups carried the shop's photos and files:
+    /// say how many the restored books point to that are not here, and how
+    /// to bring them back. Said once, after the restore.
+    pub(crate) fn say_pictures_missing_after_restore(&mut self, cx: &mut Cx) {
+        let (n, msg) = {
+            let st = app_state().lock().unwrap();
+            let n = st.store.as_ref().and_then(|s| s.take_pictures_missing_after_restore().ok()).unwrap_or(0);
+            (n, st.t("restore_pictures_missing").replace("{n}", &n.to_string()))
+        };
+        if n > 0 {
+            self.set_status_line_only(cx, &msg);
+            self.put_snack(cx, SnackKind::Warn, msg);
+        }
+    }
+
     fn finish_server_existing_opened(&mut self, cx: &mut Cx, store: Store, switching_in: bool) {
         self.paint_role_open_busy_chrome(cx);
         let (old, other_books, open_path) = {
@@ -520,6 +535,7 @@ impl App {
         end_role_open_busy();
         self.paint_role_open_busy_chrome(cx);
         self.repaint_after_books_switch(cx, other_books);
+        self.say_pictures_missing_after_restore(cx);
         self.maybe_smoke_auto_unlock(cx);
     }
 
@@ -562,7 +578,9 @@ impl App {
         }
         self.resolve_data_base(cx);
         let job = (|| -> Result<PathBuf, String> {
-            store::check_backup_file(&backup)?;
+            // The backup is checked on the worker (create_local_server_from_backup):
+            // from a USB stick or a network folder that can take many seconds,
+            // and the screen must show the restore running at once.
             let mut st = app_state().lock().unwrap();
             let _ = st.refresh_local_servers();
             if !st.local_servers.is_empty() {
@@ -4455,10 +4473,22 @@ impl App {
                 if let Some(reason) = report.blocked_reason {
                     return Ok(reason);
                 }
-                Ok(format!(
+                let mut done = format!(
                     "Restored from cloud: received {} · applied {}",
                     report.pulled, report.applied
-                ))
+                );
+                // Attached files neither here nor in the cloud: say how many.
+                let missing = store
+                    .books_id()
+                    .map(|b| cloud_photos::attachments_not_in_cloud(&store, &session.id_token, &b))
+                    .unwrap_or(0);
+                if missing > 0 {
+                    done = format!(
+                        "{done}. {}",
+                        app_t("cloud_restore_files_missing").replace("{n}", &missing.to_string())
+                    );
+                }
+                Ok(done)
             })();
             post_cloud_sync_note(msg);
         });

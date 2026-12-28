@@ -35,8 +35,11 @@ pub fn where_kept(path: &Path) -> Kept {
             if let Some(local) = local {
                 let private = package_cache_path(path, roaming.as_deref(), &local, &family);
                 // The package's folder is not redirected, so this asks the
-                // disk itself, not the merged view the app sees elsewhere.
-                return pick(path, private, |p| p.exists());
+                // disk itself, not the merged view the app sees elsewhere. It
+                // asks about the app's top folder: a sub-folder not made yet
+                // (a restored shop's backups) goes where that folder is.
+                let root = package_root_of(&private, &local, &family).unwrap_or_else(|| private.clone());
+                return pick(path, private, |_| root.exists());
             }
         }
     }
@@ -50,6 +53,19 @@ pub fn pick(path: &Path, private: PathBuf, exists: impl Fn(&Path) -> bool) -> Ke
     } else {
         Kept { path: path.to_path_buf(), removed_on_uninstall: false }
     }
+}
+
+/// The app's own top folder inside the package (`…\LocalCache\Roaming\com.khaynjo`)
+/// for a path in the package's LocalCache. Windows keeps everything under that
+/// folder in one place: in the package when Windows made it there, else in the
+/// normal AppData folder.
+#[cfg_attr(not(windows), allow(dead_code))]
+pub fn package_root_of(private: &Path, local: &Path, family: &str) -> Option<PathBuf> {
+    let cache = local.join("Packages").join(family).join("LocalCache");
+    let rest = private.strip_prefix(&cache).ok()?;
+    let mut parts = rest.components();
+    let (area, app) = (parts.next()?, parts.next()?);
+    Some(cache.join(area).join(app))
 }
 
 /// `path` under `roaming` (or `local`) mapped into the package's LocalCache.
@@ -106,7 +122,7 @@ mod win {
 
 #[cfg(test)]
 mod tests {
-    use super::{package_cache_path, pick};
+    use super::{package_cache_path, package_root_of, pick};
     use std::path::{Path, PathBuf};
 
     const FAMILY: &str = "MearajBhagad.Khaynjo_abc123";
@@ -163,6 +179,17 @@ mod tests {
             );
             assert_eq!(got, Path::new(p));
         }
+    }
+
+    #[test]
+    fn a_folder_not_made_yet_goes_where_the_app_folder_is() {
+        let local = win_path("/Users/Ann/AppData/Local");
+        let private = win_path("/Users/Ann/AppData/Local/Packages/F/LocalCache/Roaming/com.khaynjo/servers/x/backups");
+        assert_eq!(
+            package_root_of(&private, &local, "F"),
+            Some(win_path("/Users/Ann/AppData/Local/Packages/F/LocalCache/Roaming/com.khaynjo"))
+        );
+        assert_eq!(package_root_of(&win_path("/Users/Ann/Documents/x"), &local, "F"), None);
     }
 
     #[test]

@@ -212,6 +212,13 @@ impl App {
             if client_pair_busy().load(std::sync::atomic::Ordering::SeqCst) {
                 self.paint_pair_busy_chrome(cx);
             }
+            // The widgets draw only in `ui.handle_event`: without it the window
+            // kept its last frame for the whole job, so a first-start restore
+            // showed Server / Client and no "Restoring…" for 2–8 s (Android
+            // emulator and win11-2, 2026-12-28).
+            if let Event::Draw(_) = event {
+                self.ui.handle_event(cx, event, &mut Scope::empty());
+            }
             return true;
         }
 
@@ -268,6 +275,17 @@ impl App {
             #[cfg(target_os = "android")]
             if matches!(vk, VirtualKeyboardEvent::DidHide { .. }) && self.text_field_has_focus(cx) {
                 self.dismiss_soft_keyboard(cx);
+            }
+        }
+        // Windows shrinks a maximized window above its docked touch keyboard:
+        // the field the finger just tapped can end up below the new bottom,
+        // where KeyboardView (which only sees the keyboard's overlap) cannot
+        // help. Scroll it back into view once the shorter layout is drawn.
+        if let Event::WindowGeomChange(g) = event {
+            if g.new_geom.inner_size.y + 1.0 < g.old_geom.inner_size.y
+                && self.text_field_has_focus(cx)
+            {
+                *field_reveal_frame().lock().unwrap() = Some((cx.new_next_frame(), 4));
             }
         }
         if self.drive_books_busy_shell(cx, event) {
@@ -441,6 +459,9 @@ impl App {
             if wa_connect::answer_ready() {
                 self.take_whatsapp_answer(cx);
             }
+            if app_update::take_changed() {
+                self.paint_app_updates(cx);
+            }
             let phone = sms_gateway::take_phone_news();
             if phone != sms_gateway::PhoneNews::default() {
                 // Only what is still true for the open shop is said: a pass
@@ -469,6 +490,9 @@ impl App {
                 job_ended = true;
                 match result {
                     Ok(path) => {
+                        // The Store (MSIX) build: where the file really is, as the
+                        // line above says (store_package.rs), not the redirected path.
+                        let path = store_package::where_kept(&path).path;
                         self.ui.widget(cx, ids!(backup_path_label)).set_text(
                             cx,
                             &plain_display_text(&format!("Backup: {}", path.display())),
@@ -571,6 +595,18 @@ impl App {
                     Err(e) => self.set_status(cx, e),
                 }
             }
+            if let Some((backup, checked)) = restore_check_once().lock().unwrap().take() {
+                job_ended = true;
+                match checked {
+                    // Cancel while the file was being read: nothing changed.
+                    Ok(()) if restore_cancel().load(std::sync::atomic::Ordering::SeqCst) => {
+                        self.set_status(cx, app_t("cancelled"));
+                    }
+                    Ok(()) => self.restore_backup_checked(cx, backup),
+                    Err(e) => self.set_status(cx, e),
+                }
+                self.sync_chrome(cx);
+            }
             if let Some(result) = restore_once().lock().unwrap().take() {
                 job_ended = true;
                 match result {
@@ -585,6 +621,7 @@ impl App {
                                 before.file_name().unwrap_or_default().to_string_lossy()
                             ),
                         );
+                        self.say_pictures_missing_after_restore(cx);
                         self.sync_chrome(cx);
                     }
                     Err(e) => {
@@ -851,6 +888,14 @@ impl App {
                 .map(|(_, left)| left);
             if let Some(left) = reveal {
                 self.reveal_line_action_panel(cx, left);
+            }
+            let field_reveal = field_reveal_frame()
+                .lock()
+                .unwrap()
+                .filter(|(frame, _)| e.set.contains(frame))
+                .map(|(_, left)| left);
+            if let Some(left) = field_reveal {
+                self.reveal_focused_field(cx, left);
             }
             let accordion_ours = accordion_frame()
                 .lock()

@@ -235,6 +235,42 @@ settings_sec_backup	Sikkerhetskopi og gjenoppretting
 settings_cloud_help	Logg inn her med e-post og passord. Kobler denne butikken til direkte skysynkronisering. Eier-PIN spørres om hvis butikken ikke er koblet ennå.
 settings_sec_diag	Diagnostikk
 settings_sec_privacy	Personvern
+settings_sec_updates	Appoppdateringer
+upd_help	Khaynjo ser etter en ny versjon to ganger om dagen. Ingenting installeres før du trykker. Før omstart lagres en kopi av regnskapet, og andre enheter som er koblet til denne, kobler seg til igjen av seg selv.
+upd_from_play	fra Google Play
+upd_from_apk	installert utenom Google Play
+upd_from_msstore	fra Microsoft Store
+upd_from_msi	fra Windows-installasjonsprogrammet
+upd_from_linux	til Linux
+upd_from_dev	en utviklerversjon
+upd_this_version	Denne enheten har Khaynjo {version}, {source}.
+upd_checking	Ser etter en ny versjon…
+upd_up_to_date	Khaynjo er oppdatert.
+upd_available	{name} er tilgjengelig.
+upd_new_khaynjo	En ny Khaynjo
+upd_bar_downloading	Henter {name}… {pct}%
+upd_bar_ready	{name} er klar. Start Khaynjo på nytt når du har et minutt.
+upd_bar_installing	Installerer oppdateringen. Khaynjo åpnes igjen av seg selv.
+upd_last_checked	Sist sjekket: {time}
+upd_note_dev	Utviklerversjoner oppdateres ved å bygge dem på nytt.
+upd_note_restart	Ved omstart lukkes Khaynjo i omtrent et minutt. En kopi av regnskapet lagres først. Andre enheter som er koblet til denne, venter og kobler seg til igjen.
+upd_note_listing	Butikksiden åpnes, med Oppdater-knappen der.
+upd_note_play	Google Play laster den ned i bakgrunnen. Bestillingene går som vanlig imens.
+upd_note_store	Microsoft Store laster den ned i bakgrunnen. Bestillingene går som vanlig imens.
+upd_note_download	Den lastes ned i bakgrunnen og kontrolleres før noe installeres. Bestillingene går som vanlig imens.
+upd_btn_update	Oppdater
+upd_btn_restart	Start på nytt nå
+upd_btn_check	Se etter oppdateringer
+upd_btn_open_play	Åpne Google Play
+upd_btn_open_store	Åpne Microsoft Store
+upd_finish_order_first	Fullfør eller parker bestillingen på denne enheten først, og start så på nytt for å oppdatere.
+upd_backup_failed	Oppdateringen venter: kopien av regnskapet kunne ikke lagres ({error}).
+upd_err_check	Kunne ikke se etter oppdateringer. Sjekk internett og prøv igjen.
+upd_err_download	Oppdateringen ble ikke lastet ned helt. Prøv igjen.
+upd_err_install	Oppdateringen kunne ikke starte. Prøv igjen om litt.
+upd_err_untrusted	Oppdateringsfilen kunne ikke stoles på, så ingenting ble installert. Prøv igjen senere.
+upd_err_unavailable	Oppdateringsinformasjon er ikke tilgjengelig akkurat nå. Prøv igjen senere.
+upd_err_store	Microsoft Store kunne ikke oppdatere Khaynjo inne fra appen. Åpne Store for å oppdatere.
 diag_privacy_help	Logger blir på denne enheten. Hemmeligheter (PIN, passord) lagres aldri. Deling av en pakke bort fra enheten krever ditt uttrykkelige samtykke hver gang — aldri solgt eller gitt til tredjeparter.
 diag_level	Detaljnivå
 diag_level_error	Feil
@@ -1238,6 +1274,8 @@ opening_server	Åpner server…
 creating_server	Oppretter server…
 setup_restoring	Gjenoppretter sikkerhetskopi…
 setup_restored	Gjenopprettet — lås opp med eier-PIN fra den sikkerhetskopien.
+restore_pictures_missing	Denne sikkerhetskopien har ingen bilder eller vedlagte filer: {n} mangler. Khaynjo Cloud henter tilbake det den lagrer; en butikkoppsettfil henter bare tilbake bilder.
+cloud_restore_files_missing	{n} vedlagt(e) fil(er) kom ikke tilbake: de ble aldri lagret i Khaynjo Cloud.
 split_help	Trykk rettene én gjest betaler for · {n} valgt
 split_send_first	Send KOT først — bare retter kjøkkenet har kan gå til en egen regning
 split_pick_some	Trykk rettene til den egne regningen først

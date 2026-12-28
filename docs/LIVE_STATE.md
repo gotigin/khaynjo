@@ -83,13 +83,64 @@ value here, only where it lives. No costs or margins (AGENTS.md, Confidential).
   account's password is the owner's, never in the repo; the Owner PIN is in
   Play Console's app-access answer. Never put `mearaj+khaynjoreview@…`
   (without "bhagad") on any list: that mailbox is not ours.
-  **Current live: rev 22. Fall back to rev 20** (identical settings).
+  Rev 22 was live until the bug-fix release below.
+- Bug-fix release (owner: no known bug ships), merged into `main` as PR 105
+  (6c0e646, tree 6349d98d). Cloud image `khaynjo-cloud:6c0e646`, task
+  definition **rev 23** = rev 22 with the new image (no new migrations; an
+  older version now starts on a newer database). Live since 2026-12-27
+  11:58 UTC: `/healthz` ok, billing live, staff PIN backup on, house
+  accounts 1 (support@ only), onsite product id kept.
+  **Current live: rev 23. Fall back to rev 22** (image f3aaac0, same
+  settings).
 - Website: deployed from `main` bb10541 (PR 100) on 2026-12-27 about
   08:05 UTC; live link check: all 112 links and buttons answer.
 - Owner, Paddle dashboard, 2026-12-27: added `customer.read` +
   `customer.write` (email prefill at checkout) and `adjustment.read` +
   `adjustment.write` (onsite refunds from support's tool) to the live key
   "khaynjo-cloud live", edited in place (not rotated).
-- Google Play: 1.0.11 (version code 9) uploaded 2026-12-27; production
-  release with full rollout prepared; the owner submits it for review.
-  Microsoft Store: _not started_.
+- Website: deployed again from `main` 6c0e646 on 2026-12-27 about 12:05
+  UTC (Cancellation and Privacy now load local-links.js); live link check:
+  all 112 links and buttons answer.
+- Google Play: version code 9 was uploaded but never published. **1.0.11
+  (version code 10)**, built from 23ea645 (same tree as main 6c0e646), was
+  submitted for review on 2026-12-27 at 17:26 IST, production, full
+  rollout. **Published on Google Play 2026-12-27** (Play Console: "Last
+  published on 27 December 2026", nothing waiting, by 19:05 IST); real
+  Google sign-in check on the owner's phone with code 10 passed at 18:58
+  IST. Packages: `khaynjo-wack/final-1.0.11-code10-2026-12-27` (the code 9
+  folder is renamed `OLD-NOT-FOR-UPLOAD-…`). Git tag **`v1.0.11`** on
+  `main` 6c0e646.
+- Microsoft Store: moving to the company's Partner Center account. The old
+  personal app (`MearajBhagad.Khaynjo`) reserved the name "KhaynjoOldApp"
+  so "Khaynjo" can be freed; its update package (same identity, every
+  display name "KhaynjoOldApp", version 1.0.11.0) is in
+  `khaynjo-wack/OLDAPP-KhaynjoOldApp-1.0.11-personal-account-2026-12-27`.
+  Submitted to the personal Partner Center account on 2026-12-27 at 18:11
+  IST; Microsoft mailed about 18:50 that it was processed. At 18:51 the
+  name "Khaynjo" still showed "Currently in use" there.
+  At 20:57 IST it was still "in use"; the uploaded package has no display
+  name "Khaynjo" left (only the fixed identity, the startup task's internal
+  id and the program file's own details), so Microsoft's side holds it.
+  The old app was made unavailable to new customers that night, so its
+  Store page (9n89hx706mqt) now says KhaynjoOldApp, unavailable.
+- **Company Store app: KhaynjoPinjo** (owner's choice, 2026-12-27 22:54 IST,
+  instead of waiting for "Khaynjo"). Product Identity: name
+  `Gotigin.KhaynjoPinjo`, publisher `CN=133AEBB7-60E1-4947-BB31-A7C8E52EAB8A`,
+  publisher display `Gotigin`, family `Gotigin.KhaynjoPinjo_c2rthac0dwa0a`,
+  Store id `9P797D4TZJ9R`. Owner's rule (2026-12-27, 23:41 IST): KhaynjoPinjo
+  is the Microsoft Store name only; everywhere else it is Khaynjo, including
+  the Start menu, tile and "Start with this computer". Build:
+  `KUMKAJ_MSIX_NAME=Khaynjo KUMKAJ_MSIX_STORE_NAME=KhaynjoPinjo
+  KUMKAJ_MSIX_IDENTITY=Gotigin.KhaynjoPinjo
+  KUMKAJ_MSIX_PUBLISHER='CN=133AEBB7-60E1-4947-BB31-A7C8E52EAB8A'
+  KUMKAJ_MSIX_PUBLISHER_DISPLAY=Gotigin ./apps/khaynjo/scripts/msix.sh`.
+  Partner Center accepted this split (Store name KhaynjoPinjo, Khaynjo on
+  the PC) on upload of trial 2 at 23:59 IST on 2026-12-27, with only the
+  usual runFullTrust warning; that draft was not submitted.
+  A trial build (no dish photo fix, not for upload) is in
+  `khaynjo-wack/TRIAL-NOT-FOR-UPLOAD-KhaynjoPinjo-1.0.11-2026-12-27`. The
+  upload package is built after the dish photo fix is merged. Listing text
+  and certification notes: `apps/khaynjo/docs/MICROSOFT_STORE_LISTING.md`.
+  When it is live, the website's Microsoft Store button
+  (`sites/khaynjo/src/main.rs` MICROSOFT_STORE_URL) moves to
+  https://apps.microsoft.com/detail/9P797D4TZJ9R (needs a site deploy).

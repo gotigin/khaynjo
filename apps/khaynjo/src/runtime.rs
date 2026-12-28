@@ -879,6 +879,35 @@ fn restore_once() -> &'static RestoreOnceSlot {
     SLOT.get_or_init(|| Mutex::new(None))
 }
 
+type RestoreCheckSlot = Mutex<Option<(PathBuf, Result<(), String>)>>;
+
+/// The picked backup and whether it passed `check_backup_file`.
+fn restore_check_once() -> &'static RestoreCheckSlot {
+    static SLOT: OnceLock<RestoreCheckSlot> = OnceLock::new();
+    SLOT.get_or_init(|| Mutex::new(None))
+}
+
+/// Settings → Restore, step 1: check the picked backup off the UI thread. A
+/// backup on a USB stick or a network folder can take many seconds to read;
+/// the screen shows the restore running meanwhile, and the open books stay
+/// open until the file has passed (a wrong file changes nothing).
+fn restore_check_job(backup: PathBuf) {
+    if restore_busy().swap(true, std::sync::atomic::Ordering::SeqCst) {
+        return;
+    }
+    restore_cancel().store(false, std::sync::atomic::Ordering::SeqCst);
+    set_books_work_status("Restoring backup…");
+    let _ = std::thread::Builder::new()
+        .name("khaynjo-restore-check".into())
+        .spawn(move || {
+            let result = store::check_backup_file(&backup);
+            restore_busy().store(false, std::sync::atomic::Ordering::SeqCst);
+            *restore_check_once().lock().unwrap() = Some((backup, result));
+            clear_books_work_status();
+            makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
+        });
+}
+
 /// VACUUM + SQLite restore off the UI thread. Caller must drop `st.store` first.
 fn restore_job(base: PathBuf, db_path: PathBuf, backup: PathBuf, before: PathBuf) {
     if restore_busy().swap(true, std::sync::atomic::Ordering::SeqCst) {
@@ -2463,6 +2492,13 @@ fn take_stall_spans() -> String {
 fn soft_keyboard_up() -> &'static std::sync::atomic::AtomicBool {
     static UP: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
     &UP
+}
+
+/// Frame on which the focused field is scrolled back into view after the
+/// window got shorter under it, and how many frames it may still wait.
+fn field_reveal_frame() -> &'static Mutex<Option<(NextFrame, u8)>> {
+    static FRAME: OnceLock<Mutex<Option<(NextFrame, u8)>>> = OnceLock::new();
+    FRAME.get_or_init(|| Mutex::new(None))
 }
 
 /// Frame on which the Cancel / NC / Move box just opened is scrolled into
