@@ -720,7 +720,9 @@ pub fn take_install_result(data_dir: &Path) -> Option<bool> {
 /// The Windows script: wait (at most [`INSTALL_WAIT_SECS`]) for this app
 /// to close, run the MSI with its progress window (per-user, no admin),
 /// note the result, open the app again — the old one if the install was
-/// cancelled or failed.
+/// cancelled or failed. msiexec saying "done" is not enough: the app must
+/// really be there, else the same package repairs it (twice, two ways),
+/// and the package is kept until the app can start.
 pub fn msi_script(pid: u32, msi: &Path, exe: &Path, log: &Path) -> String {
     let dir = exe.parent().unwrap_or(Path::new("."));
     format!(
@@ -741,14 +743,24 @@ pub fn msi_script(pid: u32, msi: &Path, exe: &Path, log: &Path) -> String {
          :install\r\n\
          msiexec /i \"{msi}\" /passive /norestart /l*v \"{log}\"\r\n\
          set rc=%ERRORLEVEL%\r\n\
+         if not \"%rc%\"==\"0\" if not \"%rc%\"==\"3010\" if not \"%rc%\"==\"1641\" goto done\r\n\
+         if exist \"{exe}\" goto good\r\n\
+         msiexec /fa \"{msi}\" /passive /norestart /l*v \"{repair}\"\r\n\
+         if exist \"{exe}\" goto good\r\n\
+         msiexec /i \"{msi}\" REINSTALL=ALL REINSTALLMODE=amus /passive /norestart /l*v \"{repair2}\"\r\n\
+         if exist \"{exe}\" goto good\r\n\
+         set rc=missing_exe\r\n\
+         goto done\r\n\
+         :good\r\n\
+         del /q \"{msi}\"\r\n\
+         :done\r\n\
          >\"{result}\" echo %rc%\r\n\
-         if \"%rc%\"==\"0\" del /q \"{msi}\"\r\n\
-         if \"%rc%\"==\"3010\" del /q \"{msi}\"\r\n\
-         if \"%rc%\"==\"1641\" del /q \"{msi}\"\r\n\
          start \"\" /D \"{dir}\" \"{exe}\"\r\n",
         limit = INSTALL_WAIT_SECS,
         result = install_result_file(log).display(),
         msi = msi.display(),
+        repair = log.with_file_name("install-repair.log").display(),
+        repair2 = log.with_file_name("install-repair2.log").display(),
         log = log.display(),
         dir = dir.display(),
         exe = exe.display(),
@@ -1239,6 +1251,10 @@ mod tests {
         let start = s.find("start \"\"").unwrap();
         assert!(wait < install && install < start);
         assert!(s.contains("GEQ 180 goto gaveup"));
+        let good = s.find(":good").unwrap();
+        assert!(s.find("msiexec /fa").unwrap() < good);
+        assert!(s.find("del /q").unwrap() > good);
+        assert!(s.contains("set rc=missing_exe"));
         assert!(s.contains(r#"install-result.txt" echo %rc%"#));
         let l = linux_script(
             77,
