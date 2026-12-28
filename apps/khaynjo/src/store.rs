@@ -15885,7 +15885,13 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .unwrap()
             .as_nanos();
-        crate::test_dirs::run_root().join(format!("kumkaj-smoke-{n}-{}.sqlite3", new_id()))
+        // Each test's books get a folder of their own: a shop's photos and
+        // attached files live beside its books, and a backup carries them, so
+        // books sharing one folder would pick up (and race on) another test's
+        // files.
+        let dir = crate::test_dirs::run_root().join(format!("shop-{n}-{}", new_id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        dir.join(format!("kumkaj-smoke-{n}.sqlite3"))
     }
 
     /// The lock screen names the cloud account a shop is linked to — only
