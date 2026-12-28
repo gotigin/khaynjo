@@ -905,7 +905,7 @@
                  } else {
                      // Hiding the IME via the legacy InputMethodManager
                      // .hideSoftInputFromWindow() is unreliable on modern Android:
-@@ -3215,21 +3392,27 @@
+@@ -3242,21 +3419,27 @@
          return applicationInfo.icon;
      }
  
@@ -939,7 +939,7 @@
  
                  // Start ActionMode with our callback
                  // Use TYPE_FLOATING (API 23+) to show near finger, falls back to primary for older versions
-@@ -3338,8 +3521,8 @@
+@@ -3365,8 +3548,8 @@
          MenuItem pasteItem = menu.findItem(android.R.id.paste);
  
          if (copyItem != null) copyItem.setVisible(hasSelection);
@@ -950,7 +950,7 @@
  
          return true;
      }
-@@ -3372,8 +3555,12 @@
+@@ -3399,8 +3582,12 @@
      }
  
      private void onDestroyActionModeInternal(ActionMode mode) {
@@ -965,7 +965,7 @@
      }
  
      private View.OnTouchListener createSelectionHandleDragListener(final int handleKind) {
-@@ -3683,12 +3870,14 @@
+@@ -3710,12 +3897,14 @@
                      MakepadNative.onLocationError(2, "no location service");
                      return;
                  }

@@ -155,6 +155,7 @@ PATCHES=(
   # Touch screens with no keyboard or mouse (docs/DEV.md § Touch-only tills).
   windows_touch_pointer_keyboard    # Windows: fingers / pens via WM_POINTER (no gesture lag, no press-and-hold right click, no hover left behind), long press, touch keyboard on a tapped field (InputPane / TabTip) with its height as VirtualKeyboard events
   text_input_touch_focus_handoff    # touch: tapping field to field keeps the new field focused; a page swipe (also one starting on a button) no longer ends typing
+  android_content_uri_name          # Android: Cx::content_uri_name, the picked file's own name (MakepadActivity-share.java contentUriName)
   android_app_update                # Android: android_jni::to_java_app_update — Google Play in-app updates (MakepadActivity-app-update.java)
 )
 for name in "${PATCHES[@]}"; do

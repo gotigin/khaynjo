@@ -737,7 +737,10 @@ impl TempFile {
     }
 }
 
-fn write_upload(filename: &str, bytes: &[u8]) -> Result<TempFile, String> {
+/// An upload's bytes as a file, in `dir` (beside the books: Android's
+/// `std::env::temp_dir()` is `/data/local/tmp`, which an app cannot write, so
+/// every attached photo or PDF failed there with "Permission denied").
+fn write_upload_in(dir: &Path, filename: &str, bytes: &[u8]) -> Result<TempFile, String> {
     if bytes.is_empty() {
         return Err("Empty file".into());
     }
@@ -746,9 +749,20 @@ fn write_upload(filename: &str, bytes: &[u8]) -> Result<TempFile, String> {
         .and_then(|e| e.to_str())
         .filter(|e| !e.is_empty())
         .unwrap_or("bin");
-    let path = std::env::temp_dir().join(format!("khaynjo-upload-{}.{}", domain::new_id(), ext));
+    std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+    let path = dir.join(format!("khaynjo-upload-{}.{}", domain::new_id(), ext));
     std::fs::write(&path, bytes).map_err(|e| e.to_string())?;
     Ok(TempFile(path))
+}
+
+/// An attached file's label: what the person typed, else the picked file's own
+/// name (the upload is copied to a temporary name first).
+fn upload_label(label: &str, filename: &str) -> String {
+    if !label.trim().is_empty() {
+        return label.trim().to_string();
+    }
+    let name = filename.rsplit(['/', '\\']).next().unwrap_or("").trim();
+    name.to_string()
 }
 
 fn csv_summary(added: usize, skipped: usize, problems: &[String]) -> String {
@@ -772,6 +786,16 @@ fn crm_segment(kind: &str, inactive_days: i64, top_n: usize) -> Result<CrmSegmen
 }
 
 impl Store {
+    /// Where uploads wait while they are stored: a folder beside the books.
+    fn write_upload(&self, filename: &str, bytes: &[u8]) -> Result<TempFile, String> {
+        let dir = self
+            .db_path()
+            .parent()
+            .map(|p| p.join("uploads-tmp"))
+            .unwrap_or_else(std::env::temp_dir);
+        write_upload_in(&dir, filename, bytes)
+    }
+
     fn show_money(&self, paise: i64) -> String {
         if let (Ok(loc), Ok(fiscal)) = (self.locale_settings(), self.fiscal_settings()) {
             Money(paise).format_localized(&loc.currency, &fiscal)
@@ -1057,7 +1081,7 @@ impl Store {
                 if !actor.is_owner() && !actor.can_access_items() {
                     return Err("Not allowed to manage items".into());
                 }
-                let file = write_upload(&filename, &bytes)?;
+                let file = self.write_upload(&filename, &bytes)?;
                 let key = self.import_category_image(&category_id, file.path())?;
                 self.set_category_image(&category_id, &key)?;
                 Ok("Category photo saved".into())
@@ -1332,7 +1356,7 @@ impl Store {
                 if !actor.is_owner() && !actor.can_access_settings() {
                     return Err("Not allowed to change bill format".into());
                 }
-                let file = write_upload(&filename, &bytes)?;
+                let file = self.write_upload(&filename, &bytes)?;
                 let _ = self.import_print_stamp(file.path())?;
                 Ok("Stamp saved for bill faces".into())
             }
@@ -1340,7 +1364,7 @@ impl Store {
                 if !actor.is_owner() {
                     return Err("Only the Owner can change the payment QR".into());
                 }
-                let file = write_upload(&filename, &bytes)?;
+                let file = self.write_upload(&filename, &bytes)?;
                 let _ = self.import_payment_qr(file.path())?;
                 Ok("Payment QR saved for bill faces".into())
             }
@@ -1362,7 +1386,7 @@ impl Store {
                 if !actor.is_owner() && !actor.can_access_settings() {
                     return Err("Not allowed to change bill format".into());
                 }
-                let file = write_upload(&filename, &bytes)?;
+                let file = self.write_upload(&filename, &bytes)?;
                 let _ = self.import_bill_logo(file.path())?;
                 Ok("Bill logo saved".into())
             }
@@ -1486,8 +1510,8 @@ impl Store {
                 filename,
                 bytes,
             } => {
-                let file = write_upload(&filename, &bytes)?;
-                self.add_attachment_image(entity, &entity_id, file.path(), &label, actor)?;
+                let file = self.write_upload(&filename, &bytes)?;
+                self.add_attachment_image(entity, &entity_id, file.path(), &upload_label(&label, &filename), actor)?;
                 Ok("Photo attached (stored as WebP)".into())
             }
             BooksOp::AddAttachmentFile {
@@ -1497,8 +1521,8 @@ impl Store {
                 filename,
                 bytes,
             } => {
-                let file = write_upload(&filename, &bytes)?;
-                self.add_attachment_file(entity, &entity_id, file.path(), &label, actor)?;
+                let file = self.write_upload(&filename, &bytes)?;
+                self.add_attachment_file(entity, &entity_id, file.path(), &upload_label(&label, &filename), actor)?;
                 Ok("File attached".into())
             }
             BooksOp::PostMoney { kind, amount_paise, note } => {
@@ -1608,7 +1632,7 @@ impl Store {
                     self.set_org_name(org)?;
                 }
                 if !icon_bytes.is_empty() {
-                    let file = write_upload(&icon_filename, &icon_bytes)?;
+                    let file = self.write_upload(&icon_filename, &icon_bytes)?;
                     let _ = self.import_venue_icon(file.path())?;
                 }
                 Ok(if org.is_empty() {
@@ -1747,7 +1771,7 @@ impl Store {
         let photo = if fields.image_bytes.is_empty() {
             None
         } else {
-            Some(write_upload(&fields.image_filename, &fields.image_bytes)?)
+            Some(self.write_upload(&fields.image_filename, &fields.image_bytes)?)
         };
         let mut image_key = fields
             .existing_image_key
@@ -1763,7 +1787,7 @@ impl Store {
         let category_id =
             self.resolve_category_id(&fields.category_id, &fields.category_name)?;
         if !fields.category_photo_bytes.is_empty() && !category_id.is_empty() {
-            let photo = write_upload(
+            let photo = self.write_upload(
                 &fields.category_photo_filename,
                 &fields.category_photo_bytes,
             )?;
@@ -1852,5 +1876,18 @@ impl Store {
             (true, false) => format!("Updated {} · added {size_names}", product.name),
             (false, false) => format!("Added {size_names}"),
         })
+    }
+}
+
+#[cfg(test)]
+mod upload_label_tests {
+    use super::upload_label;
+
+    #[test]
+    fn an_attached_file_is_listed_by_its_own_name() {
+        assert_eq!(upload_label("", r"C:\Users\Ann\Downloads\gas-bill.pdf"), "gas-bill.pdf");
+        assert_eq!(upload_label("", "/home/ann/bill.txt"), "bill.txt");
+        assert_eq!(upload_label("  Gas bill  ", "x.pdf"), "Gas bill");
+        assert_eq!(upload_label("", ""), "");
     }
 }

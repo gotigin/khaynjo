@@ -1,7 +1,7 @@
 --- a/platform/src/os/linux/android/android_jni.rs
 +++ b/platform/src/os/linux/android/android_jni.rs
-@@ -1612,6 +1612,29 @@
-     if bytes.is_empty() { None } else { Some(bytes) }
+@@ -1639,6 +1639,29 @@
+     if name.is_empty() { None } else { Some(name) }
  }
  
 +/// App updates through Google Play (`MakepadActivity.kumkajAppUpdate`):

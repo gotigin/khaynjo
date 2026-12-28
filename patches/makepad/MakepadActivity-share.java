@@ -1,4 +1,4 @@
-    // Kumkaj: receipt share sheet, open a link, and Storage Access Framework reads.
+    // Kumkaj: receipt share sheet, open a link, and Storage Access Framework reads and names.
     // Inserted before copyToClipboard by scripts/apply-android-activity-bridge.sh.
     public void shareText(final String text) {
         final String body = text == null ? "" : text;
@@ -61,6 +61,33 @@
             if (in != null) {
                 try {
                     in.close();
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+    }
+
+    // The name a picked content:// URI shows for itself (OpenableColumns.DISPLAY_NAME,
+    // e.g. "gas-bill.pdf"), so an attached file keeps it. Null when there is none.
+    public String contentUriName(String uri) {
+        if (uri == null || !uri.startsWith("content://")) {
+            return null;
+        }
+        android.database.Cursor c = null;
+        try {
+            c = getContentResolver().query(Uri.parse(uri),
+                new String[] { android.provider.OpenableColumns.DISPLAY_NAME }, null, null, null);
+            if (c != null && c.moveToFirst() && !c.isNull(0)) {
+                return c.getString(0);
+            }
+            return null;
+        } catch (Throwable e) {
+            Log.e(LOG_TAG, "contentUriName failed", e);
+            return null;
+        } finally {
+            if (c != null) {
+                try {
+                    c.close();
                 } catch (Throwable ignored) {
                 }
             }
