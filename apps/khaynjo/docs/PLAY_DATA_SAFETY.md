@@ -1,7 +1,10 @@
-# Khaynjo — Google Play Data safety answers (release 1.0.11)
+# Khaynjo — Google Play Data safety answers (release 1.0.12)
 
 Play Console → App content → Data safety. Written 2026-12-24 from the code
-on pre-production plus PR 61 and the WhatsApp and SMS bill options. It must
+on pre-production plus PR 61 and the WhatsApp and SMS bill options. Updated
+2026-12-28 for 1.0.12: Khaynjo Cloud now also keeps the notes and files
+attached to bills and expenses (PR 109), so **Files and docs** and **Other
+user-generated content** are new answers. It must
 agree with [`PRIVACY.md`](PRIVACY.md) (khaynjo.com/privacy); change both
 together.
 
@@ -68,14 +71,17 @@ Not processed ephemerally unless the row says so.
 | Personal info → **User IDs** | Firebase account id; the shop id the cloud stores books under. Purpose also Account management |
 | Financial info → **Purchase history** | The shop's cloud-year purchases (checkout records; the payment itself is Paddle's, as merchant of record) |
 | Financial info → **Other financial info** | The shop's sales, payments, credit and expenses in the synced books |
-| Photos and videos → **Photos** | Menu photos the owner adds, backed up with the shop |
+| Photos and videos → **Photos** | Menu photos the owner adds, and bill photos attached to bills and expenses, backed up with the shop |
+| Files and docs → **Files and docs** | PDFs and text files attached to bills and expenses (at most 5 MB each), kept with the shop in Khaynjo Cloud (new in 1.0.12) |
+| App activity → **Other user-generated content** | Notes typed on bills and expenses, kept with the synced books (new in 1.0.12) |
 | Messages → **Other in-app messages** | WhatsApp bill PDF passes through Khaynjo Cloud and Wadhu Connect to Meta. **Processed ephemerally: Yes** (the PDF is not kept) |
 | Device or other IDs → **Device or other IDs** | An app-made id per install, so the cloud knows which device writes a shop's books (no hardware or advertising id) |
 
-Not collected: location, contacts, calendar, files and docs (backups and
-setup files go only where the user sends them), audio, health, web history,
-app activity, app performance (no analytics or crash reporting SDK), SMS
+Not collected: location, contacts, calendar, audio, health, web history,
+other app activity (no app interactions, search history or installed apps),
+app performance (no analytics or crash reporting SDK), SMS
 (bill SMS go from the shop's own paired phone and SIM, not through us).
+Backup files and setup files still go only where the user sends them.
 
 ## Other declarations to check in the same visit
 

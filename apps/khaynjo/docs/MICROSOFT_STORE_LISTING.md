@@ -22,8 +22,8 @@ Khaynjo, so nobody thinks it is a different product.
 Same text as the Play listing ([`PLAY_STORE_LISTING.md`](PLAY_STORE_LISTING.md)),
 with the update line for Windows. The Microsoft Store lets non-game apps take
 their own payments, so this one may say where to buy a cloud year
-(Play's may not). "What's new" for 1.0.11 is in
-[`PLAY_RELEASE_NOTES_1_0_11.md`](PLAY_RELEASE_NOTES_1_0_11.md).
+(Play's may not). "What's new" for 1.0.12 is in
+[`PLAY_RELEASE_NOTES_1_0_12.md`](PLAY_RELEASE_NOTES_1_0_12.md).
 
 ## Short description
 
