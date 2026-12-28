@@ -132,7 +132,10 @@ impl App {
         if warmed
             && !app_update::busy()
             && !play_waiting
-            && matches!(app_update::status().phase, app_update::Phase::Idle | app_update::Phase::UpToDate | app_update::Phase::Available)
+            && matches!(
+                app_update::status().phase,
+                app_update::Phase::Idle | app_update::Phase::UpToDate | app_update::Phase::Available | app_update::Phase::Ready
+            )
             && let Some(dir) = update_data_dir()
             && app_update::check_due(&app_update::load_prefs(&dir), chrono::Local::now())
         {

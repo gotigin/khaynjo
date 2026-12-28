@@ -496,7 +496,22 @@ pub fn begin_check(url: String, channel: Channel, data_dir: PathBuf, quiet: bool
         note_checked(&data_dir);
         update_status(|s| {
             s.checked_at = now_rfc3339();
-            if matches!(s.phase, Phase::Downloading(_) | Phase::Ready | Phase::Installing | Phase::Installed) {
+            if matches!(s.phase, Phase::Downloading(_) | Phase::Installing) {
+                return;
+            }
+            if matches!(s.phase, Phase::Ready | Phase::Installed) {
+                // A ready update stays, unless an even newer one is out now.
+                if let Ok(Some((version, release))) = found
+                    && !version.is_empty()
+                    && !s.version.is_empty()
+                    && is_newer(&version, &s.version)
+                {
+                    s.phase = Phase::Available;
+                    s.version = version;
+                    s.open_listing = channel == Channel::AndroidOther;
+                    s.release = release;
+                    s.file = None;
+                }
                 return;
             }
             match found {
@@ -566,17 +581,43 @@ pub fn download_to(rel: &Release, dir: &Path, progress: impl FnMut(u8)) -> Resul
     got
 }
 
-/// Half downloads left by an earlier run (cut off, app closed): nothing
-/// downloads while the app starts, so all of them go.
+/// At start: half downloads left by an earlier run (nothing downloads
+/// while the app starts), and packages of a version this app already is
+/// (or is newer than) — an install that finished late keeps its package.
 pub fn remove_partial_downloads(data_dir: &Path) {
     if let Ok(entries) = std::fs::read_dir(downloads_dir(data_dir)) {
         for e in entries.flatten() {
             let p = e.path();
-            if p.is_file() && p.extension().is_some_and(|x| x == "part") {
+            if !p.is_file() {
+                continue;
+            }
+            let name = p.file_name().and_then(|n| n.to_str()).unwrap_or("");
+            let partial = name.ends_with(".part");
+            let package = name.ends_with(".msi") || name.ends_with(".tar.gz");
+            let done = package && version_in_name(name).is_some_and(|v| !is_newer(&v, CURRENT_VERSION));
+            if partial || done {
                 let _ = std::fs::remove_file(p);
             }
         }
     }
+}
+
+/// The first "1.2.3" in a package's file name.
+fn version_in_name(name: &str) -> Option<String> {
+    let bytes = name.as_bytes();
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i].is_ascii_digit() && (i == 0 || !bytes[i - 1].is_ascii_alphanumeric() || bytes[i - 1] == b'-') {
+            let rest = &name[i..];
+            let cand: String = rest.chars().take_while(|c| c.is_ascii_digit() || *c == '.').collect();
+            let cand = cand.trim_end_matches('.');
+            if cand.split('.').count() >= 3 && cand.split('.').all(|x| !x.is_empty()) {
+                return Some(cand.to_string());
+            }
+        }
+        i += 1;
+    }
+    None
 }
 
 fn download_inner(rel: &Release, dir: &Path, mut progress: impl FnMut(u8)) -> Result<PathBuf, String> {
@@ -701,19 +742,31 @@ pub fn backup_before_update(store: &crate::store::Store, version: &str) -> Resul
         chrono::Local::now().format("%Y%m%d-%H%M%S")
     ));
     store.backup_to(&file)?;
-    let mut olds: Vec<PathBuf> = std::fs::read_dir(&dir)
+    prune_before_update_copies(&dir, &file, 3);
+    Ok(file)
+}
+
+/// Keep the newest `keep` before-update copies, by when they were made (a
+/// name sorts 1.0.10 before 1.0.9), and never the one just made (`made`).
+pub fn prune_before_update_copies(dir: &Path, made: &Path, keep: usize) {
+    let mut olds: Vec<(std::time::SystemTime, PathBuf)> = std::fs::read_dir(dir)
         .map(|it| {
             it.flatten()
                 .map(|e| e.path())
+                .filter(|p| p != made)
                 .filter(|p| p.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with("before-update-")))
+                .map(|p| {
+                    let t = std::fs::metadata(&p).and_then(|m| m.modified()).unwrap_or(std::time::UNIX_EPOCH);
+                    (t, p)
+                })
                 .collect()
         })
         .unwrap_or_default();
-    olds.sort();
-    while olds.len() > 3 {
-        let _ = std::fs::remove_file(olds.remove(0));
+    // Newest first; the one just made counts as one of the kept.
+    olds.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| b.1.cmp(&a.1)));
+    for (_, p) in olds.into_iter().skip(keep.saturating_sub(1)) {
+        let _ = std::fs::remove_file(p);
     }
-    Ok(file)
 }
 
 // ---------------------------------------------------------------------------
@@ -1543,12 +1596,65 @@ mod tests {
         // The installer finished after all: this app already is that version.
         assert_eq!(note(&format!("1603 {CURRENT_VERSION}")).map(|n| n.ok), Some(true));
         assert_eq!(take_install_result(&root), None);
-        // Half downloads from an earlier run go; finished packages stay.
-        std::fs::write(d.join("Khaynjo-9.msi.part"), b"half").unwrap();
-        std::fs::write(d.join("Khaynjo-9.msi"), b"whole").unwrap();
+        // Half downloads from an earlier run go; a newer package stays, one
+        // this app already is goes (its install finished late).
+        std::fs::write(d.join("Khaynjo-99.0.0.msi.part"), b"half").unwrap();
+        std::fs::write(d.join("Khaynjo-99.0.0.msi"), b"whole").unwrap();
+        std::fs::write(d.join(format!("Khaynjo-{CURRENT_VERSION}.msi")), b"done").unwrap();
+        std::fs::write(d.join("install.log"), b"log").unwrap();
         remove_partial_downloads(&root);
-        assert!(!d.join("Khaynjo-9.msi.part").exists() && d.join("Khaynjo-9.msi").exists());
+        assert!(!d.join("Khaynjo-99.0.0.msi.part").exists() && d.join("Khaynjo-99.0.0.msi").exists());
+        assert!(!d.join(format!("Khaynjo-{CURRENT_VERSION}.msi")).exists() && d.join("install.log").exists());
         let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn before_update_copies_go_by_age_and_the_new_one_stays() {
+        use std::time::{Duration, SystemTime};
+        let dir = crate::test_dirs::run_root().join("upd-prune");
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let t0 = SystemTime::now() - Duration::from_secs(3600);
+        let make = |name: &str, mins: u64| {
+            let p = dir.join(name);
+            std::fs::write(&p, b"x").unwrap();
+            std::fs::File::options().write(true).open(&p).unwrap().set_modified(t0 + Duration::from_secs(mins * 60)).unwrap();
+            p
+        };
+        make("before-update-1.0.7-20261201-100000.sqlite3", 1);
+        make("before-update-1.0.8-20261202-100000.sqlite3", 2);
+        let nine = make("before-update-1.0.9-20261203-100000.sqlite3", 3);
+        // Newest, but its name sorts first.
+        let ten = make("before-update-1.0.10-20261204-100000.sqlite3", 4);
+        make("auto-20261204.sqlite3", 0);
+        prune_before_update_copies(&dir, &ten, 3);
+        let mut left: Vec<String> =
+            std::fs::read_dir(&dir).unwrap().flatten().map(|e| e.file_name().to_string_lossy().into_owned()).collect();
+        left.sort();
+        assert!(ten.exists() && nine.exists());
+        assert_eq!(
+            left,
+            [
+                "auto-20261204.sqlite3",
+                "before-update-1.0.10-20261204-100000.sqlite3",
+                "before-update-1.0.8-20261202-100000.sqlite3",
+                "before-update-1.0.9-20261203-100000.sqlite3"
+            ]
+        );
+        // The copy just made stays even when its clock reads oldest.
+        let odd = make("before-update-1.0.11-20261205-100000.sqlite3", 0);
+        prune_before_update_copies(&dir, &odd, 3);
+        assert!(odd.exists() && ten.exists() && nine.exists());
+        assert!(!dir.join("before-update-1.0.8-20261202-100000.sqlite3").exists());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn package_versions_read_from_names() {
+        assert_eq!(version_in_name("Khaynjo-1.0.13.msi").as_deref(), Some("1.0.13"));
+        assert_eq!(version_in_name("KhaynjoDev-1.0.10.msi").as_deref(), Some("1.0.10"));
+        assert_eq!(version_in_name("khaynjo-linux-1.0.13-x86_64.tar.gz").as_deref(), Some("1.0.13"));
+        assert_eq!(version_in_name("khaynjo-update"), None);
     }
 
     #[test]
