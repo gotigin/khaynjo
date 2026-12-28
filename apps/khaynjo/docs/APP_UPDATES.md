@@ -25,6 +25,12 @@ install) and `src/app/updates_ui.rs` (bar and Settings → App updates).
 | Windows installer (MSI) | Downloads the MSI named in `latest.json`, checks size and SHA-256, then after the app closes runs `msiexec /passive` and opens the app again. |
 | Linux package | Downloads the tarball, checks it, then after the app closes runs the package's `install.sh` and opens the app again. A failed install puts the previous copy back. |
 
+The helper that installs waits at most 3 minutes for the app to close, and
+leaves `updates/install-result.txt`; when the install failed, the app
+opens in the old version and says "The update could not start" (bar and
+Settings). On Windows the helper runs with a hidden console
+(`CREATE_NO_WINDOW` only): with `DETACHED_PROCESS` its wait never ended.
+
 Development builds never update (they say so in Settings).
 
 ## The update file

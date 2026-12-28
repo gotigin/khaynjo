@@ -777,7 +777,11 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         if self.ui.view(cx, ids!(update_bar)).visible()
             || matches!(
                 app_update::status().phase,
-                app_update::Phase::Available | app_update::Phase::Downloading(_) | app_update::Phase::Ready | app_update::Phase::Installing
+                app_update::Phase::Available
+                    | app_update::Phase::Downloading(_)
+                    | app_update::Phase::Ready
+                    | app_update::Phase::Installing
+                    | app_update::Phase::Failed("upd_err_install")
             )
         {
             self.paint_update_bar(cx);

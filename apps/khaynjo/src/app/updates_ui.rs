@@ -59,9 +59,19 @@ impl App {
             let who = app_update::play("installer");
             app_update::set_android_installer(&who);
         }
-        let mut u = upd_ui().lock().unwrap();
-        u.started = Some(Instant::now());
-        u.timer = cx.start_interval(2.0);
+        // The helper that installed (or failed to install) the last update
+        // leaves a note: a failed one is said in the bar and in Settings.
+        if let Some(dir) = update_data_dir()
+            && app_update::take_install_result(&dir) == Some(false)
+        {
+            app_update::update_status(|s| s.phase = app_update::Phase::Failed("upd_err_install"));
+        }
+        {
+            let mut u = upd_ui().lock().unwrap();
+            u.started = Some(Instant::now());
+            u.timer = cx.start_interval(2.0);
+        }
+        self.paint_app_updates(cx);
     }
 
     /// Timer: Play's answers, and the look twice a day.
@@ -220,6 +230,7 @@ impl App {
                 Some(app_t("upd_btn_restart")),
             ),
             Phase::Installing => (true, app_t("upd_bar_installing"), None),
+            Phase::Failed("upd_err_install") => (true, app_t("upd_err_install"), None),
             _ => (false, String::new(), None),
         };
         // Settings → App updates already says all of it.
@@ -243,7 +254,7 @@ impl App {
             // until done (the panel still has it).
             self.ui
                 .button(cx, ids!(update_bar_later))
-                .set_visible(cx, matches!(st.phase, Phase::Available | Phase::Ready));
+                .set_visible(cx, matches!(st.phase, Phase::Available | Phase::Ready | Phase::Failed(_)));
         }
         bar.redraw(cx);
     }
@@ -431,6 +442,12 @@ impl App {
         }
         if self.ui.button(cx, ids!(update_bar_later)).clicked(actions) {
             let st = app_update::status();
+            if matches!(st.phase, app_update::Phase::Failed(_)) {
+                // Read: the bar goes, Settings → App updates can try again.
+                app_update::update_status(|s| s.phase = app_update::Phase::Idle);
+                self.paint_app_updates(cx);
+                return;
+            }
             if let Some(dir) = update_data_dir() {
                 app_update::note_later(&dir, &st.version);
             }

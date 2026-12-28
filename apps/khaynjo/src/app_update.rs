@@ -693,24 +693,61 @@ pub fn launch_installer(channel: Channel, package: &Path, data_dir: &Path) -> Re
     }
 }
 
-/// The Windows script: wait for this app to close, run the MSI with its
-/// progress window (per-user, no admin), open the app again — the old one
-/// if the install was cancelled.
+/// How long the helper waits for this app to close before it gives up
+/// (and installs nothing): a stuck app must never leave it running forever.
+pub const INSTALL_WAIT_SECS: u32 = 180;
+
+/// What the helper leaves for the next start: `0` (or msiexec's "done,
+/// restart later" codes) when the new version went in, anything else when
+/// it did not. Beside the install log.
+pub fn install_result_file(log: &Path) -> PathBuf {
+    log.with_file_name("install-result.txt")
+}
+
+/// Read and remove the helper's note: `Some(false)` when the last update
+/// did not install (the app then says so), `None` when there was none.
+pub fn take_install_result(data_dir: &Path) -> Option<bool> {
+    let f = downloads_dir(data_dir).join("install-result.txt");
+    let got = std::fs::read_to_string(&f).ok()?;
+    let _ = std::fs::remove_file(&f);
+    let ok = matches!(got.trim(), "0" | "3010" | "1641");
+    if !ok {
+        crate::diag::warn(crate::diag::Cat::System, "app_update_install", format!("did not install: {}", got.trim()));
+    }
+    Some(ok)
+}
+
+/// The Windows script: wait (at most [`INSTALL_WAIT_SECS`]) for this app
+/// to close, run the MSI with its progress window (per-user, no admin),
+/// note the result, open the app again — the old one if the install was
+/// cancelled or failed.
 pub fn msi_script(pid: u32, msi: &Path, exe: &Path, log: &Path) -> String {
     let dir = exe.parent().unwrap_or(Path::new("."));
     format!(
         "@echo off\r\n\
          chcp 65001 >nul\r\n\
          cd /d \"%~dp0\"\r\n\
+         set n=0\r\n\
          :wait\r\n\
          tasklist /FI \"PID eq {pid}\" /NH 2>nul | find \"{pid}\" >nul\r\n\
-         if not errorlevel 1 (\r\n\
-         \x20 ping -n 2 127.0.0.1 >nul\r\n\
-         \x20 goto wait\r\n\
-         )\r\n\
+         if errorlevel 1 goto install\r\n\
+         set /a n+=1\r\n\
+         if %n% GEQ {limit} goto gaveup\r\n\
+         ping -n 2 127.0.0.1 >nul\r\n\
+         goto wait\r\n\
+         :gaveup\r\n\
+         >\"{result}\" echo timeout\r\n\
+         exit /b 1\r\n\
+         :install\r\n\
          msiexec /i \"{msi}\" /passive /norestart /l*v \"{log}\"\r\n\
-         if not errorlevel 1 del /q \"{msi}\"\r\n\
+         set rc=%ERRORLEVEL%\r\n\
+         >\"{result}\" echo %rc%\r\n\
+         if \"%rc%\"==\"0\" del /q \"{msi}\"\r\n\
+         if \"%rc%\"==\"3010\" del /q \"{msi}\"\r\n\
+         if \"%rc%\"==\"1641\" del /q \"{msi}\"\r\n\
          start \"\" /D \"{dir}\" \"{exe}\"\r\n",
+        limit = INSTALL_WAIT_SECS,
+        result = install_result_file(log).display(),
         msi = msi.display(),
         log = log.display(),
         dir = dir.display(),
@@ -724,7 +761,6 @@ fn launch_msi(msi: &Path, exe: &Path, dir: &Path, log: &Path) -> Result<(), Stri
     {
         use std::os::windows::process::CommandExt;
         const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-        const DETACHED_PROCESS: u32 = 0x0000_0008;
         let script = dir.join("install-update.cmd");
         std::fs::write(&script, msi_script(std::process::id(), msi, exe, log)).map_err(|e| e.to_string())?;
         std::process::Command::new("cmd.exe")
@@ -732,7 +768,10 @@ fn launch_msi(msi: &Path, exe: &Path, dir: &Path, log: &Path) -> Result<(), Stri
             .arg(&script)
             // Not the app folder: the installer replaces it.
             .current_dir(dir)
-            .creation_flags(CREATE_NO_WINDOW | DETACHED_PROCESS)
+            // A hidden console, not none (DETACHED_PROCESS): without one, each
+            // child of the script opens its own window and `tasklist | find`
+            // never gets its pipe, so the wait never ends.
+            .creation_flags(CREATE_NO_WINDOW)
             .stdin(std::process::Stdio::null())
             .stdout(std::process::Stdio::null())
             .stderr(std::process::Stdio::null())
@@ -768,7 +807,12 @@ pub fn linux_script(pid: u32, tarball: &Path, work: &Path, install_dir: &Path, l
     format!(
         "#!/bin/sh\n\
          cd / || exit 1\n\
-         while kill -0 {pid} 2>/dev/null; do sleep 1; done\n\
+         n=0\n\
+         while kill -0 {pid} 2>/dev/null; do\n\
+         \x20 n=$((n + 1))\n\
+         \x20 if [ $n -ge {limit} ]; then echo timeout > {result}; exit 1; fi\n\
+         \x20 sleep 1\n\
+         done\n\
          {{\n\
          rm -rf {work} {prev}\n\
          mkdir -p {work}\n\
@@ -788,6 +832,7 @@ pub fn linux_script(pid: u32, tarball: &Path, work: &Path, install_dir: &Path, l
          \x20 cp -a {prev} {install}\n\
          fi\n\
          echo \"update finished: ok=$ok\"\n\
+         if [ $ok = 1 ]; then echo 0 > {result}; else echo failed > {result}; fi\n\
          if [ $ok = 1 ]; then rm -f {tarball}; fi\n\
          rm -rf {work} {prev}\n\
          }} >{log} 2>&1\n\
@@ -798,6 +843,8 @@ pub fn linux_script(pid: u32, tarball: &Path, work: &Path, install_dir: &Path, l
         tarball = q(tarball),
         log = q(log),
         run = q(&install_dir.join("run.sh")),
+        limit = INSTALL_WAIT_SECS,
+        result = q(&install_result_file(log)),
     )
 }
 
@@ -1191,6 +1238,8 @@ mod tests {
         let install = s.find("msiexec").unwrap();
         let start = s.find("start \"\"").unwrap();
         assert!(wait < install && install < start);
+        assert!(s.contains("GEQ 180 goto gaveup"));
+        assert!(s.contains(r#"install-result.txt" echo %rc%"#));
         let l = linux_script(
             77,
             Path::new("/home/x/.local/share/com.khaynjo/updates/khaynjo-linux-1.0.13.tar.gz"),
@@ -1273,10 +1322,13 @@ mod tests {
         let (opened_with, log) = run(&make_package("new", false));
         assert_eq!(opened_with.trim(), "new", "{log}");
         assert!(log.contains("ok=1"), "{log}");
+        assert_eq!(take_install_result(&root), Some(true));
+        assert_eq!(take_install_result(&root), None);
 
         let (opened_with, log) = run(&make_package("broken", true));
         assert_eq!(opened_with.trim(), "new", "{log}");
         assert!(log.contains("putting the previous copy back"), "{log}");
+        assert_eq!(take_install_result(&root), Some(false));
         assert!(!upd.join("unpacked").exists() && !upd.join("unpacked-previous").exists());
         let _ = fs::remove_dir_all(&root);
     }
