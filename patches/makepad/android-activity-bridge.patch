@@ -1,6 +1,28 @@
 --- a/tools/cargo_makepad/src/android/compile.rs
 +++ b/tools/cargo_makepad/src/android/compile.rs
-@@ -1120,6 +1120,10 @@
+@@ -1092,6 +1092,21 @@
+     Ok(())
+ }
+ 
++/// Kumkaj: jars compiled into the app with the activity (Google's Play
++/// In-App Updates library), from `src/android/libs`, in name order.
++fn kumkaj_android_libs() -> Vec<PathBuf> {
++    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("src/android/libs");
++    let mut jars: Vec<PathBuf> = fs::read_dir(&dir)
++        .map(|it| {
++            it.filter_map(|e| e.ok().map(|e| e.path()))
++                .filter(|p| p.extension().and_then(|x| x.to_str()) == Some("jar"))
++                .collect()
++        })
++        .unwrap_or_default();
++    jars.sort();
++    jars
++}
++
+ fn compile_java(
+     sdk_dir: &Path,
+     build_paths: &BuildPaths,
+@@ -1120,6 +1135,10 @@
          makepad_java_classes_dir.join("KumkajBrowserHoldJob.java"),
          // OS-document page layout for the print dialog (plain arithmetic).
          makepad_java_classes_dir.join("KumkajSlipLayout.java"),
@@ -11,7 +33,53 @@
          makepad_java_classes_dir.join("MakepadInputConnection.java"),
          makepad_java_classes_dir.join("MakepadNetwork.java"),
          makepad_java_classes_dir.join("MakepadSocketStream.java"),
-@@ -1730,6 +1734,27 @@
+@@ -1141,6 +1160,13 @@
+             .map_err(|e| format!("failed to read Java source {:?}: {e}", source))?
+             .hash(&mut hasher);
+     }
++    let libs = kumkaj_android_libs();
++    for jar in &libs {
++        jar.to_string_lossy().hash(&mut hasher);
++        fs::read(jar)
++            .map_err(|e| format!("failed to read {:?}: {e}", jar))?
++            .hash(&mut hasher);
++    }
+     let java_inputs_hash = format!("{:016x}", hasher.finish());
+ 
+     let app_class_dir = build_paths
+@@ -1178,6 +1204,10 @@
+ 
+     let android_jar = android_jar_path(sdk_dir, urls);
+     let _ = rmdir(&build_paths.java_out_dir);
++    let mut class_path = vec![android_jar.clone()];
++    class_path.extend(libs.iter().cloned());
++    let class_path = std::env::join_paths(&class_path)
++        .map_err(|e| format!("bad Java class path: {e}"))?;
+     mkdir(&build_paths.java_out_dir)?;
+     // Force UTF-8: Chinese Windows defaults javac to GBK, and UTF-8 comments
+     // (e.g. em dashes) then fail with "unmappable character".
+@@ -1190,7 +1220,7 @@
+         "1.8",
+         "-Xlint:-options",
+         "-classpath",
+-        android_jar.to_str().unwrap(),
++        class_path.to_str().unwrap(),
+         "-Xlint:deprecation",
+         "-d",
+         build_paths.java_out_dir.to_str().unwrap(),
+@@ -1252,6 +1282,11 @@
+     for class_file in &class_files {
+         args.push(class_file.to_str().unwrap());
+     }
++    // Kumkaj: the library jars go into the same classes.dex.
++    let libs = kumkaj_android_libs();
++    for jar in &libs {
++        args.push(jar.to_str().unwrap());
++    }
+ 
+     shell_env_cap(
+         &[("JAVA_HOME", (java_home.to_str().unwrap()))],
+@@ -1730,6 +1765,27 @@
          config,
      )?;
  
@@ -39,7 +107,7 @@
      let deps = get_crate_dep_dirs(build_crate, &build_dir, &android_targets[0].toolchain());
      for (name, dep_dir) in deps.iter() {
          add_assets_dir_to_apk(
-@@ -1785,6 +1810,79 @@
+@@ -1785,6 +1841,79 @@
      Ok(())
  }
  
@@ -119,7 +187,7 @@
  // resources/ios is iOS-only; resources/android ships as runtime assets minus
  // the packaging inputs (manifest template, res/) already compiled into the package
  fn cp_android_runtime_assets(source_dir: &Path, dst_dir: &Path) -> Result<(), String> {
-@@ -1817,6 +1915,7 @@
+@@ -1817,6 +1946,7 @@
      let dst_dir = out_dir.join(format!("assets/makepad/{crate_name}/{asset_subdir}"));
      mkdir(&dst_dir)?;
      cp_android_runtime_assets(source_dir, &dst_dir)?;
@@ -127,7 +195,7 @@
      if config.small_fonts && asset_subdir == "resources" {
          for (target_name, replacement_name) in SMALL_FONT_REPLACEMENTS {
              let replacement = source_dir.join(replacement_name);
-@@ -1848,6 +1947,11 @@
+@@ -1848,6 +1978,11 @@
      }
  
      let crate_name = crate_name.replace('-', "_");
@@ -139,7 +207,7 @@
      let dst_dir = out_dir.join(format!("assets/makepad/{crate_name}/fonts"));
      let assets = ls(source_dir)?;
      for path in &assets {
-@@ -2014,6 +2118,7 @@
+@@ -2014,6 +2149,7 @@
      let dst_dir = assets_root.join(format!("makepad/{crate_name}/{asset_subdir}"));
      mkdir(&dst_dir)?;
      cp_android_runtime_assets(source_dir, &dst_dir)?;
@@ -147,7 +215,7 @@
      if config.small_fonts && asset_subdir == "resources" {
          for (target_name, replacement_name) in SMALL_FONT_REPLACEMENTS {
              let replacement = source_dir.join(replacement_name);
-@@ -2038,6 +2143,9 @@
+@@ -2038,6 +2174,9 @@
          return Ok(());
      }
      let crate_name = crate_name.replace('-', "_");
@@ -157,7 +225,7 @@
      let dst_dir = assets_root.join(format!("makepad/{crate_name}/fonts"));
      let assets = ls(source_dir)?;
      for path in &assets {
-@@ -2047,8 +2155,7 @@
+@@ -2047,8 +2186,7 @@
              .map(|ext| ext.to_ascii_lowercase());
          if !matches!(
              ext.as_deref(),
@@ -167,7 +235,7 @@
              continue;
          }
          if resource_dir.join(path).is_file() {
-@@ -2103,6 +2210,25 @@
+@@ -2103,6 +2241,25 @@
          config,
      )?;
  
@@ -837,7 +905,7 @@
                  } else {
                      // Hiding the IME via the legacy InputMethodManager
                      // .hideSoftInputFromWindow() is unreliable on modern Android:
-@@ -3034,21 +3211,27 @@
+@@ -3242,21 +3419,27 @@
          return applicationInfo.icon;
      }
  
@@ -871,7 +939,7 @@
  
                  // Start ActionMode with our callback
                  // Use TYPE_FLOATING (API 23+) to show near finger, falls back to primary for older versions
-@@ -3157,8 +3340,8 @@
+@@ -3365,8 +3548,8 @@
          MenuItem pasteItem = menu.findItem(android.R.id.paste);
  
          if (copyItem != null) copyItem.setVisible(hasSelection);
@@ -882,7 +950,7 @@
  
          return true;
      }
-@@ -3191,8 +3374,12 @@
+@@ -3399,8 +3582,12 @@
      }
  
      private void onDestroyActionModeInternal(ActionMode mode) {
@@ -897,7 +965,7 @@
      }
  
      private View.OnTouchListener createSelectionHandleDragListener(final int handleKind) {
-@@ -3502,12 +3689,14 @@
+@@ -3710,12 +3897,14 @@
                      MakepadNative.onLocationError(2, "no location service");
                      return;
                  }

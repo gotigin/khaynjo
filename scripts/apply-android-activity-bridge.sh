@@ -157,6 +157,61 @@ else
   echo "Inserted holdForBrowser into $JAVA"
 fi
 
+# App updates through Google Play (Play In-App Updates): the activity's
+# kumkajAppUpdate (MakepadActivity-app-update.java) and Google's library.
+# Before the print block: that one must stay last, right above the needle.
+if grep -q 'public String kumkajAppUpdate' "$JAVA"; then
+  echo "Android app-update bridge already present."
+else
+  insert_snippet "$ROOT/patches/makepad/MakepadActivity-app-update.java"
+  echo "Inserted kumkajAppUpdate into $JAVA"
+fi
+# Google's Play In-App Updates library and what it needs, as plain jars
+# (cargo-makepad has no Gradle): fetched once from Google's Maven at these
+# exact versions, checked against the hashes below, and compiled into the
+# app with the activity (compile.rs: every .jar in src/android/libs). The
+# activity Play's sheet runs in (PlayCoreDialogWrapperActivity) and its
+# theme are in the app's AndroidManifest.xml.template and res/values.
+PLAY_LIBS="$MAKEPAD_ROOT/tools/cargo_makepad/src/android/libs"
+PLAY_MAVEN="https://dl.google.com/dl/android/maven2"
+PLAY_AARS=(
+  "com/google/android/play/app-update/2.1.0/app-update-2.1.0.aar 1565e9ef014f7cb7193f0462e4d817480aff4b333fc7f7e0052bb932cc28820d"
+  "com/google/android/play/core-common/2.0.3/core-common-2.0.3.aar 4303255f152c59b954919bb471d14ee5fed2df783565dea8528b08083ba7342b"
+  "com/google/android/gms/play-services-tasks/18.0.2/play-services-tasks-18.0.2.aar 03465cf53680da23d3d4a3995c0329b7f73b211d38791ecb36e591febb896664"
+  "com/google/android/gms/play-services-basement/18.1.0/play-services-basement-18.1.0.aar 03ba15f386cf260bde72fc4010fb89a820c47d51ce63bc09297eabe6cce09bdd"
+)
+# Not in the scratch runs that only rebuild the patched files.
+if [[ -z "${KUMKAJ_BRIDGE_INNER:-}" && "${KUMKAJ_BRIDGE_NO_PATCH:-}" != "1" ]]; then
+mkdir -p "$PLAY_LIBS"
+for entry in "${PLAY_AARS[@]}"; do
+  path="${entry% *}"
+  sum="${entry#* }"
+  name="$(basename "$path" .aar)"
+  jar="$PLAY_LIBS/$name.jar"
+  stamp="$PLAY_LIBS/$name.sha256"
+  if [[ -f "$jar" && -f "$stamp" && "$(cat "$stamp")" == "$sum" ]]; then
+    continue
+  fi
+  dl="$(mktemp -d)"
+  if ! curl -fsSL --retry 3 -o "$dl/$name.aar" "$PLAY_MAVEN/$path"; then
+    rm -rf "$dl"
+    echo "error: could not download $name from Google's Maven ($PLAY_MAVEN/$path)." >&2
+    exit 1
+  fi
+  got="$(sha256sum "$dl/$name.aar" | cut -d' ' -f1)"
+  if [[ "$got" != "$sum" ]]; then
+    rm -rf "$dl"
+    echo "error: $name.aar has sha256 $got, expected $sum. Not used." >&2
+    exit 1
+  fi
+  unzip -q -o "$dl/$name.aar" classes.jar -d "$dl"
+  mv -f "$dl/classes.jar" "$jar"
+  echo "$sum" > "$stamp"
+  rm -rf "$dl"
+  echo "Fetched $name.jar into ${PLAY_LIBS#"$MAKEPAD_ROOT"/}"
+done
+fi
+
 PRINT_MARK='    // Kumkaj: PrintManager + Bluetooth SPP + USB host ESC/POS.'
 # The block we inserted runs from the marker to the needle. It is current
 # only when it equals the snippet; any other copy is replaced below. (The

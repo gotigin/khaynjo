@@ -108,6 +108,18 @@ if [[ ! -f "$PKG/$RES_DIR/resources/fonts/fa-solid-900.ttf" ]]; then
   exit 1
 fi
 
+# Copy folder $1 over $2 (rsync when there is one: many desktops lack it,
+# and the in-app update runs this script on the shop's own computer).
+copy_tree() {
+  if command -v rsync >/dev/null 2>&1; then
+    rsync -a --delete "$1/" "$2/"
+  else
+    rm -rf "$2"
+    mkdir -p "$2"
+    cp -a "$1/." "$2/"
+  fi
+}
+
 INSTALL_DIR="$(desktop_install_dir_linux)"
 BIN_DIR="$(desktop_bin_dir_linux)"
 APP_DIR="$(desktop_applications_dir_linux)"
@@ -130,10 +142,10 @@ cp -f "$BIN_SRC" "$INSTALL_DIR/bin/kumkaj-khaynjo"
 chmod +x "$INSTALL_DIR/bin/kumkaj-khaynjo"
 # Makepad layout: resources at <install>/kumkaj_khaynjo/resources next to run cwd.
 mkdir -p "$INSTALL_DIR/$RES_DIR"
-rsync -a --delete "$PKG/$RES_DIR/resources/" "$INSTALL_DIR/$RES_DIR/resources/"
+copy_tree "$PKG/$RES_DIR/resources" "$INSTALL_DIR/$RES_DIR/resources"
 # Menu shelf + client templates (package root; exe under bin/ → lookup goes up).
 if [[ -d "$PKG/assets" ]]; then
-  rsync -a --delete "$PKG/assets/" "$INSTALL_DIR/assets/"
+  copy_tree "$PKG/assets" "$INSTALL_DIR/assets"
 fi
 # Drop any leftover hyphenated tree from older installs.
 rm -rf "$INSTALL_DIR/kumkaj-khaynjo"

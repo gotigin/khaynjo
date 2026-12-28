@@ -773,6 +773,20 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         }
         self.empty_stale_lock_cloud_fields(cx);
         self.sync_chrome_body(cx);
+        // Locking or unlocking changes who sees the update bar.
+        if self.ui.view(cx, ids!(update_bar)).visible()
+            || matches!(
+                app_update::status().phase,
+                app_update::Phase::Available
+                    | app_update::Phase::Downloading(_)
+                    | app_update::Phase::Ready
+                    | app_update::Phase::Installing
+                    | app_update::Phase::Installed
+                    | app_update::Phase::Failed("upd_err_install")
+            )
+        {
+            self.paint_update_bar(cx);
+        }
         let held_now = app_state()
             .try_lock()
             .ok()

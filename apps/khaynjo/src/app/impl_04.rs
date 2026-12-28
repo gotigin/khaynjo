@@ -862,6 +862,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             (ids!(nav_x29), ids!(nav_x29_on)),
             (ids!(nav_x30), ids!(nav_x30_on)),
             (ids!(nav_x31), ids!(nav_x31_on)),
+            (ids!(nav_x32), ids!(nav_x32_on)),
         ]
     }
 
@@ -899,6 +900,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             (ids!(rail_x29), ids!(rail_x29_on)),
             (ids!(rail_x30), ids!(rail_x30_on)),
             (ids!(rail_x31), ids!(rail_x31_on)),
+            (ids!(rail_x32), ids!(rail_x32_on)),
         ]
     }
 
@@ -936,6 +938,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             ids!(nav_x29_icon),
             ids!(nav_x30_icon),
             ids!(nav_x31_icon),
+            ids!(nav_x32_icon),
         ]
     }
 
@@ -973,6 +976,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             ids!(rail_x29_icon),
             ids!(rail_x30_icon),
             ids!(rail_x31_icon),
+            ids!(rail_x32_icon),
         ]
     }
 
@@ -1051,6 +1055,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 ids!(rail_x29_slot),
                 ids!(rail_x30_slot),
                 ids!(rail_x31_slot),
+                ids!(rail_x32_slot),
             ]
         } else {
             [
@@ -1086,6 +1091,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 ids!(nav_x29_slot),
                 ids!(nav_x30_slot),
                 ids!(nav_x31_slot),
+                ids!(nav_x32_slot),
             ]
         }
     }
@@ -1688,6 +1694,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             (ids!(settings_panel_sms), "sms"),
             (ids!(settings_panel_cloud), "cloud"),
             (ids!(settings_panel_backup), "backup"),
+            (ids!(settings_panel_updates), "updates"),
             (ids!(settings_panel_diag), "diag"),
             (ids!(settings_panel_privacy), "privacy"),
             (ids!(settings_panel_sidemenu), "sidemenu"),
@@ -1848,6 +1855,9 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         }
         if panel == Some("diag") {
             self.sync_diag_panel(cx);
+        }
+        if panel == Some("updates") {
+            self.paint_updates_panel(cx);
         }
         if panel == Some("privacy") {
             self.paint_privacy_panel(cx);
@@ -2428,6 +2438,13 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             self.paint_whatsapp_panel(cx);
             // Fresh from the cloud each time the panel opens.
             self.begin_whatsapp(cx, wa_connect::Job::Check, true);
+        }
+        if panel == Some("updates") {
+            // Never looked yet on this run: look now (the panel shows it).
+            if app_update::status().phase == app_update::Phase::Idle {
+                self.begin_update_check(cx, false);
+            }
+            self.paint_updates_panel(cx);
         }
         if panel == Some("sms") {
             self.paint_sms_panel(cx);

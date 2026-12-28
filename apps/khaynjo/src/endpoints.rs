@@ -76,6 +76,8 @@ mod side {
         Some(("https://github.com/login/oauth/authorize", "https://github.com/login/oauth/access_token"));
     // BEGIN khaynjo-only
     pub const GRAPH_HOST: &str = "https://graph.facebook.com";
+    /// The signed update file (app_update.rs).
+    pub const UPDATES_URL: &str = "https://khaynjo.com/updates/latest.json";
     // END khaynjo-only
 }
 
@@ -133,6 +135,14 @@ mod side {
     /// A dead end on the dev host (the discard port): WhatsApp Test / Send
     /// fail as a network error and never reach Meta.
     pub const GRAPH_HOST: &str = concat!("http://", env!("KUMKAJ_DEV_HOST"), ":9");
+    /// The site preview's update file (`preview-web.sh`).
+    pub const UPDATES_URL: &str = concat!(
+        "http://",
+        env!("KUMKAJ_DEV_HOST"),
+        ":",
+        env!("KUMKAJ_DEV_SITE_PORT"),
+        "/updates/latest.json"
+    );
     // END khaynjo-only
 }
 
@@ -185,6 +195,11 @@ pub fn shop_url() -> &'static str {
 /// Meta's Graph API (WhatsApp Cloud): production, or a local dead end.
 pub fn graph_host() -> &'static str {
     side::GRAPH_HOST
+}
+
+/// The signed update file: newest Khaynjo per platform (app_update.rs).
+pub fn updates_url() -> &'static str {
+    side::UPDATES_URL
 }
 // END khaynjo-only
 
@@ -390,6 +405,7 @@ mod tests {
         // BEGIN khaynjo-only
         let mut all = all;
         all.push(graph_host());
+        all.push(updates_url());
         // END khaynjo-only
         all
     }

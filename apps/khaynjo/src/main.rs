@@ -11,14 +11,14 @@ pub use makepad_widgets;
 // links the same package's library as `kumkaj_khaynjo`.
 #[cfg(target_os = "android")]
 use crate::{
-    books_op, business_day, cloud_api, cloud_auth, cloud_auth_inapp, cloud_controls, cloud_photos, cloud_restore, cloud_sync, cloud_view, diag, domain,
+    app_update, books_op, endpoints, business_day, cloud_api, cloud_auth, cloud_auth_inapp, cloud_controls, cloud_photos, cloud_restore, cloud_sync, cloud_view, diag, domain,
     entity_template, fiscal, food_photos, locale, local_servers, lan_images, menu_images, net,
     notify, os_paper, phone, precise, privacy_policy, print_share, receipt_raster, schemes, snack,
     setup_file, sms_gateway, startup, shop_lock, store, store_package, suggest, thumbs, upi_qr, wa_connect,
 };
 #[cfg(not(target_os = "android"))]
 use kumkaj_khaynjo::{
-    books_op, business_day, cloud_api, cloud_auth, cloud_auth_inapp, cloud_controls, cloud_photos, cloud_restore, cloud_sync, cloud_view, diag, domain,
+    app_update, books_op, endpoints, business_day, cloud_api, cloud_auth, cloud_auth_inapp, cloud_controls, cloud_photos, cloud_restore, cloud_sync, cloud_view, diag, domain,
     entity_template, fiscal, food_photos, locale, local_servers, lan_images, menu_images, net,
     notify, os_paper, phone, precise, privacy_policy, print_share, receipt_raster, schemes, snack,
     setup_file, sms_gateway, startup, shop_lock, store, store_package, suggest, thumbs, uninstall_wipe, upi_qr, wa_connect,
@@ -128,6 +128,7 @@ include!("helpers_image.rs");
 include!("app/chevrons.rs");
 include!("app/counter_drafts.rs");
 include!("app/send_kot.rs");
+include!("app/updates_ui.rs");
 include!("app/match_event.rs");
 include!("smoke_script.rs");
 include!("app/main_impl.rs");
