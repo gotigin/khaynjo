@@ -587,7 +587,11 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             // `text_field_has_focus` then holds sync_chrome in its typing
             // early-return, so the header kept "Locked" after a PIN unlock
             // (the hidden Lock PIN field) until some other screen repainted.
-            cx.set_key_focus(Area::Empty);
+            // The soft keyboard goes with it: clearing focus alone left it up
+            // on Android after the first PIN unlock or Save after an install
+            // (a show request still pending skipped the hide; 1.0.11 too).
+            // The next tap on a field opens it again as usual.
+            self.dismiss_soft_keyboard(cx);
         }
         let pairs = [
             (ids!(device_setup_screen), screen == Screen::DeviceSetup),
