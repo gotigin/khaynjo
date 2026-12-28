@@ -43,8 +43,33 @@ value here, only where it lives. No costs or margins (AGENTS.md, Confidential).
 - **Database snapshot before 1.0.11:** manual RDS snapshot
   `khaynjo-cloud-before-1-0-11-20261227` (taken 2026-12-27, kept until
   deleted). Automated backups are kept 7 days.
+- **Database snapshot before 1.0.12:** manual RDS snapshot
+  `khaynjo-cloud-before-1-0-12-20261228` (complete 2026-12-28 18:12 UTC,
+  kept until deleted; includes agent id "1").
 
 ## Log
+
+### 2026-12-28 — cloud and site for 1.0.12 (Claude, owner approved)
+
+- `main` at 2c9559e (PR 112, tree b261fb5f, the tree the 1.0.12 packages
+  were built from). Agent settings (PR 118, migration 0028) are on
+  `pre-production` only and **not live**.
+- Snapshot `khaynjo-cloud-before-1-0-12-20261228` taken first and complete.
+- Cloud: image `khaynjo-cloud:2c9559e`, task definition **rev 24** = rev 23
+  with only the image changed (`MAIL_ENABLED=1`, `PIN_SEAL_KEY` and every
+  other setting kept). Migration 0027 (attached files up to 5 MB, kind
+  `attachment`) applied at start. Live since 2026-12-28 about 18:16 UTC:
+  `/healthz` ok, billing live, mail on, staff PIN backup on, house accounts
+  1; `check-cloud-safety.sh`: no FAIL.
+  **Current live: rev 24. Fall back to rev 23** (image 6c0e646, same
+  settings; it starts on the newer database, nothing to set aside).
+- Website: deployed from `main` 2c9559e on 2026-12-28 about 18:27 UTC
+  (build id `20261228182655-2c9559e6`), with the corrected privacy page
+  (notes and attached files go to Khaynjo Cloud). `/updates/latest.json`
+  published with `KHAYNJO_UPDATE_KINDS=""` (announces nothing until the
+  stores have 1.0.12); its signature checks against the app's
+  `UPDATE_PUBLIC_KEY`. Home, shop, account, privacy and terms checked in a
+  browser: all load, no console errors.
 
 ### 2026-12-27 — release 1.0.11 (Claude, owner approved each step)
 
