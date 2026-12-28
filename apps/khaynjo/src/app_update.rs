@@ -444,13 +444,28 @@ fn agent(read_secs: u64) -> ureq::Agent {
         .build()
 }
 
+/// What went wrong on the way to the update file, as an error code that
+/// [`check_error_key`] reads: `net:` when no answer came back at all (no
+/// connection, name not found, timed out, cut off), `http_status=` when
+/// the server answered without the file, `server:` for a garbled answer.
+fn fetch_error_code(e: &ureq::Error) -> String {
+    use ureq::ErrorKind as K;
+    match e {
+        ureq::Error::Status(code, _) => format!("http_status={code}"),
+        ureq::Error::Transport(t) => match t.kind() {
+            K::Dns | K::ConnectionFailed | K::Io | K::ProxyConnect => format!("net:{t}"),
+            _ => format!("server:{t}"),
+        },
+    }
+}
+
 fn fetch(url: &str, limit: u64) -> Result<Vec<u8>, String> {
-    let resp = agent(30).get(url).call().map_err(|e| e.to_string())?;
+    let resp = agent(30).get(url).call().map_err(|e| fetch_error_code(&e))?;
     let mut body = Vec::new();
     resp.into_reader()
         .take(limit)
         .read_to_end(&mut body)
-        .map_err(|e| e.to_string())?;
+        .map_err(|e| format!("net:{e}"))?;
     Ok(body)
 }
 
@@ -537,8 +552,11 @@ pub fn begin_check(url: String, channel: Channel, data_dir: PathBuf, quiet: bool
     true
 }
 
-/// What to tell the shop when a look fails: a file that arrived but can't
-/// be trusted is not an internet problem.
+/// What to tell the shop when a look fails. Only a look that got no answer
+/// at all is an internet problem; a file that arrived but can't be trusted
+/// is its own message; anything else (the file isn't there, a server
+/// error, a store that doesn't know this copy) means the update
+/// information isn't available right now, though the internet works.
 pub fn check_error_key(code: &str) -> &'static str {
     const UNTRUSTED: [&str; 8] = [
         "signature_mismatch",
@@ -550,7 +568,24 @@ pub fn check_error_key(code: &str) -> &'static str {
         "package_no_sha256",
         "package_bad_size",
     ];
-    if UNTRUSTED.iter().any(|u| code.starts_with(u)) { "upd_err_untrusted" } else { "upd_err_check" }
+    if UNTRUSTED.iter().any(|u| code.starts_with(u)) {
+        "upd_err_untrusted"
+    } else if code.starts_with("net:") {
+        "upd_err_check"
+    } else {
+        "upd_err_unavailable"
+    }
+}
+
+/// The Microsoft Store's failure as an error code for [`check_error_key`]:
+/// `net:` only for Windows' connection errors (WinINet / Winsock range
+/// 0x80072710-0x80072FFF, and Windows Update's network errors
+/// 0x80244010-0x8024402F); anything else is the Store not answering for
+/// this copy (not published yet, not installed from the Store).
+pub fn store_error_code(hresult: i32, message: &str) -> String {
+    let h = hresult as u32;
+    let net = (0x8007_2710..=0x8007_2FFF).contains(&h) || (0x8024_4010..=0x8024_402F).contains(&h);
+    format!("{}:0x{h:08X} {message}", if net { "net" } else { "store" })
 }
 
 // ---------------------------------------------------------------------------
@@ -1195,7 +1230,7 @@ pub mod ms_store {
         match run() {
             Ok(true) => Ok(Some((String::new(), None))),
             Ok(false) => Ok(None),
-            Err(e) => Err(e.message().to_string()),
+            Err(e) => Err(super::store_error_code(e.code().0, &e.message())),
         }
     }
 
@@ -1572,13 +1607,54 @@ mod tests {
         assert!(!upd.join("unpacked").exists() && !upd.join("unpacked-previous").exists());
         let _ = fs::remove_dir_all(&root);
     }
+    /// One tiny server that answers every request with `status`.
+    fn answering(status: &'static str) -> String {
+        use std::io::Write;
+        let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let addr = l.local_addr().unwrap();
+        std::thread::spawn(move || {
+            for s in l.incoming().take(4) {
+                let Ok(mut s) = s else { continue };
+                let mut buf = [0u8; 2048];
+                let _ = s.read(&mut buf);
+                let _ = write!(s, "HTTP/1.1 {status}\r\nContent-Length: 9\r\nConnection: close\r\n\r\nnot here.");
+            }
+        });
+        format!("http://{addr}/updates/latest.json")
+    }
+
+    #[test]
+    fn only_a_failed_connection_is_called_an_internet_problem() {
+        let key = |url: &str| check_error_key(&look_up(url, Channel::Linux).unwrap_err());
+        // The site answered: no file, or a server error. The internet works.
+        assert_eq!(key(&answering("404 Not Found")), "upd_err_unavailable");
+        assert_eq!(key(&answering("500 Internal Server Error")), "upd_err_unavailable");
+        assert_eq!(key(&answering("503 Service Unavailable")), "upd_err_unavailable");
+        // Nothing listening (as when offline): the internet is to blame.
+        let closed = {
+            let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+            l.local_addr().unwrap()
+        };
+        assert_eq!(key(&format!("http://{closed}/updates/latest.json")), "upd_err_check");
+        // A name that can't be looked up (no network, no DNS).
+        assert_eq!(key("http://khaynjo-update-test.invalid/updates/latest.json"), "upd_err_check");
+        // The Microsoft Store: a copy it doesn't know vs. no connection.
+        let store = |h: u32| check_error_key(&store_error_code(h as i32, "x"));
+        assert_eq!(store(0x803F_6107), "upd_err_unavailable");
+        assert_eq!(store(0x8000_4005), "upd_err_unavailable");
+        assert_eq!(store(0x8007_2EE7), "upd_err_check");
+        assert_eq!(store(0x8007_2EFD), "upd_err_check");
+        assert_eq!(store(0x8024_401C), "upd_err_check");
+    }
+
     #[test]
     fn an_untrusted_file_is_not_called_an_internet_problem() {
         assert_eq!(check_error_key("signature_mismatch"), "upd_err_untrusted");
         assert_eq!(check_error_key("manifest_app=com.other"), "upd_err_untrusted");
         assert_eq!(check_error_key("package_not_https"), "upd_err_untrusted");
-        assert_eq!(check_error_key("Network Error: timed out"), "upd_err_check");
-        assert_eq!(check_error_key("http_status=404"), "upd_err_check");
+        assert_eq!(check_error_key("net:Network Error: timed out"), "upd_err_check");
+        assert_eq!(check_error_key("http_status=404"), "upd_err_unavailable");
+        assert_eq!(check_error_key("store:0x803F6107 not published"), "upd_err_unavailable");
     }
 
     #[test]
