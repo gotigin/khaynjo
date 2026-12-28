@@ -400,14 +400,21 @@ fn add_menu_item(&mut self, cx: &mut Cx) {
         let bytes = cx
             .read_content_uri(&path_str)
             .ok_or_else(|| "Could not read that photo".to_string())?;
-        let ext = image_extension(&bytes);
+        let ext = picked_file_extension(&bytes);
         let dir = cx
             .get_data_dir()
             .map(PathBuf::from)
             .unwrap_or_else(|| PathBuf::from("."))
             .join("picked_images");
+        // Keep the picked file's own name (an attached PDF is listed by it), in
+        // a folder of its own so two picks with one name never meet.
+        let name = cx
+            .content_uri_name(&path_str)
+            .map(|n| picked_name_with_ext(&n, ext))
+            .unwrap_or_else(|| format!("photo-{}.{}", new_id(), ext));
+        let dir = dir.join(new_id());
         std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-        let dest = dir.join(format!("photo-{}.{}", new_id(), ext));
+        let dest = dir.join(name);
         std::fs::write(&dest, &bytes).map_err(|e| e.to_string())?;
         Ok(dest)
     }
@@ -584,10 +591,42 @@ fn add_menu_item(&mut self, cx: &mut Cx) {
         self.sync_chrome(cx);
     }
 
+    /// Settings → Restore backup with the picked file. The file is checked off
+    /// the UI thread first (`restore_check_job`): from a USB stick or a network
+    /// folder that can take many seconds, and the screen shows the restore
+    /// running at once. A second pick while one runs does nothing.
     fn restore_backup_from(&mut self, cx: &mut Cx, backup: PathBuf) {
+        if restore_busy().load(std::sync::atomic::Ordering::SeqCst) {
+            return;
+        }
+        // Refuse a non-Owner before reading anything (step 2 asks again).
+        let allowed = {
+            let st = app_state().lock().unwrap();
+            st.require_server_host("Restore a backup").and_then(|_| {
+                if st.session.as_ref().is_some_and(|a| a.is_owner()) {
+                    Ok(())
+                } else {
+                    Err(st.t("restore_owner_only"))
+                }
+            })
+        };
+        if let Err(e) = allowed {
+            self.set_status(cx, e);
+            return;
+        }
+        restore_check_job(backup);
+        self.set_status(cx, "Restoring backup…");
+        self.sync_chrome(cx);
+    }
+
+    /// Step 2, once the picked file passed the check: save the books as they
+    /// are, then restore. The worker checks the file again (a cheap re-read).
+    fn restore_backup_checked(&mut self, cx: &mut Cx, backup: PathBuf) {
         // VACUUM + full SQLite copy must never run on the UI thread.
+        if restore_busy().load(std::sync::atomic::Ordering::SeqCst) {
+            return;
+        }
         let job = (|| -> Result<(PathBuf, PathBuf, PathBuf, PathBuf), String> {
-            store::check_backup_file(&backup)?;
             let mut st = app_state().lock().unwrap();
             st.require_server_host("Restore a backup")?;
             // Backup Settings access is not enough — restore replaces the books.

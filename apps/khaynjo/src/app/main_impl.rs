@@ -212,6 +212,13 @@ impl App {
             if client_pair_busy().load(std::sync::atomic::Ordering::SeqCst) {
                 self.paint_pair_busy_chrome(cx);
             }
+            // The widgets draw only in `ui.handle_event`: without it the window
+            // kept its last frame for the whole job, so a first-start restore
+            // showed Server / Client and no "Restoring…" for 2–8 s (Android
+            // emulator and win11-2, 2026-12-28).
+            if let Event::Draw(_) = event {
+                self.ui.handle_event(cx, event, &mut Scope::empty());
+            }
             return true;
         }
 
@@ -480,6 +487,9 @@ impl App {
                 job_ended = true;
                 match result {
                     Ok(path) => {
+                        // The Store (MSIX) build: where the file really is, as the
+                        // line above says (store_package.rs), not the redirected path.
+                        let path = store_package::where_kept(&path).path;
                         self.ui.widget(cx, ids!(backup_path_label)).set_text(
                             cx,
                             &plain_display_text(&format!("Backup: {}", path.display())),
@@ -581,6 +591,18 @@ impl App {
                     }
                     Err(e) => self.set_status(cx, e),
                 }
+            }
+            if let Some((backup, checked)) = restore_check_once().lock().unwrap().take() {
+                job_ended = true;
+                match checked {
+                    // Cancel while the file was being read: nothing changed.
+                    Ok(()) if restore_cancel().load(std::sync::atomic::Ordering::SeqCst) => {
+                        self.set_status(cx, app_t("cancelled"));
+                    }
+                    Ok(()) => self.restore_backup_checked(cx, backup),
+                    Err(e) => self.set_status(cx, e),
+                }
+                self.sync_chrome(cx);
             }
             if let Some(result) = restore_once().lock().unwrap().take() {
                 job_ended = true;

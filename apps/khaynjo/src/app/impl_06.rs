@@ -578,7 +578,9 @@ impl App {
         }
         self.resolve_data_base(cx);
         let job = (|| -> Result<PathBuf, String> {
-            store::check_backup_file(&backup)?;
+            // The backup is checked on the worker (create_local_server_from_backup):
+            // from a USB stick or a network folder that can take many seconds,
+            // and the screen must show the restore running at once.
             let mut st = app_state().lock().unwrap();
             let _ = st.refresh_local_servers();
             if !st.local_servers.is_empty() {
