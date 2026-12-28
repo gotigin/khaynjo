@@ -2465,6 +2465,13 @@ fn soft_keyboard_up() -> &'static std::sync::atomic::AtomicBool {
     &UP
 }
 
+/// Frame on which the focused field is scrolled back into view after the
+/// window got shorter under it, and how many frames it may still wait.
+fn field_reveal_frame() -> &'static Mutex<Option<(NextFrame, u8)>> {
+    static FRAME: OnceLock<Mutex<Option<(NextFrame, u8)>>> = OnceLock::new();
+    FRAME.get_or_init(|| Mutex::new(None))
+}
+
 /// Frame on which the Cancel / NC / Move box just opened is scrolled into
 /// view, and how many frames it may still wait for the box to be drawn.
 fn line_action_reveal_frame() -> &'static Mutex<Option<(NextFrame, u8)>> {

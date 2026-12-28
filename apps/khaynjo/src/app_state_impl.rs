@@ -3140,7 +3140,10 @@ impl AppState {
         self.amend_cart.clear();
         self.amend_pay = PayMethod::Cash;
         self.sale_revisions.clear();
-        self.pay_parts.clear();
+        // One blank Cash way, as at start. Cleared to nothing, a new or
+        // switched-to shop showed no Cash / UPI chips under Expense and its
+        // first Save failed with "The ways add up to 0.00" (2026-12-28).
+        self.pay_parts = vec![PayPart::default()];
         self.pending_loyalty_points = 0;
         self.pending_wallet_paise = 0;
         self.pending_voucher_code.clear();

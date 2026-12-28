@@ -270,6 +270,17 @@ impl App {
                 self.dismiss_soft_keyboard(cx);
             }
         }
+        // Windows shrinks a maximized window above its docked touch keyboard:
+        // the field the finger just tapped can end up below the new bottom,
+        // where KeyboardView (which only sees the keyboard's overlap) cannot
+        // help. Scroll it back into view once the shorter layout is drawn.
+        if let Event::WindowGeomChange(g) = event {
+            if g.new_geom.inner_size.y + 1.0 < g.old_geom.inner_size.y
+                && self.text_field_has_focus(cx)
+            {
+                *field_reveal_frame().lock().unwrap() = Some((cx.new_next_frame(), 4));
+            }
+        }
         if self.drive_books_busy_shell(cx, event) {
             return;
         }
@@ -852,6 +863,14 @@ impl App {
                 .map(|(_, left)| left);
             if let Some(left) = reveal {
                 self.reveal_line_action_panel(cx, left);
+            }
+            let field_reveal = field_reveal_frame()
+                .lock()
+                .unwrap()
+                .filter(|(frame, _)| e.set.contains(frame))
+                .map(|(_, left)| left);
+            if let Some(left) = field_reveal {
+                self.reveal_focused_field(cx, left);
             }
             let accordion_ours = accordion_frame()
                 .lock()

@@ -157,6 +157,10 @@ fn settle_pay_parts(total: i64, parts: &[PayPart], currency: &str) -> Result<Vec
     if total <= 0 {
         return Err("Type the amount first".into());
     }
+    // No ways at all is the one blank Cash way the form starts with.
+    if parts.is_empty() {
+        return Ok(vec![(PayMethod::Cash, total)]);
+    }
     let mut known = 0i64;
     let mut blank: Option<PayMethod> = None;
     let mut out: Vec<(PayMethod, i64)> = Vec::new();
