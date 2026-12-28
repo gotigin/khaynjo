@@ -4,52 +4,108 @@
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
+# The commit a Makepad tree is at: its git HEAD, or (a cargo git checkout,
+# which has no .git) the short commit cargo names its folder after.
+makepad_tree_rev() {
+  local dir="$1" rev
+  rev="$(git -C "$dir" rev-parse HEAD 2>/dev/null || true)"
+  if [[ -z "$rev" && "$(basename "$dir")" =~ ^[0-9a-f]{7,40}$ ]]; then
+    rev="$(basename "$dir")"
+  fi
+  printf '%s' "$rev"
+}
+
+# Same commit, one of them maybe abbreviated.
+makepad_rev_matches() {
+  local a="$1" b="$2"
+  [[ -n "$a" && -n "$b" && ( "$a" == "$b"* || "$b" == "$a"* ) ]]
+}
+
+# MAKEPAD_ROOT: the cargo-makepad tree Android builds use. It must be at
+# MAKEPAD_REV (scripts/setup-makepad.sh): the Android bridge is written for
+# that commit. A tree at another commit is never used by itself (a release
+# build in a git worktree once fell back to an old cargo checkout and the
+# bridge did not apply). KUMKAJ_ALLOW_OTHER_MAKEPAD=1 allows one on purpose.
 resolve_makepad_root() {
-  if [[ -n "${MAKEPAD_ROOT:-}" && -d "$MAKEPAD_ROOT/tools/cargo_makepad" ]]; then
+  local rev
+  rev="$(sed -n 's/^MAKEPAD_REV="\([0-9a-f]*\)".*/\1/p' "$ROOT/scripts/setup-makepad.sh" | head -1)"
+  if [[ -z "$rev" ]]; then
+    echo "error: no MAKEPAD_REV in scripts/setup-makepad.sh" >&2
+    return 1
+  fi
+  local how="  Fix: remove MAKEPAD_ROOT (or point it at a tree at ${rev:0:7}); with no tree at
+  ${rev:0:7}, this script fetches one into vendor/makepad-full by itself.
+  To build with another commit on purpose: KUMKAJ_ALLOW_OTHER_MAKEPAD=1."
+  # The bridge script's own scratch copies (no git, no commit) are fine.
+  if [[ -n "${KUMKAJ_BRIDGE_INNER:-}" || "${KUMKAJ_BRIDGE_NO_PATCH:-}" == "1" ]] \
+    && [[ -n "${MAKEPAD_ROOT:-}" && -d "$MAKEPAD_ROOT/tools/cargo_makepad" ]]; then
     return 0
   fi
+  if [[ -n "${MAKEPAD_ROOT:-}" ]]; then
+    if [[ ! -d "$MAKEPAD_ROOT/tools/cargo_makepad" ]]; then
+      echo "error: MAKEPAD_ROOT=$MAKEPAD_ROOT has no tools/cargo_makepad." >&2
+      echo "$how" >&2
+      return 1
+    fi
+    local have
+    have="$(makepad_tree_rev "$MAKEPAD_ROOT")"
+    if ! makepad_rev_matches "$have" "$rev"; then
+      if [[ "${KUMKAJ_ALLOW_OTHER_MAKEPAD:-}" == "1" ]]; then
+        echo "warning: MAKEPAD_ROOT=$MAKEPAD_ROOT is at ${have:-an unknown commit}, not MAKEPAD_REV ${rev:0:7} (allowed by KUMKAJ_ALLOW_OTHER_MAKEPAD=1)." >&2
+        return 0
+      fi
+      echo "error: MAKEPAD_ROOT=$MAKEPAD_ROOT is at ${have:-an unknown commit}, not MAKEPAD_REV ${rev:0:7} (scripts/setup-makepad.sh)." >&2
+      echo "$how" >&2
+      return 1
+    fi
+    return 0
+  fi
+
+  # A git worktree (release builds) gets its own vendor/makepad-full below:
+  # the bridge edits the tree it uses, so two checkouts never share one.
+  local c have skipped=()
+  local candidates=("$ROOT/vendor/makepad-full" "$ROOT/../makepad")
+  if [[ -d "$HOME/.cargo/git/checkouts/makepad-ec2f134f34cd9f98" ]]; then
+    while IFS= read -r c; do
+      candidates+=("$c")
+    done < <(ls -1d "$HOME/.cargo/git/checkouts/makepad-ec2f134f34cd9f98"/* 2>/dev/null || true)
+  fi
   MAKEPAD_ROOT=""
-  local c
-  for c in \
-    "$ROOT/vendor/makepad-full" \
-    "$ROOT/../makepad" \
-    "$HOME/.cargo/git/checkouts/makepad-ec2f134f34cd9f98/915ce7c" \
-    "$HOME/.cargo/git/checkouts/makepad-ec2f134f34cd9f98/a4ea253"; do
-    if [[ -d "$c/tools/cargo_makepad" ]]; then
+  for c in "${candidates[@]}"; do
+    [[ -d "$c/tools/cargo_makepad" ]] || continue
+    have="$(makepad_tree_rev "$c")"
+    if makepad_rev_matches "$have" "$rev"; then
       MAKEPAD_ROOT="$c"
       break
     fi
+    skipped+=("$c (${have:0:7})")
   done
-  if [[ -z "$MAKEPAD_ROOT" && -d "$HOME/.cargo/git/checkouts/makepad-ec2f134f34cd9f98" ]]; then
-    while IFS= read -r c; do
-      if [[ -d "$c/tools/cargo_makepad" ]]; then
-        MAKEPAD_ROOT="$c"
-        break
-      fi
-    done < <(ls -1dt "$HOME/.cargo/git/checkouts/makepad-ec2f134f34cd9f98"/* 2>/dev/null || true)
+  if [[ -n "$MAKEPAD_ROOT" ]]; then
+    return 0
   fi
-  # The Android bridge (apply-android-activity-bridge.sh) is written against
-  # the MAKEPAD_REV that scripts/setup-makepad.sh pins, so a missing tree is
-  # fetched at that commit, never at Makepad's moving main: main once meant a
-  # fresh checkout built a Play package with targetSdk 35 that Play refuses.
-  local rev
-  rev="$(sed -n 's/^MAKEPAD_REV="\([0-9a-f]*\)".*/\1/p' "$ROOT/scripts/setup-makepad.sh" | head -1)"
-  if [[ -z "${MAKEPAD_ROOT:-}" || ! -d "$MAKEPAD_ROOT/tools/cargo_makepad" ]]; then
-    echo "Fetching Makepad ${rev:0:7} into vendor/makepad-full for cargo-makepad…"
-    mkdir -p "$ROOT/vendor/makepad-full"
-    git -C "$ROOT/vendor/makepad-full" init -q
-    git -C "$ROOT/vendor/makepad-full" fetch -q --depth 1 https://github.com/makepad/makepad.git "$rev"
-    git -C "$ROOT/vendor/makepad-full" checkout -q FETCH_HEAD
-    MAKEPAD_ROOT="$ROOT/vendor/makepad-full"
+  for c in "${skipped[@]}"; do
+    echo "note: not using $c: the Android bridge is made for MAKEPAD_REV ${rev:0:7}." >&2
+  done
+
+  # None at the pinned commit: fetch it, never Makepad's moving main.
+  local dest="$ROOT/vendor/makepad-full"
+  if [[ -d "$dest/tools/cargo_makepad" ]]; then
+    have="$(makepad_tree_rev "$dest")"
+    echo "error: $dest is at ${have:0:7}, not MAKEPAD_REV ${rev:0:7}." >&2
+    echo "  Fix: git -C $dest fetch --depth 1 https://github.com/makepad/makepad.git $rev && git -C $dest checkout $rev" >&2
+    echo "  (or move vendor/makepad-full under local/ and run again: it is fetched at ${rev:0:7})." >&2
+    return 1
   fi
-  if [[ -n "$rev" ]] && git -C "$MAKEPAD_ROOT" rev-parse -q --verify HEAD >/dev/null 2>&1; then
-    local head
-    head="$(git -C "$MAKEPAD_ROOT" rev-parse HEAD)"
-    if [[ "$head" != "$rev" ]]; then
-      echo "warning: $MAKEPAD_ROOT is at ${head:0:7}, not MAKEPAD_REV ${rev:0:7} (scripts/setup-makepad.sh)." >&2
-      echo "  The Android bridge is made for ${rev:0:7}; store builds should use it." >&2
-    fi
+  if [[ -n "$(ls -A "$dest" 2>/dev/null)" ]]; then
+    echo "error: $dest exists but is not a Makepad checkout; move it under local/ and run again." >&2
+    return 1
   fi
+  echo "Fetching Makepad ${rev:0:7} into vendor/makepad-full for cargo-makepad…"
+  mkdir -p "$dest"
+  git -C "$dest" init -q
+  git -C "$dest" fetch -q --depth 1 https://github.com/makepad/makepad.git "$rev"
+  git -C "$dest" checkout -q FETCH_HEAD
+  MAKEPAD_ROOT="$dest"
 }
 
 # Real API migrations (associated MAX/MIN, Atomic::try_update) on the
