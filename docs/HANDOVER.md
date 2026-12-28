@@ -102,7 +102,7 @@ Claude has taken over from Cursor; Cursor has stopped.
 
 | Agent | Branch | Work | State |
 |---|---|---|---|
-| Claude | `claude/project-thread-agvfo8` | The six app bugs found 2026-12-27 (hardware keyboard doubled letter, old sign-in error, cut-off headings, "Unlock" on Enter Owner PIN, the way back after Google sign-in on Android, false "Can't reach Khaynjo Cloud") | PR open into `pre-production` |
+| Claude | `claude/project-thread-agvfo8` | PR 109: backups carry photos, shop pictures, attachments and printer setup; Khaynjo Cloud keeps notes and attached files (migration 0027, 5 MB cap). Tested on Android emulator and Linux, and app/cloud old-new combinations on local services. Not deployed: the cloud update needs the owner's yes (order and undo in the PR). Windows run waits for the owner's OK to use win11-2 | PR open into `pre-production` |
 | Claude | `claude/project-thread-ubqd3b` | Order actions box (Print bill, Cancel, NC, Split, Split evenly, Fire course, Hold, Move/merge) on Counter, Takeaway and Delivery, not only Table; Drafts empty text; kitchen ticket line in the text inventory | PR open into `pre-production` |
 | Claude | `claude/project-thread-r4lb0r` | Took over; reviewed Cursor's work; this note | Waiting for the owner's final test |
 | Claude | `claude/project-thread-8w835r` | Owner's final Windows test (test-signed MSIX in `Z:\khaynjo-wack\final-test-1.0.11`); PR 91: Store build shows the real backup folder (`…\Packages\MearajBhagad.Khaynjo_661bt7pvxaxg0\LocalCache\…`) and says uninstall removes the shop | Windows test going on; store packages to be rebuilt after PR 91 and the Counter-tab order fix |

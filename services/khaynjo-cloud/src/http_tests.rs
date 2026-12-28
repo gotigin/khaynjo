@@ -2787,6 +2787,85 @@ async fn pg_photos_are_kept_counted_and_deleted() {
     assert_eq!(usage_row(api, shop).await.0, 0);
 }
 
+/// Attached files (2026-12-27): bill photos, PDFs and text files of entries
+/// are kept like photos, up to 5 MB, counted against the quota, left by
+/// "Delete photos" and taken when the shop's copy is deleted.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_attached_files_are_kept_up_to_5_mb() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let (shop, b, ids) = live_shop(api, owner, 1).await;
+    let dev = ids[0];
+    let put = |kind: &str, name: &str| format!("{b}/photos/{kind}/{name}?device_id={dev}");
+
+    // A PDF just under 5 MB, a bill photo and a note go up.
+    let mut pdf = b"%PDF-1.7\n".to_vec();
+    pdf.resize(5 * 1024 * 1024, b'x');
+    for (name, bytes) in [
+        ("sale.s-1.a1.pdf", pdf.clone()),
+        ("expense.e-1.a2.webp", webp(20_000)),
+        ("party.p-1.a3.txt", "paid by UPI ✓".as_bytes().to_vec()),
+    ] {
+        let (status, body, _) = send_bytes(api, "PUT", &put("attachment", name), owner, bytes).await;
+        assert_eq!(status, 200, "{name}: {}", String::from_utf8_lossy(&body));
+    }
+    let text_len = "paid by UPI ✓".len() as i64;
+    let stored = 5 * 1024 * 1024 + 20_000 + text_len;
+    assert_eq!(usage_row(api, shop).await.0, stored);
+
+    // Refused: over 5 MB, not what the name says, not an entry's file.
+    let mut big = pdf.clone();
+    big.push(b'x');
+    for (name, bytes) in [
+        ("sale.s-1.big.pdf", big),
+        ("sale.s-1.fake.pdf", webp(100)),
+        ("sale.s-1.bin.txt", vec![0u8, 1, 2]),
+        ("staff.x.a.pdf", b"%PDF-1.7".to_vec()),
+        ("sale.s-1.a.exe", b"MZ".to_vec()),
+    ] {
+        let (status, body, _) = send_bytes(api, "PUT", &put("attachment", name), owner, bytes).await;
+        assert_eq!(status, 400, "{name}: {}", String::from_utf8_lossy(&body));
+        assert_eq!(serde_json::from_slice::<Value>(&body).unwrap()["code"], json!("photo_invalid"));
+    }
+    // A photo is still at most 500 KB, even on the new routes.
+    let (status, _, _) = send_bytes(api, "PUT", &put("item", "big.webp"), owner, webp(500 * 1024 + 1)).await;
+    assert_eq!(status, 400);
+
+    // Listed with the photos and sent back whole.
+    send_bytes(api, "PUT", &put("item", "dish.webp"), owner, webp(3_000)).await;
+    let list = api.ok("GET", &format!("{b}/photos"), owner, None).await;
+    let names: Vec<String> = list["photos"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|p| format!("{}/{}", p["kind"].as_str().unwrap(), p["name"].as_str().unwrap()))
+        .collect();
+    assert_eq!(
+        names,
+        ["attachment/expense.e-1.a2.webp", "attachment/party.p-1.a3.txt", "attachment/sale.s-1.a1.pdf", "item/dish.webp"]
+    );
+    let (status, got, _) = send_bytes(api, "GET", &format!("{b}/photos/attachment/sale.s-1.a1.pdf"), owner, vec![]).await;
+    assert_eq!((status, got.len()), (200, pdf.len()));
+    assert_eq!(got, pdf);
+
+    // "Delete photos" leaves the attached files.
+    let gone = api.ok("DELETE", &format!("{b}/photos?device_id={dev}"), owner, None).await;
+    assert_eq!(gone["deleted"], json!(1), "{gone}");
+    assert_eq!(usage_row(api, shop).await.0, stored);
+    let (status, _, _) = send_bytes(api, "GET", &format!("{b}/photos/attachment/party.p-1.a3.txt"), owner, vec![]).await;
+    assert_eq!(status, 200);
+
+    // One deleted; then deleting the shop's copy takes the rest.
+    let (status, _, _) = send_bytes(api, "DELETE", &put("attachment", "party.p-1.a3.txt"), owner, vec![]).await;
+    assert_eq!(status, 200);
+    assert_eq!(usage_row(api, shop).await.0, stored - text_len);
+    let destroyed = api.ok("DELETE", &b, owner, None).await;
+    assert_eq!(destroyed["photos_deleted"], json!(2), "{destroyed}");
+    assert_eq!(usage_row(api, shop).await.0, 0);
+}
+
 /// Staff PINs (2026-12-24): the hash is kept sealed, only the newest of a
 /// person stays, a removed person's goes, and the shop's own pull opens it.
 #[tokio::test]

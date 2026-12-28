@@ -585,6 +585,7 @@ impl App {
                                 before.file_name().unwrap_or_default().to_string_lossy()
                             ),
                         );
+                        self.say_pictures_missing_after_restore(cx);
                         self.sync_chrome(cx);
                     }
                     Err(e) => {

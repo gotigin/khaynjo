@@ -19,13 +19,18 @@ use std::path::PathBuf;
 
 /// The largest photo the cloud keeps (owner, 2026-12-21).
 pub const MAX_CLOUD_PHOTO_BYTES: u64 = 500 * 1024;
+/// The largest attached file the cloud keeps (2026-12-27).
+pub const MAX_CLOUD_ATTACHMENT_BYTES: u64 = 5 * 1024 * 1024;
+/// What files can be attached to in the cloud's names.
+const ATTACHMENT_ENTITIES: [&str; 4] = ["sale", "party", "expense", "purchase"];
 
 const META_FETCH: &str = "cloud_photos_fetch_v1";
+const META_FILES_REFUSED: &str = "cloud_attachments_refused_at";
 
-/// A photo file on this device.
+/// A file on this device the cloud keeps: a photo, or an attached file.
 #[derive(Clone, Debug, PartialEq)]
 pub struct LocalPhoto {
-    /// `item` or `brand`.
+    /// `item`, `brand` or `attachment`.
     pub kind: &'static str,
     pub name: String,
     pub path: PathBuf,
@@ -63,10 +68,90 @@ pub fn cloud_photo_name(name: &str) -> bool {
         && (name.ends_with(".webp") || name.ends_with(".avif"))
 }
 
+/// The cloud's name for a file attached to an entry:
+/// `<entity>.<entity_id>.<file>`, or `None` when the parts are not plain
+/// (such a file stays on this device only).
+pub fn cloud_attachment_name(entity: &str, entity_id: &str, file: &str) -> Option<String> {
+    let plain = |p: &str| !p.is_empty() && p.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | '-'));
+    let (stem, ext) = file.rsplit_once('.')?;
+    let ok = ATTACHMENT_ENTITIES.contains(&entity)
+        && plain(entity_id)
+        && plain(stem)
+        && matches!(ext, "pdf" | "txt" | "webp");
+    let name = format!("{entity}.{entity_id}.{file}");
+    (ok && name.len() <= 200).then_some(name)
+}
+
+/// Where an attached file named by the cloud lives here, below
+/// `attachments/`: `<entity>/<entity_id>/<file>`.
+pub fn attachment_path_parts(name: &str) -> Option<(String, String, String)> {
+    let mut parts = name.splitn(3, '.');
+    let (entity, id, file) = (parts.next()?, parts.next()?, parts.next()?);
+    (cloud_attachment_name(entity, id, file).as_deref() == Some(name))
+        .then(|| (entity.to_string(), id.to_string(), file.to_string()))
+}
+
+/// The bytes are what a file of `kind` named `name` may be in the cloud:
+/// photos WebP or AVIF of at most 500 KB; attached files WebP, PDF or UTF-8
+/// text of at most 5 MB.
+pub fn cloud_file_ok(kind: &str, name: &str, bytes: &[u8]) -> bool {
+    if kind != "attachment" {
+        return bytes.len() as u64 <= MAX_CLOUD_PHOTO_BYTES && is_webp_or_avif(bytes);
+    }
+    bytes.len() as u64 <= MAX_CLOUD_ATTACHMENT_BYTES
+        && !bytes.is_empty()
+        && if name.ends_with(".webp") {
+            is_webp_or_avif(bytes) && bytes.starts_with(b"RIFF")
+        } else if name.ends_with(".pdf") {
+            bytes.starts_with(b"%PDF-")
+        } else if name.ends_with(".txt") {
+            std::str::from_utf8(bytes).is_ok() && !bytes.contains(&0)
+        } else {
+            false
+        }
+}
+
+/// The largest file of `kind` the cloud keeps.
+pub fn max_cloud_bytes(kind: &str) -> u64 {
+    if kind == "attachment" {
+        MAX_CLOUD_ATTACHMENT_BYTES
+    } else {
+        MAX_CLOUD_PHOTO_BYTES
+    }
+}
+
 /// The bytes are WebP or AVIF.
 pub fn is_webp_or_avif(bytes: &[u8]) -> bool {
     (bytes.len() >= 12 && &bytes[0..4] == b"RIFF" && &bytes[8..12] == b"WEBP")
         || (bytes.len() >= 12 && &bytes[4..8] == b"ftyp" && matches!(&bytes[8..12], b"avif" | b"avis"))
+}
+
+fn mtime_of(meta: &std::fs::Metadata) -> i64 {
+    meta.modified()
+        .ok()
+        .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+        .map(|d| d.as_secs() as i64)
+        .unwrap_or(0)
+}
+
+/// Attached files: `attachments/<entity>/<entity_id>/<file>`.
+fn attachments_in(dir: &std::path::Path, out: &mut Vec<LocalPhoto>) {
+    let names = |d: &std::path::Path| -> Vec<(String, PathBuf)> {
+        std::fs::read_dir(d)
+            .map(|rd| rd.flatten().map(|e| (e.file_name().to_string_lossy().to_string(), e.path())).collect())
+            .unwrap_or_default()
+    };
+    for (entity, entity_dir) in names(dir) {
+        for (id, id_dir) in names(&entity_dir) {
+            for (file, path) in names(&id_dir) {
+                let Ok(meta) = std::fs::metadata(&path) else { continue };
+                let Some(name) = cloud_attachment_name(&entity, &id, &file) else { continue };
+                if meta.is_file() {
+                    out.push(LocalPhoto { kind: "attachment", name, path, size: meta.len(), mtime: mtime_of(&meta) });
+                }
+            }
+        }
+    }
 }
 
 fn files_in(dir: &std::path::Path, kind: &'static str, out: &mut Vec<LocalPhoto>) {
@@ -99,14 +184,33 @@ fn files_in(dir: &std::path::Path, kind: &'static str, out: &mut Vec<LocalPhoto>
 }
 
 impl Store {
-    /// This shop's photo files (top level of `item_images/` and
-    /// `brand_images/`; caches in folders below are not photos of the shop).
+    /// This shop's files the cloud keeps: photos (top level of
+    /// `item_images/` and `brand_images/`; caches in folders below are not
+    /// photos of the shop), then attached files (`attachments/`).
     pub fn local_photo_files(&self) -> Result<Vec<LocalPhoto>, String> {
         let mut out = Vec::new();
         files_in(&self.item_images_dir()?, "item", &mut out);
         files_in(&self.brand_images_dir()?, "brand", &mut out);
+        attachments_in(&self.attachments_dir()?, &mut out);
         out.sort_by(|a, b| (a.kind, &a.name).cmp(&(b.kind, &b.name)));
         Ok(out)
+    }
+
+    /// Where a file the cloud names lives here (its folder made), or
+    /// `None` for a kind or name this app does not keep.
+    pub fn cloud_file_path(&self, kind: &str, name: &str) -> Result<Option<PathBuf>, String> {
+        match kind {
+            "item" | "brand" if cloud_photo_name(name) => Ok(Some(self.photo_dir(kind)?.join(name))),
+            "attachment" => match attachment_path_parts(name) {
+                Some((entity, id, file)) => {
+                    let dir = self.attachments_dir()?.join(entity).join(id);
+                    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+                    Ok(Some(dir.join(file)))
+                }
+                None => Ok(None),
+            },
+            _ => Ok(None),
+        }
     }
 
     /// Where a photo of `kind` lives here: `brand` in `brand_images/`,
@@ -163,6 +267,16 @@ impl Store {
             .map_err(|e| e.to_string())
     }
 
+    /// When the cloud last refused an attached file as a kind it does not
+    /// keep (a cloud from before attached files), seconds since 1970.
+    pub fn cloud_files_refused_at(&self) -> Option<i64> {
+        self.meta_get(META_FILES_REFUSED).ok().flatten().and_then(|v| v.trim().parse().ok())
+    }
+
+    pub fn set_cloud_files_refused_at(&self, at: i64) -> Result<(), String> {
+        self.meta_set(META_FILES_REFUSED, &at.to_string())
+    }
+
     /// The cloud's photos are to be fetched (a restore, a first pull).
     pub fn photos_fetch_wanted(&self) -> Result<bool, String> {
         Ok(self.meta_get(META_FETCH)?.is_some())
@@ -194,5 +308,20 @@ mod tests {
         assert!(is_webp_or_avif(b"RIFF\0\0\0\0WEBPVP8 "));
         assert!(is_webp_or_avif(b"\0\0\0\x1cftypavif"));
         assert!(!is_webp_or_avif(b"\x89PNG\r\n\x1a\n\0\0\0\r"));
+    }
+
+    #[test]
+    fn an_attached_file_has_a_plain_cloud_name() {
+        assert_eq!(cloud_attachment_name("sale", "s-1", "a1.pdf").as_deref(), Some("sale.s-1.a1.pdf"));
+        assert_eq!(attachment_path_parts("sale.s-1.a1.pdf"), Some(("sale".into(), "s-1".into(), "a1.pdf".into())));
+        assert_eq!(cloud_attachment_name("staff", "s", "a.pdf"), None);
+        assert_eq!(cloud_attachment_name("sale", "s.1", "a.pdf"), None);
+        assert_eq!(cloud_attachment_name("sale", "s", "a.b.pdf"), None);
+        assert_eq!(cloud_attachment_name("sale", "s", "a.exe"), None);
+        assert_eq!(attachment_path_parts("sale.s/../x.a.pdf"), None);
+        assert!(cloud_file_ok("attachment", "sale.s.a.pdf", b"%PDF-1.7"));
+        assert!(cloud_file_ok("attachment", "sale.s.a.txt", "UPI ✓".as_bytes()));
+        assert!(!cloud_file_ok("attachment", "sale.s.a.pdf", b"RIFF\0\0\0\0WEBPVP8 "));
+        assert!(!cloud_file_ok("item", "a.webp", b"%PDF-1.7"));
     }
 }

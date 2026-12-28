@@ -14,9 +14,16 @@
 //! Gates are the diary's too: uploading and deleting need the push gate and
 //! the writer's turn (`sync::refuse_push`), listing and fetching the pull
 //! gate.
+//!
+//! Attached files (2026-12-27) ride the same routes as kind `attachment`:
+//! the bill photos (WebP), PDFs and text files attached to sales, parties,
+//! expenses and purchases, at most 5 MB each, named
+//! `<entity>.<entity_id>.<file>`. An app from before this never sends one
+//! and skips the kind when it lists. "Delete photos" leaves them; deleting
+//! the shop's cloud copy or the account takes them too.
 
 use axum::body::Bytes;
-use axum::extract::State;
+use axum::extract::{DefaultBodyLimit, State};
 use axum::http::{header, HeaderMap, HeaderValue, StatusCode};
 use axum::response::{IntoResponse, Response};
 use axum::routing::get;
@@ -39,11 +46,24 @@ pub const MAX_PHOTO_BYTES: usize = 500 * 1024;
 const MAX_NAME_CHARS: usize = 100;
 /// Photos in one shop. A menu of a few hundred dishes is far below it.
 const MAX_PHOTOS_PER_SHOP: i64 = 5_000;
+/// The largest attached file kept: 5 MB (2026-12-27). Change it here and in
+/// the `shop_photos_bytes_check` of the latest migration that sets it.
+pub const MAX_ATTACHMENT_BYTES: usize = 5 * 1024 * 1024;
+const MAX_ATTACHMENT_NAME_CHARS: usize = 200;
+/// Attached files in one shop; the quota is the real limit.
+const MAX_ATTACHMENTS_PER_SHOP: i64 = 100_000;
+/// What a sale, party, expense or purchase may have files attached to.
+const ATTACHMENT_ENTITIES: [&str; 4] = ["sale", "party", "expense", "purchase"];
+/// The photo kinds "Delete photos" takes; attached files are records.
+const PHOTO_KINDS: [&str; 2] = ["item", "brand"];
 
 const MSG_PHOTOS_OFF: &str = "photo storage is not set up on this service";
 const MSG_PHOTO_INVALID: &str = "a photo must be a WebP or AVIF file of at most 500 KB, named like name.webp";
 const MSG_PHOTO_NOT_FOUND: &str = "no such photo in this shop's cloud copy";
 const MSG_TOO_MANY: &str = "this shop keeps 5000 photos at most in the cloud";
+const MSG_FILE_INVALID: &str =
+    "an attached file must be a WebP, PDF or text file of at most 5 MB, named like sale.<id>.<file>.pdf";
+const MSG_TOO_MANY_FILES: &str = "this shop keeps 100000 attached files at most in the cloud";
 
 /// Where photo files live.
 #[derive(Clone)]
@@ -277,6 +297,9 @@ pub fn sniff(bytes: &[u8]) -> Option<&'static str> {
 
 /// A photo's kind and file name are path parts in storage: only plain names.
 pub fn valid_name(kind: &str, name: &str) -> bool {
+    if kind == "attachment" {
+        return valid_attachment_name(name);
+    }
     matches!(kind, "item" | "brand")
         && !name.is_empty()
         && name.chars().count() <= MAX_NAME_CHARS
@@ -287,8 +310,64 @@ pub fn valid_name(kind: &str, name: &str) -> bool {
         && (name.ends_with(".webp") || name.ends_with(".avif"))
 }
 
+/// An attached file's name: `<entity>.<entity_id>.<file>.<pdf|txt|webp>`,
+/// plain characters only, so it is one path part in storage.
+pub fn valid_attachment_name(name: &str) -> bool {
+    let plain = !name.is_empty()
+        && name.chars().count() <= MAX_ATTACHMENT_NAME_CHARS
+        && !name.contains("..")
+        && name
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-'));
+    let mut parts = name.splitn(3, '.');
+    let (Some(entity), Some(id), Some(file)) = (parts.next(), parts.next(), parts.next()) else {
+        return false;
+    };
+    plain
+        && ATTACHMENT_ENTITIES.contains(&entity)
+        && !id.is_empty()
+        && file.len() > 4
+        && [".pdf", ".txt", ".webp"].iter().any(|ext| file.ends_with(ext))
+}
+
+/// The largest file of `kind` kept.
+pub fn max_bytes(kind: &str) -> usize {
+    if kind == "attachment" {
+        MAX_ATTACHMENT_BYTES
+    } else {
+        MAX_PHOTO_BYTES
+    }
+}
+
+/// What the bytes of a file named `name` of `kind` are, when they are what
+/// the name says: photos are WebP or AVIF; attached files WebP, PDF or
+/// UTF-8 text.
+pub fn content_type_of(kind: &str, name: &str, bytes: &[u8]) -> Option<&'static str> {
+    if kind != "attachment" {
+        let ct = sniff(bytes)?;
+        return name.ends_with(ct.trim_start_matches("image/")).then_some(ct);
+    }
+    if name.ends_with(".webp") {
+        (sniff(bytes) == Some("image/webp")).then_some("image/webp")
+    } else if name.ends_with(".pdf") {
+        bytes.starts_with(b"%PDF-").then_some("application/pdf")
+    } else if name.ends_with(".txt") {
+        (std::str::from_utf8(bytes).is_ok() && !bytes.contains(&0)).then_some("text/plain")
+    } else {
+        None
+    }
+}
+
 fn invalid() -> Response {
     api::refuse(StatusCode::BAD_REQUEST, code::PHOTO_INVALID, MSG_PHOTO_INVALID)
+}
+
+fn invalid_for(kind: &str) -> Response {
+    if kind == "attachment" {
+        api::refuse(StatusCode::BAD_REQUEST, code::PHOTO_INVALID, MSG_FILE_INVALID)
+    } else {
+        invalid()
+    }
 }
 
 fn photos_off() -> Response {
@@ -304,7 +383,11 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/v1/sync/books/{books_id}/photos", get(list_photos).delete(delete_every_photo))
         .route(
             "/v1/sync/books/{books_id}/photos/{kind}/{name}",
-            get(get_photo).put(put_photo).delete(delete_photo),
+            get(get_photo)
+                .put(put_photo)
+                .delete(delete_photo)
+                // An attached file may be 5 MB; the default body limit is 2 MB.
+                .layer(DefaultBodyLimit::max(MAX_ATTACHMENT_BYTES + 64 * 1024)),
         )
 }
 
@@ -361,13 +444,10 @@ async fn put_photo(
     if state.photos.is_off() {
         return Err(photos_off());
     }
-    if !valid_name(&kind, &name) || body.is_empty() || body.len() > MAX_PHOTO_BYTES {
-        return Err(invalid());
+    if !valid_name(&kind, &name) || body.is_empty() || body.len() > max_bytes(&kind) {
+        return Err(invalid_for(&kind));
     }
-    let content_type = sniff(&body).ok_or_else(invalid)?;
-    if !name.ends_with(content_type.trim_start_matches("image/")) {
-        return Err(invalid());
-    }
+    let content_type = content_type_of(&kind, &name, &body).ok_or_else(|| invalid_for(&kind))?;
     let device_id = sync::writer_device(&state.pool, books_id, &q.device_id).await?;
     let sha = hex::encode(Sha256::digest(&body));
     let bytes = body.len() as i64;
@@ -385,12 +465,20 @@ async fn put_photo(
         return Ok(Json(serde_json::json!({ "ok": true, "sha256": sha, "stored": false })));
     }
     if had.is_none() {
-        let count: i64 = sqlx::query_scalar("SELECT count(*) FROM shop_photos WHERE books_id = $1")
-            .bind(books_id)
-            .fetch_one(&state.pool)
-            .await
-            .map_err(|e| api::internal("count the shop's photos", e))?;
-        if count >= MAX_PHOTOS_PER_SHOP {
+        // Photos and attached files are counted apart.
+        let files = kind == "attachment";
+        let count: i64 = sqlx::query_scalar(
+            "SELECT count(*) FROM shop_photos WHERE books_id = $1 AND (kind = 'attachment') = $2",
+        )
+        .bind(books_id)
+        .bind(files)
+        .fetch_one(&state.pool)
+        .await
+        .map_err(|e| api::internal("count the shop's photos", e))?;
+        if files && count >= MAX_ATTACHMENTS_PER_SHOP {
+            return Err(api::refuse(StatusCode::BAD_REQUEST, code::PHOTO_INVALID, MSG_TOO_MANY_FILES));
+        }
+        if !files && count >= MAX_PHOTOS_PER_SHOP {
             return Err(api::refuse(StatusCode::BAD_REQUEST, code::PHOTO_INVALID, MSG_TOO_MANY));
         }
     }
@@ -542,8 +630,8 @@ async fn delete_photo(
 }
 
 /// The owner's "Delete photos": every photo of the shop goes from the
-/// cloud. The till keeps its files and does not send them again until one
-/// changes.
+/// cloud; attached files stay (they are records, not photos). The till
+/// keeps its files and does not send them again until one changes.
 async fn delete_every_photo(
     State(state): State<Arc<AppState>>,
     headers: HeaderMap,
@@ -553,7 +641,7 @@ async fn delete_every_photo(
     let books_id = sync::owned_shop(&state, &headers, &books_id_s).await?;
     sync::gate(&state.pool, books_id, SyncOp::Push).await?;
     sync::writer_device(&state.pool, books_id, &q.device_id).await?;
-    let n = delete_all(&state, books_id)
+    let n = delete_kinds(&state, books_id, Some(&PHOTO_KINDS))
         .await
         .map_err(|e| api::internal("delete the shop's photos", e))?;
     Ok(Json(serde_json::json!({ "ok": true, "deleted": n })))
@@ -566,12 +654,23 @@ async fn delete_rows(
     books_id: Uuid,
     one: Option<(&str, &str)>,
 ) -> Result<u64, sqlx::Error> {
+    delete_rows_of(pool, books_id, one, None).await
+}
+
+/// [`delete_rows`], limited to `kinds` when given.
+async fn delete_rows_of(
+    pool: &sqlx::PgPool,
+    books_id: Uuid,
+    one: Option<(&str, &str)>,
+    kinds: Option<&[&str]>,
+) -> Result<u64, sqlx::Error> {
     let mut tx = pool.begin().await?;
     let (n, bytes): (i64, Option<i64>) = sqlx::query_as(
         r#"
         WITH gone AS (
             DELETE FROM shop_photos
             WHERE books_id = $1 AND ($2::TEXT IS NULL OR (kind = $2 AND name = $3))
+              AND ($4::TEXT[] IS NULL OR kind = ANY($4))
             RETURNING bytes
         )
         SELECT count(*), SUM(bytes)::BIGINT FROM gone
@@ -580,6 +679,7 @@ async fn delete_rows(
     .bind(books_id)
     .bind(one.map(|o| o.0))
     .bind(one.map(|o| o.1))
+    .bind(kinds.map(|k| k.iter().map(|s| s.to_string()).collect::<Vec<_>>()))
     .fetch_one(&mut *tx)
     .await?;
     if let Some(b) = bytes.filter(|b| *b > 0) {
@@ -598,13 +698,20 @@ async fn delete_rows(
 /// Every photo of a shop goes: its rows, then its files. Part of deleting
 /// the shop's cloud copy.
 pub async fn delete_all(state: &AppState, books_id: Uuid) -> Result<u64, String> {
-    let names: Vec<(String, String)> =
-        sqlx::query_as("SELECT kind, name FROM shop_photos WHERE books_id = $1")
-            .bind(books_id)
-            .fetch_all(&state.pool)
-            .await
-            .map_err(|e| e.to_string())?;
-    let n = delete_rows(&state.pool, books_id, None)
+    delete_kinds(state, books_id, None).await
+}
+
+/// The shop's files of `kinds` (all when `None`) go: rows, then files.
+async fn delete_kinds(state: &AppState, books_id: Uuid, kinds: Option<&[&str]>) -> Result<u64, String> {
+    let names: Vec<(String, String)> = sqlx::query_as(
+        "SELECT kind, name FROM shop_photos WHERE books_id = $1 AND ($2::TEXT[] IS NULL OR kind = ANY($2))",
+    )
+    .bind(books_id)
+    .bind(kinds.map(|k| k.iter().map(|s| s.to_string()).collect::<Vec<_>>()))
+    .fetch_all(&state.pool)
+    .await
+    .map_err(|e| e.to_string())?;
+    let n = delete_rows_of(&state.pool, books_id, None, kinds)
         .await
         .map_err(|e| e.to_string())?;
     for (kind, name) in names {
@@ -641,5 +748,39 @@ mod tests {
         assert!(!valid_name("item", "a.png"));
         assert!(!valid_name("item", "a b.webp"));
         assert!(!valid_name("item", &format!("{}.webp", "a".repeat(100))));
+    }
+
+    #[test]
+    fn an_attached_file_is_named_by_its_entry() {
+        assert!(valid_name("attachment", "sale.0c1d-22ab.9f3e-11.pdf"));
+        assert!(valid_name("attachment", "party.p-1.a1.webp"));
+        assert!(valid_name("attachment", "expense.e1.note.txt"));
+        assert!(valid_name("attachment", "purchase.x.y.pdf"));
+        assert!(!valid_name("attachment", "staff.s1.a.pdf"), "not an entry kind");
+        assert!(!valid_name("attachment", "sale.s1.a.exe"));
+        assert!(!valid_name("attachment", "sale..a.pdf"));
+        assert!(!valid_name("attachment", "sale.s1/../a.pdf"));
+        assert!(!valid_name("attachment", "sale.s1.a b.pdf"));
+        assert!(!valid_name("attachment", "sale.s1"));
+        // A photo name is not an attached file's, nor the other way round.
+        assert!(!valid_name("item", "sale.s1.a.pdf"));
+        assert!(!valid_name("attachment", "dish.webp"));
+    }
+
+    #[test]
+    fn an_attached_file_is_what_its_name_says() {
+        let mut webp = b"RIFF\0\0\0\0WEBPVP8 ".to_vec();
+        webp.extend([0u8; 8]);
+        assert_eq!(content_type_of("attachment", "sale.s.a.webp", &webp), Some("image/webp"));
+        assert_eq!(content_type_of("attachment", "sale.s.a.pdf", b"%PDF-1.7\n..."), Some("application/pdf"));
+        assert_eq!(content_type_of("attachment", "sale.s.a.txt", "paid by UPI ✓".as_bytes()), Some("text/plain"));
+        assert_eq!(content_type_of("attachment", "sale.s.a.pdf", &webp), None);
+        assert_eq!(content_type_of("attachment", "sale.s.a.txt", b"\x00\x01"), None);
+        assert_eq!(content_type_of("attachment", "sale.s.a.webp", b"%PDF-1.7"), None);
+        // Photos are unchanged: WebP or AVIF, as named.
+        assert_eq!(content_type_of("item", "a.webp", &webp), Some("image/webp"));
+        assert_eq!(content_type_of("item", "a.avif", &webp), None);
+        assert_eq!(max_bytes("attachment"), 5 * 1024 * 1024);
+        assert_eq!(max_bytes("item"), 500 * 1024);
     }
 }

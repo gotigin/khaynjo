@@ -10,9 +10,30 @@
 //! Nothing here stops a round: a failure is logged and tried next round.
 //! A round moves a few photos at most, so a shop's first upload of a whole
 //! menu goes over a few minutes, not in one long round.
+//!
+//! Attached files (2026-12-27) go the same way, after the photos: the bill
+//! photos, PDFs and text files of sales, parties, expenses and purchases,
+//! at most 5 MB each. A cloud from before this refuses them
+//! (`photo_invalid`): the app then leaves them for a day and tries again,
+//! so an older cloud costs one refused request a day, never a stuck round.
 
 use crate::cloud_api;
-use crate::store::{is_webp_or_avif, LocalPhoto, Store, MAX_CLOUD_PHOTO_BYTES};
+use crate::store::{cloud_file_ok, max_cloud_bytes, LocalPhoto, Store};
+
+/// How long attached files wait after such a refusal.
+const FILES_RETRY_SECS: i64 = 24 * 3600;
+
+fn now_secs() -> i64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs() as i64)
+        .unwrap_or(0)
+}
+
+/// The cloud refused attached files lately: leave them for now.
+fn files_resting(store: &Store) -> bool {
+    store.cloud_files_refused_at().is_some_and(|at| now_secs() - at < FILES_RETRY_SECS)
+}
 
 /// Photos sent (or deleted) in one round.
 const SENDS_PER_ROUND: usize = 20;
@@ -24,7 +45,8 @@ pub struct PhotoReport {
     pub sent: usize,
     pub deleted: usize,
     pub fetched: usize,
-    /// Files that stay on this device only (not WebP/AVIF, or over 500 KB).
+    /// Files that stay on this device only (not WebP/AVIF, or over 500 KB;
+    /// an attached file not WebP, PDF or text, or over 5 MB).
     pub skipped: usize,
 }
 
@@ -56,11 +78,11 @@ pub fn fetch_missing(store: &Store, id_token: &str, books_id: &str, report: &mut
     };
     let mut left = 0usize;
     for photo in listed {
-        if !crate::store::cloud_photo_name_ok(&photo.name) || !matches!(photo.kind.as_str(), "item" | "brand") {
+        // A kind or name this app does not keep is skipped, as an older app
+        // skips attached files.
+        let Some(path) = store.cloud_file_path(&photo.kind, &photo.name)? else {
             continue;
-        }
-        let dir = store.photo_dir(&photo.kind)?;
-        let path = dir.join(&photo.name);
+        };
         if path.is_file() {
             continue;
         }
@@ -80,7 +102,7 @@ pub fn fetch_missing(store: &Store, id_token: &str, books_id: &str, report: &mut
                 continue;
             }
         };
-        if bytes.len() as u64 > MAX_CLOUD_PHOTO_BYTES || !is_webp_or_avif(&bytes) {
+        if !cloud_file_ok(&photo.kind, &photo.name, &bytes) {
             continue;
         }
         let tmp = path.with_extension("part");
@@ -117,6 +139,7 @@ pub fn send_changes(
     let local = store.local_photo_files()?;
     let mut sent = store.sent_photos(books_id)?;
     let mut budget = SENDS_PER_ROUND;
+    let mut files_refused = files_resting(store);
 
     for p in &local {
         let key = (p.kind.to_string(), p.name.clone());
@@ -124,18 +147,18 @@ pub fn send_changes(
         if was == Some((p.size, p.mtime)) {
             continue;
         }
-        if p.size > MAX_CLOUD_PHOTO_BYTES {
+        if p.size > max_cloud_bytes(p.kind) {
             report.skipped += 1;
             continue;
         }
-        if budget == 0 {
+        if budget == 0 || (p.kind == "attachment" && files_refused) {
             continue;
         }
         let bytes = match std::fs::read(&p.path) {
             Ok(b) => b,
             Err(_) => continue,
         };
-        if !is_webp_or_avif(&bytes) || bytes.len() as u64 > MAX_CLOUD_PHOTO_BYTES {
+        if !cloud_file_ok(p.kind, &p.name, &bytes) {
             report.skipped += 1;
             continue;
         }
@@ -153,6 +176,11 @@ pub fn send_changes(
                 }
                 if e.code == "photo_invalid" {
                     report.skipped += 1;
+                    if p.kind == "attachment" {
+                        // A cloud that keeps no attached files: rest a day.
+                        store.set_cloud_files_refused_at(now_secs())?;
+                        files_refused = true;
+                    }
                 }
             }
         }
@@ -183,11 +211,29 @@ pub fn send_changes(
 /// Photos waiting to go up (new or changed), for a status line.
 pub fn waiting(store: &Store, books_id: &str) -> Result<usize, String> {
     let sent = store.sent_photos(books_id)?;
+    let resting = files_resting(store);
     Ok(store
         .local_photo_files()?
         .iter()
         .filter(|p: &&LocalPhoto| {
-            p.size <= MAX_CLOUD_PHOTO_BYTES && sent.get(&(p.kind.to_string(), p.name.clone())) != Some(&(p.size, p.mtime))
+            !(p.kind == "attachment" && resting)
+                && p.size <= max_cloud_bytes(p.kind)
+                && sent.get(&(p.kind.to_string(), p.name.clone())) != Some(&(p.size, p.mtime))
         })
         .count())
+}
+
+/// Attached files the books name that are not on this device and not in
+/// the cloud either: after a restore, the ones that will never come back.
+/// When the cloud cannot be asked, every missing one counts.
+pub fn attachments_not_in_cloud(store: &Store, id_token: &str, books_id: &str) -> usize {
+    let missing = store.missing_attachment_names().unwrap_or_default();
+    if missing.is_empty() {
+        return 0;
+    }
+    let in_cloud: std::collections::HashSet<String> = match cloud_api::sync_list_photos(id_token, books_id) {
+        Ok(list) => list.into_iter().filter(|p| p.kind == "attachment").map(|p| p.name).collect(),
+        Err(_) => Default::default(),
+    };
+    missing.iter().filter(|name| !in_cloud.contains(*name)).count()
 }
