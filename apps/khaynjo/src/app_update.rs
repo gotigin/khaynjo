@@ -300,6 +300,9 @@ pub enum Phase {
     Ready,
     /// Restart was tapped; the app is closing.
     Installing,
+    /// The new version is already on this device (its installer finished
+    /// after the app opened again): a restart starts it.
+    Installed,
     /// The last step failed: a text key (`upd_err_*`).
     Failed(&'static str),
 }
@@ -480,7 +483,7 @@ pub fn begin_check(url: String, channel: Channel, data_dir: PathBuf, quiet: bool
         return false;
     }
     update_status(|s| {
-        if !matches!(s.phase, Phase::Downloading(_) | Phase::Ready | Phase::Installing) {
+        if !matches!(s.phase, Phase::Downloading(_) | Phase::Ready | Phase::Installing | Phase::Installed) {
             s.phase = Phase::Checking;
         }
     });
@@ -493,7 +496,7 @@ pub fn begin_check(url: String, channel: Channel, data_dir: PathBuf, quiet: bool
         note_checked(&data_dir);
         update_status(|s| {
             s.checked_at = now_rfc3339();
-            if matches!(s.phase, Phase::Downloading(_) | Phase::Ready | Phase::Installing) {
+            if matches!(s.phase, Phase::Downloading(_) | Phase::Ready | Phase::Installing | Phase::Installed) {
                 return;
             }
             match found {
@@ -510,13 +513,29 @@ pub fn begin_check(url: String, channel: Channel, data_dir: PathBuf, quiet: bool
                 }
                 Err(e) => {
                     crate::diag::warn(crate::diag::Cat::System, "update_check", e.to_string());
-                    s.phase = if quiet { Phase::Idle } else { Phase::Failed("upd_err_check") };
+                    s.phase = if quiet { Phase::Idle } else { Phase::Failed(check_error_key(&e)) };
                 }
             }
         });
         BUSY.store(false, Ordering::SeqCst);
     });
     true
+}
+
+/// What to tell the shop when a look fails: a file that arrived but can't
+/// be trusted is not an internet problem.
+pub fn check_error_key(code: &str) -> &'static str {
+    const UNTRUSTED: [&str; 8] = [
+        "signature_mismatch",
+        "bad_signature",
+        "bad_public_key",
+        "manifest_json",
+        "manifest_app",
+        "package_not_https",
+        "package_no_sha256",
+        "package_bad_size",
+    ];
+    if UNTRUSTED.iter().any(|u| code.starts_with(u)) { "upd_err_untrusted" } else { "upd_err_check" }
 }
 
 // ---------------------------------------------------------------------------
@@ -538,7 +557,29 @@ fn file_name_of(url: &str) -> String {
 
 /// Download `rel` into `dir`, checking size and SHA-256; `progress` gets
 /// whole percents. The file is only renamed into place once it checks.
-pub fn download_to(rel: &Release, dir: &Path, mut progress: impl FnMut(u8)) -> Result<PathBuf, String> {
+pub fn download_to(rel: &Release, dir: &Path, progress: impl FnMut(u8)) -> Result<PathBuf, String> {
+    let got = download_inner(rel, dir, progress);
+    if got.is_err() {
+        // A cut-off download leaves nothing behind.
+        let _ = std::fs::remove_file(dir.join(format!("{}.part", file_name_of(&rel.url))));
+    }
+    got
+}
+
+/// Half downloads left by an earlier run (cut off, app closed): nothing
+/// downloads while the app starts, so all of them go.
+pub fn remove_partial_downloads(data_dir: &Path) {
+    if let Ok(entries) = std::fs::read_dir(downloads_dir(data_dir)) {
+        for e in entries.flatten() {
+            let p = e.path();
+            if p.is_file() && p.extension().is_some_and(|x| x == "part") {
+                let _ = std::fs::remove_file(p);
+            }
+        }
+    }
+}
+
+fn download_inner(rel: &Release, dir: &Path, mut progress: impl FnMut(u8)) -> Result<PathBuf, String> {
     std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     let dest = dir.join(file_name_of(&rel.url));
     if dest.is_file() && sha256_file(&dest).ok().as_deref() == Some(&rel.sha256.to_ascii_lowercase()) {
@@ -681,14 +722,17 @@ pub fn backup_before_update(store: &crate::store::Store, version: &str) -> Resul
 
 /// Start the installer for the downloaded package; the caller closes the
 /// app right after. `exe` is this app's binary.
-pub fn launch_installer(channel: Channel, package: &Path, data_dir: &Path) -> Result<(), String> {
+pub fn launch_installer(channel: Channel, package: &Path, data_dir: &Path, version: &str) -> Result<(), String> {
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
     let dir = downloads_dir(data_dir);
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let log = dir.join("install.log");
+    // It goes into a script: only what a version can hold.
+    let version: String = version.chars().filter(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-')).collect();
+    let version = version.as_str();
     match channel {
-        Channel::Msi => launch_msi(package, &exe, &dir, &log),
-        Channel::Linux => launch_linux(package, &exe, &dir, &log),
+        Channel::Msi => launch_msi(package, &exe, &dir, &log, version),
+        Channel::Linux => launch_linux(package, &exe, &dir, &log, version),
         _ => Err("not_self_installing".into()),
     }
 }
@@ -704,17 +748,41 @@ pub fn install_result_file(log: &Path) -> PathBuf {
     log.with_file_name("install-result.txt")
 }
 
-/// Read and remove the helper's note: `Some(false)` when the last update
-/// did not install (the app then says so), `None` when there was none.
-pub fn take_install_result(data_dir: &Path) -> Option<bool> {
+/// The helper's note on the last update: did it go in, and which version
+/// it was for. Read once (the file is removed).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct InstallNote {
+    pub ok: bool,
+    pub version: String,
+}
+
+/// Read and remove the helper's note; `None` when there was none. A note
+/// that says "failed" while this app already is that version (or newer)
+/// counts as done: the installer finished after the helper gave up on it.
+pub fn take_install_result(data_dir: &Path) -> Option<InstallNote> {
     let f = downloads_dir(data_dir).join("install-result.txt");
     let got = std::fs::read_to_string(&f).ok()?;
     let _ = std::fs::remove_file(&f);
-    let ok = matches!(got.trim(), "0" | "3010" | "1641");
-    if !ok {
-        crate::diag::warn(crate::diag::Cat::System, "app_update_install", format!("did not install: {}", got.trim()));
+    let mut words = got.split_whitespace();
+    let code = words.next().unwrap_or("").to_string();
+    let version = words.next().unwrap_or("").to_string();
+    let mut ok = matches!(code.as_str(), "0" | "3010" | "1641");
+    if !ok && !version.is_empty() && !is_newer(&version, CURRENT_VERSION) {
+        ok = true;
     }
-    Some(ok)
+    if !ok {
+        crate::diag::warn(crate::diag::Cat::System, "update_install", format!("did not install {version}: {code}"));
+    }
+    Some(InstallNote { ok, version })
+}
+
+/// Length and times of the file at `exe` (this app's own file, its path
+/// taken at start: on Linux the running file's own link follows the old,
+/// replaced copy). When they change while the app runs, a newer copy was
+/// put in place behind it.
+pub fn exe_stamp(exe: &Path) -> Option<(u64, Option<std::time::SystemTime>, Option<std::time::SystemTime>)> {
+    let m = std::fs::metadata(exe).ok()?;
+    Some((m.len(), m.modified().ok(), m.created().ok()))
 }
 
 /// The Windows script: wait (at most [`INSTALL_WAIT_SECS`]) for this app
@@ -723,7 +791,7 @@ pub fn take_install_result(data_dir: &Path) -> Option<bool> {
 /// cancelled or failed. msiexec saying "done" is not enough: the app must
 /// really be there, else the same package repairs it (twice, two ways),
 /// and the package is kept until the app can start.
-pub fn msi_script(pid: u32, msi: &Path, exe: &Path, log: &Path) -> String {
+pub fn msi_script(pid: u32, msi: &Path, exe: &Path, log: &Path, version: &str) -> String {
     let dir = exe.parent().unwrap_or(Path::new("."));
     format!(
         "@echo off\r\n\
@@ -738,12 +806,18 @@ pub fn msi_script(pid: u32, msi: &Path, exe: &Path, log: &Path) -> String {
          ping -n 2 127.0.0.1 >nul\r\n\
          goto wait\r\n\
          :gaveup\r\n\
-         >\"{result}\" echo timeout\r\n\
+         >\"{result}\" echo timeout {version}\r\n\
          exit /b 1\r\n\
          :install\r\n\
          msiexec /i \"{msi}\" /passive /norestart /l*v \"{log}\"\r\n\
          set rc=%ERRORLEVEL%\r\n\
-         if not \"%rc%\"==\"0\" if not \"%rc%\"==\"3010\" if not \"%rc%\"==\"1641\" goto done\r\n\
+         if \"%rc%\"==\"0\" goto check\r\n\
+         if \"%rc%\"==\"3010\" goto check\r\n\
+         if \"%rc%\"==\"1641\" goto check\r\n\
+         rem Its window was closed, but Windows may still be installing: wait for that (2 minutes at most).\r\n\
+         powershell -NoProfile -ExecutionPolicy Bypass -Command \"$i=0; while ($i -lt 120) {{ try {{ [System.Threading.Mutex]::OpenExisting('Global\\_MSIExecute').Dispose() }} catch {{ break }}; Start-Sleep 1; $i++ }}\"\r\n\
+         goto done\r\n\
+         :check\r\n\
          if exist \"{exe}\" goto good\r\n\
          msiexec /fa \"{msi}\" /passive /norestart /l*v \"{repair}\"\r\n\
          if exist \"{exe}\" goto good\r\n\
@@ -754,9 +828,10 @@ pub fn msi_script(pid: u32, msi: &Path, exe: &Path, log: &Path) -> String {
          :good\r\n\
          del /q \"{msi}\"\r\n\
          :done\r\n\
-         >\"{result}\" echo %rc%\r\n\
+         >\"{result}\" echo %rc% {version}\r\n\
          start \"\" /D \"{dir}\" \"{exe}\"\r\n",
         limit = INSTALL_WAIT_SECS,
+        version = version,
         result = install_result_file(log).display(),
         msi = msi.display(),
         repair = log.with_file_name("install-repair.log").display(),
@@ -768,13 +843,13 @@ pub fn msi_script(pid: u32, msi: &Path, exe: &Path, log: &Path) -> String {
 }
 
 #[cfg_attr(not(target_os = "windows"), allow(unused_variables))]
-fn launch_msi(msi: &Path, exe: &Path, dir: &Path, log: &Path) -> Result<(), String> {
+fn launch_msi(msi: &Path, exe: &Path, dir: &Path, log: &Path, version: &str) -> Result<(), String> {
     #[cfg(target_os = "windows")]
     {
         use std::os::windows::process::CommandExt;
         const CREATE_NO_WINDOW: u32 = 0x0800_0000;
         let script = dir.join("install-update.cmd");
-        std::fs::write(&script, msi_script(std::process::id(), msi, exe, log)).map_err(|e| e.to_string())?;
+        std::fs::write(&script, msi_script(std::process::id(), msi, exe, log, version)).map_err(|e| e.to_string())?;
         std::process::Command::new("cmd.exe")
             .arg("/C")
             .arg(&script)
@@ -795,6 +870,94 @@ fn launch_msi(msi: &Path, exe: &Path, dir: &Path, log: &Path) -> Result<(), Stri
     Err("msi_windows_only".into())
 }
 
+/// Start this app again once it has closed (the new version is already in
+/// place): the same wait as the install helpers, then open it.
+pub fn launch_restart(data_dir: &Path) -> Result<(), String> {
+    let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+    // Linux names a running file that was replaced "<path> (deleted)": the
+    // new copy is at <path>.
+    let exe = match exe.to_str().and_then(|p| p.strip_suffix(" (deleted)")) {
+        Some(p) => PathBuf::from(p),
+        None => exe,
+    };
+    let dir = downloads_dir(data_dir);
+    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    let pid = std::process::id();
+    #[cfg(target_os = "windows")]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        let app_dir = exe.parent().unwrap_or(Path::new("."));
+        let script = dir.join("restart.cmd");
+        let body = format!(
+            "@echo off\r\n\
+             chcp 65001 >nul\r\n\
+             cd /d \"%~dp0\"\r\n\
+             set n=0\r\n\
+             :wait\r\n\
+             tasklist /FI \"PID eq {pid}\" /NH 2>nul | find \"{pid}\" >nul\r\n\
+             if errorlevel 1 goto go\r\n\
+             set /a n+=1\r\n\
+             if %n% GEQ {limit} exit /b 1\r\n\
+             ping -n 2 127.0.0.1 >nul\r\n\
+             goto wait\r\n\
+             :go\r\n\
+             start \"\" /D \"{app_dir}\" \"{exe}\"\r\n",
+            limit = INSTALL_WAIT_SECS,
+            app_dir = app_dir.display(),
+            exe = exe.display(),
+        );
+        std::fs::write(&script, body).map_err(|e| e.to_string())?;
+        std::process::Command::new("cmd.exe")
+            .arg("/C")
+            .arg(&script)
+            .current_dir(&dir)
+            .creation_flags(CREATE_NO_WINDOW)
+            .stdin(std::process::Stdio::null())
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .map_err(|e| e.to_string())?;
+        return Ok(());
+    }
+    #[cfg(all(unix, not(target_os = "android")))]
+    {
+        use std::os::unix::process::CommandExt;
+        let q = |p: &Path| shell_quote(&p.to_string_lossy());
+        let run = linux_install_dir(&exe).join("run.sh");
+        let start = if run.is_file() { q(&run) } else { q(&exe) };
+        let script = dir.join("restart.sh");
+        let body = format!(
+            "#!/bin/sh\n\
+             cd / || exit 1\n\
+             n=0\n\
+             while kill -0 {pid} 2>/dev/null; do\n\
+             \x20 n=$((n + 1))\n\
+             \x20 if [ $n -ge {limit} ]; then exit 1; fi\n\
+             \x20 sleep 1\n\
+             done\n\
+             exec {start} </dev/null >/dev/null 2>&1\n",
+            limit = INSTALL_WAIT_SECS,
+        );
+        std::fs::write(&script, body).map_err(|e| e.to_string())?;
+        std::process::Command::new("sh")
+            .arg(&script)
+            .current_dir(&dir)
+            .stdin(std::process::Stdio::null())
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .process_group(0)
+            .spawn()
+            .map_err(|e| e.to_string())?;
+        return Ok(());
+    }
+    #[allow(unreachable_code)]
+    {
+        let _ = pid;
+        Err("restart_not_here".into())
+    }
+}
+
 /// Where the Linux package installs (install.sh): the folder holding
 /// `bin/<exe>` when that folder has `install-manifest.env`, else the
 /// default `~/.local/lib/kumkaj-khaynjo`.
@@ -812,7 +975,7 @@ pub fn linux_install_dir(exe: &Path) -> PathBuf {
 /// package, run its install.sh (non-interactive), open the app again.
 /// The installed copy is kept aside first; if the install fails half way
 /// it is put back, so the shop never ends up with an app that won't open.
-pub fn linux_script(pid: u32, tarball: &Path, work: &Path, install_dir: &Path, log: &Path) -> String {
+pub fn linux_script(pid: u32, tarball: &Path, work: &Path, install_dir: &Path, log: &Path, version: &str) -> String {
     let q = |p: &Path| shell_quote(&p.to_string_lossy());
     let mut prev = work.as_os_str().to_owned();
     prev.push("-previous");
@@ -822,7 +985,7 @@ pub fn linux_script(pid: u32, tarball: &Path, work: &Path, install_dir: &Path, l
          n=0\n\
          while kill -0 {pid} 2>/dev/null; do\n\
          \x20 n=$((n + 1))\n\
-         \x20 if [ $n -ge {limit} ]; then echo timeout > {result}; exit 1; fi\n\
+         \x20 if [ $n -ge {limit} ]; then echo timeout {version} > {result}; exit 1; fi\n\
          \x20 sleep 1\n\
          done\n\
          {{\n\
@@ -844,7 +1007,7 @@ pub fn linux_script(pid: u32, tarball: &Path, work: &Path, install_dir: &Path, l
          \x20 cp -a {prev} {install}\n\
          fi\n\
          echo \"update finished: ok=$ok\"\n\
-         if [ $ok = 1 ]; then echo 0 > {result}; else echo failed > {result}; fi\n\
+         if [ $ok = 1 ]; then echo 0 {version} > {result}; else echo failed {version} > {result}; fi\n\
          if [ $ok = 1 ]; then rm -f {tarball}; fi\n\
          rm -rf {work} {prev}\n\
          }} >{log} 2>&1\n\
@@ -856,6 +1019,7 @@ pub fn linux_script(pid: u32, tarball: &Path, work: &Path, install_dir: &Path, l
         log = q(log),
         run = q(&install_dir.join("run.sh")),
         limit = INSTALL_WAIT_SECS,
+        version = q(Path::new(version)),
         result = q(&install_result_file(log)),
     )
 }
@@ -865,7 +1029,7 @@ fn shell_quote(s: &str) -> String {
 }
 
 #[cfg_attr(not(all(unix, not(target_os = "android"))), allow(unused_variables))]
-fn launch_linux(tarball: &Path, exe: &Path, dir: &Path, log: &Path) -> Result<(), String> {
+fn launch_linux(tarball: &Path, exe: &Path, dir: &Path, log: &Path, version: &str) -> Result<(), String> {
     #[cfg(all(unix, not(target_os = "android")))]
     {
         use std::os::unix::process::CommandExt;
@@ -873,7 +1037,7 @@ fn launch_linux(tarball: &Path, exe: &Path, dir: &Path, log: &Path) -> Result<()
         let work = dir.join("unpacked");
         std::fs::write(
             &script,
-            linux_script(std::process::id(), tarball, &work, &linux_install_dir(exe), log),
+            linux_script(std::process::id(), tarball, &work, &linux_install_dir(exe), log, version),
         )
         .map_err(|e| e.to_string())?;
         std::process::Command::new("sh")
@@ -1216,6 +1380,7 @@ mod tests {
         assert!(!dir.join("Khaynjo-9.9.9.msi").exists(), "a package that does not check is never kept");
         let short = Release { size: 3, ..good };
         assert!(download_to(&short, &dir, |_| {}).is_err());
+        assert!(!dir.join("Khaynjo-9.9.9.msi.part").exists(), "a cut-off download leaves nothing behind");
         let _ = std::fs::remove_dir_all(&dir);
     }
 
@@ -1243,6 +1408,7 @@ mod tests {
             Path::new(r"C:\Users\a b\AppData\Roaming\com.khaynjo\updates\Khaynjo-1.0.13.msi"),
             Path::new(r"C:\Users\a b\AppData\Local\Programs\Khaynjo\kumkaj-khaynjo.exe"),
             Path::new(r"C:\x\install.log"),
+            "1.0.13",
         );
         assert!(s.contains("PID eq 4242"));
         assert!(s.contains(r#"msiexec /i "C:\Users\a b\AppData\Roaming\com.khaynjo\updates\Khaynjo-1.0.13.msi" /passive"#));
@@ -1255,6 +1421,10 @@ mod tests {
         assert!(s.find("msiexec /fa").unwrap() < good);
         assert!(s.find("del /q").unwrap() > good);
         assert!(s.contains("set rc=missing_exe"));
+        assert!(s.contains("echo %rc% 1.0.13"));
+        // A failed or closed installer: wait for Windows to finish first.
+        let gave = s.find("Global\\_MSIExecute").unwrap();
+        assert!(gave > s.find("set rc=%ERRORLEVEL%").unwrap() && gave < s.find(":check").unwrap());
         assert!(s.contains(r#"install-result.txt" echo %rc%"#));
         let l = linux_script(
             77,
@@ -1262,6 +1432,7 @@ mod tests {
             Path::new("/home/x/.local/share/com.khaynjo/updates/unpacked"),
             Path::new("/home/x/.local/lib/kumkaj-khaynjo"),
             Path::new("/tmp/it's.log"),
+            "1.0.13",
         );
         assert!(l.contains("while kill -0 77"));
         assert!(l.contains("'/tmp/it'\\''s.log'"));
@@ -1327,7 +1498,7 @@ mod tests {
             gone.wait().unwrap();
             let log = upd.join("install.log");
             let script = upd.join("install-update.sh");
-            fs::write(&script, linux_script(pid, tarball, &upd.join("unpacked"), &install, &log)).unwrap();
+            fs::write(&script, linux_script(pid, tarball, &upd.join("unpacked"), &install, &log, "99.0.0")).unwrap();
             let st = std::process::Command::new("sh").arg(&script).current_dir(&install).status().unwrap();
             assert!(st.success());
             (fs::read_to_string(&opened).unwrap_or_default(), fs::read_to_string(&log).unwrap_or_default())
@@ -1338,16 +1509,48 @@ mod tests {
         let (opened_with, log) = run(&make_package("new", false));
         assert_eq!(opened_with.trim(), "new", "{log}");
         assert!(log.contains("ok=1"), "{log}");
-        assert_eq!(take_install_result(&root), Some(true));
+        assert_eq!(take_install_result(&root), Some(InstallNote { ok: true, version: "99.0.0".into() }));
         assert_eq!(take_install_result(&root), None);
 
         let (opened_with, log) = run(&make_package("broken", true));
         assert_eq!(opened_with.trim(), "new", "{log}");
         assert!(log.contains("putting the previous copy back"), "{log}");
-        assert_eq!(take_install_result(&root), Some(false));
+        assert_eq!(take_install_result(&root), Some(InstallNote { ok: false, version: "99.0.0".into() }));
         assert!(!upd.join("unpacked").exists() && !upd.join("unpacked-previous").exists());
         let _ = fs::remove_dir_all(&root);
     }
+    #[test]
+    fn an_untrusted_file_is_not_called_an_internet_problem() {
+        assert_eq!(check_error_key("signature_mismatch"), "upd_err_untrusted");
+        assert_eq!(check_error_key("manifest_app=com.other"), "upd_err_untrusted");
+        assert_eq!(check_error_key("package_not_https"), "upd_err_untrusted");
+        assert_eq!(check_error_key("Network Error: timed out"), "upd_err_check");
+        assert_eq!(check_error_key("http_status=404"), "upd_err_check");
+    }
+
+    #[test]
+    fn install_notes_read_right_and_go() {
+        let root = crate::test_dirs::run_root().join("upd-notes");
+        let d = downloads_dir(&root);
+        std::fs::create_dir_all(&d).unwrap();
+        let note = |text: &str| {
+            std::fs::write(d.join("install-result.txt"), text).unwrap();
+            take_install_result(&root)
+        };
+        assert_eq!(note("0 99.1.0\r\n"), Some(InstallNote { ok: true, version: "99.1.0".into() }));
+        assert_eq!(note("1602 99.1.0"), Some(InstallNote { ok: false, version: "99.1.0".into() }));
+        assert_eq!(note("timeout 99.1.0").map(|n| n.ok), Some(false));
+        // The installer finished after all: this app already is that version.
+        assert_eq!(note(&format!("1603 {CURRENT_VERSION}")).map(|n| n.ok), Some(true));
+        assert_eq!(take_install_result(&root), None);
+        // Half downloads from an earlier run go; finished packages stay.
+        std::fs::write(d.join("Khaynjo-9.msi.part"), b"half").unwrap();
+        std::fs::write(d.join("Khaynjo-9.msi"), b"whole").unwrap();
+        remove_partial_downloads(&root);
+        assert!(!d.join("Khaynjo-9.msi.part").exists() && d.join("Khaynjo-9.msi").exists());
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
     #[test]
     fn play_answers_read_right() {
         assert_eq!(play_answer("available:12"), Some(PlayNews::Available));

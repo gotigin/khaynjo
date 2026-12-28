@@ -16,7 +16,15 @@ struct UpdUi {
     play_failed: bool,
     /// A look the person asked for (an error is shown).
     asked: bool,
+    /// After an install that seemed to fail: this app's own file as it was
+    /// at start, watched until then for the installer finishing late.
+    exe_watch: Option<(PathBuf, ExeStamp, Instant)>,
 }
+
+type ExeStamp = (u64, Option<std::time::SystemTime>, Option<std::time::SystemTime>);
+
+/// How long a late installer is waited for.
+const LATE_INSTALL_WATCH_SECS: u64 = 15 * 60;
 
 fn upd_ui() -> &'static Mutex<UpdUi> {
     static S: OnceLock<Mutex<UpdUi>> = OnceLock::new();
@@ -27,6 +35,7 @@ fn upd_ui() -> &'static Mutex<UpdUi> {
             play_waiting: false,
             play_failed: false,
             asked: false,
+            exe_watch: None,
         })
     })
 }
@@ -60,18 +69,50 @@ impl App {
             app_update::set_android_installer(&who);
         }
         // The helper that installed (or failed to install) the last update
-        // leaves a note: a failed one is said in the bar and in Settings.
-        if let Some(dir) = update_data_dir()
-            && app_update::take_install_result(&dir) == Some(false)
-        {
-            app_update::update_status(|s| s.phase = app_update::Phase::Failed("upd_err_install"));
+        // leaves a note: a failed one is said in the bar and in Settings,
+        // and this app's file is watched in case the installer finishes late.
+        let mut watch = None;
+        if let Some(dir) = update_data_dir() {
+            app_update::remove_partial_downloads(&dir);
+            if let Some(note) = app_update::take_install_result(&dir)
+                && !note.ok
+            {
+                app_update::update_status(|s| {
+                    s.phase = app_update::Phase::Failed("upd_err_install");
+                    s.version = note.version.clone();
+                });
+                watch = std::env::current_exe()
+                    .ok()
+                    .and_then(|exe| app_update::exe_stamp(&exe).map(|st| (exe, st, Instant::now())));
+            }
         }
         {
             let mut u = upd_ui().lock().unwrap();
             u.started = Some(Instant::now());
             u.timer = cx.start_interval(2.0);
+            u.exe_watch = watch;
         }
         self.paint_app_updates(cx);
+    }
+
+    /// An installer that went on after the app opened again: once this
+    /// app's own file changes, the new version is there and a restart
+    /// starts it (instead of "could not start").
+    fn watch_late_install(&mut self, cx: &mut Cx) {
+        let Some((exe, was, since)) = upd_ui().lock().unwrap().exe_watch.clone() else {
+            return;
+        };
+        let failed = app_update::status().phase == app_update::Phase::Failed("upd_err_install");
+        if !failed || since.elapsed() >= Duration::from_secs(LATE_INSTALL_WATCH_SECS) {
+            upd_ui().lock().unwrap().exe_watch = None;
+            return;
+        }
+        if app_update::exe_stamp(&exe).is_some_and(|now| now != was) {
+            upd_ui().lock().unwrap().exe_watch = None;
+            diag::info(diag::Cat::System, "update_late_install", "the new version arrived after the restart");
+            app_update::update_status(|s| s.phase = app_update::Phase::Installed);
+            self.paint_app_updates(cx);
+        }
     }
 
     /// Timer: Play's answers, and the look twice a day.
@@ -86,6 +127,7 @@ impl App {
         if play_waiting {
             self.poll_play_update(cx);
         }
+        self.watch_late_install(cx);
         let warmed = started.is_some_and(|t| t.elapsed() >= Duration::from_secs(UPDATE_FIRST_LOOK_SECS));
         if warmed
             && !app_update::busy()
@@ -230,6 +272,11 @@ impl App {
                 Some(app_t("upd_btn_restart")),
             ),
             Phase::Installing => (true, app_t("upd_bar_installing"), None),
+            Phase::Installed => (
+                true,
+                app_t("upd_bar_ready").replace("{name}", &name),
+                Some(app_t("upd_btn_restart")),
+            ),
             Phase::Failed("upd_err_install") => (true, app_t("upd_err_install"), None),
             _ => (false, String::new(), None),
         };
@@ -254,7 +301,7 @@ impl App {
             // until done (the panel still has it).
             self.ui
                 .button(cx, ids!(update_bar_later))
-                .set_visible(cx, matches!(st.phase, Phase::Available | Phase::Ready | Phase::Failed(_)));
+                .set_visible(cx, matches!(st.phase, Phase::Available | Phase::Ready | Phase::Installed | Phase::Failed(_)));
         }
         bar.redraw(cx);
     }
@@ -281,7 +328,7 @@ impl App {
             Phase::UpToDate => app_t("upd_up_to_date"),
             Phase::Available => app_t("upd_available").replace("{name}", &name),
             Phase::Downloading(pct) => app_t("upd_bar_downloading").replace("{name}", &name).replace("{pct}", &pct.to_string()),
-            Phase::Ready => app_t("upd_bar_ready").replace("{name}", &name),
+            Phase::Ready | Phase::Installed => app_t("upd_bar_ready").replace("{name}", &name),
             Phase::Installing => app_t("upd_bar_installing"),
             Phase::Failed(key) => app_t(key),
         };
@@ -296,7 +343,7 @@ impl App {
         // What the action does, said before the tap.
         let note = match (&st.phase, channel) {
             (_, app_update::Channel::None) => app_t("upd_note_dev"),
-            (Phase::Ready, _) => app_t("upd_note_restart"),
+            (Phase::Ready | Phase::Installed, _) => app_t("upd_note_restart"),
             (Phase::Available, _) if st.open_listing => app_t("upd_note_listing"),
             (Phase::Available, app_update::Channel::Play) => app_t("upd_note_play"),
             (Phase::Available, app_update::Channel::MsStore) => app_t("upd_note_store"),
@@ -311,7 +358,7 @@ impl App {
                 "upd_btn_open_play"
             })),
             Phase::Available => Some(app_t("upd_btn_update")),
-            Phase::Ready => Some(app_t("upd_btn_restart")),
+            Phase::Ready | Phase::Installed => Some(app_t("upd_btn_restart")),
             Phase::Failed(_) if st.open_listing => Some(app_t(if channel == app_update::Channel::MsStore {
                 "upd_btn_open_store"
             } else {
@@ -361,7 +408,7 @@ impl App {
                 }
                 _ => {}
             },
-            Phase::Ready => self.restart_to_update(cx, channel, &st, &dir),
+            Phase::Ready | Phase::Installed => self.restart_to_update(cx, channel, &st, &dir),
             Phase::Failed(_) => self.begin_update_check(cx, true),
             _ => {}
         }
@@ -391,6 +438,22 @@ impl App {
             self.show_refusal(cx, app_t("upd_backup_failed").replace("{error}", &e));
             return;
         }
+        if st.phase == app_update::Phase::Installed {
+            // Already on this device: just open it again.
+            match app_update::launch_restart(dir) {
+                Ok(()) => {
+                    app_update::update_status(|s| s.phase = app_update::Phase::Installing);
+                    self.paint_app_updates(cx);
+                    diag::info(diag::Cat::System, "update_restart", "into the version already installed");
+                    cx.quit();
+                }
+                Err(e) => {
+                    diag::warn(diag::Cat::System, "update_restart", &e);
+                    self.show_refusal(cx, app_t("upd_err_install"));
+                }
+            }
+            return;
+        }
         match channel {
             app_update::Channel::Play => {
                 app_update::update_status(|s| s.phase = app_update::Phase::Installing);
@@ -415,7 +478,7 @@ impl App {
                     self.paint_app_updates(cx);
                     return;
                 }
-                match app_update::launch_installer(channel, &file, dir) {
+                match app_update::launch_installer(channel, &file, dir, &st.version) {
                     Ok(()) => {
                         app_update::update_status(|s| s.phase = app_update::Phase::Installing);
                         self.paint_app_updates(cx);
@@ -451,7 +514,7 @@ impl App {
             if let Some(dir) = update_data_dir() {
                 app_update::note_later(&dir, &st.version);
             }
-            if st.phase == app_update::Phase::Ready {
+            if matches!(st.phase, app_update::Phase::Ready | app_update::Phase::Installed) {
                 // Ready stays in Settings → App updates; the bar goes.
                 self.ui.view(cx, ids!(update_bar)).set_visible(cx, false);
                 self.ui.redraw(cx);

@@ -878,6 +878,7 @@ fn en(key: &str) -> String {
         "upd_err_check" => "Could not look for updates. Check the internet and try again.",
         "upd_err_download" => "The update did not download completely. Try again.",
         "upd_err_install" => "The update could not start. Try again in a while.",
+        "upd_err_untrusted" => "The update file could not be trusted, so nothing was installed. Try again later.",
         "upd_err_store" => "The Microsoft Store could not update Khaynjo from inside the app. Open the Store to update.",
         "settings_grp_shop" => "Your shop",
         "settings_grp_selling" => "Selling",

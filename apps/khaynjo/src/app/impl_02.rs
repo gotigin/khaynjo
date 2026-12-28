@@ -781,6 +781,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     | app_update::Phase::Downloading(_)
                     | app_update::Phase::Ready
                     | app_update::Phase::Installing
+                    | app_update::Phase::Installed
                     | app_update::Phase::Failed("upd_err_install")
             )
         {
