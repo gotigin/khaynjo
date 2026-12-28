@@ -149,6 +149,12 @@ pub fn set(on: bool) -> Result<(), String> {
 /// Windows: the Run key (installer / portable builds) and the startup task
 /// of the Microsoft Store package. Straight Win32 / WinRT calls, no `reg`
 /// or other helper program.
+/// Running from an MSIX package (Microsoft Store or sideloaded).
+#[cfg(windows)]
+pub fn is_packaged() -> bool {
+    win::packaged()
+}
+
 #[cfg(windows)]
 mod win {
     use super::{ENTRY, SERVE_ARG};

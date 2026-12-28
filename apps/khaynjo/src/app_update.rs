@@ -1,0 +1,1302 @@
+//! Telling the person about a new Khaynjo, and putting it in when they say
+//! so (owner, 2026-12-28: "the way most standard apps do it").
+//!
+//! Each copy updates the way its platform expects:
+//!
+//! - **Google Play** (Android): Play's own in-app update (Play In-App
+//!   Updates, flexible flow). Play's sheet asks, downloads in the
+//!   background, and the app restarts into the new version only when the
+//!   person taps Restart. A copy installed from elsewhere opens the Play
+//!   listing instead.
+//! - **Microsoft Store** (MSIX): the Store's own update (`StoreContext`). A
+//!   Store app may not update itself any other way (Store policy).
+//! - **Direct Windows installer** (MSI) and **Linux**: the app downloads the
+//!   new package named in Khaynjo's update file, checks its SHA-256, and
+//!   installs it after the app has closed, then opens it again.
+//!
+//! The update file (`<site>/updates/latest.json`) is signed with Ed25519
+//! (`latest.json.sig`); the public key is built into the app
+//! ([`UPDATE_PUBLIC_KEY`]), so a break-in on the website alone cannot hand
+//! out a package. The private key stays on the owner's computer
+//! (`local/khaynjo-update-signing.pem`; `apps/khaynjo/scripts/make-update-manifest.sh`).
+//!
+//! Never by itself: nothing restarts the app or installs anything until the
+//! person taps Restart, and that tap first saves a copy of the books
+//! ([`backup_before_update`]). Downloads run on a worker thread.
+
+use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
+use std::io::{Read, Write};
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Mutex, OnceLock};
+use std::time::Duration;
+
+/// The version of this build (`Cargo.toml`).
+pub const CURRENT_VERSION: &str = env!("CARGO_PKG_VERSION");
+
+/// Ed25519 public key (32 bytes, base64) that signs `latest.json`. Its
+/// private half is `local/khaynjo-update-signing.pem` on the owner's
+/// computer (made 2026-12-28); never in the repo.
+pub const UPDATE_PUBLIC_KEY: &str = "scXId+EsvVv3RlfBE7P0d6y7LnuSNkxkyneTQQTmJ1s=";
+
+/// The Microsoft Store product (KhaynjoPinjo, company account).
+pub const MS_STORE_PRODUCT_ID: &str = "9P797D4TZJ9R";
+
+/// How often the app looks by itself (it also looks a little after start).
+pub const CHECK_EVERY_SECS: i64 = 12 * 60 * 60;
+
+/// A "Later" keeps the bar away for this long (then it asks again).
+pub const LATER_SECS: i64 = 24 * 60 * 60;
+
+/// Largest package the app will download (the MSI is ~100 MB).
+const MAX_PACKAGE_BYTES: u64 = 1024 * 1024 * 1024;
+
+/// Where this copy came from: how it is updated.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Channel {
+    /// Android, installed by Google Play.
+    Play,
+    /// Android, installed some other way (a test APK): the Play listing.
+    AndroidOther,
+    /// Windows, the Microsoft Store package (MSIX).
+    MsStore,
+    /// Windows, the direct installer (MSI).
+    Msi,
+    /// Linux, the package's install.sh (`~/.local/lib/kumkaj-khaynjo`).
+    Linux,
+    /// A development build, the web, or anything else: never offered.
+    None,
+}
+
+impl Channel {
+    /// The update file's entry for this channel.
+    pub fn manifest_key(self) -> Option<&'static str> {
+        match self {
+            Channel::Play | Channel::AndroidOther => Some("android"),
+            Channel::MsStore => Some("msstore"),
+            Channel::Msi => Some("msi"),
+            Channel::Linux => Some("linux"),
+            Channel::None => None,
+        }
+    }
+
+    /// Text key of "where this copy came from" (Settings → App updates).
+    pub fn source_key(self) -> &'static str {
+        match self {
+            Channel::Play => "upd_from_play",
+            Channel::AndroidOther => "upd_from_apk",
+            Channel::MsStore => "upd_from_msstore",
+            Channel::Msi => "upd_from_msi",
+            Channel::Linux => "upd_from_linux",
+            Channel::None => "upd_from_dev",
+        }
+    }
+
+    /// The app downloads and installs the package itself.
+    pub fn self_installs(self) -> bool {
+        matches!(self, Channel::Msi | Channel::Linux)
+    }
+}
+
+/// The Android installer package (set once from the UI thread: it needs
+/// the activity). `None` until known.
+static ANDROID_INSTALLER: Mutex<Option<String>> = Mutex::new(None);
+
+pub fn set_android_installer(who: &str) {
+    *ANDROID_INSTALLER.lock().unwrap_or_else(|e| e.into_inner()) = Some(who.to_string());
+}
+
+/// Where this copy came from. Development builds never update.
+pub fn channel() -> Channel {
+    if cfg!(kumkaj_dev) && std::env::var_os("KHAYNJO_UPDATE_TEST_CHANNEL").is_none() {
+        return Channel::None;
+    }
+    if let Some(forced) = std::env::var_os("KHAYNJO_UPDATE_TEST_CHANNEL") {
+        // Development builds only (tests and the smoke run).
+        if cfg!(kumkaj_dev) {
+            return match forced.to_string_lossy().as_ref() {
+                "play" => Channel::Play,
+                "apk" => Channel::AndroidOther,
+                "msstore" => Channel::MsStore,
+                "msi" => Channel::Msi,
+                "linux" => Channel::Linux,
+                _ => Channel::None,
+            };
+        }
+    }
+    platform_channel()
+}
+
+#[cfg(target_os = "android")]
+fn platform_channel() -> Channel {
+    match ANDROID_INSTALLER.lock().unwrap_or_else(|e| e.into_inner()).as_deref() {
+        Some("com.android.vending") => Channel::Play,
+        _ => Channel::AndroidOther,
+    }
+}
+
+#[cfg(target_os = "windows")]
+fn platform_channel() -> Channel {
+    if crate::startup::is_packaged() { Channel::MsStore } else { Channel::Msi }
+}
+
+#[cfg(all(target_os = "linux", not(target_os = "android")))]
+fn platform_channel() -> Channel {
+    Channel::Linux
+}
+
+#[cfg(not(any(target_os = "android", target_os = "windows", target_os = "linux")))]
+fn platform_channel() -> Channel {
+    Channel::None
+}
+
+// ---------------------------------------------------------------------------
+// Versions
+
+/// `1.0.12` → `[1, 0, 12]`; anything after `-` or `+` is ignored. `None`
+/// when a part is not a number.
+pub fn parse_version(v: &str) -> Option<Vec<u64>> {
+    let core = v.trim().split(['-', '+']).next()?;
+    if core.is_empty() {
+        return None;
+    }
+    core.split('.').map(|p| p.parse::<u64>().ok()).collect()
+}
+
+/// `a` is newer than `b` (missing parts count as 0: 1.1 = 1.1.0).
+pub fn is_newer(a: &str, b: &str) -> bool {
+    let (Some(a), Some(b)) = (parse_version(a), parse_version(b)) else {
+        return false;
+    };
+    let n = a.len().max(b.len());
+    for i in 0..n {
+        let (x, y) = (a.get(i).copied().unwrap_or(0), b.get(i).copied().unwrap_or(0));
+        if x != y {
+            return x > y;
+        }
+    }
+    false
+}
+
+// ---------------------------------------------------------------------------
+// The update file
+
+/// One channel's newest version in `latest.json`.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Release {
+    pub version: String,
+    /// The package (MSI, Linux tarball). Empty for the stores.
+    #[serde(default)]
+    pub url: String,
+    #[serde(default)]
+    pub sha256: String,
+    #[serde(default)]
+    pub size: u64,
+}
+
+/// `latest.json`: what the website says is the newest Khaynjo.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct Manifest {
+    /// Must be this app's id (`com.khaynjo`).
+    pub app: String,
+    #[serde(default)]
+    pub published: String,
+    #[serde(default)]
+    pub latest: std::collections::BTreeMap<String, Release>,
+}
+
+/// Check `sig_b64` (the base64 Ed25519 signature in `latest.json.sig`)
+/// over the exact bytes of `latest.json`, with the built-in key.
+pub fn verify_signature(body: &[u8], sig_b64: &str, key_b64: &str) -> Result<(), String> {
+    use base64::Engine;
+    use ed25519_dalek::{Signature, VerifyingKey};
+    let b64 = base64::engine::general_purpose::STANDARD;
+    let key: [u8; 32] = b64
+        .decode(key_b64.trim())
+        .ok()
+        .and_then(|k| k.try_into().ok())
+        .ok_or("bad_public_key")?;
+    let sig: [u8; 64] = b64
+        .decode(sig_b64.trim())
+        .ok()
+        .and_then(|s| s.try_into().ok())
+        .ok_or("bad_signature")?;
+    let key = VerifyingKey::from_bytes(&key).map_err(|_| "bad_public_key")?;
+    key.verify_strict(body, &Signature::from_bytes(&sig))
+        .map_err(|_| "signature_mismatch".to_string())
+}
+
+/// Read a signed update file: the signature is checked first, then the app
+/// id. Returns this channel's release when it is newer than `current`.
+pub fn offer_from(
+    body: &[u8],
+    sig_b64: &str,
+    key_b64: &str,
+    app_id: &str,
+    channel: Channel,
+    current: &str,
+) -> Result<Option<Release>, String> {
+    verify_signature(body, sig_b64, key_b64)?;
+    let m: Manifest = serde_json::from_slice(body).map_err(|e| format!("manifest_json={e}"))?;
+    if m.app != app_id {
+        return Err(format!("manifest_app={}", m.app));
+    }
+    let Some(key) = channel.manifest_key() else {
+        return Ok(None);
+    };
+    let Some(rel) = m.latest.get(key) else {
+        return Ok(None);
+    };
+    if !is_newer(&rel.version, current) {
+        return Ok(None);
+    }
+    if channel.self_installs() {
+        if !rel.url.starts_with("https://") && !dev_local_package(&rel.url) {
+            return Err("package_not_https".into());
+        }
+        if rel.sha256.len() != 64 || !rel.sha256.chars().all(|c| c.is_ascii_hexdigit()) {
+            return Err("package_no_sha256".into());
+        }
+        if rel.size == 0 || rel.size > MAX_PACKAGE_BYTES {
+            return Err("package_bad_size".into());
+        }
+    }
+    Ok(Some(rel.clone()))
+}
+
+/// Development builds also take a package from the dev site's own address
+/// (plain http on the developer's machine), so the whole update can be
+/// tried end to end. Release builds take https only.
+fn dev_local_package(url: &str) -> bool {
+    #[cfg(kumkaj_dev)]
+    {
+        let base = crate::endpoints::updates_url();
+        if let Some(rest) = base.strip_prefix("http://") {
+            let origin = rest.split('/').next().unwrap_or("");
+            return !origin.is_empty() && url.starts_with(&format!("http://{origin}/"));
+        }
+    }
+    let _ = url;
+    false
+}
+
+// ---------------------------------------------------------------------------
+// State shared with the UI
+
+/// Where the update stands.
+#[derive(Clone, Debug, PartialEq, Eq, Default)]
+pub enum Phase {
+    /// Not looked yet (or a quiet look failed).
+    #[default]
+    Idle,
+    Checking,
+    UpToDate,
+    /// A newer version: `version` may be empty (Play gives only a code).
+    Available,
+    /// Downloading, percent.
+    Downloading(u8),
+    /// Downloaded and checked (or Play / the Store has it): Restart puts it in.
+    Ready,
+    /// Restart was tapped; the app is closing.
+    Installing,
+    /// The last step failed: a text key (`upd_err_*`).
+    Failed(&'static str),
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct Status {
+    pub phase: Phase,
+    /// The version on offer (empty when unknown).
+    pub version: String,
+    /// The package, for the copies that install it themselves.
+    pub release: Option<Release>,
+    /// The downloaded, checked package.
+    pub file: Option<PathBuf>,
+    /// The store can't do it inside the app: open its page instead.
+    pub open_listing: bool,
+    /// When the last look finished (RFC 3339), for "Last checked".
+    pub checked_at: String,
+}
+
+fn status_cell() -> &'static Mutex<Status> {
+    static S: OnceLock<Mutex<Status>> = OnceLock::new();
+    S.get_or_init(|| Mutex::new(Status::default()))
+}
+
+pub fn status() -> Status {
+    status_cell().lock().unwrap_or_else(|e| e.into_inner()).clone()
+}
+
+pub fn update_status(f: impl FnOnce(&mut Status)) {
+    {
+        let mut s = status_cell().lock().unwrap_or_else(|e| e.into_inner());
+        f(&mut s);
+    }
+    CHANGED.store(true, Ordering::SeqCst);
+    if let Some(hook) = *NOTIFY.lock().unwrap_or_else(|e| e.into_inner()) {
+        hook();
+    }
+}
+
+static CHANGED: AtomicBool = AtomicBool::new(false);
+static BUSY: AtomicBool = AtomicBool::new(false);
+static NOTIFY: Mutex<Option<fn()>> = Mutex::new(None);
+
+/// Wake the UI when the worker has news.
+pub fn set_notify(hook: fn()) {
+    *NOTIFY.lock().unwrap_or_else(|e| e.into_inner()) = Some(hook);
+}
+
+/// True once since the last call when the status changed.
+pub fn take_changed() -> bool {
+    CHANGED.swap(false, Ordering::SeqCst)
+}
+
+/// A worker is running (one at a time).
+pub fn busy() -> bool {
+    BUSY.load(Ordering::SeqCst)
+}
+
+fn now_rfc3339() -> String {
+    chrono::Local::now().to_rfc3339()
+}
+
+// ---------------------------------------------------------------------------
+// Remembered on this device (not in the shop's books: an update is the
+// device's business)
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct Prefs {
+    /// Last finished look (RFC 3339).
+    #[serde(default)]
+    pub last_check: String,
+    /// "Later" was tapped for this version …
+    #[serde(default)]
+    pub later_version: String,
+    /// … until then (RFC 3339).
+    #[serde(default)]
+    pub later_until: String,
+}
+
+fn prefs_path(data_dir: &Path) -> PathBuf {
+    data_dir.join("app-update.json")
+}
+
+pub fn load_prefs(data_dir: &Path) -> Prefs {
+    std::fs::read(prefs_path(data_dir))
+        .ok()
+        .and_then(|b| serde_json::from_slice(&b).ok())
+        .unwrap_or_default()
+}
+
+pub fn save_prefs(data_dir: &Path, p: &Prefs) {
+    if let Ok(body) = serde_json::to_vec_pretty(p) {
+        let _ = std::fs::create_dir_all(data_dir);
+        let _ = std::fs::write(prefs_path(data_dir), body);
+    }
+}
+
+fn parse_time(t: &str) -> Option<chrono::DateTime<chrono::FixedOffset>> {
+    chrono::DateTime::parse_from_rfc3339(t).ok()
+}
+
+/// Time to look again by itself.
+pub fn check_due(p: &Prefs, now: chrono::DateTime<chrono::Local>) -> bool {
+    match parse_time(&p.last_check) {
+        Some(last) => now.signed_duration_since(last).num_seconds() >= CHECK_EVERY_SECS
+            // A clock set back: look anyway.
+            || now.signed_duration_since(last).num_seconds() < 0,
+        None => true,
+    }
+}
+
+/// The bar is put away for `version` right now ("Later").
+pub fn later_active(p: &Prefs, version: &str, now: chrono::DateTime<chrono::Local>) -> bool {
+    p.later_version == version
+        && parse_time(&p.later_until).is_some_and(|until| now < until && until.signed_duration_since(now).num_seconds() <= LATER_SECS)
+}
+
+pub fn note_later(data_dir: &Path, version: &str) {
+    let mut p = load_prefs(data_dir);
+    p.later_version = version.to_string();
+    p.later_until = (chrono::Local::now() + chrono::Duration::seconds(LATER_SECS)).to_rfc3339();
+    save_prefs(data_dir, &p);
+}
+
+fn note_checked(data_dir: &Path) {
+    let mut p = load_prefs(data_dir);
+    p.last_check = now_rfc3339();
+    save_prefs(data_dir, &p);
+}
+
+// ---------------------------------------------------------------------------
+// Looking (update file)
+
+fn agent(read_secs: u64) -> ureq::Agent {
+    ureq::AgentBuilder::new()
+        .timeout_connect(Duration::from_secs(15))
+        .timeout_read(Duration::from_secs(read_secs))
+        .user_agent(&format!("Khaynjo/{CURRENT_VERSION}"))
+        .build()
+}
+
+fn fetch(url: &str, limit: u64) -> Result<Vec<u8>, String> {
+    let resp = agent(30).get(url).call().map_err(|e| e.to_string())?;
+    let mut body = Vec::new();
+    resp.into_reader()
+        .take(limit)
+        .read_to_end(&mut body)
+        .map_err(|e| e.to_string())?;
+    Ok(body)
+}
+
+/// The key that must have signed the update file. A development build may
+/// take a test key (`KHAYNJO_UPDATE_TEST_KEY`) to try the whole path against
+/// the local site; a release build only ever trusts [`UPDATE_PUBLIC_KEY`].
+fn public_key() -> String {
+    if cfg!(kumkaj_dev)
+        && let Ok(k) = std::env::var("KHAYNJO_UPDATE_TEST_KEY")
+    {
+        return k;
+    }
+    UPDATE_PUBLIC_KEY.to_string()
+}
+
+/// Fetch and check the update file; this channel's release when newer.
+pub fn look_up(url: &str, channel: Channel) -> Result<Option<Release>, String> {
+    // Cache-busting: the site sends no-cache, a proxy on the way may not.
+    let bust = chrono::Utc::now().timestamp() / 600;
+    let body = fetch(&format!("{url}?t={bust}"), 256 * 1024)?;
+    let sig = fetch(&format!("{url}.sig?t={bust}"), 4 * 1024)?;
+    let sig = String::from_utf8(sig).map_err(|_| "bad_signature_file".to_string())?;
+    offer_from(&body, &sig, &public_key(), crate::store::APP_ID, channel, CURRENT_VERSION)
+}
+
+/// Look on a worker thread (desktop, and Android outside Play). `quiet`:
+/// a failure goes back to Idle instead of showing an error.
+pub fn begin_check(url: String, channel: Channel, data_dir: PathBuf, quiet: bool) -> bool {
+    if channel == Channel::None || BUSY.swap(true, Ordering::SeqCst) {
+        return false;
+    }
+    update_status(|s| {
+        if !matches!(s.phase, Phase::Downloading(_) | Phase::Ready | Phase::Installing) {
+            s.phase = Phase::Checking;
+        }
+    });
+    std::thread::spawn(move || {
+        let found = match channel {
+            #[cfg(target_os = "windows")]
+            Channel::MsStore => ms_store::check(),
+            _ => look_up(&url, channel).map(|r| r.map(|r| (r.version.clone(), Some(r)))),
+        };
+        note_checked(&data_dir);
+        update_status(|s| {
+            s.checked_at = now_rfc3339();
+            if matches!(s.phase, Phase::Downloading(_) | Phase::Ready | Phase::Installing) {
+                return;
+            }
+            match found {
+                Ok(Some((version, release))) => {
+                    s.phase = Phase::Available;
+                    s.version = version;
+                    s.open_listing = channel == Channel::AndroidOther;
+                    s.release = release;
+                }
+                Ok(None) => {
+                    s.phase = Phase::UpToDate;
+                    s.version.clear();
+                    s.release = None;
+                }
+                Err(e) => {
+                    crate::diag::warn(crate::diag::Cat::System, "update_check", e.to_string());
+                    s.phase = if quiet { Phase::Idle } else { Phase::Failed("upd_err_check") };
+                }
+            }
+        });
+        BUSY.store(false, Ordering::SeqCst);
+    });
+    true
+}
+
+// ---------------------------------------------------------------------------
+// Downloading (MSI, Linux)
+
+/// Where downloaded packages wait (beside the app's data, not the books).
+pub fn downloads_dir(data_dir: &Path) -> PathBuf {
+    data_dir.join("updates")
+}
+
+fn file_name_of(url: &str) -> String {
+    let name = url.rsplit('/').next().unwrap_or("").split('?').next().unwrap_or("");
+    let ok: String = name
+        .chars()
+        .filter(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '_'))
+        .collect();
+    if ok.is_empty() || ok.starts_with('.') { "khaynjo-update".to_string() } else { ok }
+}
+
+/// Download `rel` into `dir`, checking size and SHA-256; `progress` gets
+/// whole percents. The file is only renamed into place once it checks.
+pub fn download_to(rel: &Release, dir: &Path, mut progress: impl FnMut(u8)) -> Result<PathBuf, String> {
+    std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+    let dest = dir.join(file_name_of(&rel.url));
+    if dest.is_file() && sha256_file(&dest).ok().as_deref() == Some(&rel.sha256.to_ascii_lowercase()) {
+        return Ok(dest);
+    }
+    let part = dir.join(format!("{}.part", file_name_of(&rel.url)));
+    let resp = agent(120).get(&rel.url).call().map_err(|e| e.to_string())?;
+    let mut reader = resp.into_reader().take(rel.size + 1);
+    let mut out = std::fs::File::create(&part).map_err(|e| e.to_string())?;
+    let mut hash = Sha256::new();
+    let mut got: u64 = 0;
+    let mut buf = vec![0u8; 256 * 1024];
+    let mut last_pct = 255u8;
+    loop {
+        let n = reader.read(&mut buf).map_err(|e| e.to_string())?;
+        if n == 0 {
+            break;
+        }
+        got += n as u64;
+        if got > rel.size {
+            let _ = std::fs::remove_file(&part);
+            return Err("package_too_big".into());
+        }
+        hash.update(&buf[..n]);
+        out.write_all(&buf[..n]).map_err(|e| e.to_string())?;
+        let pct = ((got * 100) / rel.size.max(1)).min(100) as u8;
+        if pct != last_pct {
+            last_pct = pct;
+            progress(pct);
+        }
+    }
+    out.sync_all().map_err(|e| e.to_string())?;
+    drop(out);
+    let sum = hex::encode(hash.finalize());
+    if got != rel.size || !sum.eq_ignore_ascii_case(&rel.sha256) {
+        let _ = std::fs::remove_file(&part);
+        return Err(format!("package_mismatch,sha256={sum},bytes={got}"));
+    }
+    std::fs::rename(&part, &dest).map_err(|e| e.to_string())?;
+    // Older downloads go: one package waits at a time.
+    if let Ok(entries) = std::fs::read_dir(dir) {
+        for e in entries.flatten() {
+            let p = e.path();
+            if p != dest && p.is_file() && !p.extension().is_some_and(|x| x == "log") {
+                let _ = std::fs::remove_file(p);
+            }
+        }
+    }
+    Ok(dest)
+}
+
+pub fn sha256_file(path: &Path) -> Result<String, String> {
+    let mut f = std::fs::File::open(path).map_err(|e| e.to_string())?;
+    let mut hash = Sha256::new();
+    let mut buf = vec![0u8; 256 * 1024];
+    loop {
+        let n = f.read(&mut buf).map_err(|e| e.to_string())?;
+        if n == 0 {
+            break;
+        }
+        hash.update(&buf[..n]);
+    }
+    Ok(hex::encode(hash.finalize()))
+}
+
+/// Get the offered package on a worker thread (MSI, Linux), or the Store's
+/// download (Microsoft Store, when Windows allows it without asking).
+pub fn begin_download(channel: Channel, data_dir: PathBuf) -> bool {
+    let st = status();
+    if st.phase != Phase::Available || BUSY.swap(true, Ordering::SeqCst) {
+        return false;
+    }
+    update_status(|s| s.phase = Phase::Downloading(0));
+    std::thread::spawn(move || {
+        let result: Result<Option<PathBuf>, &'static str> = match channel {
+            #[cfg(target_os = "windows")]
+            Channel::MsStore => ms_store::download().map(|()| None),
+            Channel::Msi | Channel::Linux => match st.release.as_ref() {
+                Some(rel) => download_to(rel, &downloads_dir(&data_dir), |pct| {
+                    update_status(|s| s.phase = Phase::Downloading(pct));
+                })
+                .map(Some)
+                .map_err(|e| {
+                    crate::diag::warn(crate::diag::Cat::System, "update_download", e.to_string());
+                    "upd_err_download"
+                }),
+                None => Err("upd_err_download"),
+            },
+            _ => Err("upd_err_download"),
+        };
+        update_status(|s| match result {
+            Ok(file) => {
+                s.phase = Phase::Ready;
+                s.file = file;
+            }
+            Err(key) => {
+                // The Store: its own page still can.
+                s.open_listing = channel == Channel::MsStore;
+                s.phase = if s.open_listing { Phase::Available } else { Phase::Failed(key) };
+            }
+        });
+        BUSY.store(false, Ordering::SeqCst);
+    });
+    true
+}
+
+// ---------------------------------------------------------------------------
+// Before the restart
+
+/// Save a copy of the books (`backups/before-update-<version>-<time>.sqlite3`
+/// beside them) before anything is installed. The newest three such copies
+/// are kept.
+pub fn backup_before_update(store: &crate::store::Store, version: &str) -> Result<PathBuf, String> {
+    let dir = store.auto_backup_dir();
+    let tag: String = version.chars().filter(|c| c.is_ascii_alphanumeric() || *c == '.').collect();
+    let file = dir.join(format!(
+        "before-update-{}-{}.sqlite3",
+        if tag.is_empty() { "new" } else { &tag },
+        chrono::Local::now().format("%Y%m%d-%H%M%S")
+    ));
+    store.backup_to(&file)?;
+    let mut olds: Vec<PathBuf> = std::fs::read_dir(&dir)
+        .map(|it| {
+            it.flatten()
+                .map(|e| e.path())
+                .filter(|p| p.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with("before-update-")))
+                .collect()
+        })
+        .unwrap_or_default();
+    olds.sort();
+    while olds.len() > 3 {
+        let _ = std::fs::remove_file(olds.remove(0));
+    }
+    Ok(file)
+}
+
+// ---------------------------------------------------------------------------
+// Putting it in (desktop). The installer waits for this app to close, so
+// the books are closed cleanly first, then opens the app again.
+
+/// Start the installer for the downloaded package; the caller closes the
+/// app right after. `exe` is this app's binary.
+pub fn launch_installer(channel: Channel, package: &Path, data_dir: &Path) -> Result<(), String> {
+    let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+    let dir = downloads_dir(data_dir);
+    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    let log = dir.join("install.log");
+    match channel {
+        Channel::Msi => launch_msi(package, &exe, &dir, &log),
+        Channel::Linux => launch_linux(package, &exe, &dir, &log),
+        _ => Err("not_self_installing".into()),
+    }
+}
+
+/// The Windows script: wait for this app to close, run the MSI with its
+/// progress window (per-user, no admin), open the app again — the old one
+/// if the install was cancelled.
+pub fn msi_script(pid: u32, msi: &Path, exe: &Path, log: &Path) -> String {
+    let dir = exe.parent().unwrap_or(Path::new("."));
+    format!(
+        "@echo off\r\n\
+         chcp 65001 >nul\r\n\
+         cd /d \"%~dp0\"\r\n\
+         :wait\r\n\
+         tasklist /FI \"PID eq {pid}\" /NH 2>nul | find \"{pid}\" >nul\r\n\
+         if not errorlevel 1 (\r\n\
+         \x20 ping -n 2 127.0.0.1 >nul\r\n\
+         \x20 goto wait\r\n\
+         )\r\n\
+         msiexec /i \"{msi}\" /passive /norestart /l*v \"{log}\"\r\n\
+         if not errorlevel 1 del /q \"{msi}\"\r\n\
+         start \"\" /D \"{dir}\" \"{exe}\"\r\n",
+        msi = msi.display(),
+        log = log.display(),
+        dir = dir.display(),
+        exe = exe.display(),
+    )
+}
+
+#[cfg_attr(not(target_os = "windows"), allow(unused_variables))]
+fn launch_msi(msi: &Path, exe: &Path, dir: &Path, log: &Path) -> Result<(), String> {
+    #[cfg(target_os = "windows")]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        const DETACHED_PROCESS: u32 = 0x0000_0008;
+        let script = dir.join("install-update.cmd");
+        std::fs::write(&script, msi_script(std::process::id(), msi, exe, log)).map_err(|e| e.to_string())?;
+        std::process::Command::new("cmd.exe")
+            .arg("/C")
+            .arg(&script)
+            // Not the app folder: the installer replaces it.
+            .current_dir(dir)
+            .creation_flags(CREATE_NO_WINDOW | DETACHED_PROCESS)
+            .stdin(std::process::Stdio::null())
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .map_err(|e| e.to_string())?;
+        return Ok(());
+    }
+    #[allow(unreachable_code)]
+    Err("msi_windows_only".into())
+}
+
+/// Where the Linux package installs (install.sh): the folder holding
+/// `bin/<exe>` when that folder has `install-manifest.env`, else the
+/// default `~/.local/lib/kumkaj-khaynjo`.
+pub fn linux_install_dir(exe: &Path) -> PathBuf {
+    if let Some(root) = exe.parent().and_then(Path::parent)
+        && root.join("install-manifest.env").is_file()
+    {
+        return root.to_path_buf();
+    }
+    let home = std::env::var_os("HOME").map(PathBuf::from).unwrap_or_default();
+    home.join(".local/lib/kumkaj-khaynjo")
+}
+
+/// The Linux script: wait for this app to close, unpack the checked
+/// package, run its install.sh (non-interactive), open the app again.
+/// The installed copy is kept aside first; if the install fails half way
+/// it is put back, so the shop never ends up with an app that won't open.
+pub fn linux_script(pid: u32, tarball: &Path, work: &Path, install_dir: &Path, log: &Path) -> String {
+    let q = |p: &Path| shell_quote(&p.to_string_lossy());
+    let mut prev = work.as_os_str().to_owned();
+    prev.push("-previous");
+    format!(
+        "#!/bin/sh\n\
+         cd / || exit 1\n\
+         while kill -0 {pid} 2>/dev/null; do sleep 1; done\n\
+         {{\n\
+         rm -rf {work} {prev}\n\
+         mkdir -p {work}\n\
+         ok=0\n\
+         if tar -xzf {tarball} -C {work}; then\n\
+         \x20 pkg=$(dirname \"$(find {work} -maxdepth 3 -name install.sh -type f | head -n 1)\")\n\
+         \x20 if [ -n \"$pkg\" ] && [ -f \"$pkg/install-manifest.env\" ]; then\n\
+         \x20   cp -a {install} {prev}\n\
+         \x20   if \"$pkg/install.sh\" </dev/null; then ok=1; fi\n\
+         \x20 else\n\
+         \x20   echo 'no install.sh in the package'\n\
+         \x20 fi\n\
+         fi\n\
+         if [ $ok = 0 ] && [ -d {prev} ]; then\n\
+         \x20 echo 'install failed: putting the previous copy back'\n\
+         \x20 rm -rf {install}\n\
+         \x20 cp -a {prev} {install}\n\
+         fi\n\
+         echo \"update finished: ok=$ok\"\n\
+         if [ $ok = 1 ]; then rm -f {tarball}; fi\n\
+         rm -rf {work} {prev}\n\
+         }} >{log} 2>&1\n\
+         exec {run} </dev/null >/dev/null 2>&1\n",
+        work = q(work),
+        prev = q(Path::new(&prev)),
+        install = q(install_dir),
+        tarball = q(tarball),
+        log = q(log),
+        run = q(&install_dir.join("run.sh")),
+    )
+}
+
+fn shell_quote(s: &str) -> String {
+    format!("'{}'", s.replace('\'', "'\\''"))
+}
+
+#[cfg_attr(not(all(unix, not(target_os = "android"))), allow(unused_variables))]
+fn launch_linux(tarball: &Path, exe: &Path, dir: &Path, log: &Path) -> Result<(), String> {
+    #[cfg(all(unix, not(target_os = "android")))]
+    {
+        use std::os::unix::process::CommandExt;
+        let script = dir.join("install-update.sh");
+        let work = dir.join("unpacked");
+        std::fs::write(
+            &script,
+            linux_script(std::process::id(), tarball, &work, &linux_install_dir(exe), log),
+        )
+        .map_err(|e| e.to_string())?;
+        std::process::Command::new("sh")
+            .arg(&script)
+            // Not the app folder: install.sh deletes and rebuilds it, and a
+            // shell standing in a deleted folder breaks the copy.
+            .current_dir(dir)
+            .stdin(std::process::Stdio::null())
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            // Its own process group: it outlives this app.
+            .process_group(0)
+            .spawn()
+            .map_err(|e| e.to_string())?;
+        return Ok(());
+    }
+    #[allow(unreachable_code)]
+    Err("linux_only".into())
+}
+
+/// The store page that updates this copy when the app can't.
+pub fn listing_url(channel: Channel) -> Option<String> {
+    match channel {
+        Channel::Play | Channel::AndroidOther => {
+            Some(format!("https://play.google.com/store/apps/details?id={}", crate::store::APP_ID))
+        }
+        Channel::MsStore => Some(format!("ms-windows-store://pdp/?ProductId={MS_STORE_PRODUCT_ID}")),
+        _ => None,
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Google Play (Android): the activity does the work; the UI thread asks.
+
+/// Ask the activity (`MakepadActivity.kumkajAppUpdate`). Empty off Android.
+pub fn play(cmd: &str) -> String {
+    #[cfg(target_os = "android")]
+    unsafe {
+        return makepad_widgets::makepad_platform::os::linux::android::android_jni::to_java_app_update(cmd);
+    }
+    #[allow(unreachable_code)]
+    {
+        let _ = cmd;
+        String::new()
+    }
+}
+
+/// What Play's answer means for the status. `None`: keep waiting
+/// (`checking`, `idle`), or Play failed and the update file decides.
+pub fn play_answer(answer: &str) -> Option<PlayNews> {
+    let (head, tail) = answer.split_once(':').unwrap_or((answer, ""));
+    Some(match head {
+        "none" => PlayNews::UpToDate,
+        "available" => PlayNews::Available,
+        "listing" => PlayNews::Listing,
+        "downloading" => PlayNews::Downloading(tail.parse::<u8>().unwrap_or(0).min(100)),
+        "downloaded" => PlayNews::Downloaded,
+        "installing" => PlayNews::Installing,
+        "canceled" => PlayNews::Canceled,
+        "error" => PlayNews::Error,
+        _ => return None,
+    })
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PlayNews {
+    UpToDate,
+    Available,
+    /// Play has one but won't run it inside the app: its listing can.
+    Listing,
+    Downloading(u8),
+    Downloaded,
+    Installing,
+    Canceled,
+    Error,
+}
+
+// ---------------------------------------------------------------------------
+// Microsoft Store (Windows, MSIX)
+
+#[cfg(target_os = "windows")]
+pub mod ms_store {
+    //! `Windows.Services.Store.StoreContext` on a worker thread (WinRT's
+    //! blocking `join` must not wait on the UI thread's apartment). Only
+    //! the silent calls are used: no Store dialog without a window to own
+    //! it. When Windows won't do it silently, the app opens the Store page.
+    use super::Release;
+    use windows_collections::{IIterable, IVectorView};
+    use windows::Services::Store::{StoreContext, StorePackageUpdate, StorePackageUpdateState};
+    use windows::core::Interface;
+
+    fn updates(ctx: &StoreContext) -> windows::core::Result<IVectorView<StorePackageUpdate>> {
+        ctx.GetAppAndOptionalStorePackageUpdatesAsync()?.join()
+    }
+
+    /// Whether the Store has a newer package for this app.
+    pub fn check() -> Result<Option<(String, Option<Release>)>, String> {
+        let run = || -> windows::core::Result<bool> {
+            let ctx = StoreContext::GetDefault()?;
+            Ok(updates(&ctx)?.Size()? > 0)
+        };
+        match run() {
+            Ok(true) => Ok(Some((String::new(), None))),
+            Ok(false) => Ok(None),
+            Err(e) => Err(e.message().to_string()),
+        }
+    }
+
+    fn ok(state: StorePackageUpdateState) -> bool {
+        state == StorePackageUpdateState::Completed
+    }
+
+    /// Download in the background, without installing (nothing closes).
+    pub fn download() -> Result<(), &'static str> {
+        let run = || -> windows::core::Result<bool> {
+            let ctx = StoreContext::GetDefault()?;
+            if !ctx.CanSilentlyDownloadStorePackageUpdates()? {
+                return Ok(false);
+            }
+            let list = updates(&ctx)?;
+            if list.Size()? == 0 {
+                return Ok(false);
+            }
+            let it: IIterable<StorePackageUpdate> = list.cast()?;
+            let res = ctx.TrySilentDownloadStorePackageUpdatesAsync(&it)?.join()?;
+            Ok(ok(res.OverallState()?))
+        };
+        match run() {
+            Ok(true) => Ok(()),
+            Ok(false) => Err("upd_err_store"),
+            Err(e) => {
+                crate::diag::warn(crate::diag::Cat::System, "store_download", e.message().to_string());
+                Err("upd_err_store")
+            }
+        }
+    }
+
+    /// Install what was downloaded: Windows closes the app to do it (and
+    /// starts it again, `RegisterApplicationRestart`).
+    pub fn install() -> Result<(), &'static str> {
+        let run = || -> windows::core::Result<bool> {
+            let ctx = StoreContext::GetDefault()?;
+            let list = updates(&ctx)?;
+            if list.Size()? == 0 {
+                return Ok(false);
+            }
+            let it: IIterable<StorePackageUpdate> = list.cast()?;
+            let res = ctx.TrySilentDownloadAndInstallStorePackageUpdatesAsync(&it)?.join()?;
+            Ok(ok(res.OverallState()?))
+        };
+        match run() {
+            Ok(true) => Ok(()),
+            Ok(false) => Err("upd_err_store"),
+            Err(e) => {
+                crate::diag::warn(crate::diag::Cat::System, "store_install", e.message().to_string());
+                Err("upd_err_store")
+            }
+        }
+    }
+}
+
+/// Microsoft Store: put in the downloaded update (Windows closes and
+/// reopens the app). On a worker; a failure goes back to Ready with the
+/// Store page as the way.
+pub fn begin_store_install() -> bool {
+    #[cfg(target_os = "windows")]
+    {
+        if BUSY.swap(true, Ordering::SeqCst) {
+            return false;
+        }
+        register_restart();
+        update_status(|s| s.phase = Phase::Installing);
+        std::thread::spawn(|| {
+            if let Err(key) = ms_store::install() {
+                update_status(|s| {
+                    s.phase = Phase::Failed(key);
+                    s.open_listing = true;
+                });
+            }
+            BUSY.store(false, Ordering::SeqCst);
+        });
+        return true;
+    }
+    #[allow(unreachable_code)]
+    false
+}
+
+/// Ask Windows to start the app again after an update closes it.
+#[cfg(target_os = "windows")]
+fn register_restart() {
+    use windows_sys::Win32::System::Recovery::RegisterApplicationRestart;
+    let args: Vec<u16> = "".encode_utf16().chain(Some(0)).collect();
+    // SAFETY: a NUL-terminated (empty) command line; flags 0.
+    unsafe {
+        RegisterApplicationRestart(args.as_ptr(), 0);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn versions_compare_by_number() {
+        assert!(is_newer("1.0.13", "1.0.12"));
+        assert!(is_newer("1.1", "1.0.99"));
+        assert!(is_newer("2.0.0", "1.9.9"));
+        assert!(!is_newer("1.0.12", "1.0.12"));
+        assert!(!is_newer("1.0.9", "1.0.12"));
+        assert!(!is_newer("1.0", "1.0.0"));
+        assert!(is_newer("1.0.10", "1.0.9"), "10 > 9 as numbers, not text");
+        assert!(!is_newer("abc", "1.0.0"));
+        assert!(!is_newer("1.0.13", "x"));
+        assert_eq!(parse_version("1.0.13-beta"), Some(vec![1, 0, 13]));
+    }
+
+    // A test key pair (not the real one): made with
+    // `openssl genpkey -algorithm ed25519`.
+    fn test_key() -> ed25519_dalek::SigningKey {
+        ed25519_dalek::SigningKey::from_bytes(&[7u8; 32])
+    }
+
+    fn sign(body: &[u8]) -> (String, String) {
+        use base64::Engine;
+        use ed25519_dalek::Signer;
+        let b64 = base64::engine::general_purpose::STANDARD;
+        let k = test_key();
+        (b64.encode(k.sign(body).to_bytes()), b64.encode(k.verifying_key().to_bytes()))
+    }
+
+    fn manifest(version: &str) -> Vec<u8> {
+        format!(
+            r#"{{"app":"com.khaynjo","published":"2027-01-05T10:00:00Z","latest":{{
+              "msi":{{"version":"{version}","url":"https://khaynjo.com/updates/{version}/Khaynjo-{version}.msi","sha256":"{}","size":1000}},
+              "linux":{{"version":"{version}","url":"https://khaynjo.com/updates/{version}/khaynjo-linux.tar.gz","sha256":"{}","size":1000}},
+              "android":{{"version":"{version}"}},
+              "msstore":{{"version":"{version}"}}}}}}"#,
+            "a".repeat(64),
+            "b".repeat(64)
+        )
+        .into_bytes()
+    }
+
+    #[test]
+    fn a_signed_newer_release_is_offered() {
+        let body = manifest("1.0.99");
+        let (sig, key) = sign(&body);
+        let got = offer_from(&body, &sig, &key, "com.khaynjo", Channel::Msi, "1.0.12").unwrap().unwrap();
+        assert_eq!(got.version, "1.0.99");
+        assert!(got.url.ends_with(".msi"));
+        let got = offer_from(&body, &sig, &key, "com.khaynjo", Channel::Linux, "1.0.12").unwrap().unwrap();
+        assert!(got.url.ends_with(".tar.gz"));
+        let got = offer_from(&body, &sig, &key, "com.khaynjo", Channel::AndroidOther, "1.0.12").unwrap().unwrap();
+        assert_eq!(got.version, "1.0.99");
+    }
+
+    #[test]
+    fn same_or_older_is_not_offered() {
+        let body = manifest("1.0.12");
+        let (sig, key) = sign(&body);
+        assert_eq!(offer_from(&body, &sig, &key, "com.khaynjo", Channel::Msi, "1.0.12").unwrap(), None);
+        assert_eq!(offer_from(&body, &sig, &key, "com.khaynjo", Channel::Msi, "1.0.13").unwrap(), None);
+    }
+
+    #[test]
+    fn a_changed_file_or_wrong_key_is_refused() {
+        let body = manifest("1.0.99");
+        let (sig, key) = sign(&body);
+        let mut tampered = body.clone();
+        let at = tampered.iter().position(|&b| b == b'a').unwrap();
+        tampered[at] = b'c';
+        assert!(offer_from(&tampered, &sig, &key, "com.khaynjo", Channel::Msi, "1.0.12").is_err());
+        // The real key did not sign it.
+        assert!(offer_from(&body, &sig, UPDATE_PUBLIC_KEY, "com.khaynjo", Channel::Msi, "1.0.12").is_err());
+        assert!(offer_from(&body, "not base64!", &key, "com.khaynjo", Channel::Msi, "1.0.12").is_err());
+    }
+
+    #[test]
+    fn another_apps_file_is_refused() {
+        let body = manifest("1.0.99");
+        let (sig, key) = sign(&body);
+        assert!(offer_from(&body, &sig, &key, "com.khaynjo.debug", Channel::Msi, "1.0.12").is_err());
+    }
+
+    #[test]
+    fn a_package_without_https_or_hash_is_refused() {
+        let body = br#"{"app":"com.khaynjo","latest":{"msi":{"version":"9.0.0","url":"http://khaynjo.com/x.msi","sha256":"aa","size":5}}}"#;
+        let (sig, key) = sign(body);
+        assert!(offer_from(body, &sig, &key, "com.khaynjo", Channel::Msi, "1.0.12").is_err());
+    }
+
+    #[test]
+    fn the_built_in_key_is_a_real_key() {
+        use base64::Engine;
+        let raw = base64::engine::general_purpose::STANDARD.decode(UPDATE_PUBLIC_KEY).unwrap();
+        let raw: [u8; 32] = raw.try_into().unwrap();
+        assert!(ed25519_dalek::VerifyingKey::from_bytes(&raw).is_ok());
+    }
+
+    #[test]
+    fn an_openssl_signature_checks() {
+        // Signed on the owner's computer with the real private key
+        // (`openssl pkeyutl -sign -rawin`) over the five bytes "test\n".
+        let sig = "2LoF7NwuKp/vxz4NnsomzmJdjF3wMzGdhmH6mfg1zzJ6la8hr1THD6VrS95JLrbnhyQn5CbgYCzH1OWMqHldDw==";
+        assert!(verify_signature(b"test\n", sig, UPDATE_PUBLIC_KEY).is_ok());
+        assert!(verify_signature(b"test", sig, UPDATE_PUBLIC_KEY).is_err());
+    }
+
+    #[test]
+    fn download_checks_size_and_hash() {
+        let dir = crate::test_dirs::run_root().join("upd-download");
+        let _ = std::fs::remove_dir_all(&dir);
+        // A tiny local HTTP server for one file.
+        let body = b"hello package".to_vec();
+        let sum = hex::encode(Sha256::digest(&body));
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let served = body.clone();
+        std::thread::spawn(move || {
+            for _ in 0..3 {
+                if let Ok((mut s, _)) = listener.accept() {
+                    let mut req = [0u8; 1024];
+                    let _ = s.read(&mut req);
+                    let head = format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n", served.len());
+                    let _ = s.write_all(head.as_bytes());
+                    let _ = s.write_all(&served);
+                }
+            }
+        });
+        let url = format!("http://127.0.0.1:{port}/Khaynjo-9.9.9.msi");
+        let good = Release { version: "9.9.9".into(), url: url.clone(), sha256: sum.clone(), size: body.len() as u64 };
+        let mut seen = Vec::new();
+        let file = download_to(&good, &dir, |p| seen.push(p)).unwrap();
+        assert_eq!(std::fs::read(&file).unwrap(), body);
+        assert_eq!(seen.last(), Some(&100));
+        assert_eq!(file.file_name().unwrap(), "Khaynjo-9.9.9.msi");
+        std::fs::remove_file(&file).unwrap();
+        let bad = Release { sha256: "0".repeat(64), ..good.clone() };
+        assert!(download_to(&bad, &dir, |_| {}).is_err());
+        assert!(!dir.join("Khaynjo-9.9.9.msi").exists(), "a package that does not check is never kept");
+        let short = Release { size: 3, ..good };
+        assert!(download_to(&short, &dir, |_| {}).is_err());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn later_holds_for_a_day_for_that_version_only() {
+        let now = chrono::Local::now();
+        let p = Prefs {
+            last_check: String::new(),
+            later_version: "1.0.13".into(),
+            later_until: (now + chrono::Duration::hours(5)).to_rfc3339(),
+        };
+        assert!(later_active(&p, "1.0.13", now));
+        assert!(!later_active(&p, "1.0.14", now));
+        assert!(!later_active(&p, "1.0.13", now + chrono::Duration::hours(6)));
+        assert!(check_due(&p, now));
+        let checked = Prefs { last_check: now.to_rfc3339(), ..p };
+        assert!(!check_due(&checked, now + chrono::Duration::hours(1)));
+        assert!(check_due(&checked, now + chrono::Duration::hours(13)));
+    }
+
+    #[test]
+    fn scripts_wait_install_and_reopen() {
+        let s = msi_script(
+            4242,
+            Path::new(r"C:\Users\a b\AppData\Roaming\com.khaynjo\updates\Khaynjo-1.0.13.msi"),
+            Path::new(r"C:\Users\a b\AppData\Local\Programs\Khaynjo\kumkaj-khaynjo.exe"),
+            Path::new(r"C:\x\install.log"),
+        );
+        assert!(s.contains("PID eq 4242"));
+        assert!(s.contains(r#"msiexec /i "C:\Users\a b\AppData\Roaming\com.khaynjo\updates\Khaynjo-1.0.13.msi" /passive"#));
+        let wait = s.find("goto wait").unwrap();
+        let install = s.find("msiexec").unwrap();
+        let start = s.find("start \"\"").unwrap();
+        assert!(wait < install && install < start);
+        let l = linux_script(
+            77,
+            Path::new("/home/x/.local/share/com.khaynjo/updates/khaynjo-linux-1.0.13.tar.gz"),
+            Path::new("/home/x/.local/share/com.khaynjo/updates/unpacked"),
+            Path::new("/home/x/.local/lib/kumkaj-khaynjo"),
+            Path::new("/tmp/it's.log"),
+        );
+        assert!(l.contains("while kill -0 77"));
+        assert!(l.contains("'/tmp/it'\\''s.log'"));
+        assert!(l.contains("exec '/home/x/.local/lib/kumkaj-khaynjo/run.sh'"));
+    }
+
+
+    /// Runs the real Linux script: a good package replaces the copy, a
+    /// package whose install fails half way leaves the old copy working.
+    #[cfg(all(unix, not(target_os = "android")))]
+    #[test]
+    fn linux_script_installs_or_puts_the_old_copy_back() {
+        use std::fs;
+        let root = crate::test_dirs::run_root().join("upd-linux-script");
+        let _ = fs::remove_dir_all(&root);
+        let install = root.join("lib/kumkaj-khaynjo");
+        let upd = root.join("updates");
+        fs::create_dir_all(install.join("bin")).unwrap();
+        fs::create_dir_all(&upd).unwrap();
+        let opened = root.join("opened.txt");
+        let write_copy = |tag: &str| {
+            fs::write(install.join("bin/app"), tag).unwrap();
+            fs::write(
+                install.join("run.sh"),
+                format!("#!/bin/sh\necho \"$(cat '{}/bin/app')\" > '{}'\n", install.display(), opened.display()),
+            )
+            .unwrap();
+        };
+        let make_package = |tag: &str, fail: bool| {
+            let pkg = root.join("pkgsrc/khaynjo-linux");
+            let _ = fs::remove_dir_all(root.join("pkgsrc"));
+            fs::create_dir_all(&pkg).unwrap();
+            fs::write(pkg.join("install-manifest.env"), "").unwrap();
+            let body = if fail {
+                // Like install-linux.sh: the old folder goes first, then the copy fails.
+                format!("#!/bin/sh\nrm -rf '{i}'\nmkdir -p '{i}/bin'\nexit 3\n", i = install.display())
+            } else {
+                format!(
+                    "#!/bin/sh\nrm -rf '{i}'\nmkdir -p '{i}/bin'\necho {tag} > '{i}/bin/app'\n\
+                     printf '#!/bin/sh\\necho \"$(cat %s/bin/app)\" > %s\\n' '{i}' '{o}' > '{i}/run.sh'\nchmod +x '{i}/run.sh'\n",
+                    i = install.display(),
+                    o = opened.display()
+                )
+            };
+            fs::write(pkg.join("install.sh"), body).unwrap();
+            std::process::Command::new("chmod").arg("+x").arg(pkg.join("install.sh")).status().unwrap();
+            let tarball = upd.join("pkg.tar.gz");
+            let st = std::process::Command::new("tar")
+                .arg("-C")
+                .arg(root.join("pkgsrc"))
+                .args(["-czf"])
+                .arg(&tarball)
+                .arg("khaynjo-linux")
+                .status()
+                .unwrap();
+            assert!(st.success());
+            tarball
+        };
+        let run = |tarball: &Path| {
+            let _ = fs::remove_file(&opened);
+            let mut gone = std::process::Command::new("true").spawn().unwrap();
+            let pid = gone.id();
+            gone.wait().unwrap();
+            let log = upd.join("install.log");
+            let script = upd.join("install-update.sh");
+            fs::write(&script, linux_script(pid, tarball, &upd.join("unpacked"), &install, &log)).unwrap();
+            let st = std::process::Command::new("sh").arg(&script).current_dir(&install).status().unwrap();
+            assert!(st.success());
+            (fs::read_to_string(&opened).unwrap_or_default(), fs::read_to_string(&log).unwrap_or_default())
+        };
+        write_copy("old");
+        std::process::Command::new("chmod").arg("+x").arg(install.join("run.sh")).status().unwrap();
+
+        let (opened_with, log) = run(&make_package("new", false));
+        assert_eq!(opened_with.trim(), "new", "{log}");
+        assert!(log.contains("ok=1"), "{log}");
+
+        let (opened_with, log) = run(&make_package("broken", true));
+        assert_eq!(opened_with.trim(), "new", "{log}");
+        assert!(log.contains("putting the previous copy back"), "{log}");
+        assert!(!upd.join("unpacked").exists() && !upd.join("unpacked-previous").exists());
+        let _ = fs::remove_dir_all(&root);
+    }
+    #[test]
+    fn play_answers_read_right() {
+        assert_eq!(play_answer("available:12"), Some(PlayNews::Available));
+        assert_eq!(play_answer("downloading:42"), Some(PlayNews::Downloading(42)));
+        assert_eq!(play_answer("downloaded"), Some(PlayNews::Downloaded));
+        assert_eq!(play_answer("error:ApiException"), Some(PlayNews::Error));
+        assert_eq!(play_answer("checking"), None);
+        assert_eq!(play_answer(""), None);
+    }
+
+    #[test]
+    fn linux_install_dir_follows_the_installed_copy() {
+        let root = crate::test_dirs::run_root().join("upd-install");
+        std::fs::create_dir_all(root.join("bin")).unwrap();
+        std::fs::write(root.join("install-manifest.env"), "").unwrap();
+        assert_eq!(linux_install_dir(&root.join("bin/kumkaj-khaynjo")), root);
+        let _ = std::fs::remove_dir_all(&root);
+        assert!(linux_install_dir(Path::new("/opt/elsewhere/kumkaj-khaynjo")).ends_with(".local/lib/kumkaj-khaynjo"));
+    }
+}

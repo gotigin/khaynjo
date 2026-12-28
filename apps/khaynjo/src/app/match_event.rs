@@ -10,10 +10,14 @@ impl MatchEvent for App {
             st.live_timer = cx.start_interval(LIVE_REFRESH_SECS);
             st.wa_check_timer = cx.start_interval(WA_TEMPLATE_CHECK_SECS);
         }
+        self.start_app_updates(cx);
         self.sync_chrome(cx);
     }
 
     fn handle_timer(&mut self, cx: &mut Cx, e: &TimerEvent) {
+        if self.tick_app_updates(cx, e) {
+            return;
+        }
         if app_state().lock().unwrap().browser_wait_timer.is_timer(e).is_some() {
             self.tick_browser_wait(cx);
             return;
@@ -4011,6 +4015,7 @@ impl MatchEvent for App {
             }
         }
         self.handle_diag_actions(cx, actions);
+        self.handle_app_update_actions(cx, actions);
         // "Type or pick" fields (suggest.rs, rules in popup.rs): a tap on the
         // field opens the list (`route_popup_input`), typing narrows it, a
         // tap on a row fills the field, Escape / Back / an outside press /

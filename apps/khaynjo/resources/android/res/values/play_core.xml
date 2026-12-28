@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Play in-app updates: the theme of the library's own activity
+     (PlayCoreDialogWrapperActivity, AndroidManifest.xml.template), as in
+     com.google.android.play:core-common 2.0.3 res/values. cargo-makepad has
+     no Gradle to merge the library's resources, so the app carries it. -->
+<resources>
+    <style name="Theme.PlayCore.Transparent" parent="android:Theme">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+</resources>

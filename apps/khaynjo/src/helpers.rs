@@ -1106,6 +1106,7 @@ fn settings_group_row_id(tab: NavTab) -> Option<&'static [LiveId]> {
         NavTab::SetTills => ids!(sg_tills),
         NavTab::SetBackup => ids!(sg_backup),
         NavTab::SetDiag => ids!(sg_diag),
+        NavTab::SetUpdates => ids!(sg_updates),
         NavTab::SetAlerts => ids!(sg_alerts),
         NavTab::SetWhatsapp => ids!(sg_whatsapp),
         NavTab::SetSms => ids!(sg_sms),

@@ -1,0 +1,32 @@
+--- a/platform/src/os/linux/android/android_jni.rs
++++ b/platform/src/os/linux/android/android_jni.rs
+@@ -1612,6 +1612,29 @@
+     if bytes.is_empty() { None } else { Some(bytes) }
+ }
+ 
++/// App updates through Google Play (`MakepadActivity.kumkajAppUpdate`):
++/// `cmd` is `installer`, `check`, `state`, `start` or `complete`; the
++/// answer is a short text the app reads (`none`, `available:<code>`, …).
++/// Empty when the activity has no such method.
++pub unsafe fn to_java_app_update(cmd: &str) -> String {
++    let env = attach_jni_env();
++    let Ok(cmd) = CString::new(cmd) else {
++        return String::new();
++    };
++    let cmd = ((**env).NewStringUTF.unwrap())(env, cmd.as_ptr());
++    let result = ndk_utils::call_object_method!(
++        env,
++        get_activity(),
++        "kumkajAppUpdate",
++        "(Ljava/lang/String;)Ljava/lang/String;",
++        cmd
++    );
++    if result.is_null() {
++        return String::new();
++    }
++    jstring_to_string(env, result)
++}
++
+ /// Keeps the screen awake while `on` (`FLAG_KEEP_SCREEN_ON`, set on the UI
+ /// thread by `MakepadActivity.keepScreenOn`): a device other devices depend
+ /// on must not doze off and drop them.

@@ -452,6 +452,9 @@ impl App {
             if wa_connect::answer_ready() {
                 self.take_whatsapp_answer(cx);
             }
+            if app_update::take_changed() {
+                self.paint_app_updates(cx);
+            }
             let phone = sms_gateway::take_phone_news();
             if phone != sms_gateway::PhoneNews::default() {
                 // Only what is still true for the open shop is said: a pass

@@ -1222,6 +1222,8 @@ enum NavTab {
     SetCloud,
     SetBackup,
     SetDiag,
+    /// App updates: this copy's version, look for a new one, put it in.
+    SetUpdates,
     SetPrivacy,
 }
 
@@ -1308,7 +1310,7 @@ fn counter_drafts_drawn_cols() -> &'static Mutex<usize> {
     COLS.get_or_init(|| Mutex::new(3))
 }
 
-const NAV_TABS: [NavTab; 32] = [
+const NAV_TABS: [NavTab; 33] = [
     NavTab::SetLanguage,
     NavTab::SetCountry,
     NavTab::SetTills,
@@ -1325,6 +1327,7 @@ const NAV_TABS: [NavTab; 32] = [
     NavTab::SetCloud,
     NavTab::SetBackup,
     NavTab::SetDiag,
+    NavTab::SetUpdates,
     NavTab::SetPrivacy,
     NavTab::Books,
     NavTab::Sell,
@@ -1361,6 +1364,7 @@ fn nav_tab_settings_panel(tab: NavTab) -> Option<&'static str> {
         NavTab::SetCloud => "cloud",
         NavTab::SetBackup => "backup",
         NavTab::SetDiag => "diag",
+        NavTab::SetUpdates => "updates",
         NavTab::SetPrivacy => "privacy",
         _ => return None,
     })
@@ -1390,7 +1394,7 @@ const SETTINGS_GROUPS: [(&str, &[NavTab]); 6] = [
     ("settings_grp_people", &[NavTab::Team, NavTab::SetPrivacy]),
     (
         "settings_grp_devices",
-        &[NavTab::SetTills, NavTab::SetBackup, NavTab::SetDiag, NavTab::SetAlerts],
+        &[NavTab::SetTills, NavTab::SetBackup, NavTab::SetUpdates, NavTab::SetDiag, NavTab::SetAlerts],
     ),
     ("settings_grp_cloud", &[NavTab::SetWhatsapp, NavTab::SetSms, NavTab::SetCloud]),
 ];
@@ -1443,6 +1447,7 @@ fn nav_tab_label_key(tab: NavTab, my_pin_only: bool) -> &'static str {
         NavTab::SetCloud => "settings_sec_cloud",
         NavTab::SetBackup => "settings_sec_backup",
         NavTab::SetDiag => "settings_sec_diag",
+        NavTab::SetUpdates => "settings_sec_updates",
         NavTab::SetPrivacy => "settings_sec_privacy",
     }
 }
@@ -1480,6 +1485,7 @@ fn nav_tab_key(tab: NavTab) -> &'static str {
         NavTab::SetCloud => "set_cloud",
         NavTab::SetBackup => "set_backup",
         NavTab::SetDiag => "set_diag",
+        NavTab::SetUpdates => "set_updates",
         NavTab::SetPrivacy => "set_privacy",
     }
 }
@@ -1519,6 +1525,7 @@ fn nav_tab_icon_bytes(tab: NavTab) -> &'static [u8] {
         NavTab::SetCloud => include_bytes!("../resources/settings/cloud.webp").as_slice(),
         NavTab::SetBackup => include_bytes!("../resources/settings/backup.webp").as_slice(),
         NavTab::SetDiag => include_bytes!("../resources/settings/diag.webp").as_slice(),
+        NavTab::SetUpdates => include_bytes!("../resources/settings/updates.webp").as_slice(),
         NavTab::SetPrivacy => include_bytes!("../resources/settings/privacy.webp").as_slice(),
     }
 }

@@ -24,6 +24,9 @@ rusqlite = { version = "0.37", features = ["bundled", "backup"] }
 dirs = "6"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 sha2 = "0.10"
+# Update file signature (app_update.rs): Ed25519, the key built into the app.
+ed25519-dalek = { version = "2", default-features = false, features = ["std"] }
+base64 = "0.22"
 hex = "0.4"
 rand = "0.8"
 serde = { version = "1", features = ["derive"] }
@@ -73,6 +76,8 @@ arboard = "3"
 # what a printer's driver is set to, and to find and write to USB and
 # Bluetooth printers — no helper process.
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61", features = ["Win32_Devices_Communication", "Win32_Devices_DeviceAndDriverInstallation", "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Graphics_Printing", "Win32_Security", "Win32_Storage_FileSystem", "Win32_Storage_Packaging_Appx", "Win32_Storage_Xps", "Win32_System_IO", "Win32_System_Registry"] }
+windows-sys = { version = "0.61", features = ["Win32_Devices_Communication", "Win32_Devices_DeviceAndDriverInstallation", "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Graphics_Printing", "Win32_Security", "Win32_Storage_FileSystem", "Win32_Storage_Packaging_Appx", "Win32_Storage_Xps", "Win32_System_IO", "Win32_System_Recovery", "Win32_System_Registry"] }
 # WinRT StartupTask: "Start with this computer" in the MSIX package (startup.rs).
-windows = { version = "0.62", features = ["ApplicationModel", "Foundation"] }
+windows = { version = "0.62", features = ["ApplicationModel", "Foundation", "Services_Store"] }
+# The Store's update list types (app_update.rs, Microsoft Store updates).
+windows-collections = "0.3"
