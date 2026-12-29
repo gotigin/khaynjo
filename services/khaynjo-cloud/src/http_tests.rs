@@ -4042,6 +4042,13 @@ async fn pg_onsite_payment_plan_per_agent_and_job() {
     refused("a reset of nothing known", terms(json!({ "reset": ["days"] })).await, 400, "bad_request");
     refused("terms for nobody", api.ops("POST", "/v1/ops/agents/AG-NOPE/terms", Some(json!({ "gotigin_share_percent": 30 }))).await, 404, "agent_not_found");
     refused("terms without the ops token", api.send("POST", &format!("/v1/ops/agents/{agent}/terms"), None, Some(json!({ "gotigin_share_percent": 0 }))).await, 401, "unauthorized");
+    // A name spelt wrong is fixed; the agent id stays.
+    refused("an empty name", terms(json!({ "display_name": "  " })).await, 400, "bad_request");
+    let renamed = api.ops_ok("POST", &format!("/v1/ops/agents/{agent}/terms"), Some(json!({ "display_name": "Asha Kangda" }))).await;
+    assert_eq!(renamed["terms"]["display_name"], "Asha Kangda", "{renamed}");
+    let (_idn, _refn, tokenn) = onsite_job(api, customer, &agent).await;
+    let seen = api.ok_as("POST", "/v1/onsite/agent/view", "unused:x@example.test", Some(json!({ "token": tokenn }))).await;
+    assert_eq!(seen["job"]["agent"]["display_name"], "Asha Kangda", "{seen}");
     let now = api.ops_ok("GET", &format!("/v1/ops/agents/{agent}/terms"), None).await;
     assert_eq!((now["terms"]["gotigin_share_percent"].as_f64(), now["terms"]["share_own"].as_bool()), (Some(25.0), Some(false)), "{now}");
     assert_eq!(now["terms"]["sales_percent"].as_f64(), Some(10.0));

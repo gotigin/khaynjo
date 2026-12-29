@@ -29,12 +29,13 @@
 #        50@running+20,50@running+45 (50% 20 days after the shop is running)
 #        or 25@paid,75@running+30 (25% at payment); they add up to 100.
 #   ./scripts/onsite-jobs.sh terms <agent_id> [--share <percent>] [--max <rupees>]
-#        [--sales <percent>] [--reset share,max,sales]
+#        [--sales <percent>] [--reset share,max,sales] [--name "<name>"]
 #        what is agreed with one agent, for what is agreed from now on:
 #        Gotigin's share of their onsite jobs, the most their quote may be
 #        before tax, their part of a shop's first cloud year. No option =
 #        show them. Jobs already approved and purchases already made keep
-#        theirs. (The payment days: `plan` above.)
+#        theirs. (The payment days: `plan` above.) --name fixes the name
+#        customers see; the agent id stays the same.
 #   ./scripts/onsite-jobs.sh due <ref> <part> <now|2027-01-20T10:00:00+05:30> [note]
 #        pay a part earlier or later, as agreed with the agent (an open
 #        complaint still holds it)
@@ -50,7 +51,7 @@
 set -euo pipefail
 
 API="${KHAYNJO_CLOUD_API:-https://api.khaynjo.com}"
-usage() { sed -n '2,48p' "$0"; exit 2; }
+usage() { sed -n '2,50p' "$0"; exit 2; }
 [[ $# -ge 1 ]] || usage
 [[ "$1" == "-h" || "$1" == "--help" ]] && usage
 : "${KHAYNJO_OPS_TOKEN:?set KHAYNJO_OPS_TOKEN}"
@@ -96,13 +97,14 @@ case "$cmd" in
     [[ $# -ge 1 ]] || usage
     agent="$(ref_of "$1")"; shift
     [[ $# -eq 0 ]] && { call GET "/v1/ops/agents/$agent/terms"; exit 0; }
-    share="" max="" sales="" reset=""
+    share="" max="" sales="" reset="" name=""
     while [[ $# -gt 0 ]]; do
       case "$1" in
         --share) share="${2:?}"; shift 2 ;;
         --max) max="${2:?}"; shift 2 ;;
         --sales) sales="${2:?}"; shift 2 ;;
         --reset) reset="${2:?}"; shift 2 ;;
+        --name) name="${2:?}"; shift 2 ;;
         *) echo "unknown arg: $1" >&2; usage ;;
       esac
     done
@@ -110,10 +112,11 @@ case "$cmd" in
       [[ -z "$v" || "$v" =~ ^[0-9]+(\.[0-9]+)?$ ]] || { echo "error: a percent is a number like 25" >&2; exit 2; }
     done
     [[ -z "$max" || "$max" =~ ^[0-9]+$ ]] || { echo "error: --max is whole rupees" >&2; exit 2; }
-    call POST "/v1/ops/agents/$agent/terms" "$(jq -n --arg s "$share" --arg m "$max" --arg l "$sales" --arg r "$reset" '
+    call POST "/v1/ops/agents/$agent/terms" "$(jq -n --arg s "$share" --arg m "$max" --arg l "$sales" --arg r "$reset" --arg nm "$name" '
       (if $s == "" then {} else {gotigin_share_percent:($s|tonumber)} end)
       + (if $m == "" then {} else {max_inr:($m|tonumber)} end)
       + (if $l == "" then {} else {sales_percent:($l|tonumber)} end)
+      + (if $nm == "" then {} else {display_name:$nm} end)
       + {reset: ($r | split(",") | map(select(. != "")))}')" ;;
   max)
     [[ $# -ge 2 && "$2" =~ ^[0-9]+$ ]] || usage

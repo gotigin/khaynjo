@@ -2965,6 +2965,10 @@ async fn ops_agent_plan(
 
 #[derive(Deserialize)]
 struct TermsBody {
+    /// The agent's name as customers and Gotigin see it (a spelling
+    /// fixed). The agent id customers type never changes.
+    #[serde(default)]
+    display_name: Option<String>,
     /// Gotigin's share of this agent's onsite jobs, in percent (0 to 90).
     #[serde(default)]
     gotigin_share_percent: Option<f64>,
@@ -2996,8 +3000,13 @@ async fn terms_json(state: &AppState, person_id: Uuid, agent_id: &str) -> Result
         .await?;
     let share_bps = share.unwrap_or(state.onsite.share_bps);
     let plan_now = plan.as_deref().and_then(Plan::parse).unwrap_or_else(|| state.onsite.plan.clone());
+    let name: String = sqlx::query_scalar("SELECT display_name FROM internal_people WHERE person_id = $1")
+        .bind(person_id)
+        .fetch_one(&state.pool)
+        .await?;
     Ok(json!({
         "agent_id": agent_id,
+        "display_name": name,
         "gotigin_share_percent": f64::from(share_bps) / 100.0,
         "agent_share_percent": f64::from(10_000 - share_bps) / 100.0,
         "share_own": share.is_some(),
@@ -3057,6 +3066,19 @@ async fn ops_agent_terms(
             Some(p) if !p.is_finite() || !(0.0..=50.0).contains(&p) => return bad("sales_percent: a number from 0 to 50"),
             p => p.map(|p| (p * 100.0).round() as i32),
         };
+        if let Some(name) = body.display_name.as_deref().map(str::trim) {
+            if name.is_empty() || name.chars().count() > 100 {
+                return bad("display_name: 1 to 100 characters");
+            }
+            if let Err(e) = sqlx::query("UPDATE internal_people SET display_name = $2, updated_at = now() WHERE person_id = $1")
+                .bind(agent.person_id)
+                .bind(name)
+                .execute(&state.pool)
+                .await
+            {
+                return api::internal("rename an agent", e);
+            }
+        }
         let mut reset = [false; 3];
         for r in &body.reset {
             match r.trim() {
