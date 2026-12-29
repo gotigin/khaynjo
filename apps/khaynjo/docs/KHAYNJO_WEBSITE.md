@@ -58,7 +58,7 @@ with no internet and more control
 **Main actions:** **Get it on Google Play**
 (https://play.google.com/store/apps/details?id=com.khaynjo — live),
 **Get it on Microsoft Store**
-(https://apps.microsoft.com/detail/9n89hx706mqt — live), and
+(https://apps.microsoft.com/detail/9P797D4TZJ9R — the company account's app; listed there as KhaynjoPinjo), and
 **WhatsApp for a demo** (prefilled: "Khaynjo demo — restaurant type,
 tables, city"; number still TODO). Linux packages follow later.
 
