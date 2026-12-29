@@ -425,17 +425,77 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
     }
 
     /// In-memory party chrome only — no store SQL.
+    /// The bill's name and phone boxes follow the bill's customer when that
+    /// changes (picked, parked, paid, a draft opened, taken off). They kept
+    /// the last one after Park draft, and the next bill was billed to them.
+    /// Typing a new name changes no customer, so it is left alone.
+    fn sync_bill_customer_fields(&mut self, cx: &mut Cx) {
+        static SHOWN: std::sync::Mutex<Option<Option<String>>> = std::sync::Mutex::new(None);
+        // The customer and the table (or counter) they were picked on.
+        static PICKED_ON: std::sync::Mutex<Option<(String, Option<String>)>> = std::sync::Mutex::new(None);
+        let bill_customer = {
+            let mut st = app_state().lock().unwrap();
+            // A customer picked on one table is not the next table's or the
+            // counter's: they stayed on the bill when the till moved on.
+            {
+                let mut picked_on = PICKED_ON.lock().unwrap_or_else(|e| e.into_inner());
+                match (st.selected_customer_id.clone(), picked_on.clone()) {
+                    (Some(id), Some((was, table))) if was == id => {
+                        if table != st.selected_table_id {
+                            st.selected_customer_id = None;
+                            *picked_on = None;
+                        }
+                    }
+                    (Some(id), _) => *picked_on = Some((id, st.selected_table_id.clone())),
+                    (None, _) => *picked_on = None,
+                }
+            }
+            st.selected_customer_id.as_ref().map(|id| {
+                let c = st.customers.iter().find(|c| &c.id == id);
+                (
+                    id.clone(),
+                    c.map(|c| c.name.clone()).unwrap_or_default(),
+                    c.map(|c| c.phone.clone()).unwrap_or_default(),
+                )
+            })
+        };
+        let now = bill_customer.as_ref().map(|(id, ..)| id.clone());
+        let mut shown = SHOWN.lock().unwrap_or_else(|e| e.into_inner());
+        if shown.as_ref() == Some(&now) {
+            return;
+        }
+        *shown = Some(now);
+        drop(shown);
+        let (name, phone) = bill_customer
+            .as_ref()
+            .map(|(_, n, p)| (n.as_str(), p.as_str()))
+            .unwrap_or(("", ""));
+        self.ui.text_input(cx, ids!(customer_name_input)).set_text(cx, name);
+        self.ui.text_input(cx, ids!(customer_phone_input)).set_text(cx, phone);
+    }
+
     fn paint_party_pick_chrome(&mut self, cx: &mut Cx) {
-        let party_picked = {
+        let (party_picked, bill_customer) = {
             let st = app_state().lock().unwrap();
-            st.selected_customer_id.is_some()
+            (
+                st.party_edit_id.is_some(),
+                st.selected_customer_id.as_ref().map(|id| {
+                    let c = st.customers.iter().find(|c| &c.id == id);
+                    (
+                        id.clone(),
+                        c.map(|c| c.name.clone()).unwrap_or_default(),
+                        c.map(|c| c.phone.clone()).unwrap_or_default(),
+                    )
+                }),
+            )
         };
         self.ui.view(cx, ids!(party_detail)).set_visible(cx, party_picked);
         self.ui.button(cx, ids!(party_delete)).set_visible(cx, party_picked);
         self.ui.button(cx, ids!(party_form_clear)).set_visible(cx, party_picked);
         self.ui
             .view(cx, ids!(till_loyalty_panel))
-            .set_visible(cx, party_picked);
+            .set_visible(cx, bill_customer.is_some());
+        self.sync_bill_customer_fields(cx);
 
         let (credit_chip, credit_summary, empty_hint, selected_label, form_btn, till_line, wa_label) = {
             let st = app_state().lock().unwrap();
@@ -520,7 +580,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 st.t("till_customers_tap_pick")
             };
             let (selected_label, form_btn) = match st
-                .selected_customer_id
+                .party_edit_id
                 .as_ref()
                 .and_then(|id| st.customers.iter().find(|c| &c.id == id))
             {
@@ -623,7 +683,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         let (credit_recent, wa_ok, wa_help, attach_txt, ar_rows, ap_rows, crm_text, on_credit) = {
             let st = app_state().lock().unwrap();
             let mut credit_recent = Vec::new();
-            if let Some(id) = &st.selected_customer_id
+            if let Some(id) = &st.party_edit_id
                 && let Some(store) = st.store.as_ref()
                 && let Ok(entries) = store.list_credit_ledger(id, 6)
                 && !entries.is_empty()
@@ -641,12 +701,12 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 }));
             }
             let wa_ok = st
-                .selected_customer_id
+                .party_edit_id
                 .as_ref()
                 .and_then(|id| st.store.as_ref().and_then(|s| s.party_whatsapp_ok(id).ok()))
                 .unwrap_or(false);
             let wa_help = st.t("whatsapp_consent_help");
-            let attach_txt = match (&st.selected_customer_id, st.store.as_ref()) {
+            let attach_txt = match (&st.party_edit_id, st.store.as_ref()) {
                 (Some(id), Some(store)) => store
                     .attachments_summary_text(AttachmentEntity::Party, id)
                     .unwrap_or_default()
@@ -671,7 +731,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 }));
                 rows
             };
-            let (ar_rows, ap_rows) = match (&st.selected_customer_id, st.store.as_ref()) {
+            let (ar_rows, ap_rows) = match (&st.party_edit_id, st.store.as_ref()) {
                 (Some(id), Some(store)) => (
                     rows(store.open_credit_bills(id).unwrap_or_default(), &st),
                     rows(store.open_payable_bills(id).unwrap_or_default(), &st),
@@ -1548,7 +1608,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 .button(cx, ids!(receipt_whatsapp_cloud_btn))
                 .set_visible(cx, st.selected_sale_id.is_some() && wa_cloud_on);
 
-            let party_picked = st.selected_customer_id.is_some();
+            let party_picked = st.party_edit_id.is_some();
             self.ui.view(cx, ids!(party_detail)).set_visible(cx, party_picked);
             self.ui.button(cx, ids!(party_delete)).set_visible(cx, party_picked);
             self.ui.button(cx, ids!(party_form_clear)).set_visible(cx, party_picked);
@@ -2298,6 +2358,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             .widget(cx, ids!(undo_snack_label)).set_text(cx, &plain_display_text(&undo_snack_text));
         self.paint_app_snackbar(cx);
 
+        self.sync_bill_customer_fields(cx);
         let (credit_chip, credit_summary, credit_recent, empty_hint) = {
             let st = app_state().lock().unwrap();
             let credit_chip = match &st.selected_customer_id {
@@ -2379,7 +2440,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 );
             // The picked party's latest ledger entries, one row each.
             let mut credit_recent = Vec::new();
-            if let Some(id) = &st.selected_customer_id
+            if let Some(id) = &st.party_edit_id
                 && let Some(store) = st.store.as_ref()
                 && let Ok(entries) = store.list_credit_ledger(id, 6)
                 && !entries.is_empty()
@@ -2403,7 +2464,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             let (selected_label, form_btn_label) = {
                 let st = app_state().lock().unwrap();
                 match st
-                    .selected_customer_id
+                    .party_edit_id
                     .as_ref()
                     .and_then(|id| st.customers.iter().find(|c| &c.id == id))
                 {
@@ -2431,7 +2492,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             let (wa_ok, wa_label, wa_help) = {
                 let st = app_state().lock().unwrap();
                 let ok = st
-                    .selected_customer_id
+                    .party_edit_id
                     .as_ref()
                     .and_then(|id| st.store.as_ref().and_then(|s| s.party_whatsapp_ok(id).ok()))
                     .unwrap_or(false);
@@ -2644,7 +2705,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         {
             let attach_txt = {
                 let st = app_state().lock().unwrap();
-                match (&st.selected_customer_id, st.store.as_ref()) {
+                match (&st.party_edit_id, st.store.as_ref()) {
                     (Some(id), Some(store)) => store
                         .attachments_summary_text(AttachmentEntity::Party, id)
                         .unwrap_or_default()
@@ -2682,7 +2743,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     }));
                     rows
                 };
-                match (&st.selected_customer_id, st.store.as_ref()) {
+                match (&st.party_edit_id, st.store.as_ref()) {
                     (Some(id), Some(store)) => (
                         rows(store.open_credit_bills(id).unwrap_or_default(), &st),
                         rows(store.open_payable_bills(id).unwrap_or_default(), &st),

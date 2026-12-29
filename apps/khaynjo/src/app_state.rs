@@ -80,7 +80,11 @@ struct AppState {
     /// Floor: table the toolbar (Print / View bill) applies to. Tap a tile
     /// to focus; Open / Print / View use this without needing Order open.
     floor_focus_table_id: Option<String>,
+    /// The bill's customer (Order). Never a supplier-only party.
     selected_customer_id: Option<String>,
+    /// The party open in Parties for editing. Kept apart from the bill's
+    /// customer: editing someone there put them on the next bill.
+    party_edit_id: Option<String>,
     /// Open counter-desk draft being edited (resume or re-park updates this row).
     active_counter_draft_id: Option<String>,
     /// What `persist_counter_wip` last wrote for this person (skip rewrites).

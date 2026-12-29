@@ -8304,7 +8304,7 @@ script_mod! {
                                         font_color: #x260B08
                                         font_size: 12.
                                     }
-                                    customer_list_sell := mod.widgets.CustomerList{}
+                                    customer_list_sell := mod.widgets.CustomerList{till: true}
                                     // Loyalty / wallet / voucher — applied as a bill discount on Take payment.
                                     till_loyalty_panel := View{
                                         width: Fill height: Fit

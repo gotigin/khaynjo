@@ -3882,6 +3882,17 @@ impl Customer {
         party_has_role(&self.kind_label, PARTY_ROLE_SUPPLIER)
     }
 
+    /// Can be a bill's customer: a customer, both, or a party never given a
+    /// role (till names). A supplier-only party never is.
+    pub fn can_be_customer(&self) -> bool {
+        self.is_customer() || !self.is_supplier()
+    }
+
+    /// Can be bought from on account (Buy, payables): a supplier or both.
+    pub fn can_be_supplier(&self) -> bool {
+        self.is_supplier()
+    }
+
     /// Month-day of [`Self::birthday`] when the field is set.
     pub fn birthday_md(&self) -> Option<(u32, u32)> {
         birthday_month_day(&self.birthday)
@@ -4931,6 +4942,19 @@ pub struct OrgConsolidatedReport {
     pub missing_branches: Vec<String>,
 }
 
+/// Said when a supplier-only party would be a bill's customer (a draft
+/// parked with one, a typed name that is a supplier's). English template
+/// `msg_supplier_not_on_bill`; `{name}` is never translated.
+pub fn supplier_not_on_bill(name: &str) -> String {
+    format!("{name} is a supplier, not a customer, so they are not on this bill. Pick or type a customer, or mark them Both in Parties.")
+}
+
+/// Said when Buy on account names a customer-only party
+/// (`msg_customer_not_supplier`).
+pub fn customer_not_supplier(name: &str) -> String {
+    format!("{name} is a customer, not a supplier. To buy from them on account, mark them Both in Parties.")
+}
+
 pub fn new_id() -> String {
     Uuid::new_v4().to_string()
 }
@@ -5633,6 +5657,14 @@ mod tests {
             birthday: String::new(),
         };
         assert!(c.is_customer() && c.is_supplier());
+        // Who may be a bill's customer, who may be bought from on account.
+        assert!(c.can_be_customer() && c.can_be_supplier());
+        let with = |kind: &str| Customer { kind_label: kind.into(), ..c.clone() };
+        assert!(!with("Supplier").can_be_customer());
+        assert!(with("Supplier").can_be_supplier());
+        assert!(with("Customer").can_be_customer() && !with("Customer").can_be_supplier());
+        // A till name never given a role is a customer, never a supplier.
+        assert!(with("").can_be_customer() && !with("").can_be_supplier());
     }
 
     #[test]

@@ -90,9 +90,13 @@ impl App {
                     let Some(card) = pick else {
                         continue;
                     };
-                    let result = {
+                    let (result, note) = {
                         let mut st = app_state().lock().unwrap();
-                        st.resume_counter_draft(&card.id)
+                        let before = st.status.clone();
+                        let result = st.resume_counter_draft(&card.id);
+                        // A supplier taken off the draft (parked before 1.0.13) is said.
+                        let note = (st.status != before).then(|| st.status.clone());
+                        (result, note)
                     };
                     if let Err(e) = result {
                         self.set_status(cx, e);
@@ -100,6 +104,9 @@ impl App {
                         return;
                     }
                     self.go(cx, Screen::Pos);
+                    if let Some(note) = note {
+                        self.set_status(cx, note);
+                    }
                     self.sync_chrome(cx);
                     return;
                 }

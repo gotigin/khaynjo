@@ -830,3 +830,18 @@ fn one_of_something_has_its_own_words() {
     assert_eq!(t("en", "drafts_card_one_line"), "1 line");
     assert_eq!(t("de", "dishes_one"), "1 Gericht");
 }
+
+/// A supplier is never a bill's customer, and a customer never a supplier
+/// on account: both refusals read in the person's language, name untouched.
+#[test]
+fn party_role_refusals_are_translated() {
+    let msg = crate::domain::supplier_not_on_bill("Mehta Traders");
+    let shown = shown_message("hi", &msg);
+    assert_eq!(shown.text, t("hi", "msg_supplier_not_on_bill").replace("{name}", "Mehta Traders"));
+    assert!(shown.text.contains("Mehta Traders"));
+    let msg = crate::domain::customer_not_supplier("Asha");
+    let shown = shown_message("de", &msg);
+    assert_eq!(shown.text, t("de", "msg_customer_not_supplier").replace("{name}", "Asha"));
+    assert_eq!(t("en", "msg_supplier_not_on_bill").replace("{name}", "X"), crate::domain::supplier_not_on_bill("X"));
+    assert_eq!(t("en", "msg_customer_not_supplier").replace("{name}", "X"), crate::domain::customer_not_supplier("X"));
+}

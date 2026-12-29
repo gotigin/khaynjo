@@ -2729,12 +2729,23 @@ fn remote_sale(store: &Store, req: &RemoteSaleRequest, actor: &StaffMember) -> R
     // phone); credit and redeem refuse without one.
     let typed_name = req.customer_name.as_deref().map(str::trim).unwrap_or("");
     let typed_phone = req.customer_phone.trim();
+    // Never a supplier-only party (an extra till of 1.0.12 could send one).
+    let bill_party = |c: crate::domain::Customer| -> Result<Option<String>, String> {
+        if c.can_be_customer() {
+            Ok(Some(c.id))
+        } else {
+            Err(crate::domain::supplier_not_on_bill(&c.name))
+        }
+    };
     let customer_for = |store: &Store, needed: bool, what: &str| -> Result<Option<String>, String> {
         if let Some(id) = req.customer_id.clone().filter(|s| !s.trim().is_empty()) {
-            return Ok(Some(id));
+            return match store.get_customer(&id)? {
+                Some(c) => bill_party(c),
+                None => Ok(Some(id)),
+            };
         }
         if !typed_name.is_empty() || !typed_phone.is_empty() {
-            return Ok(Some(store.till_customer(typed_name, typed_phone)?.id));
+            return bill_party(store.till_customer(typed_name, typed_phone)?);
         }
         if needed {
             Err(format!("{what} needs a customer"))

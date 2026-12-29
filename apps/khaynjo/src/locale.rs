@@ -2159,6 +2159,8 @@ fn en(key: &str) -> String {
         "msg_selected_staff" => "selected staff",
         "msg_wrong_pin_for" => "Wrong PIN for {who} — {left} tries left",
         "msg_wrong_pin_for_one" => "Wrong PIN for {who} — 1 try left",
+        "msg_supplier_not_on_bill" => "{name} is a supplier, not a customer, so they are not on this bill. Pick or type a customer, or mark them Both in Parties.",
+        "msg_customer_not_supplier" => "{name} is a customer, not a supplier. To buy from them on account, mark them Both in Parties.",
         "msg_owner_new_pin_first" => "Owner must set a new PIN first",
         "msg_wrong_login" => "Wrong login or password",
         "msg_pair_this_device_first" => "Pair this device with the shop first",

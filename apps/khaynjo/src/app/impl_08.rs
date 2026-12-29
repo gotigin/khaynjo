@@ -292,7 +292,7 @@ fn add_menu_item(&mut self, cx: &mut Cx) {
         let st = app_state().lock().unwrap();
         let id = match entity {
             AttachmentEntity::Sale => st.selected_sale_id.clone(),
-            AttachmentEntity::Party => st.selected_customer_id.clone(),
+            AttachmentEntity::Party => st.party_edit_id.clone(),
             AttachmentEntity::Expense => st.selected_expense_id.clone(),
             AttachmentEntity::Purchase => None,
         };

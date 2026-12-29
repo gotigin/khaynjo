@@ -1126,6 +1126,8 @@ fn confirm_line_action(&mut self, cx: &mut Cx) {
             st.selected_customer_id = sale.customer_id.clone();
             st.last_receipt = format!("Undone {}", &sale.id[..8.min(sale.id.len())]);
             st.status = "Sale undone — cart restored".into();
+            // A sale made before 1.0.13 could carry a supplier: not again.
+            st.drop_supplier_from_bill();
             st.undo_sale_id = None;
             st.undo_snack_text.clear();
             st.reload_all()?;

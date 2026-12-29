@@ -10,6 +10,7 @@ impl AppState {
             selected_table_id: None,
             floor_focus_table_id: None,
             selected_customer_id: None,
+            party_edit_id: None,
             active_counter_draft_id: None,
             counter_wip_saved: None,
             counter_drafts_rows: Vec::new(),
@@ -1617,8 +1618,9 @@ impl AppState {
         }
         use suggest::SuggestRow;
         let lang = self.locale.language.clone();
-        let parties = |suppliers_first: bool| {
-            let mut v: Vec<&Customer> = self.customers.iter().filter(|c| c.active).collect();
+        // `which`: who may be offered here (Order: customers; Buy: suppliers).
+        let parties = |suppliers_first: bool, which: fn(&Customer) -> bool| {
+            let mut v: Vec<&Customer> = self.customers.iter().filter(|c| c.active && which(c)).collect();
             if suppliers_first {
                 v.sort_by_key(|c| !c.kind_label.to_lowercase().contains("supplier"));
             }
@@ -1850,8 +1852,8 @@ impl AppState {
                     SuggestRow::new(p.name.clone(), sub.trim().to_string())
                 })
                 .collect(),
-            SuggestField::BuySupplier => parties(true),
-            SuggestField::CreditParty => parties(false),
+            SuggestField::BuySupplier => parties(true, Customer::can_be_supplier),
+            SuggestField::CreditParty => parties(false, |_| true),
             SuggestField::TeamPick
             | SuggestField::TeamCopyHire
             | SuggestField::TeamCopyEdit => self
@@ -2010,7 +2012,7 @@ impl AppState {
                 .filter(|b| b.active)
                 .map(|b| SuggestRow::new(b.name, b.code))
                 .collect(),
-            SuggestField::CustomerName => parties(false),
+            SuggestField::CustomerName => parties(false, Customer::can_be_customer),
             SuggestField::ResvTable => self
                 .tables
                 .iter()
@@ -2851,6 +2853,17 @@ impl AppState {
         locale::shown_message(&self.locale.language, msg)
     }
 
+    /// Order's saved-customer list: indexes into `customers` of the parties
+    /// that can be a bill's customer (never a supplier-only one).
+    pub(crate) fn till_customer_rows(&self) -> Vec<usize> {
+        self.customers
+            .iter()
+            .enumerate()
+            .filter(|(_, c)| c.can_be_customer())
+            .map(|(i, _)| i)
+            .collect()
+    }
+
     /// Reset the order desk for the next order: empty cart, no table or
     /// customer attached. Called after a bill is paid / a KOT is sent.
     fn clear_order_desk(&mut self) {
@@ -3375,6 +3388,27 @@ impl AppState {
         self.selected_customer_id = snap.selected_customer_id.clone();
         self.selected_table_id = None;
         self.open_cart_line = None;
+        // A draft parked in 1.0.12 could carry a supplier (the party being
+        // edited in Parties went on the bill): it opens and pays as before,
+        // without them.
+        self.drop_supplier_from_bill();
+    }
+
+    /// Take a supplier-only party off the bill being made, saying so. Returns
+    /// whether one was taken off.
+    pub(crate) fn drop_supplier_from_bill(&mut self) -> bool {
+        let Some(name) = self
+            .selected_customer_id
+            .as_ref()
+            .and_then(|id| self.customers.iter().find(|c| &c.id == id))
+            .filter(|c| !c.can_be_customer())
+            .map(|c| c.name.clone())
+        else {
+            return false;
+        };
+        self.selected_customer_id = None;
+        self.status = domain::supplier_not_on_bill(&name);
+        true
     }
 
     fn refresh_counter_drafts(&mut self) -> Result<(), String> {

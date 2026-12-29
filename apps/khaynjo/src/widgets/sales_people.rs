@@ -84,17 +84,27 @@ impl Widget for SaleList {
 struct CustomerList {
     #[deref]
     view: View,
+    /// Order's list (the bill's customer; suppliers left out) rather than
+    /// Parties' (everyone, the one being edited ticked).
+    #[live]
+    till: bool,
 }
 
 impl Widget for CustomerList {
     fn draw_walk(&mut self, cx: &mut Cx2d, scope: &mut Scope, walk: Walk) -> DrawStep {
+        let till = self.till;
         let (customers, currency, fiscal, selected_id, lang) = {
             let st = app_state().lock().unwrap();
+            let customers: Vec<_> = if till {
+                st.till_customer_rows().into_iter().filter_map(|i| st.customers.get(i).cloned()).collect()
+            } else {
+                st.customers.clone()
+            };
             (
-                st.customers.clone(),
+                customers,
                 st.locale.currency.clone(),
                 st.fiscal.clone(),
-                st.selected_customer_id.clone(),
+                if till { st.selected_customer_id.clone() } else { st.party_edit_id.clone() },
                 st.locale.language.clone(),
             )
         };
