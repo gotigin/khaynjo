@@ -176,4 +176,26 @@ mod counter_wip_tests {
         assert_eq!(st.pending_wallet_paise, 0);
         assert!(st.cart.discount.is_none());
     }
+
+    /// Lock, then someone else unlocks: they start with an empty desk, not
+    /// the last person's order with its customer and redeem; the last person
+    /// gets theirs back at their own unlock (found 2026-12-29).
+    #[test]
+    fn the_next_person_after_lock_gets_an_empty_desk() {
+        let shop = Shop::new();
+        let mut st = shop.open(DeviceRole::Server);
+        let _ = st.unlock(shop.owner.clone(), true);
+        let guest = st.store.as_ref().unwrap().find_or_create_customer("Asha").unwrap();
+        st.cart.add_or_bump(&shop.dal);
+        st.selected_customer_id = Some(guest.id);
+        st.pending_wallet_paise = 500;
+        st.set_session(None);
+        let _ = st.unlock(shop.cashier.clone(), true);
+        assert!(st.cart.lines.is_empty(), "the Owner's order was on the cashier's desk");
+        assert!(st.selected_customer_id.is_none());
+        assert_eq!(st.pending_wallet_paise, 0);
+        st.set_session(None);
+        let _ = st.unlock(shop.owner.clone(), true);
+        assert_eq!(dal_qty(&st), 1, "the Owner's order did not come back");
+    }
 }

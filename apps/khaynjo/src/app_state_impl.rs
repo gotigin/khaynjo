@@ -2920,6 +2920,20 @@ impl AppState {
     fn set_session(&mut self, who: Option<StaffMember>) {
         // Save the outgoing person's unfinished counter order first.
         self.persist_counter_wip();
+        // The desk is theirs: once their order is saved under them, the next
+        // person starts with an empty one. It stayed on the desk after Lock,
+        // and the next person saw it with its customer, discount and redeem,
+        // and could charge it under their own name, while the first got it
+        // back again at their next unlock (found 2026-12-29). Shop device
+        // only: an extra till keeps no saved order, so its desk stays.
+        let leaving = self
+            .session
+            .as_ref()
+            .is_some_and(|s| who.as_ref().is_none_or(|w| w.id != s.id));
+        if leaving && self.device_role == DeviceRole::Server {
+            self.clear_order_desk();
+            self.active_counter_draft_id = None;
+        }
         if who.is_none() {
             self.pending_cloud_link = None;
         }
