@@ -13516,7 +13516,7 @@ impl Store {
         pay: PayMethod,
         actor: &StaffMember,
         detail: &str,
-    ) -> Result<(), String> {
+    ) -> Result<i64, String> {
         self.settle_payable_against(party_id, amount_paise, pay, actor, detail, None)
     }
 
@@ -13530,7 +13530,7 @@ impl Store {
         actor: &StaffMember,
         detail: &str,
         against_purchase_id: Option<&str>,
-    ) -> Result<(), String> {
+    ) -> Result<i64, String> {
         self.assert_server_writer("Settle payable")?;
         if !actor.is_owner()
             && !actor.can_access_credit()
@@ -13605,7 +13605,7 @@ impl Store {
             "payable.settle",
             &format!("{party_id} {settle} {}", pay.as_str()),
         )?;
-        Ok(())
+        Ok(settle)
     }
 
     pub fn write_off_payable(
@@ -19779,9 +19779,11 @@ mod tests {
         assert!(purchase.on_account);
         assert_eq!(purchase.total_paise, 10_000);
         assert_eq!(store.party_payable_balance(&supplier.id).unwrap(), 10_000);
-        store
-            .settle_payable(&supplier.id, 10_000, PayMethod::Cash, &owner, "")
+        // Paying more than is owed records only what was owed, and says so.
+        let paid = store
+            .settle_payable(&supplier.id, 15_000, PayMethod::Cash, &owner, "")
             .unwrap();
+        assert_eq!(paid, 10_000);
         assert_eq!(store.party_payable_balance(&supplier.id).unwrap(), 0);
 
         let today = chrono::Local::now().format("%Y-%m-%d").to_string();

@@ -944,7 +944,7 @@ impl Store {
                 {
                     return Err("Not allowed to settle payables".into());
                 }
-                self.settle_payable_against(
+                let paid = self.settle_payable_against(
                     &party_id,
                     amount_paise,
                     pay,
@@ -952,7 +952,7 @@ impl Store {
                     "",
                     against_bill_id.as_deref(),
                 )?;
-                Ok(format!("AP paid {}", self.show_money(amount_paise)))
+                Ok(format!("AP paid {}", self.show_money(paid)))
             }
             BooksOp::WriteOffPayable { party_id, amount_paise, reason } => {
                 let written = self.write_off_payable(&party_id, amount_paise, &reason, actor)?;
