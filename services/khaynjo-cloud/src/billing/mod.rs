@@ -998,7 +998,12 @@ async fn resolve_agent_attribution(
                     },
                 ));
             }
-            Ok(Some((agent.person_id, role, role.rate_bps())))
+            // The rate is snapshotted on this checkout: a later change of
+            // the agent's terms never alters a purchase already started.
+            let rate = db::agent_sales_rate_bps(pool, agent.person_id)
+                .await?
+                .unwrap_or_else(crate::agents::default_sales_rate_bps);
+            Ok(Some((agent.person_id, role, rate)))
         }
     }
 }

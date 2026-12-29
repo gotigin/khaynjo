@@ -151,7 +151,8 @@ function preview() {
     out.textContent = overMaxText();
     return;
   }
-  const share = Number(job.rules?.share_percent ?? job.gotigin_share_percent ?? 25);
+  // The job's own share (or this agent's), as the cloud says; never assumed.
+  const share = Number(job.gotigin_share_percent ?? job.rules?.share_percent ?? 25);
   const gotigin = Math.round((total * share) / 100);
   const agent = total - gotigin;
   out.textContent = fill(

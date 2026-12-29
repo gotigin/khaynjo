@@ -167,6 +167,11 @@ changing their type.
 | --- | --- |
 | **Sales** | **10%** (a shop's first live-cloud year only) |
 
+The 10% is the **default** (cloud setting `SALES_COMMISSION_BPS`, 1000).
+Gotigin can agree another part with one agent (owner, 2026-12-28:
+`onsite-jobs.sh terms <agent> --sales 12`, 0 to 50%). A purchase keeps the
+rate its checkout started with; a later change never rewrites it.
+
 **Changed 2026-12-24 (owner):** the old **Support 10%** and **Sales &
 Support 20%** roles are gone. Support (onsite help, shop setup, templates)
 depends on location, distance and effort, so it is a **per-job fee** that the
@@ -257,8 +262,21 @@ support's tool `services/khaynjo-cloud/scripts/onsite-jobs.sh`.
   the customer sees the quote and pays Gotigin in full → the agent does the
   work and marks it done → the customer confirms "My shop is running" (or,
   after 7 days of silence, the cloud takes it that it is).
-- **Gotigin's share: 25% of the whole total, travel included** (an agent
-  could otherwise inflate travel). ₹10,000 → ₹2,500 Gotigin, ₹7,500 agent.
+- **Gotigin's share: 25% of the whole total by default, travel included**
+  (an agent could otherwise inflate travel). ₹10,000 → ₹2,500 Gotigin,
+  ₹7,500 agent. Owner, 2026-12-28: such values "can change … some might
+  change frequently or might differ from agent to agent". So the share,
+  the quote maximum and the payment days are each a **default** (cloud
+  settings `ONSITE_GOTIGIN_SHARE_BPS`, `ONSITE_MAX_TOTAL_INR`,
+  `ONSITE_PAYOUT_PLAN`) that Gotigin can change for **one agent**
+  (`onsite-jobs.sh terms <agent> --share 30 --max 15000`, `plan <agent> …`;
+  table `agent_terms`, migration 0028) and for **one job** when approving
+  it (`approve <ref> [plan] --share 30`; `max <ref> <rupees>`). A job keeps
+  the share and plan it was approved with; a later change never rewrites
+  it. A misspelt agent name is fixed with `terms <agent> --name "…"`; the
+  agent id customers type never changes. The agent sees their own share on their page before sending a quote;
+  the customer is never told the share (public texts say only that Gotigin
+  keeps a share agreed with the agent).
 - **At most ₹10,000 per job before tax, travel included** (owner,
   2026-12-25: setup should not cost much more than the ₹5,000 product,
   and it keeps agents from overcharging). No minimum beyond ₹0. Only
@@ -286,7 +304,7 @@ support's tool `services/khaynjo-cloud/scripts/onsite-jobs.sh`.
 - **Complaint:** the customer's "I'm not satisfied" stops the agent's
   unpaid parts at once. **No refund is automatic:** support speaks to both
   sides and decides each one (resume, another agent, or refund). **A refund
-  is only the part not yet paid to the agent**; Gotigin keeps its 25% and
+  is only the part not yet paid to the agent**; Gotigin keeps its share and
   the parts already paid.
 - **The agent never came (no-show):** possible only before the shop is
   confirmed running; after that it is a normal complaint. Support first
@@ -311,9 +329,10 @@ Settings (environment of the cloud task; defaults are the owner's rules):
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `ONSITE_GOTIGIN_SHARE_BPS` | `2500` | Gotigin's share of the total, in basis points |
+| `ONSITE_GOTIGIN_SHARE_BPS` | `2500` | Gotigin's share of the total, in basis points (an agent's own: `terms --share`; one job: `approve --share`) |
 | `ONSITE_PAYOUT_PLAN` | `50@running+20,50@running+45` | The default payment plan for agents without their own |
-| `ONSITE_MAX_TOTAL_INR` | `10000` | Most a quote may total before tax, in rupees (Gotigin may allow more for one job) |
+| `ONSITE_MAX_TOTAL_INR` | `10000` | Most a quote may total before tax, in rupees (an agent's own: `terms --max`; one job: `max`) |
+| `SALES_COMMISSION_BPS` | `1000` | A sales agent's part of a shop's first cloud year, 0 to 5000 (an agent's own: `terms --sales`) |
 | `ONSITE_MAX_SUPPORT_DAYS` | `45` | Most support days a quote may include |
 | `ONSITE_AUTO_RUNNING_DAYS` | `7` | Days after "done" before silence counts as "running" |
 | `ONSITE_REFUND_GOTIGIN_SHARE` | `0` | `1` = an ordinary refund also gives back Gotigin's share |
