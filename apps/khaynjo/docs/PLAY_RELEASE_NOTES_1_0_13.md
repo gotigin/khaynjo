@@ -15,8 +15,19 @@ Written 2026-12-29 for what pre-production holds after:
 - Also: a bill's customer is only who the till picked (Parties editing, suppliers,
   Park draft and tables no longer leave someone on the next bill); Buy on account
   never books a customer-only party.
+- Bug hunt before release (PR 129, 954b20a4): Lock gives the next person an
+  empty desk; switching payment type drops cash paid and tip; Amend fixes how a
+  bill was paid and its credit; points, wallet and voucher stay with their bill
+  and void, refund, undo and amend put them back; a table discount survives
+  reloads; a typed name or phone never goes on the next bill; a counter order
+  seated on a table keeps its customer.
 
-Books schema is unchanged since 1.0.11. Updating keeps the books; never
+Final build: commit 954b20a4, built 2026-12-29 (MSI sha256 e2dc2484…, MSIX
+4b86df65…, WACK PASS). The same MSI went to the first customer on 2026-12-29,
+so any later change is 1.0.14.
+
+Books schema: one new table, `sale_loyalty`, created when a shop opens (added
+to existing shops on update; checked with a 1.0.12 shop on Windows). Updating keeps the books; never
 uninstall to update. 1.0.13 is the first version that copies of 1.0.12
 installed from the Khaynjo installer (MSI) learn about by themselves, through
 the signed update file on khaynjo.com (see [`APP_UPDATES.md`](APP_UPDATES.md)).
@@ -29,38 +40,25 @@ Play's Payments policy: these notes name no price, no buy call and no link.
 ## en-US (Play release notes — paste this; ≤500 chars)
 
 ```text
-• Menu: long dish names fit, and nothing on a card is cut off.
-• Drafts open whole, and the 2 / 3 / 4 column choice works.
-• Sales: amend, void and refund say when they went through, and a closed sale's panel closes.
-• Saving an expense, staff or settings now says it was saved.
-• Setup files load much faster and no longer make duplicate categories.
-• Amending a credit sale keeps it on credit; a message no longer follows you to the next screen.
-```
-
-## hi-IN (optional; no native-speaker read yet)
-
-```text
-• मेन्यू: लंबे डिश नाम पूरे दिखते हैं, कार्ड पर कुछ भी कटता नहीं।
-• ड्राफ़्ट पूरे खुलते हैं, और 2 / 3 / 4 कॉलम का चुनाव काम करता है।
-• सेल्स: बदलाव, रद्द और रिफ़ंड होने पर बताता है, और बंद हुई सेल का पैनल बंद हो जाता है।
-• खर्च, स्टाफ़ या सेटिंग सेव करने पर अब बताता है कि सेव हो गया।
-• सेटअप फ़ाइल बहुत जल्दी लोड होती है और अब दोहरी कैटेगरी नहीं बनती।
-• उधार की सेल बदलने पर वह उधार पर ही रहती है; कोई संदेश अब अगली स्क्रीन पर साथ नहीं जाता।
+• A bill goes only to the customer you pick; after Lock the next person starts with an empty desk.
+• Switching from Cash to UPI or card drops the cash paid and tip typed.
+• Amend fixes how a bill was paid and its credit.
+• Points, wallet and vouchers stay with their own bill; void, refund and amend put them back.
+• A table discount stays after sending to the kitchen.
+• Long dish names fit; saves, amends, voids and refunds say when they went through.
 ```
 
 ## Microsoft Store — What's new in this version (≤1500 chars)
 
 ```text
-• Menu: long dish names fit, and nothing on a card is cut off. Dishes without a photo show a soft plate with their initials.
-• Drafts open whole, and the 2 / 3 / 4 column choice works.
-• Sales: amend, void and refund say when they went through, and a voided or refunded sale's panel closes.
-• Saving an expense, staff, tax or other settings now says it was saved.
-• Paying a supplier shows the amount really recorded.
-• Setup files load much faster and no longer make duplicate categories.
-• Amending a credit sale keeps it on credit, and the Sales header shows the bill as saved until you press Amend.
-• Parties counts customers only, and every count reads right for one ("1 line", "1 open draft").
-• A message no longer follows you to the next screen, and "Opening…" shows at once when the shop opens.
-• A bill's customer is only the one you pick: not a supplier, not someone just edited in Parties, and not the last customer after Park draft or a table.
+• A bill goes only to the customer you pick: not to a supplier, not to someone just edited in Parties, and not to the last customer after Park draft, a table, Lock or Next order.
+• After Lock, the next person starts with an empty desk; the first person gets their order back.
+• Switching a bill from Cash to UPI or card drops the cash paid and tip typed for it.
+• Amend fixes how a bill was paid, and the credit it owes.
+• Points, wallet and vouchers stay with their own bill; void, refund and amend put them back.
+• A table's discount stays after sending to the kitchen.
+• Menu and Drafts cards show long names in full; saves, amends, voids and refunds say when they went through.
+• Setup files load faster, and messages no longer follow you to the next screen.
 ```
 
 ## Pre-upload gate
