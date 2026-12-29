@@ -25,6 +25,15 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/v1/agents/{agent_id}", get(agent_lookup))
         .route("/v1/ops/agents", post(ops_create_agent))
         .route("/v1/ops/commissions", get(ops_list_commissions))
+        .route("/v1/ops/commissions/{entry_id}/paid", post(ops_commission_paid))
+        .route(
+            "/v1/ops/commissions/late",
+            get(crate::late_agent::state_by_ops).post(crate::late_agent::add_by_ops),
+        )
+        .route(
+            "/v1/sales-agent",
+            get(crate::late_agent::list_states).post(crate::late_agent::add_by_owner),
+        )
         .route("/v1/ops/entitlements/move", post(ops_move_entitlement))
         .route("/v1/ops/entitlements/remove", post(ops_remove_entitlement))
         .route("/v1/billing/config", get(billing_config))
@@ -238,6 +247,21 @@ struct OpsCreateAgentBody {
 struct OpsCommissionsQuery {
     #[serde(default)]
     limit: Option<i64>,
+    /// unpaid (default) | paid | void | all
+    #[serde(default)]
+    status: Option<String>,
+}
+
+#[derive(Deserialize)]
+struct OpsCommissionPaidBody {
+    /// The day the agent was paid, `YYYY-MM-DD`.
+    paid_on: String,
+    /// `bank` or `upi`.
+    method: String,
+    /// The bank or UPI reference of the payment.
+    reference: String,
+    #[serde(default)]
+    note: String,
 }
 
 #[derive(Deserialize)]
@@ -249,6 +273,10 @@ struct OpsMoveEntitlementBody {
 #[derive(Deserialize)]
 struct OpsRemoveEntitlementBody {
     books_id: String,
+    /// The year taken away is not the one that earned a sales agent's
+    /// share (rare): leave that share as it is.
+    #[serde(default)]
+    keep_agent_share: bool,
 }
 
 fn ops_books_id(raw: &str) -> Result<Uuid, Response> {
@@ -307,7 +335,10 @@ async fn ops_move_entitlement(
 }
 
 /// `POST /v1/ops/entitlements/remove` — support removes a shop's
-/// entitlement after a refund (`db::ops_remove_shop_entitlement`).
+/// entitlement after a refund (`db::ops_remove_shop_entitlement`). The
+/// refunded year's unpaid sales agent share is cancelled with it and listed
+/// in the answer (`agent_share_cancelled`), unless `keep_agent_share`; one
+/// already paid to the agent is left and listed (`agent_share_already_paid`).
 async fn ops_remove_entitlement(
     State(state): State<Arc<AppState>>,
     headers: HeaderMap,
@@ -320,8 +351,14 @@ async fn ops_remove_entitlement(
         Ok(id) => id,
         Err(r) => return r,
     };
-    match db::ops_remove_shop_entitlement(&state.pool, books_id).await {
-        Ok(row) => Json(serde_json::json!({ "ok": true, "removed": ops_entitlement_json(&row) })).into_response(),
+    match db::ops_remove_shop_entitlement(&state.pool, books_id, body.keep_agent_share).await {
+        Ok((row, shares)) => Json(serde_json::json!({
+            "ok": true,
+            "removed": ops_entitlement_json(&row),
+            "agent_share_cancelled": shares.cancelled.iter().map(commission_json).collect::<Vec<_>>(),
+            "agent_share_already_paid": shares.already_paid.iter().map(commission_json).collect::<Vec<_>>(),
+        }))
+        .into_response(),
         Err(e) => ops_entitlement_err(e),
     }
 }
@@ -426,6 +463,28 @@ async fn ops_create_agent(
     }
 }
 
+pub(crate) fn commission_json(r: &db::CommissionOwedRow) -> serde_json::Value {
+    serde_json::json!({
+        "entry_id": r.entry_id.to_string(),
+        "person_id": r.person_id.to_string(),
+        "agent_id": r.agent_id,
+        "checkout_id": r.checkout_id.to_string(),
+        "books_id": r.books_id.map(|b| b.to_string()),
+        "purchase_role": r.purchase_role,
+        "rate_bps": r.rate_bps,
+        "selling_price_paise": r.selling_price_paise,
+        "owed_paise": r.owed_paise,
+        "status": r.status,
+        "created_at": r.created_at.to_rfc3339(),
+        "paid_on": r.paid_on.map(|d| d.to_string()),
+        "paid_method": r.paid_method,
+        "paid_reference": r.paid_reference,
+        "paid_note": r.paid_note,
+        "voided_at": r.voided_at.map(|t| t.to_rfc3339()),
+        "void_reason": r.void_reason,
+    })
+}
+
 async fn ops_list_commissions(
     State(state): State<Arc<AppState>>,
     headers: HeaderMap,
@@ -434,30 +493,82 @@ async fn ops_list_commissions(
     if let Err(resp) = require_ops(&state, &headers) {
         return resp;
     }
+    let Some(filter) = db::CommissionFilter::parse(q.status.as_deref()) else {
+        return api::refuse(
+            StatusCode::BAD_REQUEST,
+            code::BAD_REQUEST,
+            "status is unpaid, paid, void or all",
+        );
+    };
     let limit = q.limit.unwrap_or(100);
-    let rows = match db::list_commission_owed(&state.pool, limit).await {
+    let rows = match db::list_commission_owed(&state.pool, filter, limit).await {
         Ok(r) => r,
         Err(e) => return api::internal("list commissions", e),
     };
-    let entries: Vec<_> = rows
-        .into_iter()
-        .map(|r| {
-            serde_json::json!({
-                "entry_id": r.entry_id.to_string(),
-                "person_id": r.person_id.to_string(),
-                "agent_id": r.agent_id,
-                "checkout_id": r.checkout_id.to_string(),
-                "books_id": r.books_id.map(|b| b.to_string()),
-                "purchase_role": r.purchase_role,
-                "rate_bps": r.rate_bps,
-                "selling_price_paise": r.selling_price_paise,
-                "owed_paise": r.owed_paise,
-                "status": r.status,
-                "created_at": r.created_at.to_rfc3339(),
-            })
-        })
-        .collect();
+    let entries: Vec<_> = rows.iter().map(commission_json).collect();
     Json(serde_json::json!({ "ok": true, "entries": entries })).into_response()
+}
+
+/// `POST /v1/ops/commissions/{entry_id}/paid` — Gotigin paid an agent's
+/// share by bank or UPI (outside Khaynjo) and records it here, once.
+async fn ops_commission_paid(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    Path(entry_id): Path<String>,
+    ApiJson(body): ApiJson<OpsCommissionPaidBody>,
+) -> Response {
+    if let Err(resp) = require_ops(&state, &headers) {
+        return resp;
+    }
+    let Ok(entry_id) = Uuid::parse_str(entry_id.trim()) else {
+        return api::refuse(StatusCode::NOT_FOUND, code::AGENT_SHARE_NOT_FOUND, "that is not an agent share's entry id");
+    };
+    let Ok(paid_on) = chrono::NaiveDate::parse_from_str(body.paid_on.trim(), "%Y-%m-%d") else {
+        return api::refuse(StatusCode::BAD_REQUEST, code::BAD_REQUEST, "paid_on is the day paid, like 2026-12-29");
+    };
+    let today = chrono::Utc::now().with_timezone(&chrono::FixedOffset::east_opt(5 * 3600 + 1800).unwrap()).date_naive();
+    if paid_on > today {
+        return api::refuse(StatusCode::BAD_REQUEST, code::BAD_REQUEST, "paid_on is in the future: record a payment once it is made");
+    }
+    let method = body.method.trim().to_ascii_lowercase();
+    if method != "bank" && method != "upi" {
+        return api::refuse(StatusCode::BAD_REQUEST, code::BAD_REQUEST, "method is bank or upi");
+    }
+    let reference = body.reference.trim();
+    if reference.is_empty() || reference.chars().count() > 200 {
+        return api::refuse(StatusCode::BAD_REQUEST, code::BAD_REQUEST, "reference is the bank or UPI reference of the payment (at most 200 characters)");
+    }
+    let note = body.note.trim();
+    if note.chars().count() > 1000 {
+        return api::refuse(StatusCode::BAD_REQUEST, code::BAD_REQUEST, "note is at most 1000 characters");
+    }
+    let payment = db::CommissionPayment {
+        paid_on,
+        method,
+        reference: reference.to_string(),
+        note: note.to_string(),
+    };
+    match db::mark_commission_paid(&state.pool, entry_id, &payment).await {
+        Ok(row) => Json(serde_json::json!({ "ok": true, "entry": commission_json(&row) })).into_response(),
+        Err(db::MarkCommissionPaidError::NotFound) => {
+            api::refuse(StatusCode::NOT_FOUND, code::AGENT_SHARE_NOT_FOUND, "no agent share with that entry id")
+        }
+        Err(db::MarkCommissionPaidError::AlreadyPaid(row)) => {
+            let msg = format!(
+                "this share is already recorded as paid ({} by {}, reference {})",
+                row.paid_on.map(|d| d.to_string()).unwrap_or_default(),
+                row.paid_method.unwrap_or_default(),
+                row.paid_reference.unwrap_or_default()
+            );
+            api::refuse(StatusCode::CONFLICT, code::AGENT_SHARE_ALREADY_PAID, &msg)
+        }
+        Err(db::MarkCommissionPaidError::Cancelled) => api::refuse(
+            StatusCode::CONFLICT,
+            code::AGENT_SHARE_CANCELLED,
+            "this share was cancelled by a refund: nothing is owed",
+        ),
+        Err(db::MarkCommissionPaidError::Db(e)) => api::internal("mark agent share paid", e),
+    }
 }
 
 async fn me(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {

@@ -12,6 +12,7 @@ mod view;
 mod db;
 mod entitlement;
 mod house;
+mod late_agent;
 mod mail;
 mod photos;
 mod pin_seal;

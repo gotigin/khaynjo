@@ -79,6 +79,7 @@ import { CLOUD_API_BASE } from "./site-env.js";
 import { initDeletion, onDeletePage, paintDeletion } from "./account-delete.js";
 // Onsite help from an agent: asking, the quote, paying Gotigin, complaints.
 import { initOnsite, paintOnsite } from "./onsite-jobs.js";
+import { readSalesAgentStates, salesAgentBlock } from "./sales-agent.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -1451,6 +1452,8 @@ async function paintShops(idToken) {
   const body = await res.json();
   const rows = Array.isArray(body?.books) ? body.books.map(shopRowView).filter((r) => r.id) : [];
   accountShops = rows;
+  // Beside the shops, never in their way: {} when it can't be read.
+  const agents = rows.length ? await readSalesAgentStates(CLOUD_API_BASE, idToken) : {};
   els.shopList.replaceChildren();
   for (const row of rows) {
     const line = document.createElement("div");
@@ -1473,7 +1476,23 @@ async function paintShops(idToken) {
     buy.className = "btn btn-primary";
     buy.href = `/shop?books=${encodeURIComponent(row.id)}`;
     buy.textContent = T("acct_shop_buy", "Buy or renew cloud");
-    line.append(meta, buy);
+    line.append(meta);
+    try {
+      const agent = salesAgentBlock({
+        booksId: row.id,
+        state: agents[String(row.id).toLowerCase()],
+        apiBase: CLOUD_API_BASE,
+        getToken: () => auth.currentUser.getIdToken(),
+        mail: SUPPORT_MAIL,
+        onAdded: async () => {
+          if (auth.currentUser) await paintShops(await auth.currentUser.getIdToken());
+        },
+      });
+      if (agent) line.append(agent);
+    } catch (err) {
+      console.warn("sales agent:", err?.message || err);
+    }
+    line.append(buy);
     els.shopList.appendChild(line);
   }
   if (els.shopsEmpty) els.shopsEmpty.hidden = rows.length > 0;
