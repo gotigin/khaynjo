@@ -143,7 +143,7 @@ Any `Small` / `Body` / `Lede` that a layout rule hides sits inside a
 | `WHATSAPP_NUMBER` | `None` (**TODO owner**) | "WhatsApp for a demo" opens `wa.me` with "Khaynjo demo — restaurant type, tables, city" |
 | `DOWNLOADS_LIVE` | `true` | Play + Microsoft Store CTAs live |
 | Play URL | — | `https://play.google.com/store/apps/details?id=com.khaynjo` |
-| Microsoft Store | — | `https://apps.microsoft.com/detail/9n89hx706mqt` |
+| Microsoft Store | — | `https://apps.microsoft.com/detail/9P797D4TZJ9R` |
 | `LAN_PILOT_PASSED` | `false` | "Prints itself" (KOT auto-print) and the tablets + kitchen screen on Wi‑Fi line |
 
 ## Files

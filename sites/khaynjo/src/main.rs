@@ -53,7 +53,7 @@ const LAN_PILOT_PASSED: bool = false;
 const DOWNLOADS_LIVE: bool = true;
 const DOWNLOAD_URL: &str = "https://play.google.com/store/apps/details?id=com.khaynjo";
 const MICROSOFT_STORE_URL: &str =
-    "https://apps.microsoft.com/detail/9n89hx706mqt";
+    "https://apps.microsoft.com/detail/9P797D4TZJ9R";
 
 /// TODO(owner): Khaynjo's WhatsApp Business number — digits only, with the
 /// country code (no "+", no spaces). Agents must not invent one. Until it
@@ -2869,7 +2869,7 @@ mod tests {
         assert!(WHATSAPP_NUMBER.is_none());
         assert!(DOWNLOADS_LIVE);
         assert!(DOWNLOAD_URL.contains("play.google.com/store/apps/details?id=com.khaynjo"));
-        assert!(MICROSOFT_STORE_URL.contains("apps.microsoft.com/detail/9n89hx706mqt"));
+        assert!(MICROSOFT_STORE_URL.contains("apps.microsoft.com/detail/9P797D4TZJ9R"));
         assert!(!LAN_PILOT_PASSED);
     }
 
