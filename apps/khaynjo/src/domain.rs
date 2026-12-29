@@ -1509,6 +1509,16 @@ impl Category {
         serde_json::from_str(&self.aliases_json).unwrap_or_default()
     }
 
+    /// Whether `name` is this category's name or one of its other names
+    /// (any case). Typing an existing category's other name must pick it,
+    /// not offer a duplicate "New category".
+    pub fn is_called(&self, name: &str) -> bool {
+        let name = name.trim();
+        !name.is_empty()
+            && (self.name.trim().eq_ignore_ascii_case(name)
+                || self.aliases().iter().any(|a| a.trim().eq_ignore_ascii_case(name)))
+    }
+
     /// First non-empty alias (e.g. Gujarati name shown under the English name).
     pub fn first_alias(&self) -> Option<String> {
         self.aliases()
@@ -4982,6 +4992,23 @@ pub struct CounterDraft {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_category_is_found_by_its_other_name() {
+        let mut c = Category {
+            id: "c1".into(),
+            branch_id: "b".into(),
+            name: "મટન ગ્રેવી".into(),
+            sort_order: 0,
+            image_key: String::new(),
+            aliases_json: "[]".into(),
+        };
+        c.set_aliases(&["Mutton Gravy".to_string()]);
+        assert!(c.is_called("mutton gravy "));
+        assert!(c.is_called("મટન ગ્રેવી"));
+        assert!(!c.is_called("Mutton"));
+        assert!(!c.is_called("  "));
+    }
 
     /// A change the shop device agreed to finds its line even after the
     /// ticket moved, and a split takes exactly the picked lines.

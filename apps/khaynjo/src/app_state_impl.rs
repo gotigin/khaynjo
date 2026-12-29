@@ -2543,10 +2543,7 @@ impl AppState {
     fn refresh_category_picks(&mut self, query: &str) {
         let query = query.trim();
         let mut picks = Vec::new();
-        let exact = self
-            .categories
-            .iter()
-            .any(|c| c.name.trim().eq_ignore_ascii_case(query));
+        let exact = self.categories.iter().any(|c| c.is_called(query));
         if !query.is_empty() && !exact {
             picks.push(CategoryPick::New(query.to_string()));
         }
