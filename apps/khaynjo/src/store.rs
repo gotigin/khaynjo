@@ -3058,6 +3058,7 @@ impl Store {
         let tx = self.begin()?;
         for sql in [
             "DELETE FROM sale_payments",
+            "DELETE FROM sale_loyalty",
             "DELETE FROM sale_lines",
             "DELETE FROM sale_revisions",
             "DELETE FROM sale_delivery",
@@ -3138,6 +3139,10 @@ impl Store {
         for (sql, params_n) in [
             (
                 "DELETE FROM sale_payments WHERE sale_id IN (SELECT id FROM sales WHERE created_at < ?1)",
+                true,
+            ),
+            (
+                "DELETE FROM sale_loyalty WHERE sale_id IN (SELECT id FROM sales WHERE created_at < ?1)",
                 true,
             ),
             (
@@ -9501,6 +9506,11 @@ impl Store {
                 self.redeem_voucher(&redeem.voucher_code, redeem.voucher_paise, actor)?;
             }
         }
+        // What this bill takes from (and earns for) its customer, so a void,
+        // refund, undo or amend can put it right.
+        if let Some(cid) = customer_id {
+            self.record_sale_redeem(&sale_id, cid, redeem)?;
+        }
 
         let tx = self.begin()?;
 
@@ -9928,9 +9938,10 @@ impl Store {
 
         tx.commit().map_err(|e| e.to_string())?;
 
-        // Local loyalty: 1 point per ₹100 paid when a customer is on the bill.
-        if let Some(cid) = customer_id {
-            let _ = self.earn_loyalty_on_sale(cid, total_paise, actor);
+        // Local loyalty: 1 point per ₹10 paid when a customer is on the bill,
+        // noted on the bill so a void, refund or amend takes it back.
+        if customer_id.is_some() {
+            let _ = self.settle_sale_earned_points(&sale_id, total_paise, actor);
         }
 
         Ok(sale)
@@ -10250,6 +10261,8 @@ impl Store {
         )?;
 
         tx.commit().map_err(|e| e.to_string())?;
+        // Points the bill earned follow its new total.
+        let _ = self.settle_sale_earned_points(sale_id, total_paise, actor);
 
         Ok(sale)
     }
@@ -10339,6 +10352,7 @@ impl Store {
         )
         .map_err(|e| e.to_string())?;
         restore_stock_for_sale(&tx, sale_id, "void", actor, &now)?;
+        self.reverse_sale_loyalty(sale_id, actor)?;
         tx.execute(
             "INSERT INTO audit_events(id, created_at, actor_id, actor_name, action, detail)
              VALUES(?1, ?2, ?3, ?4, 'sale.void', ?5)",
@@ -10437,6 +10451,7 @@ impl Store {
         )
         .map_err(|e| e.to_string())?;
         restore_stock_for_sale(&tx, sale_id, "undo", actor, &now)?;
+        self.reverse_sale_loyalty(sale_id, actor)?;
         tx.execute(
             "INSERT INTO audit_events(id, created_at, actor_id, actor_name, action, detail)
              VALUES(?1, ?2, ?3, ?4, 'sale.quick_undo', ?5)",
@@ -10501,6 +10516,7 @@ impl Store {
             &tx, sale_id, &actor.id, &actor.name, &now, &credit,
         )?;
         restore_stock_for_sale(&tx, sale_id, "refund", actor, &now)?;
+        self.reverse_sale_loyalty(sale_id, actor)?;
         tx.execute(
             "INSERT INTO audit_events(id, created_at, actor_id, actor_name, action, detail)
              VALUES(?1, ?2, ?3, ?4, 'sale.refund', ?5)",
@@ -11473,6 +11489,7 @@ impl Store {
         let tx = self.begin()?;
         for sql in [
             "DELETE FROM sale_payments",
+            "DELETE FROM sale_loyalty",
             "DELETE FROM sale_lines",
             "DELETE FROM sale_revisions",
             "DELETE FROM sale_delivery",
@@ -20142,6 +20159,44 @@ mod redeem_on_bill_tests {
         assert_eq!(sale.total_paise, 2000);
         // 40 left after 10 redeemed, and 2 earned on the ₹20 paid.
         assert_eq!(store.loyalty_points(&guest.id).unwrap(), 42);
+        // Voided: the 10 points come back and the 2 earned go.
+        store.void_sale(&sale.id, "wrong guest", &owner).unwrap();
+        assert_eq!(store.loyalty_points(&guest.id).unwrap(), 50);
+        // Once only.
+        assert!(store.void_sale(&sale.id, "again", &owner).is_err());
+        assert_eq!(store.loyalty_points(&guest.id).unwrap(), 50);
+
+        // Wallet and a voucher spent on a refunded bill come back.
+        store.wallet_top_up(&guest.id, 1500, &owner).unwrap();
+        store.issue_voucher("GIFT5", 500, &owner).unwrap();
+        cart.discount = Some(BillDiscount {
+            kind: DiscountKind::Amount(1500),
+            reason: "Till redeem · wallet · voucher".into(),
+            approval_pin: String::new(),
+        });
+        let both = SaleRedeem {
+            wallet_paise: 1000,
+            voucher_code: "gift5".into(),
+            voucher_paise: 500,
+            ..Default::default()
+        };
+        let sale = pay(&cart, &both).unwrap();
+        assert_eq!(store.wallet_paise(&guest.id).unwrap(), 500);
+        assert!(store.voucher_balance("GIFT5").is_err(), "used up");
+        store.refund_sale(&sale.id, "cold food", &owner).unwrap();
+        assert_eq!(store.wallet_paise(&guest.id).unwrap(), 1500);
+        assert_eq!(store.voucher_balance("GIFT5").unwrap(), 500);
+        assert_eq!(store.loyalty_points(&guest.id).unwrap(), 50);
+
+        // Amended from ₹30 to ₹10: 3 points earned become 1.
+        let mut plain = Cart::default();
+        plain.add_or_bump(&p);
+        let sale = pay(&plain, &pts(0)).unwrap();
+        assert_eq!(store.loyalty_points(&guest.id).unwrap(), 53);
+        let mut c = Cart::from_sale(&sale);
+        c.set_charge_total(Money::from_rupees(10)).unwrap();
+        store.amend_sale(&sale.id, &c.to_sale_draft().unwrap(), PayMethod::Cash, "price", &owner).unwrap();
+        assert_eq!(store.loyalty_points(&guest.id).unwrap(), 51);
         let _ = std::fs::remove_file(path);
     }
 }
