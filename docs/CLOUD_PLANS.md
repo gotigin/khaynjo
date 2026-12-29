@@ -273,7 +273,8 @@ support's tool `services/khaynjo-cloud/scripts/onsite-jobs.sh`.
   table `agent_terms`, migration 0028) and for **one job** when approving
   it (`approve <ref> [plan] --share 30`; `max <ref> <rupees>`). A job keeps
   the share and plan it was approved with; a later change never rewrites
-  it. The agent sees their own share on their page before sending a quote;
+  it. A misspelt agent name is fixed with `terms <agent> --name "…"`; the
+  agent id customers type never changes. The agent sees their own share on their page before sending a quote;
   the customer is never told the share (public texts say only that Gotigin
   keeps a share agreed with the agent).
 - **At most ₹10,000 per job before tax, travel included** (owner,
