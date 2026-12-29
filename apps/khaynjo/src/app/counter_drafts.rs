@@ -56,7 +56,9 @@ impl App {
                     2 => ids!(c2),
                     _ => ids!(c3),
                 };
-                let card_w = item.view(cx, path);
+                // The tile is the drawn card (the slot around it only holds
+                // the column; a plain View gets no finger events).
+                let card_w = item.view(cx, path).view(cx, ids!(tile));
                 if card_w.button(cx, ids!(discard_draft)).clicked(actions) {
                     let card_index = item_id * cols + col;
                     let draft_id = {
