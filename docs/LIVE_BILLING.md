@@ -182,6 +182,13 @@ curl -s -X POST https://api.khaynjo.com/v1/ops/entitlements/remove \
 
 The shop id is on the account page's "Your shops" card (`/shop?books=<id>`).
 
+Removing a refunded year also cancels the sales agent's unpaid share for
+that year; the answer lists it under `agent_share_cancelled`. A share
+already recorded as paid is left and listed under `agent_share_already_paid`.
+Add `"keep_agent_share": true` when the year taken away is not the agent's
+one. Agents' shares: `services/khaynjo-cloud/scripts/agent-shares.sh`
+(docs/CLOUD_PLANS.md §2.4).
+
 ## House accounts (buy free, otherwise like anyone)
 
 The company's own accounts never pay (owner's decision, 2026-12-21), and
@@ -209,7 +216,8 @@ the cloud service: emails separated by commas. Unset, it is
 ## Known limits at launch
 
 - **Refunds and chargebacks** are made in the Paddle dashboard by a person,
-  who then removes the shop's year with the command above (a refund does
+  who then removes the shop's year with the command above, which also
+  cancels the year's unpaid sales agent share (a refund does
   not take it away by itself).
 - A payment that changed nothing (`superseded`: the shop's plan changed after
   the checkout started, or the amount paid was not the checkout's price) is

@@ -487,6 +487,8 @@ async fn pg_every_refusal_is_json_with_a_code() {
         ("GET", "/v1/me/subscription".into(), None),
         ("GET", "/v1/billing/config".into(), None),
         ("GET", "/v1/agents/ag_x".into(), None),
+        ("GET", "/v1/sales-agent".into(), None),
+        ("POST", "/v1/sales-agent".into(), Some(json!({ "books_id": Uuid::nil(), "agent_id": "x" }))),
         ("POST", "/v1/billing/checkout".into(), Some(json!({ "plan_id": "live_cloud" }))),
         ("POST", "/v1/billing/confirm".into(), Some(json!({ "transaction_id": "txn_x" }))),
         ("POST", "/v1/billing/sandbox/complete".into(), Some(json!({ "checkout_id": nowhere }))),
@@ -2014,6 +2016,159 @@ async fn pg_agent_attribution_and_commission() {
     .await
     .unwrap();
     assert_eq!(owed, vec![50_000, 84_000], "10% of ₹5,000 kept; 15% of ₹5,600 for the second");
+}
+
+/// Sales agent shares after the purchase (owner, 2026-12-29): a forgotten
+/// agent id added within the window (else only by Gotigin), a share marked
+/// paid once, and a refunded year cancelling the unpaid share but never a
+/// paid one.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_agent_share_late_paid_and_refunded() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let tag = Uuid::new_v4().simple().to_string()[..8].to_string();
+    let seller = format!("ag_late_{tag}");
+    let helper = format!("ag_help_{tag}");
+    for (id, typ) in [(&seller, "sales_and_support"), (&helper, "support")] {
+        api.ops_ok(
+            "POST",
+            "/v1/ops/agents",
+            Some(json!({ "agent_id": id, "login_email": format!("{id}@khaynjo.com"), "display_name": "Late Agent", "agent_type": typ })),
+        )
+        .await;
+    }
+    let state_of = |shop: Uuid| async move {
+        let all = api.ok("GET", "/v1/sales-agent", owner, None).await;
+        all["shops"].as_array().unwrap().iter().find(|s| s["books_id"] == json!(shop)).cloned().unwrap()
+    };
+    let add = |shop: Uuid, agent: &str| {
+        api.send("POST", "/v1/sales-agent", Some(owner), Some(json!({ "books_id": shop, "agent_id": agent })))
+    };
+
+    // ---- 1. A forgotten agent id, added by the owner within 30 days.
+    let shop = api.shop(owner, Some("Late shop")).await;
+    assert_eq!(state_of(shop).await["state"], json!("none"), "nothing bought yet");
+    refused("nothing bought yet", add(shop, &seller).await, 409, "sales_agent_not_open");
+    let paid = api.buy(owner, json!({ "plan_id": "live_cloud", "books_id": shop })).await;
+    assert_eq!(paid["outcome"], json!("activated"), "{paid}");
+    let st = state_of(shop).await;
+    assert_eq!(st["state"], json!("can_add"), "{st}");
+    assert!(st["until"].as_str().is_some(), "{st}");
+    refused("an onsite-only agent", add(shop, &helper).await, 400, "agent_role_not_allowed");
+    refused("unknown agent", add(shop, "ag_nobody_here").await, 404, "agent_not_found");
+    refused(
+        "someone else's shop",
+        api.send("POST", "/v1/sales-agent", Some(&someone("stranger")), Some(json!({ "books_id": shop, "agent_id": seller }))).await,
+        404,
+        "books_not_found",
+    );
+    let got = add(shop, &seller.to_uppercase()).await;
+    assert_eq!(got.0, 200, "{}", got.1);
+    assert_eq!(state_of(shop).await["state"], json!("recorded"));
+    assert_eq!(state_of(shop).await["agent_id"], json!(seller));
+    refused("only once", add(shop, &seller).await, 409, "sales_agent_recorded");
+    refused("only once, by Gotigin too", api.ops("POST", "/v1/ops/commissions/late", Some(json!({ "books_id": shop, "agent_id": seller }))).await, 409, "sales_agent_recorded");
+    let share: (i64, i32, String, Option<String>) = sqlx::query_as(
+        "SELECT owed_paise, rate_bps, status, added_late_by FROM agent_commission_entries WHERE books_id = $1",
+    )
+    .bind(shop)
+    .fetch_one(&api.pool)
+    .await
+    .unwrap();
+    assert_eq!(share, (50_000, 1_000, "pending".to_string(), Some("customer".to_string())), "10% of ₹5,000, as at checkout");
+
+    // After 30 days: not on the account page, only Gotigin.
+    let late = api.shop(owner, Some("Too late shop")).await;
+    api.buy(owner, json!({ "plan_id": "live_cloud", "books_id": late })).await;
+    api.sql(&format!("UPDATE billing_checkouts SET completed_at = now() - interval '31 days' WHERE books_id = '{late}'")).await;
+    assert_eq!(state_of(late).await["state"], json!("ask_support"));
+    refused("after 30 days", add(late, &seller).await, 409, "sales_agent_too_late");
+    let st = api.ops_ok("GET", &format!("/v1/ops/commissions/late?books_id={late}"), None).await;
+    assert_eq!(st["shop"]["state"], json!("ask_support"), "{st}");
+    let by_gotigin = api
+        .ops_ok("POST", "/v1/ops/commissions/late", Some(json!({ "books_id": late, "agent_id": seller, "note": "owner agreed" })))
+        .await;
+    assert_eq!(by_gotigin["entry"]["owed_paise"], json!(50_000), "{by_gotigin}");
+    assert_eq!(state_of(late).await["state"], json!("recorded"));
+    refused("ops without token", api.send("POST", "/v1/ops/commissions/late", Some(owner), Some(json!({ "books_id": late, "agent_id": seller }))).await, 401, "unauthorized");
+
+    // A house (free) year never earns a share.
+    let house = api.shop(owner, Some("House shop")).await;
+    api.buy(owner, json!({ "plan_id": "live_cloud", "books_id": house })).await;
+    api.sql(&format!("UPDATE billing_checkouts SET provider = 'house' WHERE books_id = '{house}'")).await;
+    assert_eq!(state_of(house).await["state"], json!("none"));
+
+    // ---- 2. Marking a share paid: once, with day, how and reference.
+    let entry = by_gotigin["entry"]["entry_id"].as_str().unwrap().to_string();
+    let mark = |entry: String, body: Value| async move {
+        api.ops("POST", &format!("/v1/ops/commissions/{entry}/paid"), Some(body)).await
+    };
+    let good = json!({ "paid_on": "2026-12-29", "method": "upi", "reference": "UPI-123456", "note": "first share" });
+    refused("not a method", mark(entry.clone(), json!({ "paid_on": "2026-12-29", "method": "cash", "reference": "x" })).await, 400, "bad_request");
+    refused("no reference", mark(entry.clone(), json!({ "paid_on": "2026-12-29", "method": "bank", "reference": " " })).await, 400, "bad_request");
+    refused("not a day", mark(entry.clone(), json!({ "paid_on": "29/12/2026", "method": "bank", "reference": "x" })).await, 400, "bad_request");
+    refused("a future day", mark(entry.clone(), json!({ "paid_on": "2099-01-01", "method": "bank", "reference": "x" })).await, 400, "bad_request");
+    refused("unknown entry", mark(Uuid::new_v4().to_string(), good.clone()).await, 404, "agent_share_not_found");
+    refused("not an id", mark("nope".into(), good.clone()).await, 404, "agent_share_not_found");
+    refused("without the ops token", api.send("POST", &format!("/v1/ops/commissions/{entry}/paid"), Some(owner), Some(good.clone())).await, 401, "unauthorized");
+    let marked = mark(entry.clone(), good.clone()).await;
+    assert_eq!(marked.0, 200, "{}", marked.1);
+    let marked: Value = serde_json::from_str(&marked.1).unwrap();
+    assert_eq!(marked["entry"]["status"], json!("paid"));
+    assert_eq!(marked["entry"]["paid_on"], json!("2026-12-29"));
+    assert_eq!(marked["entry"]["paid_method"], json!("upi"));
+    refused("never paid twice", mark(entry.clone(), json!({ "paid_on": "2026-12-29", "method": "bank", "reference": "again" })).await, 409, "agent_share_already_paid");
+    let unpaid = api.ops_ok("GET", "/v1/ops/commissions?limit=500", None).await;
+    assert!(!unpaid["entries"].as_array().unwrap().iter().any(|e| e["entry_id"] == json!(entry)), "a paid share is no longer owed");
+    let paid_list = api.ops_ok("GET", "/v1/ops/commissions?status=paid&limit=500", None).await;
+    assert!(paid_list["entries"].as_array().unwrap().iter().any(|e| e["entry_id"] == json!(entry) && e["paid_reference"] == json!("UPI-123456")));
+    refused("unknown status", api.ops("GET", "/v1/ops/commissions?status=maybe", None).await, 400, "bad_request");
+
+    // ---- 3. Refunds. The paid share stays paid and is reported.
+    let gone = api.ops_ok("POST", "/v1/ops/entitlements/remove", Some(json!({ "books_id": late }))).await;
+    assert_eq!(gone["agent_share_cancelled"], json!([]), "{gone}");
+    assert_eq!(gone["agent_share_already_paid"][0]["entry_id"], json!(entry), "{gone}");
+    assert_eq!(gone["agent_share_already_paid"][0]["paid_reference"], json!("UPI-123456"));
+
+    // The unpaid share of a refunded year is cancelled, kept as a record.
+    let gone = api.ops_ok("POST", "/v1/ops/entitlements/remove", Some(json!({ "books_id": shop }))).await;
+    let cancelled = gone["agent_share_cancelled"].as_array().unwrap();
+    assert_eq!(cancelled.len(), 1, "{gone}");
+    assert_eq!((&cancelled[0]["agent_id"], &cancelled[0]["owed_paise"], &cancelled[0]["status"]), (&json!(seller), &json!(50_000), &json!("void")));
+    assert_eq!(gone["agent_share_already_paid"], json!([]));
+    let void_id = cancelled[0]["entry_id"].as_str().unwrap().to_string();
+    refused("a cancelled share is not paid", mark(void_id.clone(), good.clone()).await, 409, "agent_share_cancelled");
+    let voids = api.ops_ok("GET", "/v1/ops/commissions?status=void&limit=500", None).await;
+    assert!(voids["entries"].as_array().unwrap().iter().any(|e| e["entry_id"] == json!(void_id) && e["void_reason"] == json!("year refunded")));
+    assert_eq!(state_of(shop).await["state"], json!("none"), "a refunded year earns nothing");
+
+    // A share at checkout, refunded: cancelled too.
+    let third = api.shop(owner, Some("Refund shop")).await;
+    api.buy(owner, json!({ "plan_id": "live_cloud", "books_id": third, "agent_id": seller, "purchase_role": "sales" })).await;
+    let gone = api.ops_ok("POST", "/v1/ops/entitlements/remove", Some(json!({ "books_id": third }))).await;
+    assert_eq!(gone["agent_share_cancelled"].as_array().unwrap().len(), 1, "{gone}");
+
+    // A year that is not the agent's one (theirs ended long ago): kept, by
+    // itself or by asking.
+    let fourth = api.shop(owner, Some("Old shop")).await;
+    api.buy(owner, json!({ "plan_id": "live_cloud", "books_id": fourth, "agent_id": seller, "purchase_role": "sales" })).await;
+    api.sql(&format!("UPDATE billing_checkouts SET completed_at = now() - interval '400 days' WHERE books_id = '{fourth}'")).await;
+    let gone = api.ops_ok("POST", "/v1/ops/entitlements/remove", Some(json!({ "books_id": fourth }))).await;
+    assert_eq!(gone["agent_share_cancelled"], json!([]), "{gone}");
+    let fifth = api.shop(owner, Some("Keep shop")).await;
+    api.buy(owner, json!({ "plan_id": "live_cloud", "books_id": fifth, "agent_id": seller, "purchase_role": "sales" })).await;
+    let gone = api
+        .ops_ok("POST", "/v1/ops/entitlements/remove", Some(json!({ "books_id": fifth, "keep_agent_share": true })))
+        .await;
+    assert_eq!(gone["agent_share_cancelled"], json!([]), "{gone}");
+    let left: Vec<String> = sqlx::query_scalar("SELECT status FROM agent_commission_entries WHERE books_id = ANY($1) ORDER BY status")
+        .bind(vec![fourth, fifth])
+        .fetch_all(&api.pool)
+        .await
+        .unwrap();
+    assert_eq!(left, vec!["pending", "pending"]);
 }
 
 /// The agent role matrix of CLOUD_PLANS.md §2.5 end to end: which roles the

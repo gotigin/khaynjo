@@ -91,9 +91,13 @@ Sign-in is `Authorization: Bearer <Firebase ID token>` on every route except
 | GET | `/v1/me/subscription` | — | the account's latest checkout (a template — **not** a shop's entitlement; read that from `/v1/sync/books`) |
 | GET | `/v1/agents/{agent_id}` | — | signed-in lookup: agent type + `allowed_roles` (optional `?books_id=` for already-purchased filter) |
 | POST | `/v1/ops/agents` | — | **ops** (`X-Ops-Token` / `Bearer ops:…` = `KHAYNJO_OPS_TOKEN`): create an internal agent |
-| GET | `/v1/ops/commissions` | — | **ops**: pending/owed commission ledger (read-only; payouts later) |
+| GET | `/v1/ops/commissions` | — | **ops**: sales agent shares (the 10% of a shop's first cloud year); `?status=unpaid` (default), `paid`, `void` (cancelled by a refund) or `all`; `&limit=` |
+| GET | `/v1/sales-agent` | Bearer | each shop of the account: its sales agent `recorded`, `can_add` (`until`), `ask_support` (past `SALES_AGENT_LATE_DAYS`, default 30, of paying the first cloud year) or `none` |
+| POST | `/v1/sales-agent` | Bearer | the owner adds the sales agent forgotten at checkout `{books_id, agent_id}`: once, within the window, for the shop's first paid year (as if entered at checkout) |
+| GET/POST | `/v1/ops/commissions/late` | — | **ops**: a shop's state `?books_id=`; add its sales agent after the window `{books_id, agent_id, note?}` (once the owner agreed) |
+| POST | `/v1/ops/commissions/{entry_id}/paid` | — | **ops**: record a share paid to its agent outside Khaynjo `{paid_on: "YYYY-MM-DD", method: "bank"\|"upi", reference, note?}`; only once, never for a cancelled share |
 | POST | `/v1/ops/entitlements/move` | — | **ops**: move a shop's paid year to another shop of the same account `{from_books_id, to_books_id}` (the target must have none) |
-| POST | `/v1/ops/entitlements/remove` | — | **ops**: remove a shop's entitlement `{books_id}` (after a refund) |
+| POST | `/v1/ops/entitlements/remove` | — | **ops**: remove a shop's entitlement `{books_id, keep_agent_share?}` (after a refund); the year's unpaid sales agent share is cancelled with it (`agent_share_cancelled`), one already paid is only listed (`agent_share_already_paid`) |
 | GET | `/v1/billing/config` | — | sandbox/live + providers; `paddle_customer_id` (ctm_…) of the account's last paid Paddle checkout, for Paddle.js `pwCustomer` |
 | POST | `/v1/billing/checkout` | — | start Paddle (or mock): `plan_id`, and for `live_cloud` the shop's `books_id` (+ `quota_gb`, `speed_mbps`); optional `agent_id` + `purchase_role` |
 | POST | `/v1/billing/confirm` | — | activate after overlay pay: `transaction_id` of a checkout this account started here, then asked of Paddle's API; answers `ok`, `plan_id`, `ends_at`, `outcome` |
@@ -521,6 +525,12 @@ the client gets `internal` or `gateway`.
 | `payout_not_due` | 409 | ops: that part of the agent's pay is not due yet, is held by a complaint, or was paid already |
 | `too_many_jobs` | 409 | onsite job: the account already has 5 open jobs |
 | `quote_over_max` | 400 | onsite job: the quote's total is above the job's maximum (`ONSITE_MAX_TOTAL_INR`, ₹10,000, unless support allowed more for the job) |
+| `agent_share_not_found` | 404 | ops: no sales agent share with that entry id |
+| `agent_share_already_paid` | 409 | ops: the agent share is already recorded as paid (it is never paid twice) |
+| `agent_share_cancelled` | 409 | ops: the agent share was cancelled by a refund; nothing is owed |
+| `sales_agent_not_open` | 409 | the shop has no paid first cloud year in force that a sales agent could be added to (never bought, a free house year, refunded) |
+| `sales_agent_recorded` | 409 | the shop's year already has its sales agent (it is never replaced here) |
+| `sales_agent_too_late` | 409 | a forgotten sales agent can be added on the account page within `SALES_AGENT_LATE_DAYS` (30) days of paying; after that Gotigin adds it |
 | `amount_not_payable` | 422 | onsite job: Paddle refused to charge the approved amount; support is mailed and changes the quote with the agent |
 
 ## AWS deploy

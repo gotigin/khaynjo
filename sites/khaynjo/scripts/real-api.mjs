@@ -917,6 +917,153 @@ async function onsiteCycle() {
   });
 }
 
+// --- A sales agent forgotten at checkout (/account "Your shops") -----------
+
+/** The sales agent box of each shop line on /account. */
+async function salesAgentUi(page) {
+  return page.evaluate(() =>
+    [...document.querySelectorAll("#shop-list .plan-row")].map((row) => ({
+      name: row.querySelector("strong")?.textContent || "",
+      box: row.querySelector(".sales-agent-box")?.textContent || "",
+      input: !!row.querySelector(".sales-agent-box input"),
+      msg: row.querySelector(".sales-agent-msg")?.textContent || "",
+    }))
+  );
+}
+
+async function salesAgentCycle() {
+  if (!OPS_TOKEN) {
+    pass("sales agent: skipped (no OPS_TOKEN)");
+    return;
+  }
+  const tag = Date.now();
+  const pw = "Test-pass-1234!";
+  const seller = `ag_late_${tag}`;
+  const helper = `ag_help_${tag}`;
+  for (const [id, type, name] of [
+    [seller, "sales", "Late Seller"],
+    [helper, "support", "Only Onsite"],
+  ]) {
+    const made = await opsCall("POST", "/v1/ops/agents", {
+      agent_id: id,
+      login_email: `${id}@example.test`,
+      display_name: name,
+      agent_type: type,
+    });
+    assert(`sales agent: ${type} agent made`, made.status === 200 || made.status === 201, JSON.stringify(made.json));
+  }
+  await withBrowser(async ({ page, errors }) => {
+    const owner = await freshAccount(page, `realapi-late-${tag}@example.test`, pw, true);
+    assert("sales agent: customer account made", owner.ok && owner.verified, owner.err || "");
+    const bought = randomUUID();
+    const unbought = randomUUID();
+    for (const [id, name] of [
+      [bought, "Paid Late Shop"],
+      [unbought, "Free Shop"],
+    ]) {
+      const r = await api("POST", "/v1/sync/books", { token: owner.token, body: { books_id: id, display_name: name } });
+      assert(`sales agent: ${name} registered`, r.status === 200 || r.status === 201, `${r.status}`);
+    }
+    // Paid without an agent id (mock payment, as the account page does).
+    const co = await api("POST", "/v1/billing/checkout", {
+      token: owner.token,
+      body: { plan_id: "live_cloud", books_id: bought, provider: "mock" },
+    });
+    const done = await api("POST", "/v1/billing/sandbox/complete", {
+      token: owner.token,
+      body: { checkout_id: co.json?.checkout_id },
+    });
+    assert("sales agent: first year paid without an agent", done.json?.outcome === "activated", JSON.stringify(done.json));
+
+    await page.goto(`${SITE}/account`);
+    const ready = await waitIn(page, () => document.querySelector("#shop-list .sales-agent-box input") !== null, 80);
+    let ui = await salesAgentUi(page);
+    const paidRow = ui.find((r) => r.name === "Paid Late Shop");
+    const freeRow = ui.find((r) => r.name === "Free Shop");
+    assert("sales agent: the paid shop offers to add the agent, with its last day", ready && paidRow?.input && /until/.test(paidRow.box), JSON.stringify(ui));
+    assert("sales agent: the page says onsite help has no time limit", /no time limit/.test(paidRow?.box || "") && /Onsite help from an agent/.test(paidRow?.box || ""), paidRow?.box);
+    assert("sales agent: a shop with no cloud year shows nothing", freeRow && freeRow.box === "", JSON.stringify(freeRow));
+    await shot(page, "sales-agent-1-can-add");
+
+    const tryAgent = async (id) => {
+      await page.evaluate((agentId) => {
+        const row = [...document.querySelectorAll("#shop-list .plan-row")].find((r) => r.querySelector("strong")?.textContent === "Paid Late Shop");
+        const input = row.querySelector(".sales-agent-box input");
+        input.value = agentId;
+        row.querySelector(".sales-agent-box button").click();
+      }, id);
+    };
+    await tryAgent(helper);
+    await waitIn(page, () => /does not sell/.test(document.querySelector(".sales-agent-msg")?.textContent || ""), 60);
+    ui = await salesAgentUi(page);
+    assert("sales agent: an onsite-only agent is refused in words", /does not sell cloud years/.test(ui.find((r) => r.name === "Paid Late Shop")?.msg || ""), JSON.stringify(ui));
+    await tryAgent("ag_nobody_at_all");
+    await waitIn(page, () => /No active agent/.test(document.querySelector(".sales-agent-msg")?.textContent || ""), 60);
+    assert("sales agent: an unknown id is refused in words", true);
+    await tryAgent(seller.toUpperCase());
+    const recorded = await waitIn(
+      page,
+      () => /Sales agent: Late Seller/.test(document.querySelector("#shop-list .sales-agent-box")?.textContent || ""),
+      80
+    );
+    ui = await salesAgentUi(page);
+    const after = ui.find((r) => r.name === "Paid Late Shop");
+    assert("sales agent: added, the shop now names its agent", recorded && after && !after.input && after.box.includes(seller), JSON.stringify(after));
+    await shot(page, "sales-agent-2-recorded");
+    const owed = await opsCall("GET", "/v1/ops/commissions?limit=500");
+    const share = (owed.json?.entries || []).find((e) => e.agent_id === seller);
+    assert("sales agent: Gotigin's list owes the agent 10% of the year", share && share.owed_paise === 50000 && share.status === "pending", JSON.stringify(share));
+
+    // Marked paid, then the year refunded: the paid share stays and is reported.
+    const paidMark = await opsCall("POST", `/v1/ops/commissions/${share?.entry_id}/paid`, {
+      paid_on: new Date().toISOString().slice(0, 10),
+      method: "bank",
+      reference: "NEFT-REALAPI",
+    });
+    assert("sales agent: share marked paid", paidMark.status === 200 && paidMark.json?.entry?.status === "paid", JSON.stringify(paidMark.json));
+    const twice = await opsCall("POST", `/v1/ops/commissions/${share?.entry_id}/paid`, { paid_on: "2026-12-29", method: "upi", reference: "x" });
+    assert("sales agent: never marked paid twice", twice.status === 409, `${twice.status}`);
+    const removed = await opsCall("POST", "/v1/ops/entitlements/remove", { books_id: bought });
+    assert(
+      "sales agent: refund leaves the paid share and reports it",
+      removed.status === 200 && (removed.json?.agent_share_cancelled || []).length === 0 && removed.json?.agent_share_already_paid?.[0]?.paid_reference === "NEFT-REALAPI",
+      JSON.stringify(removed.json)
+    );
+
+    // A refunded year with an unpaid share: cancelled; the page then shows nothing.
+    const third = randomUUID();
+    await api("POST", "/v1/sync/books", { token: owner.token, body: { books_id: third, display_name: "Refund Shop" } });
+    const co3 = await api("POST", "/v1/billing/checkout", {
+      token: owner.token,
+      body: { plan_id: "live_cloud", books_id: third, provider: "mock", agent_id: seller, purchase_role: "sales" },
+    });
+    await api("POST", "/v1/billing/sandbox/complete", { token: owner.token, body: { checkout_id: co3.json?.checkout_id } });
+    const cancelled = await opsCall("POST", "/v1/ops/entitlements/remove", { books_id: third });
+    assert("sales agent: a refund cancels the unpaid share", cancelled.json?.agent_share_cancelled?.[0]?.status === "void", JSON.stringify(cancelled.json));
+
+    // Hindi, phone width: the box is translated and fits.
+    const fourth = randomUUID();
+    await api("POST", "/v1/sync/books", { token: owner.token, body: { books_id: fourth, display_name: "Hindi Shop" } });
+    const co4 = await api("POST", "/v1/billing/checkout", { token: owner.token, body: { plan_id: "live_cloud", books_id: fourth, provider: "mock" } });
+    await api("POST", "/v1/billing/sandbox/complete", { token: owner.token, body: { checkout_id: co4.json?.checkout_id } });
+    await setWidth(page, 390);
+    await page.evaluate(() => localStorage.setItem("gotigin.site.lang", "hi"));
+    await page.goto(`${SITE}/account`);
+    const hindi = await waitIn(page, () => /[\u0900-\u097F]/.test(document.querySelector("#shop-list .sales-agent-box")?.textContent || ""), 80);
+    const fits = await page.evaluate(() => {
+      const b = document.querySelector("#shop-list .sales-agent-box");
+      return b ? b.scrollWidth <= b.clientWidth + 1 && document.documentElement.scrollWidth <= window.innerWidth + 1 : false;
+    });
+    assert("sales agent: Hindi box on a phone, nothing wider than the screen", hindi && fits);
+    await shot(page, "sales-agent-3-hindi-phone");
+    await page.evaluate(() => localStorage.removeItem("gotigin.site.lang"));
+    await setWidth(page, 1280);
+
+    const scriptErrors = errors.filter((e) => e && !/favicon|ResizeObserver|status of 4\d\d|Failed to load resource/i.test(e));
+    assert("sales agent: no page script errors", scriptErrors.length === 0, scriptErrors.slice(0, 3).join(" | "));
+  });
+}
+
 async function main() {
   const health = await api("GET", "/healthz");
   assert("API healthz", health.status === 200 && health.json?.ok === true, JSON.stringify(health.json));
@@ -1413,6 +1560,7 @@ async function main() {
 
   await deletionCycle();
   await onsiteCycle();
+  await salesAgentCycle();
 
   if (failed) {
     console.log(`REAL-API SITE RUN FAILED (${passed} passed, ${failed} failed)`);

@@ -368,3 +368,32 @@
   padding-left: 1.1rem;
   font-size: 0.9rem;
 }
+/* A shop's sales agent, or adding one forgotten at checkout (2026-12-29). */
+.plan-row .sales-agent-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.5rem 0.65rem;
+  border-left: 3px solid #eadfd8;
+  background: #fcf8f6;
+}
+.plan-row .sales-agent-box .sales-agent-line {
+  color: #3d2a22;
+}
+.plan-row .sales-agent-box .sales-agent-note {
+  font-size: 0.82rem;
+}
+.sales-agent-msg {
+  margin: 0;
+}
+.sales-agent-msg.is-bad {
+  color: #9a0e10;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

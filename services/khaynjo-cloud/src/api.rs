@@ -111,6 +111,18 @@ pub mod code {
     /// The quote's total is above the job's maximum (₹10,000 unless
     /// Gotigin allowed more).
     pub const QUOTE_OVER_MAX: &str = "quote_over_max";
+    /// No sales agent share with that entry id.
+    pub const AGENT_SHARE_NOT_FOUND: &str = "agent_share_not_found";
+    /// The agent share is already recorded as paid.
+    pub const AGENT_SHARE_ALREADY_PAID: &str = "agent_share_already_paid";
+    /// The agent share was cancelled by a refund: nothing is owed.
+    pub const AGENT_SHARE_CANCELLED: &str = "agent_share_cancelled";
+    /// The shop has no paid first cloud year in force to add a sales agent to.
+    pub const SALES_AGENT_NOT_OPEN: &str = "sales_agent_not_open";
+    /// The shop's year already has its sales agent.
+    pub const SALES_AGENT_RECORDED: &str = "sales_agent_recorded";
+    /// Too late to add the sales agent on the account page: Gotigin can.
+    pub const SALES_AGENT_TOO_LATE: &str = "sales_agent_too_late";
 
     /// Every code there is (the README lists the same set; a test compares).
     #[cfg(test)]
@@ -169,6 +181,12 @@ pub mod code {
         TOO_MANY_JOBS,
         AMOUNT_NOT_PAYABLE,
         QUOTE_OVER_MAX,
+        AGENT_SHARE_NOT_FOUND,
+        AGENT_SHARE_ALREADY_PAID,
+        AGENT_SHARE_CANCELLED,
+        SALES_AGENT_NOT_OPEN,
+        SALES_AGENT_RECORDED,
+        SALES_AGENT_TOO_LATE,
     ];
 }
 

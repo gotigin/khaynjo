@@ -172,6 +172,32 @@ Gotigin can agree another part with one agent (owner, 2026-12-28:
 `onsite-jobs.sh terms <agent> --sales 12`, 0 to 50%). A purchase keeps the
 rate its checkout started with; a later change never rewrites it.
 
+**After the payment (owner, 2026-12-29):**
+
+- **Agent id forgotten at checkout.** The customer can add it on
+  khaynjo.com/account under the shop for `SALES_AGENT_LATE_DAYS` (30) days
+  after paying the shop's first cloud year; the page shows until when.
+  After that the page asks them to write to support, and Gotigin adds it once
+  the owner agrees (`agent-shares.sh add-late <shop> <agent> "<note>"`). The
+  share is worked out as if the id had been entered at checkout (the year's
+  price at the agent's rate today). Only once per shop, only an agent who
+  sells (sales or sales & support), never for a free house year or a refunded
+  one, never to replace an agent already recorded. Onsite jobs have no such
+  window (§2.6).
+- **Paid to the agent.** Gotigin pays the share by bank or UPI, outside
+  Khaynjo, then records it: `agent-shares.sh paid <entry> bank|upi <ref>
+  [--on YYYY-MM-DD]`. A paid share leaves the owed list (`agent-shares.sh
+  list`) and can't be recorded twice.
+- **Refunded year.** When support removes a refunded year
+  (`/v1/ops/entitlements/remove`), the shop's unpaid share for that year is
+  cancelled at once (kept as `void`, with when and why). A share already
+  marked paid stays as it is and the answer lists it
+  (`agent_share_already_paid`): getting it back is between Gotigin and the
+  agent. A share paid but **not recorded** looks unpaid and is cancelled, so
+  record each payment when it is made. If the year taken away is not the
+  agent's (rare), `"keep_agent_share": true` leaves the share. A partial
+  refund keeps the year, so it changes no share by itself.
+
 **Changed 2026-12-24 (owner):** the old **Support 10%** and **Sales &
 Support 20%** roles are gone. Support (onsite help, shop setup, templates)
 depends on location, distance and effort, so it is a **per-job fee** that the
@@ -333,6 +359,7 @@ Settings (environment of the cloud task; defaults are the owner's rules):
 | `ONSITE_PAYOUT_PLAN` | `50@running+20,50@running+45` | The default payment plan for agents without their own |
 | `ONSITE_MAX_TOTAL_INR` | `10000` | Most a quote may total before tax, in rupees (an agent's own: `terms --max`; one job: `max`) |
 | `SALES_COMMISSION_BPS` | `1000` | A sales agent's part of a shop's first cloud year, 0 to 5000 (an agent's own: `terms --sales`) |
+| `SALES_AGENT_LATE_DAYS` | `30` | Days after paying a shop's first cloud year in which the customer can add a forgotten sales agent id on the account page, 0 to 365 (0 = only Gotigin) |
 | `ONSITE_MAX_SUPPORT_DAYS` | `45` | Most support days a quote may include |
 | `ONSITE_AUTO_RUNNING_DAYS` | `7` | Days after "done" before silence counts as "running" |
 | `ONSITE_REFUND_GOTIGIN_SHARE` | `0` | `1` = an ordinary refund also gives back Gotigin's share |

@@ -699,45 +699,166 @@ pub struct CommissionOwedRow {
     pub owed_paise: i64,
     pub status: String,
     pub created_at: DateTime<Utc>,
+    pub paid_on: Option<chrono::NaiveDate>,
+    pub paid_method: Option<String>,
+    pub paid_reference: Option<String>,
+    pub paid_note: Option<String>,
+    pub voided_at: Option<DateTime<Utc>>,
+    pub void_reason: Option<String>,
 }
 
-/// Pending / owed commission rows (append-only ledger; payouts later).
+/// Which agent shares a list shows.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CommissionFilter {
+    /// Still to pay (`pending` / `owed`): the default.
+    Unpaid,
+    Paid,
+    /// Cancelled by a refund.
+    Void,
+    All,
+}
+
+impl CommissionFilter {
+    pub fn parse(raw: Option<&str>) -> Option<Self> {
+        match raw.map(str::trim).unwrap_or("") {
+            "" | "unpaid" | "owed" => Some(Self::Unpaid),
+            "paid" => Some(Self::Paid),
+            "void" | "cancelled" => Some(Self::Void),
+            "all" => Some(Self::All),
+            _ => None,
+        }
+    }
+
+    fn statuses(self) -> &'static [&'static str] {
+        match self {
+            Self::Unpaid => &["pending", "owed"],
+            Self::Paid => &["paid"],
+            Self::Void => &["void"],
+            Self::All => &["pending", "owed", "paid", "void"],
+        }
+    }
+}
+
+const COMMISSION_COLUMNS: &str = "e.entry_id, e.person_id, p.agent_id, e.checkout_id, e.books_id, \
+     e.purchase_role, e.rate_bps, e.selling_price_paise, e.owed_paise, e.status, e.created_at, \
+     e.paid_on, e.paid_method, e.paid_reference, e.paid_note, e.voided_at, e.void_reason";
+
+fn commission_from_row(r: &PgRow) -> CommissionOwedRow {
+    CommissionOwedRow {
+        entry_id: r.get("entry_id"),
+        person_id: r.get("person_id"),
+        agent_id: r.try_get::<Option<String>, _>("agent_id").ok().flatten().unwrap_or_default(),
+        checkout_id: r.get("checkout_id"),
+        books_id: r.get("books_id"),
+        purchase_role: r.get("purchase_role"),
+        rate_bps: r.get("rate_bps"),
+        selling_price_paise: r.get("selling_price_paise"),
+        owed_paise: r.get("owed_paise"),
+        status: r.get("status"),
+        created_at: r.get("created_at"),
+        paid_on: r.try_get("paid_on").ok().flatten(),
+        paid_method: r.try_get("paid_method").ok().flatten(),
+        paid_reference: r.try_get("paid_reference").ok().flatten(),
+        paid_note: r.try_get("paid_note").ok().flatten(),
+        voided_at: r.try_get("voided_at").ok().flatten(),
+        void_reason: r.try_get("void_reason").ok().flatten(),
+    }
+}
+
+/// Sales agent shares, newest first (unpaid by default).
 pub async fn list_commission_owed(
     pool: &PgPool,
+    filter: CommissionFilter,
     limit: i64,
 ) -> Result<Vec<CommissionOwedRow>, sqlx::Error> {
     let limit = limit.clamp(1, 500);
-    let rows = sqlx::query(
-        r#"
-        SELECT e.entry_id, e.person_id, p.agent_id, e.checkout_id, e.books_id,
-               e.purchase_role, e.rate_bps, e.selling_price_paise, e.owed_paise,
-               e.status, e.created_at
-        FROM agent_commission_entries e
-        JOIN internal_people p ON p.person_id = e.person_id
-        WHERE e.status IN ('pending', 'owed')
-        ORDER BY e.created_at DESC
-        LIMIT $1
-        "#,
-    )
+    let statuses: Vec<String> = filter.statuses().iter().map(|s| s.to_string()).collect();
+    let rows = sqlx::query(&format!(
+        "SELECT {COMMISSION_COLUMNS} FROM agent_commission_entries e \
+         JOIN internal_people p ON p.person_id = e.person_id \
+         WHERE e.status = ANY($1) ORDER BY e.created_at DESC LIMIT $2"
+    ))
+    .bind(&statuses)
     .bind(limit)
     .fetch_all(pool)
     .await?;
-    Ok(rows
-        .into_iter()
-        .map(|r| CommissionOwedRow {
-            entry_id: r.get("entry_id"),
-            person_id: r.get("person_id"),
-            agent_id: r.get("agent_id"),
-            checkout_id: r.get("checkout_id"),
-            books_id: r.get("books_id"),
-            purchase_role: r.get("purchase_role"),
-            rate_bps: r.get("rate_bps"),
-            selling_price_paise: r.get("selling_price_paise"),
-            owed_paise: r.get("owed_paise"),
-            status: r.get("status"),
-            created_at: r.get("created_at"),
-        })
-        .collect())
+    Ok(rows.iter().map(commission_from_row).collect())
+}
+
+/// How a share was paid to the agent (outside Khaynjo).
+#[derive(Debug, Clone)]
+pub struct CommissionPayment {
+    pub paid_on: chrono::NaiveDate,
+    /// `bank` or `upi`.
+    pub method: String,
+    pub reference: String,
+    pub note: String,
+}
+
+#[derive(Debug)]
+pub enum MarkCommissionPaidError {
+    NotFound,
+    AlreadyPaid(CommissionOwedRow),
+    /// Cancelled by a refund: nothing is owed.
+    Cancelled,
+    Db(sqlx::Error),
+}
+
+impl From<sqlx::Error> for MarkCommissionPaidError {
+    fn from(e: sqlx::Error) -> Self {
+        Self::Db(e)
+    }
+}
+
+async fn commission_by_id(conn: &mut sqlx::PgConnection, entry_id: Uuid) -> Result<CommissionOwedRow, sqlx::Error> {
+    let row = sqlx::query(&format!(
+        "SELECT {COMMISSION_COLUMNS} FROM agent_commission_entries e \
+         JOIN internal_people p ON p.person_id = e.person_id WHERE e.entry_id = $1"
+    ))
+    .bind(entry_id)
+    .fetch_one(&mut *conn)
+    .await?;
+    Ok(commission_from_row(&row))
+}
+
+/// Record that an unpaid share was paid to its agent. Only once: a share
+/// already paid, or cancelled by a refund, is refused and left as it is.
+pub async fn mark_commission_paid(
+    pool: &PgPool,
+    entry_id: Uuid,
+    payment: &CommissionPayment,
+) -> Result<CommissionOwedRow, MarkCommissionPaidError> {
+    let mut tx = pool.begin().await?;
+    let status: Option<String> =
+        sqlx::query_scalar("SELECT status FROM agent_commission_entries WHERE entry_id = $1 FOR UPDATE")
+            .bind(entry_id)
+            .fetch_optional(&mut *tx)
+            .await?;
+    match status.as_deref() {
+        None => return Err(MarkCommissionPaidError::NotFound),
+        Some("paid") => return Err(MarkCommissionPaidError::AlreadyPaid(commission_by_id(&mut tx, entry_id).await?)),
+        Some("void") => return Err(MarkCommissionPaidError::Cancelled),
+        Some(_) => {}
+    }
+    sqlx::query(
+        r#"
+        UPDATE agent_commission_entries
+        SET status = 'paid', paid_on = $2, paid_method = $3, paid_reference = $4,
+            paid_note = NULLIF($5, ''), paid_recorded_at = now()
+        WHERE entry_id = $1
+        "#,
+    )
+    .bind(entry_id)
+    .bind(payment.paid_on)
+    .bind(&payment.method)
+    .bind(&payment.reference)
+    .bind(&payment.note)
+    .execute(&mut *tx)
+    .await?;
+    let row = commission_by_id(&mut tx, entry_id).await?;
+    tx.commit().await?;
+    tracing::info!(%entry_id, agent_id = %row.agent_id, owed_paise = row.owed_paise, method = %payment.method, "ops: an agent share was recorded as paid");
+    Ok(row)
 }
 
 pub async fn set_checkout_agent(
@@ -1529,14 +1650,32 @@ pub async fn ops_move_shop_entitlement(
     Ok(moved)
 }
 
+/// What a refund did to the shop's sales agent share.
+#[derive(Debug, Clone, Default)]
+pub struct RefundedAgentShares {
+    /// Not paid yet: now cancelled (`void`).
+    pub cancelled: Vec<CommissionOwedRow>,
+    /// Already paid to the agent: left as it is. Getting it back is a
+    /// matter between Gotigin and the agent.
+    pub already_paid: Vec<CommissionOwedRow>,
+}
+
 /// Support removes a shop's entitlement (a refunded payment or a charge
 /// back: a refund in Paddle does not take the year away by itself). The
 /// shop's cloud copy stays; its sync is refused as for a shop that never
 /// bought, and it can buy again. Gives back the row that was removed.
+///
+/// A refunded year earns its sales agent nothing (owner, 2026-12-29): the
+/// shop's agent share that is not paid yet (`pending` / `owed`) and whose
+/// year had not ended is set to `void` in the same transaction, unless
+/// `keep_agent_share` (the year being taken away is not the agent's one).
+/// A share already marked `paid` is never touched, only reported. Gives
+/// back what was cancelled and what was already paid.
 pub async fn ops_remove_shop_entitlement(
     pool: &PgPool,
     books_id: Uuid,
-) -> Result<ShopEntitlementRow, OpsEntitlementError> {
+    keep_agent_share: bool,
+) -> Result<(ShopEntitlementRow, RefundedAgentShares), OpsEntitlementError> {
     let owner = book_owner(pool, books_id).await?.ok_or(OpsEntitlementError::NotRegistered(books_id))?;
     let mut tx = pool.begin().await?;
     lock_account_template(&mut tx, owner).await?;
@@ -1544,13 +1683,77 @@ pub async fn ops_remove_shop_entitlement(
     let row = shop_entitlement_for(&mut *tx, books_id)
         .await?
         .ok_or(OpsEntitlementError::NoEntitlement(books_id))?;
+    // The payment behind the year: a year moved here from another shop
+    // keeps the shop id it was paid for on its checkout and its share.
+    let last_checkout: Option<Uuid> =
+        sqlx::query_scalar("SELECT last_checkout_id FROM shop_entitlements WHERE books_id = $1")
+            .bind(books_id)
+            .fetch_one(&mut *tx)
+            .await?;
     sqlx::query("DELETE FROM shop_entitlements WHERE books_id = $1")
         .bind(books_id)
         .execute(&mut *tx)
         .await?;
+    let shares = if keep_agent_share {
+        RefundedAgentShares::default()
+    } else {
+        cancel_unpaid_agent_share(&mut tx, books_id, last_checkout).await?
+    };
     tx.commit().await?;
     tracing::warn!(%books_id, account_id = %owner, plan_id = %row.plan_id, ends_at = ?row.ends_at, "ops: a shop's entitlement was removed");
-    Ok(row)
+    for c in &shares.cancelled {
+        tracing::warn!(%books_id, agent_id = %c.agent_id, checkout_id = %c.checkout_id, owed_paise = c.owed_paise, "ops: a refunded year's unpaid agent share was cancelled");
+    }
+    for c in &shares.already_paid {
+        tracing::warn!(%books_id, agent_id = %c.agent_id, checkout_id = %c.checkout_id, owed_paise = c.owed_paise, "ops: a refunded year's agent share was already paid; left as it is");
+    }
+    Ok((row, shares))
+}
+
+/// Void the shop's unpaid agent share whose year (a year from the payment
+/// that earned it) has not ended, and list the one already paid. An agent
+/// share is only ever earned by a shop's first live year, so a later year
+/// refunded after that one ended leaves the agent's share as it is.
+async fn cancel_unpaid_agent_share(
+    conn: &mut sqlx::PgConnection,
+    books_id: Uuid,
+    last_checkout: Option<Uuid>,
+) -> Result<RefundedAgentShares, sqlx::Error> {
+    // $1 the shop, $2 the payment behind its year.
+    let in_year = "(e.books_id = $1 OR e.checkout_id = $2) \
+         AND e.checkout_id IN (SELECT c.checkout_id FROM billing_checkouts c \
+             WHERE (c.books_id = $1 OR c.checkout_id = $2) \
+               AND COALESCE(c.completed_at, c.created_at) + interval '1 year' > now())";
+    let ids: Vec<Uuid> = sqlx::query_scalar(&format!(
+        "UPDATE agent_commission_entries e \
+         SET status = 'void', voided_at = now(), void_reason = 'year refunded' \
+         WHERE {in_year} AND e.status IN ('pending', 'owed') RETURNING e.entry_id"
+    ))
+    .bind(books_id)
+    .bind(last_checkout)
+    .fetch_all(&mut *conn)
+    .await?;
+    let rows = sqlx::query(&format!(
+        "SELECT {COMMISSION_COLUMNS} FROM agent_commission_entries e \
+         JOIN internal_people p ON p.person_id = e.person_id \
+         WHERE (e.entry_id = ANY($3)) OR ({in_year} AND e.status = 'paid') \
+         ORDER BY e.created_at"
+    ))
+    .bind(books_id)
+    .bind(last_checkout)
+    .bind(&ids)
+    .fetch_all(&mut *conn)
+    .await?;
+    let mut out = RefundedAgentShares::default();
+    for r in &rows {
+        let row = commission_from_row(r);
+        if row.status == "paid" {
+            out.already_paid.push(row);
+        } else {
+            out.cancelled.push(row);
+        }
+    }
+    Ok(out)
 }
 
 /// Whether `account_id` owns the shop `books_id`.
