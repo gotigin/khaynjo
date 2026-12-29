@@ -20015,6 +20015,28 @@ mod tests {
             .unwrap();
         assert_eq!(store.customer_balance(&geeta.id).unwrap(), 0);
 
+        // Amended again and again on credit: the customer owes the bill's
+        // latest total once, an advance they had covers it first, and a void
+        // afterwards takes all of it off.
+        let mina = store.add_customer("Mina", "").unwrap();
+        store.settle_credit_against(&mina.id, 1000, PayMethod::Cash, &owner, "advance", None).unwrap();
+        assert_eq!(store.customer_balance(&mina.id).unwrap(), -1000);
+        let on_credit = store
+            .finalize_sale(&bill(2).to_sale_draft().unwrap(), PayMethod::Credit, None, Some(&mina.id), &owner)
+            .unwrap();
+        assert_eq!(store.customer_balance(&mina.id).unwrap(), 5000);
+        for rupees in [40, 45, 45, 50] {
+            let now = store.get_sale(&on_credit.id).unwrap().unwrap();
+            let mut c = Cart::from_sale(&now);
+            c.set_charge_total(Money::from_rupees(rupees)).unwrap();
+            store
+                .amend_sale(&on_credit.id, &c.to_sale_draft().unwrap(), PayMethod::Credit, "price", &owner)
+                .unwrap();
+            assert_eq!(store.customer_balance(&mina.id).unwrap(), rupees * 100 - 1000, "after ₹{rupees}");
+        }
+        store.void_sale(&on_credit.id, "wrong table", &owner).unwrap();
+        assert_eq!(store.customer_balance(&mina.id).unwrap(), -1000);
+
         // Credit needs a customer on the bill.
         let walk_in = store
             .finalize_sale(&bill(1).to_sale_draft().unwrap(), PayMethod::Cash, None, None, &owner)
