@@ -964,6 +964,20 @@ fn product_columns(width: f64) -> usize {
         .clamp(1, PRODUCT_MAX_COLUMNS)
 }
 
+/// Width of one card in a row of `cols` across a list `width` wide.
+fn product_card_width(width: f64, cols: usize) -> f64 {
+    let cols = cols.max(1) as f64;
+    ((width - PRODUCT_LIST_BAR_LANE - PRODUCT_TILE_GAP * (cols - 1.0)) / cols).max(0.0)
+}
+
+/// Menu-screen card photo strip: about two fifths of the card, so a wide
+/// card (two across on a tablet) gets a bigger photo instead of a strip of
+/// empty cream, and a narrow one still leaves the text side room for a
+/// two-line name and a one-line "Mark unavailable".
+fn menu_card_photo_width(card_w: f64) -> f64 {
+    (card_w * 0.4).clamp(120.0, 210.0)
+}
+
 /// Tiles per row the menu window's grid last drew with (taps map a row and
 /// column back to a dish with it).
 fn product_grid_cols() -> &'static Mutex<usize> {

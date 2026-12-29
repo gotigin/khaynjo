@@ -434,16 +434,18 @@ impl Widget for MenuList {
         // Same column rule as Add dishes. A row is one line of cards, not
         // one dish — taps map with `menu_grid_cols`.
         let width = cx.turtle().next_walk_width(walk.width, walk.margin);
-        let cols = product_columns(if width.is_finite() && width > 0.0 {
+        let list_w = if width.is_finite() && width > 0.0 {
             width
         } else {
             *content_width().lock().unwrap()
-        });
+        };
+        let cols = product_columns(list_w);
+        let photo_w = menu_card_photo_width(product_card_width(list_w, cols));
         *menu_grid_cols().lock().unwrap() = cols;
         let grid_rows = count.div_ceil(cols.max(1));
-        // MenuCard outer is 240 (228 tile + 12 gap band). PortalList ignores
+        // MenuCard outer is 272 (256 card + 16 gap band). PortalList ignores
         // layout.spacing between items — the empty band is the visible gap.
-        const ROW: f64 = 240.0;
+        const ROW: f64 = 272.0;
         const GAP: f64 = 0.0;
         let (first, last) = page_window(cx.turtle().pos().y, grid_rows, ROW, GAP);
         let walk = Walk {
@@ -474,6 +476,9 @@ impl Widget for MenuList {
                             continue;
                         }
                         let tile = slot.view(cx, ids!(tile));
+                        if let Some(mut photo) = tile.view(cx, ids!(photo_box)).borrow_mut() {
+                            photo.walk.width = Size::Fixed(photo_w);
+                        }
                         let Some(product) = products.get(item_id * cols + col) else {
                             tile.set_visible(cx, false);
                             continue;
@@ -562,15 +567,17 @@ impl Widget for RemovedList {
         };
         let count = products.len();
         let width = cx.turtle().next_walk_width(walk.width, walk.margin);
-        let cols = product_columns(if width.is_finite() && width > 0.0 {
+        let list_w = if width.is_finite() && width > 0.0 {
             width
         } else {
             *content_width().lock().unwrap()
-        });
+        };
+        let cols = product_columns(list_w);
+        let photo_w = menu_card_photo_width(product_card_width(list_w, cols));
         *removed_grid_cols().lock().unwrap() = cols;
         let grid_rows = count.div_ceil(cols.max(1));
-        // Same pitch as MenuList (228 tile + 12 gap band).
-        const ROW: f64 = 240.0;
+        // Same pitch as MenuList (256 card + 16 gap band).
+        const ROW: f64 = 272.0;
         const GAP: f64 = 0.0;
         let walk = Walk {
             height: Size::Fixed(list_content_height(grid_rows, ROW, GAP)),
@@ -593,6 +600,9 @@ impl Widget for RemovedList {
                             continue;
                         }
                         let tile = slot.view(cx, ids!(tile));
+                        if let Some(mut photo) = tile.view(cx, ids!(photo_box)).borrow_mut() {
+                            photo.walk.width = Size::Fixed(photo_w);
+                        }
                         let Some(product) = products.get(item_id * cols + col) else {
                             tile.set_visible(cx, false);
                             continue;

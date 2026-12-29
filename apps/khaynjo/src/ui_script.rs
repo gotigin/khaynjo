@@ -1909,7 +1909,7 @@ script_mod! {
     // name what the script has already defined (a too-early use is a
     // runtime `[E] variable … not found in scope`, the card then draws
     // without those children — found 2026-11-21 by the UI smoke).
-    let DraftDeskCard = RoundedView{
+    let DraftDeskTile = RoundedView{
         cursor: MouseCursor.Hand
         width: Fill height: Fit
         padding: Inset{left: 12. right: 12. top: 12. bottom: 12.}
@@ -1959,6 +1959,12 @@ script_mod! {
             draw_text.text_style.font_size: 11.
         }
         discard_draft := StackLightBtn{text: "Discard"}
+    }
+    // A slot with no draft keeps its width (only its tile hides), so one
+    // draft is one column wide at 2 / 3 / 4 col instead of the full row.
+    let DraftDeskCard = View{
+        width: Fill height: Fit
+        tile := DraftDeskTile{}
     }
 
     // Screen title + ℹ tip (CalloutTooltip via app_callout). Docs stay off the
@@ -2346,8 +2352,9 @@ script_mod! {
 
     // One dish in the menu window. The photo is the whole card (cropped to
     // fill, rounded with the card); a dark wash at the bottom carries the
-    // name and, always on the same baseline, the price. No photo: a red
-    // card with the dish's initials. A tap anywhere on the card adds one;
+    // name and, always on the same baseline, the price. No photo: a soft cream
+    // plate with the initials in brand red (the old dark red block looked
+    // heavy). A tap anywhere on the card adds one;
     // once the dish is on the order the − n + pill shows at the top and the
     // card wears a gold edge. A sold-out dish is dimmed. Layers are stacked and shown by state,
     // because a DSL colour cannot be restyled at runtime.
@@ -2379,21 +2386,21 @@ script_mod! {
                         width: Fill height: Fill
                         padding: Inset{top: 16.}
                         align: Align{x: 0.5 y: 0.}
-                        draw_bg.color: #xB43A12
-                        draw_bg.color_2: #x69090C
+                        draw_bg.color: #xF6E4D8
+                        draw_bg.color_2: #xEBCDBD
                         draw_bg.border_radius: 16.
                         initials_plate := RoundedView{
                             width: 60 height: 60
                             align: Align{x: 0.5 y: 0.5}
-                            draw_bg.color: #xFFFFFF24
+                            draw_bg.color: #xFFFFFFB3
                             draw_bg.border_radius: 30.
                             draw_bg.border_size: 1.5
-                            draw_bg.border_color: #xFFFFFF66
+                            draw_bg.border_color: #x9A0E1033
                             thumb_initials := Label{
                                 width: Fit height: Fit
                                 text: ""
-                                draw_text.color: #xFFFFFF
-                                draw_text.text_style.font_size: 20.
+                                draw_text.color: #x9A0E10
+                                draw_text.text_style: theme.font_bold{font_size: 20.}
                             }
                         }
                     }
@@ -2797,15 +2804,21 @@ script_mod! {
     // the left, name and price on the cream, as many across as fit.
     // Remove / Unavailable / Restore stay on the card (they are the menu's
     // own actions). Fixed height: Overlay+Fit collapses the list.
-    // 228 tall: a two-line dish name ("Butter Chicken", "Mineral Water")
-    // plus price, stock and a two-line "Mark unavailable" button. At 176
-    // the name's second line ran under the price or pushed the button off
-    // the card; at 200 the wrapped button was cut.
+    // Outer 272 = a 256 card + a 16 gap under it (PortalList ignores
+    // spacing, so the gap is part of the item; ROW in MenuList and
+    // RemovedList must match). Top: photo (about two fifths of the card,
+    // menu_card_photo_width) | name, other name, then price and stock
+    // pinned low so they line up across a row. Bottom: the action across
+    // the whole card. In the old half-and-half card a two-line Gujarati
+    // name, the English name, price, stock and a wrapped "Mark
+    // unavailable" ran past the bottom and the button was cut; with the
+    // action across the full width even Malayalam fits on one line.
     let MenuCard = View{
-        width: Fill height: 228
+        width: Fill height: 272
+        flow: Down
         tile := View{
             cursor: MouseCursor.Hand
-            width: Fill height: 228
+            width: Fill height: 256
             flow: Overlay
             RoundedView{
                 width: Fill height: Fill
@@ -2814,180 +2827,194 @@ script_mod! {
                 draw_bg.border_radius: 16.
             }
             View{
-                width: Fill height: 228
-                flow: Right spacing: 0
+                width: Fill height: Fill
+                flow: Down spacing: 0
                 View{
                     width: Fill height: Fill
-                    flow: Overlay
-                    RoundedView{
-                        width: Fill height: Fill
-                        align: Align{x: 0.5 y: 0.5}
-                        draw_bg.color: #xB43A12
-                        draw_bg.color_2: #x69090C
-                        draw_bg.border_radius: 16.
-                        initials_plate := RoundedView{
-                            width: 60 height: 60
+                    flow: Right spacing: 0
+                    // Width set per row from the card width (menu_card_photo_width).
+                    photo_box := View{
+                        width: 128 height: Fill
+                        margin: Inset{left: 8. top: 8.}
+                        flow: Overlay
+                        // No photo: a soft cream plate with the initials in the
+                        // brand red (a full dark red block looked heavy next to
+                        // the photos).
+                        RoundedView{
+                            width: Fill height: Fill
                             align: Align{x: 0.5 y: 0.5}
-                            draw_bg.color: #xFFFFFF24
-                            draw_bg.border_radius: 30.
-                            draw_bg.border_size: 1.5
-                            draw_bg.border_color: #xFFFFFF66
-                            thumb_initials := Label{
-                                width: Fit height: Fit
-                                text: ""
-                                draw_text.color: #xFFFFFF
-                                draw_text.text_style.font_size: 20.
+                            draw_bg.color: #xF6E4D8
+                            draw_bg.color_2: #xEBCDBD
+                            draw_bg.border_radius: 12.
+                            initials_plate := RoundedView{
+                                width: 64 height: 64
+                                align: Align{x: 0.5 y: 0.5}
+                                draw_bg.color: #xFFFFFFB3
+                                draw_bg.border_radius: 32.
+                                draw_bg.border_size: 1.5
+                                draw_bg.border_color: #x9A0E1033
+                                thumb_initials := Label{
+                                    width: Fit height: Fit
+                                    text: ""
+                                    draw_text.color: #x9A0E10
+                                    draw_text.text_style: theme.font_bold{font_size: 20.}
+                                }
                             }
                         }
-                    }
-                    thumb := Image{
-                        width: Fill height: Fill
-                        fit: ImageFit.CropToFill
-                        visible: false
-                        draw_bg +: {
-                            radius: uniform(16.0)
-                            pixel: fn() {
-                                let sdf = Sdf2d.viewport(self.pos * self.rect_size)
-                                sdf.box(0., 0., self.rect_size.x, self.rect_size.y, self.radius)
-                                sdf.fill(self.get_color())
-                                return sdf.result
-                            }
-                        }
-                    }
-                    dim := RoundedView{
-                        visible: false
-                        width: Fill height: Fill
-                        draw_bg.color: #x1A050540
-                        draw_bg.border_radius: 16.
-                    }
-                    View{
-                        width: Fill height: Fit
-                        flow: Right
-                        align: Align{x: 1.0 y: 0.0}
-                        padding: Inset{top: 8. right: 8.}
-                        remove := CloseIconBtn{
-                            width: 32 height: 32
+                        thumb := Image{
+                            width: Fill height: Fill
+                            fit: ImageFit.CropToFill
+                            visible: false
                             draw_bg +: {
-                                mark_color: #xffffff
-                                color: #x1A0A08CC
-                                color_hover: #x9A0E10
-                                color_down: #x69090C
-                                color_focus: #x1A0A08CC
-                                color_2: #x1A0A08CC
-                                color_2_hover: #x9A0E10
-                                color_2_down: #x69090C
-                                color_2_focus: #x1A0A08CC
-                                border_color: #xFFFFFF88
-                                border_radius: 16.
-                                border_size: 1.
+                                radius: uniform(12.0)
+                                pixel: fn() {
+                                    let sdf = Sdf2d.viewport(self.pos * self.rect_size)
+                                    sdf.box(0., 0., self.rect_size.x, self.rect_size.y, self.radius)
+                                    sdf.fill(self.get_color())
+                                    return sdf.result
+                                }
+                            }
+                        }
+                        dim := RoundedView{
+                            visible: false
+                            width: Fill height: Fill
+                            draw_bg.color: #x1A050540
+                            draw_bg.border_radius: 12.
+                        }
+                        View{
+                            width: Fill height: Fit
+                            flow: Right
+                            align: Align{x: 1.0 y: 0.0}
+                            padding: Inset{top: 8. right: 8.}
+                            remove := CloseIconBtn{
+                                width: 32 height: 32
+                                draw_bg +: {
+                                    mark_color: #xffffff
+                                    color: #x1A0A08CC
+                                    color_hover: #x9A0E10
+                                    color_down: #x69090C
+                                    color_focus: #x1A0A08CC
+                                    color_2: #x1A0A08CC
+                                    color_2_hover: #x9A0E10
+                                    color_2_down: #x69090C
+                                    color_2_focus: #x1A0A08CC
+                                    border_color: #xFFFFFF88
+                                    border_radius: 16.
+                                    border_size: 1.
+                                }
                             }
                         }
                     }
-                }
-                View{
-                    width: Fill height: Fill
-                    flow: Down spacing: 2
-                    padding: Inset{left: 12. right: 10. top: 10. bottom: 10.}
                     View{
-                        width: Fill height: Fit
+                        width: Fill height: Fill
                         flow: Down spacing: 2
-                        name := Label{
+                        padding: Inset{left: 14. right: 12. top: 10. bottom: 0.}
+                        View{
+                            width: Fill height: Fill
+                            flow: Down spacing: 2
+                            name := Label{
+                                width: Fill
+                                text: "Item"
+                                flow: Right{wrap: true}
+                                max_lines: 2
+                                text_overflow: Ellipsis
+                                draw_text.color: #x260B08
+                                draw_text.text_style: theme.font_bold{font_size: 14.}
+                            }
+                            alias := Label{
+                                visible: false
+                                width: Fill
+                                text: ""
+                                flow: Right{wrap: true}
+                                max_lines: 1
+                                text_overflow: Ellipsis
+                                draw_text.color: #x6B4A3F
+                                draw_text.text_style.font_size: 12.
+                            }
+                        }
+                        price := Label{
                             width: Fill
-                            text: "Item"
-                            flow: Right{wrap: true}
-                            max_lines: 2
-                            text_overflow: Ellipsis
-                            draw_text.color: #x260B08
+                            text: "0"
+                            flow: Right{wrap: false}
+                            max_lines: 1
+                            draw_text.color: #x9A0E10
                             draw_text.text_style: theme.font_bold{font_size: 14.}
                         }
-                        alias := Label{
-                            visible: false
+                        // Two lines: "Marked unavailable" (and longer
+                        // languages) is never cut on the narrowest card.
+                        stock := Label{
                             width: Fill
-                            text: ""
+                            text: " "
                             flow: Right{wrap: true}
-                            max_lines: 1
+                            max_lines: 2
                             text_overflow: Ellipsis
                             draw_text.color: #x6B4A3F
                             draw_text.text_style.font_size: 12.
                         }
                     }
-                    price := Label{
-                        width: Fill
-                        text: "0"
-                        flow: Right{wrap: false}
-                        max_lines: 1
-                        draw_text.color: #x9A0E10
-                        draw_text.text_style: theme.font_bold{font_size: 14.}
-                    }
-                    stock := Label{
-                        width: Fill
-                        text: " "
-                        flow: Right{wrap: true}
-                        max_lines: 1
-                        text_overflow: Ellipsis
-                        draw_text.color: #x6B4A3F
-                        draw_text.text_style.font_size: 12.
-                    }
-                    View{
+                }
+                // Footer across the whole card: the action gets the full
+                // width, so even Malayalam / Odia wrap to two lines at most
+                // and never squeeze the name.
+                View{
+                    width: Fill height: Fit
+                    flow: Right spacing: 8
+                    align: Align{y: 0.5}
+                    padding: Inset{left: 8. right: 8. top: 8. bottom: 8.}
+                    // Fill + wrap: "Mark unavailable" (and longer
+                    // languages) wraps inside the card, never past it.
+                    sold_out := Button{
+                        text: "Mark unavailable"
                         width: Fill height: Fit
-                        flow: Right spacing: 8
-                        align: Align{y: 0.5}
-                        margin: Inset{top: 4.}
-                        // Fill + wrap: "Mark unavailable" (and longer
-                        // languages) wraps inside the card, never past it.
-                        sold_out := Button{
-                            text: "Mark unavailable"
-                            width: Fill height: Fit
-                            flow: Right{wrap: true}
-                            align: Align{x: 0.5 y: 0.5}
-                            padding: Inset{left: 8. right: 8. top: 5. bottom: 5.}
-                            draw_bg +: {
-                                color: #xFFF8F3
-                                color_hover: #xF3E3DA
-                                color_down: #xE8D0C4
-                                color_focus: #xFFF8F3
-                                color_2: #xFFF8F3
-                                color_2_hover: #xF3E3DA
-                                color_2_down: #xE8D0C4
-                                color_2_focus: #xFFF8F3
-                                border_color: #x9A0E10
-                                border_radius: 10.
-                                border_size: 1.
-                            }
-                            draw_text +: {
-                                color: #x9A0E10
-                                color_hover: #x9A0E10
-                                color_down: #x69090C
-                                color_focus: #x9A0E10
-                                text_style +: {font_size: 12.}
-                            }
+                        flow: Right{wrap: true}
+                        align: Align{x: 0.5 y: 0.5}
+                        padding: Inset{left: 8. right: 8. top: 9. bottom: 9.}
+                        draw_bg +: {
+                            color: #xFFF8F3
+                            color_hover: #xF3E3DA
+                            color_down: #xE8D0C4
+                            color_focus: #xFFF8F3
+                            color_2: #xFFF8F3
+                            color_2_hover: #xF3E3DA
+                            color_2_down: #xE8D0C4
+                            color_2_focus: #xFFF8F3
+                            border_color: #x9A0E10
+                            border_radius: 10.
+                            border_size: 1.
                         }
-                        restore := Button{
-                            text: "Restore"
-                            width: Fit height: 28
-                            visible: false
-                            align: Align{x: 0.5 y: 0.5}
-                            padding: Inset{left: 10. right: 10. top: 4. bottom: 4.}
-                            draw_bg +: {
-                                color: #x9A0E10
-                                color_hover: #xB43A12
-                                color_down: #x69090C
-                                color_focus: #x9A0E10
-                                color_2: #x9A0E10
-                                color_2_hover: #xB43A12
-                                color_2_down: #x69090C
-                                color_2_focus: #x9A0E10
-                                border_color: #x9A0E10
-                                border_radius: 10.
-                                border_size: 0.
-                            }
-                            draw_text +: {
-                                color: #xffffff
-                                color_hover: #xffffff
-                                color_down: #xffffff
-                                color_focus: #xffffff
-                                text_style +: {font_size: 12.}
-                            }
+                        draw_text +: {
+                            color: #x9A0E10
+                            color_hover: #x9A0E10
+                            color_down: #x69090C
+                            color_focus: #x9A0E10
+                            text_style +: {font_size: 12.}
+                        }
+                    }
+                    restore := Button{
+                        text: "Restore"
+                        width: Fill height: Fit
+                        visible: false
+                        align: Align{x: 0.5 y: 0.5}
+                        padding: Inset{left: 10. right: 10. top: 8. bottom: 8.}
+                        draw_bg +: {
+                            color: #x9A0E10
+                            color_hover: #xB43A12
+                            color_down: #x69090C
+                            color_focus: #x9A0E10
+                            color_2: #x9A0E10
+                            color_2_hover: #xB43A12
+                            color_2_down: #x69090C
+                            color_2_focus: #x9A0E10
+                            border_color: #x9A0E10
+                            border_radius: 10.
+                            border_size: 0.
+                        }
+                        draw_text +: {
+                            color: #xffffff
+                            color_hover: #xffffff
+                            color_down: #xffffff
+                            color_focus: #xffffff
+                            text_style +: {font_size: 12.}
                         }
                     }
                 }
