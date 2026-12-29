@@ -12,6 +12,9 @@ Written 2026-12-29 for what pre-production holds after:
 - In this PR: one-item wording for every count, in every language; messages that
   stayed on the next screen; "Opening…" at once; amending a credit sale; the Sales
   header; the Parties count; the customer-name message going once a name is typed.
+- Also: a bill's customer is only who the till picked (Parties editing, suppliers,
+  Park draft and tables no longer leave someone on the next bill); Buy on account
+  never books a customer-only party.
 
 Books schema is unchanged since 1.0.11. Updating keeps the books; never
 uninstall to update. 1.0.13 is the first version that copies of 1.0.12
@@ -57,6 +60,7 @@ Play's Payments policy: these notes name no price, no buy call and no link.
 • Amending a credit sale keeps it on credit, and the Sales header shows the bill as saved until you press Amend.
 • Parties counts customers only, and every count reads right for one ("1 line", "1 open draft").
 • A message no longer follows you to the next screen, and "Opening…" shows at once when the shop opens.
+• A bill's customer is only the one you pick: not a supplier, not someone just edited in Parties, and not the last customer after Park draft or a table.
 ```
 
 ## Pre-upload gate
