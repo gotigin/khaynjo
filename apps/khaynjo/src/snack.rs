@@ -101,7 +101,10 @@ pub fn classify(msg: &str) -> SnackKind {
         "no store",
         "nothing to",
         "missing",
+        "not found",
         "required",
+        "not enough",
+        "adjust the amounts",
         "share blocked",
     ];
     for w in ERR {
@@ -186,6 +189,13 @@ mod tests {
         );
         assert_eq!(
             classify("Wrong PIN for Ahmed · Cashier · #abc12345 — 4 tries left"),
+            SnackKind::Error
+        );
+        // Not green: "voided" alone reads as done.
+        assert_eq!(classify("Sale not found or already voided"), SnackKind::Error);
+        assert_eq!(classify("Not enough stock for Gas cylinder: 2 on hand"), SnackKind::Error);
+        assert_eq!(
+            classify("Parts add to ₹200.00 but bill is ₹250.00 — adjust the amounts"),
             SnackKind::Error
         );
     }

@@ -339,6 +339,7 @@ chip_clear_credit	ausgeglichen – Kredit geben oder Anzahlung nehmen
 chip_missing_customer	Gewählter Kunde fehlt – bitte erneut wählen
 chip_no_customer	Noch kein Kunde – Namen eingeben, dann auf Kredit tippen
 credit_summary_fmt	{} Kunden · offener Kredit {} · Anzahlungen {}
+credit_summary_one	1 Kunde · offener Kredit {} · Anzahlungen {}
 recent_label	Zuletzt:
 kot_new_waiting	NEU — wartet
 kot_preparing	IN ZUBEREITUNG
@@ -573,7 +574,9 @@ drafts_empty	Noch keine Entwürfe.
 drafts_card_kind	Entwurf
 drafts_card_no_lines	Keine Positionen
 drafts_card_lines	Positionen
+drafts_card_one_line	1 Position
 drafts_summary_fmt	{n} offene Entwürfe
+drafts_summary_one	1 offener Entwurf
 drafts_cols_fmt	{n} Sp.
 note_gstin_ph	Notiz / GSTIN / Vertragserinnerung
 notes_attach_party	Notizen & Anhänge (gewählte Partei)
@@ -687,6 +690,7 @@ pair_intro	Server suchen oder seine Adresse und den Kopplungscode eingeben.
 pair_resume_hint	Bereits gekoppelt — gib die PIN deines Shops ein oder tippe auf „Diesen Shop vergessen“, um einen anderen zu koppeln.
 queue_waiting	Wartet auf das Lokal ({n}):
 queue_tries	{n} Versuche · letzte Antwort: {e}
+queue_tries_one	1 Versuch · letzte Antwort: {e}
 save_backup_copy	Sicherungskopie speichern…
 backup_copy_saved	Sicherungskopie gespeichert — außerhalb dieses Geräts aufbewahren (USB-Stick oder anderes Gerät)
 backup_copy_overdue	Seit {n} Tagen hat keine Sicherungskopie dieses Gerät verlassen — Einstellungen → Sicherung
@@ -1241,6 +1245,7 @@ choose_table	Tisch wählen
 change_table	Tisch wechseln
 pick_table_banner	Tisch für diese Bestellung wählen
 items_word	Artikel
+items_one	1 Artikel
 items_section	Artikel
 back_to_order	Zurück zur Bestellung
 new_items_head	Noch nicht gesendet
@@ -1275,6 +1280,7 @@ creating_server	Bedienung wird erstellt…
 setup_restoring	Sicherung wird wiederhergestellt…
 setup_restored	Wiederhergestellt — mit der Inhaber-PIN aus dieser Sicherung entsperren.
 restore_pictures_missing	Diese Sicherung enthält keine Fotos oder angehängten Dateien: {n} fehlen. Khaynjo Cloud bringt zurück, was es speichert; eine Shop-Einrichtungsdatei bringt nur Fotos zurück.
+restore_pictures_missing_one	Diese Sicherung enthält keine Fotos oder angehängten Dateien: 1 fehlt. Khaynjo Cloud bringt zurück, was es speichert; eine Shop-Einrichtungsdatei bringt nur Fotos zurück.
 cloud_restore_files_missing	{n} angehängte Datei(en) kamen nicht zurück: Sie wurden nie in Khaynjo Cloud gespeichert.
 split_help	Gerichte antippen, die ein Gast zahlt · {n} gewählt
 split_send_first	Erst Bon senden — nur Gerichte in der Küche können auf eine eigene Rechnung
@@ -1289,11 +1295,13 @@ printer_mode_first	Erster, der funktioniert
 printer_mode_all	Auf allen drucken
 kot_show_area	Bereich
 dishes_n	{n} Gerichte
+dishes_one	1 Gericht
 recipe_ph	Rezept (optional) — eine Portion braucht: Rice=0.2, Paneer=0.15
 reorder_ph	Nachkaufen bei
 set_reorder	Meldebestand festlegen
 low_stock_alert	Wird knapp — bald nachkaufen: {items}
 unpriced_note	{n} Gerichte auf Ihrer Karte haben noch keinen Preis — sie werden mit 0 berechnet, bis Sie einen festlegen.
+unpriced_note_one	1 Gericht auf Ihrer Karte hat noch keinen Preis — es wird mit 0 berechnet, bis Sie einen festlegen.
 show_unpriced	Nur Gerichte ohne Preis zeigen
 show_all_dishes	Alle Gerichte zeigen
 role_waiter	Kellner
@@ -1351,9 +1359,13 @@ msg_welcome_note	Willkommen, {name} · {note}
 msg_welcome	Willkommen, {name}
 msg_pins_locked_for	Zu viele falsche PINs — für {secs} s gesperrt
 msg_wrong_owner_pin	Falsche Inhaber-PIN — verbleibende Versuche: {left}
+msg_wrong_owner_pin_one	Falsche Inhaber-PIN — verbleibende Versuche: 1
 msg_add_staff_first	Zuerst Personal unter «Team» hinzufügen oder als Inhaber entsperren
 msg_selected_staff	die ausgewählte Person
 msg_wrong_pin_for	Falsche PIN für {who} — verbleibende Versuche: {left}
+msg_wrong_pin_for_one	Falsche PIN für {who} — verbleibende Versuche: 1
+msg_supplier_not_on_bill	{name} ist Lieferant, kein Kunde, und steht deshalb nicht auf diesem Beleg. Wählen oder tippen Sie einen Kunden, oder markieren Sie ihn unter Konten als Beides.
+msg_customer_not_supplier	{name} ist Kunde, kein Lieferant. Um bei ihm auf Rechnung einzukaufen, markieren Sie ihn unter Konten als Beides.
 msg_owner_new_pin_first	Der Inhaber muss zuerst eine neue PIN festlegen
 msg_wrong_login	Login oder Passwort falsch
 msg_pair_this_device_first	Dieses Gerät zuerst mit dem Lokal koppeln
@@ -1427,6 +1439,9 @@ msg_paid_short	Kunde gab {paid}, aber Baranteil und Trinkgeld erfordern {need}
 msg_type_pay_amounts	Beträge bei Bar / UPI / Karte / Kredit eingeben, dann «Zahlung annehmen»
 msg_parts_mismatch	Teilbeträge ergeben {parts}, die Rechnung beträgt aber {bill} — Beträge anpassen
 msg_redeem_needs_customer	Kunden wählen, um Treuepunkte, Guthaben oder Gutschein einzulösen
+msg_redeem_not_on_bill	Treuepunkte, Guthaben oder Gutschein zum Einlösen passen nicht zu diesem Beleg. Tippen Sie auf «Einlösung leeren», wenden Sie es erneut an und tippen Sie dann auf «Zahlung annehmen».
+msg_amend_split_needs_way	Dieser Beleg wurde in Teilen bezahlt. Tippen Sie an, wie der neue Betrag bezahlt wurde (Bar, UPI, Karte oder Kredit), dann auf «Korrigieren».
+msg_amend_credit_needs_customer	Dieser Beleg hat keinen Kunden und kann daher nicht auf Kredit gehen. Wählen Sie eine andere Zahlungsart.
 msg_credit_needs_customer	Kreditanteil braucht einen Kunden — Namen eingeben oder «Wählen» tippen
 msg_payment_place	Zahlung {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} gespeichert — wird an die Kasse gesendet
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	Mit der Cloud auf dem neuesten Stand.
 msg_cloud_sync_in_progress	Synchronisierung läuft…
 msg_cloud_paused_after_wipe	Sync nach dem Löschen angehalten — «Wiederherstellen» oder «Neu anfangen» unter «Sicherung».
 msg_cloud_not_backed_up	{n} Änderung(en) noch nicht gesichert.
+msg_cloud_one_not_backed_up	1 Änderung noch nicht gesichert.
 msg_cloud_waiting_to_apply	{n} Cloud-Änderung(en) warten auf Übernahme.
+msg_cloud_one_waiting_to_apply	1 Cloud-Änderung wartet auf Übernahme.
 msg_cloud_unsent_and_waiting	{unsent} lokal nicht gesendet, {n} aus der Cloud warten auf Übernahme.
 msg_cloud_sync_sent_received	Cloud-Sync: gesendet {n} · empfangen {total} · {state}
 msg_cloud_plan_live_size	Live-Cloud · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	Cloud-Kopie wird bearbeitet…
 msg_cloud_clear_already	Die Cloud-Kopie ist bis zu diesem Datum bereits gelöscht.
 msg_cloud_clear_date	Datum als YYYY-MM-DD eingeben.
 msg_cloud_clear_done	Cloud-Verlauf vor {day} gelöscht: {n} Einträge entfernt, {mb} MB frei. Dieses Gerät behält alles.
+msg_cloud_clear_done_one	Cloud-Verlauf vor {day} gelöscht: 1 Eintrag entfernt, {mb} MB frei. Dieses Gerät behält alles.
 msg_cloud_photos_done	{n} Fotos aus der Cloud gelöscht. Sie bleiben auf diesem Gerät.
+msg_cloud_photos_done_one	1 Foto aus der Cloud gelöscht. Es bleibt auf diesem Gerät.
 msg_cloud_shop_done	Cloud-Geschäft gelöscht. Dieses Geschäft ist von der Cloud abgemeldet und behält seine Bücher hier.
 cloud_mode_restore	Hier wiederherstellen
 cloud_mode_view	Nur ansehen
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	Andere Läden
 cloud_view_title	{shop} · nur ansehen
 cloud_view_bills_hint	Belege des Tages, neueste zuerst. Tippen Sie einen an, um ihn zu sehen.
 view_takings	{n} Belege · {amount}
+view_takings_one	1 Beleg · {amount}
 view_tax_in	Darin Steuer: {amount}
 view_voided	Storniert: {n} Belege, {amount}
+view_voided_one	Storniert: 1 Beleg, {amount}
 view_refunded	Erstattet: {n} Belege, {amount}
+view_refunded_one	Erstattet: 1 Beleg, {amount}
 view_by_payment	Nach Zahlungsart
 view_sold_most	Meistverkauft
 view_no_bills	Keine Belege an diesem Tag.
@@ -2596,6 +2618,7 @@ setup_open_copy	Einrichtungskopie öffnen…
 setup_copy_banner	Dies ist eine Einrichtungskopie von {shop}. Sie erstellt keine Rechnungen und geht nie in die Cloud. Nehmen Sie die Änderungen vor, speichern Sie sie als Datei und senden Sie diese an das Geschäft.
 setup_review_title	Prüfen, was die Datei ändert
 setup_review_from	Von {who}, erstellt am {when}. Mit ✓ markiert: {n} von {m} Änderungen.
+setup_review_from_one	Von {who}, erstellt am {when}. Mit ✓ markiert: {n} von 1 Änderung.
 setup_review_before	Diese Datei wurde hier schon einmal geladen.
 setup_review_open_orders	Einige Bestellungen sind offen: Steuersätze ändern sich erst, wenn sie abgeschlossen sind.
 setup_review_tap	Zeilen mit ✓ werden übernommen: Tippen Sie auf eine Zeile, um ihr ✓ zu setzen oder zu entfernen. Eine Zeile mit ? fragt, was gemeint ist: Tippen Sie zum Auswählen darauf.
@@ -2613,11 +2636,13 @@ setup_val_empty	leer
 setup_val_on	an
 setup_val_off	aus
 setup_applied	Einrichtung geladen ({n} Änderungen). Rückgängig machen: Einstellungen → Sicherung → Letzten Einrichtungsimport rückgängig machen.
+setup_applied_one	Einrichtung geladen (1 Änderung). Rückgängig machen: Einstellungen → Sicherung → Letzten Einrichtungsimport rückgängig machen.
 setup_saved	Einrichtungsdatei gespeichert.
 setup_save_failed	Die Einrichtungsdatei konnte nicht gespeichert werden.
 setup_nothing	Nichts in dieser Datei ändert dieses Geschäft.
 setup_undone	Einrichtungsimport rückgängig gemacht: {n} zurückgesetzt, {k} behalten, weil sie seitdem geändert wurden.
 setup_first_summary	Die Einrichtung von „{shop}“ laden, vorbereitet von {who}? Sie nimmt {n} Änderungen in diesem neuen Geschäft vor: {what}. Das Personal bekommt seine PINs später von Ihnen.
+setup_first_summary_one	Die Einrichtung von „{shop}“ laden, vorbereitet von {who}? Sie nimmt 1 Änderung in diesem neuen Geschäft vor: {what}. Das Personal bekommt seine PINs später von Ihnen.
 setup_load_it	Laden
 setup_copy_opened	Einrichtungskopie von {shop} geöffnet. Wählen Sie dafür eine PIN, nehmen Sie die Änderungen vor und speichern Sie sie dann unter Einstellungen → Sicherung als Datei.
 setup_copy_name	{shop} (Einrichtungskopie)

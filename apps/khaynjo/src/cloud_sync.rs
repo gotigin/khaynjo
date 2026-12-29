@@ -647,9 +647,17 @@ impl SyncStatusView {
                 f.unsent_outbox, f.unapplied_inbox
             )
         } else if f.unsent_outbox > 0 {
-            format!("{} changes not yet backed up.", f.unsent_outbox)
+            if f.unsent_outbox == 1 {
+                "1 change not yet backed up.".to_string()
+            } else {
+                format!("{} changes not yet backed up.", f.unsent_outbox)
+            }
         } else if f.unapplied_inbox > 0 {
-            format!("{} cloud changes waiting to apply.", f.unapplied_inbox)
+            if f.unapplied_inbox == 1 {
+                "1 cloud change waiting to apply.".to_string()
+            } else {
+                format!("{} cloud changes waiting to apply.", f.unapplied_inbox)
+            }
         } else {
             "Sync in progress…".into()
         };

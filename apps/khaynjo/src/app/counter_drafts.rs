@@ -56,7 +56,9 @@ impl App {
                     2 => ids!(c2),
                     _ => ids!(c3),
                 };
-                let card_w = item.view(cx, path);
+                // The tile is the drawn card (the slot around it only holds
+                // the column; a plain View gets no finger events).
+                let card_w = item.view(cx, path).view(cx, ids!(tile));
                 if card_w.button(cx, ids!(discard_draft)).clicked(actions) {
                     let card_index = item_id * cols + col;
                     let draft_id = {
@@ -88,9 +90,13 @@ impl App {
                     let Some(card) = pick else {
                         continue;
                     };
-                    let result = {
+                    let (result, note) = {
                         let mut st = app_state().lock().unwrap();
-                        st.resume_counter_draft(&card.id)
+                        let before = st.status.clone();
+                        let result = st.resume_counter_draft(&card.id);
+                        // A supplier taken off the draft (parked before 1.0.13) is said.
+                        let note = (st.status != before).then(|| st.status.clone());
+                        (result, note)
                     };
                     if let Err(e) = result {
                         self.set_status(cx, e);
@@ -98,6 +104,9 @@ impl App {
                         return;
                     }
                     self.go(cx, Screen::Pos);
+                    if let Some(note) = note {
+                        self.set_status(cx, note);
+                    }
                     self.sync_chrome(cx);
                     return;
                 }
@@ -125,7 +134,11 @@ impl App {
             self.ui.button(cx, off).set_visible(cx, !active);
             self.ui.button(cx, on).set_visible(cx, active);
         }
-        let summary = t("drafts_summary_fmt").replace("{n}", &count.to_string());
+        let summary = if count == 1 {
+            t("drafts_summary_one")
+        } else {
+            t("drafts_summary_fmt").replace("{n}", &count.to_string())
+        };
         self.ui
             .widget(cx, ids!(drafts_summary))
             .set_text(cx, &plain_display_text(&summary));

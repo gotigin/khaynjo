@@ -22,6 +22,31 @@ fn same_phone(a: &str, b: &str) -> bool {
 }
 
 impl Store {
+    /// A saved party by this name that can be a bill's customer (customer,
+    /// both, or never given a role), never a supplier-only one.
+    pub fn find_bill_customer_by_name(&self, name: &str) -> Result<Option<Customer>, String> {
+        let name = name.trim();
+        if name.is_empty() {
+            return Ok(None);
+        }
+        Ok(self
+            .list_customers()?
+            .into_iter()
+            .find(|c| c.active && c.can_be_customer() && c.name.trim().eq_ignore_ascii_case(name)))
+    }
+
+    /// The bill's credit customer by name: that customer, or a new one.
+    pub fn find_or_create_bill_customer(&self, name: &str) -> Result<Customer, String> {
+        if let Some(c) = self.find_bill_customer_by_name(name)? {
+            return Ok(c);
+        }
+        let name = name.trim();
+        if name.is_empty() {
+            return Err("Customer name required".into());
+        }
+        self.add_customer(name, "")
+    }
+
     /// A saved customer whose phone is this number.
     pub fn find_customer_by_phone(&self, phone: &str) -> Result<Option<Customer>, String> {
         if phone_digits(phone).is_empty() {
@@ -47,7 +72,9 @@ impl Store {
         if let Some(c) = self.find_customer_by_phone(phone)? {
             return Ok(c);
         }
-        if let Some(c) = self.find_customer_by_name(name)? {
+        // By name only someone who can be a bill's customer: a supplier with
+        // this name is someone else (a walk-in gets their own record).
+        if let Some(c) = self.find_bill_customer_by_name(name)? {
             if digits.is_empty() {
                 return Ok(c);
             }
@@ -76,6 +103,24 @@ mod tests {
         let dir = crate::test_dirs::run_root().join(format!("khaynjo-till-cust-{n}"));
         std::fs::create_dir_all(&dir).unwrap();
         Store::open_path(&dir.join("books.sqlite3")).unwrap()
+    }
+
+    /// A walk-in with a supplier's name is someone else; the supplier is
+    /// only found by their own number (and the till then refuses them).
+    #[test]
+    fn a_supplier_is_never_taken_for_a_walk_in_of_the_same_name() {
+        let store = shop();
+        let s = store.add_customer_kind("Mehta Traders", "+91 99999 00000", "Supplier").unwrap();
+        let walk_in = store.till_customer("Mehta Traders", "").unwrap();
+        assert_ne!(walk_in.id, s.id);
+        assert!(walk_in.can_be_customer());
+        // The supplier's phone untouched by a walk-in's number.
+        let other = store.till_customer("mehta traders", "98888 77777").unwrap();
+        assert_ne!(other.id, s.id);
+        assert_eq!(store.get_customer(&s.id).unwrap().unwrap().phone, "+91 99999 00000");
+        // Their own number finds the supplier (the till says to mark them Both).
+        assert_eq!(store.till_customer("", "9999900000").unwrap().id, s.id);
+        assert_ne!(store.find_or_create_bill_customer("Mehta Traders").unwrap().id, s.id);
     }
 
     #[test]

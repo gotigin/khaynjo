@@ -268,7 +268,7 @@ fn status_word(status: &str, t: &dyn Fn(&str) -> String) -> Option<String> {
 pub fn sales_text(shop: &ViewShop, sales: &ViewSales, t: &dyn Fn(&str) -> String) -> String {
     let mut out = Vec::new();
     out.push(
-        t("view_takings")
+        t(if sales.bills == 1 { "view_takings_one" } else { "view_takings" })
             .replace("{amount}", &shop.money(sales.total_paise))
             .replace("{n}", &sales.bills.to_string()),
     );
@@ -277,14 +277,14 @@ pub fn sales_text(shop: &ViewShop, sales: &ViewSales, t: &dyn Fn(&str) -> String
     }
     if sales.voided.bills > 0 {
         out.push(
-            t("view_voided")
+            t(if sales.voided.bills == 1 { "view_voided_one" } else { "view_voided" })
                 .replace("{n}", &sales.voided.bills.to_string())
                 .replace("{amount}", &shop.money(sales.voided.total_paise)),
         );
     }
     if sales.refunded.bills > 0 {
         out.push(
-            t("view_refunded")
+            t(if sales.refunded.bills == 1 { "view_refunded_one" } else { "view_refunded" })
                 .replace("{n}", &sales.refunded.bills.to_string())
                 .replace("{amount}", &shop.money(sales.refunded.total_paise)),
         );

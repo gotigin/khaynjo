@@ -846,6 +846,17 @@ fn work_status_shown() -> &'static Mutex<Option<String>> {
     SLOT.get_or_init(|| Mutex::new(None))
 }
 
+/// The status as it stood when the event being handled began (None when
+/// `app_state` was busy then). `show_screen` reads it: a status already there
+/// before the tap that changes the screen belongs to the screen being left,
+/// so it goes ("Sidebar visibility saved" stayed above the Menu form, a
+/// save's message under the Lock PIN). A message written while handling that
+/// same tap is for the new screen and stays.
+fn status_before_event() -> &'static Mutex<Option<String>> {
+    static SLOT: OnceLock<Mutex<Option<String>>> = OnceLock::new();
+    SLOT.get_or_init(|| Mutex::new(None))
+}
+
 fn restore_busy() -> &'static std::sync::atomic::AtomicBool {
     static BUSY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
     &BUSY
@@ -1385,6 +1396,33 @@ fn publish_pair(attempt: u64, msg: LanOnce) {
     makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
 }
 
+/// A frame showing "Opening…" has been drawn since this open began. The
+/// worker's result waits for it: the open itself takes milliseconds, but the
+/// first paint of the Lock screen can take seconds (its shaders are built
+/// then; 8 s on the Android emulator), and with no busy frame first the
+/// Server button only looked pressed all that time.
+fn role_open_busy_drawn() -> &'static std::sync::atomic::AtomicBool {
+    static DRAWN: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+    &DRAWN
+}
+
+/// The worker's result, once the busy frame is on screen (see
+/// `role_open_busy_drawn`). Before that it stays for the next Signal.
+fn take_role_open_result() -> Option<Result<RoleOpenReady, String>> {
+    // No frame at all for a while (window hidden, or no drawing here):
+    // never hold the open for it.
+    let waited_long = role_open_times()
+        .lock()
+        .unwrap()
+        .worker_done
+        .is_some_and(|t| t.elapsed() >= std::time::Duration::from_millis(1500));
+    let busy = role_open_busy().load(std::sync::atomic::Ordering::SeqCst);
+    if busy && !role_open_busy_drawn().load(std::sync::atomic::Ordering::SeqCst) && !waited_long {
+        return None;
+    }
+    role_open_once().lock().unwrap().take()
+}
+
 /// DeviceSetup role open (Client / new Server / existing Server) off the UI
 /// thread — first SQLite migrate can take a long time on Android.
 fn role_open_busy() -> &'static std::sync::atomic::AtomicBool {
@@ -1518,6 +1556,7 @@ fn role_open_start(status: &str) -> bool {
         started: Some(std::time::Instant::now()),
         ..RoleOpenTimes::default()
     };
+    role_open_busy_drawn().store(false, std::sync::atomic::Ordering::SeqCst);
     role_open_cancel().store(false, std::sync::atomic::Ordering::SeqCst);
     role_open_gen().fetch_add(1, std::sync::atomic::Ordering::SeqCst);
     set_role_open_interrupt(None);
@@ -1537,6 +1576,12 @@ fn role_open_finish(open_gen: u64, result: Result<RoleOpenReady, String>) {
     role_open_times().lock().unwrap().worker_done = Some(std::time::Instant::now());
     let ok = result.is_ok();
     *role_open_once().lock().unwrap() = Some(result);
+    // Picked up once "Opening…" is drawn; this second wake covers a
+    // window that draws nothing meanwhile (`take_role_open_result`).
+    let _ = std::thread::Builder::new().name("role-open-wake".into()).spawn(|| {
+        std::thread::sleep(std::time::Duration::from_millis(1600));
+        makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
+    });
     if ok {
         // Keep busy chrome until finish_* drops the old books + paint
         // (clearing busy here left a silent freeze with Server/Client still on).

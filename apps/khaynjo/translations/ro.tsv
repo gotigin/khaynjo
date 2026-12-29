@@ -339,6 +339,7 @@ chip_clear_credit	golește — Credit sau ia un avans
 chip_missing_customer	Clientul selectat lipsește — alege din nou
 chip_no_customer	Încă niciun client — tastează un nume, apoi atinge Credit
 credit_summary_fmt	{} clienți · credit deschis {} · avansuri reținute {}
+credit_summary_one	1 client · credit deschis {} · avansuri reținute {}
 recent_label	Recente:
 kot_new_waiting	NOU — așteaptă
 kot_preparing	SE PREGĂTEȘTE
@@ -573,7 +574,9 @@ drafts_empty	Nicio ciornă încă.
 drafts_card_kind	Ciornă
 drafts_card_no_lines	Niciun articol
 drafts_card_lines	articole
+drafts_card_one_line	1 articol
 drafts_summary_fmt	{n} ciorne deschise
+drafts_summary_one	1 ciornă deschisă
 drafts_cols_fmt	{n} coloane
 note_gstin_ph	Notă / GSTIN / memento de acord
 notes_attach_party	Note și atașamente (partener selectat)
@@ -687,6 +690,7 @@ pair_intro	Găsește serverul sau tastează adresa și codul de împerechere.
 pair_resume_hint	Deja împerecheat — introdu PIN-ul localului tău sau atinge „Uită acest local” pentru a împerechea altul.
 queue_waiting	Așteaptă să ajungă la local ({n}):
 queue_tries	Încercat de {n} ori · ultimul răspuns: {e}
+queue_tries_one	Încercat o dată · ultimul răspuns: {e}
 save_backup_copy	Salvează o copie de rezervă…
 backup_copy_saved	Copie de rezervă salvată — ține-o în afara acestui dispozitiv (un stick USB sau alt dispozitiv)
 backup_copy_overdue	De {n} zile nicio copie de rezervă n-a părăsit acest dispozitiv — Setări → Copie de rezervă
@@ -1241,6 +1245,7 @@ choose_table	Alege o masă
 change_table	Schimbă masa
 pick_table_banner	Alege o masă pentru comanda asta
 items_word	articole
+items_one	1 articol
 items_section	Articole
 back_to_order	Înapoi la comandă
 new_items_head	Încă netrimis
@@ -1275,6 +1280,7 @@ creating_server	Se creează serverul…
 setup_restoring	Se restaură copia de rezervă…
 setup_restored	Restaurată — deblocați cu PIN-ul de proprietar din acea copie.
 restore_pictures_missing	Această copie de rezervă nu are fotografii sau fișiere atașate: lipsesc {n}. Khaynjo Cloud aduce înapoi ce păstrează; un fișier de configurare a magazinului aduce înapoi doar fotografiile.
+restore_pictures_missing_one	Această copie de rezervă nu are fotografii sau fișiere atașate: lipsește 1. Khaynjo Cloud aduce înapoi ce păstrează; un fișier de configurare a magazinului aduce înapoi doar fotografiile.
 cloud_restore_files_missing	{n} fișier(e) atașat(e) nu au revenit: nu au fost salvate niciodată în Khaynjo Cloud.
 split_help	Atinge felurile pe care le plătește un oaspete · {n} alese
 split_send_first	Trimite mai întâi KOT — doar felurile pe care le are bucătăria pot merge pe o notă separată
@@ -1289,11 +1295,13 @@ printer_mode_first	Prima care merge
 printer_mode_all	Tipărește pe toate
 kot_show_area	Zonă
 dishes_n	{n} feluri
+dishes_one	1 fel
 recipe_ph	Rețetă (opțional) — o porție folosește: Orez=0.2, Paneer=0.15
 reorder_ph	Cumpără mai mult de la
 set_reorder	Setează nivelul de recomandă
 low_stock_alert	Se termină — cumpără curând: {items}
 unpriced_note	{n} feluri din meniul tău n-au încă preț — se facturează cu 0 până setezi unul.
+unpriced_note_one	1 fel din meniul tău n-are încă preț — se facturează cu 0 până setezi unul.
 show_unpriced	Arată doar felurile fără preț
 show_all_dishes	Arată toate felurile
 role_waiter	Chelner
@@ -1351,9 +1359,13 @@ msg_welcome_note	Bun venit, {name} · {note}
 msg_welcome	Bun venit, {name}
 msg_pins_locked_for	Prea multe PIN-uri greșite — blocat pentru {secs} s
 msg_wrong_owner_pin	PIN de Proprietar greșit — încercări rămase: {left}
+msg_wrong_owner_pin_one	PIN de Proprietar greșit — încercări rămase: 1
 msg_add_staff_first	Adaugă mai întâi angajați în «Echipă» sau deblochează ca Proprietar
 msg_selected_staff	angajatul selectat
 msg_wrong_pin_for	PIN greșit pentru {who} — încercări rămase: {left}
+msg_wrong_pin_for_one	PIN greșit pentru {who} — încercări rămase: 1
+msg_supplier_not_on_bill	{name} este furnizor, nu client, deci nu e pe acest bon. Alege sau scrie un client ori marchează-l Ambele în Parteneri.
+msg_customer_not_supplier	{name} este client, nu furnizor. Ca să cumperi de la el pe datorie, marchează-l Ambele în Parteneri.
 msg_owner_new_pin_first	Proprietarul trebuie să seteze mai întâi un PIN nou
 msg_wrong_login	Nume de utilizator sau parolă greșite
 msg_pair_this_device_first	Împerechează mai întâi acest dispozitiv cu localul
@@ -1427,6 +1439,9 @@ msg_paid_short	Clientul a plătit {paid}, dar partea în numerar și bacșișul 
 msg_type_pay_amounts	Tastează sumele la Numerar / UPI / Card / Pe credit, apoi «Încasează plata»
 msg_parts_mismatch	Părțile însumează {parts}, dar nota este de {bill} — ajustează sumele
 msg_redeem_needs_customer	Alege un client ca să folosești punctele de fidelitate, portofelul sau voucherul
+msg_redeem_not_on_bill	Punctele de fidelitate, portofelul sau voucherul de folosit nu se potrivesc cu acest bon. Apasă Golește răscumpărarea, aplică din nou, apoi Încasează plata.
+msg_amend_split_needs_way	Acest bon a fost plătit în părți. Apasă cum a fost plătit noul total (Numerar, UPI, Card sau Pe credit), apoi Modifică.
+msg_amend_credit_needs_customer	Acest bon nu are client, deci nu poate fi trecut Pe credit. Alege alt mod în care a fost plătit.
 msg_credit_needs_customer	Partea pe credit necesită un client — tastează un nume sau apasă «Alege»
 msg_payment_place	Plată {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} salvat — se trimite la tejghea
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	La zi cu cloudul.
 msg_cloud_sync_in_progress	Sincronizare în curs…
 msg_cloud_paused_after_wipe	Sincronizare întreruptă după ștergere — alegeți Restaurează sau Începe de la zero în Copie de rezervă.
 msg_cloud_not_backed_up	Modificări încă fără copie de rezervă: {n}.
+msg_cloud_one_not_backed_up	Modificări încă fără copie de rezervă: 1.
 msg_cloud_waiting_to_apply	Modificări din cloud care așteaptă să fie aplicate: {n}.
+msg_cloud_one_waiting_to_apply	Modificări din cloud care așteaptă să fie aplicate: 1.
 msg_cloud_unsent_and_waiting	{unsent} netrimise local, {n} așteaptă să fie aplicate din cloud.
 msg_cloud_sync_sent_received	Sincronizare cloud: trimise {n} · primite {total} · {state}
 msg_cloud_plan_live_size	Cloud în timp real · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	Se lucrează la copia din cloud…
 msg_cloud_clear_already	Copia din cloud este deja ștearsă până la acea dată.
 msg_cloud_clear_date	Introduceți data ca YYYY-MM-DD.
 msg_cloud_clear_done	Istoricul din cloud dinainte de {day} a fost șters: intrări eliminate: {n}, {mb} MB eliberați. Acest dispozitiv păstrează totul.
+msg_cloud_clear_done_one	Istoricul din cloud dinainte de {day} a fost șters: intrări eliminate: 1, {mb} MB eliberați. Acest dispozitiv păstrează totul.
 msg_cloud_photos_done	Fotografii șterse din cloud: {n}. Rămân pe acest dispozitiv.
+msg_cloud_photos_done_one	Fotografii șterse din cloud: 1. Rămâne pe acest dispozitiv.
 msg_cloud_shop_done	Magazinul din cloud a fost șters. Acest magazin a ieșit din cloud și își păstrează registrele aici.
 cloud_mode_restore	Restaurează aici
 cloud_mode_view	Doar vizualizare
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	Alte magazine
 cloud_view_title	{shop} · doar vizualizare
 cloud_view_bills_hint	Bonurile zilei, cele mai noi întâi. Atingeți unul ca să-l vedeți.
 view_takings	{n} bonuri · {amount}
+view_takings_one	1 bon · {amount}
 view_tax_in	Taxe incluse: {amount}
 view_voided	Anulate: {n} bonuri, {amount}
+view_voided_one	Anulate: 1 bon, {amount}
 view_refunded	Rambursate: {n} bonuri, {amount}
+view_refunded_one	Rambursate: 1 bon, {amount}
 view_by_payment	După plată
 view_sold_most	Cele mai vândute
 view_no_bills	Niciun bon în această zi.
@@ -2596,6 +2618,7 @@ setup_open_copy	Deschide o copie de configurare…
 setup_copy_banner	Aceasta este o copie de configurare a {shop}. Nu încasează note și nu ajunge niciodată în cloud. Fă modificările, apoi salvează-le ca fișier și trimite-l magazinului.
 setup_review_title	Verifică ce schimbă fișierul
 setup_review_from	De la {who}, făcut {when}. Marcate ✓: {n} din {m} modificări.
+setup_review_from_one	De la {who}, făcut {when}. Marcate ✓: {n} din 1 modificare.
 setup_review_before	Acest fișier a mai fost încărcat aici.
 setup_review_open_orders	Unele comenzi sunt deschise: cotele de taxă se schimbă doar după ce sunt închise.
 setup_review_tap	Rândurile cu ✓ vor fi aplicate: atinge un rând ca să adaugi sau să scoți ✓. Un rând cu ? întreabă la care te referi: atinge-l ca să alegi.
@@ -2613,11 +2636,13 @@ setup_val_empty	gol
 setup_val_on	pornit
 setup_val_off	oprit
 setup_applied	Configurare încărcată ({n} modificări). Ca s-o anulezi: Setări → Copie de rezervă → Anulează ultimul import de configurare.
+setup_applied_one	Configurare încărcată (1 modificare). Ca s-o anulezi: Setări → Copie de rezervă → Anulează ultimul import de configurare.
 setup_saved	Fișier de configurare salvat.
 setup_save_failed	Fișierul de configurare nu a putut fi salvat.
 setup_nothing	Nimic din acest fișier nu schimbă acest magazin.
 setup_undone	Import de configurare anulat: {n} puse înapoi, {k} păstrate pentru că s-au schimbat între timp.
 setup_first_summary	Încarci configurarea „{shop}” pregătită de {who}? Face {n} modificări în acest magazin nou: {what}. Personalul primește PIN-urile de la tine mai târziu.
+setup_first_summary_one	Încarci configurarea „{shop}” pregătită de {who}? Face 1 modificare în acest magazin nou: {what}. Personalul primește PIN-urile de la tine mai târziu.
 setup_load_it	Încarc-o
 setup_copy_opened	Copia de configurare a {shop} s-a deschis. Alege un PIN pentru ea, fă modificările, apoi salvează-le ca fișier în Setări → Copie de rezervă.
 setup_copy_name	{shop} (copie de configurare)

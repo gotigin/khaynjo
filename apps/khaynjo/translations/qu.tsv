@@ -339,6 +339,7 @@ chip_clear_credit	paganña — Crédito utaq ñawpaqmanta hapiy
 chip_missing_customer	Akllasqa rantiq chinkasqa — yapamanta akllay
 chip_no_customer	Manaraq rantiq — sutita qillqay, chaymanta Crédito ñit'iy
 credit_summary_fmt	{} rantiqkuna · kichasqa qullqi quy {} · ñawpaq qullqikuna hap'isqa {} .
+credit_summary_one	1 rantiq · kichasqa qullqi quy {} · ñawpaq qullqikuna hap'isqa {} .
 recent_label	Kunan pacha:
 kot_new_waiting	MUSUQ — suyaspa
 kot_preparing	WAKICHIY
@@ -573,7 +574,9 @@ drafts_empty	Kunanqa manam borrador kanchu.
 drafts_card_kind	Borrador
 drafts_card_no_lines	Ima kanchu
 drafts_card_lines	imakuna
+drafts_card_one_line	1 ima
 drafts_summary_fmt	{n} kichasqa borrador
+drafts_summary_one	1 kichasqa borrador
 drafts_cols_fmt	{n} columna
 note_gstin_ph	Nota / GSTIN / rimanakuy yuyarichiy
 notes_attach_party	Notas chaymanta adjuntos (akllasqa rantiq utaq suministrador) .
@@ -687,6 +690,7 @@ pair_intro	Servidorta maskay, utaq direccionninta chaymanta tupachiy códigonta 
 pair_resume_hint	Ñam pariskusqaña — tiendaykipa PIN nisqata churay, utaq “Kay tiendata qunqay” ñit'iy hukta pariskunapaq.
 queue_waiting	Tiendaman chayanata suyaspa ({n}):
 queue_tries	{n} kuti kallpachakusqa · qhipa kutichiy: {e}
+queue_tries_one	1 kuti kallpachakusqa · qhipa kutichiy: {e}
 save_backup_copy	Huk copia de seguridadta waqaychay...
 backup_copy_saved	Waqaychasqa copia waqaychasqa — kay dispositivomanta (huk USB stick utaq wak dispositivo) waqaychay
 backup_copy_overdue	Mana huk copia de seguridad kay dispositivomanta lluqsirqachu {n} p'unchawkuna — Ajustes → Copia de seguridad
@@ -1241,6 +1245,7 @@ choose_table	Mikhuna mesata akllay
 change_table	Mikhuna mesata tikray
 pick_table_banner	Kay mañakuypaq mikhuy mesata akllay
 items_word	menú nisqapi kaqkuna
+items_one	1 menú nisqapi kaq
 items_section	Imakuna
 back_to_order	Ordenman kutiy
 new_items_head	Manaraqmi apachisqachu
@@ -1275,6 +1280,7 @@ creating_server	Servidorta paqarichispa...
 setup_restoring	Iskaychasqa kutichikuchkan…
 setup_restored	Kutichisqa — chay iskaychasqamanta Dueño PIN-wan kichay.
 restore_pictures_missing	Kay backup nisqapiqa manam photokuna nitaq k'askachisqa archivokuna kanchu: {n} pisin. Khaynjo Cloud waqaychasqanta kutichimun; tienda allichana archivoqa photokunallata kutichimun.
+restore_pictures_missing_one	Kay backup nisqapiqa manam photokuna nitaq k'askachisqa archivokuna kanchu: 1 pisin. Khaynjo Cloud waqaychasqanta kutichimun; tienda allichana archivoqa photokunallata kutichimun.
 cloud_restore_files_missing	{n} k'askachisqa archivo mana kutimunchu: manam hayk'appas Khaynjo Cloud-pi waqaychasqachu karqan.
 split_help	Huk invitado pagasqan platokunata ñit’iy · {n} pallasqa
 split_send_first	Ñawpaqtaqa KOTta apachiy — cocinapi kaq platokunallam sapaq invitado facturaman riyta atin
@@ -1289,11 +1295,13 @@ printer_mode_first	Ñawpaqtaqa chaymi llamkan
 printer_mode_all	Tukuypi imprimiy
 kot_show_area	Área nisqa
 dishes_n	{n} platokuna
+dishes_one	1 plato
 recipe_ph	Receta (munasqa) — huk porción llamk'achin: Rice=0.2, Paneer=0.15 .
 reorder_ph	Astawan rantiy kaypi
 set_reorder	Reorder nisqa nivelta churay
 low_stock_alert	Pisillaña — usqhaylla rantiy: {items}
 unpriced_note	{n} mikhuykuna menúykipi manaraq chaninniyuq — paykunaqa invitado facturanku 0 kaqpi hukta churanaykikama.
+unpriced_note_one	1 mikhuy menúykipi manaraq chaninniyuq — payqa invitado facturan 0 kaqpi hukta churanaykikama.
 show_unpriced	Mana chaninniyuq mikhuykunallata rikuchiy
 show_all_dishes	Llapan mikuykunata qawachiy
 role_waiter	Haywaq
@@ -1351,9 +1359,13 @@ msg_welcome_note	Allin hamusqayki, {name} · {note}
 msg_welcome	Allin hamusqayki, {name}
 msg_pins_locked_for	Achka kuti PIN pantasqa — {secs} s wichq’asqa
 msg_wrong_owner_pin	Dueñopa PIN-nin pantasqa — {left} kuti puchun
+msg_wrong_owner_pin_one	Dueñopa PIN-nin pantasqa — 1 kuti puchun
 msg_add_staff_first	Ñawpaqta «Equipo» kaqpi llamk’aqkunata yapay, utaq Dueño hina kichay
 msg_selected_staff	akllasqa llamk’aq
 msg_wrong_pin_for	PIN pantasqa ({who}) — {left} kuti puchun
+msg_wrong_pin_for_one	PIN pantasqa ({who}) — 1 kuti puchun
+msg_supplier_not_on_bill	{name}qa qupuqmi, manam rantiqchu, chayrayku manam kay boletapichu. Huk rantiqta akllay utaq qillqay, utaq Rantinakuqkunapi Iskayninku nispa marcay.
+msg_customer_not_supplier	{name}qa rantiqmi, manam qupuqchu. Paymanta manupi rantinaykipaq, Rantinakuqkunapi Iskayninku nispa marcay.
 msg_owner_new_pin_first	Dueñom ñawpaqta musuq PIN-ta churanan
 msg_wrong_login	Usuario suti utaq contraseña pantasqa
 msg_pair_this_device_first	Ñawpaqta kay aparatota tiendawan t’inkiy
@@ -1427,6 +1439,9 @@ msg_paid_short	Clienteqa {paid} pagarqan, ichaqa qullqi partepaq propinapaqpas {
 msg_type_pay_amounts	Yupaykunata qillqay «Qullqi» / «UPI» / «Tarjeta» / «Cuentamanta» kaqpi, chaymanta «Pagota hapiy»
 msg_parts_mismatch	Partekuna {parts} kanku, ichaqa cuentaqa {bill} — yupaykunata allichay
 msg_redeem_needs_customer	Clienteta akllay puntokunata, billeterata utaq valeta llamk’achinaykipaq
+msg_redeem_not_on_bill	Puntokuna, billetera utaq vale llamk’achinapaq manam kay boletawan tupanchu. Chuya kacharichiy nisqata ñit’iy, hukmanta churay, chaymanta Pagota hapiy.
+msg_amend_split_needs_way	Kay boletaqa partekunapi pagasqa karqan. Ñit’iy imaynatas musuq total pagasqa karqan (Qullqi, UPI, Tarjeta utaq Cuentamanta), chaymanta Enmienda.
+msg_amend_credit_needs_customer	Kay boletaqa manam clienteyuqchu, chayrayku manam Cuentamanta kanmanchu. Huk imayna pagasqa kaqta akllay.
 msg_credit_needs_customer	Crédito parteqa clienteta necesitan — sutita qillqay utaq hukta «Pikllay»
 msg_payment_place	Pago {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} waqaychasqa — cajaman kachachkan
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	Phuyuwan kuskachasqañam.
 msg_cloud_sync_in_progress	Sincronizacion purichkan…
 msg_cloud_paused_after_wipe	Pichasqa qhipaman sincronizacion sayachisqa — «Copia de seguridad» nisqapi «Kutichiy» utaq «Musuqmanta qallariy» akllay.
 msg_cloud_not_backed_up	{n} tikrakuykuna manaraq copia de seguridadwan waqaychasqachu.
+msg_cloud_one_not_backed_up	1 tikrakuy manaraq copia de seguridadwan waqaychasqachu.
 msg_cloud_waiting_to_apply	Phuyumanta {n} tikrakuykuna churakunanpaq suyachkanku.
+msg_cloud_one_waiting_to_apply	Phuyumanta 1 tikrakuy churakunanpaq suyachkan.
 msg_cloud_unsent_and_waiting	Kaypi {unsent} manaraq kachasqa, phuyumanta {n} churakunanpaq suyachkanku.
 msg_cloud_sync_sent_received	Phuyu sincronizacion: kachasqa {n} · chaskisqa {total} · {state}
 msg_cloud_plan_live_size	Kawsaq phuyu · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	Nubepi copiapi llamkachkan…
 msg_cloud_clear_already	Nubepi copiaqa chay fechakamaña pichasqa.
 msg_cloud_clear_date	Fechata YYYY-MM-DD hina churay.
 msg_cloud_clear_done	{day} ñawpaq nube willakuy pichasqa: {n} qillqa chinkachisqa, {mb} MB qispisqa. Kay equipoqa tukuyta waqaychan.
+msg_cloud_clear_done_one	{day} ñawpaq nube willakuy pichasqa: 1 qillqa chinkachisqa, {mb} MB qispisqa. Kay equipoqa tukuyta waqaychan.
 msg_cloud_photos_done	Nubemanta {n} foto chinkachisqa. Kay equipopi qipanku.
+msg_cloud_photos_done_one	Nubemanta 1 foto chinkachisqa. Kay equipopi qipan.
 msg_cloud_shop_done	Nubepi tienda chinkachisqa. Kay tiendaqa nubemanta lluqsirqan, librokunatataq kaypi waqaychan.
 cloud_mode_restore	Kaypi kutichiy
 cloud_mode_view	Qawayllapaq
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	Huk tiendakuna
 cloud_view_title	{shop} · qawayllapaq
 cloud_view_bills_hint	P'unchawpa boletankuna, musuqninkuna ñawpaqta. Qawanaykipaq hukta ñit'iy.
 view_takings	{n} boleta · {amount}
+view_takings_one	1 boleta · {amount}
 view_tax_in	Impuesto ukhunpi: {amount}
 view_voided	Chinkachisqa: {n} boleta, {amount}
+view_voided_one	Chinkachisqa: 1 boleta, {amount}
 view_refunded	Kutichisqa: {n} boleta, {amount}
+view_refunded_one	Kutichisqa: 1 boleta, {amount}
 view_by_payment	Pagasqa hina
 view_sold_most	Aswan rantisqa
 view_no_bills	Kay p'unchawpi mana boletakunachu kan.
@@ -2596,6 +2618,7 @@ setup_open_copy	Configuración copiata kichay…
 setup_copy_banner	Kayqa {shop}-pa configuración copianmi. Mana facturakunata chaskinchu, mana hayk'aqpas phuyuman rinchu. Tikraykunata ruway, chaymanta archivo hina waqaychay, tiendaman apachiy.
 setup_review_title	Qhaway archivo ima tikrasqanta
 setup_review_from	{who}-manta, {when} ruwasqa. ✓ churasqa: {m} tikraykunamanta {n}.
+setup_review_from_one	{who}-manta, {when} ruwasqa. ✓ churasqa: 1 tikraymanta {n}.
 setup_review_before	Kay archivoqa ñawpaqtaña kaypi churakurqan.
 setup_review_open_orders	Wakin mañakuykuna kichasqa kachkan: impuesto tasakunaqa wichqasqa kaptinlla tikrakunqa.
 setup_review_tap	✓ kaq sinrikunam churakunqa: huk sinrita llapiy ✓ yapanapaq utaq hurqunapaq. ? kaq sinriqa tapun mayqanmi kasqanta: llapiy akllanapaq.
@@ -2613,11 +2636,13 @@ setup_val_empty	ch'usaq
 setup_val_on	kawsachisqa
 setup_val_off	wañuchisqa
 setup_applied	Configuración churasqaña ({n} tikraykuna). Deshacenapaq: Ajustes → Copia de seguridad → Qhipa configuración apamusqata deshacey.
+setup_applied_one	Configuración churasqaña (1 tikray). Deshacenapaq: Ajustes → Copia de seguridad → Qhipa configuración apamusqata deshacey.
 setup_saved	Configuración archivo waqaychasqaña.
 setup_save_failed	Mana configuración archivota waqaychayta atikurqanchu.
 setup_nothing	Kay archivopi mana imapas kay tiendata tikranchu.
 setup_undone	Configuración apamusqa deshacesqa: {n} kutichisqa, {k} waqaychasqa chaymantapacha tikrakusqanrayku.
 setup_first_summary	{who}-pa wakichisqan “{shop}”-pa configuracionninta churankichu? Kay musuq tiendapi {n} tikraykunata ruwan: {what}. Personalqa PIN-ninkunata qhipaman qanmanta chaskinqa.
+setup_first_summary_one	{who}-pa wakichisqan “{shop}”-pa configuracionninta churankichu? Kay musuq tiendapi 1 tikrayta ruwan: {what}. Personalqa PIN-ninkunata qhipaman qanmanta chaskinqa.
 setup_load_it	Churay
 setup_copy_opened	{shop}-pa configuración copian kichasqa. Paypaq huk PIN-ta akllay, tikraykunata ruway, chaymanta archivo hina waqaychay Ajustes → Copia de seguridad nisqapi.
 setup_copy_name	{shop} (configuración copia)

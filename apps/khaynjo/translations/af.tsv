@@ -339,6 +339,7 @@ chip_clear_credit	uitgeklaar — Krediet of neem vooruitbetaling
 chip_missing_customer	Geselekteerde klant ontbreek — kies weer
 chip_no_customer	Nog geen klant — tik 'n naam, dan druk Krediet
 credit_summary_fmt	{} kliente · oop krediet {} · vooruitbetalings gehou {}
+credit_summary_one	1 kliënt · oop krediet {} · vooruitbetalings gehou {}
 recent_label	Onlangse:
 kot_new_waiting	NIEU — wag
 kot_preparing	VOORBEREIDING
@@ -573,7 +574,9 @@ drafts_empty	Nog geen konsepte nie.
 drafts_card_kind	Konsep
 drafts_card_no_lines	Geen reëls nie
 drafts_card_lines	reëls
+drafts_card_one_line	1 reël
 drafts_summary_fmt	{n} oop konsepte
+drafts_summary_one	1 oop konsep
 drafts_cols_fmt	{n} kol.
 note_gstin_ph	Nota / GSTIN / ooreenkoms herinnering
 notes_attach_party	Notas en aanhangsels (gekoose party)
@@ -687,6 +690,7 @@ pair_intro	Vind die server, of tipe sy adres en paar kode.
 pair_resume_hint	Reeds gekoppel — tik jou winkel se PIN in, of tik op “Vergeet hierdie winkel” om ’n ander een te koppel.
 queue_waiting	Wag om die winkel te bereik ({n}):
 queue_tries	Geprobeer {n} kere · laaste antwoord: {e}
+queue_tries_one	Een keer geprobeer · laaste antwoord: {e}
 save_backup_copy	Stoor 'n rugsteunkopie…
 backup_copy_saved	Rugsteunkopie gestoor — hou dit af op hierdie toestel ( 'n USB-stok of 'n ander toestel)
 backup_copy_overdue	Geen rugsteunkopie het hierdie toestel vir {n} dae verlaat nie → Instellings → Rugsteun
@@ -1241,6 +1245,7 @@ choose_table	Kies 'n tafel
 change_table	Verander tafel
 pick_table_banner	Kies 'n tafel vir hierdie bestelling
 items_word	items
+items_one	1 item
 items_section	Items
 back_to_order	Terug na bestelling
 new_items_head	Nog nie gestuur nie
@@ -1275,6 +1280,7 @@ creating_server	Skep bedienaar…
 setup_restoring	Besig om rugsteun te herstel…
 setup_restored	Herstel — ontsluit met die eienaar-PIN van daardie rugsteun.
 restore_pictures_missing	Hierdie rugsteun het geen foto's of aangehegte lêers nie: {n} ontbreek. Khaynjo Cloud bring terug wat dit hou; 'n winkelopstellingslêer bring net foto's terug.
+restore_pictures_missing_one	Hierdie rugsteun het geen foto's of aangehegte lêers nie: 1 ontbreek. Khaynjo Cloud bring terug wat dit hou; 'n winkelopstellingslêer bring net foto's terug.
 cloud_restore_files_missing	{n} aangehegte lêer(s) het nie teruggekom nie: hulle is nooit in Khaynjo Cloud gestoor nie.
 split_help	Tik die geregte wat een gaste betaal vir · {n} gekies
 split_send_first	Stuur KOT eers — slegs geregte wat die kombuis het kan gaan na 'n aparte rekening
@@ -1289,11 +1295,13 @@ printer_mode_first	Eers wat werk
 printer_mode_all	Druk op almal
 kot_show_area	Gebied
 dishes_n	{n} geregte
+dishes_one	1 gereg
 recipe_ph	Resep (opsioneel) — een portie gebruik: Ryssel=0,2, Paneer=0,15
 reorder_ph	Koop meer by
 set_reorder	Stel herbestellvlak in
 low_stock_alert	Baie laag — koop gou: {items}
 unpriced_note	{n} geregte op u menu het nog geen prys nie — hulle word vir 0 gefakt totdat u een stel.
+unpriced_note_one	1 gereg op u menu het nog geen prys nie — dit word vir 0 gefakt totdat u een stel.
 show_unpriced	Toon slegs geregte sonder 'n prys
 show_all_dishes	Toon alle geregte
 role_waiter	Kelner
@@ -1351,9 +1359,13 @@ msg_welcome_note	Welkom, {name} · {note}
 msg_welcome	Welkom, {name}
 msg_pins_locked_for	Te veel verkeerde PINs — gesluit vir {secs} s
 msg_wrong_owner_pin	Verkeerde Eienaar-PIN — nog {left} pogings oor
+msg_wrong_owner_pin_one	Verkeerde Eienaar-PIN — nog 1 poging oor
 msg_add_staff_first	Voeg eers personeel by in Span, of ontgrendel as Eienaar
 msg_selected_staff	gekose personeellid
 msg_wrong_pin_for	Verkeerde PIN vir {who} — nog {left} pogings oor
+msg_wrong_pin_for_one	Verkeerde PIN vir {who} — nog 1 poging oor
+msg_supplier_not_on_bill	{name} is 'n verskaffer, nie 'n kliënt nie, en is dus nie op hierdie rekening nie. Kies of tik 'n kliënt, of merk hulle as Beide in Partye.
+msg_customer_not_supplier	{name} is 'n kliënt, nie 'n verskaffer nie. Om op rekening by hulle te koop, merk hulle as Beide in Partye.
 msg_owner_new_pin_first	Die Eienaar moet eers 'n nuwe PIN stel
 msg_wrong_login	Verkeerde gebruikersnaam of wagwoord
 msg_pair_this_device_first	Koppel eers hierdie toestel aan die winkel
@@ -1427,6 +1439,9 @@ msg_paid_short	Klant het {paid} betaal, maar die kontantdeel en fooi vereis {nee
 msg_type_pay_amounts	Tik bedrae in by Kontant / UPI / Kaart / Krediet en tik dan “Neem betaling aan”
 msg_parts_mismatch	Die dele tel op tot {parts}, maar die rekening is {bill} — pas die bedrae aan
 msg_redeem_needs_customer	Kies 'n klant om lojaliteitspunte, portemonnee of bon in te los
+msg_redeem_not_on_bill	Die lojaliteitspunte, portemonnee of bon om in te los pas nie by hierdie rekening nie. Tik “Maak inlos leeg”, pas dit weer toe en tik dan “Neem betaling aan”.
+msg_amend_split_needs_way	Hierdie rekening is in dele betaal. Tik hoe die nuwe totaal betaal is (Kontant, UPI, Kaart of Krediet) en tik dan “Wysig”.
+msg_amend_credit_needs_customer	Hierdie rekening het geen klant nie, dus kan dit nie op Krediet gaan nie. Kies 'n ander manier waarop dit betaal is.
 msg_credit_needs_customer	Die kredietdeel het 'n klant nodig — tik 'n naam of gebruik “Kies”
 msg_payment_place	Betaling {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} gestoor — word na die toonbank gestuur
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	Op hoogte met die wolk.
 msg_cloud_sync_in_progress	Sinkronisering aan die gang…
 msg_cloud_paused_after_wipe	Sinkronisering gepouseer ná uitvee — kies Herstel of Begin nuut in Back-up.
 msg_cloud_not_backed_up	{n} veranderinge nog nie gerugsteun nie.
+msg_cloud_one_not_backed_up	1 verandering nog nie gerugsteun nie.
 msg_cloud_waiting_to_apply	{n} wolkveranderinge wag om toegepas te word.
+msg_cloud_one_waiting_to_apply	1 wolkverandering wag om toegepas te word.
 msg_cloud_unsent_and_waiting	{unsent} plaaslik nie gestuur nie, {n} wag om uit die wolk toegepas te word.
 msg_cloud_sync_sent_received	Wolksinkronisering: gestuur {n} · ontvang {total} · {state}
 msg_cloud_plan_live_size	Lewende wolk · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	Besig met die wolkkopie…
 msg_cloud_clear_already	Die wolkkopie is reeds tot daardie datum uitgevee.
 msg_cloud_clear_date	Voer die datum in as YYYY-MM-DD.
 msg_cloud_clear_done	Wolkgeskiedenis voor {day} uitgevee: {n} inskrywings verwyder, {mb} MB vrygemaak. Hierdie toestel hou dit alles.
+msg_cloud_clear_done_one	Wolkgeskiedenis voor {day} uitgevee: 1 inskrywing verwyder, {mb} MB vrygemaak. Hierdie toestel hou dit alles.
 msg_cloud_photos_done	{n} foto's uit die wolk uitgevee. Hulle bly op hierdie toestel.
+msg_cloud_photos_done_one	1 foto uit die wolk uitgevee. Dit bly op hierdie toestel.
 msg_cloud_shop_done	Wolkwinkel uitgevee. Hierdie winkel is by die wolk afgemeld en hou sy boeke hier.
 cloud_mode_restore	Herstel hier
 cloud_mode_view	Slegs bekyk
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	Ander winkels
 cloud_view_title	{shop} · slegs bekyk
 cloud_view_bills_hint	Rekeninge van die dag, nuutste eerste. Tik op een om dit te sien.
 view_takings	{n} rekeninge · {amount}
+view_takings_one	1 rekening · {amount}
 view_tax_in	Belasting daarin: {amount}
 view_voided	Gekanselleer: {n} rekeninge, {amount}
+view_voided_one	Gekanselleer: 1 rekening, {amount}
 view_refunded	Terugbetaal: {n} rekeninge, {amount}
+view_refunded_one	Terugbetaal: 1 rekening, {amount}
 view_by_payment	Volgens betaling
 view_sold_most	Meeste verkoop
 view_no_bills	Geen rekeninge op hierdie dag nie.
@@ -2596,6 +2618,7 @@ setup_open_copy	Maak ’n opstellingskopie oop…
 setup_copy_banner	Dit is ’n opstellingskopie van {shop}. Dit neem geen rekeninge nie en gaan nooit na die wolk nie. Maak die veranderinge, stoor dit dan as ’n lêer en stuur dit na die winkel.
 setup_review_title	Kyk wat die lêer verander
 setup_review_from	Van {who}, gemaak {when}. Gemerk ✓: {n} van {m} veranderinge.
+setup_review_from_one	Van {who}, gemaak {when}. Gemerk ✓: {n} van 1 verandering.
 setup_review_before	Hierdie lêer is al voorheen hier gelaai.
 setup_review_open_orders	Sommige bestellings is oop: belastingkoerse verander eers nadat hulle gesluit is.
 setup_review_tap	Reëls met ✓ sal toegepas word: tik op ’n reël om sy ✓ by te voeg of te verwyder. ’n Reël met ? vra watter een bedoel word: tik daarop om te kies.
@@ -2613,11 +2636,13 @@ setup_val_empty	leeg
 setup_val_on	aan
 setup_val_off	af
 setup_applied	Opstelling gelaai ({n} veranderinge). Om dit ongedaan te maak: Instellings → Back-up → Maak die laaste opstelling-invoer ongedaan.
+setup_applied_one	Opstelling gelaai (1 verandering). Om dit ongedaan te maak: Instellings → Back-up → Maak die laaste opstelling-invoer ongedaan.
 setup_saved	Opstellingslêer gestoor.
 setup_save_failed	Kon nie die opstellingslêer stoor nie.
 setup_nothing	Niks in hierdie lêer verander hierdie winkel nie.
 setup_undone	Opstelling-invoer ongedaan gemaak: {n} teruggesit, {k} behou omdat hulle sedertdien verander het.
 setup_first_summary	Laai die opstelling van “{shop}” wat deur {who} voorberei is? Dit maak {n} veranderinge in hierdie nuwe winkel: {what}. Personeel kry hul PIN’s later van jou.
+setup_first_summary_one	Laai die opstelling van “{shop}” wat deur {who} voorberei is? Dit maak 1 verandering in hierdie nuwe winkel: {what}. Personeel kry hul PIN’s later van jou.
 setup_load_it	Laai dit
 setup_copy_opened	Opstellingskopie van {shop} oopgemaak. Kies ’n PIN daarvoor, maak die veranderinge, en stoor dit dan as ’n lêer in Instellings → Back-up.
 setup_copy_name	{shop} (opstellingskopie)

@@ -91,6 +91,17 @@ CREATE TABLE IF NOT EXISTS gift_vouchers (
     note TEXT NOT NULL DEFAULT '',
     active INTEGER NOT NULL DEFAULT 1
 );
+-- What a bill did to its customer's loyalty, wallet and voucher, so a void,
+-- refund, undo or amend can put it back (1.0.13; bills before have no row).
+CREATE TABLE IF NOT EXISTS sale_loyalty (
+    sale_id TEXT PRIMARY KEY,
+    customer_id TEXT NOT NULL,
+    earned_pts INTEGER NOT NULL DEFAULT 0,
+    redeemed_pts INTEGER NOT NULL DEFAULT 0,
+    wallet_paise INTEGER NOT NULL DEFAULT 0,
+    voucher_code TEXT NOT NULL DEFAULT '',
+    voucher_paise INTEGER NOT NULL DEFAULT 0
+);
 CREATE TABLE IF NOT EXISTS time_clock (
     id TEXT PRIMARY KEY,
     staff_id TEXT NOT NULL,
@@ -1093,6 +1104,122 @@ impl Store {
     }
 
     /// Redeem points: 1 point = ₹1. Returns paise redeemed.
+    /// Note what a bill took from its customer's loyalty, wallet and voucher
+    /// (inside the sale's own unit of work), so it can be given back.
+    pub(crate) fn record_sale_redeem(
+        &self,
+        sale_id: &str,
+        customer_id: &str,
+        redeem: &crate::store::SaleRedeem,
+    ) -> Result<(), String> {
+        self.conn
+            .execute(
+                "INSERT OR REPLACE INTO sale_loyalty(
+                    sale_id, customer_id, earned_pts, redeemed_pts, wallet_paise,
+                    voucher_code, voucher_paise
+                 ) VALUES(?1, ?2, 0, ?3, ?4, ?5, ?6)",
+                params![
+                    sale_id,
+                    customer_id,
+                    redeem.loyalty_points.max(0),
+                    redeem.wallet_paise.max(0),
+                    redeem.voucher_code.trim().to_uppercase(),
+                    redeem.voucher_paise.max(0)
+                ],
+            )
+            .map_err(|e| e.to_string())?;
+        Ok(())
+    }
+
+    /// The bill's earned points become what its total `total_paise` earns
+    /// (a new bill, or an amended one): the customer gains or loses the
+    /// difference, never going below zero.
+    pub(crate) fn settle_sale_earned_points(
+        &self,
+        sale_id: &str,
+        total_paise: i64,
+        actor: &StaffMember,
+    ) -> Result<(), String> {
+        let Some((customer_id, earned)): Option<(String, i64)> = self
+            .conn
+            .query_row(
+                "SELECT customer_id, earned_pts FROM sale_loyalty WHERE sale_id = ?1",
+                params![sale_id],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
+            .optional()
+            .map_err(|e| e.to_string())?
+        else {
+            return Ok(());
+        };
+        let now = (total_paise / 1000).max(0);
+        if now == earned {
+            return Ok(());
+        }
+        self.conn
+            .execute(
+                "UPDATE customers SET loyalty_points = MAX(0, COALESCE(loyalty_points, 0) + ?2)
+                  WHERE id = ?1",
+                params![customer_id, now - earned],
+            )
+            .map_err(|e| e.to_string())?;
+        self.conn
+            .execute(
+                "UPDATE sale_loyalty SET earned_pts = ?2 WHERE sale_id = ?1",
+                params![sale_id, now],
+            )
+            .map_err(|e| e.to_string())?;
+        self.audit(actor, "loyalty.earn", &format!("{customer_id}{:+} · {sale_id}", now - earned))?;
+        Ok(())
+    }
+
+    /// A voided, refunded or undone bill gives back what it took (points,
+    /// wallet, voucher) and takes back the points it earned. Once: the
+    /// note goes with it. Bills from before 1.0.13 have no note.
+    pub(crate) fn reverse_sale_loyalty(&self, sale_id: &str, actor: &StaffMember) -> Result<(), String> {
+        let row: Option<(String, i64, i64, i64, String, i64)> = self
+            .conn
+            .query_row(
+                "SELECT customer_id, earned_pts, redeemed_pts, wallet_paise, voucher_code, voucher_paise
+                   FROM sale_loyalty WHERE sale_id = ?1",
+                params![sale_id],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?)),
+            )
+            .optional()
+            .map_err(|e| e.to_string())?;
+        let Some((customer_id, earned, redeemed, wallet, code, voucher)) = row else {
+            return Ok(());
+        };
+        self.conn
+            .execute(
+                "UPDATE customers SET
+                    loyalty_points = MAX(0, COALESCE(loyalty_points, 0) - ?2 + ?3),
+                    wallet_paise = COALESCE(wallet_paise, 0) + ?4
+                  WHERE id = ?1",
+                params![customer_id, earned, redeemed, wallet],
+            )
+            .map_err(|e| e.to_string())?;
+        if voucher > 0 && !code.is_empty() {
+            self.conn
+                .execute(
+                    "UPDATE gift_vouchers SET balance_paise = balance_paise + ?2,
+                        redeemed_at = '', active = 1
+                      WHERE code = ?1",
+                    params![code, voucher],
+                )
+                .map_err(|e| e.to_string())?;
+        }
+        self.conn
+            .execute("DELETE FROM sale_loyalty WHERE sale_id = ?1", params![sale_id])
+            .map_err(|e| e.to_string())?;
+        self.audit(
+            actor,
+            "loyalty.reverse",
+            &format!("{sale_id}: {customer_id} -{earned} +{redeemed} pts · wallet +{wallet} · voucher +{voucher}"),
+        )?;
+        Ok(())
+    }
+
     pub fn redeem_loyalty(
         &self,
         customer_id: &str,

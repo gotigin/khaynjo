@@ -655,7 +655,7 @@ impl MatchEvent for App {
             let result = (|| -> Result<String, String> {
                 let mut st = app_state().lock().unwrap();
                 let id = st
-                    .selected_customer_id
+                    .party_edit_id
                     .clone()
                     .ok_or_else(|| "Pick a party first".to_string())?;
                 st.books_op(BooksOp::SetPartyWhatsappOk {
@@ -675,7 +675,7 @@ impl MatchEvent for App {
             let result = (|| -> Result<String, String> {
                 let mut st = app_state().lock().unwrap();
                 let id = st
-                    .selected_customer_id
+                    .party_edit_id
                     .clone()
                     .ok_or_else(|| "Pick a party first".to_string())?;
                 st.books_op(BooksOp::SetPartyWhatsappOk {
@@ -853,12 +853,20 @@ impl MatchEvent for App {
                         party_kind.trim().into()
                     };
                     party_name = supplier.trim().to_string();
-                    party_id = st
+                    // A supplier by this name first (a customer may share it).
+                    let named = |c: &&Customer| c.active && c.name.trim().eq_ignore_ascii_case(supplier.trim());
+                    let party = st
                         .customers
                         .iter()
-                        .find(|c| c.active && c.name.trim().eq_ignore_ascii_case(supplier.trim()))
-                        .map(|c| c.id.clone())
-                        .unwrap_or_default();
+                        .find(|c| named(c) && c.can_be_supplier())
+                        .or_else(|| st.customers.iter().find(|c| named(c)))
+                        .cloned();
+                    // On account means we owe them: never a customer-only party
+                    // (their khata would take a supplier's bill).
+                    if let Some(p) = party.as_ref().filter(|p| !p.can_be_supplier()) {
+                        return Err(domain::customer_not_supplier(&p.name));
+                    }
+                    party_id = party.map(|p| p.id).unwrap_or_default();
                 }
                 let msg = st.books_op(BooksOp::RecordPurchase {
                     supplier: supplier.trim().to_string(),
@@ -981,6 +989,7 @@ impl MatchEvent for App {
             if let Err(e) = result {
                 self.set_status(cx, e);
             } else {
+                self.say_status(cx);
                 self.ui.text_input(cx, ids!(buy_expense_amount)).set_text(cx, "");
                 self.ui.text_input(cx, ids!(buy_expense_note)).set_text(cx, "");
                 if app_state().lock().unwrap().device_role != DeviceRole::Client {
@@ -1733,8 +1742,13 @@ impl MatchEvent for App {
                 if cash < 0 || upi < 0 || card < 0 || credit < 0 {
                     return Err("Payment amounts cannot be negative".into());
                 }
-                let tendered = parse_part(&tendered_text, &currency)?;
-                let tip = parse_part(&tip_text, &currency)?;
+                // "Customer paid" and the tip sit under Cash (and Split) only.
+                // Typed there and then UPI, Card or Credit tapped, they were
+                // hidden but still taken: a cash tip and change on a UPI bill,
+                // and the day close expected that tip in the drawer.
+                let cash_shown = matches!(st.pay_choice, PayChoice::Cash | PayChoice::Split);
+                let tendered = if cash_shown { parse_part(&tendered_text, &currency)? } else { 0 };
+                let tip = if cash_shown { parse_part(&tip_text, &currency)? } else { 0 };
                 if tendered < 0 || tip < 0 {
                     return Err("Customer paid and tip cannot be negative".into());
                 }
@@ -1790,6 +1804,12 @@ impl MatchEvent for App {
                 {
                     return Err("Pick a customer to redeem loyalty, wallet or voucher".into());
                 }
+                // Never a supplier on a bill (one could come from a draft or the
+                // Parties screen before 1.0.13): taken off, and said, before any
+                // money is recorded. The next press pays without them.
+                if st.drop_supplier_from_bill() {
+                    return Err(st.status.clone());
+                }
                 // What the till typed wins over an earlier pick it does not
                 // match (a new name or number is a new person for this bill).
                 let typed_other = (!typed_customer.trim().is_empty() || !typed_phone.trim().is_empty())
@@ -1811,6 +1831,9 @@ impl MatchEvent for App {
                     // one (optional on any bill, not only credit).
                     let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                     let customer = store.till_customer(&typed_customer, &typed_phone)?;
+                    if !customer.can_be_customer() {
+                        return Err(domain::supplier_not_on_bill(&customer.name));
+                    }
                     st.selected_customer_id = Some(customer.id.clone());
                     Some(customer.id)
                 } else if credit > 0 {
@@ -1823,7 +1846,10 @@ impl MatchEvent for App {
                     } else {
                         let name = typed_customer.trim();
                         let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
-                        let customer = store.find_or_create_customer(name)?;
+                        let customer = store.find_or_create_bill_customer(name)?;
+                        if !customer.can_be_customer() {
+                            return Err(domain::supplier_not_on_bill(&customer.name));
+                        }
                         st.selected_customer_id = Some(customer.id.clone());
                         Some(customer.id)
                     }
@@ -1920,6 +1946,8 @@ impl MatchEvent for App {
                     st.active_counter_draft_id = None;
                     // The next bill starts with no customer.
                     st.selected_customer_id = None;
+                    // Nor this bill's points, wallet or voucher.
+                    st.drop_till_redeem();
                     st.status = format!("{amount} · {summary} saved — sending to the counter");
                     return Ok(Pending::Queued);
                 }
@@ -2080,6 +2108,9 @@ impl MatchEvent for App {
                         let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;
                         store.till_customer(name, phone)?
                     };
+                    if !customer.can_be_customer() {
+                        return Err(domain::supplier_not_on_bill(&customer.name));
+                    }
                     // The chip under the ticket names who it is.
                     st.reload_all()?;
                     st.selected_customer_id = Some(customer.id);
@@ -2090,13 +2121,16 @@ impl MatchEvent for App {
                     .customers
                     .iter()
                     .find(|c| {
-                        (!name.is_empty() && c.name.eq_ignore_ascii_case(name))
+                        (!name.is_empty() && c.can_be_customer() && c.name.eq_ignore_ascii_case(name))
                             || (!phone.is_empty()
                                 && crate::store::till_customer::phone_digits(&c.phone)
                                     == crate::store::till_customer::phone_digits(phone))
                     })
                     .cloned()
                 {
+                    if !customer.can_be_customer() {
+                        return Err(domain::supplier_not_on_bill(&customer.name));
+                    }
                     st.selected_customer_id = Some(customer.id);
                     return Ok(());
                 }
@@ -2116,7 +2150,29 @@ impl MatchEvent for App {
             }
             self.sync_chrome(cx);
         }
-        if self.ui.text_input(cx, ids!(customer_phone_input)).changed(actions).is_some() {
+        let name_typed = self.ui.text_input(cx, ids!(customer_name_input)).changed(actions).is_some();
+        let phone_typed = self.ui.text_input(cx, ids!(customer_phone_input)).changed(actions).is_some();
+        if name_typed || phone_typed {
+            // "Customer name required" (and the pick-a-customer asks) go once
+            // a name or number is being typed; they stayed until the next
+            // payment or screen.
+            let cleared = {
+                let mut st = app_state().lock().unwrap();
+                let said = st.shown(&st.status).english;
+                let ask = said.starts_with("Customer name")
+                    || said.starts_with("Type a customer")
+                    || said.starts_with("Pick a customer");
+                if ask {
+                    st.status.clear();
+                }
+                ask
+            };
+            if cleared {
+                self.set_status_line_only(cx, "");
+                self.paint_party_pick_chrome(cx);
+            }
+        }
+        if phone_typed {
             // The WhatsApp choice shows once there is a number.
             self.paint_ticket_extras(cx);
         }
@@ -2197,7 +2253,7 @@ impl MatchEvent for App {
             let result = (|| -> Result<String, String> {
                 let mut st = app_state().lock().unwrap();
                 let phone = with_calling_code(&phone_raw, &st.fiscal.country_code);
-                if let Some(id) = st.selected_customer_id.clone() {
+                if let Some(id) = st.party_edit_id.clone() {
                     st.books_op(BooksOp::UpdateParty {
                         id,
                         name: name.trim().to_string(),
@@ -2221,7 +2277,7 @@ impl MatchEvent for App {
                             .find(|c| !before.contains(&c.id))
                             .map(|c| c.id.clone())
                     {
-                        st.selected_customer_id = Some(id);
+                        st.party_edit_id = Some(id);
                     }
                     Ok(msg)
                 }
@@ -2233,7 +2289,7 @@ impl MatchEvent for App {
             self.sync_chrome(cx);
         }
         if self.ui.button(cx, ids!(party_form_clear)).clicked(actions) {
-            app_state().lock().unwrap().selected_customer_id = None;
+            app_state().lock().unwrap().party_edit_id = None;
             self.ui
                 .text_input(cx, ids!(credit_add_name))
                 .set_text(cx, "");
@@ -2253,11 +2309,11 @@ impl MatchEvent for App {
             let result = (|| -> Result<String, String> {
                 let mut st = app_state().lock().unwrap();
                 let id = st
-                    .selected_customer_id
+                    .party_edit_id
                     .clone()
                     .ok_or_else(|| "Pick a party first".to_string())?;
                 let msg = st.books_op(BooksOp::DeleteParty { id })?;
-                st.selected_customer_id = None;
+                st.party_edit_id = None;
                 Ok(msg)
             })();
             match result {
@@ -2292,7 +2348,7 @@ impl MatchEvent for App {
                     (id, named.trim().to_string())
                 } else {
                     let id = st
-                        .selected_customer_id
+                        .party_edit_id
                         .clone()
                         .ok_or_else(|| "Pick a party or type a name".to_string())?;
                     let name = st
@@ -2326,7 +2382,7 @@ impl MatchEvent for App {
             let result = (|| -> Result<String, String> {
                 let mut st = app_state().lock().unwrap();
                 let customer_id = st
-                    .selected_customer_id
+                    .party_edit_id
                     .clone()
                     .ok_or_else(|| "Pick a party first".to_string())?;
                 let currency = st.locale.currency.clone();
@@ -2363,7 +2419,7 @@ impl MatchEvent for App {
                 let result = (|| -> Result<String, String> {
                     let mut st = app_state().lock().unwrap();
                     let party_id = st
-                        .selected_customer_id
+                        .party_edit_id
                         .clone()
                         .ok_or_else(|| "Pick a party first".to_string())?;
                     let currency = st.locale.currency.clone();
@@ -2415,7 +2471,7 @@ impl MatchEvent for App {
             let result = (|| -> Result<String, String> {
                 let mut st = app_state().lock().unwrap();
                 let party_id = st
-                    .selected_customer_id
+                    .party_edit_id
                     .clone()
                     .ok_or_else(|| "Pick a party first".to_string())?;
                 let currency = st.locale.currency.clone();
@@ -2440,42 +2496,58 @@ impl MatchEvent for App {
             self.sync_chrome(cx);
         }
 
-        for list_id in [ids!(customer_list_sell), ids!(customer_list_credit)] {
+        // Order's list picks the bill's customer (customers only: a supplier
+        // is never one); Parties' list picks who to edit there. They were one
+        // choice, so whoever was edited in Parties went on the next bill.
+        for (list_id, for_till) in [(ids!(customer_list_sell), true), (ids!(customer_list_credit), false)] {
             let widget = self.ui.widget(cx, list_id);
             let list = widget.portal_list(cx, ids!(list));
             for (item_id, item) in list.items_with_actions(actions) {
                 if item.button(cx, ids!(pick)).clicked(actions) {
                     let picked = {
                         let mut st = app_state().lock().unwrap();
-                        let picked = st.customers.get(item_id).cloned();
+                        let picked = if for_till {
+                            st.till_customer_rows().get(item_id).and_then(|&i| st.customers.get(i)).cloned()
+                        } else {
+                            st.customers.get(item_id).cloned()
+                        };
                         if let Some(c) = &picked {
-                            st.selected_customer_id = Some(c.id.clone());
-                            st.status = format!("Credit customer: {}", c.name);
+                            if for_till {
+                                st.selected_customer_id = Some(c.id.clone());
+                                st.status = format!("Credit customer: {}", c.name);
+                            } else {
+                                st.party_edit_id = Some(c.id.clone());
+                            }
                         }
                         picked
                     };
                     if let Some(c) = picked {
-                        self.ui
-                            .text_input(cx, ids!(credit_add_name))
-                            .set_text(cx, &c.name);
-                        self.ui
-                            .text_input(cx, ids!(credit_add_phone))
-                            .set_text(cx, &c.phone);
-                        self.ui
-                            .text_input(cx, ids!(credit_add_birthday))
-                            .set_text(cx, &c.birthday);
-                        self.ui
-                            .text_input(cx, ids!(credit_add_kind))
-                            .set_text(cx, &c.kind_label);
-                        // On the till the picked customer shows in the bill's
-                        // name and phone, and the WhatsApp choice appears.
-                        self.ui
-                            .text_input(cx, ids!(customer_name_input))
-                            .set_text(cx, &c.name);
-                        self.ui
-                            .text_input(cx, ids!(customer_phone_input))
-                            .set_text(cx, &c.phone);
-                        self.paint_ticket_extras(cx);
+                        if for_till {
+                            // On the till the picked customer shows in the bill's
+                            // name and phone, and the WhatsApp choice appears.
+                            self.ui
+                                .text_input(cx, ids!(customer_name_input))
+                                .set_text(cx, &c.name);
+                            self.ui
+                                .text_input(cx, ids!(customer_phone_input))
+                                .set_text(cx, &c.phone);
+                            self.paint_ticket_extras(cx);
+                        } else {
+                            self.ui
+                                .text_input(cx, ids!(credit_add_name))
+                                .set_text(cx, &c.name);
+                            self.ui
+                                .text_input(cx, ids!(credit_add_phone))
+                                .set_text(cx, &c.phone);
+                            self.ui
+                                .text_input(cx, ids!(credit_add_birthday))
+                                .set_text(cx, &c.birthday);
+                            self.ui
+                                .text_input(cx, ids!(credit_add_kind))
+                                .set_text(cx, &c.kind_label);
+                            // The kind chips show the picked party's kind at once.
+                            self.paint_choice_state(cx);
+                        }
                     }
                     // Memory chrome now; ledger/bills/attachments next frame —
                     // full sync_chrome under Pick froze the window (busy_timeout).
@@ -2737,7 +2809,7 @@ impl MatchEvent for App {
                     let mut st = app_state().lock().unwrap();
                     let actor = st.actor()?;
                     let customer_id = st
-                        .selected_customer_id
+                        .party_edit_id
                         .clone()
                         .ok_or_else(|| "Pick a customer first".to_string())?;
                     let currency = st.locale.currency.clone();
@@ -4263,7 +4335,7 @@ impl MatchEvent for App {
                     let found = st
                         .customers
                         .iter()
-                        .find(|c| c.name.eq_ignore_ascii_case(value.trim()))
+                        .find(|c| c.can_be_customer() && c.name.eq_ignore_ascii_case(value.trim()))
                         .map(|c| (c.id.clone(), c.name.clone()));
                     if let Some((id, name)) = found {
                         st.selected_customer_id = Some(id);
@@ -4339,25 +4411,8 @@ impl MatchEvent for App {
                         }
                     }
                     SuggestField::CustomerName => {
-                        if let Some(c) = {
-                            let st = app_state().lock().unwrap();
-                            st.selected_customer_id.as_ref().and_then(|id| {
-                                st.customers.iter().find(|c| &c.id == id).cloned()
-                            })
-                        } {
-                            self.ui
-                                .text_input(cx, ids!(credit_add_name))
-                                .set_text(cx, &c.name);
-                            self.ui
-                                .text_input(cx, ids!(credit_add_phone))
-                                .set_text(cx, &c.phone);
-                            self.ui
-                                .text_input(cx, ids!(credit_add_birthday))
-                                .set_text(cx, &c.birthday);
-                            self.ui
-                                .text_input(cx, ids!(credit_add_kind))
-                                .set_text(cx, &c.kind_label);
-                        }
+                        // The bill's customer only: the Parties form keeps whoever
+                        // is being edited there.
                         self.schedule_deferred_party_sync(cx);
                         needs_chrome = false;
                     }
@@ -5011,8 +5066,9 @@ impl MatchEvent for App {
                     st.status = format!("Selected sale {short} — edit lines/total, then Amend");
                     Ok(())
                 })();
-                if let Err(e) = result {
-                    self.set_status(cx, e);
+                match result {
+                    Err(e) => self.set_status(cx, e),
+                    Ok(()) => self.clear_sale_action_fields(cx),
                 }
                 self.sync_chrome(cx);
             }
@@ -5103,6 +5159,10 @@ impl MatchEvent for App {
             app_state().lock().unwrap().amend_pay = PayMethod::Card;
             self.sync_chrome(cx);
         }
+        if self.choice_chip_clicked(cx, actions, ids!(amend_pay_credit), ids!(amend_pay_credit_on)) {
+            app_state().lock().unwrap().amend_pay = PayMethod::Credit;
+            self.sync_chrome(cx);
+        }
 
         let amend_total = self.ui.text_input(cx, ids!(amend_total_input));
         let amend_total_dirty = amend_total.changed(actions).is_some()
@@ -5185,8 +5245,9 @@ impl MatchEvent for App {
                 );
                 Ok(())
             })();
-            if let Err(e) = result {
-                self.set_status(cx, e);
+            match result {
+                Err(e) => self.set_status(cx, e),
+                Ok(()) => self.show_sale_action_done(cx),
             }
             self.sync_chrome(cx);
         }
@@ -5224,6 +5285,7 @@ impl MatchEvent for App {
                 let store = st.store.as_mut().ok_or_else(|| "Storage not ready".to_string())?;
                 store.void_sale(&sale_id, &reason, &approved_actor)?;
                 st.reload_all()?;
+                st.close_sale_detail();
                 st.status = if approved_actor.id == actor.id {
                     "Sale voided".into()
                 } else {
@@ -5233,10 +5295,7 @@ impl MatchEvent for App {
             })();
             match result {
                 Err(e) => self.set_status(cx, e),
-                Ok(()) => self
-                    .ui
-                    .text_input(cx, ids!(approval_pin_input))
-                    .set_text(cx, ""),
+                Ok(()) => self.show_sale_action_done(cx),
             }
             self.sync_chrome(cx);
         }
@@ -5274,6 +5333,7 @@ impl MatchEvent for App {
                 let store = st.store.as_mut().ok_or_else(|| "Storage not ready".to_string())?;
                 store.refund_sale(&sale_id, &reason, &approved_actor)?;
                 st.reload_all()?;
+                st.close_sale_detail();
                 st.status = if approved_actor.id == actor.id {
                     "Sale refunded".into()
                 } else {
@@ -5283,10 +5343,7 @@ impl MatchEvent for App {
             })();
             match result {
                 Err(e) => self.set_status(cx, e),
-                Ok(()) => self
-                    .ui
-                    .text_input(cx, ids!(approval_pin_input))
-                    .set_text(cx, ""),
+                Ok(()) => self.show_sale_action_done(cx),
             }
             self.sync_chrome(cx);
         }
@@ -5370,6 +5427,7 @@ impl MatchEvent for App {
             if let Err(e) = result {
                 self.set_status(cx, e);
             } else {
+                self.say_status(cx);
                 self.ui.text_input(cx, ids!(staff_name_input)).set_text(cx, "");
                 self.ui.text_input(cx, ids!(staff_title_input)).set_text(cx, "");
                 self.ui.text_input(cx, ids!(staff_pin_input)).set_text(cx, "");
@@ -5576,6 +5634,7 @@ impl MatchEvent for App {
             if let Err(e) = result {
                 self.set_status(cx, e);
             } else {
+                self.say_status(cx);
                 self.ui.text_input(cx, ids!(duress_pin_input)).set_text(cx, "");
                 self.ui.text_input(cx, ids!(duress_pin_confirm)).set_text(cx, "");
             }
@@ -5594,6 +5653,8 @@ impl MatchEvent for App {
             })();
             if let Err(e) = result {
                 self.set_status(cx, e);
+            } else {
+                self.say_status(cx);
             }
             self.sync_chrome(cx);
         }
@@ -5618,6 +5679,7 @@ impl MatchEvent for App {
             if let Err(e) = result {
                 self.set_status(cx, e);
             } else {
+                self.say_status(cx);
                 self.ui.text_input(cx, ids!(duress_cloud_user)).set_text(cx, "");
                 self.ui
                     .text_input(cx, ids!(duress_cloud_password))
@@ -5641,6 +5703,8 @@ impl MatchEvent for App {
             })();
             if let Err(e) = result {
                 self.set_status(cx, e);
+            } else {
+                self.say_status(cx);
             }
             self.sync_chrome(cx);
         }
@@ -5754,6 +5818,7 @@ impl MatchEvent for App {
             if let Err(e) = result {
                 self.set_status(cx, e);
             } else {
+                self.say_status(cx);
                 if password_set {
                     self.ui
                         .text_input(cx, ids!(staff_edit_password_input))
@@ -5814,6 +5879,8 @@ impl MatchEvent for App {
                 })();
                 if let Err(e) = result {
                     self.set_status(cx, e);
+                } else {
+                    self.say_status(cx);
                 }
                 self.sync_chrome(cx);
             }
@@ -6021,6 +6088,8 @@ impl MatchEvent for App {
             })();
             if let Err(e) = result {
                 self.set_status(cx, e);
+            } else {
+                self.say_status(cx);
             }
             self.sync_chrome(cx);
         }
@@ -6044,7 +6113,7 @@ impl MatchEvent for App {
                 };
                 Ok(())
             })();
-            if let Err(e) = result { self.set_status(cx, e); }
+            if let Err(e) = result { self.set_status(cx, e); } else { self.say_status(cx); }
             self.sync_chrome(cx);
         }
         if self.choice_chip_clicked(
@@ -6062,6 +6131,8 @@ impl MatchEvent for App {
             })();
             if let Err(e) = result {
                 self.set_status(cx, e);
+            } else {
+                self.say_status(cx);
             }
             self.sync_chrome(cx);
         }
@@ -6159,6 +6230,7 @@ impl MatchEvent for App {
             if let Err(e) = result {
                 self.set_status(cx, e);
             } else {
+                self.say_status(cx);
                 self.schedule_deferred_reload_all(cx);
             }
             self.sync_chrome(cx);
@@ -8093,6 +8165,8 @@ impl MatchEvent for App {
             })();
             if let Err(e) = result {
                 self.set_status(cx, e);
+            } else {
+                self.say_status(cx);
             }
             self.sync_chrome(cx);
         }
@@ -8725,7 +8799,7 @@ impl MatchEvent for App {
                         "items" => store.items_csv(),
                         _ => {
                             let id = st
-                                .selected_customer_id
+                                .party_edit_id
                                 .clone()
                                 .ok_or_else(|| "Pick a party first (Parties tab)".to_string())?;
                             store.party_ledger_csv(&id)
@@ -9125,7 +9199,7 @@ impl MatchEvent for App {
                 st.status = "Roll-up ready".into();
                 Ok(())
             })();
-            if let Err(e) = result { self.set_status(cx, e); }
+            if let Err(e) = result { self.set_status(cx, e); } else { self.say_status(cx); }
             self.sync_chrome(cx);
         }
 
@@ -9179,6 +9253,8 @@ impl MatchEvent for App {
                 })();
                 if let Err(e) = result {
                     self.set_status(cx, e);
+                } else {
+                    self.say_status(cx);
                 }
                 self.sync_chrome(cx);
             }
@@ -9248,6 +9324,8 @@ impl MatchEvent for App {
                 })();
                 if let Err(e) = result {
                     self.set_status(cx, e);
+                } else {
+                    self.say_status(cx);
                 }
                 self.sync_chrome(cx);
             }

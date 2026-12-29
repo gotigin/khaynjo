@@ -339,6 +339,7 @@ chip_clear_credit	očisti — Dug ili uzmi avans
 chip_missing_customer	Odabrana mušterija nedostaje — odaberite ponovo
 chip_no_customer	Još nema mušterije — upišite ime, pa dodirnite Stranke
 credit_summary_fmt	{} mušterija · otvoreni dug {} · zadržani avansi {}
+credit_summary_one	1 mušterija · otvoreni dug {} · zadržani avansi {}
 recent_label	Nedavno:
 kot_new_waiting	NOVO — čeka
 kot_preparing	U PRIPREMI
@@ -573,7 +574,9 @@ drafts_empty	Još nema nacrta.
 drafts_card_kind	Nacrt
 drafts_card_no_lines	Nema stavki
 drafts_card_lines	stavki
+drafts_card_one_line	1 stavka
 drafts_summary_fmt	Otvoreni nacrti: {n}
+drafts_summary_one	Otvoreni nacrti: 1
 drafts_cols_fmt	{n} kol.
 note_gstin_ph	Napomena / GSTIN / podsjetnik na dogovor
 notes_attach_party	Napomene i prilozi (odabrana stranka)
@@ -687,6 +690,7 @@ pair_intro	Pronađite server ili upišite adresu i kod uparivanja.
 pair_resume_hint	Već upareno — unesite PIN svog lokala ili dodirnite „Zaboravi ovaj lokal” da uparite drugi.
 queue_waiting	Čeka da stigne do lokala ({n}):
 queue_tries	Pokušano {n} puta · zadnji odgovor: {e}
+queue_tries_one	Pokušano jednom · zadnji odgovor: {e}
 save_backup_copy	Sačuvaj kopiju rezervne kopije…
 backup_copy_saved	Kopija sačuvana — držite je van ovog uređaja (USB stick ili drugi uređaj)
 backup_copy_overdue	Nijedna kopija nije napustila ovaj uređaj {n} dana — Podešavanja → Rezervna kopija
@@ -1241,6 +1245,7 @@ choose_table	Odaberite sto
 change_table	Promijeni sto
 pick_table_banner	Odaberite sto za ovu narudžbu
 items_word	stavke
+items_one	1 stavka
 items_section	Stavke
 back_to_order	Nazad na narudžbu
 new_items_head	Još nije poslano
@@ -1275,6 +1280,7 @@ creating_server	Pravim server…
 setup_restoring	Vraćanje rezervne kopije…
 setup_restored	Vraćeno — otključajte vlasničkim PIN-om iz te kopije.
 restore_pictures_missing	Ova sigurnosna kopija nema fotografija ni priloženih datoteka: nedostaje {n}. Khaynjo Cloud vraća ono što čuva; datoteka postavki radnje vraća samo fotografije.
+restore_pictures_missing_one	Ova sigurnosna kopija nema fotografija ni priloženih datoteka: nedostaje 1. Khaynjo Cloud vraća ono što čuva; datoteka postavki radnje vraća samo fotografije.
 cloud_restore_files_missing	{n} priložen(ih) datotek(a) nije vraćeno: nikada nisu sačuvane u Khaynjo Cloudu.
 split_help	Dodirnite jela koja jedan gost plaća · odabrano {n}
 split_send_first	Prvo pošaljite KOT — na zaseban račun mogu samo jela koja kuhinja već ima
@@ -1289,11 +1295,13 @@ printer_mode_first	Prvi koji radi
 printer_mode_all	Štampaj na sve
 kot_show_area	Zona
 dishes_n	{n} jela
+dishes_one	1 jelo
 recipe_ph	Recept (nije obavezno) — jedna porcija troši: Rice=0.2, Paneer=0.15
 reorder_ph	Naruči još pri
 set_reorder	Postavi nivo narudžbe
 low_stock_alert	Ponestaje — uskoro nabavite: {items}
 unpriced_note	{n} jela na meniju još nema cijenu — naplaćuju se 0 dok je ne postavite.
+unpriced_note_one	1 jelo na meniju još nema cijenu — naplaćuje se 0 dok je ne postavite.
 show_unpriced	Prikaži samo jela bez cijene
 show_all_dishes	Prikaži sva jela
 role_waiter	Konobar
@@ -1351,9 +1359,13 @@ msg_welcome_note	Dobro došli, {name} · {note}
 msg_welcome	Dobro došli, {name}
 msg_pins_locked_for	Previše pogrešnih PIN-ova — zaključano na {secs} s
 msg_wrong_owner_pin	Pogrešan PIN Vlasnika — preostalo pokušaja: {left}
+msg_wrong_owner_pin_one	Pogrešan PIN Vlasnika — preostalo pokušaja: 1
 msg_add_staff_first	Prvo dodajte osoblje u odjeljku «Tim» ili otključajte kao Vlasnik
 msg_selected_staff	odabrana osoba
 msg_wrong_pin_for	Pogrešan PIN ({who}) — preostalo pokušaja: {left}
+msg_wrong_pin_for_one	Pogrešan PIN ({who}) — preostalo pokušaja: 1
+msg_supplier_not_on_bill	{name} je dobavljač, a ne mušterija, pa nije na ovom računu. Odaberite ili upišite mušteriju ili ga u Strankama označite kao Oboje.
+msg_customer_not_supplier	{name} je mušterija, a ne dobavljač. Da biste kupovali od njega na dug, označite ga u Strankama kao Oboje.
 msg_owner_new_pin_first	Vlasnik prvo mora postaviti novi PIN
 msg_wrong_login	Pogrešno korisničko ime ili lozinka
 msg_pair_this_device_first	Prvo uparite ovaj uređaj sa lokalom
@@ -1427,6 +1439,9 @@ msg_paid_short	Mušterija je platila {paid}, a gotovinski dio i napojnica traže
 msg_type_pay_amounts	Upišite iznose u polja Gotovina / UPI / Kartica / Stranke, pa dodirnite «Naplati»
 msg_parts_mismatch	Dijelovi zajedno daju {parts}, a račun iznosi {bill} — prilagodite iznose
 msg_redeem_needs_customer	Odaberite mušteriju za iskorištenje bodova lojalnosti, novčanika ili vaučera
+msg_redeem_not_on_bill	Bodovi lojalnosti, novčanik ili vaučer za iskorištenje ne odgovaraju ovom računu. Dodirnite «Očisti iskorištenje», primijenite ponovo, pa dodirnite «Naplati».
+msg_amend_split_needs_way	Ovaj račun je plaćen u dijelovima. Dodirnite kako je plaćen novi ukupni iznos (Gotovina, UPI, Kartica ili Stranke), pa «Ispravi».
+msg_amend_credit_needs_customer	Ovaj račun nema mušteriju, pa ne može ići na «Stranke». Odaberite drugi način na koji je plaćen.
 msg_credit_needs_customer	Za dio na dug («Stranke») potrebna je mušterija — upišite ime ili dodirnite «Odaberi»
 msg_payment_place	Plaćanje {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} sačuvano — slanje na šank
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	Usklađeno s oblakom.
 msg_cloud_sync_in_progress	Sinhronizacija u toku…
 msg_cloud_paused_after_wipe	Sinhronizacija pauzirana nakon brisanja — Vrati ili Počni iznova u odjeljku Rezervna kopija.
 msg_cloud_not_backed_up	Promjene bez rezervne kopije: {n}.
+msg_cloud_one_not_backed_up	Promjene bez rezervne kopije: 1.
 msg_cloud_waiting_to_apply	Promjene iz oblaka koje čekaju primjenu: {n}.
+msg_cloud_one_waiting_to_apply	Promjene iz oblaka koje čekaju primjenu: 1.
 msg_cloud_unsent_and_waiting	Lokalno neposlano: {unsent}, čeka primjenu iz oblaka: {n}.
 msg_cloud_sync_sent_received	Sinhronizacija s oblakom: poslano {n} · primljeno {total} · {state}
 msg_cloud_plan_live_size	Živi oblak · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	Radi se na kopiji u oblaku…
 msg_cloud_clear_already	Kopija u oblaku je već obrisana do tog datuma.
 msg_cloud_clear_date	Unesite datum kao YYYY-MM-DD.
 msg_cloud_clear_done	Historija u oblaku prije {day} obrisana: uklonjeno unosa: {n}, oslobođeno {mb} MB. Ovaj uređaj zadržava sve.
+msg_cloud_clear_done_one	Historija u oblaku prije {day} obrisana: uklonjeno unosa: 1, oslobođeno {mb} MB. Ovaj uređaj zadržava sve.
 msg_cloud_photos_done	Iz oblaka izbrisano fotografija: {n}. Ostaju na ovom uređaju.
+msg_cloud_photos_done_one	Iz oblaka izbrisano fotografija: 1. Ostaje na ovom uređaju.
 msg_cloud_shop_done	Radnja u oblaku izbrisana. Ova radnja je odjavljena iz oblaka i zadržava svoje knjige ovdje.
 cloud_mode_restore	Vrati ovdje
 cloud_mode_view	Samo pregled
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	Druge radnje
 cloud_view_title	{shop} · samo pregled
 cloud_view_bills_hint	Računi za dan, najnoviji prvi. Dodirnite jedan da ga vidite.
 view_takings	Računa: {n} · {amount}
+view_takings_one	Računa: 1 · {amount}
 view_tax_in	Porez u tome: {amount}
 view_voided	Stornirano: računa {n}, {amount}
+view_voided_one	Stornirano: računa 1, {amount}
 view_refunded	Vraćeno: računa {n}, {amount}
+view_refunded_one	Vraćeno: računa 1, {amount}
 view_by_payment	Po načinu plaćanja
 view_sold_most	Najprodavanije
 view_no_bills	Nema računa za ovaj dan.
@@ -2596,6 +2618,7 @@ setup_open_copy	Otvori kopiju za postavke…
 setup_copy_banner	Ovo je kopija za postavke radnje {shop}. Ne izdaje račune i nikad ne ide u oblak. Napravite promjene, zatim ih sačuvajte kao datoteku i pošaljite je radnji.
 setup_review_title	Provjerite šta datoteka mijenja
 setup_review_from	Od {who}, napravljeno {when}. Označeno ✓: {n} od {m} promjena.
+setup_review_from_one	Od {who}, napravljeno {when}. Označeno ✓: {n} od 1 promjene.
 setup_review_before	Ova datoteka je već ranije učitana ovdje.
 setup_review_open_orders	Neke narudžbe su otvorene: poreske stope se mijenjaju tek kad se one zatvore.
 setup_review_tap	Redovi sa ✓ će se primijeniti: dodirnite red da dodate ili uklonite njegov ✓. Red sa ? pita na koji se misli: dodirnite ga da izaberete.
@@ -2613,11 +2636,13 @@ setup_val_empty	prazno
 setup_val_on	uključeno
 setup_val_off	isključeno
 setup_applied	Postavke učitane ({n} promjena). Za poništavanje: Podešavanja → Rezervna kopija → Poništi zadnji uvoz postavki.
+setup_applied_one	Postavke učitane (1 promjena). Za poništavanje: Podešavanja → Rezervna kopija → Poništi zadnji uvoz postavki.
 setup_saved	Datoteka s postavkama sačuvana.
 setup_save_failed	Datoteku s postavkama nije moguće sačuvati.
 setup_nothing	Ništa u ovoj datoteci ne mijenja ovu radnju.
 setup_undone	Uvoz postavki poništen: {n} vraćeno, {k} zadržano jer su se u međuvremenu promijenili.
 setup_first_summary	Učitati postavke radnje „{shop}“ koje je pripremio/la {who}? To pravi {n} promjena u ovoj novoj radnji: {what}. Osoblje će kasnije dobiti svoje PIN-ove od vas.
+setup_first_summary_one	Učitati postavke radnje „{shop}“ koje je pripremio/la {who}? To pravi 1 promjenu u ovoj novoj radnji: {what}. Osoblje će kasnije dobiti svoje PIN-ove od vas.
 setup_load_it	Učitaj
 setup_copy_opened	Kopija za postavke radnje {shop} je otvorena. Izaberite PIN za nju, napravite promjene, zatim ih sačuvajte kao datoteku u Podešavanja → Rezervna kopija.
 setup_copy_name	{shop} (kopija za postavke)

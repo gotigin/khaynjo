@@ -339,6 +339,7 @@ chip_clear_credit	vyrovnáno — Úvěr nebo záloha
 chip_missing_customer	Chybí vybraný zákazník – vyberte jej znovu
 chip_no_customer	Zatím žádný zákazník – zadejte jméno a klepněte na Kredit
 credit_summary_fmt	{} zákazníků · otevřený úvěr {} · držené zálohy {}
+credit_summary_one	1 zákazník · otevřený úvěr {} · držené zálohy {}
 recent_label	Nedávné:
 kot_new_waiting	NOVINKA – čekání
 kot_preparing	PŘÍPRAVA
@@ -573,7 +574,9 @@ drafts_empty	Zatím žádné koncepty.
 drafts_card_kind	Koncept
 drafts_card_no_lines	Žádné položky
 drafts_card_lines	položek
+drafts_card_one_line	1 položka
 drafts_summary_fmt	Otevřené koncepty: {n}
+drafts_summary_one	Otevřené koncepty: 1
 drafts_cols_fmt	{n} sl.
 note_gstin_ph	Poznámka / GSTIN / připomenutí dohody
 notes_attach_party	Poznámky a přílohy (vybraný zákazník nebo dodavatel)
@@ -687,6 +690,7 @@ pair_intro	Najděte server nebo zadejte jeho adresu a párovací kód.
 pair_resume_hint	Již spárováno — zadejte PIN svého obchodu, nebo klepněte na „Zapomeňte na tento obchod“ a spárujte jiný.
 queue_waiting	Čekání na příchod do obchodu ({n}):
 queue_tries	Vyzkoušeno {n} krát · poslední odpověď: {e}
+queue_tries_one	Vyzkoušeno jednou · poslední odpověď: {e}
 save_backup_copy	Uložit záložní kopii…
 backup_copy_saved	Záložní kopie uložena – ponechat ji mimo toto zařízení (zařízení USB nebo jiné zařízení)
 backup_copy_overdue	Po dobu {n} dní neopustila toto zařízení žádná záložní kopie — Nastavení → Záloha
@@ -1241,6 +1245,7 @@ choose_table	Vyberte si jídelní stůl
 change_table	Vyměňte jídelní stůl
 pick_table_banner	Vyberte si jídelní stůl pro tuto objednávku
 items_word	položky
+items_one	1 položka
 items_section	Položky
 back_to_order	Zpět k objednávce
 new_items_head	Zatím neodesláno
@@ -1275,6 +1280,7 @@ creating_server	Vytváření serveru…
 setup_restoring	Obnovování zálohy…
 setup_restored	Obnoveno — odemkněte PIN vlastníka z této zálohy.
 restore_pictures_missing	Tato záloha neobsahuje fotky ani přiložené soubory: {n} chybí. Khaynjo Cloud vrátí, co uchovává; soubor s nastavením obchodu vrátí jen fotky.
+restore_pictures_missing_one	Tato záloha neobsahuje fotky ani přiložené soubory: 1 chybí. Khaynjo Cloud vrátí, co uchovává; soubor s nastavením obchodu vrátí jen fotky.
 cloud_restore_files_missing	{n} přiložených souborů se nevrátilo: nikdy nebyly uloženy v Khaynjo Cloud.
 split_help	Klepněte na pokrmy, za které jeden host zaplatí · {n} vybral
 split_send_first	Nejprve pošlete KOT — na samostatný účet může jít pouze nádobí, které má kuchyně
@@ -1289,11 +1295,13 @@ printer_mode_first	Nejprve to funguje
 printer_mode_all	Tisk na všechny
 kot_show_area	Oblast
 dishes_n	{n} jídel
+dishes_one	1 jídlo
 recipe_ph	Recept (volitelný) — jedna porce používá: Rýže=0,2, Paneer=0,15
 reorder_ph	Koupit více na
 set_reorder	Nastavte úroveň změny pořadí
 low_stock_alert	Dochází – kupte brzy: {items}
 unpriced_note	{n} jídel ve vašem menu zatím nemá žádnou cenu – účtují se za 0, dokud ji nenastavíte.
+unpriced_note_one	1 jídlo ve vašem menu zatím nemá žádnou cenu – účtuje se za 0, dokud ji nenastavíte.
 show_unpriced	Zobrazit pouze pokrmy bez ceny
 show_all_dishes	Zobrazit všechna jídla
 role_waiter	číšník
@@ -1351,9 +1359,13 @@ msg_welcome_note	Vítejte, {name} · {note}
 msg_welcome	Vítejte, {name}
 msg_pins_locked_for	Příliš mnoho chybných PINů — zamčeno na {secs} s
 msg_wrong_owner_pin	Chybný PIN vlastníka — zbývá pokusů: {left}
+msg_wrong_owner_pin_one	Chybný PIN vlastníka — zbývá pokusů: 1
 msg_add_staff_first	Nejprve přidejte personál v části «Tým», nebo odemkněte jako vlastník
 msg_selected_staff	vybraná osoba
 msg_wrong_pin_for	Chybný PIN ({who}) — zbývá pokusů: {left}
+msg_wrong_pin_for_one	Chybný PIN ({who}) — zbývá pokusů: 1
+msg_supplier_not_on_bill	{name} je dodavatel, ne zákazník, proto na této účtence není. Vyberte nebo napište zákazníka, nebo ho ve Stranách označte jako Obojí.
+msg_customer_not_supplier	{name} je zákazník, ne dodavatel. Chcete-li od něj nakupovat na účet, označte ho ve Stranách jako Obojí.
 msg_owner_new_pin_first	Vlastník musí nejprve nastavit nový PIN
 msg_wrong_login	Chybné přihlašovací jméno nebo heslo
 msg_pair_this_device_first	Nejprve spárujte toto zařízení s obchodem
@@ -1427,6 +1439,9 @@ msg_paid_short	Zaplaceno {paid}, ale hotovostní část a spropitné vyžadují 
 msg_type_pay_amounts	Zadejte částky do polí Hotovost / UPI / Karta / Na účet, pak «Přijměte platbu»
 msg_parts_mismatch	Části dávají dohromady {parts}, ale účet je {bill} — upravte částky
 msg_redeem_needs_customer	Vyberte zákazníka, abyste mohli uplatnit věrnostní body, peněženku nebo voucher
+msg_redeem_not_on_bill	Věrnostní body, peněženka nebo voucher k uplatnění neodpovídají této účtence. Klepněte na «Jasné uplatnění», uplatněte je znovu a pak klepněte na «Přijměte platbu».
+msg_amend_split_needs_way	Tato účtenka byla zaplacena po částech. Klepněte, jak byla nová částka zaplacena (Hotovost, UPI, Karta nebo Na účet), a pak na «Změnit».
+msg_amend_credit_needs_customer	Tato účtenka nemá zákazníka, takže nemůže jít «Na účet». Vyberte jiný způsob, jakým byla zaplacena.
 msg_credit_needs_customer	Část «Na účet» vyžaduje zákazníka — zadejte jméno nebo klepněte na «Vybrat»
 msg_payment_place	Platba {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} uloženo — odesílání na pult
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	Synchronizováno s cloudem.
 msg_cloud_sync_in_progress	Probíhá synchronizace…
 msg_cloud_paused_after_wipe	Synchronizace pozastavena po vymazání — zvolte «Obnovit» nebo «Začněte znovu» v sekci «Zálohování».
 msg_cloud_not_backed_up	Změny, které ještě nejsou zálohované: {n}.
+msg_cloud_one_not_backed_up	Změny, které ještě nejsou zálohované: 1.
 msg_cloud_waiting_to_apply	Změny z cloudu čekající na použití: {n}.
+msg_cloud_one_waiting_to_apply	Změny z cloudu čekající na použití: 1.
 msg_cloud_unsent_and_waiting	Neodesláno místně: {unsent}, čeká na použití z cloudu: {n}.
 msg_cloud_sync_sent_received	Synchronizace cloudu: odesláno {n} · přijato {total} · {state}
 msg_cloud_plan_live_size	Živý cloud · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	Pracuji na kopii v cloudu…
 msg_cloud_clear_already	Kopie v cloudu je do toho data už vymazaná.
 msg_cloud_clear_date	Zadejte datum jako YYYY-MM-DD.
 msg_cloud_clear_done	Historie v cloudu před {day} vymazána: odstraněno záznamů: {n}, uvolněno {mb} MB. Toto zařízení si ponechá vše.
+msg_cloud_clear_done_one	Historie v cloudu před {day} vymazána: odstraněno záznamů: 1, uvolněno {mb} MB. Toto zařízení si ponechá vše.
 msg_cloud_photos_done	Z cloudu smazáno fotek: {n}. Zůstávají na tomto zařízení.
+msg_cloud_photos_done_one	Z cloudu smazáno fotek: 1. Zůstává na tomto zařízení.
 msg_cloud_shop_done	Obchod v cloudu smazán. Tento obchod je z cloudu odhlášen a své knihy si ponechává zde.
 cloud_mode_restore	Obnovit zde
 cloud_mode_view	Jen prohlížet
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	Jiné obchody
 cloud_view_title	{shop} · jen prohlížet
 cloud_view_bills_hint	Účtenky dne, nejnovější první. Klepnutím jednu zobrazíte.
 view_takings	Účtenek: {n} · {amount}
+view_takings_one	Účtenek: 1 · {amount}
 view_tax_in	Daň v nich: {amount}
 view_voided	Stornováno: účtenek {n}, {amount}
+view_voided_one	Stornováno: účtenek 1, {amount}
 view_refunded	Vráceno: účtenek {n}, {amount}
+view_refunded_one	Vráceno: účtenek 1, {amount}
 view_by_payment	Podle platby
 view_sold_most	Nejprodávanější
 view_no_bills	Tento den nejsou žádné účtenky.
@@ -2596,6 +2618,7 @@ setup_open_copy	Otevřít kopii nastavení…
 setup_copy_banner	Toto je kopie nastavení obchodu {shop}. Nevystavuje účty a nikdy nejde do cloudu. Proveďte změny, uložte je jako soubor a pošlete ho obchodu.
 setup_review_title	Zkontrolujte, co soubor mění
 setup_review_from	Od {who}, vytvořeno {when}. Označeno ✓: {n} z {m} změn.
+setup_review_from_one	Od {who}, vytvořeno {when}. Označeno ✓: {n} z 1 změny.
 setup_review_before	Tento soubor zde už byl jednou načten.
 setup_review_open_orders	Některé objednávky jsou otevřené: daňové sazby se změní až po jejich uzavření.
 setup_review_tap	Řádky s ✓ budou použity: klepnutím na řádek přidáte nebo odeberete jeho ✓. Řádek s ? se ptá, co je myšleno: klepnutím vyberte.
@@ -2613,11 +2636,13 @@ setup_val_empty	prázdné
 setup_val_on	zapnuto
 setup_val_off	vypnuto
 setup_applied	Nastavení načteno ({n} změn). Vrácení: Nastavení → Zálohování → Vrátit poslední import nastavení.
+setup_applied_one	Nastavení načteno (1 změna). Vrácení: Nastavení → Zálohování → Vrátit poslední import nastavení.
 setup_saved	Soubor nastavení uložen.
 setup_save_failed	Soubor nastavení se nepodařilo uložit.
 setup_nothing	Nic v tomto souboru tento obchod nemění.
 setup_undone	Import nastavení vrácen: {n} obnoveno, {k} ponecháno, protože se mezitím změnily.
 setup_first_summary	Načíst nastavení „{shop}“ připravené od {who}? Provede {n} změn v tomto novém obchodě: {what}. Zaměstnanci dostanou své PIN později od vás.
+setup_first_summary_one	Načíst nastavení „{shop}“ připravené od {who}? Provede 1 změnu v tomto novém obchodě: {what}. Zaměstnanci dostanou své PIN později od vás.
 setup_load_it	Načíst
 setup_copy_opened	Kopie nastavení obchodu {shop} otevřena. Zvolte pro ni PIN, proveďte změny a pak je uložte jako soubor v Nastavení → Zálohování.
 setup_copy_name	{shop} (kopie nastavení)

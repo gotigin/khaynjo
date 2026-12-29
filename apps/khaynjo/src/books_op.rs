@@ -813,7 +813,12 @@ impl Store {
         if name.is_empty() {
             return Ok(String::new());
         }
-        if let Some(c) = cats.iter().find(|c| c.name.eq_ignore_ascii_case(name)) {
+        // Its name first, then another category's other name (Gujarati
+        // category, "Mutton Gravy" typed): never a duplicate.
+        if let Some(c) = cats.iter().find(|c| c.name.trim().eq_ignore_ascii_case(name)) {
+            return Ok(c.id.clone());
+        }
+        if let Some(c) = cats.iter().find(|c| c.is_called(name)) {
             return Ok(c.id.clone());
         }
         Ok(self.add_category(name)?.id)
@@ -939,7 +944,7 @@ impl Store {
                 {
                     return Err("Not allowed to settle payables".into());
                 }
-                self.settle_payable_against(
+                let paid = self.settle_payable_against(
                     &party_id,
                     amount_paise,
                     pay,
@@ -947,7 +952,7 @@ impl Store {
                     "",
                     against_bill_id.as_deref(),
                 )?;
-                Ok(format!("AP paid {}", self.show_money(amount_paise)))
+                Ok(format!("AP paid {}", self.show_money(paid)))
             }
             BooksOp::WriteOffPayable { party_id, amount_paise, reason } => {
                 let written = self.write_off_payable(&party_id, amount_paise, &reason, actor)?;
@@ -1889,5 +1894,30 @@ mod upload_label_tests {
         assert_eq!(upload_label("", "/home/ann/bill.txt"), "bill.txt");
         assert_eq!(upload_label("  Gas bill  ", "x.pdf"), "Gas bill");
         assert_eq!(upload_label("", ""), "");
+    }
+}
+
+#[cfg(test)]
+mod category_name_tests {
+    use crate::store::Store;
+
+    /// A dish saved with an existing category's other name (a Gujarati
+    /// category, "Mutton Gravy" typed) goes into that category; it used to
+    /// make a second one.
+    #[test]
+    fn a_category_other_name_finds_the_category() {
+        let dir = crate::test_dirs::run_root().join(format!("cat-alias-{}", crate::domain::new_id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let store = Store::open_path(&dir.join("books.sqlite3")).unwrap();
+        let cat = store.add_category("મટન ગ્રેવી").unwrap();
+        store
+            .set_category_aliases_if_empty(&cat.id, &["Mutton Gravy".to_string()])
+            .unwrap();
+        assert_eq!(store.resolve_category_id("", "mutton gravy").unwrap(), cat.id);
+        assert_eq!(store.resolve_category_id("", "મટન ગ્રેવી").unwrap(), cat.id);
+        assert_eq!(store.list_categories().unwrap().len(), 1);
+        // A name nobody has is still a new category.
+        assert_ne!(store.resolve_category_id("", "Mutton").unwrap(), cat.id);
+        assert_eq!(store.list_categories().unwrap().len(), 2);
     }
 }

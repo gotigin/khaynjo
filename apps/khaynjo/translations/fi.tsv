@@ -339,6 +339,7 @@ chip_clear_credit	tyhjennä — luotto tai ota ennakko
 chip_missing_customer	Valittu asiakas puuttuu — valitse uudelleen
 chip_no_customer	Ei vielä asiakasta — kirjoita nimi ja napauta Luotto
 credit_summary_fmt	{} asiakasta · avoin luotto {} · pidetyt ennakot {}
+credit_summary_one	1 asiakas · avoin luotto {} · pidetyt ennakot {}
 recent_label	Viimeisimmät:
 kot_new_waiting	UUSI — odottaa
 kot_preparing	VALMISTETAAN
@@ -573,7 +574,9 @@ drafts_empty	Ei vielä luonnoksia.
 drafts_card_kind	Luonnos
 drafts_card_no_lines	Ei rivejä
 drafts_card_lines	riviä
+drafts_card_one_line	1 rivi
 drafts_summary_fmt	{n} avointa luonnosta
+drafts_summary_one	1 avoin luonnos
 drafts_cols_fmt	{n} sar.
 note_gstin_ph	Huomautus / GSTIN / sopimusmuistutus
 notes_attach_party	Huomautukset ja liitteet (valittu osapuoli)
@@ -687,6 +690,7 @@ pair_intro	Etsi palvelin tai kirjoita sen osoite ja parituskoodi.
 pair_resume_hint	Jo paritettu — anna liikkeesi PIN tai napauta ”Unohda tämä liike” parittaaksesi toisen.
 queue_waiting	Odottaa pääsyä liikkeeseen ({n}):
 queue_tries	Yritetty {n} kertaa · viimeisin vastaus: {e}
+queue_tries_one	Yritetty 1 kerran · viimeisin vastaus: {e}
 save_backup_copy	Tallenna varmuuskopion kopio…
 backup_copy_saved	Varmuuskopion kopio tallennettu — pidä se tämän laitteen ulkopuolella (USB-tikku tai toinen laite)
 backup_copy_overdue	Varmuuskopion kopiota ei ole lähtenyt tältä laitteelta {n} päivään — Asetukset → Varmuuskopio
@@ -1241,6 +1245,7 @@ choose_table	Valitse pöytä
 change_table	Vaihda pöytä
 pick_table_banner	Valitse pöytä tälle tilaukselle
 items_word	tuotetta
+items_one	1 tuote
 items_section	Tuotteet
 back_to_order	Takaisin tilaukseen
 new_items_head	Ei vielä lähetetty
@@ -1275,6 +1280,7 @@ creating_server	Luodaan palvelinta…
 setup_restoring	Palautetaan varmuuskopiota…
 setup_restored	Palautettu — avaa lukitus kyseisen varmuuskopion omistajan PIN-koodilla.
 restore_pictures_missing	Tässä varmuuskopiossa ei ole kuvia eikä liitetiedostoja: {n} puuttuu. Khaynjo Cloud palauttaa sen, mitä se säilyttää; kaupan asetustiedosto palauttaa vain kuvat.
+restore_pictures_missing_one	Tässä varmuuskopiossa ei ole kuvia eikä liitetiedostoja: 1 puuttuu. Khaynjo Cloud palauttaa sen, mitä se säilyttää; kaupan asetustiedosto palauttaa vain kuvat.
 cloud_restore_files_missing	{n} liitetiedosto(a) ei palautunut: niitä ei koskaan tallennettu Khaynjo Cloudiin.
 split_help	Napauta annokset, jotka yksi vieras maksaa · {n} valittu
 split_send_first	Lähetä ensin KOT — vain annokset, jotka keittiöllä on, voivat mennä erilliselle laskulle
@@ -1289,11 +1295,13 @@ printer_mode_first	Ensimmäinen joka toimii
 printer_mode_all	Tulosta kaikille
 kot_show_area	Alue
 dishes_n	{n} annosta
+dishes_one	1 annos
 recipe_ph	Resepti (valinnainen) — yksi annos käyttää: Riisi=0.2, Paneer=0.15
 reorder_ph	Tilaa lisää kun
 set_reorder	Aseta täydennysraja
 low_stock_alert	Loppuu — osta pian: {items}
 unpriced_note	{n} annosta ruokalistallasi on vielä ilman hintaa — ne laskutetaan nollalla kunnes asetat hinnan.
+unpriced_note_one	1 annos ruokalistallasi on vielä ilman hintaa — se laskutetaan nollalla kunnes asetat hinnan.
 show_unpriced	Näytä vain annokset ilman hintaa
 show_all_dishes	Näytä kaikki annokset
 role_waiter	Tarjoilija
@@ -1351,9 +1359,13 @@ msg_welcome_note	Tervetuloa, {name} · {note}
 msg_welcome	Tervetuloa, {name}
 msg_pins_locked_for	Liian monta väärää PIN-koodia — lukittu {secs} s
 msg_wrong_owner_pin	Väärä omistajan PIN — yrityksiä jäljellä: {left}
+msg_wrong_owner_pin_one	Väärä omistajan PIN — yrityksiä jäljellä: 1
 msg_add_staff_first	Lisää ensin henkilöstöä kohdassa «Tiimi» tai avaa lukitus omistajana
 msg_selected_staff	valittu työntekijä
 msg_wrong_pin_for	Väärä PIN: {who} — yrityksiä jäljellä: {left}
+msg_wrong_pin_for_one	Väärä PIN: {who} — yrityksiä jäljellä: 1
+msg_supplier_not_on_bill	{name} on toimittaja eikä asiakas, joten hän ei ole tällä kuitilla. Valitse tai kirjoita asiakas, tai merkitse hänet Osapuolissa: Molemmat.
+msg_customer_not_supplier	{name} on asiakas eikä toimittaja. Jos haluat ostaa häneltä tilille, merkitse hänet Osapuolissa: Molemmat.
 msg_owner_new_pin_first	Omistajan on ensin asetettava uusi PIN
 msg_wrong_login	Väärä käyttäjänimi tai salasana
 msg_pair_this_device_first	Parita ensin tämä laite liikkeeseen
@@ -1427,6 +1439,9 @@ msg_paid_short	Asiakas maksoi {paid}, mutta käteisosuus ja juomaraha vaativat {
 msg_type_pay_amounts	Kirjoita summat kenttiin Käteinen / UPI / Kortti / Luotto ja valitse sitten «Ota maksu»
 msg_parts_mismatch	Osat ovat yhteensä {parts}, mutta lasku on {bill} — korjaa summat
 msg_redeem_needs_customer	Valitse asiakas, jotta voit käyttää kanta-asiakaspisteitä, lompakkoa tai kuponkia
+msg_redeem_not_on_bill	Lunastettavat kanta-asiakaspisteet, lompakko tai kuponki eivät täsmää tähän laskuun. Napauta Tyhjennä lunastus, käytä se uudelleen ja valitse sitten Ota maksu.
+msg_amend_split_needs_way	Tämä lasku maksettiin osissa. Napauta, miten uusi kokonaissumma maksettiin (Käteinen, UPI, Kortti tai Luotto), ja sitten Oikaise.
+msg_amend_credit_needs_customer	Tässä laskussa ei ole asiakasta, joten sitä ei voi laittaa luotolle. Valitse toinen tapa, jolla se maksettiin.
 msg_credit_needs_customer	Luotto-osuus vaatii asiakkaan — kirjoita nimi tai napauta «Valitse»
 msg_payment_place	Maksu {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} tallennettu — lähetetään tiskille
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	Ajan tasalla pilven kanssa.
 msg_cloud_sync_in_progress	Synkronointi käynnissä…
 msg_cloud_paused_after_wipe	Synkronointi keskeytetty tyhjennyksen jälkeen — valitse Palauta tai Aloita tyhjästä kohdassa Varmuuskopio.
 msg_cloud_not_backed_up	Muutoksia, joita ei ole vielä varmuuskopioitu: {n}.
+msg_cloud_one_not_backed_up	Muutoksia, joita ei ole vielä varmuuskopioitu: 1.
 msg_cloud_waiting_to_apply	Pilven muutoksia odottaa käyttöönottoa: {n}.
+msg_cloud_one_waiting_to_apply	Pilven muutoksia odottaa käyttöönottoa: 1.
 msg_cloud_unsent_and_waiting	Lähettämättä paikallisesti: {unsent}, pilvestä odottaa käyttöönottoa: {n}.
 msg_cloud_sync_sent_received	Pilvisynkronointi: lähetetty {n} · vastaanotettu {total} · {state}
 msg_cloud_plan_live_size	Reaaliaikainen pilvi · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	Pilvikopiota käsitellään…
 msg_cloud_clear_already	Pilvikopio on jo tyhjennetty tuohon päivään asti.
 msg_cloud_clear_date	Anna päivämäärä muodossa YYYY-MM-DD.
 msg_cloud_clear_done	Pilvihistoria ennen {day} tyhjennetty: {n} merkintää poistettu, {mb} Mt vapautettu. Tämä laite säilyttää kaiken.
+msg_cloud_clear_done_one	Pilvihistoria ennen {day} tyhjennetty: 1 merkintä poistettu, {mb} Mt vapautettu. Tämä laite säilyttää kaiken.
 msg_cloud_photos_done	Pilvestä poistettiin {n} kuvaa. Ne jäävät tähän laitteeseen.
+msg_cloud_photos_done_one	Pilvestä poistettiin 1 kuva. Se jää tähän laitteeseen.
 msg_cloud_shop_done	Pilvimyymälä poistettu. Tämä myymälä on kirjautunut ulos pilvestä ja säilyttää kirjansa täällä.
 cloud_mode_restore	Palauta tähän
 cloud_mode_view	Vain katselu
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	Muut kaupat
 cloud_view_title	{shop} · vain katselu
 cloud_view_bills_hint	Päivän kuitit, uusin ensin. Napauta kuittia nähdäksesi sen.
 view_takings	Kuitteja {n} · {amount}
+view_takings_one	Kuitteja 1 · {amount}
 view_tax_in	Vero mukana: {amount}
 view_voided	Mitätöity: kuitteja {n}, {amount}
+view_voided_one	Mitätöity: kuitteja 1, {amount}
 view_refunded	Hyvitetty: kuitteja {n}, {amount}
+view_refunded_one	Hyvitetty: kuitteja 1, {amount}
 view_by_payment	Maksutavan mukaan
 view_sold_most	Myydyimmät
 view_no_bills	Tälle päivälle ei ole kuitteja.
@@ -2596,6 +2618,7 @@ setup_open_copy	Avaa asetuskopio…
 setup_copy_banner	Tämä on kaupan {shop} asetuskopio. Se ei tee laskuja eikä mene koskaan pilveen. Tee muutokset, tallenna ne tiedostoksi ja lähetä se kauppaan.
 setup_review_title	Tarkista, mitä tiedosto muuttaa
 setup_review_from	Lähettäjä {who}, tehty {when}. Merkitty ✓: {n}/{m} muutosta.
+setup_review_from_one	Lähettäjä {who}, tehty {when}. Merkitty ✓: {n}/1 muutos.
 setup_review_before	Tämä tiedosto on ladattu tänne aiemmin.
 setup_review_open_orders	Osa tilauksista on auki: verokannat muuttuvat vasta, kun ne on suljettu.
 setup_review_tap	Rivit, joilla on ✓, otetaan käyttöön: napauta riviä lisätäksesi tai poistaaksesi sen ✓. Rivi, jolla on ?, kysyy, kumpaa tarkoitetaan: napauta sitä valitaksesi.
@@ -2613,11 +2636,13 @@ setup_val_empty	tyhjä
 setup_val_on	päällä
 setup_val_off	pois
 setup_applied	Asetukset ladattu ({n} muutosta). Peruaksesi: Asetukset → Varmuuskopio → Peru viimeisin asetusten tuonti.
+setup_applied_one	Asetukset ladattu (1 muutos). Peruaksesi: Asetukset → Varmuuskopio → Peru viimeisin asetusten tuonti.
 setup_saved	Asetustiedosto tallennettu.
 setup_save_failed	Asetustiedostoa ei voitu tallentaa.
 setup_nothing	Mikään tässä tiedostossa ei muuta tätä kauppaa.
 setup_undone	Asetusten tuonti peruttu: {n} palautettu, {k} säilytetty, koska ne ovat muuttuneet sen jälkeen.
 setup_first_summary	Ladataanko kaupan ”{shop}” asetukset, jotka {who} on valmistellut? Ne tekevät {n} muutosta tähän uuteen kauppaan: {what}. Henkilöstö saa PIN-koodinsa sinulta myöhemmin.
+setup_first_summary_one	Ladataanko kaupan ”{shop}” asetukset, jotka {who} on valmistellut? Ne tekevät 1 muutoksen tähän uuteen kauppaan: {what}. Henkilöstö saa PIN-koodinsa sinulta myöhemmin.
 setup_load_it	Lataa
 setup_copy_opened	Kaupan {shop} asetuskopio avattu. Valitse sille PIN, tee muutokset ja tallenna ne tiedostoksi kohdassa Asetukset → Varmuuskopio.
 setup_copy_name	{shop} (asetuskopio)

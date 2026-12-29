@@ -339,6 +339,7 @@ chip_clear_credit	garbitu — Kreditua edo aurrerakina hartu
 chip_missing_customer	Hautatutako bezeroa falta da — aukeratu berriro
 chip_no_customer	Oraindik bezerorik ez — idatzi izen bat, gero sakatu Kreditua
 credit_summary_fmt	{} bezero · kreditu irekia {} · eutsitako aurrerakinak {}
+credit_summary_one	1 bezero · kreditu irekia {} · eutsitako aurrerakinak {}
 recent_label	Azkenak:
 kot_new_waiting	BERRIA — zain
 kot_preparing	PRESTATZEN
@@ -573,7 +574,9 @@ drafts_empty	Oraindik ez dago zirriborrorik.
 drafts_card_kind	Zirriborroa
 drafts_card_no_lines	Lerrorik ez
 drafts_card_lines	lerro
+drafts_card_one_line	1 lerro
 drafts_summary_fmt	{n} zirriborro irekita
+drafts_summary_one	1 zirriborro irekita
 drafts_cols_fmt	{n} zutabe
 note_gstin_ph	Oharra / GSTIN / hitzarmen-oroigarria
 notes_attach_party	Oharrak eta eranskinak (hautatutako aldea)
@@ -687,6 +690,7 @@ pair_intro	Aurkitu zerbitzaria, edo idatzi helbidea eta parekatze-kodea.
 pair_resume_hint	Dagoeneko parekatuta — sartu zure dendaren PINa, edo sakatu “Ahaztu denda hau” beste bat parekatzeko.
 queue_waiting	Dendara iristeko zain ({n}):
 queue_tries	{n} aldiz saiatuta · azken erantzuna: {e}
+queue_tries_one	1 aldiz saiatuta · azken erantzuna: {e}
 save_backup_copy	Gorde babeskopia bat…
 backup_copy_saved	Babeskopia gordeta — eduki gailu honetatik kanpo (USB bat edo beste gailu bat)
 backup_copy_overdue	{n} egunez ez da babeskopiarik irten gailu honetatik — Ezarpenak → Babeskopia
@@ -1241,6 +1245,7 @@ choose_table	Aukeratu mahai bat
 change_table	Aldatu mahaia
 pick_table_banner	Aukeratu mahai bat eskaera honetarako
 items_word	artikulu
+items_one	1 artikulu
 items_section	Artikuluak
 back_to_order	Eskaerara itzuli
 new_items_head	Oraindik bidali gabe
@@ -1275,6 +1280,7 @@ creating_server	Zerbitzaria sortzen…
 setup_restoring	Babeskopia leheneratzen…
 setup_restored	Leheneratuta — desblokeatu babeskopia horretako Jabe PIN-arekin.
 restore_pictures_missing	Babeskopia honek ez du argazkirik ez fitxategi erantsirik: {n} falta dira. Khaynjo Cloud-ek gordetzen duena itzultzen du; dendaren konfigurazio-fitxategi batek argazkiak bakarrik itzultzen ditu.
+restore_pictures_missing_one	Babeskopia honek ez du argazkirik ez fitxategi erantsirik: 1 falta da. Khaynjo Cloud-ek gordetzen duena itzultzen du; dendaren konfigurazio-fitxategi batek argazkiak bakarrik itzultzen ditu.
 cloud_restore_files_missing	{n} fitxategi erantsi ez dira itzuli: ez ziren inoiz Khaynjo Cloud-en gorde.
 split_help	Sakatu gonbidatu batek ordaintzen dituen platerak · {n} hautatuta
 split_send_first	Bidali KOT lehenik — sukaldeak dituen platerak soilik joan daitezke kontu bereizi batera
@@ -1289,11 +1295,13 @@ printer_mode_first	Lehena funtzionatzen duena
 printer_mode_all	Inprimatu guztietan
 kot_show_area	Eremua
 dishes_n	{n} plater
+dishes_one	1 plater
 recipe_ph	Errezeta (aukerakoa) — anoa batek erabiltzen du: Arroza=0.2, Paneer=0.15
 reorder_ph	Erosi gehiago hemendik
 set_reorder	Ezarri berriro eskatzeko maila
 low_stock_alert	Amaitzen — erosi laster: {items}
 unpriced_note	Zure menuko {n} platerrek oraindik preziorik ez dute — 0an fakturatzen dira ezarri arte.
+unpriced_note_one	Zure menuko 1 platerrek oraindik preziorik ez du — 0an fakturatzen da ezarri arte.
 show_unpriced	Erakutsi preziorik gabeko platerak soilik
 show_all_dishes	Erakutsi plater guztiak
 role_waiter	Zerbitzaria
@@ -1351,9 +1359,13 @@ msg_welcome_note	Ongi etorri, {name} · {note}
 msg_welcome	Ongi etorri, {name}
 msg_pins_locked_for	PIN oker gehiegi — {secs} s blokeatuta
 msg_wrong_owner_pin	Jabearen PIN okerra — {left} saiakera geratzen dira
+msg_wrong_owner_pin_one	Jabearen PIN okerra — 1 saiakera geratzen da
 msg_add_staff_first	Gehitu langileak «Taldea» atalean lehenik, edo desblokeatu Jabe gisa
 msg_selected_staff	hautatutako langilea
 msg_wrong_pin_for	PIN okerra: {who} — {left} saiakera geratzen dira
+msg_wrong_pin_for_one	PIN okerra: {who} — 1 saiakera geratzen da
+msg_supplier_not_on_bill	{name} hornitzailea da, ez bezeroa, eta ez dago tiket honetan. Aukeratu edo idatzi bezero bat, edo markatu Biak gisa Aldeetan.
+msg_customer_not_supplier	{name} bezeroa da, ez hornitzailea. Kontura erosteko, markatu Biak gisa Aldeetan.
 msg_owner_new_pin_first	Jabeak PIN berri bat ezarri behar du lehenik
 msg_wrong_login	Erabiltzaile-izena edo pasahitza okerra
 msg_pair_this_device_first	Parekatu gailu hau dendarekin lehenik
@@ -1427,6 +1439,9 @@ msg_paid_short	Bezeroak {paid} ordaindu du, baina eskudiru-zatiak eta eskupekoak
 msg_type_pay_amounts	Idatzi zenbatekoak «Eskudirua» / «UPI» / «Txartela» / «Kreditua» eremuetan, eta gero «Kobratu»
 msg_parts_mismatch	Zatien batura {parts} da, baina kontua {bill} — doitu zenbatekoak
 msg_redeem_needs_customer	Aukeratu bezero bat leialtasun-puntuak, diru-zorroa edo bonua erabiltzeko
+msg_redeem_not_on_bill	Trukatu beharreko leialtasun-puntuak, diru-zorroa edo bonua ez dator bat kontu honekin. Sakatu Garbitu trukaketa, aplikatu berriro eta gero Kobratu.
+msg_amend_split_needs_way	Kontu hau zatika ordaindu zen. Sakatu nola ordaindu zen guztizko berria (Eskudirua, UPI, Txartela edo Kreditua), eta gero Zuzendu.
+msg_amend_credit_needs_customer	Kontu honek ez du bezerorik, beraz ezin da Kreditua bidez ordaindu. Aukeratu nola ordaindu zen beste modu bat.
 msg_credit_needs_customer	Kreditu-zatiak bezero bat behar du — idatzi izen bat edo «Aukeratu» bat
 msg_payment_place	Ordainketa {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} gordeta — kutxara bidaltzen
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	Hodeiarekin egunean.
 msg_cloud_sync_in_progress	Sinkronizazioa abian…
 msg_cloud_paused_after_wipe	Sinkronizazioa pausatuta ezabatu ondoren — «Leheneratu» edo «Hasi hutsetik» «Babeskopia» atalean.
 msg_cloud_not_backed_up	{n} aldaketaren babeskopia oraindik ez da egin.
+msg_cloud_one_not_backed_up	1 aldaketaren babeskopia oraindik ez da egin.
 msg_cloud_waiting_to_apply	Hodeiko {n} aldaketa aplikatzeko zain.
+msg_cloud_one_waiting_to_apply	Hodeiko 1 aldaketa aplikatzeko zain.
 msg_cloud_unsent_and_waiting	{unsent} bidali gabe lokalean, hodeiko {n} aplikatzeko zain.
 msg_cloud_sync_sent_received	Hodei-sinkronizazioa: bidalita {n} · jasota {total} · {state}
 msg_cloud_plan_live_size	Zuzeneko hodeia · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	Hodeiko kopian lanean…
 msg_cloud_clear_already	Hodeiko kopia data horretaraino garbituta dago jada.
 msg_cloud_clear_date	Sartu data YYYY-MM-DD gisa.
 msg_cloud_clear_done	{day} aurreko hodeiko historia garbituta: {n} sarrera kenduta, {mb} MB askatuta. Gailu honek dena gordetzen du.
+msg_cloud_clear_done_one	{day} aurreko hodeiko historia garbituta: 1 sarrera kenduta, {mb} MB askatuta. Gailu honek dena gordetzen du.
 msg_cloud_photos_done	{n} argazki ezabatu dira hodeitik. Gailu honetan geratzen dira.
+msg_cloud_photos_done_one	1 argazki ezabatu da hodeitik. Gailu honetan geratzen da.
 msg_cloud_shop_done	Hodeiko denda ezabatuta. Denda honek hodeiko saioa itxi du eta bere liburuak hemen gordetzen ditu.
 cloud_mode_restore	Leheneratu hemen
 cloud_mode_view	Ikusi soilik
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	Beste dendak
 cloud_view_title	{shop} · ikusi soilik
 cloud_view_bills_hint	Eguneko tiketak, berrienak lehenik. Sakatu bat ikusteko.
 view_takings	{n} tiket · {amount}
+view_takings_one	1 tiket · {amount}
 view_tax_in	Zergak barne: {amount}
 view_voided	Baliogabetuak: {n} tiket, {amount}
+view_voided_one	Baliogabetuak: 1 tiket, {amount}
 view_refunded	Itzuliak: {n} tiket, {amount}
+view_refunded_one	Itzuliak: 1 tiket, {amount}
 view_by_payment	Ordainketaren arabera
 view_sold_most	Gehien saldua
 view_no_bills	Ez dago tiketik egun honetan.
@@ -2596,6 +2618,7 @@ setup_open_copy	Ireki konfigurazio-kopia bat…
 setup_copy_banner	Hau {shop} dendaren konfigurazio-kopia bat da. Ez du konturik egiten eta ez da inoiz hodeira joaten. Egin aldaketak, gorde fitxategi gisa eta bidali dendara.
 setup_review_title	Egiaztatu fitxategiak zer aldatzen duen
 setup_review_from	Egilea: {who}, data: {when}. ✓ markatuta: {m} aldaketetatik {n}.
+setup_review_from_one	Egilea: {who}, data: {when}. ✓ markatuta: 1 aldaketatik {n}.
 setup_review_before	Fitxategi hau lehen ere kargatu zen hemen.
 setup_review_open_orders	Eskaera batzuk irekita daude: zerga-tasak itxi ondoren bakarrik aldatuko dira.
 setup_review_tap	✓ duten lerroak aplikatuko dira: sakatu lerro bat haren ✓ gehitzeko edo kentzeko. ? duen lerro batek zein den galdetzen du: sakatu aukeratzeko.
@@ -2613,11 +2636,13 @@ setup_val_empty	hutsik
 setup_val_on	aktibatuta
 setup_val_off	desaktibatuta
 setup_applied	Konfigurazioa kargatu da ({n} aldaketa). Desegiteko: Ezarpenak → Babeskopia → Desegin azken konfigurazio-inportazioa.
+setup_applied_one	Konfigurazioa kargatu da (1 aldaketa). Desegiteko: Ezarpenak → Babeskopia → Desegin azken konfigurazio-inportazioa.
 setup_saved	Konfigurazio-fitxategia gorde da.
 setup_save_failed	Ezin izan da konfigurazio-fitxategia gorde.
 setup_nothing	Fitxategi honetako ezerk ez du denda hau aldatzen.
 setup_undone	Konfigurazio-inportazioa desegin da: {n} leheneratu dira, {k} mantendu dira ordutik aldatu direlako.
 setup_first_summary	Kargatu {who}(e)k prestatutako “{shop}” dendaren konfigurazioa? {n} aldaketa egingo ditu denda berri honetan: {what}. Langileek zuregandik jasoko dituzte PINak geroago.
+setup_first_summary_one	Kargatu {who}(e)k prestatutako “{shop}” dendaren konfigurazioa? 1 aldaketa egingo du denda berri honetan: {what}. Langileek zuregandik jasoko dituzte PINak geroago.
 setup_load_it	Kargatu
 setup_copy_opened	{shop} dendaren konfigurazio-kopia ireki da. Aukeratu PIN bat harentzat, egin aldaketak eta gorde fitxategi gisa Ezarpenak → Babeskopia atalean.
 setup_copy_name	{shop} (konfigurazio-kopia)

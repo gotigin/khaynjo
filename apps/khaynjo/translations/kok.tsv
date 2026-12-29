@@ -339,6 +339,7 @@ chip_clear_credit	clear — पतपुरवण वा आगाऊ घेव�
 chip_missing_customer	निवडिल्लो गिरायक गळून पडला — परतून उखलचो
 chip_no_customer	अजून गिरायक ना — नांव टाइप करात, मागीर क्रेडीट टॅप करात
 credit_summary_fmt	{} गिरायक · उक्ते पतपुरवण {} · आगाऊ दवरलेले {}
+credit_summary_one	1 गिरायक · उक्ते पतपुरवण {} · आगाऊ दवरलेले {}
 recent_label	हालींचें:
 kot_new_waiting	NEW — वाट पळयता
 kot_preparing	तयारी करप
@@ -573,7 +574,9 @@ drafts_empty	अजून ड्राफ्ट नात.
 drafts_card_kind	ड्राफ्ट
 drafts_card_no_lines	वस्तू नात
 drafts_card_lines	वस्तू
+drafts_card_one_line	1 वस्तू
 drafts_summary_fmt	{n} उकते ड्राफ्ट
+drafts_summary_one	1 उकतो ड्राफ्ट
 drafts_cols_fmt	{n} स्तंभ
 note_gstin_ph	टिप / जीएसटीआयएन / कराराची याद करून दिवप
 notes_attach_party	टिपा आनी संलग्नक (निवडिल्लो पक्ष)
@@ -687,6 +690,7 @@ pair_intro	सर्वर सोदून काडात, वा ताचो 
 pair_resume_hint	पयलींच जोडिल्लें आसा — तुमच्या दुकानाचो PIN घालात, वा दुसरें दुकान जोडपाक “हें दुकान विसरात” दामात.
 queue_waiting	दुकानांत पावपाची वाट पळयतना ({n}):
 queue_tries	{n} वेळा प्रयत्न केला · निमाणी जाप: {e}
+queue_tries_one	1 वेळा प्रयत्न केला · निमाणी जाप: {e}
 save_backup_copy	बॅकअप प्रत जतनाय घेयात...
 backup_copy_saved	बॅकअप प्रत जतनाय घेतल्या — ती ह्या डिव्हायसा बंद दवरात (USB स्टिक वा हेर डिव्हायस)
 backup_copy_overdue	{n} दिसां खातीर खंयचीच बॅकअप प्रत ह्या डिव्हायसाक सोडली ना — मांडावळी → बॅकअप
@@ -1241,6 +1245,7 @@ choose_table	एक टेबल निवडात
 change_table	टेबल बदलचें
 pick_table_banner	ह्या ऑर्डरा खातीर एक टेबल निवडात
 items_word	वस्तू
+items_one	1 वस्तू
 items_section	वस्तू
 back_to_order	परत ऑर्डराचेर
 new_items_head	अजून धाडूंक ना
@@ -1275,6 +1280,7 @@ creating_server	सर्वर तयार करप...
 setup_restoring	बॅकअप परत हाडटात…
 setup_restored	परत हाडलां — त्या बॅकअपच्या धनी PIN न अनलॉक करात.
 restore_pictures_missing	ह्या बॅकअपांत खंयच्यो फोटो वा जोडिल्ल्यो फायली नात: {n} ना. Khaynjo Cloud जें दवरता तें परत हाडटा; दुकानाची सेटअप फायल फकत फोटो परत हाडटा.
+restore_pictures_missing_one	ह्या बॅकअपांत खंयच्यो फोटो वा जोडिल्ल्यो फायली नात: 1 ना. Khaynjo Cloud जें दवरता तें परत हाडटा; दुकानाची सेटअप फायल फकत फोटो परत हाडटा.
 cloud_restore_files_missing	{n} जोडिल्ल्यो फायली परत आयल्यो नात: त्यो केन्नाच Khaynjo Cloud हांगा सांबाळून दवरूंक नाशिल्ल्यो.
 split_help	एका सोयऱ्यान फारीक केल्ले पदार्थ टॅप करात · {n} वेंचून काडलो
 split_send_first	पयलीं KOT धाडात — रांदचे कुडींत आशिल्ले पदार्थ फकत वेगळ्या बिलाचेर वचूंक शकतात
@@ -1289,11 +1295,13 @@ printer_mode_first	पयलें, तें काम करता
 printer_mode_all	सगळ्यांचेर छापप
 kot_show_area	वाठार
 dishes_n	{n} पदार्थ
+dishes_one	1 पदार्थ
 recipe_ph	पाककृती (पर्यायी) — एक भाग वापरता: तांदूळ=0.2, पनीर=0.15
 reorder_ph	हांगा चड खरेदी करात
 set_reorder	रिऑर्डर लेव्हल सेट करात
 low_stock_alert	उणो जायत आसा — बेगीन विकत घेयात: {items}
 unpriced_note	तुमच्या मेनूंतल्या {n} पदार्थांक अजून मोल ना — तुमी एक सेट करचे मेरेन तांकां 0 चेर बिल दितात.
+unpriced_note_one	तुमच्या मेनूंतल्या 1 पदार्थाक अजून मोल ना — तुमी एक सेट करचे मेरेन ताका 0 चेर बिल दितात.
 show_unpriced	मोल नासतना फकत पदार्थ दाखयात
 show_all_dishes	सगळे आयदनां दाखय
 role_waiter	वेटर
@@ -1351,9 +1359,13 @@ msg_welcome_note	येवकार, {name} · {note}
 msg_welcome	येवकार, {name}
 msg_pins_locked_for	जायते फावट चुकीचो PIN — {secs} सेकंद लॉक
 msg_wrong_owner_pin	धन्याचो PIN चुकीचो — अजून {left} यत्न उरल्यात
+msg_wrong_owner_pin_one	धन्याचो PIN चुकीचो — अजून 1 यत्न उरला
 msg_add_staff_first	पयलीं «पंगड»ांत कर्मचारी जोडात, वा धनी म्हूण उगडात
 msg_selected_staff	वेंचिल्लो कर्मचारी
 msg_wrong_pin_for	{who} खातीर PIN चुकीचो — अजून {left} यत्न उरल्यात
+msg_wrong_pin_for_one	{who} खातीर PIN चुकीचो — अजून 1 यत्न उरला
+msg_supplier_not_on_bill	{name} पुरवणदार, गिरायक न्हय, देखून ह्या बिलाचेर ना. गिरायक वेंचात वा बरयात, वा पार्टींत ताका दोनूय म्हूण खूण करात.
+msg_customer_not_supplier	{name} गिरायक, पुरवणदार न्हय. ताचे कडल्यान उदारेन विकतें घेवपाक पार्टींत ताका दोनूय म्हूण खूण करात.
 msg_owner_new_pin_first	पयलीं धन्यान नवो PIN दवरूंक जाय
 msg_wrong_login	लॉगीन वा पासवर्ड चुकीचो
 msg_pair_this_device_first	पयलीं हें डिव्हायस दुकानाकडेन जोडात
@@ -1427,6 +1439,9 @@ msg_paid_short	गिरायकान {paid} दिले, पूण रोख
 msg_type_pay_amounts	रोख / UPI / कार्ड / क्रेडिट हांतूं रक्कम बरयात, मागीर «फारीकणी घेवची»
 msg_parts_mismatch	भागांची बेरीज {parts} पूण बिल {bill} — रक्कम सारकी करात
 msg_redeem_needs_customer	लॉयल्टी पॉयंट, पाकीट वा व्हाऊचर रिडीम करपाक गिरायक वेंचात
+msg_redeem_not_on_bill	रिडीम करपाचो लॉयल्टी, पाकीट वा व्हाऊचर ह्या बिलाक जुळना. «स्पश्ट रिडीम करप» दामात, परत लागू करात, मागीर «फारीकणी घेवची» दामात.
+msg_amend_split_needs_way	हें बील भागांनी फारीक केलां. नवो एकूण कसो फारीक केलो तें दामात (रोख, UPI, कार्ड वा क्रेडिट), मागीर «दुरुस्ती» दामात.
+msg_amend_credit_needs_customer	ह्या बिलाक गिरायक ना, देखून तें क्रेडिटार दवरूंक जायना. फारीक केल्ली दुसरी पद्दत वेंचात.
 msg_credit_needs_customer	क्रेडिट भागाक गिरायक जाय — नांव बरयात वा «वेंचप» दामात
 msg_payment_place	फारीकणी {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} सांबाळ्ळें — काउंटराक धाडटात
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	क्लावडा कडेन पुराय जुळ
 msg_cloud_sync_in_progress	सिंक चालू आसा…
 msg_cloud_paused_after_wipe	काडून उडयल्या उपरांत सिंक थांबयलां — «बॅकअप घेवप» हांगा «परत हाडात» वा «ताजें सुरू करचें» निवडात.
 msg_cloud_not_backed_up	{n} बदलांचो अजून बॅकअप घेवंक ना.
+msg_cloud_one_not_backed_up	1 बदलाचो अजून बॅकअप घेवंक ना.
 msg_cloud_waiting_to_apply	क्लावडांतले {n} बदल लागू जावपाची वाट पळेतात.
+msg_cloud_one_waiting_to_apply	क्लावडांतले 1 बदल लागू जावपाची वाट पळेता.
 msg_cloud_unsent_and_waiting	हांगा {unsent} धाडूंक नात, क्लावडांतल्यान {n} लागू जावपाची वाट पळेतात.
 msg_cloud_sync_sent_received	क्लावड सिंक: धाडले {n} · मेळ्ळे {total} · {state}
 msg_cloud_plan_live_size	लायव्ह क्लावड · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	मेघ प्रतीचेर काम चालू 
 msg_cloud_clear_already	मेघ प्रत त्या तारखे मेरेन आदींच साफ जाल्या.
 msg_cloud_clear_date	तारीख YYYY-MM-DD अशी घालात.
 msg_cloud_clear_done	{day} आदलो मेघ इतिहास साफ जालो: {n} नोंदी काडल्यो, {mb} MB मोकळें जालें. हें उपकरण सगळें दवरता.
+msg_cloud_clear_done_one	{day} आदलो मेघ इतिहास साफ जालो: 1 नोंद काडली, {mb} MB मोकळें जालें. हें उपकरण सगळें दवरता.
 msg_cloud_photos_done	मेघांतल्यान {n} फोटो काडून उडयले. ते ह्या उपकरणाचेर उरतात.
+msg_cloud_photos_done_one	मेघांतल्यान 1 फोटो काडून उडयले. तो ह्या उपकरणाचेर उरता.
 msg_cloud_shop_done	मेघ दुकान काडून उडयलें. हें दुकान मेघांतल्यान साइन आउट जालां आनी आपलीं खातीं हांगाच दवरता.
 cloud_mode_restore	हांगा परतून हाड
 cloud_mode_view	फकत पळय
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	हेर दुकानां
 cloud_view_title	{shop} · फकत पळय
 cloud_view_bills_hint	दिसाचीं बिलां, नवें पयलें. पळोवंक एकाचेर टॅप कर.
 view_takings	{n} बिलां · {amount}
+view_takings_one	1 बील · {amount}
 view_tax_in	तातूंत कर: {amount}
 view_voided	रद्द: {n} बिलां, {amount}
+view_voided_one	रद्द: 1 बील, {amount}
 view_refunded	परत दिल्लीं: {n} बिलां, {amount}
+view_refunded_one	परत दिल्लीं: 1 बील, {amount}
 view_by_payment	पेमेंटा प्रमाण
 view_sold_most	चड विकपी
 view_no_bills	ह्या दिसा बिलां ना.
@@ -2596,6 +2618,7 @@ setup_open_copy	सेटअप प्रत उगडात…
 setup_copy_banner	ही {shop} ची सेटअप प्रत. हातूंत बिलां जायनात आनी ती केन्नाच क्लावडाक वचना. बदल करात, मागीर ते फायल म्हणून सांबाळात आनी दुकानाक धाडात.
 setup_review_title	फायल कितें बदलता तें पळयात
 setup_review_from	{who} कडल्यान, {when} केल्ली. ✓ खूण: {m} पैकी {n} बदल.
+setup_review_from_one	{who} कडल्यान, {when} केल्ली. ✓ खूण: 1 पैकी {n} बदल.
 setup_review_before	ही फायल हांगा आदीं लोड केल्ली.
 setup_review_open_orders	कांय ऑर्डरी उग्त्यो आसात: त्यो बंद जातकच कर दर बदलतले.
 setup_review_tap	✓ आशिल्ल्यो ओळी लागू जातल्यो: ✓ जोडूंक वा काडूंक ओळीचेर टॅप करात. ? आशिल्ली ओळ कोणतें म्हळ्ळें तें विचारता: वेंचूंक तिचेर टॅप करात.
@@ -2613,11 +2636,13 @@ setup_val_empty	रितें
 setup_val_on	चालू
 setup_val_off	बंद
 setup_applied	सेटअप लोड जालो ({n} बदल). पूर्ववत करपाक: सेटिंग्ज → बॅकअप → निमाणो सेटअप आयात पूर्ववत करात.
+setup_applied_one	सेटअप लोड जालो (1 बदल). पूर्ववत करपाक: सेटिंग्ज → बॅकअप → निमाणो सेटअप आयात पूर्ववत करात.
 setup_saved	सेटअप फायल सांबाळ्ळी.
 setup_save_failed	सेटअप फायल सांबाळूंक जाली ना.
 setup_nothing	ह्या फायलींतल्यान ह्या दुकानांत कांयच बदलना.
 setup_undone	सेटअप आयात पूर्ववत केलो: {n} परत दवरले, {k} उपरांत बदल्ल्यान तशेच दवरले.
 setup_first_summary	{who} न तयार केल्लो “{shop}” चो सेटअप लोड करचो? तो ह्या नव्या दुकानांत {n} बदल करता: {what}. कर्मचाऱ्यांक तांचे पिन उपरांत तुमचे कडल्यान मेळटले.
+setup_first_summary_one	{who} न तयार केल्लो “{shop}” चो सेटअप लोड करचो? तो ह्या नव्या दुकानांत 1 बदल करता: {what}. कर्मचाऱ्यांक तांचे पिन उपरांत तुमचे कडल्यान मेळटले.
 setup_load_it	लोड करात
 setup_copy_opened	{shop} ची सेटअप प्रत उगडली. ताचे खातीर एक पिन वेंचात, बदल करात, मागीर सेटिंग्ज → बॅकअप हातूंत ते फायल म्हणून सांबाळात.
 setup_copy_name	{shop} (सेटअप प्रत)

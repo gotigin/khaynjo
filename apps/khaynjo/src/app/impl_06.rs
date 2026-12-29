@@ -461,7 +461,7 @@ impl App {
         let (n, msg) = {
             let st = app_state().lock().unwrap();
             let n = st.store.as_ref().and_then(|s| s.take_pictures_missing_after_restore().ok()).unwrap_or(0);
-            (n, st.t("restore_pictures_missing").replace("{n}", &n.to_string()))
+            (n, st.t(if n == 1 { "restore_pictures_missing_one" } else { "restore_pictures_missing" }).replace("{n}", &n.to_string()))
         };
         if n > 0 {
             self.set_status_line_only(cx, &msg);
@@ -1965,7 +1965,11 @@ impl App {
                     } else {
                         let left = UNLOCK_ATTEMPT_LIMIT - st.failed_unlocks;
                         Err(if lock_as_owner {
-                            format!("Wrong Owner PIN — {left} tries left")
+                            if left == 1 {
+                                "Wrong Owner PIN — 1 try left".to_string()
+                            } else {
+                                format!("Wrong Owner PIN — {left} tries left")
+                            }
                         } else if st.lock_staff_id.is_none() {
                             "Add staff in Team first, or unlock as Owner".into()
                         } else {
@@ -1975,7 +1979,11 @@ impl App {
                                 .and_then(|id| st.staff.iter().find(|s| &s.id == id))
                                 .map(|s| s.lock_label_in(&st.locale.language))
                                 .unwrap_or_else(|| "selected staff".into());
-                            format!("Wrong PIN for {who} — {left} tries left")
+                            if left == 1 {
+                                format!("Wrong PIN for {who} — 1 try left")
+                            } else {
+                                format!("Wrong PIN for {who} — {left} tries left")
+                            }
                         })
                     }
                 }

@@ -339,6 +339,7 @@ chip_clear_credit	साफ़ — उधार दें या अग्रि
 chip_missing_customer	चुना गया ग्राहक नहीं मिला — फिर चुनें
 chip_no_customer	अभी कोई ग्राहक नहीं — नाम लिखें, फिर Credit दबाएँ
 credit_summary_fmt	{} ग्राहक · खुला उधार {} · अग्रिम रखा {}
+credit_summary_one	1 ग्राहक · खुला उधार {} · अग्रिम रखा {}
 recent_label	हाल का:
 kot_new_waiting	नया — प्रतीक्षा में
 kot_preparing	तैयार हो रहा है
@@ -573,7 +574,9 @@ drafts_empty	अभी कोई ड्राफ़्ट नहीं।
 drafts_card_kind	ड्राफ़्ट
 drafts_card_no_lines	कोई आइटम नहीं
 drafts_card_lines	आइटम
+drafts_card_one_line	1 आइटम
 drafts_summary_fmt	{n} खुले ड्राफ़्ट
+drafts_summary_one	1 खुला ड्राफ़्ट
 drafts_cols_fmt	{n} स्तंभ
 note_gstin_ph	नोट / GSTIN / समझौता रिमाइंडर
 notes_attach_party	नोट व अटैचमेंट (चुनी पार्टी)
@@ -687,6 +690,7 @@ pair_intro	सर्वर खोजें, या उसका पता और
 pair_resume_hint	पहले से जुड़ा है — अपनी दुकान का PIN डालें, या दूसरी दुकान से जोड़ने के लिए “यह दुकान भूलें” दबाएँ।
 queue_waiting	दुकान तक पहुँचने की प्रतीक्षा में ({n}):
 queue_tries	{n} बार कोशिश · आख़िरी जवाब: {e}
+queue_tries_one	1 बार कोशिश · आख़िरी जवाब: {e}
 save_backup_copy	बैकअप की कॉपी सहेजें…
 backup_copy_saved	बैकअप कॉपी सहेजी गई — इसे इस डिवाइस से अलग रखें (USB स्टिक या दूसरा डिवाइस)
 backup_copy_overdue	{n} दिनों से कोई बैकअप कॉपी इस डिवाइस से बाहर नहीं गई — सेटिंग्स → बैकअप
@@ -1241,6 +1245,7 @@ choose_table	टेबल चुनें
 change_table	टेबल बदलें
 pick_table_banner	इस ऑर्डर के लिए टेबल चुनें
 items_word	आइटम
+items_one	1 आइटम
 items_section	आइटम
 back_to_order	ऑर्डर पर वापस
 new_items_head	अभी नहीं भेजा
@@ -1275,6 +1280,7 @@ creating_server	सर्वर बन रहा है…
 setup_restoring	बैकअप पुनर्स्थापित हो रहा है…
 setup_restored	पुनर्स्थापित — उस बैकअप के मालिक PIN से अनलॉक करें।
 restore_pictures_missing	इस बैकअप में कोई फ़ोटो या जुड़ी फ़ाइलें नहीं हैं: {n} गायब हैं। Khaynjo Cloud जो रखता है वह वापस लाता है; दुकान की सेटअप फ़ाइल केवल फ़ोटो वापस लाती है।
+restore_pictures_missing_one	इस बैकअप में कोई फ़ोटो या जुड़ी फ़ाइलें नहीं हैं: 1 गायब है। Khaynjo Cloud जो रखता है वह वापस लाता है; दुकान की सेटअप फ़ाइल केवल फ़ोटो वापस लाती है।
 cloud_restore_files_missing	{n} जुड़ी फ़ाइलें वापस नहीं आईं: वे कभी Khaynjo Cloud में सहेजी नहीं गईं।
 split_help	एक मेहमान जिन व्यंजनों का भुगतान करेगा उन्हें दबाएँ · {n} चुने
 split_send_first	पहले KOT भेजें — अलग बिल में सिर्फ़ रसोई तक पहुँचे व्यंजन जा सकते हैं
@@ -1289,11 +1295,13 @@ printer_mode_first	जो पहले चले
 printer_mode_all	सब पर छापें
 kot_show_area	एरिया
 dishes_n	{n} व्यंजन
+dishes_one	1 व्यंजन
 recipe_ph	रेसिपी (वैकल्पिक) — एक प्लेट में लगता है: Rice=0.2, Paneer=0.15
 reorder_ph	इतने पर और खरीदें
 set_reorder	पुनः ऑर्डर स्तर रखें
 low_stock_alert	कम हो रहा है — जल्दी खरीदें: {items}
 unpriced_note	आपके मेन्यू के {n} व्यंजनों की अभी कोई कीमत नहीं है — कीमत रखने तक वे 0 पर बिल होंगे।
+unpriced_note_one	आपके मेन्यू के 1 व्यंजन की अभी कोई कीमत नहीं है — कीमत रखने तक वह 0 पर बिल होगा।
 show_unpriced	सिर्फ़ बिना कीमत वाले व्यंजन दिखाएँ
 show_all_dishes	सभी व्यंजन दिखाएँ
 role_waiter	वेटर
@@ -1351,9 +1359,13 @@ msg_welcome_note	स्वागत है, {name} · {note}
 msg_welcome	स्वागत है, {name}
 msg_pins_locked_for	बहुत बार ग़लत PIN — {secs} सेकंड के लिए लॉक
 msg_wrong_owner_pin	मालिक का PIN ग़लत — {left} प्रयास बाकी
+msg_wrong_owner_pin_one	मालिक का PIN ग़लत — 1 प्रयास बाकी
 msg_add_staff_first	पहले «टीम» में कर्मचारी जोड़ें, या मालिक के रूप में अनलॉक करें
 msg_selected_staff	चुना गया कर्मचारी
 msg_wrong_pin_for	{who}: ग़लत PIN — {left} प्रयास बाकी
+msg_wrong_pin_for_one	{who}: ग़लत PIN — 1 प्रयास बाकी
+msg_supplier_not_on_bill	{name} सप्लायर हैं, ग्राहक नहीं, इसलिए इस बिल पर नहीं हैं। कोई ग्राहक चुनें या लिखें, या पार्टी में उन्हें दोनों चिह्नित करें।
+msg_customer_not_supplier	{name} ग्राहक हैं, सप्लायर नहीं। उनसे उधार पर खरीदने के लिए पार्टी में उन्हें दोनों चिह्नित करें।
 msg_owner_new_pin_first	पहले मालिक को नया PIN सेट करना होगा
 msg_wrong_login	लॉगिन आईडी या पासवर्ड ग़लत है
 msg_pair_this_device_first	पहले इस डिवाइस को दुकान से जोड़ें
@@ -1427,6 +1439,9 @@ msg_paid_short	ग्राहक ने {paid} दिए, पर नकद ह�
 msg_type_pay_amounts	नकद / UPI / कार्ड / उधार में राशि लिखें, फिर «भुगतान लें»
 msg_parts_mismatch	हिस्सों का जोड़ {parts} है, पर बिल {bill} का है — राशियाँ ठीक करें
 msg_redeem_needs_customer	लॉयल्टी, वॉलेट या वाउचर रिडीम करने के लिए ग्राहक चुनें
+msg_redeem_not_on_bill	रिडीम करने वाला लॉयल्टी, वॉलेट या वाउचर इस बिल से मेल नहीं खाता। रिडीम हटाएँ दबाएँ, फिर से लगाएँ, फिर भुगतान लें।
+msg_amend_split_needs_way	इस बिल का भुगतान हिस्सों में हुआ था। नया कुल कैसे चुकाया गया, वह दबाएँ (नकद, UPI, कार्ड या उधार), फिर संशोधन।
+msg_amend_credit_needs_customer	इस बिल पर कोई ग्राहक नहीं है, इसलिए यह उधार पर नहीं जा सकता। भुगतान का कोई और तरीका चुनें।
 msg_credit_needs_customer	उधार वाले हिस्से के लिए ग्राहक चाहिए — नाम लिखें या «चुनें» दबाएँ
 msg_payment_place	भुगतान {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} सहेजा — काउंटर को भेजा जा रहा है
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	क्लाउड के साथ सब सिंक ह�
 msg_cloud_sync_in_progress	सिंक हो रहा है…
 msg_cloud_paused_after_wipe	डेटा मिटाने के बाद सिंक रुका है — «बैकअप» में «वापस लाएँ» या «नए सिरे से शुरू करें» चुनें।
 msg_cloud_not_backed_up	{n} बदलावों का बैकअप अभी नहीं हुआ।
+msg_cloud_one_not_backed_up	1 बदलाव का बैकअप अभी नहीं हुआ।
 msg_cloud_waiting_to_apply	क्लाउड के {n} बदलाव लागू होने बाकी हैं।
+msg_cloud_one_waiting_to_apply	क्लाउड के 1 बदलाव लागू होने बाकी है।
 msg_cloud_unsent_and_waiting	{unsent} बदलाव यहाँ से भेजे नहीं गए, क्लाउड से {n} लागू होने बाकी हैं।
 msg_cloud_sync_sent_received	क्लाउड सिंक: भेजे {n} · मिले {total} · {state}
 msg_cloud_plan_live_size	लाइव क्लाउड · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	क्लाउड कॉपी पर काम चल �
 msg_cloud_clear_already	क्लाउड कॉपी उस तारीख़ तक पहले ही साफ़ हो चुकी है।
 msg_cloud_clear_date	तारीख़ YYYY-MM-DD में डालें।
 msg_cloud_clear_done	{day} से पहले का क्लाउड इतिहास साफ़ हुआ: {n} एंट्री हटीं, {mb} MB खाली हुआ। यह डिवाइस सब रखता है।
+msg_cloud_clear_done_one	{day} से पहले का क्लाउड इतिहास साफ़ हुआ: 1 एंट्री हटी, {mb} MB खाली हुआ। यह डिवाइस सब रखता है।
 msg_cloud_photos_done	क्लाउड से {n} फ़ोटो हटाई गईं। वे इस डिवाइस पर रहती हैं।
+msg_cloud_photos_done_one	क्लाउड से 1 फ़ोटो हटाई गई। वह इस डिवाइस पर रहती है।
 msg_cloud_shop_done	क्लाउड दुकान हटा दी गई। यह दुकान क्लाउड से साइन आउट हो गई है और अपने खाते यहीं रखती है।
 cloud_mode_restore	यहाँ वापस लाएँ
 cloud_mode_view	सिर्फ़ देखें
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	दूसरी दुकानें
 cloud_view_title	{shop} · सिर्फ़ देखें
 cloud_view_bills_hint	दिन के बिल, नए पहले। देखने के लिए किसी एक पर टैप करें।
 view_takings	{n} बिल · {amount}
+view_takings_one	1 बिल · {amount}
 view_tax_in	इसमें टैक्स: {amount}
 view_voided	रद्द: {n} बिल, {amount}
+view_voided_one	रद्द: 1 बिल, {amount}
 view_refunded	रिफ़ंड: {n} बिल, {amount}
+view_refunded_one	रिफ़ंड: 1 बिल, {amount}
 view_by_payment	भुगतान के अनुसार
 view_sold_most	सबसे ज़्यादा बिका
 view_no_bills	इस दिन कोई बिल नहीं।
@@ -2596,6 +2618,7 @@ setup_open_copy	सेटअप कॉपी खोलें…
 setup_copy_banner	यह {shop} की सेटअप कॉपी है। इसमें बिल नहीं बनते और यह कभी क्लाउड पर नहीं जाती। बदलाव करें, फिर उन्हें फ़ाइल में सेव करके दुकान को भेजें।
 setup_review_title	देखें कि फ़ाइल क्या बदलती है
 setup_review_from	{who} से, {when} को बनी। ✓ लगे: {m} में से {n} बदलाव।
+setup_review_from_one	{who} से, {when} को बनी। ✓ लगे: 1 में से {n} बदलाव।
 setup_review_before	यह फ़ाइल यहाँ पहले भी लोड हुई थी।
 setup_review_open_orders	कुछ ऑर्डर खुले हैं: टैक्स दरें उनके बंद होने के बाद ही बदलेंगी।
 setup_review_tap	✓ वाली लाइनें लागू होंगी: ✓ लगाने या हटाने के लिए लाइन पर टैप करें। ? वाली लाइन पूछती है कि कौन-सा मतलब है: चुनने के लिए उस पर टैप करें।
@@ -2613,11 +2636,13 @@ setup_val_empty	खाली
 setup_val_on	चालू
 setup_val_off	बंद
 setup_applied	सेटअप लोड हुआ ({n} बदलाव)। वापस लेने के लिए: सेटिंग्स → बैकअप → पिछला सेटअप इम्पोर्ट वापस लें।
+setup_applied_one	सेटअप लोड हुआ (1 बदलाव)। वापस लेने के लिए: सेटिंग्स → बैकअप → पिछला सेटअप इम्पोर्ट वापस लें।
 setup_saved	सेटअप फ़ाइल सेव हुई।
 setup_save_failed	सेटअप फ़ाइल सेव नहीं हो सकी।
 setup_nothing	इस फ़ाइल से इस दुकान में कुछ नहीं बदलता।
 setup_undone	सेटअप इम्पोर्ट वापस लिया: {n} पहले जैसे किए, {k} रखे क्योंकि वे बाद में बदले गए।
 setup_first_summary	“{shop}” का सेटअप लोड करें, जिसे {who} ने तैयार किया? इससे इस नई दुकान में {n} बदलाव होंगे: {what}। कर्मचारियों को PIN बाद में आप देंगे।
+setup_first_summary_one	“{shop}” का सेटअप लोड करें, जिसे {who} ने तैयार किया? इससे इस नई दुकान में 1 बदलाव होगा: {what}। कर्मचारियों को PIN बाद में आप देंगे।
 setup_load_it	लोड करें
 setup_copy_opened	{shop} की सेटअप कॉपी खुल गई। इसके लिए PIN चुनें, बदलाव करें, फिर सेटिंग्स → बैकअप में उन्हें फ़ाइल में सेव करें।
 setup_copy_name	{shop} (सेटअप कॉपी)

@@ -58,6 +58,7 @@ impl Widget for CounterDraftsList {
                         let idx = item_id * cols + col;
                         if let Some(row) = rows.get(idx) {
                             card.set_visible(cx, true);
+                            card.view(cx, ids!(tile)).set_visible(cx, true);
                             card
                                 .label(cx, ids!(kind))
                                 .set_text(cx, &locale::t(&lang, "drafts_card_kind"));
@@ -84,7 +85,8 @@ impl Widget for CounterDraftsList {
                             discard.set_text(cx, &locale::t(&lang, "drafts_discard"));
                             discard.set_visible(cx, true);
                         } else {
-                            card.set_visible(cx, false);
+                            card.set_visible(cx, true);
+                            card.view(cx, ids!(tile)).set_visible(cx, false);
                         }
                     }
                     item.draw_all_unscoped(cx);
@@ -104,6 +106,15 @@ impl Widget for CounterDraftsList {
             row_h,
             measured_row,
         );
+        // The first paint uses the seed pitch (148); a real card (title,
+        // two lines, amount, time, Discard) is taller, so its lower half
+        // stayed cut until the next tap. Paint once more at the measured
+        // pitch. Grow only, so this cannot ping-pong (same as the server
+        // list; a plain `redraw` is dropped while a draw is running).
+        if measured_row > row_h + 1.0 {
+            let area = self.view.area();
+            cx.redraw_area_in_draw(area);
+        }
         DrawStep::done()
     }
 
