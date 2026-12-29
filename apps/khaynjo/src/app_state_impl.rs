@@ -170,6 +170,7 @@ impl AppState {
             format_save_sms: false,
             picking_table: false,
             picking_from_table_id: None,
+            order_seated_onto: None,
             sel_menu: None,
             suggest_open: None,
             suggest_rows: Vec::new(),
@@ -1270,10 +1271,12 @@ impl AppState {
             self.selected_table_id = Some(table_id.to_string());
             self.cart.set_order_type(OrderType::DineIn);
             self.cart.lines = to_seat;
+            self.order_seated_onto = Some(table_id.to_string());
             return Ok(());
         }
         let store = self.store.as_ref().ok_or("Storage not ready")?;
         store.seat_unsent_lines(table_id, &to_seat, &actor)?;
+        self.order_seated_onto = Some(table_id.to_string());
         Ok(())
     }
 
@@ -2898,6 +2901,17 @@ impl AppState {
             .collect()
     }
 
+    /// Whether a customer picked on `picked_on` (`None` = the counter) is
+    /// still the bill's on `now`: the same table, or the counter order the
+    /// till just seated on `now` (`seated`), which is the same order.
+    fn customer_follows_bill(
+        picked_on: &Option<String>,
+        now: &Option<String>,
+        seated: &Option<String>,
+    ) -> bool {
+        picked_on == now || (picked_on.is_none() && now.is_some() && seated == now)
+    }
+
     /// Reset the order desk for the next order: empty cart, no table or
     /// customer attached. Called after a bill is paid / a KOT is sent.
     fn clear_order_desk(&mut self) {
@@ -2907,6 +2921,7 @@ impl AppState {
         self.open_cart_line = None;
         self.selected_table_id = None;
         self.selected_customer_id = None;
+        self.order_seated_onto = None;
         self.split_mode = false;
         self.split_pick.clear();
     }

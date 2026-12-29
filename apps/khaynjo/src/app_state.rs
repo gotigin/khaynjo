@@ -395,6 +395,9 @@ struct AppState {
     /// `Some` = Change table (we left this table; pick opens the new ticket
     /// only). `None` = first Choose a table (seat unsent desk punches).
     picking_from_table_id: Option<String>,
+    /// The table the desk's counter order was just seated on (Choose a
+    /// table): its customer goes with it. Read once by the customer boxes.
+    order_seated_onto: Option<String>,
     /// The field whose "type or pick" list is open, and its rows.
     /// Open Copy / Select all menu (selection_menu.rs), read at draw time.
     sel_menu: Option<SelMenuOpen>,

@@ -198,4 +198,37 @@ mod counter_wip_tests {
         let _ = st.unlock(shop.owner.clone(), true);
         assert_eq!(dal_qty(&st), 1, "the Owner's order did not come back");
     }
+
+    #[test]
+    fn a_counter_order_seated_on_a_table_keeps_its_customer() {
+        let shop = Shop::new();
+        let mut st = shop.open(DeviceRole::Server);
+        let _ = st.unlock(shop.owner.clone(), true);
+        let store = st.store.as_ref().unwrap();
+        let d5 = store.add_table("D5").unwrap();
+        let d6 = store.add_table("D6").unwrap();
+        let guest = store.find_or_create_customer("Asha").unwrap();
+        st.cart.add_or_bump(&shop.dal);
+        st.selected_customer_id = Some(guest.id);
+        // Choose a table: the counter order is seated on D5 and opened there.
+        st.seat_cart_onto_table(&d5.id).unwrap();
+        st.load_table_cart(&d5.id).unwrap();
+        let seated = st.order_seated_onto.take();
+        assert!(
+            AppState::customer_follows_bill(&None, &st.selected_table_id, &seated),
+            "the customer did not go with their own order to the table"
+        );
+        assert_eq!(dal_qty(&st), 1, "the order is on the table once");
+        // The mark is read once: opening another table later is another order.
+        let d6_id = Some(d6.id.clone());
+        assert!(!AppState::customer_follows_bill(&None, &d6_id, &st.order_seated_onto));
+        // Change table and a different table never take the customer along.
+        assert!(!AppState::customer_follows_bill(&Some(d5.id.clone()), &d6_id, &d6_id));
+        assert!(!AppState::customer_follows_bill(&Some(d5.id.clone()), &None, &None));
+        assert!(AppState::customer_follows_bill(&Some(d5.id.clone()), &Some(d5.id.clone()), &None));
+        // An empty desk seats nothing and marks nothing.
+        st.clear_order_desk();
+        st.seat_cart_onto_table(&d6.id).unwrap();
+        assert!(st.order_seated_onto.is_none());
+    }
 }
