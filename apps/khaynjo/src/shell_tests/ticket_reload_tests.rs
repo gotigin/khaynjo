@@ -501,4 +501,63 @@ mod ticket_reload_tests {
         assert_eq!(sale.total_paise, Money::from_rupees(250).paise());
         assert!(shop.books().running_order(&d5).unwrap().is_none());
     }
+
+    fn discount(paise: i64, reason: &str) -> Option<domain::BillDiscount> {
+        Some(domain::BillDiscount {
+            kind: domain::DiscountKind::Amount(paise),
+            reason: reason.into(),
+            approval_pin: String::new(),
+        })
+    }
+
+    /// The discount given on D5's bill is on the ticket only. Another till's
+    /// pick reloaded the ticket and took it off, so the bill was paid in
+    /// full (found 2026-12-29). It stays for the same order, and the next
+    /// guests at D5 do not get it once the bill is paid.
+    #[test]
+    fn a_bills_discount_stays_through_a_reload_of_its_order() {
+        let mut shop = Shop::new();
+        let (dal, chaas) = (shop.dal.clone(), shop.chaas.clone());
+        let d5 = shop.d5.clone();
+        shop.picked_on(&d5, &dal);
+        shop.counter.load_table_cart(&d5).unwrap();
+        shop.counter.cart.discount = discount(2000, "regular guest");
+        shop.picked_on(&d5, &chaas);
+        shop.counter.load_table_cart(&d5).unwrap();
+        assert_eq!(shop.counter.cart.lines.len(), 2);
+        assert_eq!(shop.counter.cart.discount_paise(), 2000);
+        // The same on the extra till, which reloads on every change.
+        shop.till.cart.discount = discount(1000, "regular guest");
+        shop.sync();
+        assert_eq!(shop.till.cart.discount_paise(), 1000);
+
+        let actor = shop.counter.session.clone().unwrap();
+        let bill = shop.counter.cart.to_sale_draft().unwrap();
+        let sale = shop.books().finalize_sale(&bill, PayMethod::Cash, Some(&d5), None, &actor).unwrap();
+        assert_eq!(sale.total_paise, Money::from_rupees(230).paise());
+        shop.picked_on(&d5, &dal);
+        shop.counter.load_table_cart(&d5).unwrap();
+        assert!(shop.counter.cart.discount.is_none());
+        assert!(shop.till.cart.discount.is_none());
+    }
+
+    /// Points applied on D5's bill are D5's: opening D1 drops them and their
+    /// discount, so D1's bill never debits D5's guest.
+    #[test]
+    fn a_redeem_stays_with_its_table() {
+        let mut shop = Shop::new();
+        let dal = shop.dal.clone();
+        let (d5, d1) = (shop.d5.clone(), shop.d1.clone());
+        shop.picked_on(&d5, &dal);
+        shop.counter.load_table_cart(&d5).unwrap();
+        shop.counter.pending_loyalty_points = 10;
+        apply_pending_till_discount(&mut shop.counter);
+        assert_eq!(shop.counter.cart.discount_paise(), 1000);
+        shop.counter.load_table_cart(&d5).unwrap();
+        assert_eq!(shop.counter.cart.discount_paise(), 1000);
+        assert_eq!(shop.counter.pending_loyalty_points, 10);
+        shop.counter.load_table_cart(&d1).unwrap();
+        assert_eq!(shop.counter.pending_loyalty_points, 0);
+        assert!(shop.counter.cart.discount.is_none());
+    }
 }

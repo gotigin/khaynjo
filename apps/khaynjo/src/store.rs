@@ -9303,6 +9303,17 @@ impl Store {
         let redeem_paise = redeem.loyalty_points.saturating_mul(100)
             + redeem.wallet_paise.max(0)
             + redeem.voucher_paise.max(0);
+        // What is redeemed is what the bill takes off, never more: points,
+        // wallet or a voucher left from another bill (a parked draft, a
+        // moved table, an extra till's last sale) or bigger than this bill
+        // were debited in full while the bill came off by less or nothing.
+        // And a till-redeem discount is only ever paid for by a redeem.
+        let till_redeem_discount = draft.discount_reason.starts_with("Till redeem");
+        if redeem_paise > draft.discount_paise.max(0)
+            || (till_redeem_discount && redeem_paise != draft.discount_paise)
+        {
+            return Err(crate::domain::redeem_not_on_bill());
+        }
         let discretionary = (draft.discount_paise - redeem_paise).max(0);
         let discount_approver = if discretionary > 0 {
             if draft.discount_reason.trim().is_empty() {
@@ -9981,6 +9992,47 @@ impl Store {
         let net_paise = fiscal::net_of_tax(draft.total_paise, tax_paise, pricing);
         let tax_label = fiscal_settings.tax_label().to_string();
 
+        // How the amended bill was paid. Every report reads the bill's
+        // tenders, so they are rewritten with it; a bill still "in parts"
+        // keeps its parts only while they add up to it (Amend has no part
+        // amounts to type). Before 1.0.13 the old tenders stayed: the day
+        // report, Reports and the receipt said cash after an amend to UPI.
+        let old_tenders = self.sale_tenders(sale_id)?;
+        let new_tenders: Vec<(String, i64)> = if pay.is_split() {
+            let sum: i64 = old_tenders.iter().map(|(_, a)| *a).sum();
+            if previous.pay_method != "split" || sum != total_paise {
+                return Err(crate::domain::amend_split_needs_way());
+            }
+            old_tenders.clone()
+        } else {
+            vec![(pay.as_str().to_string(), total_paise)]
+        };
+        let credit_of = |t: &[(String, i64)]| -> i64 {
+            t.iter()
+                .filter(|(m, _)| PayMethod::parse(m).is_some_and(|m| m.is_credit()))
+                .map(|(_, a)| *a)
+                .sum()
+        };
+        let new_credit = credit_of(&new_tenders);
+        let customer_id = previous
+            .customer_id
+            .clone()
+            .filter(|c| !c.trim().is_empty());
+        if new_credit > 0 && customer_id.is_none() {
+            return Err(crate::domain::amend_credit_needs_customer());
+        }
+        // What the customer owes for this bill now (credit rows, an advance
+        // it used), to be put right when the credit part changes.
+        let old_owed: i64 = self
+            .conn
+            .query_row(
+                "SELECT COALESCE(SUM(amount_paise), 0) FROM credit_ledger
+                  WHERE sale_id = ?1 AND kind IN ('sale', 'apply')",
+                params![sale_id],
+                |r| r.get(0),
+            )
+            .map_err(|e| e.to_string())?;
+
         let previous_json =
             serde_json::to_string(&previous).map_err(|e| e.to_string())?;
         let revised_at = Local::now().to_rfc3339();
@@ -10065,21 +10117,71 @@ impl Store {
             .map_err(|e| e.to_string())?;
         }
 
-        // Keep credit ledger in sync when amending a credit sale's charged total.
-        if previous.pay_method == "credit" {
-            if pay.is_credit() {
+        if new_tenders != old_tenders {
+            tx.execute("DELETE FROM sale_payments WHERE sale_id = ?1", params![sale_id])
+                .map_err(|e| e.to_string())?;
+            for (method, amount) in &new_tenders {
                 tx.execute(
-                    "UPDATE credit_ledger SET amount_paise = ?1
-                     WHERE sale_id = ?2 AND kind = 'sale'",
-                    params![total_paise, sale_id],
+                    "INSERT INTO sale_payments(id, sale_id, pay_method, amount_paise)
+                     VALUES(?1, ?2, ?3, ?4)",
+                    params![new_id(), sale_id, method, amount],
                 )
                 .map_err(|e| e.to_string())?;
-            } else {
-                tx.execute(
-                    "DELETE FROM credit_ledger WHERE sale_id = ?1 AND kind = 'sale'",
-                    params![sale_id],
-                )
-                .map_err(|e| e.to_string())?;
+            }
+        }
+
+        // The customer owes what the amended bill puts on credit: cash to
+        // credit adds it, credit (or a credit part) to cash takes it off, a
+        // new total changes it. An advance the customer had covers it first,
+        // as on a new bill.
+        if new_credit != old_owed {
+            tx.execute(
+                "DELETE FROM credit_ledger WHERE sale_id = ?1 AND kind IN ('sale', 'apply')",
+                params![sale_id],
+            )
+            .map_err(|e| e.to_string())?;
+            if new_credit > 0
+                && let Some(cid) = customer_id.as_deref()
+            {
+                let bal: i64 = tx
+                    .query_row(
+                        "SELECT COALESCE(SUM(amount_paise), 0) FROM credit_ledger WHERE customer_id = ?1",
+                        params![cid],
+                        |r| r.get(0),
+                    )
+                    .map_err(|e| e.to_string())?;
+                let applied = new_credit.min((-bal).max(0));
+                let times = EventTimes::capture(None);
+                for (kind, amount, detail) in [
+                    ("apply", applied, format!("Applied advance on sale {sale_id}")),
+                    ("sale", new_credit - applied, format!("Credit on sale {sale_id}")),
+                ] {
+                    if amount <= 0 {
+                        continue;
+                    }
+                    tx.execute(
+                        "INSERT INTO credit_ledger(
+                            id, customer_id, created_at, kind, amount_paise,
+                            sale_id, pay_method, actor_id, actor_name, detail,
+                            user_at, device_at, server_at
+                         ) VALUES(?1, ?2, ?3, ?4, ?5, ?6, NULL, ?7, ?8, ?9, ?10, ?11, ?12)",
+                        params![
+                            new_id(),
+                            cid,
+                            previous.created_at,
+                            kind,
+                            amount,
+                            sale_id,
+                            actor.id,
+                            actor.name,
+                            detail,
+                            times.user_at,
+                            times.device_at,
+                            times.server_at
+                        ],
+                    )
+                    .map_err(|e| e.to_string())?;
+                }
             }
         }
 
@@ -19858,6 +19960,166 @@ mod tests {
         assert_eq!(row.ap_paise, ap);
         assert_eq!(row.net_paise, ar - ap);
 
+        let _ = std::fs::remove_file(path);
+    }
+
+    /// Amend corrects how a bill was paid, not only its total: every report
+    /// reads the same tenders, a customer owes what the amended bill puts on
+    /// credit, and a bill paid in parts is never left with parts that no
+    /// longer add up to it (found 2026-12-29: an amended bill kept its old
+    /// tenders, so the day report and Reports disagreed with the bill).
+    #[test]
+    fn amend_rewrites_tenders_and_credit() {
+        let path = temp_db();
+        let store = Store::open_path(&path).unwrap();
+        let owner = store.list_staff().unwrap().into_iter().next().unwrap();
+        store.upsert_product(&test_product("Tea", 30)).unwrap();
+        let p = store.list_products(false).unwrap().remove(0);
+        let bill = |n: usize| {
+            let mut cart = Cart::default();
+            for _ in 0..n {
+                cart.add_or_bump(&p);
+            }
+            cart
+        };
+        let tenders = |sale_id: &str| store.sale_tenders(sale_id).unwrap();
+
+        // Cash 30 amended to UPI 20: the day and Reports both say UPI 20.
+        let sale = store
+            .finalize_sale(&bill(1).to_sale_draft().unwrap(), PayMethod::Cash, None, None, &owner)
+            .unwrap();
+        let mut c = Cart::from_sale(&sale);
+        c.set_charge_total(Money::from_rupees(20)).unwrap();
+        store
+            .amend_sale(&sale.id, &c.to_sale_draft().unwrap(), PayMethod::Upi, "paid by UPI", &owner)
+            .unwrap();
+        assert_eq!(tenders(&sale.id), vec![("upi".to_string(), 2000)]);
+        let day = store.ops_report_today().unwrap().day;
+        assert_eq!((day.cash_paise, day.upi_paise), (0, 2000));
+        let totals = store.today_totals().unwrap();
+        assert_eq!((totals.cash_paise, totals.upi_paise), (0, 2000));
+
+        // Cash amended to Credit: the bill's customer owes it.
+        let geeta = store.add_customer("Geeta", "").unwrap();
+        let sale = store
+            .finalize_sale(&bill(1).to_sale_draft().unwrap(), PayMethod::Cash, None, Some(&geeta.id), &owner)
+            .unwrap();
+        store
+            .amend_sale(&sale.id, &Cart::from_sale(&sale).to_sale_draft().unwrap(), PayMethod::Credit, "on khata", &owner)
+            .unwrap();
+        assert_eq!(store.customer_balance(&geeta.id).unwrap(), 3000);
+        // And back to Cash: owes nothing.
+        let sale_now = store.get_sale(&sale.id).unwrap().unwrap();
+        store
+            .amend_sale(&sale.id, &Cart::from_sale(&sale_now).to_sale_draft().unwrap(), PayMethod::Cash, "paid", &owner)
+            .unwrap();
+        assert_eq!(store.customer_balance(&geeta.id).unwrap(), 0);
+
+        // Credit needs a customer on the bill.
+        let walk_in = store
+            .finalize_sale(&bill(1).to_sale_draft().unwrap(), PayMethod::Cash, None, None, &owner)
+            .unwrap();
+        let err = store
+            .amend_sale(&walk_in.id, &Cart::from_sale(&walk_in).to_sale_draft().unwrap(), PayMethod::Credit, "x", &owner)
+            .unwrap_err();
+        assert!(err.contains("customer"), "{err}");
+
+        // Cash 30 + credit 30, amended to Cash 60: the credit part is gone.
+        let ravi = store.add_customer("Ravi", "").unwrap();
+        let split = store
+            .finalize_sale_tenders(
+                &bill(2).to_sale_draft().unwrap(),
+                &[(PayMethod::Cash, 3000), (PayMethod::Credit, 3000)],
+                None,
+                Some(&ravi.id),
+                &owner,
+            )
+            .unwrap();
+        assert_eq!(store.customer_balance(&ravi.id).unwrap(), 3000);
+        // Still in parts with a new total: the parts would not add up.
+        let mut c = Cart::from_sale(&split);
+        c.set_charge_total(Money::from_rupees(50)).unwrap();
+        let err = store
+            .amend_sale(&split.id, &c.to_sale_draft().unwrap(), PayMethod::Split, "less", &owner)
+            .unwrap_err();
+        assert_eq!(err, crate::domain::amend_split_needs_way());
+        // In parts with the same total (a line note fixed): parts kept.
+        store
+            .amend_sale(&split.id, &Cart::from_sale(&split).to_sale_draft().unwrap(), PayMethod::Split, "same", &owner)
+            .unwrap();
+        assert_eq!(tenders(&split.id).len(), 2);
+        assert_eq!(store.customer_balance(&ravi.id).unwrap(), 3000);
+        store
+            .amend_sale(&split.id, &Cart::from_sale(&split).to_sale_draft().unwrap(), PayMethod::Cash, "all cash", &owner)
+            .unwrap();
+        assert_eq!(tenders(&split.id), vec![("cash".to_string(), 6000)]);
+        assert_eq!(store.customer_balance(&ravi.id).unwrap(), 0);
+
+        let _ = std::fs::remove_file(path);
+    }
+}
+
+#[cfg(test)]
+mod redeem_on_bill_tests {
+    use super::*;
+    use crate::domain::{BillDiscount, Cart, DiscountKind};
+
+    /// Points, wallet or a voucher are debited only for what the bill takes
+    /// off: a redeem left over from another bill (no discount on this one),
+    /// one bigger than the bill, or a till-redeem discount with nothing
+    /// redeemed is refused and nothing is debited (found 2026-12-29).
+    #[test]
+    fn redeem_must_match_the_bills_discount() {
+        let path = crate::test_dirs::run_root().join(format!("khaynjo-redeem-{}.sqlite3", new_id()));
+        let store = Store::open_path(&path).unwrap();
+        let owner = store.list_staff().unwrap().into_iter().next().unwrap();
+        store.upsert_product(&Product::new_basic(new_id(), "Tea", Money::from_rupees(30))).unwrap();
+        let p = store.list_products(false).unwrap().remove(0);
+        let guest = store.find_or_create_customer("Asha").unwrap();
+        store.earn_loyalty_on_sale(&guest.id, 50_000, &owner).unwrap();
+        assert_eq!(store.loyalty_points(&guest.id).unwrap(), 50);
+        let pts = |n: i64| SaleRedeem { loyalty_points: n, ..Default::default() };
+        let pay = |cart: &Cart, redeem: &SaleRedeem| {
+            let draft = cart.to_sale_draft().unwrap();
+            let total = store.preview_sale_total(&draft).unwrap();
+            store.finalize_sale_tenders_redeem(
+                &draft,
+                &[(PayMethod::Cash, total)],
+                None,
+                Some(&guest.id),
+                &owner,
+                redeem,
+            )
+        };
+        let till_redeem = |paise: i64| {
+            Some(BillDiscount {
+                kind: DiscountKind::Amount(paise),
+                reason: "Till redeem · 10 pts".into(),
+                approval_pin: String::new(),
+            })
+        };
+
+        // Left from another bill: this one has no discount.
+        let mut cart = Cart::default();
+        cart.add_or_bump(&p);
+        assert_eq!(pay(&cart, &pts(10)).unwrap_err(), crate::domain::redeem_not_on_bill());
+        assert_eq!(store.loyalty_points(&guest.id).unwrap(), 50);
+
+        // A till-redeem discount with nothing redeemed (a parked draft).
+        cart.discount = till_redeem(1000);
+        assert_eq!(pay(&cart, &pts(0)).unwrap_err(), crate::domain::redeem_not_on_bill());
+
+        // Bigger than the bill: ₹40 of points on a ₹30 bill.
+        cart.discount = till_redeem(4000);
+        assert_eq!(pay(&cart, &pts(40)).unwrap_err(), crate::domain::redeem_not_on_bill());
+        assert_eq!(store.loyalty_points(&guest.id).unwrap(), 50);
+
+        // What the bill takes off: debited.
+        cart.discount = till_redeem(1000);
+        let sale = pay(&cart, &pts(10)).unwrap();
+        assert_eq!(sale.total_paise, 2000);
+        // 40 left after 10 redeemed, and 2 earned on the ₹20 paid.
+        assert_eq!(store.loyalty_points(&guest.id).unwrap(), 42);
         let _ = std::fs::remove_file(path);
     }
 }

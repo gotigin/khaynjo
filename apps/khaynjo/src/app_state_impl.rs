@@ -1104,10 +1104,32 @@ impl AppState {
     /// Open a table on the Order desk from the Server running order (pending +
     /// sent). First-seat / Change-table side-effects live in `open_table`.
     fn load_table_cart(&mut self, table_id: &str) -> Result<(), String> {
-        if self.selected_table_id.as_deref() != Some(table_id) {
+        let same_table = self.selected_table_id.as_deref() == Some(table_id);
+        if !same_table {
             self.split_mode = false;
             self.split_pick.clear();
+            // A redeem applied on another table (or the counter) is not this
+            // table's.
+            self.drop_till_redeem();
         }
+        // The bill's discount and typed total live only on the ticket. A
+        // reload of the same table (another till wrote, a Send, a sync)
+        // took them off, and the bill was paid without the discount just
+        // given, or a redeem was debited with none on the bill. The typed
+        // total stays only while the dishes still add up to what it was
+        // typed over. Only for the same order: once the table was paid or
+        // cleared elsewhere, the next guests there get no discount of theirs.
+        let was_lines: std::collections::HashSet<String> = self
+            .cart
+            .lines
+            .iter()
+            .map(|l| l.running_line_id.clone())
+            .filter(|id| !id.is_empty())
+            .collect();
+        let kept_discount = same_table.then(|| self.cart.discount.clone()).flatten();
+        let kept_total = same_table
+            .then(|| self.cart.charge_total.map(|t| (t, self.cart.applied_total())))
+            .flatten();
         let mut lines = self
             .store
             .as_ref()
@@ -1144,6 +1166,18 @@ impl AppState {
         self.cart.lines = lines;
         self.cart.lines.extend(waiting.into_iter().map(|(_, line)| line));
         self.selected_table_id = Some(table_id.to_string());
+        let same_order = self.cart.lines.iter().any(|l| was_lines.contains(&l.running_line_id));
+        if same_order {
+            self.cart.discount = kept_discount;
+        } else {
+            self.drop_till_redeem();
+        }
+        if let Some((total, over)) = kept_total
+            && same_order
+            && self.cart.applied_total() == over
+        {
+            self.cart.charge_total = Some(total);
+        }
         let mut ids: Vec<String> = Vec::new();
         for l in &self.cart.lines {
             if !l.kot_id.is_empty() && !ids.contains(&l.kot_id) {
@@ -2868,6 +2902,7 @@ impl AppState {
     /// customer attached. Called after a bill is paid / a KOT is sent.
     fn clear_order_desk(&mut self) {
         self.cart.clear();
+        self.drop_till_redeem();
         self.pay_choice = PayChoice::Cash;
         self.open_cart_line = None;
         self.selected_table_id = None;
@@ -3296,8 +3331,13 @@ impl AppState {
                     .map(|c| c.name.clone())
             })
             .unwrap_or_default();
+        // Points, wallet and vouchers are debited when the bill is paid, from
+        // what the till applied then: a bill put aside keeps no redeem
+        // discount, or it came back off the bill with nothing debited.
+        let mut cart = self.cart.clone();
+        cart.drop_till_redeem();
         CounterDeskSnapshot {
-            cart: self.cart.clone(),
+            cart,
             selected_customer_id: self.selected_customer_id.clone(),
             customer_label,
         }
@@ -3382,8 +3422,23 @@ impl AppState {
         true
     }
 
+    /// The loyalty, wallet or voucher applied on the bill being made belongs
+    /// to that bill and its customer: dropped (with its discount) when the
+    /// bill is paid, put aside, swapped for another or its customer changes.
+    /// It stayed, and the next bill debited it with no discount on it.
+    pub(crate) fn drop_till_redeem(&mut self) {
+        self.pending_loyalty_points = 0;
+        self.pending_wallet_paise = 0;
+        self.pending_voucher_code.clear();
+        self.pending_voucher_paise = 0;
+        self.cart.drop_till_redeem();
+    }
+
     fn apply_counter_desk_snapshot(&mut self, snap: &CounterDeskSnapshot) {
         self.cart = snap.cart.clone();
+        // A redeem is applied on the bill being paid; one put aside comes
+        // back without it (and the bill before it loses its own).
+        self.drop_till_redeem();
         self.money_lane = snap.cart.money_lane;
         self.selected_customer_id = snap.selected_customer_id.clone();
         self.selected_table_id = None;

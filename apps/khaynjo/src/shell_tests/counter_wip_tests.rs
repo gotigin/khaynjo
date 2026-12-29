@@ -142,4 +142,38 @@ mod counter_wip_tests {
         let saved = st.store.as_ref().unwrap().load_counter_wip(&shop.owner.id).unwrap();
         assert!(saved.is_none(), "an extra till's order is charged on the shop device");
     }
+
+    /// Points applied on a counter bill go with that bill: Park draft drops
+    /// them and their discount (the next bill debited them with no discount
+    /// on it), and the parked bill comes back without a redeem discount
+    /// nobody paid for (found 2026-12-29).
+    #[test]
+    fn a_redeem_does_not_outlive_its_bill() {
+        let shop = Shop::new();
+        let mut st = shop.open(DeviceRole::Server);
+        let _ = st.unlock(shop.owner.clone(), true);
+        let guest = st.store.as_ref().unwrap().find_or_create_customer("Asha").unwrap();
+        st.cart.add_or_bump(&shop.dal);
+        st.selected_customer_id = Some(guest.id.clone());
+        st.pending_loyalty_points = 10;
+        apply_pending_till_discount(&mut st);
+        assert_eq!(st.cart.discount_paise(), 1000);
+        st.park_counter_desk().unwrap();
+        st.clear_order_desk();
+        assert_eq!(st.pending_loyalty_points, 0);
+        let parked = st.store.as_ref().unwrap().list_open_counter_drafts().unwrap();
+        assert_eq!(parked.len(), 1);
+        assert!(parked[0].snapshot.cart.discount.is_none());
+        // A typed discount is the bill's own and is parked with it.
+        st.cart.add_or_bump(&shop.dal);
+        st.cart.discount = Some(domain::BillDiscount {
+            kind: domain::DiscountKind::Amount(500),
+            reason: "regular".into(),
+            approval_pin: String::new(),
+        });
+        st.pending_wallet_paise = 300;
+        st.resume_counter_draft(&parked[0].id).unwrap();
+        assert_eq!(st.pending_wallet_paise, 0);
+        assert!(st.cart.discount.is_none());
+    }
 }
