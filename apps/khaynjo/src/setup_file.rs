@@ -146,7 +146,7 @@ impl SetupFile {
     /// The file as bytes to save.
     pub fn to_bytes(&self) -> Result<Vec<u8>, String> {
         let json = serde_json::to_vec(self).map_err(|e| e.to_string())?;
-        let mut gz = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::default());
+        let mut gz = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::fast());
         gz.write_all(&json).map_err(|e| e.to_string())?;
         let body = gz.finish().map_err(|e| e.to_string())?;
         let mut out = Vec::with_capacity(body.len() + 80);
@@ -235,6 +235,14 @@ pub fn sha_hex(bytes: &[u8]) -> String {
 const B64: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
 pub fn base64_encode(bytes: &[u8]) -> String {
+    // The base64 crate (built optimized): this crate's own loop took seconds
+    // on a 37 MB file in a debug build, with nothing on screen.
+    use base64::Engine;
+    base64::engine::general_purpose::STANDARD.encode(bytes)
+}
+
+#[cfg(test)]
+fn base64_encode_slow(bytes: &[u8]) -> String {
     let mut out = String::with_capacity(bytes.len().div_ceil(3) * 4);
     for chunk in bytes.chunks(3) {
         let b = [chunk[0], *chunk.get(1).unwrap_or(&0), *chunk.get(2).unwrap_or(&0)];
@@ -251,6 +259,16 @@ pub fn base64_encode(bytes: &[u8]) -> String {
 }
 
 pub fn base64_decode(text: &str) -> Option<Vec<u8>> {
+    use base64::Engine;
+    if let Ok(bytes) = base64::engine::general_purpose::STANDARD.decode(text) {
+        return Some(bytes);
+    }
+    // Anything the strict decoder refuses (no padding, text after "=")
+    // reads as before.
+    base64_decode_lenient(text)
+}
+
+fn base64_decode_lenient(text: &str) -> Option<Vec<u8>> {
     let mut out = Vec::with_capacity(text.len() / 4 * 3);
     let mut acc = 0u32;
     let mut bits = 0u32;
@@ -278,6 +296,10 @@ mod tests {
     fn base64_goes_there_and_back() {
         for len in 0..40 {
             let data: Vec<u8> = (0..len).map(|i| (i * 37 % 256) as u8).collect();
+            // Files written by older versions read the same.
+            assert_eq!(base64_encode(&data), base64_encode_slow(&data), "len {len}");
+            let unpadded = base64_encode_slow(&data).trim_end_matches('=').to_string();
+            assert_eq!(base64_decode(&unpadded).unwrap(), data, "unpadded len {len}");
             assert_eq!(base64_decode(&base64_encode(&data)).unwrap(), data, "len {len}");
         }
         assert_eq!(base64_encode(b"Man"), "TWFu");

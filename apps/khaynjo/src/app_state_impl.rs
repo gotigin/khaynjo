@@ -1057,6 +1057,16 @@ impl AppState {
         }
     }
 
+    /// Sales: close the picked sale's panel. After a void or refund the sale
+    /// is finished; leaving its Amend / Void / Refund buttons up invited a
+    /// second press on a sale that is already gone.
+    fn close_sale_detail(&mut self) {
+        self.selected_sale_id = None;
+        self.amend_cart = Cart::default();
+        self.sale_revisions.clear();
+        self.open_cart_line = None;
+    }
+
     /// Hold / Unhold ticket line `index`: it skips the next Send KOT. A line
     /// on the table's order is held there (`HoldLine`), so a reload keeps it
     /// and the Send leaves it in the books. What to say, or "" for nothing.
@@ -2533,10 +2543,7 @@ impl AppState {
     fn refresh_category_picks(&mut self, query: &str) {
         let query = query.trim();
         let mut picks = Vec::new();
-        let exact = self
-            .categories
-            .iter()
-            .any(|c| c.name.trim().eq_ignore_ascii_case(query));
+        let exact = self.categories.iter().any(|c| c.is_called(query));
         if !query.is_empty() && !exact {
             picks.push(CategoryPick::New(query.to_string()));
         }

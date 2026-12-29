@@ -10,6 +10,32 @@ fn set_status(&mut self, cx: &mut Cx, msg: impl Into<String>) {
         self.show_shown(cx, shown);
     }
 
+    /// Sales: an Amend / Void / Refund went through. Says so (the action only
+    /// wrote the status, so nothing showed and people pressed again, making a
+    /// second revision) and empties the reason and PIN, which belong to this
+    /// action only.
+    fn show_sale_action_done(&mut self, cx: &mut Cx) {
+        self.clear_sale_action_fields(cx);
+        self.say_status(cx);
+    }
+
+    /// Show what an action wrote into the status. Most screens have no status
+    /// strip, so a save that only wrote it (Expense logged, Staff renamed…)
+    /// showed nothing and looked dead.
+    fn say_status(&mut self, cx: &mut Cx) {
+        let msg = app_state().lock().unwrap().status.clone();
+        if !msg.trim().is_empty() {
+            self.set_status(cx, msg);
+        }
+    }
+
+    /// Sales: the reason and manager PIN typed for one sale never carry over
+    /// to the next sale picked.
+    fn clear_sale_action_fields(&mut self, cx: &mut Cx) {
+        self.ui.text_input(cx, ids!(reason_input)).set_text(cx, "");
+        self.ui.text_input(cx, ids!(approval_pin_input)).set_text(cx, "");
+    }
+
     /// A status already read into the person's language (`locale::Shown`):
     /// the status line, and a toast coloured by its English.
     fn show_shown(&mut self, cx: &mut Cx, shown: locale::Shown) {

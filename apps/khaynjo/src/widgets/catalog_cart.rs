@@ -223,7 +223,7 @@ struct CartList {
 
 impl Widget for CartList {
     fn draw_walk(&mut self, cx: &mut Cx2d, scope: &mut Scope, walk: Walk) -> DrawStep {
-        let (lines, products, stations, currency, fiscal, lang, open_line, kot_heads, split_pick, qty_busy, no_table) = {
+        let (lines, products, stations, currency, fiscal, lang, open_line, kot_heads, split_pick, qty_busy, no_table, amend) = {
             let st = app_state().lock().unwrap();
             let split_pick = if st.split_mode && st.screen == Screen::Pos { st.split_pick.clone() } else { Vec::new() };
             let lines = if st.screen == Screen::Sales {
@@ -245,6 +245,8 @@ impl Widget for CartList {
                 // An order with no table on the Order desk (Counter /
                 // Takeaway / Delivery): its lines are named by place.
                 st.screen == Screen::Pos && st.selected_table_id.is_none(),
+                // Sales: the list is a paid sale being amended.
+                st.screen == Screen::Sales,
             )
         };
         let count = lines.len();
@@ -509,12 +511,12 @@ impl Widget for CartList {
                         item.button(cx, ids!(qty_busy_cancel))
                             .set_text(cx, &locale::t(&lang, "cancel"));
                     }
-                    item.button(cx, ids!(hold_send_btn)).set_visible(cx, unsent);
+                    item.button(cx, ids!(hold_send_btn)).set_visible(cx, shows_hold(amend, unsent));
                     item.button(cx, ids!(reprint_incl_btn)).set_visible(cx, sent);
                     item.button(cx, ids!(cancel_pick_btn)).set_visible(cx, has_running);
                     // Single-item Cancel stays under the expanded details row.
                     item.button(cx, ids!(line_cancel_sum)).set_visible(cx, false);
-                    if unsent {
+                    if shows_hold(amend, unsent) {
                         item.button(cx, ids!(hold_send_btn)).set_text(
                             cx,
                             &locale::t(
@@ -700,3 +702,25 @@ impl Widget for CartList {
     }
 }
 
+
+/// Whether a ticket line shows Hold / Unhold. Hold keeps an unsent line out
+/// of the next kitchen ticket, so it belongs to an order still being taken;
+/// on Sales the list is a paid sale being amended, where Hold has no meaning
+/// (and nothing answers it).
+fn shows_hold(amend: bool, unsent: bool) -> bool {
+    unsent && !amend
+}
+
+#[cfg(test)]
+mod hold_button_tests {
+    use super::shows_hold;
+
+    #[test]
+    fn hold_only_on_unsent_lines_of_an_open_order() {
+        assert!(shows_hold(false, true));
+        assert!(!shows_hold(false, false));
+        // A paid sale on Sales: its lines look unsent, but Hold is not offered.
+        assert!(!shows_hold(true, true));
+        assert!(!shows_hold(true, false));
+    }
+}
