@@ -16,8 +16,17 @@ fn set_status(&mut self, cx: &mut Cx, msg: impl Into<String>) {
     /// action only.
     fn show_sale_action_done(&mut self, cx: &mut Cx) {
         self.clear_sale_action_fields(cx);
+        self.say_status(cx);
+    }
+
+    /// Show what an action wrote into the status. Most screens have no status
+    /// strip, so a save that only wrote it (Expense logged, Staff renamed…)
+    /// showed nothing and looked dead.
+    fn say_status(&mut self, cx: &mut Cx) {
         let msg = app_state().lock().unwrap().status.clone();
-        self.set_status(cx, msg);
+        if !msg.trim().is_empty() {
+            self.set_status(cx, msg);
+        }
     }
 
     /// Sales: the reason and manager PIN typed for one sale never carry over

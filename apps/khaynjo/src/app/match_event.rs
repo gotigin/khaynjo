@@ -981,6 +981,7 @@ impl MatchEvent for App {
             if let Err(e) = result {
                 self.set_status(cx, e);
             } else {
+                self.say_status(cx);
                 self.ui.text_input(cx, ids!(buy_expense_amount)).set_text(cx, "");
                 self.ui.text_input(cx, ids!(buy_expense_note)).set_text(cx, "");
                 if app_state().lock().unwrap().device_role != DeviceRole::Client {
@@ -5368,6 +5369,7 @@ impl MatchEvent for App {
             if let Err(e) = result {
                 self.set_status(cx, e);
             } else {
+                self.say_status(cx);
                 self.ui.text_input(cx, ids!(staff_name_input)).set_text(cx, "");
                 self.ui.text_input(cx, ids!(staff_title_input)).set_text(cx, "");
                 self.ui.text_input(cx, ids!(staff_pin_input)).set_text(cx, "");
@@ -5574,6 +5576,7 @@ impl MatchEvent for App {
             if let Err(e) = result {
                 self.set_status(cx, e);
             } else {
+                self.say_status(cx);
                 self.ui.text_input(cx, ids!(duress_pin_input)).set_text(cx, "");
                 self.ui.text_input(cx, ids!(duress_pin_confirm)).set_text(cx, "");
             }
@@ -5592,6 +5595,8 @@ impl MatchEvent for App {
             })();
             if let Err(e) = result {
                 self.set_status(cx, e);
+            } else {
+                self.say_status(cx);
             }
             self.sync_chrome(cx);
         }
@@ -5616,6 +5621,7 @@ impl MatchEvent for App {
             if let Err(e) = result {
                 self.set_status(cx, e);
             } else {
+                self.say_status(cx);
                 self.ui.text_input(cx, ids!(duress_cloud_user)).set_text(cx, "");
                 self.ui
                     .text_input(cx, ids!(duress_cloud_password))
@@ -5639,6 +5645,8 @@ impl MatchEvent for App {
             })();
             if let Err(e) = result {
                 self.set_status(cx, e);
+            } else {
+                self.say_status(cx);
             }
             self.sync_chrome(cx);
         }
@@ -5752,6 +5760,7 @@ impl MatchEvent for App {
             if let Err(e) = result {
                 self.set_status(cx, e);
             } else {
+                self.say_status(cx);
                 if password_set {
                     self.ui
                         .text_input(cx, ids!(staff_edit_password_input))
@@ -5812,6 +5821,8 @@ impl MatchEvent for App {
                 })();
                 if let Err(e) = result {
                     self.set_status(cx, e);
+                } else {
+                    self.say_status(cx);
                 }
                 self.sync_chrome(cx);
             }
@@ -6019,6 +6030,8 @@ impl MatchEvent for App {
             })();
             if let Err(e) = result {
                 self.set_status(cx, e);
+            } else {
+                self.say_status(cx);
             }
             self.sync_chrome(cx);
         }
@@ -6042,7 +6055,7 @@ impl MatchEvent for App {
                 };
                 Ok(())
             })();
-            if let Err(e) = result { self.set_status(cx, e); }
+            if let Err(e) = result { self.set_status(cx, e); } else { self.say_status(cx); }
             self.sync_chrome(cx);
         }
         if self.choice_chip_clicked(
@@ -6060,6 +6073,8 @@ impl MatchEvent for App {
             })();
             if let Err(e) = result {
                 self.set_status(cx, e);
+            } else {
+                self.say_status(cx);
             }
             self.sync_chrome(cx);
         }
@@ -6157,6 +6172,7 @@ impl MatchEvent for App {
             if let Err(e) = result {
                 self.set_status(cx, e);
             } else {
+                self.say_status(cx);
                 self.schedule_deferred_reload_all(cx);
             }
             self.sync_chrome(cx);
@@ -8091,6 +8107,8 @@ impl MatchEvent for App {
             })();
             if let Err(e) = result {
                 self.set_status(cx, e);
+            } else {
+                self.say_status(cx);
             }
             self.sync_chrome(cx);
         }
@@ -9123,7 +9141,7 @@ impl MatchEvent for App {
                 st.status = "Roll-up ready".into();
                 Ok(())
             })();
-            if let Err(e) = result { self.set_status(cx, e); }
+            if let Err(e) = result { self.set_status(cx, e); } else { self.say_status(cx); }
             self.sync_chrome(cx);
         }
 
@@ -9177,6 +9195,8 @@ impl MatchEvent for App {
                 })();
                 if let Err(e) = result {
                     self.set_status(cx, e);
+                } else {
+                    self.say_status(cx);
                 }
                 self.sync_chrome(cx);
             }
@@ -9246,6 +9266,8 @@ impl MatchEvent for App {
                 })();
                 if let Err(e) = result {
                     self.set_status(cx, e);
+                } else {
+                    self.say_status(cx);
                 }
                 self.sync_chrome(cx);
             }
