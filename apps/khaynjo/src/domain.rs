@@ -2878,6 +2878,19 @@ impl Cart {
         // Keep money_lane — owner choice persists across carts until they flip the chip.
     }
 
+    /// Take a till redeem (loyalty / wallet / voucher, "Till redeem · …")
+    /// off the bill; a discount typed by the till stays.
+    pub fn drop_till_redeem(&mut self) {
+        if self
+            .discount
+            .as_ref()
+            .is_some_and(|d| d.reason.starts_with("Till redeem"))
+        {
+            self.discount = None;
+            self.charge_total = None;
+        }
+    }
+
     /// The guest's bill lines of an order with no table, shaped like a
     /// table's running order so it prints through the same bill (the table's
     /// order lives in the books; this one only on the till).
@@ -3880,6 +3893,17 @@ impl Customer {
 
     pub fn is_supplier(&self) -> bool {
         party_has_role(&self.kind_label, PARTY_ROLE_SUPPLIER)
+    }
+
+    /// Can be a bill's customer: a customer, both, or a party never given a
+    /// role (till names). A supplier-only party never is.
+    pub fn can_be_customer(&self) -> bool {
+        self.is_customer() || !self.is_supplier()
+    }
+
+    /// Can be bought from on account (Buy, payables): a supplier or both.
+    pub fn can_be_supplier(&self) -> bool {
+        self.is_supplier()
     }
 
     /// Month-day of [`Self::birthday`] when the field is set.
@@ -4931,6 +4955,38 @@ pub struct OrgConsolidatedReport {
     pub missing_branches: Vec<String>,
 }
 
+/// Said when a supplier-only party would be a bill's customer (a draft
+/// parked with one, a typed name that is a supplier's). English template
+/// `msg_supplier_not_on_bill`; `{name}` is never translated.
+pub fn supplier_not_on_bill(name: &str) -> String {
+    format!("{name} is a supplier, not a customer, so they are not on this bill. Pick or type a customer, or mark them Both in Parties.")
+}
+
+/// Said when Buy on account names a customer-only party
+/// (`msg_customer_not_supplier`).
+pub fn customer_not_supplier(name: &str) -> String {
+    format!("{name} is a customer, not a supplier. To buy from them on account, mark them Both in Parties.")
+}
+
+/// Said when Amend keeps "in parts" but the new total no longer matches the
+/// parts (`msg_amend_split_needs_way`).
+pub fn amend_split_needs_way() -> String {
+    "This bill was paid in parts. Tap how the new total was paid (Cash, UPI, Card or Credit), then Amend.".into()
+}
+
+/// Said when Amend puts a bill with no customer on credit
+/// (`msg_amend_credit_needs_customer`).
+pub fn amend_credit_needs_customer() -> String {
+    "This bill has no customer, so it cannot go on credit. Pick another way it was paid.".into()
+}
+
+/// Said when the loyalty, wallet or voucher to redeem is not what the bill's
+/// discount takes off: more than the bill, or left from another bill
+/// (`msg_redeem_not_on_bill`).
+pub fn redeem_not_on_bill() -> String {
+    "The loyalty, wallet or voucher to redeem does not match this bill. Tap Clear redeem, apply it again, then take payment.".into()
+}
+
 pub fn new_id() -> String {
     Uuid::new_v4().to_string()
 }
@@ -5633,6 +5689,14 @@ mod tests {
             birthday: String::new(),
         };
         assert!(c.is_customer() && c.is_supplier());
+        // Who may be a bill's customer, who may be bought from on account.
+        assert!(c.can_be_customer() && c.can_be_supplier());
+        let with = |kind: &str| Customer { kind_label: kind.into(), ..c.clone() };
+        assert!(!with("Supplier").can_be_customer());
+        assert!(with("Supplier").can_be_supplier());
+        assert!(with("Customer").can_be_customer() && !with("Customer").can_be_supplier());
+        // A till name never given a role is a customer, never a supplier.
+        assert!(with("").can_be_customer() && !with("").can_be_supplier());
     }
 
     #[test]

@@ -339,6 +339,7 @@ chip_clear_credit	počisti — Kredit ali vzemi predujem
 chip_missing_customer	Izbrani kupec manjka — izberite znova
 chip_no_customer	Kupca še ni — vnesite ime, nato tapnite Kredit
 credit_summary_fmt	{} kupcev · odprt kredit {} · zadržani predujmi {}
+credit_summary_one	1 kupec · odprt kredit {} · zadržani predujmi {}
 recent_label	Nedavno:
 kot_new_waiting	NOVO — čaka
 kot_preparing	PRIPRAVLJA SE
@@ -573,7 +574,9 @@ drafts_empty	Osnutkov še ni.
 drafts_card_kind	Osnutek
 drafts_card_no_lines	Ni postavk
 drafts_card_lines	postavk
+drafts_card_one_line	1 postavka
 drafts_summary_fmt	Odprti osnutki: {n}
+drafts_summary_one	Odprti osnutki: 1
 drafts_cols_fmt	{n} stolp.
 note_gstin_ph	Opomba / GSTIN / opomnik pogodbe
 notes_attach_party	Opombe in priloge (izbrani partner)
@@ -687,6 +690,7 @@ pair_intro	Poiščite strežnik ali vnesite naslov in kodo za povezavo.
 pair_resume_hint	Že povezano — vnesite PIN svojega lokala ali tapnite »Pozabi ta lokal«, da povežete drugega.
 queue_waiting	Čaka, da doseže lokal ({n}):
 queue_tries	Poskusov {n} · zadnji odgovor: {e}
+queue_tries_one	Poskusov 1 · zadnji odgovor: {e}
 save_backup_copy	Shrani varnostno kopijo…
 backup_copy_saved	Varnostna kopija shranjena — hranite jo zunaj te naprave (USB ključ ali druga naprava)
 backup_copy_overdue	Že {n} dni varnostna kopija ni zapustila te naprave — Nastavitve → Varnostna kopija
@@ -1241,6 +1245,7 @@ choose_table	Izberi mizo
 change_table	Zamenjaj mizo
 pick_table_banner	Izberite mizo za to naročilo
 items_word	artikli
+items_one	1 artikel
 items_section	Artikli
 back_to_order	Nazaj na naročilo
 new_items_head	Še ni poslano
@@ -1275,6 +1280,7 @@ creating_server	Ustvarjanje strežnika…
 setup_restoring	Obnavljanje varnostne kopije…
 setup_restored	Obnovljeno — odklenite z lastniškim PIN-om iz te varnostne kopije.
 restore_pictures_missing	Ta varnostna kopija nima fotografij ali priloženih datotek: manjka jih {n}. Khaynjo Cloud vrne, kar hrani; datoteka z nastavitvami trgovine vrne samo fotografije.
+restore_pictures_missing_one	Ta varnostna kopija nima fotografij ali priloženih datotek: manjka 1. Khaynjo Cloud vrne, kar hrani; datoteka z nastavitvami trgovine vrne samo fotografije.
 cloud_restore_files_missing	{n} priloženih datotek se ni vrnilo: nikoli niso bile shranjene v Khaynjo Cloud.
 split_help	Tapnite jedi, ki jih plača en gost · izbranih {n}
 split_send_first	Najprej pošljite KOT — na ločen račun lahko gredo samo jedi, ki jih ima kuhinja
@@ -1289,11 +1295,13 @@ printer_mode_first	Prvi, ki dela
 printer_mode_all	Natisni na vseh
 kot_show_area	Območje
 dishes_n	{n} jedi
+dishes_one	1 jed
 recipe_ph	Recept (neobvezno) — ena porcija porabi: Riž=0.2, Paneer=0.15
 reorder_ph	Kupi več pri
 set_reorder	Nastavi raven ponovnega naročila
 low_stock_alert	Pomanjkanje — kmalu kupite: {items}
 unpriced_note	{n} jedi na vašem meniju še nima cene — računajo se z 0, dokler je ne nastavite.
+unpriced_note_one	1 jed na vašem meniju še nima cene — računa se z 0, dokler je ne nastavite.
 show_unpriced	Pokaži samo jedi brez cene
 show_all_dishes	Pokaži vse jedi
 role_waiter	Natakar
@@ -1351,9 +1359,13 @@ msg_welcome_note	Dobrodošli, {name} · {note}
 msg_welcome	Dobrodošli, {name}
 msg_pins_locked_for	Preveč napačnih PIN-ov — zaklenjeno za {secs} s
 msg_wrong_owner_pin	Napačen PIN Lastnika — preostali poskusi: {left}
+msg_wrong_owner_pin_one	Napačen PIN Lastnika — preostali poskusi: 1
 msg_add_staff_first	Najprej dodajte osebje v razdelku «Ekipa» ali odklenite kot Lastnik
 msg_selected_staff	izbrana oseba
 msg_wrong_pin_for	Napačen PIN ({who}) — preostali poskusi: {left}
+msg_wrong_pin_for_one	Napačen PIN ({who}) — preostali poskusi: 1
+msg_supplier_not_on_bill	{name} je dobavitelj, ne kupec, zato ni na tem računu. Izberite ali vpišite kupca ali ga med Partnerji označite kot Oboje.
+msg_customer_not_supplier	{name} je kupec, ne dobavitelj. Če želite od njega kupovati na račun, ga med Partnerji označite kot Oboje.
 msg_owner_new_pin_first	Lastnik mora najprej nastaviti nov PIN
 msg_wrong_login	Napačno uporabniško ime ali geslo
 msg_pair_this_device_first	Najprej povežite to napravo z lokalom
@@ -1427,6 +1439,9 @@ msg_paid_short	Plačano {paid}, gotovinski del in napitnina pa zahtevata {need}
 msg_type_pay_amounts	Vnesite zneske v polja Gotovina / UPI / Kartica / Kredit, nato «Sprejmi plačilo»
 msg_parts_mismatch	Deli skupaj dajo {parts}, račun pa je {bill} — popravite zneske
 msg_redeem_needs_customer	Izberite kupca za unovčenje točk zvestobe, denarnice ali bona
+msg_redeem_not_on_bill	Točke zvestobe, denarnica ali bon za unovčenje se ne ujemajo s tem računom. Tapnite Počisti unovčenje, ga znova uporabite in nato Sprejmi plačilo.
+msg_amend_split_needs_way	Ta račun je bil plačan po delih. Tapnite, kako je bil plačan novi znesek (Gotovina, UPI, Kartica ali Kredit), nato Popravi.
+msg_amend_credit_needs_customer	Ta račun nima kupca, zato ne more iti na Kredit. Izberite drug način plačila.
 msg_credit_needs_customer	Del «Kredit» potrebuje kupca — vnesite ime ali tapnite «Izberi»
 msg_payment_place	Plačilo {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} shranjeno — pošiljanje na pult
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	Usklajeno z oblakom.
 msg_cloud_sync_in_progress	Sinhronizacija poteka…
 msg_cloud_paused_after_wipe	Sinhronizacija je po brisanju začasno ustavljena — «Obnovi» ali «Začni znova» v «Varnostna kopija».
 msg_cloud_not_backed_up	Spremembe, ki še niso varnostno kopirane: {n}.
+msg_cloud_one_not_backed_up	Spremembe, ki še niso varnostno kopirane: 1.
 msg_cloud_waiting_to_apply	Spremembe iz oblaka, ki čakajo na uveljavitev: {n}.
+msg_cloud_one_waiting_to_apply	Spremembe iz oblaka, ki čakajo na uveljavitev: 1.
 msg_cloud_unsent_and_waiting	Lokalno neposlane: {unsent}, iz oblaka čaka na uveljavitev: {n}.
 msg_cloud_sync_sent_received	Sinhronizacija z oblakom: poslano {n} · prejeto {total} · {state}
 msg_cloud_plan_live_size	Oblak v živo · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	Delo s kopijo v oblaku…
 msg_cloud_clear_already	Kopija v oblaku je že izbrisana do tega datuma.
 msg_cloud_clear_date	Vnesite datum kot YYYY-MM-DD.
 msg_cloud_clear_done	Zgodovina v oblaku pred {day} izbrisana: odstranjeni vnosi: {n}, sproščeno {mb} MB. Ta naprava obdrži vse.
+msg_cloud_clear_done_one	Zgodovina v oblaku pred {day} izbrisana: odstranjeni vnosi: 1, sproščeno {mb} MB. Ta naprava obdrži vse.
 msg_cloud_photos_done	Iz oblaka izbrisane fotografije: {n}. Ostanejo na tej napravi.
+msg_cloud_photos_done_one	Iz oblaka izbrisane fotografije: 1. Ostane na tej napravi.
 msg_cloud_shop_done	Trgovina v oblaku izbrisana. Ta trgovina je odjavljena iz oblaka in hrani svoje knjige tukaj.
 cloud_mode_restore	Obnovi tukaj
 cloud_mode_view	Samo ogled
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	Druge trgovine
 cloud_view_title	{shop} · samo ogled
 cloud_view_bills_hint	Računi dneva, najnovejši najprej. Tapnite enega za ogled.
 view_takings	Računi: {n} · {amount}
+view_takings_one	Računi: 1 · {amount}
 view_tax_in	Davek v njih: {amount}
 view_voided	Stornirani: računi {n}, {amount}
+view_voided_one	Stornirani: računi 1, {amount}
 view_refunded	Vrnjeni: računi {n}, {amount}
+view_refunded_one	Vrnjeni: računi 1, {amount}
 view_by_payment	Po plačilu
 view_sold_most	Najbolje prodajano
 view_no_bills	Ta dan ni računov.
@@ -2596,6 +2618,7 @@ setup_open_copy	Odpri kopijo nastavitev…
 setup_copy_banner	To je kopija nastavitev lokala {shop}. Ne izdaja računov in nikoli ne gre v oblak. Naredite spremembe, jih shranite kot datoteko in jo pošljite lokalu.
 setup_review_title	Preverite, kaj datoteka spremeni
 setup_review_from	Od {who}, narejeno {when}. Označeno z ✓: {n} od {m} sprememb.
+setup_review_from_one	Od {who}, narejeno {when}. Označeno z ✓: {n} od 1 spremembe.
 setup_review_before	Ta datoteka je bila tukaj že naložena.
 setup_review_open_orders	Nekatera naročila so odprta: davčne stopnje se spremenijo šele, ko so zaprta.
 setup_review_tap	Vrstice z ✓ bodo uveljavljene: tapnite vrstico, da dodate ali odstranite njen ✓. Vrstica z ? sprašuje, kaj je mišljeno: tapnite jo in izberite.
@@ -2613,11 +2636,13 @@ setup_val_empty	prazno
 setup_val_on	vklopljeno
 setup_val_off	izklopljeno
 setup_applied	Nastavitve naložene ({n} sprememb). Za razveljavitev: Nastavitve → Varnostna kopija → Razveljavi zadnji uvoz nastavitev.
+setup_applied_one	Nastavitve naložene (1 sprememba). Za razveljavitev: Nastavitve → Varnostna kopija → Razveljavi zadnji uvoz nastavitev.
 setup_saved	Datoteka nastavitev shranjena.
 setup_save_failed	Datoteke nastavitev ni bilo mogoče shraniti.
 setup_nothing	Nič v tej datoteki ne spremeni tega lokala.
 setup_undone	Uvoz nastavitev razveljavljen: {n} vrnjenih, {k} ohranjenih, ker so se medtem spremenili.
 setup_first_summary	Naložim nastavitve lokala »{shop}«, ki jih je pripravil {who}? Naredi {n} sprememb v tem novem lokalu: {what}. Osebje dobi svoje PIN-e od vas pozneje.
+setup_first_summary_one	Naložim nastavitve lokala »{shop}«, ki jih je pripravil {who}? Naredi 1 spremembo v tem novem lokalu: {what}. Osebje dobi svoje PIN-e od vas pozneje.
 setup_load_it	Naloži
 setup_copy_opened	Kopija nastavitev lokala {shop} je odprta. Izberite PIN zanjo, naredite spremembe in jih nato shranite kot datoteko v Nastavitve → Varnostna kopija.
 setup_copy_name	{shop} (kopija nastavitev)

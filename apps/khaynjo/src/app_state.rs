@@ -80,7 +80,11 @@ struct AppState {
     /// Floor: table the toolbar (Print / View bill) applies to. Tap a tile
     /// to focus; Open / Print / View use this without needing Order open.
     floor_focus_table_id: Option<String>,
+    /// The bill's customer (Order). Never a supplier-only party.
     selected_customer_id: Option<String>,
+    /// The party open in Parties for editing. Kept apart from the bill's
+    /// customer: editing someone there put them on the next bill.
+    party_edit_id: Option<String>,
     /// Open counter-desk draft being edited (resume or re-park updates this row).
     active_counter_draft_id: Option<String>,
     /// What `persist_counter_wip` last wrote for this person (skip rewrites).
@@ -391,6 +395,9 @@ struct AppState {
     /// `Some` = Change table (we left this table; pick opens the new ticket
     /// only). `None` = first Choose a table (seat unsent desk punches).
     picking_from_table_id: Option<String>,
+    /// The table the desk's counter order was just seated on (Choose a
+    /// table): its customer goes with it. Read once by the customer boxes.
+    order_seated_onto: Option<String>,
     /// The field whose "type or pick" list is open, and its rows.
     /// Open Copy / Select all menu (selection_menu.rs), read at draw time.
     sel_menu: Option<SelMenuOpen>,

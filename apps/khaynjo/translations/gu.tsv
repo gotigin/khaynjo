@@ -339,6 +339,7 @@ chip_clear_credit	ચોખ્ખું — ઉધાર આપો અથવા 
 chip_missing_customer	પસંદ કરેલ ગ્રાહક મળતો નથી — ફરી પસંદ કરો
 chip_no_customer	હજુ કોઈ ગ્રાહક નથી — નામ લખો, પછી Credit દબાવો
 credit_summary_fmt	{} ગ્રાહકો · ખુલ્લું ઉધાર {} · એડવાન્સ રાખેલ {}
+credit_summary_one	1 ગ્રાહક · ખુલ્લું ઉધાર {} · એડવાન્સ રાખેલ {}
 recent_label	તાજેતરના:
 kot_new_waiting	નવું — રાહ જોઈ રહ્યું છે
 kot_preparing	તૈયાર થઈ રહ્યું છે
@@ -573,7 +574,9 @@ drafts_empty	હજી કોઈ ડ્રાફ્ટ નથી.
 drafts_card_kind	ડ્રાફ્ટ
 drafts_card_no_lines	કોઈ વસ્તુ નથી
 drafts_card_lines	વસ્તુઓ
+drafts_card_one_line	1 વસ્તુ
 drafts_summary_fmt	{n} ખુલ્લા ડ્રાફ્ટ
+drafts_summary_one	1 ખુલ્લા ડ્રાફ્ટ
 drafts_cols_fmt	{n} સ્તંભ
 note_gstin_ph	નોંધ / GSTIN / કરાર રિમાઇન્ડર
 notes_attach_party	નોંધ અને જોડાણ (પસંદ કરેલ પાર્ટી)
@@ -687,6 +690,7 @@ pair_intro	સર્વર શોધો, અથવા તેનું સરન�
 pair_resume_hint	પહેલેથી જોડાયેલું છે — તમારી દુકાનનો PIN નાખો, અથવા બીજી દુકાન જોડવા “આ દુકાન ભૂલી જાઓ” દબાવો.
 queue_waiting	દુકાન સુધી પહોંચવાની રાહમાં ({n}):
 queue_tries	{n} વાર પ્રયાસ · છેલ્લો જવાબ: {e}
+queue_tries_one	1 વાર પ્રયાસ · છેલ્લો જવાબ: {e}
 save_backup_copy	બેકઅપની નકલ સાચવો…
 backup_copy_saved	બેકઅપ નકલ સચવાઈ — તેને આ ડિવાઇસથી બહાર રાખો (USB સ્ટિક કે બીજું ડિવાઇસ)
 backup_copy_overdue	{n} દિવસથી કોઈ બેકઅપ નકલ આ ડિવાઇસની બહાર ગઈ નથી — સેટિંગ્સ → બેકઅપ
@@ -1241,6 +1245,7 @@ choose_table	ટેબલ પસંદ કરો
 change_table	ટેબલ બદલો
 pick_table_banner	આ ઓર્ડર માટે ટેબલ પસંદ કરો
 items_word	વસ્તુઓ
+items_one	1 વસ્તુ
 items_section	વસ્તુઓ
 back_to_order	ઓર્ડર પર પાછા
 new_items_head	હજુ મોકલ્યું નથી
@@ -1275,6 +1280,7 @@ creating_server	સર્વર બની રહ્યું છે…
 setup_restoring	બેકઅપ પુનઃસ્થાપિત થઈ રહ્યું છે…
 setup_restored	પુનઃસ્થાપિત — તે બેકઅપના માલિક PIN થી અનલૉક કરો.
 restore_pictures_missing	આ બેકઅપમાં કોઈ ફોટા કે જોડેલી ફાઇલો નથી: {n} ખૂટે છે. Khaynjo Cloud જે રાખે છે તે પાછું લાવે છે; દુકાનની સેટઅપ ફાઇલ ફક્ત ફોટા પાછા લાવે છે.
+restore_pictures_missing_one	આ બેકઅપમાં કોઈ ફોટા કે જોડેલી ફાઇલો નથી: 1 ખૂટે છે. Khaynjo Cloud જે રાખે છે તે પાછું લાવે છે; દુકાનની સેટઅપ ફાઇલ ફક્ત ફોટા પાછા લાવે છે.
 cloud_restore_files_missing	{n} જોડેલી ફાઇલ(લો) પાછી આવી નથી: તે ક્યારેય Khaynjo Cloud માં સાચવાઈ ન હતી.
 split_help	એક મહેમાન જેનું ચૂકવશે તે વાનગીઓ દબાવો · {n} પસંદ
 split_send_first	પહેલાં KOT મોકલો — ફક્ત રસોડામાં ગયેલી વાનગીઓ અલગ બિલમાં જાય
@@ -1289,11 +1295,13 @@ printer_mode_first	જે પહેલાં ચાલે
 printer_mode_all	બધા પર છાપો
 kot_show_area	વિસ્તાર
 dishes_n	{n} વાનગીઓ
+dishes_one	1 વાનગી
 recipe_ph	રેસીપી (વૈકલ્પિક) — એક પ્લેટમાં વપરાય: Rice=0.2, Paneer=0.15
 reorder_ph	આટલે પહોંચે ત્યારે વધુ ખરીદો
 set_reorder	ફરી ઓર્ડર સ્તર મૂકો
 low_stock_alert	ઓછું થઈ રહ્યું છે — જલ્દી ખરીદો: {items}
 unpriced_note	તમારા મેનુની {n} વાનગીઓની હજી કિંમત નથી — કિંમત મૂકો ત્યાં સુધી તે 0 પર બિલ થશે.
+unpriced_note_one	તમારા મેનુની 1 વાનગીની હજી કિંમત નથી — કિંમત મૂકો ત્યાં સુધી તે 0 પર બિલ થશે.
 show_unpriced	ફક્ત કિંમત વગરની વાનગીઓ બતાવો
 show_all_dishes	બધી વાનગીઓ બતાવો
 role_waiter	વેઈટર
@@ -1351,9 +1359,13 @@ msg_welcome_note	સ્વાગત છે, {name} · {note}
 msg_welcome	સ્વાગત છે, {name}
 msg_pins_locked_for	ઘણી વાર ખોટો PIN — {secs} સેકન્ડ માટે લૉક
 msg_wrong_owner_pin	માલિકનો PIN ખોટો — હજી {left} પ્રયાસ બાકી
+msg_wrong_owner_pin_one	માલિકનો PIN ખોટો — હજી 1 પ્રયાસ બાકી
 msg_add_staff_first	પહેલાં «ટીમ»માં કર્મચારી ઉમેરો, અથવા માલિક તરીકે અનલૉક કરો
 msg_selected_staff	પસંદ કરેલ કર્મચારી
 msg_wrong_pin_for	{who} માટે PIN ખોટો — હજી {left} પ્રયાસ બાકી
+msg_wrong_pin_for_one	{who} માટે PIN ખોટો — હજી 1 પ્રયાસ બાકી
+msg_supplier_not_on_bill	{name} સપ્લાયર છે, ગ્રાહક નથી, એટલે આ બિલ પર નથી. ગ્રાહક પસંદ કરો કે લખો, અથવા પાર્ટીમાં તેમને બંને તરીકે નિશાની કરો.
+msg_customer_not_supplier	{name} ગ્રાહક છે, સપ્લાયર નથી. તેમની પાસેથી ઉધારે ખરીદવા પાર્ટીમાં તેમને બંને તરીકે નિશાની કરો.
 msg_owner_new_pin_first	પહેલાં માલિકે નવો PIN સેટ કરવો પડશે
 msg_wrong_login	લૉગિન આઈડી અથવા પાસવર્ડ ખોટો છે
 msg_pair_this_device_first	પહેલાં આ ડિવાઇસને દુકાન સાથે જોડો
@@ -1427,6 +1439,9 @@ msg_paid_short	ગ્રાહકે {paid} આપ્યા, પણ રોકડ
 msg_type_pay_amounts	રોકડ / UPI / કાર્ડ / ઉધારમાં રકમ લખો, પછી «ચુકવણી લો»
 msg_parts_mismatch	ભાગોનો સરવાળો {parts} છે પણ બિલ {bill} છે — રકમ સુધારો
 msg_redeem_needs_customer	લોયલ્ટી, વૉલેટ કે વાઉચર રિડીમ કરવા ગ્રાહક પસંદ કરો
+msg_redeem_not_on_bill	રિડીમ કરવાના લોયલ્ટી, વૉલેટ કે વાઉચર આ બિલ સાથે મેળ ખાતા નથી. રિડીમ દૂર દબાવો, ફરી લાગુ કરો, પછી ચુકવણી લો.
+msg_amend_split_needs_way	આ બિલ ભાગમાં ચૂકવાયું હતું. નવી કુલ રકમ કેવી રીતે ચૂકવાઈ તે દબાવો (રોકડ, UPI, કાર્ડ કે ઉધાર), પછી સુધારો.
+msg_amend_credit_needs_customer	આ બિલ પર કોઈ ગ્રાહક નથી, તેથી તે ઉધાર પર ન જઈ શકે. ચુકવણીની બીજી રીત પસંદ કરો.
 msg_credit_needs_customer	ઉધાર ભાગ માટે ગ્રાહક જોઈએ — નામ લખો અથવા «પસંદ» દબાવો
 msg_payment_place	ચુકવણી {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} સાચવ્યું — કાઉન્ટરને મોકલી રહ્યા છીએ
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	ક્લાઉડ સાથે અપ ટુ ડેટ.
 msg_cloud_sync_in_progress	સિંક ચાલુ છે…
 msg_cloud_paused_after_wipe	ભૂંસ્યા પછી સિંક અટકાવ્યું છે — બૅકઅપ માં પાછો લાવો અથવા નવેસરથી શરૂ કરો પસંદ કરો.
 msg_cloud_not_backed_up	હજી બેકઅપ ન થયેલા ફેરફારો: {n}.
+msg_cloud_one_not_backed_up	હજી બેકઅપ ન થયેલા ફેરફારો: 1.
 msg_cloud_waiting_to_apply	લાગુ થવાની રાહ જોતા ક્લાઉડ ફેરફારો: {n}.
+msg_cloud_one_waiting_to_apply	લાગુ થવાની રાહ જોતા ક્લાઉડ ફેરફારો: 1.
 msg_cloud_unsent_and_waiting	સ્થાનિક રીતે ન મોકલાયેલા: {unsent}, ક્લાઉડમાંથી લાગુ થવાની રાહમાં: {n}.
 msg_cloud_sync_sent_received	ક્લાઉડ સિંક: મોકલ્યા {n} · મળ્યા {total} · {state}
 msg_cloud_plan_live_size	લાઇવ ક્લાઉડ · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	ક્લાઉડ નકલ પર કામ ચાલુ
 msg_cloud_clear_already	ક્લાઉડ નકલ તે તારીખ સુધી પહેલેથી સાફ છે.
 msg_cloud_clear_date	તારીખ YYYY-MM-DD તરીકે દાખલ કરો.
 msg_cloud_clear_done	{day} પહેલાંનો ક્લાઉડ ઇતિહાસ સાફ થયો: {n} એન્ટ્રી દૂર થઈ, {mb} MB ખાલી થયું. આ ઉપકરણ બધું રાખે છે.
+msg_cloud_clear_done_one	{day} પહેલાંનો ક્લાઉડ ઇતિહાસ સાફ થયો: 1 એન્ટ્રી દૂર થઈ, {mb} MB ખાલી થયું. આ ઉપકરણ બધું રાખે છે.
 msg_cloud_photos_done	ક્લાઉડમાંથી {n} ફોટા કાઢી નાખ્યા. તે આ ઉપકરણ પર રહે છે.
+msg_cloud_photos_done_one	ક્લાઉડમાંથી 1 ફોટો કાઢી નાખ્યો. તે આ ઉપકરણ પર રહે છે.
 msg_cloud_shop_done	ક્લાઉડ દુકાન કાઢી નાખી. આ દુકાન ક્લાઉડમાંથી સાઇન આઉટ થઈ છે અને તેના ચોપડા અહીં રાખે છે.
 cloud_mode_restore	અહીં પાછું લાવો
 cloud_mode_view	ફક્ત જુઓ
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	અન્ય દુકાનો
 cloud_view_title	{shop} · ફક્ત જુઓ
 cloud_view_bills_hint	દિવસના બિલ, નવું પહેલાં. જોવા માટે એક પર ટેપ કરો.
 view_takings	{n} બિલ · {amount}
+view_takings_one	1 બિલ · {amount}
 view_tax_in	તેમાં કર: {amount}
 view_voided	રદ: {n} બિલ, {amount}
+view_voided_one	રદ: 1 બિલ, {amount}
 view_refunded	પરત: {n} બિલ, {amount}
+view_refunded_one	પરત: 1 બિલ, {amount}
 view_by_payment	ચુકવણી મુજબ
 view_sold_most	સૌથી વધુ વેચાયેલું
 view_no_bills	આ દિવસે કોઈ બિલ નથી.
@@ -2596,6 +2618,7 @@ setup_open_copy	સેટઅપ કૉપી ખોલો…
 setup_copy_banner	આ {shop} ની સેટઅપ કૉપી છે. તેમાં બિલ બનતા નથી અને તે ક્યારેય ક્લાઉડ પર જતી નથી. ફેરફારો કરો, પછી તેમને ફાઇલમાં સેવ કરીને દુકાનને મોકલો.
 setup_review_title	ફાઇલ શું બદલે છે તે જુઓ
 setup_review_from	{who} તરફથી, {when} એ બનાવી. ✓ લાગેલા: {m} માંથી {n} ફેરફારો.
+setup_review_from_one	{who} તરફથી, {when} એ બનાવી. ✓ લાગેલા: 1 માંથી {n} ફેરફાર.
 setup_review_before	આ ફાઇલ અહીં પહેલાં પણ લોડ થઈ હતી.
 setup_review_open_orders	કેટલાક ઑર્ડર ખુલ્લા છે: ટેક્સ દરો તે બંધ થયા પછી જ બદલાશે.
 setup_review_tap	✓ વાળી લાઇનો લાગુ થશે: ✓ લગાવવા કે હટાવવા લાઇન પર ટેપ કરો. ? વાળી લાઇન પૂછે છે કે કયું એ અર્થ છે: પસંદ કરવા તેના પર ટેપ કરો.
@@ -2613,11 +2636,13 @@ setup_val_empty	ખાલી
 setup_val_on	ચાલુ
 setup_val_off	બંધ
 setup_applied	સેટઅપ લોડ થયો ({n} ફેરફારો). પાછું લેવા: સેટિંગ્સ → બેકઅપ → છેલ્લું સેટઅપ ઇમ્પોર્ટ પાછું લો.
+setup_applied_one	સેટઅપ લોડ થયો (1 ફેરફાર). પાછું લેવા: સેટિંગ્સ → બેકઅપ → છેલ્લું સેટઅપ ઇમ્પોર્ટ પાછું લો.
 setup_saved	સેટઅપ ફાઇલ સેવ થઈ.
 setup_save_failed	સેટઅપ ફાઇલ સેવ ન થઈ શકી.
 setup_nothing	આ ફાઇલથી આ દુકાનમાં કંઈ બદલાતું નથી.
 setup_undone	સેટઅપ ઇમ્પોર્ટ પાછું લીધું: {n} પહેલાં જેવા કર્યા, {k} રાખ્યા કારણ કે તે પછી બદલાયા.
 setup_first_summary	{who} એ તૈયાર કરેલો “{shop}” નો સેટઅપ લોડ કરવો છે? તે આ નવી દુકાનમાં {n} ફેરફારો કરશે: {what}. સ્ટાફને PIN પછીથી તમે આપશો.
+setup_first_summary_one	{who} એ તૈયાર કરેલો “{shop}” નો સેટઅપ લોડ કરવો છે? તે આ નવી દુકાનમાં 1 ફેરફાર કરશે: {what}. સ્ટાફને PIN પછીથી તમે આપશો.
 setup_load_it	લોડ કરો
 setup_copy_opened	{shop} ની સેટઅપ કૉપી ખૂલી. તેના માટે PIN પસંદ કરો, ફેરફારો કરો, પછી સેટિંગ્સ → બેકઅપ માં તેમને ફાઇલમાં સેવ કરો.
 setup_copy_name	{shop} (સેટઅપ કૉપી)

@@ -8304,7 +8304,7 @@ script_mod! {
                                         font_color: #x260B08
                                         font_size: 12.
                                     }
-                                    customer_list_sell := mod.widgets.CustomerList{}
+                                    customer_list_sell := mod.widgets.CustomerList{till: true}
                                     // Loyalty / wallet / voucher — applied as a bill discount on Take payment.
                                     till_loyalty_panel := View{
                                         width: Fill height: Fit
@@ -9642,6 +9642,12 @@ script_mod! {
                                             View{width: Fixed(76.) height: Fit flow: Overlay
                                                 amend_pay_card := SegBtn{text: "Card"}
                                                 amend_pay_card_on := SegBtnOn{text: "Card" visible: false}
+                                            }
+                                            // Only for a sale taken on credit (its ledger line follows
+                                            // the amended total); a cash sale cannot become credit here.
+                                            amend_pay_credit_box := View{width: Fixed(76.) height: Fit flow: Overlay visible: false
+                                                amend_pay_credit := SegBtn{text: "Credit"}
+                                                amend_pay_credit_on := SegBtnOn{text: "Credit" visible: false}
                                             }
                                         }
                                     }

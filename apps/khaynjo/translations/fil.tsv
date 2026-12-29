@@ -339,6 +339,7 @@ chip_clear_credit	bayad na — Kredito o kumuha ng paunang bayad
 chip_missing_customer	Nawawala ang napiling customer — pumili muli
 chip_no_customer	Wala pang customer — mag-type ng pangalan, pagkatapos ay i-tap ang Credit
 credit_summary_fmt	{} mga customer · bukas na credit {} · mga paunang bayad na hawak {}
+credit_summary_one	1 customer · bukas na credit {} · mga paunang bayad na hawak {}
 recent_label	Kamakailan:
 kot_new_waiting	BAGO — naghihintay
 kot_preparing	PAGHAHANDA
@@ -573,7 +574,9 @@ drafts_empty	Wala pang draft.
 drafts_card_kind	Draft
 drafts_card_no_lines	Walang linya
 drafts_card_lines	linya
+drafts_card_one_line	1 linya
 drafts_summary_fmt	{n} bukas na draft
+drafts_summary_one	1 bukas na draft
 drafts_cols_fmt	{n} hanay
 note_gstin_ph	Tandaan / GSTIN / paalala ng kasunduan
 notes_attach_party	Mga tala at attachment (piling customer o supplier)
@@ -687,6 +690,7 @@ pair_intro	Hanapin ang server, o i-type ang address at code ng pagpapares nito.
 pair_resume_hint	Naipares na — ilagay ang PIN ng iyong tindahan, o i-tap ang “Kalimutan ang tindahang ito” para magpares ng iba.
 queue_waiting	Naghihintay na makarating sa tindahan ({n}):
 queue_tries	Sinubukan {n} beses · huling sagot: {e}
+queue_tries_one	Sinubukan 1 beses · huling sagot: {e}
 save_backup_copy	Mag-save ng backup na kopya...
 backup_copy_saved	Naka-save ang backup na kopya — itago ito sa device na ito (isang USB stick o ibang device)
 backup_copy_overdue	Walang naiwang backup na kopya sa device na ito sa loob ng {n} araw — Mga Setting → Backup
@@ -1241,6 +1245,7 @@ choose_table	Pumili ng hapag kainan
 change_table	Baguhin ang hapag kainan
 pick_table_banner	Pumili ng hapag kainan para sa order na ito
 items_word	mga item sa menu
+items_one	1 item sa menu
 items_section	Mga item
 back_to_order	Bumalik sa order
 new_items_head	Hindi pa naipadala
@@ -1275,6 +1280,7 @@ creating_server	Gumagawa ng server…
 setup_restoring	Ibinabalik ang backup…
 setup_restored	Naibalik — i-unlock gamit ang May-ari PIN mula sa backup na iyon.
 restore_pictures_missing	Walang larawan o naka-attach na file ang backup na ito: {n} ang nawawala. Ibinabalik ng Khaynjo Cloud ang hawak nito; ang shop setup file ay mga larawan lang ang ibinabalik.
+restore_pictures_missing_one	Walang larawan o naka-attach na file ang backup na ito: 1 ang nawawala. Ibinabalik ng Khaynjo Cloud ang hawak nito; ang shop setup file ay mga larawan lang ang ibinabalik.
 cloud_restore_files_missing	Hindi bumalik ang {n} naka-attach na file: hindi sila kailanman na-save sa Khaynjo Cloud.
 split_help	I-tap ang mga pagkaing binabayaran ng isang bisita · {n} ang napili
 split_send_first	Magpadala muna ng KOT — tanging mga pagkaing mayroon ang kusina ang maaaring mapunta sa isang hiwalay na singil
@@ -1289,11 +1295,13 @@ printer_mode_first	Una na gumagana
 printer_mode_all	I-print sa lahat
 kot_show_area	Lugar
 dishes_n	{n} putahe
+dishes_one	1 putahe
 recipe_ph	Recipe (opsyonal) — isang bahagi ay gumagamit ng: Rice=0.2, Paneer=0.15
 reorder_ph	Bumili ng higit pa sa
 set_reorder	Itakda ang antas ng muling pagkakaayos
 low_stock_alert	Paubos na — bumili agad: {items}
 unpriced_note	{n} dish sa iyong menu ay wala pang presyo — sila ay naniningil sa 0 hanggang sa magtakda ka ng isa.
+unpriced_note_one	1 dish sa iyong menu ay wala pang presyo — ito ay naniningil sa 0 hanggang sa magtakda ka ng isa.
 show_unpriced	Ipakita lamang ang mga pagkaing walang presyo
 show_all_dishes	Ipakita ang lahat ng pagkain
 role_waiter	Tagasilbi
@@ -1351,9 +1359,13 @@ msg_welcome_note	Maligayang pagdating, {name} · {note}
 msg_welcome	Maligayang pagdating, {name}
 msg_pins_locked_for	Masyadong maraming maling PIN — naka-lock nang {secs} segundo
 msg_wrong_owner_pin	Maling PIN ng May-ari — {left} subok na lang
+msg_wrong_owner_pin_one	Maling PIN ng May-ari — 1 subok na lang
 msg_add_staff_first	Magdagdag muna ng staff sa «Koponan», o mag-unlock bilang May-ari
 msg_selected_staff	napiling staff
 msg_wrong_pin_for	Maling PIN para sa {who} — {left} subok na lang
+msg_wrong_pin_for_one	Maling PIN para sa {who} — 1 subok na lang
+msg_supplier_not_on_bill	Supplier si {name}, hindi customer, kaya wala siya sa bill na ito. Pumili o mag-type ng customer, o markahan siya bilang pareho sa Mga account.
+msg_customer_not_supplier	Customer si {name}, hindi supplier. Para bumili sa kanya nang pautang, markahan siya bilang pareho sa Mga account.
 msg_owner_new_pin_first	Kailangan munang magtakda ng bagong PIN ang May-ari
 msg_wrong_login	Mali ang login o password
 msg_pair_this_device_first	Ipares muna ang device na ito sa tindahan
@@ -1427,6 +1439,9 @@ msg_paid_short	Nagbayad ang customer ng {paid} pero kailangan ng {need} para sa 
 msg_type_pay_amounts	I-type ang halaga sa Cash / UPI / Kard / Sa account, saka «Kunin ang bayad»
 msg_parts_mismatch	{parts} ang kabuuan ng mga bahagi pero {bill} ang bill — ayusin ang mga halaga
 msg_redeem_needs_customer	Pumili ng customer para mag-redeem ng loyalty points, wallet o voucher
+msg_redeem_not_on_bill	Hindi tugma sa bill na ito ang loyalty points, wallet o voucher na ire-redeem. I-tap ang I-clear ang redeem, i-apply ito ulit, saka Kunin ang bayad.
+msg_amend_split_needs_way	Hinati ang bayad sa bill na ito. I-tap kung paano binayaran ang bagong total (Cash, UPI, Kard o Sa account), saka Baguhin.
+msg_amend_credit_needs_customer	Walang customer ang bill na ito, kaya hindi ito puwedeng Sa account. Pumili ng ibang paraan kung paano ito binayaran.
 msg_credit_needs_customer	Kailangan ng customer ang bahaging «Sa account» — mag-type ng pangalan o «Pumili»
 msg_payment_place	Bayad {amount} · {place}
 msg_saved_sending_counter	Na-save ang {amount} · {summary} — ipinapadala sa counter
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	Napapanahon sa cloud.
 msg_cloud_sync_in_progress	Nagsi-sync…
 msg_cloud_paused_after_wipe	Naka-pause ang sync matapos ang pagbura — «Ibalik» o «Magsimula ng bago» sa «Reserbang kopya».
 msg_cloud_not_backed_up	{n} pagbabago ang hindi pa nai-back up.
+msg_cloud_one_not_backed_up	1 pagbabago ang hindi pa nai-back up.
 msg_cloud_waiting_to_apply	{n} pagbabago mula sa cloud ang naghihintay na mailapat.
+msg_cloud_one_waiting_to_apply	1 pagbabago mula sa cloud ang naghihintay na mailapat.
 msg_cloud_unsent_and_waiting	{unsent} ang hindi pa naipapadala rito, {n} ang naghihintay na mailapat mula sa cloud.
 msg_cloud_sync_sent_received	Cloud sync: naipadala {n} · natanggap {total} · {state}
 msg_cloud_plan_live_size	Aktibong cloud · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	Inaayos ang kopya sa cloud…
 msg_cloud_clear_already	Na-clear na ang kopya sa cloud hanggang sa petsang iyon.
 msg_cloud_clear_date	Ilagay ang petsa bilang YYYY-MM-DD.
 msg_cloud_clear_done	Na-clear ang history sa cloud bago ang {day}: {n} entry ang inalis, {mb} MB ang nabakante. Itinatago ng device na ito ang lahat.
+msg_cloud_clear_done_one	Na-clear ang history sa cloud bago ang {day}: 1 entry ang inalis, {mb} MB ang nabakante. Itinatago ng device na ito ang lahat.
 msg_cloud_photos_done	{n} larawan ang binura sa cloud. Nananatili ang mga ito sa device na ito.
+msg_cloud_photos_done_one	1 larawan ang binura sa cloud. Nananatili ito sa device na ito.
 msg_cloud_shop_done	Binura ang tindahan sa cloud. Naka-sign out na ang tindahang ito sa cloud at dito itinatago ang mga libro nito.
 cloud_mode_restore	Ibalik dito
 cloud_mode_view	Tingnan lang
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	Ibang tindahan
 cloud_view_title	{shop} · tingnan lang
 cloud_view_bills_hint	Mga bill ng araw, pinakabago muna. I-tap ang isa para makita.
 view_takings	{n} bill · {amount}
+view_takings_one	1 bill · {amount}
 view_tax_in	Buwis na kasama: {amount}
 view_voided	Kinansela: {n} bill, {amount}
+view_voided_one	Kinansela: 1 bill, {amount}
 view_refunded	Ni-refund: {n} bill, {amount}
+view_refunded_one	Ni-refund: 1 bill, {amount}
 view_by_payment	Ayon sa bayad
 view_sold_most	Pinakamabenta
 view_no_bills	Walang bill sa araw na ito.
@@ -2596,6 +2618,7 @@ setup_open_copy	Magbukas ng kopya ng setup…
 setup_copy_banner	Ito ay kopya ng setup ng {shop}. Hindi ito tumatanggap ng bill at hindi kailanman napupunta sa cloud. Gawin ang mga pagbabago, i-save ang mga ito bilang file at ipadala ito sa tindahan.
 setup_review_title	Tingnan kung ano ang binabago ng file
 setup_review_from	Mula kay {who}, ginawa noong {when}. May ✓: {n} sa {m} pagbabago.
+setup_review_from_one	Mula kay {who}, ginawa noong {when}. May ✓: {n} sa 1 pagbabago.
 setup_review_before	Na-load na rito ang file na ito dati.
 setup_review_open_orders	May mga bukas na order: magbabago lang ang mga rate ng buwis kapag naisara na ang mga ito.
 setup_review_tap	Ilalapat ang mga linyang may ✓: i-tap ang isang linya para idagdag o alisin ang ✓ nito. Ang linyang may ? ay nagtatanong kung alin ang tinutukoy: i-tap ito para pumili.
@@ -2613,11 +2636,13 @@ setup_val_empty	walang laman
 setup_val_on	naka-on
 setup_val_off	naka-off
 setup_applied	Na-load ang setup ({n} pagbabago). Para i-undo: Mga setting → Reserbang kopya → I-undo ang huling pag-import ng setup.
+setup_applied_one	Na-load ang setup (1 pagbabago). Para i-undo: Mga setting → Reserbang kopya → I-undo ang huling pag-import ng setup.
 setup_saved	Na-save ang setup file.
 setup_save_failed	Hindi ma-save ang setup file.
 setup_nothing	Walang anuman sa file na ito na nagbabago sa tindahang ito.
 setup_undone	Na-undo ang pag-import ng setup: {n} ang naibalik, {k} ang pinanatili dahil nagbago ang mga ito mula noon.
 setup_first_summary	I-load ang setup ng “{shop}” na inihanda ni {who}? Gagawa ito ng {n} pagbabago sa bagong tindahang ito: {what}. Makukuha ng mga tauhan ang kanilang mga PIN mula sa iyo mamaya.
+setup_first_summary_one	I-load ang setup ng “{shop}” na inihanda ni {who}? Gagawa ito ng 1 pagbabago sa bagong tindahang ito: {what}. Makukuha ng mga tauhan ang kanilang mga PIN mula sa iyo mamaya.
 setup_load_it	I-load ito
 setup_copy_opened	Nabuksan ang kopya ng setup ng {shop}. Pumili ng PIN para dito, gawin ang mga pagbabago, pagkatapos ay i-save ang mga ito bilang file sa Mga setting → Reserbang kopya.
 setup_copy_name	{shop} (kopya ng setup)

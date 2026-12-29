@@ -339,6 +339,7 @@ chip_clear_credit	voaloa — Mandoa na maka vola mialoha
 chip_missing_customer	Mpividy voafantina tsy hita — mifidiana indray
 chip_no_customer	Tsy mbola misy mpanjifa — manorata anarana, avy eo tsindrio ny Credit
 credit_summary_fmt	{} mpanjifa · crédit misokatra {} · avanços notazonina {}
+credit_summary_one	1 mpanjifa · crédit misokatra {} · avanços notazonina {}
 recent_label	Vaovao farany:
 kot_new_waiting	VAOVAO — miandry
 kot_preparing	MIOMANA
@@ -573,7 +574,9 @@ drafts_empty	Tsy mbola misy drafitra.
 drafts_card_kind	Drafitra
 drafts_card_no_lines	Tsy misy entana
 drafts_card_lines	entana
+drafts_card_one_line	1 entana
 drafts_summary_fmt	{n} drafitra misokatra
+drafts_summary_one	1 drafitra misokatra
 drafts_cols_fmt	{n} tsanganana
 note_gstin_ph	Fanamarihana / GSTIN / fampahatsiahivana fifanarahana
 notes_attach_party	Fanamarihana & rakitra mifamatotra (mpifandray voafantina)
@@ -687,6 +690,7 @@ pair_intro	Tadiavo ny mpizara, na soraty ny adiresy sy ny kaody fifandirana.
 pair_resume_hint	Efa mifandray — ampidiro ny PIN an'ny fivarotanao, na tsindrio ny “Adino ity fivarotana ity” raha hampifandray iray hafa.
 queue_waiting	Miandry hahatratra ny fivarotana ({n}):
 queue_tries	Niezaka {n} fotoana · valiny farany: {e}
+queue_tries_one	Niezaka 1 fotoana · valiny farany: {e}
 save_backup_copy	Tehirizo ny dika mifandimby…
 backup_copy_saved	Voatahiry ny dika mifandimby — tsy atao amin’ity fitaovana ity (stick USB na fitaovana hafa)
 backup_copy_overdue	Tsy niala tamin’ity fitaovana ity ny dika mifandimby nandritra ny {n} andro — Fikirana → Dika mifandimby
@@ -1241,6 +1245,7 @@ choose_table	Misafidiana latabatra
 change_table	Manova latabatra
 pick_table_banner	Misafidiana latabatra ho an'ity baiko ity
 items_word	entana
+items_one	1 entana
 items_section	Entana
 back_to_order	Miverina amin'ny baiko
 new_items_head	Tsy nalefa mbola
@@ -1275,6 +1280,7 @@ creating_server	Mamorona mpizara…
 setup_restoring	Famerenana ny backup…
 setup_restored	Naverina — sokafy amin’ny PIN Tompon’ny backup izany.
 restore_pictures_missing	Tsy misy sary na rakitra mipetaka ity fitahirizana ity: {n} no tsy hita. Ny Khaynjo Cloud dia mamerina izay tazominy; ny rakitra fanamboarana fivarotana dia mamerina sary ihany.
+restore_pictures_missing_one	Tsy misy sary na rakitra mipetaka ity fitahirizana ity: 1 no tsy hita. Ny Khaynjo Cloud dia mamerina izay tazominy; ny rakitra fanamboarana fivarotana dia mamerina sary ihany.
 cloud_restore_files_missing	Rakitra mipetaka {n} tsy niverina: tsy mbola notehirizina tao amin'ny Khaynjo Cloud mihitsy izy ireo.
 split_help	Tsindrio ny lovia iray izay haloan'ny vahiny · {n} voafidy
 split_send_first	Alefaso KOT voalohany — ny lovia ao an-dakozia ihany no azo atao faktiora misaraka
@@ -1289,11 +1295,13 @@ printer_mode_first	Voalohany miasa
 printer_mode_all	Pirinty amin'ny rehetra
 kot_show_area	Faritra
 dishes_n	{n} lovia
+dishes_one	1 lovia
 recipe_ph	Fomba fahandro (tsy voatery) — ampiasaina amin’ny ampahany iray: Vary=0.2, Paneer=0.15
 reorder_ph	Mividiana bebe kokoa amin’ny
 set_reorder	Mametraha haavo famerenana baiko
 low_stock_alert	Fihenam-bidy — mividiana tsy ho ela: {items}
 unpriced_note	{n} lovia amin'ny meninao mbola tsy misy vidiny — ho 0 ny faktiora raha tsy mametraka iray ianao.
+unpriced_note_one	1 lovia amin'ny meninao mbola tsy misy vidiny — ho 0 ny faktiora raha tsy mametraka iray ianao.
 show_unpriced	Asehoy ny lovia tsy misy vidiny fotsiny
 show_all_dishes	Asehoy ny lovia rehetra
 role_waiter	Mpiserivy
@@ -1351,9 +1359,13 @@ msg_welcome_note	Tongasoa, {name} · {note}
 msg_welcome	Tongasoa, {name}
 msg_pins_locked_for	PIN diso be loatra — voahidy mandritra ny {secs} segondra
 msg_wrong_owner_pin	Diso ny PIN an'ny Tompony — andrana {left} sisa
+msg_wrong_owner_pin_one	Diso ny PIN an'ny Tompony — andrana 1 sisa
 msg_add_staff_first	Ampio mpiasa ao amin'ny «Ekipa» aloha, na sokafy ho Tompony
 msg_selected_staff	ilay mpiasa voafidy
 msg_wrong_pin_for	{who}: diso ny PIN — andrana {left} sisa
+msg_wrong_pin_for_one	{who}: diso ny PIN — andrana 1 sisa
+msg_supplier_not_on_bill	Mpamatsy i {name} fa tsy mpanjifa, ka tsy ao amin'ity faktiora ity. Misafidiana na manorata mpanjifa, na mariho ho Samy ao amin'ny Mpifandray.
+msg_customer_not_supplier	Mpanjifa i {name} fa tsy mpamatsy. Raha hividy aminy amin'ny trosa, mariho ho Samy ao amin'ny Mpifandray.
 msg_owner_new_pin_first	Tsy maintsy mametraka PIN vaovao aloha ny Tompony
 msg_wrong_login	Diso ny anaran'ny mpampiasa na ny tenimiafina
 msg_pair_this_device_first	Ampifandraiso amin'ny fivarotana aloha ity fitaovana ity
@@ -1427,6 +1439,9 @@ msg_paid_short	Nandoa {paid} ny mpanjifa, nefa mila {need} ny ampahany vola sy n
 msg_type_pay_amounts	Soraty ny vola ao amin'ny Vola / UPI / Karatra / Kredit, avy eo «Manaova fandoavam-bola»
 msg_parts_mismatch	{parts} ny totalin'ny ampahany nefa {bill} ny faktiora — ahitsio ny sandany
 msg_redeem_needs_customer	Misafidiana mpanjifa hanavotana isa fahatokiana, kitapom-bola na tapakila
+msg_redeem_not_on_bill	Tsy mifanaraka amin'ity faktiora ity ny isa fahatokiana, kitapom-bola na tapakila hanavotana. Tsindrio «Mazava ny fanavotana», ampiharo indray, dia tsindrio «Manaova fandoavam-bola».
+msg_amend_split_needs_way	Nandoavina tamin'ny ampahany ity faktiora ity. Tsindrio ny fomba nandoavana ny totaly vaovao (Vola, UPI, Karatra na Kredit), dia tsindrio «Manova».
+msg_amend_credit_needs_customer	Tsy misy mpanjifa ity faktiora ity, ka tsy azo atao amin'ny Kredit. Misafidiana fomba fandoavana hafa.
 msg_credit_needs_customer	Mila mpanjifa ny ampahany Kredit — soraty ny anarana na «Safidio»
 msg_payment_place	Fandoavana {amount} · {place}
 msg_saved_sending_counter	Voatahiry ny {amount} · {summary} — alefa any amin'ny kaontera
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	Mifanaraka amin'ny rahona.
 msg_cloud_sync_in_progress	Eo am-pampifanarahana…
 msg_cloud_paused_after_wipe	Najanona ny fampifanarahana taorian'ny famafana — Avereno na Manomboka vaovao ao amin'ny Kopia.
 msg_cloud_not_backed_up	Fanovana {n} mbola tsy natao kopia.
+msg_cloud_one_not_backed_up	Fanovana 1 mbola tsy natao kopia.
 msg_cloud_waiting_to_apply	Fanovana {n} avy amin'ny rahona miandry ho ampiharina.
+msg_cloud_one_waiting_to_apply	Fanovana 1 avy amin'ny rahona miandry ho ampiharina.
 msg_cloud_unsent_and_waiting	Fanovana {unsent} tsy mbola nalefa avy eto, fanovana {n} avy amin'ny rahona miandry ho ampiharina.
 msg_cloud_sync_sent_received	Fampifanarahana rahona: nalefa {n} · voaray {total} · {state}
 msg_cloud_plan_live_size	Rahona mivantana · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	Miasa amin'ny dika ao amin'ny rahona…
 msg_cloud_clear_already	Efa voadio hatramin'io daty io ny dika ao amin'ny rahona.
 msg_cloud_clear_date	Ampidiro ny daty ho YYYY-MM-DD.
 msg_cloud_clear_done	Voadio ny tantara ao amin'ny rahona alohan'ny {day}: firaketana {n} voafafa, {mb} MB nalalaka. Ity fitaovana ity mitazona ny zava-drehetra.
+msg_cloud_clear_done_one	Voadio ny tantara ao amin'ny rahona alohan'ny {day}: firaketana 1 voafafa, {mb} MB nalalaka. Ity fitaovana ity mitazona ny zava-drehetra.
 msg_cloud_photos_done	Sary {n} voafafa tao amin'ny rahona. Mijanona eto amin'ity fitaovana ity izy ireo.
+msg_cloud_photos_done_one	Sary 1 voafafa tao amin'ny rahona. Mijanona eto amin'ity fitaovana ity izy.
 msg_cloud_shop_done	Voafafa ny fivarotana ao amin'ny rahona. Nivoaka tamin'ny rahona ity fivarotana ity ary mitazona ny bokiny eto.
 cloud_mode_restore	Avereno eto
 cloud_mode_view	Jereo fotsiny
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	Fivarotana hafa
 cloud_view_title	{shop} · jereo fotsiny
 cloud_view_bills_hint	Faktioran'ny andro, ny vaovao indrindra aloha. Tsindrio ny iray hijerena azy.
 view_takings	Faktiora {n} · {amount}
+view_takings_one	Faktiora 1 · {amount}
 view_tax_in	Hetra ao anatiny: {amount}
 view_voided	Nofoanana: faktiora {n}, {amount}
+view_voided_one	Nofoanana: faktiora 1, {amount}
 view_refunded	Naverina: faktiora {n}, {amount}
+view_refunded_one	Naverina: faktiora 1, {amount}
 view_by_payment	Araka ny fandoavana
 view_sold_most	Be mpividy indrindra
 view_no_bills	Tsy misy faktiora amin'ity andro ity.
@@ -2596,6 +2618,7 @@ setup_open_copy	Sokafy dika fanamboarana…
 setup_copy_banner	Ity dia dika fanamboarana an'i {shop}. Tsy manao faktiora izy ary tsy mandeha any amin'ny rahona mihitsy. Ataovy ny fiovana, avy eo tehirizo ho rakitra izany ary alefaso any amin'ny fivarotana.
 setup_review_title	Jereo izay ovain'ny rakitra
 setup_review_from	Avy amin'i {who}, natao {when}. Misy ✓: fiovana {n} amin'ny {m}.
+setup_review_from_one	Avy amin'i {who}, natao {when}. Misy ✓: fiovana {n} amin'ny 1.
 setup_review_before	Efa nosokafana teto ity rakitra ity taloha.
 setup_review_open_orders	Misy baiko mbola misokatra: tsy miova ny tahan-ketra raha tsy efa voakatona ireo.
 setup_review_tap	Ampiharina ireo andalana misy ✓: tsindrio ny andalana iray hametrahana na hanesorana ny ✓ aminy. Ny andalana misy ? dia manontany hoe iza no tiana ho lazaina: tsindrio izy hisafidianana.
@@ -2613,11 +2636,13 @@ setup_val_empty	foana
 setup_val_on	mandeha
 setup_val_off	maty
 setup_applied	Voasokatra ny fanamboarana (fiovana {n}). Raha hanafoana: Fikirana → Kopia → Foano ny fanafarana fanamboarana farany.
+setup_applied_one	Voasokatra ny fanamboarana (fiovana 1). Raha hanafoana: Fikirana → Kopia → Foano ny fanafarana fanamboarana farany.
 setup_saved	Voatahiry ny rakitra fanamboarana.
 setup_save_failed	Tsy voatahiry ny rakitra fanamboarana.
 setup_nothing	Tsy misy na inona na inona amin'ity rakitra ity manova ity fivarotana ity.
 setup_undone	Nofoanana ny fanafarana fanamboarana: {n} naverina, {k} notazonina satria niova taorian'izay.
 setup_first_summary	Hosokafana ve ny fanamboarana an'i “{shop}” nomanin'i {who}? Manao fiovana {n} amin'ity fivarotana vaovao ity izy: {what}. Avy aminao any aoriana no hahazoan'ny mpiasa ny PIN-ny.
+setup_first_summary_one	Hosokafana ve ny fanamboarana an'i “{shop}” nomanin'i {who}? Manao fiovana 1 amin'ity fivarotana vaovao ity izy: {what}. Avy aminao any aoriana no hahazoan'ny mpiasa ny PIN-ny.
 setup_load_it	Sokafy
 setup_copy_opened	Nosokafana ny dika fanamboarana an'i {shop}. Misafidiana PIN ho azy, ataovy ny fiovana, avy eo tehirizo ho rakitra ao amin'ny Fikirana → Kopia.
 setup_copy_name	{shop} (dika fanamboarana)

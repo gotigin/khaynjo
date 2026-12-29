@@ -339,6 +339,7 @@ chip_clear_credit	hreinsa — Kredit eða taka fyrirfram
 chip_missing_customer	Valinn viðskiptavin vantar – veldu aftur
 chip_no_customer	Enginn viðskiptavinur ennþá — sláðu inn nafn og pikkaðu svo á Kredit
 credit_summary_fmt	{} viðskiptavinir · opið inneign {} · fyrirframgreiðslur haldið {}
+credit_summary_one	1 viðskiptavinur · opið inneign {} · fyrirframgreiðslur haldið {}
 recent_label	Nýlegar:
 kot_new_waiting	NÝTT - bíður
 kot_preparing	UNDIRBÚNINGUR
@@ -573,7 +574,9 @@ drafts_empty	Engin drög ennþá.
 drafts_card_kind	Drög
 drafts_card_no_lines	Engar línur
 drafts_card_lines	línur
+drafts_card_one_line	1 lína
 drafts_summary_fmt	{n} opin drög
+drafts_summary_one	1 opin drög
 drafts_cols_fmt	{n} dálkar
 note_gstin_ph	Athugið / GSTIN / áminning um samkomulag
 notes_attach_party	Skýringar og viðhengi (valinn viðskiptavinur eða birgir)
@@ -687,6 +690,7 @@ pair_intro	Finndu netþjóninn eða sláðu inn heimilisfang hans og pörunarkó
 pair_resume_hint	Þegar parað — sláðu inn PIN búðarinnar, eða ýttu á „Gleymdu þessari búð“ til að para aðra.
 queue_waiting	Bíður eftir að komast í búðina ({n}):
 queue_tries	Reyndi {n} sinnum · síðasta svar: {e}
+queue_tries_one	Reyndi einu sinni · síðasta svar: {e}
 save_backup_copy	Vista öryggisafrit...
 backup_copy_saved	Öryggisafrit vistað — hafðu það frá þessu tæki (USB-lyki eða annað tæki)
 backup_copy_overdue	Ekkert afrit hefur farið úr þessu tæki í {n} daga — Stillingar → Öryggisafrit
@@ -1241,6 +1245,7 @@ choose_table	Veldu borðstofuborð
 change_table	Skipta um borðstofuborð
 pick_table_banner	Veldu borðstofuborð fyrir þessa pöntun
 items_word	valmyndaratriði
+items_one	1 valmyndaratriði
 items_section	Vörur
 back_to_order	Aftur í pöntun
 new_items_head	Ekki sent enn
@@ -1275,6 +1280,7 @@ creating_server	Býr til netþjón...
 setup_restoring	Endurheimti öryggisafrit…
 setup_restored	Endurheimt — opnaðu með eiganda-PIN úr því afriti.
 restore_pictures_missing	Þetta afrit inniheldur engar myndir eða viðhengi: {n} vantar. Khaynjo Cloud skilar því sem það geymir; uppsetningarskrá verslunar skilar aðeins myndum.
+restore_pictures_missing_one	Þetta afrit inniheldur engar myndir eða viðhengi: 1 vantar. Khaynjo Cloud skilar því sem það geymir; uppsetningarskrá verslunar skilar aðeins myndum.
 cloud_restore_files_missing	{n} viðhengi komu ekki til baka: þau voru aldrei vistuð í Khaynjo Cloud.
 split_help	Bankaðu á réttina sem einn gestur borgar fyrir · {n} valinn
 split_send_first	Sendu KOT fyrst — aðeins diskar sem eldhúsið hefur getur farið á sérstakan reikning
@@ -1289,11 +1295,13 @@ printer_mode_first	Fyrst sem virkar
 printer_mode_all	Prenta á alla
 kot_show_area	Svæði
 dishes_n	{n} réttir
+dishes_one	1 réttur
 recipe_ph	Uppskrift (valfrjálst) — einn skammtur notar: Hrísgrjón=0,2, Paneer=0,15
 reorder_ph	Kaupa meira á
 set_reorder	Stilltu endurröðunarstig
 low_stock_alert	Þverr — kaupið fljótt: {items}
 unpriced_note	{n} réttir á matseðlinum þínum hafa ekkert verð ennþá - þeir greiða á 0 þar til þú setur einn.
+unpriced_note_one	1 réttur á matseðlinum þínum hefur ekkert verð ennþá - hann greiðir á 0 þar til þú setur einn.
 show_unpriced	Sýnið aðeins rétti án verðs
 show_all_dishes	Sýndu alla rétti
 role_waiter	Þjónn
@@ -1351,9 +1359,13 @@ msg_welcome_note	Gaman að sjá þig, {name} · {note}
 msg_welcome	Gaman að sjá þig, {name}
 msg_pins_locked_for	Of oft slegið inn rangt PIN — læst í {secs} sek.
 msg_wrong_owner_pin	Rangt eiganda-PIN — tilraunir eftir: {left}
+msg_wrong_owner_pin_one	Rangt eiganda-PIN — tilraunir eftir: 1
 msg_add_staff_first	Bættu fyrst við starfsfólki undir «Lið» eða opnaðu sem eigandi
 msg_selected_staff	valinn starfsmann
 msg_wrong_pin_for	Rangt PIN fyrir {who} — tilraunir eftir: {left}
+msg_wrong_pin_for_one	Rangt PIN fyrir {who} — tilraunir eftir: 1
+msg_supplier_not_on_bill	{name} er birgir, ekki viðskiptavinur, og er því ekki á þessum reikningi. Veldu eða skrifaðu viðskiptavin, eða merktu hann Bæði í Aðilum.
+msg_customer_not_supplier	{name} er viðskiptavinur, ekki birgir. Til að kaupa af honum í reikning, merktu hann Bæði í Aðilum.
 msg_owner_new_pin_first	Eigandinn þarf fyrst að velja nýtt PIN
 msg_wrong_login	Rangt notandanafn eða lykilorð
 msg_pair_this_device_first	Paraðu þetta tæki fyrst við verslunina
@@ -1427,6 +1439,9 @@ msg_paid_short	Viðskiptavinur greiddi {paid} en reiðufjárhlutinn og þjórfé
 msg_type_pay_amounts	Sláðu inn upphæðir í Reiðufé / UPI / Kort / Á reikning og ýttu svo á «Taktu við greiðslu»
 msg_parts_mismatch	Hlutarnir eru samtals {parts} en reikningurinn er {bill} — leiðréttu upphæðirnar
 msg_redeem_needs_customer	Veldu viðskiptavin til að nota vildarstig, veski eða skírteini
+msg_redeem_not_on_bill	Vildarstig, veski eða skírteini til innlausnar passa ekki við þennan reikning. Ýttu á Hreinsa innlausn, settu það inn aftur og síðan Taktu við greiðslu.
+msg_amend_split_needs_way	Þessi reikningur var greiddur í hlutum. Ýttu á hvernig nýja heildin var greidd (Reiðufé, UPI, Kort eða Á reikning) og síðan Breyta.
+msg_amend_credit_needs_customer	Þessi reikningur hefur engan viðskiptavin og getur því ekki farið á reikning. Veldu aðra leið sem greitt var með.
 msg_credit_needs_customer	Hluti á reikning þarf viðskiptavin — sláðu inn nafn eða ýttu á «Veldu»
 msg_payment_place	Greiðsla {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} vistað — sendi í afgreiðsluna
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	Samstillt við skýið.
 msg_cloud_sync_in_progress	Samstilling í gangi…
 msg_cloud_paused_after_wipe	Samstilling í bið eftir hreinsun — veldu Endurheimta eða Byrjaðu ferskt í Afritun.
 msg_cloud_not_backed_up	Breytingar sem eru ekki enn afritaðar: {n}.
+msg_cloud_one_not_backed_up	Breytingar sem eru ekki enn afritaðar: 1.
 msg_cloud_waiting_to_apply	Breytingar úr skýinu sem bíða þess að verða notaðar: {n}.
+msg_cloud_one_waiting_to_apply	Breytingar úr skýinu sem bíða þess að verða notaðar: 1.
 msg_cloud_unsent_and_waiting	Ósent á þessu tæki: {unsent}, bíða úr skýinu: {n}.
 msg_cloud_sync_sent_received	Samstilling við ský: sent {n} · móttekið {total} · {state}
 msg_cloud_plan_live_size	Lifandi ský · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	Unnið í afritinu í skýinu…
 msg_cloud_clear_already	Afritið í skýinu er þegar hreinsað fram að þeim degi.
 msg_cloud_clear_date	Sláðu inn dagsetninguna sem YYYY-MM-DD.
 msg_cloud_clear_done	Skýjasaga fyrir {day} hreinsuð: {n} færslur fjarlægðar, {mb} MB losuð. Þetta tæki geymir allt.
+msg_cloud_clear_done_one	Skýjasaga fyrir {day} hreinsuð: 1 færsla fjarlægð, {mb} MB losuð. Þetta tæki geymir allt.
 msg_cloud_photos_done	{n} myndum eytt úr skýinu. Þær eru áfram á þessu tæki.
+msg_cloud_photos_done_one	1 mynd eytt úr skýinu. Hún er áfram á þessu tæki.
 msg_cloud_shop_done	Skýjaversluninni var eytt. Þessi verslun er skráð út úr skýinu og geymir bækur sínar hér.
 cloud_mode_restore	Endurheimta hér
 cloud_mode_view	Aðeins skoða
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	Aðrar verslanir
 cloud_view_title	{shop} · aðeins skoða
 cloud_view_bills_hint	Reikningar dagsins, nýjustu fyrst. Ýttu á einn til að sjá hann.
 view_takings	{n} reikningar · {amount}
+view_takings_one	1 reikningur · {amount}
 view_tax_in	Skattur innifalinn: {amount}
 view_voided	Ógiltir: {n} reikningar, {amount}
+view_voided_one	Ógiltir: 1 reikningur, {amount}
 view_refunded	Endurgreiddir: {n} reikningar, {amount}
+view_refunded_one	Endurgreiddir: 1 reikningur, {amount}
 view_by_payment	Eftir greiðslumáta
 view_sold_most	Mest selt
 view_no_bills	Engir reikningar þennan dag.
@@ -2596,6 +2618,7 @@ setup_open_copy	Opna uppsetningarafrit…
 setup_copy_banner	Þetta er uppsetningarafrit af {shop}. Það tekur enga reikninga og fer aldrei í skýið. Gerðu breytingarnar, vistaðu þær svo sem skrá og sendu hana til verslunarinnar.
 setup_review_title	Athugaðu hverju skráin breytir
 setup_review_from	Frá {who}, gert {when}. Merkt ✓: {n} af {m} breytingum.
+setup_review_from_one	Frá {who}, gert {when}. Merkt ✓: {n} af 1 breytingu.
 setup_review_before	Þessari skrá hefur verið hlaðið inn hér áður.
 setup_review_open_orders	Sumar pantanir eru opnar: skatthlutföll breytast aðeins eftir að þeim er lokað.
 setup_review_tap	Línur með ✓ verða notaðar: ýttu á línu til að bæta við eða fjarlægja ✓. Lína með ? spyr hvað sé átt við: ýttu á hana til að velja.
@@ -2613,11 +2636,13 @@ setup_val_empty	tómt
 setup_val_on	kveikt
 setup_val_off	slökkt
 setup_applied	Uppsetningu hlaðið inn ({n} breytingar). Til að afturkalla: Stillingar → Afritun → Afturkalla síðasta innflutning uppsetningar.
+setup_applied_one	Uppsetningu hlaðið inn (1 breyting). Til að afturkalla: Stillingar → Afritun → Afturkalla síðasta innflutning uppsetningar.
 setup_saved	Uppsetningarskrá vistuð.
 setup_save_failed	Ekki tókst að vista uppsetningarskrána.
 setup_nothing	Ekkert í þessari skrá breytir þessari verslun.
 setup_undone	Innflutningur uppsetningar afturkallaður: {n} sett til baka, {k} haldið af því að þeim var breytt síðan.
 setup_first_summary	Hlaða inn uppsetningu „{shop}“ sem {who} útbjó? Hún gerir {n} breytingar í þessari nýju verslun: {what}. Starfsfólk fær PIN sitt frá þér síðar.
+setup_first_summary_one	Hlaða inn uppsetningu „{shop}“ sem {who} útbjó? Hún gerir 1 breytingu í þessari nýju verslun: {what}. Starfsfólk fær PIN sitt frá þér síðar.
 setup_load_it	Hlaða inn
 setup_copy_opened	Uppsetningarafrit af {shop} opnað. Veldu PIN fyrir það, gerðu breytingarnar og vistaðu þær svo sem skrá í Stillingar → Afritun.
 setup_copy_name	{shop} (uppsetningarafrit)

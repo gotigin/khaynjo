@@ -339,6 +339,7 @@ chip_clear_credit	kó ó — Kirẹ́dítì tàbí gba owó ìṣáájú
 chip_missing_customer	Onibara ti o yan sonu — mu lẹẹkansi
 chip_no_customer	Ko si alabara sibẹsibẹ - tẹ orukọ kan, lẹhinna tẹ Kirẹditi ni kia kia
 credit_summary_fmt	{} onibara · ṣiṣi kirẹditi {} · awọn owó ìṣáájú tí a pa mọ́ {}
+credit_summary_one	1 onibara · ṣiṣi kirẹditi {} · awọn owó ìṣáájú tí a pa mọ́ {}
 recent_label	Laipẹ:
 kot_new_waiting	NEW - nduro
 kot_preparing	Ìmúrasílẹ̀
@@ -573,7 +574,9 @@ drafts_empty	Kò tíì sí àkọsílẹ̀.
 drafts_card_kind	Àkọsílẹ̀
 drafts_card_no_lines	Kò sí ìlà
 drafts_card_lines	ìlà
+drafts_card_one_line	1 ìlà
 drafts_summary_fmt	Àkọsílẹ̀ {n} tí ó ṣí
+drafts_summary_one	Àkọsílẹ̀ 1 tí ó ṣí
 drafts_cols_fmt	Ọwọ̀n {n}
 note_gstin_ph	Akiyesi / GSTIN / olurannileti adehun
 notes_attach_party	Awọn akọsilẹ ati awọn asomọ (alabara ti a yan tabi olupese)
@@ -687,6 +690,7 @@ pair_intro	Wa olupin naa, tabi tẹ adirẹsi rẹ ati koodu sisọ pọ.
 pair_resume_hint	Ó ti so pọ̀ tẹ́lẹ̀ — tẹ PIN ilé ìtajà rẹ, tàbí tẹ “Gbagbe ile itaja yii” láti so òmíràn pọ̀.
 queue_waiting	Nduro lati de ile itaja ({n}):
 queue_tries	Gbiyanju {n} igba · idahun to kẹhin: {e}
+queue_tries_one	Gbiyanju 1 igba · idahun to kẹhin: {e}
 save_backup_copy	Ṣafipamọ ẹda afẹyinti…
 backup_copy_saved	Ẹda afẹyinti ti o fipamọ - tọju rẹ kuro ni ẹrọ yii (ọpa USB tabi ẹrọ miiran)
 backup_copy_overdue	Ko si ẹda afẹyinti ti fi ẹrọ yii silẹ fun awọn ọjọ {n} - Eto → Afẹyinti
@@ -1241,6 +1245,7 @@ choose_table	Yan tabili ounjẹ kan
 change_table	Yi tabili ounjẹ pada
 pick_table_banner	Mu tabili ounjẹ kan fun aṣẹ yii
 items_word	ohun
+items_one	1 ohun
 items_section	Àwọn oúnjẹ
 back_to_order	Pada si ibere
 new_items_head	Ko firanṣẹ sibẹsibẹ
@@ -1275,6 +1280,7 @@ creating_server	Ṣiṣẹda olupin…
 setup_restoring	N tun àwárípadà…
 setup_restored	A tun padà — ṣí pẹ̀lú PIN Olówó láti àwárípadà yẹn.
 restore_pictures_missing	Ẹ̀dà ìpamọ́ yìí kò ní fọ́tò tàbí fáìlì tí a so mọ́: {n} ló sọnù. Khaynjo Cloud ń mú ohun tí ó tọ́jú padà; fáìlì ètò ṣọ́ọ̀bù ń mú fọ́tò nìkan padà.
+restore_pictures_missing_one	Ẹ̀dà ìpamọ́ yìí kò ní fọ́tò tàbí fáìlì tí a so mọ́: 1 ló sọnù. Khaynjo Cloud ń mú ohun tí ó tọ́jú padà; fáìlì ètò ṣọ́ọ̀bù ń mú fọ́tò nìkan padà.
 cloud_restore_files_missing	Fáìlì {n} tí a so mọ́ kò padà: a kò fi wọ́n pamọ́ sí Khaynjo Cloud rí.
 split_help	Fọwọ ba awọn ounjẹ ti alejo kan sanwo fun · {n} ti a mu
 split_send_first	Firanṣẹ KOT akọkọ - awọn ounjẹ ti ibi idana ounjẹ nikan ni o le lọ si iwe-owo lọtọ
@@ -1289,11 +1295,13 @@ printer_mode_first	Akọkọ ti o ṣiṣẹ
 printer_mode_all	Tẹjade lori gbogbo
 kot_show_area	Agbegbe
 dishes_n	Ounjẹ {n}
+dishes_one	Ounjẹ 1
 recipe_ph	Ohunelo (iyan) - apakan kan nlo: Rice=0.2, Paneer=0.15
 reorder_ph	Ra diẹ sii ni
 set_reorder	Ṣeto ipele atunto
 low_stock_alert	Nṣiṣẹ kekere - ra laipẹ: {items}
 unpriced_note	Awọn ounjẹ {n} lori akojọ aṣayan rẹ ko ni idiyele sibẹsibẹ - wọn ṣe owo ni 0 titi ti o fi ṣeto ọkan.
+unpriced_note_one	Ounjẹ 1 lori akojọ aṣayan rẹ ko ni idiyele sibẹsibẹ - ó ṣe owó ni 0 titi ti o fi ṣeto ọkan.
 show_unpriced	Ṣe afihan awọn awopọ nikan laisi idiyele
 show_all_dishes	Ṣe afihan gbogbo awọn awopọ
 role_waiter	Oluduro
@@ -1351,9 +1359,13 @@ msg_welcome_note	Ẹ káàbọ̀, {name} · {note}
 msg_welcome	Ẹ káàbọ̀, {name}
 msg_pins_locked_for	PIN tí kò tọ́ ti pọ̀ jù — a ti tì í pa fún ìṣẹ́jú-àáyá {secs}
 msg_wrong_owner_pin	PIN Olóhun kò tọ́ — ìgbìyànjú {left} ló kù
+msg_wrong_owner_pin_one	PIN Olóhun kò tọ́ — ìgbìyànjú 1 ló kù
 msg_add_staff_first	Kọ́kọ́ fi òṣìṣẹ́ kún un nínú «Egbe», tàbí ṣí i gẹ́gẹ́ bí Olóhun
 msg_selected_staff	òṣìṣẹ́ tí a yàn
 msg_wrong_pin_for	PIN kò tọ́ fún {who} — ìgbìyànjú {left} ló kù
+msg_wrong_pin_for_one	PIN kò tọ́ fún {who} — ìgbìyànjú 1 ló kù
+msg_supplier_not_on_bill	{name} jẹ́ olùpèsè, kì í ṣe oníbàárà, nítorí náà kò sí lórí ìwé-owó yìí. Yan tàbí tẹ oníbàárà kan, tàbí sàmì sí i ní Mejeeji nínú Àwọn alájọṣòwò.
+msg_customer_not_supplier	{name} jẹ́ oníbàárà, kì í ṣe olùpèsè. Láti ra lọ́wọ́ rẹ̀ láìsanwó lẹ́sẹ̀kẹsẹ̀, sàmì sí i ní Mejeeji nínú Àwọn alájọṣòwò.
 msg_owner_new_pin_first	Olóhun gbọ́dọ̀ kọ́kọ́ ṣètò PIN tuntun
 msg_wrong_login	Orúkọ olùmúlò tàbí ọ̀rọ̀ ìgbaniwọlé kò tọ́
 msg_pair_this_device_first	Kọ́kọ́ so ẹ̀rọ yìí pọ̀ mọ́ ṣọ́ọ̀bù
@@ -1427,6 +1439,9 @@ msg_paid_short	Oníbàárà san {paid} ṣùgbọ́n apá owó ọwọ́ àti t�
 msg_type_pay_amounts	Tẹ iye owó sínú Owó ọwọ́ / UPI / Kaadi / Lori iroyin, lẹ́yìn náà «Gba owo sisan»
 msg_parts_mismatch	Àwọn apá náà jẹ́ {parts} ṣùgbọ́n ìwé owó jẹ́ {bill} — ṣàtúnṣe iye owó náà
 msg_redeem_needs_customer	Yan oníbàárà kan láti lo ojú àmì ìdúróṣinṣin, àpò owó tàbí ìwé-ẹ̀rí
+msg_redeem_not_on_bill	Ojú àmì ìdúróṣinṣin, àpò owó tàbí ìwé-ẹ̀rí tí a fẹ́ lò kò bá ìwé owó yìí mu. Tẹ Ko irapada kuro, tún un lò, lẹ́yìn náà Gba owo sisan.
+msg_amend_split_needs_way	Ìwé owó yìí ni a san ní apá-apá. Tẹ bí a ṣe san àpapọ̀ tuntun (Owó ọwọ́, UPI, Kaadi tàbí Lori iroyin), lẹ́yìn náà Ṣe atunṣe.
+msg_amend_credit_needs_customer	Ìwé owó yìí kò ní oníbàárà, nítorí náà kò lè lọ sí Lori iroyin. Yan ọ̀nà mìíràn tí a fi san án.
 msg_credit_needs_customer	Apá kírẹ́dítì nílò oníbàárà — tẹ orúkọ kan tàbí «Gbe» ọ̀kan
 msg_payment_place	Ìsanwó {amount} · {place}
 msg_saved_sending_counter	A ti fi {amount} · {summary} pamọ́ — ń fi ránṣẹ́ sí káńtà
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	Ó ti bá àwọsánmà dọ́gba.
 msg_cloud_sync_in_progress	Ìmúṣiṣẹ́pọ̀ ń lọ lọ́wọ́…
 msg_cloud_paused_after_wipe	Ìmúṣiṣẹ́pọ̀ dúró lẹ́yìn píparẹ́ — yan «Mu pada» tàbí «Bẹrẹ alabapade» nínú «Afẹyinti».
 msg_cloud_not_backed_up	Àyípadà {n} kò tíì ní afẹyinti.
+msg_cloud_one_not_backed_up	Àyípadà 1 kò tíì ní afẹyinti.
 msg_cloud_waiting_to_apply	Àyípadà {n} láti àwọsánmà ń dúró láti lò.
+msg_cloud_one_waiting_to_apply	Àyípadà 1 láti àwọsánmà ń dúró láti lò.
 msg_cloud_unsent_and_waiting	{unsent} kò tíì ránṣẹ́ láti ibí, {n} láti àwọsánmà ń dúró láti lò.
 msg_cloud_sync_sent_received	Ìmúṣiṣẹ́pọ̀ àwọsánmà: a fi ránṣẹ́ {n} · a gbà {total} · {state}
 msg_cloud_plan_live_size	Àwọsánmà láàyè · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	À ń ṣiṣẹ́ lórí ẹ̀dà awọsanma…
 msg_cloud_clear_already	Ẹ̀dà awọsanma ti di pípa rẹ́ títí dé ọjọ́ yẹn.
 msg_cloud_clear_date	Tẹ ọjọ́ gẹ́gẹ́ bí YYYY-MM-DD.
 msg_cloud_clear_done	A ti pa ìtàn awọsanma ṣáájú {day} rẹ́: a yọ àkọsílẹ̀ {n} kúrò, {mb} MB ti ṣófo. Ẹ̀rọ yìí ń pa gbogbo nǹkan mọ́.
+msg_cloud_clear_done_one	A ti pa ìtàn awọsanma ṣáájú {day} rẹ́: a yọ àkọsílẹ̀ 1 kúrò, {mb} MB ti ṣófo. Ẹ̀rọ yìí ń pa gbogbo nǹkan mọ́.
 msg_cloud_photos_done	A ti pa àwòrán {n} rẹ́ lórí awọsanma. Wọ́n ṣì wà lórí ẹ̀rọ yìí.
+msg_cloud_photos_done_one	A ti pa àwòrán 1 rẹ́ lórí awọsanma. Ó ṣì wà lórí ẹ̀rọ yìí.
 msg_cloud_shop_done	A ti pa ṣọ́ọ̀bù awọsanma rẹ́. Ṣọ́ọ̀bù yìí ti jáde kúrò lórí awọsanma, ó sì ń pa ìwé rẹ̀ mọ́ níbí.
 cloud_mode_restore	Mú padà síbí
 cloud_mode_view	Wíwò nìkan
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	Àwọn ṣọ́ọ̀bù mìíràn
 cloud_view_title	{shop} · wíwò nìkan
 cloud_view_bills_hint	Àwọn ìwé-owó ọjọ́ náà, tuntun ní àkọ́kọ́. Tẹ ọ̀kan láti rí i.
 view_takings	Ìwé-owó {n} · {amount}
+view_takings_one	Ìwé-owó 1 · {amount}
 view_tax_in	Owó-orí inú wọn: {amount}
 view_voided	Fagilé: ìwé-owó {n}, {amount}
+view_voided_one	Fagilé: ìwé-owó 1, {amount}
 view_refunded	Dá owó padà: ìwé-owó {n}, {amount}
+view_refunded_one	Dá owó padà: ìwé-owó 1, {amount}
 view_by_payment	Gẹ́gẹ́ bí ọ̀nà ìsanwó
 view_sold_most	Èyí tí a tà jù
 view_no_bills	Kò sí ìwé-owó ní ọjọ́ yìí.
@@ -2596,6 +2618,7 @@ setup_open_copy	Ṣí ẹ̀dà ìṣètò…
 setup_copy_banner	Èyí jẹ́ ẹ̀dà ìṣètò ti {shop}. Kò gba ìwé-owó, kò sì ń lọ sí àwọsánmà rárá. Ṣe àwọn àyípadà, lẹ́yìn náà fi wọ́n pamọ́ bí fáìlì kí o sì fi ránṣẹ́ sí ṣọ́ọ̀bù.
 setup_review_title	Wo ohun tí fáìlì náà yí padà
 setup_review_from	Láti ọ̀dọ̀ {who}, tí a ṣe ní {when}. Tí a sàmì ✓ sí: {n} nínú àyípadà {m}.
+setup_review_from_one	Láti ọ̀dọ̀ {who}, tí a ṣe ní {when}. Tí a sàmì ✓ sí: {n} nínú àyípadà 1.
 setup_review_before	A ti gbé fáìlì yìí wọlé síbí tẹ́lẹ̀.
 setup_review_open_orders	Àwọn oúnjẹ tí a béèrè kan ṣì ṣí sílẹ̀: ìwọ̀n owó-orí yóò yí padà lẹ́yìn tí a bá pa wọ́n nìkan.
 setup_review_tap	Àwọn ìlà tó ní ✓ ni a ó lò: tẹ ìlà kan láti fi ✓ rẹ̀ kún tàbí yọ ọ́ kúrò. Ìlà tó ní ? ń béèrè èwo ni a ní lọ́kàn: tẹ̀ ẹ́ láti yàn.
@@ -2613,11 +2636,13 @@ setup_val_empty	òfo
 setup_val_on	tàn
 setup_val_off	pa
 setup_applied	A ti gbé ìṣètò wọlé (àyípadà {n}). Láti yí i padà: Eto → Afẹyinti → Yí ìkówọlé ìṣètò tó kẹ́yìn padà.
+setup_applied_one	A ti gbé ìṣètò wọlé (àyípadà 1). Láti yí i padà: Eto → Afẹyinti → Yí ìkówọlé ìṣètò tó kẹ́yìn padà.
 setup_saved	A ti fi fáìlì ìṣètò pamọ́.
 setup_save_failed	Kò ṣeé ṣe láti fi fáìlì ìṣètò pamọ́.
 setup_nothing	Kò sí ohun kankan nínú fáìlì yìí tó yí ṣọ́ọ̀bù yìí padà.
 setup_undone	A ti yí ìkówọlé ìṣètò padà: a dá {n} padà, a pa {k} mọ́ nítorí wọ́n ti yí padà láti ìgbà náà.
 setup_first_summary	Ṣé kí a gbé ìṣètò “{shop}” tí {who} pèsè wọlé? Yóò ṣe àyípadà {n} nínú ṣọ́ọ̀bù tuntun yìí: {what}. Òṣìṣẹ́ yóò gba PIN wọn lọ́wọ́ rẹ lẹ́yìn náà.
+setup_first_summary_one	Ṣé kí a gbé ìṣètò “{shop}” tí {who} pèsè wọlé? Yóò ṣe àyípadà 1 nínú ṣọ́ọ̀bù tuntun yìí: {what}. Òṣìṣẹ́ yóò gba PIN wọn lọ́wọ́ rẹ lẹ́yìn náà.
 setup_load_it	Gbé e wọlé
 setup_copy_opened	A ti ṣí ẹ̀dà ìṣètò ti {shop}. Yan PIN fún un, ṣe àwọn àyípadà, lẹ́yìn náà fi wọ́n pamọ́ bí fáìlì ní Eto → Afẹyinti.
 setup_copy_name	{shop} (ẹ̀dà ìṣètò)

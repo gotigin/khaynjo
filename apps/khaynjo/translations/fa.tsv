@@ -339,6 +339,7 @@ chip_clear_credit	پاک — نسیه یا گرفتن پیش‌پرداخت
 chip_missing_customer	مشتری انتخاب‌شده نیست — دوباره انتخاب کنید
 chip_no_customer	هنوز مشتری نیست — نامی بنویسید، سپس نسیه را بزنید
 credit_summary_fmt	{} مشتری · نسیه باز {} · پیش‌پرداخت نگه‌داشته {}
+credit_summary_one	1 مشتری · نسیه باز {} · پیش‌پرداخت نگه‌داشته {}
 recent_label	اخیر:
 kot_new_waiting	تازه — در انتظار
 kot_preparing	در حال آماده‌سازی
@@ -573,7 +574,9 @@ drafts_empty	هنوز پیش‌نویسی نیست.
 drafts_card_kind	پیش‌نویس
 drafts_card_no_lines	بدون قلم
 drafts_card_lines	قلم
+drafts_card_one_line	1 قلم
 drafts_summary_fmt	{n} پیش‌نویس باز
+drafts_summary_one	1 پیش‌نویس باز
 drafts_cols_fmt	{n} ستون
 note_gstin_ph	یادداشت / GSTIN / یادآور توافق
 notes_attach_party	یادداشت و پیوست (طرف انتخاب‌شده)
@@ -687,6 +690,7 @@ pair_intro	سرور را پیدا کنید، یا نشانی و کد جفت‌س
 pair_resume_hint	قبلاً جفت شده است — PIN فروشگاه خود را وارد کنید، یا برای جفت شدن با فروشگاهی دیگر «فراموش کردن این فروشگاه» را بزنید.
 queue_waiting	در انتظار رسیدن به فروشگاه ({n}):
 queue_tries	{n} بار تلاش شد · آخرین پاسخ: {e}
+queue_tries_one	1 بار تلاش شد · آخرین پاسخ: {e}
 save_backup_copy	ذخیره یک رونوشت پشتیبان…
 backup_copy_saved	رونوشت پشتیبان ذخیره شد — آن را بیرون این دستگاه نگه دارید (فلش یا دستگاه دیگر)
 backup_copy_overdue	{n} روز است هیچ رونوشت پشتیبانی از این دستگاه بیرون نرفته — تنظیمات → پشتیبان
@@ -1241,6 +1245,7 @@ choose_table	یک میز انتخاب کنید
 change_table	عوض کردن میز
 pick_table_banner	برای این سفارش یک میز انتخاب کنید
 items_word	کالا
+items_one	1 کالا
 items_section	کالاها
 back_to_order	بازگشت به سفارش
 new_items_head	هنوز فرستاده نشده
@@ -1275,6 +1280,7 @@ creating_server	در حال ساخت سرور…
 setup_restoring	در حال بازیابی پشتیبان…
 setup_restored	بازیابی شد — با PIN مالک همان پشتیبان قفل را باز کنید.
 restore_pictures_missing	این پشتیبان هیچ عکس یا فایل پیوستی ندارد: {n} مورد کم است. Khaynjo Cloud آنچه را نگه می‌دارد برمی‌گرداند؛ فایل تنظیمات فروشگاه فقط عکس‌ها را برمی‌گرداند.
+restore_pictures_missing_one	این پشتیبان هیچ عکس یا فایل پیوستی ندارد: 1 مورد کم است. Khaynjo Cloud آنچه را نگه می‌دارد برمی‌گرداند؛ فایل تنظیمات فروشگاه فقط عکس‌ها را برمی‌گرداند.
 cloud_restore_files_missing	{n} فایل پیوست برنگشت: هرگز در Khaynjo Cloud ذخیره نشده بودند.
 split_help	روی غذاهایی بزنید که یک مهمان می‌پردازد · {n} انتخاب شد
 split_send_first	اول KOT را بفرستید — فقط غذاهایی که آشپزخانه دارد می‌توانند به صورتحساب جدا بروند
@@ -1289,11 +1295,13 @@ printer_mode_first	نخستین که کار کند
 printer_mode_all	چاپ روی همه
 kot_show_area	ناحیه
 dishes_n	{n} غذا
+dishes_one	1 غذا
 recipe_ph	دستور (اختیاری) — یک پرس مصرف می‌کند: برنج=۰٫۲، Paneer=۰٫۱۵
 reorder_ph	خرید بیشتر در
 set_reorder	گذاشتن سطح سفارش دوباره
 low_stock_alert	رو به پایان — به‌زودی بخرید: {items}
 unpriced_note	{n} غذا روی منوی شما هنوز قیمت ندارند — تا وقتی بگذارید با ۰ حساب می‌شوند.
+unpriced_note_one	1 غذا روی منوی شما هنوز قیمت ندارد — تا وقتی بگذارید با ۰ حساب می‌شود.
 show_unpriced	فقط غذاهای بدون قیمت
 show_all_dishes	نمایش همه غذاها
 role_waiter	پیشخدمت
@@ -1351,9 +1359,13 @@ msg_welcome_note	خوش آمدید، {name} · {note}
 msg_welcome	خوش آمدید، {name}
 msg_pins_locked_for	PIN اشتباه بیش از حد — {secs} ثانیه قفل شد
 msg_wrong_owner_pin	PIN مالک اشتباه است — {left} تلاش دیگر مانده
+msg_wrong_owner_pin_one	PIN مالک اشتباه است — 1 تلاش دیگر مانده
 msg_add_staff_first	اول در «تیم» کارمند اضافه کنید، یا به‌عنوان «مالک» قفل را باز کنید
 msg_selected_staff	کارمند انتخاب‌شده
 msg_wrong_pin_for	PIN {who} اشتباه است — {left} تلاش دیگر مانده
+msg_wrong_pin_for_one	PIN {who} اشتباه است — 1 تلاش دیگر مانده
+msg_supplier_not_on_bill	{name} تأمین‌کننده است نه مشتری، پس روی این فاکتور نیست. یک مشتری انتخاب یا تایپ کنید، یا او را در طرف‌ها «هر دو» علامت بزنید.
+msg_customer_not_supplier	{name} مشتری است نه تأمین‌کننده. برای خرید نسیه از او، او را در طرف‌ها «هر دو» علامت بزنید.
 msg_owner_new_pin_first	اول مالک باید PIN تازه بگذارد
 msg_wrong_login	نام کاربری یا گذرواژه اشتباه است
 msg_pair_this_device_first	اول این دستگاه را با فروشگاه جفت کنید
@@ -1427,6 +1439,9 @@ msg_paid_short	مشتری {paid} داد، اما بخش نقد و انعام {ne
 msg_type_pay_amounts	مبلغ‌ها را در نقد / UPI / کارت / نسیه بنویسید، سپس «گرفتن پرداخت»
 msg_parts_mismatch	جمع بخش‌ها {parts} است اما صورتحساب {bill} است — مبلغ‌ها را درست کنید
 msg_redeem_needs_customer	برای بازخرید امتیاز وفاداری، کیف پول یا بن، یک مشتری انتخاب کنید
+msg_redeem_not_on_bill	امتیاز وفاداری، کیف پول یا بنی که بازخرید می‌شود با این صورتحساب جور نیست. روی پاک کردن بازخرید بزنید، دوباره آن را اعمال کنید، سپس گرفتن پرداخت را بزنید.
+msg_amend_split_needs_way	این صورتحساب در چند بخش پرداخت شده است. بزنید که مبلغ کل جدید چگونه پرداخت شد (نقد، UPI، کارت یا نسیه)، سپس اصلاح را بزنید.
+msg_amend_credit_needs_customer	این صورتحساب مشتری ندارد، پس نمی‌تواند نسیه شود. روش دیگری را که با آن پرداخت شده انتخاب کنید.
 msg_credit_needs_customer	بخش نسیه به مشتری نیاز دارد — نامی بنویسید یا «انتخاب» را بزنید
 msg_payment_place	پرداخت {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} ذخیره شد — در حال فرستادن به پیشخوان
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	با ابر همگام است.
 msg_cloud_sync_in_progress	همگام‌سازی در حال انجام…
 msg_cloud_paused_after_wipe	همگام‌سازی پس از پاک‌سازی متوقف شد — در «پشتیبان» گزینهٔ «بازگردانی» یا «شروع از نو» را بزنید.
 msg_cloud_not_backed_up	{n} تغییر هنوز پشتیبان‌گیری نشده است.
+msg_cloud_one_not_backed_up	1 تغییر هنوز پشتیبان‌گیری نشده است.
 msg_cloud_waiting_to_apply	{n} تغییر ابری در انتظار اعمال است.
+msg_cloud_one_waiting_to_apply	1 تغییر ابری در انتظار اعمال است.
 msg_cloud_unsent_and_waiting	{unsent} مورد در این دستگاه ارسال نشده، {n} مورد از ابر در انتظار اعمال.
 msg_cloud_sync_sent_received	همگام‌سازی ابری: ارسال {n} · دریافت {total} · {state}
 msg_cloud_plan_live_size	ابر زنده · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	در حال کار روی نسخهٔ ابری…
 msg_cloud_clear_already	نسخهٔ ابری تا آن تاریخ قبلاً پاک شده است.
 msg_cloud_clear_date	تاریخ را به شکل YYYY-MM-DD وارد کنید.
 msg_cloud_clear_done	سابقهٔ ابری پیش از {day} پاک شد: {n} مورد حذف شد، {mb} مگابایت آزاد شد. این دستگاه همه را نگه می‌دارد.
+msg_cloud_clear_done_one	سابقهٔ ابری پیش از {day} پاک شد: 1 مورد حذف شد، {mb} مگابایت آزاد شد. این دستگاه همه را نگه می‌دارد.
 msg_cloud_photos_done	{n} عکس از ابر حذف شد. روی این دستگاه می‌مانند.
+msg_cloud_photos_done_one	1 عکس از ابر حذف شد. روی این دستگاه می‌ماند.
 msg_cloud_shop_done	فروشگاه ابری حذف شد. این فروشگاه از ابر خارج شد و دفترهایش را اینجا نگه می‌دارد.
 cloud_mode_restore	بازگردانی در اینجا
 cloud_mode_view	فقط مشاهده
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	فروشگاه‌های دیگر
 cloud_view_title	{shop} · فقط مشاهده
 cloud_view_bills_hint	فاکتورهای روز، جدیدترین اول. برای دیدن روی یکی بزنید.
 view_takings	{n} فاکتور · {amount}
+view_takings_one	1 فاکتور · {amount}
 view_tax_in	مالیات در آن: {amount}
 view_voided	باطل‌شده: {n} فاکتور، {amount}
+view_voided_one	باطل‌شده: 1 فاکتور، {amount}
 view_refunded	بازپرداخت‌شده: {n} فاکتور، {amount}
+view_refunded_one	بازپرداخت‌شده: 1 فاکتور، {amount}
 view_by_payment	بر اساس روش پرداخت
 view_sold_most	پرفروش‌ترین
 view_no_bills	در این روز فاکتوری نیست.
@@ -2596,6 +2618,7 @@ setup_open_copy	باز کردن نسخهٔ راه‌اندازی…
 setup_copy_banner	این یک نسخهٔ راه‌اندازی از {shop} است. صورتحساب نمی‌گیرد و هرگز به ابر نمی‌رود. تغییرات را انجام دهید، سپس آن‌ها را به‌صورت فایل ذخیره کنید و برای فروشگاه بفرستید.
 setup_review_title	بررسی کنید فایل چه چیزی را تغییر می‌دهد
 setup_review_from	از {who}، ساخته‌شده در {when}. علامت‌خورده با ✓: {n} از {m} تغییر.
+setup_review_from_one	از {who}، ساخته‌شده در {when}. علامت‌خورده با ✓: {n} از 1 تغییر.
 setup_review_before	این فایل قبلاً اینجا بارگذاری شده است.
 setup_review_open_orders	برخی سفارش‌ها باز هستند: نرخ‌های مالیات فقط پس از بسته شدن آن‌ها تغییر می‌کنند.
 setup_review_tap	خط‌های دارای ✓ اعمال می‌شوند: روی یک خط بزنید تا ✓ آن را اضافه یا حذف کنید. خطی که ? دارد می‌پرسد منظور کدام است: برای انتخاب روی آن بزنید.
@@ -2613,11 +2636,13 @@ setup_val_empty	خالی
 setup_val_on	روشن
 setup_val_off	خاموش
 setup_applied	راه‌اندازی بارگذاری شد ({n} تغییر). برای لغو: تنظیمات → پشتیبان → لغو آخرین وارد کردن راه‌اندازی.
+setup_applied_one	راه‌اندازی بارگذاری شد (1 تغییر). برای لغو: تنظیمات → پشتیبان → لغو آخرین وارد کردن راه‌اندازی.
 setup_saved	فایل راه‌اندازی ذخیره شد.
 setup_save_failed	ذخیرهٔ فایل راه‌اندازی ممکن نشد.
 setup_nothing	هیچ چیز در این فایل این فروشگاه را تغییر نمی‌دهد.
 setup_undone	وارد کردن راه‌اندازی لغو شد: {n} برگردانده شد، {k} نگه داشته شد چون از آن زمان تغییر کرده‌اند.
 setup_first_summary	راه‌اندازی «{shop}» که {who} آماده کرده بارگذاری شود؟ {n} تغییر در این فروشگاه جدید ایجاد می‌کند: {what}. کارکنان PIN خود را بعداً از شما می‌گیرند.
+setup_first_summary_one	راه‌اندازی «{shop}» که {who} آماده کرده بارگذاری شود؟ 1 تغییر در این فروشگاه جدید ایجاد می‌کند: {what}. کارکنان PIN خود را بعداً از شما می‌گیرند.
 setup_load_it	بارگذاری
 setup_copy_opened	نسخهٔ راه‌اندازی {shop} باز شد. برای آن یک PIN انتخاب کنید، تغییرات را انجام دهید، سپس آن‌ها را در تنظیمات → پشتیبان به‌صورت فایل ذخیره کنید.
 setup_copy_name	{shop} (نسخهٔ راه‌اندازی)

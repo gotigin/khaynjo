@@ -339,6 +339,7 @@ chip_clear_credit	neteja — Crèdit o pren bestreta
 chip_missing_customer	Falta el client seleccionat — trieu-lo de nou
 chip_no_customer	Encara no hi ha client — escriviu un nom i toqueu Crèdit
 credit_summary_fmt	{} clients · crèdit obert {} · bestretes retingudes {}
+credit_summary_one	1 client · crèdit obert {} · bestretes retingudes {}
 recent_label	Recents:
 kot_new_waiting	NOU — en espera
 kot_preparing	EN PREPARACIÓ
@@ -573,7 +574,9 @@ drafts_empty	Encara no hi ha esborranys.
 drafts_card_kind	Esborrany
 drafts_card_no_lines	Cap línia
 drafts_card_lines	línies
+drafts_card_one_line	1 línia
 drafts_summary_fmt	{n} esborranys oberts
+drafts_summary_one	1 esborrany obert
 drafts_cols_fmt	{n} col.
 note_gstin_ph	Nota / GSTIN / recordatori d'acord
 notes_attach_party	Notes i adjunts (part seleccionada)
@@ -687,6 +690,7 @@ pair_intro	Trobeu el servidor, o escriviu-ne l'adreça i el codi d'aparellament.
 pair_resume_hint	Ja aparellat — introduïu el PIN de la vostra botiga, o toqueu «Oblida aquesta botiga» per aparellar-ne una altra.
 queue_waiting	En espera d'arribar a la botiga ({n}):
 queue_tries	Intentat {n} vegades · darrera resposta: {e}
+queue_tries_one	Intentat 1 vegada · darrera resposta: {e}
 save_backup_copy	Desa una còpia de seguretat…
 backup_copy_saved	Còpia de seguretat desada — guardeu-la fora d'aquest dispositiu (un USB o un altre dispositiu)
 backup_copy_overdue	Fa {n} dies que cap còpia no ha sortit d'aquest dispositiu — Ajustos → Còpia
@@ -1241,6 +1245,7 @@ choose_table	Trieu una taula
 change_table	Canvia la taula
 pick_table_banner	Trieu una taula per a aquesta comanda
 items_word	articles
+items_one	1 article
 items_section	Articles
 back_to_order	Torna a la comanda
 new_items_head	Encara no enviat
@@ -1275,6 +1280,7 @@ creating_server	Es crea el servidor…
 setup_restoring	S’està restaurant la còpia de seguretat…
 setup_restored	Restaurada — desbloquegeu amb el PIN de propietari d’aquesta còpia.
 restore_pictures_missing	Aquesta còpia de seguretat no té fotos ni fitxers adjunts: en falten {n}. Khaynjo Cloud recupera el que guarda; un fitxer de configuració de la botiga només recupera fotos.
+restore_pictures_missing_one	Aquesta còpia de seguretat no té fotos ni fitxers adjunts: en falta 1. Khaynjo Cloud recupera el que guarda; un fitxer de configuració de la botiga només recupera fotos.
 cloud_restore_files_missing	{n} fitxer(s) adjunt(s) no s'han recuperat: mai no es van desar a Khaynjo Cloud.
 split_help	Toqueu els plats que paga un convidat · {n} triats
 split_send_first	Envieu primer el KOT — només els plats que la cuina ja té poden anar a un compte a part
@@ -1289,11 +1295,13 @@ printer_mode_first	La primera que funcioni
 printer_mode_all	Imprimeix a totes
 kot_show_area	Zona
 dishes_n	{n} plats
+dishes_one	1 plat
 recipe_ph	Recepta (opcional) — una ració fa servir: Rice=0.2, Paneer=0.15
 reorder_ph	Torna a comprar a
 set_reorder	Posa el nivell de reposició
 low_stock_alert	S'està acabant — compreu aviat: {items}
 unpriced_note	{n} plats del vostre menú encara no tenen preu — es cobren a 0 fins que en poseu un.
+unpriced_note_one	1 plat del vostre menú encara no té preu — es cobra a 0 fins que en poseu un.
 show_unpriced	Mostra només els plats sense preu
 show_all_dishes	Mostra tots els plats
 role_waiter	Cambrer
@@ -1351,9 +1359,13 @@ msg_welcome_note	Hola, {name} · {note}
 msg_welcome	Hola, {name}
 msg_pins_locked_for	Massa PIN incorrectes — bloquejat durant {secs} s
 msg_wrong_owner_pin	PIN del Propietari incorrecte — intents restants: {left}
+msg_wrong_owner_pin_one	PIN del Propietari incorrecte — intents restants: 1
 msg_add_staff_first	Primer afegiu personal a Equip, o desbloquegeu com a Propietari
 msg_selected_staff	la persona seleccionada
 msg_wrong_pin_for	PIN incorrecte per a {who} — intents restants: {left}
+msg_wrong_pin_for_one	PIN incorrecte per a {who} — intents restants: 1
+msg_supplier_not_on_bill	{name} és un proveïdor, no un client, i per això no és en aquest tiquet. Tria o escriu un client, o marca'l com a Tots dos a Parts.
+msg_customer_not_supplier	{name} és un client, no un proveïdor. Per comprar-li a compte, marca'l com a Tots dos a Parts.
 msg_owner_new_pin_first	El Propietari ha de posar primer un PIN nou
 msg_wrong_login	Nom d'usuari o contrasenya incorrectes
 msg_pair_this_device_first	Primer aparelleu aquest dispositiu amb la botiga
@@ -1427,6 +1439,9 @@ msg_paid_short	El client ha pagat {paid}, però la part en efectiu i la propina 
 msg_type_pay_amounts	Escriviu els imports a Efectiu / UPI / Targeta / Crèdit i després toqueu «Cobra»
 msg_parts_mismatch	Les parts sumen {parts}, però el compte és de {bill} — ajusteu els imports
 msg_redeem_needs_customer	Trieu un client per bescanviar punts, cartera o val
+msg_redeem_not_on_bill	Els punts, la cartera o el val per bescanviar no coincideixen amb aquest tiquet. Toqueu «Neteja el bescanvi», torneu-lo a aplicar i després toqueu «Cobra».
+msg_amend_split_needs_way	Aquest tiquet es va pagar en parts. Toqueu com es va pagar el nou total (Efectiu, UPI, Targeta o Crèdit) i després «Esmena».
+msg_amend_credit_needs_customer	Aquest tiquet no té client, així que no pot anar a crèdit. Trieu una altra manera com es va pagar.
 msg_credit_needs_customer	La part a crèdit necessita un client — escriviu un nom o toqueu «Tria»
 msg_payment_place	Pagament {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} desat — s'està enviant al mostrador
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	Al dia amb el núvol.
 msg_cloud_sync_in_progress	Sincronització en curs…
 msg_cloud_paused_after_wipe	Sincronització en pausa després de l'esborrat — trieu Restaura o Comença de zero a Còpia.
 msg_cloud_not_backed_up	Canvis encara sense còpia: {n}.
+msg_cloud_one_not_backed_up	Canvis encara sense còpia: 1.
 msg_cloud_waiting_to_apply	Canvis del núvol pendents d'aplicar: {n}.
+msg_cloud_one_waiting_to_apply	Canvis del núvol pendents d'aplicar: 1.
 msg_cloud_unsent_and_waiting	{unsent} sense enviar en local, {n} pendents d'aplicar des del núvol.
 msg_cloud_sync_sent_received	Sincronització del núvol: enviats {n} · rebuts {total} · {state}
 msg_cloud_plan_live_size	Núvol en directe · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	S'està treballant en la còpia al núvol…
 msg_cloud_clear_already	La còpia al núvol ja està esborrada fins a aquella data.
 msg_cloud_clear_date	Introduïu la data com a YYYY-MM-DD.
 msg_cloud_clear_done	Historial al núvol anterior a {day} esborrat: {n} entrades eliminades, {mb} MB alliberats. Aquest dispositiu ho conserva tot.
+msg_cloud_clear_done_one	Historial al núvol anterior a {day} esborrat: 1 entrada eliminada, {mb} MB alliberats. Aquest dispositiu ho conserva tot.
 msg_cloud_photos_done	{n} fotos eliminades del núvol. Es queden en aquest dispositiu.
+msg_cloud_photos_done_one	1 foto eliminada del núvol. Es queda en aquest dispositiu.
 msg_cloud_shop_done	Botiga al núvol eliminada. Aquesta botiga ha tancat la sessió del núvol i conserva els seus llibres aquí.
 cloud_mode_restore	Restaura aquí
 cloud_mode_view	Només veure
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	Altres botigues
 cloud_view_title	{shop} · només veure
 cloud_view_bills_hint	Tiquets del dia, els més nous primer. Toca'n un per veure'l.
 view_takings	{n} tiquets · {amount}
+view_takings_one	1 tiquet · {amount}
 view_tax_in	Impostos inclosos: {amount}
 view_voided	Anul·lats: {n} tiquets, {amount}
+view_voided_one	Anul·lats: 1 tiquet, {amount}
 view_refunded	Reemborsats: {n} tiquets, {amount}
+view_refunded_one	Reemborsats: 1 tiquet, {amount}
 view_by_payment	Per forma de pagament
 view_sold_most	Més venut
 view_no_bills	No hi ha tiquets aquest dia.
@@ -2596,6 +2618,7 @@ setup_open_copy	Obre una còpia de configuració…
 setup_copy_banner	Això és una còpia de configuració de {shop}. No fa comptes i mai va al núvol. Fes els canvis, desa'ls com a fitxer i envia'l a la botiga.
 setup_review_title	Comprova què canvia el fitxer
 setup_review_from	De {who}, fet {when}. Marcats amb ✓: {n} de {m} canvis.
+setup_review_from_one	De {who}, fet {when}. Marcats amb ✓: {n} d'1 canvi.
 setup_review_before	Aquest fitxer ja s'havia carregat aquí abans.
 setup_review_open_orders	Hi ha comandes obertes: els tipus d'impost només canvien quan es tanquen.
 setup_review_tap	Les línies amb ✓ s'aplicaran: toca una línia per afegir-hi o treure'n el ✓. Una línia amb ? pregunta quina es vol dir: toca-la per triar.
@@ -2613,11 +2636,13 @@ setup_val_empty	buit
 setup_val_on	activat
 setup_val_off	desactivat
 setup_applied	Configuració carregada ({n} canvis). Per desfer-ho: Ajustos → Còpia → Desfés l'última importació de configuració.
+setup_applied_one	Configuració carregada (1 canvi). Per desfer-ho: Ajustos → Còpia → Desfés l'última importació de configuració.
 setup_saved	Fitxer de configuració desat.
 setup_save_failed	No s'ha pogut desar el fitxer de configuració.
 setup_nothing	Res d'aquest fitxer canvia aquesta botiga.
 setup_undone	Importació de configuració desfeta: {n} restaurats, {k} mantinguts perquè han canviat des d'aleshores.
 setup_first_summary	Vols carregar la configuració de «{shop}» preparada per {who}? Fa {n} canvis en aquesta botiga nova: {what}. El personal rebrà els seus PIN de tu més endavant.
+setup_first_summary_one	Vols carregar la configuració de «{shop}» preparada per {who}? Fa 1 canvi en aquesta botiga nova: {what}. El personal rebrà els seus PIN de tu més endavant.
 setup_load_it	Carrega-la
 setup_copy_opened	S'ha obert la còpia de configuració de {shop}. Tria-hi un PIN, fes els canvis i desa'ls com a fitxer a Ajustos → Còpia.
 setup_copy_name	{shop} (còpia de configuració)

@@ -339,6 +339,7 @@ chip_clear_credit	खोमा — उधारि एबा एडभान्�
 chip_missing_customer	सायखजानाय ग्राहक नुजायै — फिन सायख
 chip_no_customer	दासिम ग्राहक गैया — मुं लिर, अब्ला उधारिखौ सुदुं
 credit_summary_fmt	{} ग्राहक · खेवजानाय उधारि {} · दोनजानाय एडभान्स {}
+credit_summary_one	1 ग्राहक · खेवजानाय उधारि {} · दोनजानाय एडभान्स {}
 recent_label	दाखालि:
 kot_new_waiting	गोदान — नेथ'
 kot_preparing	बानाय गासिनो
@@ -573,7 +574,9 @@ drafts_empty	दासिमबो ड्राफ्ट गैया।
 drafts_card_kind	ड्राफ्ट
 drafts_card_no_lines	आइटम गैया
 drafts_card_lines	आइटम
+drafts_card_one_line	1 आइटम
 drafts_summary_fmt	{n} बेखेवनाय ड्राफ्ट
+drafts_summary_one	1 बेखेवनाय ड्राफ्ट
 drafts_cols_fmt	{n} खाम्फा
 note_gstin_ph	नोट / GSTIN / गोरोबथाइनि गोसोखां
 notes_attach_party	नोट आरो नांजाबनाय (सायखजानाय पार्टी)
@@ -687,6 +690,7 @@ pair_intro	सर्वर नागिर, एबा बेनि थं आर
 pair_resume_hint	सिगांनिफ्रायनो जोरा जाबाय — नोंनि दोकाननि PIN हो, एबा गुबुन दोकान जोरानो थाखाय “बे दोकानखौ बाव” नारसिन।
 queue_waiting	दोकान सिम सौहैनो नेथ' ({n}):
 queue_tries	{n} खेब नाजाबाय · जोबथा फिनहोनाय: {e}
+queue_tries_one	1 खेब नाजाबाय · जोबथा फिनहोनाय: {e}
 save_backup_copy	ब्याकआपनि कपि थिना दोन…
 backup_copy_saved	ब्याकआपनि कपि थिना दोनबाय — बे मेसिननि बायजो दोन (USB एबा गुबुन मेसिन)
 backup_copy_overdue	{n} सानसिम बे मेसिननिफ्राय ब्याकआपनि कपि बारहोआखै — सेटिं → ब्याकआप
@@ -1241,6 +1245,7 @@ choose_table	टेबुल सायख
 change_table	टेबुल सोलाय
 pick_table_banner	बे अर्डरनि थाखाय टेबुल सायख
 items_word	आइटम
+items_one	1 आइटम
 items_section	आइटम
 back_to_order	अर्डरआव उनफिन
 new_items_head	दासिम दैथाय होनाय नङा
@@ -1275,6 +1280,7 @@ creating_server	सर्वर बानाय गासिनो…
 setup_restoring	बेकाप फिननाय जागासिनो…
 setup_restored	फिननाय जाबाय — बे बेकापनि मालिक PIN जों अनलक खालाम।
 restore_pictures_missing	बे बेकआपआव जेबो फटो एबा फोनांजाबनाय फाइल गैया: {n} गोमानाय। Khaynjo Cloud आ जेखौ दोनो बेखौ फिनहोयो; दोकानि सेटआप फाइलआ फटोखौल' फिनहोयो।
+restore_pictures_missing_one	बे बेकआपआव जेबो फटो एबा फोनांजाबनाय फाइल गैया: 1 गोमानाय। Khaynjo Cloud आ जेखौ दोनो बेखौ फिनहोयो; दोकानि सेटआप फाइलआ फटोखौल' फिनहोयो।
 cloud_restore_files_missing	{n} फोनांजाबनाय फाइल फिनफैखिसै: बेफोरखौ जेब्लाबो Khaynjo Cloud आव दोनखानाय जाखिसै।
 split_help	मोनसे गेस्ट पैसा होनाय जामु सुदुं · {n} सायखबाय
 split_send_first	सिगां KOT दैथाय हो — खालि नुथांआव थाङनाय जामु आलादा बिलआव थाङनो हायो
@@ -1289,11 +1295,13 @@ printer_mode_first	गिबि जाखां
 printer_mode_all	गासैआव प्रिन्ट
 kot_show_area	जायगा
 dishes_n	{n} जामु
+dishes_one	1 जामु
 recipe_ph	रेसिपि (नांगौब्ला) — मोनसे पर्सन बाहायो: दान=0.2, पनीर=0.15
 reorder_ph	आरो बाय
 set_reorder	फिन बाय थाखो साजाय
 low_stock_alert	खम जागासिनो — थारैनो बाय: {items}
 unpriced_note	नोंनि मेनुआव {n} जामुनि दासिम बेसेन गैया — नों साजायनाय सिम बिल 0 आव जायो।
+unpriced_note_one	नोंनि मेनुआव 1 जामुनि दासिम बेसेन गैया — नों साजायनाय सिम बिल 0 आव जायो।
 show_unpriced	खालि बेसेन गैया जामु दिन्थि
 show_all_dishes	गासै जामु दिन्थि
 role_waiter	वेटर
@@ -1351,9 +1359,13 @@ msg_welcome_note	खुलुमबाय, {name} · {note}
 msg_welcome	खुलुमबाय, {name}
 msg_pins_locked_for	गोबांसिन भुल PIN — {secs} सेकेन्डनि थाखाय बन्द
 msg_wrong_owner_pin	गिबिनि PIN भुल — {left} खेब नाजानो थाबाय
+msg_wrong_owner_pin_one	गिबिनि PIN भुल — 1 खेब नाजानो थाबाय
 msg_add_staff_first	सिगां «टिम»आव मावुरि दाजाब, एबा गिबि महरै खुलि हो
 msg_selected_staff	सायखजानाय मावुरि
 msg_wrong_pin_for	{who} नि PIN भुल — {left} खेब नाजानो थाबाय
+msg_wrong_pin_for_one	{who} नि PIN भुल — 1 खेब नाजानो थाबाय
+msg_supplier_not_on_bill	{name} आ सप्लायार, ग्राहक नङा, अब्लाखायनो बे बिलआव गैया। मोनसे ग्राहक सायख एबा लिर, एबा पार्टीआव बिखौ मोननैबो होन्नानै चिन्हा हो।
+msg_customer_not_supplier	{name} आ ग्राहक, सप्लायार नङा। बिनिफ्राय उधारिआव बायनो पार्टीआव बिखौ मोननैबो होन्नानै चिन्हा हो।
 msg_owner_new_pin_first	सिगां गिबिया गोदान PIN साजायनो नांगौ
 msg_wrong_login	लगइन एबा पासवर्ड भुल
 msg_pair_this_device_first	सिगां बे मेसिनखौ दोकानजों जोरा
@@ -1427,6 +1439,9 @@ msg_paid_short	ग्राहकआ {paid} होबाय, नाथाय न
 msg_type_pay_amounts	नगद / UPI / कार्ड / उधारिआव रां लिर, अब्ला «पैसा ला»
 msg_parts_mismatch	बाहागोफोरनि गासै {parts}, नाथाय बिल {bill} — रांफोरखौ सोलाय
 msg_redeem_needs_customer	लयेल्टि, वालेट एबा भाउचार रिडिम खालामनो ग्राहक सायख
+msg_redeem_not_on_bill	रिडिम खालामनो लयेल्टि, वालेट एबा भाउचारा बे बिलजों गोरोबा। «रिडिम खोमा» सुदुं, फिन बाहाय, अब्ला «पैसा ला» सुदुं।
+msg_amend_split_needs_way	बे बिलखौ बाहागो बाहागो रां होनाय जादों। गोदान गासैबो रां माबोरै होनाय जादों बेखौ सुदुं (नगद, UPI, कार्ड एबा उधारि), अब्ला «सुधाय» सुदुं।
+msg_amend_credit_needs_customer	बे बिलआव ग्राहक गैया, अब्लाखायनो बेखौ उधारिआव दिनो हायै। रां होनाय गुबुन लामा सायख।
 msg_credit_needs_customer	उधारि बाहागोनि थाखाय ग्राहक नांगौ — मुं लिर एबा «सायख» सुदुं
 msg_payment_place	पैसा होनाय {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} थिना दोनबाय — काउन्टारआव दैथाय होगासिनो
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	क्लाउडजों गासैबो मिला�
 msg_cloud_sync_in_progress	सिंक जाखांदों…
 msg_cloud_paused_after_wipe	खोमानाय उनाव सिंक थादबाय — «ब्याकआप»आव «लाबोफिन» एबा «गोदानै जागाय» सायख।
 msg_cloud_not_backed_up	{n} सोलायनायनि ब्याकआप दासिमबो जायाखै।
+msg_cloud_one_not_backed_up	1 सोलायनायनि ब्याकआप दासिमबो जायाखै।
 msg_cloud_waiting_to_apply	{n} क्लाउड सोलायनाय बाहायनो नेथ'दों।
+msg_cloud_one_waiting_to_apply	1 क्लाउड सोलायनाय बाहायनो नेथ'दों।
 msg_cloud_unsent_and_waiting	{unsent} बेयाव दासिमबो दिहुनथाया, {n} क्लाउडनिफ्राय बाहायनो नेथ'दों।
 msg_cloud_sync_sent_received	क्लाउड सिंक: दिहुनथाबाय {n} · मोनबाय {total} · {state}
 msg_cloud_plan_live_size	लाइभ क्लाउड · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	क्लाउड कपिआव हाबा खाल�
 msg_cloud_clear_already	क्लाउड कपिआ बे तारिख सिम सिगांनिफ्राय खोमोरनाय जादोंसै।
 msg_cloud_clear_date	तारिखखौ YYYY-MM-DD महरै हो।
 msg_cloud_clear_done	{day} नि सिगांनि क्लाउड जारिमिन खोमोरनाय जादों: {n} एन्ट्रि खोमोरनाय, {mb} MB खालि जादों। बे डिभाइसआ गासैबो दोनो।
+msg_cloud_clear_done_one	{day} नि सिगांनि क्लाउड जारिमिन खोमोरनाय जादों: 1 एन्ट्रि खोमोरनाय, {mb} MB खालि जादों। बे डिभाइसआ गासैबो दोनो।
 msg_cloud_photos_done	क्लाउडनिफ्राय {n} फटो खोमोरनाय जादों। बेफोरा बे डिभाइसआव थायो।
+msg_cloud_photos_done_one	क्लाउडनिफ्राय 1 फटो खोमोरनाय जादों। बेयो बे डिभाइसआव थायो।
 msg_cloud_shop_done	क्लाउड दुकान खोमोरनाय जादों। बे दुकानआ क्लाउडनिफ्राय साइन आउट जादों आरो बेनि लेजारखौ बेयावनो दोनो।
 cloud_mode_restore	बेयाव फिन लाबो
 cloud_mode_view	थाखाय नायनो
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	गुबुन दोखान
 cloud_view_title	{shop} · थाखाय नायनो
 cloud_view_bills_hint	सानसिनि बिल, गोदान सिगां। नायनो मोनसेखौ हम।
 view_takings	{n} बिल · {amount}
+view_takings_one	1 बिल · {amount}
 view_tax_in	बेनि सिङाव खाजोना: {amount}
 view_voided	बातिल: {n} बिल, {amount}
+view_voided_one	बातिल: 1 बिल, {amount}
 view_refunded	फिन होनाय: {n} बिल, {amount}
+view_refunded_one	फिन होनाय: 1 बिल, {amount}
 view_by_payment	बेलायनाय बादि
 view_sold_most	बांसिन फान्नाय
 view_no_bills	बे सानाव बिल गैया।
@@ -2596,6 +2618,7 @@ setup_open_copy	सेटआप कपि खेव…
 setup_copy_banner	बेयो {shop} नि सेटआप कपि। बेयो बिल लाया आरो नोंखाय क्लाउडआव थांआ। सोलायनायफोर खालाम, उनाव बिसोरखौ फाइल महराव थिना दोनना दोकानआव दैथाय।
 setup_review_title	फाइलआ मा सोलायो नायनानै नाय
 setup_review_from	{who} निफ्राय, {when} आव बानायनाय। ✓ दिनथिनाय: {m} सोलायनायनिफ्राय {n}।
+setup_review_from_one	{who} निफ्राय, {when} आव बानायनाय। ✓ दिनथिनाय: 1 सोलायनायनिफ्राय {n}।
 setup_review_before	बे फाइलखौ सिगाङावबो बेयाव ल'ड खालामनाय जादोंमोन।
 setup_review_open_orders	खायसे अर्डार खेवनाय दं: बिसोरखौ बन्द खालामनायनि उनावलासे करनि हार सोलायगोन।
 setup_review_tap	✓ थानाय सारिफोरखौ बाहायगोन: ✓ दाजाबनो एबा बोखारनो सारियाव हमथि। ? थानाय सारिआ बबेखौ बुंनो सानो सोंदों: बासिखनो बेयाव हमथि।
@@ -2613,11 +2636,13 @@ setup_val_empty	लांदां
 setup_val_on	अन
 setup_val_off	अफ
 setup_applied	सेटआप ल'ड जाबाय ({n} सोलायनाय)। फिन लानो: सेटिं → ब्याकआप → जोबथा सेटआप इमपर्टखौ फिन ला।
+setup_applied_one	सेटआप ल'ड जाबाय (1 सोलायनाय)। फिन लानो: सेटिं → ब्याकआप → जोबथा सेटआप इमपर्टखौ फिन ला।
 setup_saved	सेटआप फाइल थिना दोनबाय।
 setup_save_failed	सेटआप फाइल थिना दोनो हायाखै।
 setup_nothing	बे फाइलनि जेबोबा बे दोकानखौ सोलाया।
 setup_undone	सेटआप इमपर्ट फिन लाबाय: {n} आगोलनि बादि खालामबाय, {k} थिना दोनबाय मानोना बिसोर बेनि उनाव सोलायबाय।
 setup_first_summary	{who} जों बानायनाय “{shop}” नि सेटआपखौ ल'ड खालामनो? बेयो बे गोदान दोकानआव {n} सोलायनाय खालामगोन: {what}। मावुरिफोरा बिसोरनि PIN उनाव नोंनिफ्राय मोनगोन।
+setup_first_summary_one	{who} जों बानायनाय “{shop}” नि सेटआपखौ ल'ड खालामनो? बेयो बे गोदान दोकानआव 1 सोलायनाय खालामगोन: {what}। मावुरिफोरा बिसोरनि PIN उनाव नोंनिफ्राय मोनगोन।
 setup_load_it	ल'ड खालाम
 setup_copy_opened	{shop} नि सेटआप कपि खेवबाय। बेनि थाखाय मोनसे PIN सायख, सोलायनायफोर खालाम, उनाव बिसोरखौ सेटिं → ब्याकआपआव फाइल महराव थिना दोन।
 setup_copy_name	{shop} (सेटआप कपि)

@@ -339,6 +339,7 @@ chip_clear_credit	vyrovnané — Úver alebo záloha
 chip_missing_customer	Chýba vybraný zákazník – vyberte ho znova
 chip_no_customer	Zatiaľ žiadny zákazník – zadajte meno a potom klepnite na Kredit
 credit_summary_fmt	{} zákazníkov · otvorený kredit {} · držané zálohy {}
+credit_summary_one	1 zákazník · otvorený kredit {} · držané zálohy {}
 recent_label	Nedávne:
 kot_new_waiting	NOVINKA — čakanie
 kot_preparing	PRÍPRAVA
@@ -573,7 +574,9 @@ drafts_empty	Zatiaľ žiadne koncepty.
 drafts_card_kind	Koncept
 drafts_card_no_lines	Žiadne položky
 drafts_card_lines	položiek
+drafts_card_one_line	1 položka
 drafts_summary_fmt	Otvorené koncepty: {n}
+drafts_summary_one	Otvorené koncepty: 1
 drafts_cols_fmt	{n} stĺp.
 note_gstin_ph	Poznámka / GSTIN / pripomienka dohody
 notes_attach_party	Poznámky a prílohy (vybraný zákazník alebo dodávateľ)
@@ -687,6 +690,7 @@ pair_intro	Nájdite server alebo zadajte jeho adresu a párovací kód.
 pair_resume_hint	Už spárované — zadajte PIN svojho obchodu, alebo ťuknite na „Zabudnite na tento obchod“ a spárujte iný.
 queue_waiting	Čaká na príchod do obchodu ({n}):
 queue_tries	Vyskúšané {n} krát · posledná odpoveď: {e}
+queue_tries_one	Vyskúšané raz · posledná odpoveď: {e}
 save_backup_copy	Uložiť záložnú kópiu…
 backup_copy_saved	Záložná kópia bola uložená – ponechajte ju mimo tohto zariadenia (kľúč USB alebo iné zariadenie)
 backup_copy_overdue	{n} dní neopustila toto zariadenie žiadna záložná kópia — Nastavenia → Záloha
@@ -1241,6 +1245,7 @@ choose_table	Vyberte si jedálenský stôl
 change_table	Vymeňte jedálenský stôl
 pick_table_banner	Vyberte si jedálenský stôl pre túto objednávku
 items_word	položky
+items_one	1 položka
 items_section	Položky
 back_to_order	Späť k objednávke
 new_items_head	Zatiaľ neodoslané
@@ -1275,6 +1280,7 @@ creating_server	Vytvára sa server…
 setup_restoring	Obnovuje sa záloha…
 setup_restored	Obnovené — odomknite PIN vlastníka z tej zálohy.
 restore_pictures_missing	Táto záloha neobsahuje fotky ani priložené súbory: {n} chýba. Khaynjo Cloud vráti, čo uchováva; súbor s nastavením obchodu vráti len fotky.
+restore_pictures_missing_one	Táto záloha neobsahuje fotky ani priložené súbory: 1 chýba. Khaynjo Cloud vráti, čo uchováva; súbor s nastavením obchodu vráti len fotky.
 cloud_restore_files_missing	{n} priložených súborov sa nevrátilo: nikdy neboli uložené v Khaynjo Cloud.
 split_help	Ťuknite na jedlá, za ktoré jeden hosť zaplatí · {n} vybral
 split_send_first	Najprv pošlite KOT — na samostatný účet môže ísť iba riad, ktorý má kuchyňa
@@ -1289,11 +1295,13 @@ printer_mode_first	Najprv to funguje
 printer_mode_all	Tlač na všetky
 kot_show_area	Oblasť
 dishes_n	{n} jedál
+dishes_one	1 jedlo
 recipe_ph	Recept (voliteľné) – jedna porcia používa: Ryža=0,2, Paneer=0,15
 reorder_ph	Kúpte viac na
 set_reorder	Nastaviť úroveň zmeny poradia
 low_stock_alert	Dochádza – kúpte čoskoro: {items}
 unpriced_note	{n} jedál vo vašom jedálnom lístku zatiaľ nemá žiadnu cenu – účtujú sa za 0, kým si ju nenastavíte.
+unpriced_note_one	1 jedlo vo vašom jedálnom lístku zatiaľ nemá žiadnu cenu – účtuje sa za 0, kým si ju nenastavíte.
 show_unpriced	Zobraziť iba jedlá bez ceny
 show_all_dishes	Zobraziť všetky jedlá
 role_waiter	Čašník
@@ -1351,9 +1359,13 @@ msg_welcome_note	Vitajte, {name} · {note}
 msg_welcome	Vitajte, {name}
 msg_pins_locked_for	Príliš veľa nesprávnych PIN-ov — zamknuté na {secs} s
 msg_wrong_owner_pin	Nesprávny PIN vlastníka — zostáva pokusov: {left}
+msg_wrong_owner_pin_one	Nesprávny PIN vlastníka — zostáva pokusov: 1
 msg_add_staff_first	Najprv pridajte personál v časti «Tím» alebo odomknite ako vlastník
 msg_selected_staff	vybraná osoba
 msg_wrong_pin_for	Nesprávny PIN ({who}) — zostáva pokusov: {left}
+msg_wrong_pin_for_one	Nesprávny PIN ({who}) — zostáva pokusov: 1
+msg_supplier_not_on_bill	{name} je dodávateľ, nie zákazník, preto nie je na tomto účte. Vyberte alebo napíšte zákazníka, alebo ho v Stranách označte ako Obaja.
+msg_customer_not_supplier	{name} je zákazník, nie dodávateľ. Ak od neho chcete nakupovať na účet, označte ho v Stranách ako Obaja.
 msg_owner_new_pin_first	Vlastník musí najprv nastaviť nový PIN
 msg_wrong_login	Nesprávne prihlasovacie meno alebo heslo
 msg_pair_this_device_first	Najprv spárujte toto zariadenie s obchodom
@@ -1427,6 +1439,9 @@ msg_paid_short	Zaplatené {paid}, ale hotovostná časť a prepitné vyžadujú 
 msg_type_pay_amounts	Zadajte sumy do polí Hotovosť / UPI / Karta / Na účet, potom «Prijmite platbu»
 msg_parts_mismatch	Časti dávajú spolu {parts}, ale účet je {bill} — upravte sumy
 msg_redeem_needs_customer	Vyberte zákazníka, aby ste mohli uplatniť vernostné body, peňaženku alebo voucher
+msg_redeem_not_on_bill	Vernostné body, peňaženka alebo voucher na uplatnenie nesedia s týmto účtom. Ťuknite na Vymazať uplatnenie, použite ho znova a potom na Prijmite platbu.
+msg_amend_split_needs_way	Tento účet bol zaplatený po častiach. Ťuknite, ako bol zaplatený nový súčet (Hotovosť, UPI, kard alebo Na účet), a potom na Zmeniť.
+msg_amend_credit_needs_customer	Tento účet nemá zákazníka, preto nemôže ísť Na účet. Vyberte iný spôsob, akým bol zaplatený.
 msg_credit_needs_customer	Časť «Na účet» vyžaduje zákazníka — zadajte meno alebo ťuknite na «Vyberať»
 msg_payment_place	Platba {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} uložené — odosiela sa na pult
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	Synchronizované s cloudom.
 msg_cloud_sync_in_progress	Prebieha synchronizácia…
 msg_cloud_paused_after_wipe	Synchronizácia pozastavená po vymazaní — zvoľte «Obnoviť» alebo «Začnite odznova» v sekcii «Zálohovanie».
 msg_cloud_not_backed_up	Zmeny, ktoré ešte nie sú zálohované: {n}.
+msg_cloud_one_not_backed_up	Zmeny, ktoré ešte nie sú zálohované: 1.
 msg_cloud_waiting_to_apply	Zmeny z cloudu čakajúce na použitie: {n}.
+msg_cloud_one_waiting_to_apply	Zmeny z cloudu čakajúce na použitie: 1.
 msg_cloud_unsent_and_waiting	Neodoslané lokálne: {unsent}, čaká na použitie z cloudu: {n}.
 msg_cloud_sync_sent_received	Synchronizácia cloudu: odoslané {n} · prijaté {total} · {state}
 msg_cloud_plan_live_size	Živý cloud · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	Pracuje sa na kópii v cloude…
 msg_cloud_clear_already	Kópia v cloude je už vymazaná do toho dátumu.
 msg_cloud_clear_date	Zadajte dátum ako YYYY-MM-DD.
 msg_cloud_clear_done	História v cloude pred {day} vymazaná: odstránené záznamy: {n}, uvoľnené {mb} MB. Toto zariadenie si ponechá všetko.
+msg_cloud_clear_done_one	História v cloude pred {day} vymazaná: odstránené záznamy: 1, uvoľnené {mb} MB. Toto zariadenie si ponechá všetko.
 msg_cloud_photos_done	Z cloudu odstránené fotky: {n}. Zostávajú na tomto zariadení.
+msg_cloud_photos_done_one	Z cloudu odstránené fotky: 1. Zostáva na tomto zariadení.
 msg_cloud_shop_done	Obchod v cloude odstránený. Tento obchod je odhlásený z cloudu a knihy si drží tu.
 cloud_mode_restore	Obnoviť tu
 cloud_mode_view	Len zobraziť
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	Iné obchody
 cloud_view_title	{shop} · len zobraziť
 cloud_view_bills_hint	Účty za deň, najnovšie prvé. Ťuknite na jeden a zobrazte ho.
 view_takings	Účty: {n} · {amount}
+view_takings_one	Účty: 1 · {amount}
 view_tax_in	Daň v nich: {amount}
 view_voided	Stornované: účty {n}, {amount}
+view_voided_one	Stornované: účty 1, {amount}
 view_refunded	Vrátené: účty {n}, {amount}
+view_refunded_one	Vrátené: účty 1, {amount}
 view_by_payment	Podľa platby
 view_sold_most	Najpredávanejšie
 view_no_bills	V tento deň nie sú žiadne účty.
@@ -2596,6 +2618,7 @@ setup_open_copy	Otvoriť kópiu nastavenia…
 setup_copy_banner	Toto je kópia nastavenia obchodu {shop}. Nevystavuje účty a nikdy nejde do cloudu. Urobte zmeny, uložte ich ako súbor a pošlite ho obchodu.
 setup_review_title	Skontrolujte, čo súbor mení
 setup_review_from	Od {who}, vytvorené {when}. Označené ✓: {n} z {m} zmien.
+setup_review_from_one	Od {who}, vytvorené {when}. Označené ✓: {n} z 1 zmeny.
 setup_review_before	Tento súbor tu už bol načítaný.
 setup_review_open_orders	Niektoré objednávky sú otvorené: daňové sadzby sa zmenia až po ich uzavretí.
 setup_review_tap	Riadky s ✓ sa použijú: klepnutím na riadok pridáte alebo odstránite jeho ✓. Riadok s ? sa pýta, čo sa myslí: klepnite naň a vyberte.
@@ -2613,11 +2636,13 @@ setup_val_empty	prázdne
 setup_val_on	zapnuté
 setup_val_off	vypnuté
 setup_applied	Nastavenie načítané ({n} zmien). Vrátenie: Nastavenia → Záloha → Vrátiť späť posledný import nastavenia.
+setup_applied_one	Nastavenie načítané (1 zmena). Vrátenie: Nastavenia → Záloha → Vrátiť späť posledný import nastavenia.
 setup_saved	Súbor nastavenia uložený.
 setup_save_failed	Súbor nastavenia sa nepodarilo uložiť.
 setup_nothing	Nič v tomto súbore tento obchod nemení.
 setup_undone	Import nastavenia vrátený späť: {n} obnovených, {k} ponechaných, lebo sa medzitým zmenili.
 setup_first_summary	Načítať nastavenie „{shop}“, ktoré pripravil {who}? Urobí {n} zmien v tomto novom obchode: {what}. Personál dostane svoje PIN od vás neskôr.
+setup_first_summary_one	Načítať nastavenie „{shop}“, ktoré pripravil {who}? Urobí 1 zmenu v tomto novom obchode: {what}. Personál dostane svoje PIN od vás neskôr.
 setup_load_it	Načítať
 setup_copy_opened	Kópia nastavenia obchodu {shop} je otvorená. Zvoľte pre ňu PIN, urobte zmeny a potom ich uložte ako súbor v Nastavenia → Záloha.
 setup_copy_name	{shop} (kópia nastavenia)

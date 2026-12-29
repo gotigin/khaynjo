@@ -339,6 +339,7 @@ chip_clear_credit	נקה — אשראי או קח מקדמה
 chip_missing_customer	הלקוח שנבחר חסר — בחרו שוב
 chip_no_customer	עדיין אין לקוח — הקלידו שם, ואז הקישו אשראי
 credit_summary_fmt	{} לקוחות · אשראי פתוח {} · מקדמות שנשמרו {}
+credit_summary_one	לקוח אחד · אשראי פתוח {} · מקדמות שנשמרו {}
 recent_label	אחרונים:
 kot_new_waiting	חדש — ממתין
 kot_preparing	בהכנה
@@ -573,7 +574,9 @@ drafts_empty	אין עדיין טיוטות.
 drafts_card_kind	טיוטה
 drafts_card_no_lines	אין שורות
 drafts_card_lines	שורות
+drafts_card_one_line	שורה אחת
 drafts_summary_fmt	{n} טיוטות פתוחות
+drafts_summary_one	טיוטה פתוחה אחת
 drafts_cols_fmt	{n} עמודות
 note_gstin_ph	הערה / GSTIN / תזכורת הסכם
 notes_attach_party	הערות וקבצים (הצד שנבחר)
@@ -687,6 +690,7 @@ pair_intro	מצאו את השרת, או הקלידו את הכתובת ואת ק
 pair_resume_hint	כבר מזווג — הזן את ה-PIN של החנות שלך, או לחץ על “שכח את החנות הזו” כדי לזווג חנות אחרת.
 queue_waiting	ממתין להגיע לחנות ({n}):
 queue_tries	נוסה {n} פעמים · תשובה אחרונה: {e}
+queue_tries_one	נוסה פעם אחת · תשובה אחרונה: {e}
 save_backup_copy	שמור עותק גיבוי…
 backup_copy_saved	עותק הגיבוי נשמר — שמרו אותו מחוץ למכשיר הזה (דיסק און קי או מכשיר אחר)
 backup_copy_overdue	אף עותק גיבוי לא יצא מהמכשיר הזה כבר {n} ימים — הגדרות → גיבוי
@@ -1241,6 +1245,7 @@ choose_table	בחרו שולחן
 change_table	החלף שולחן
 pick_table_banner	בחרו שולחן להזמנה הזו
 items_word	פריטים
+items_one	פריט אחד
 items_section	פריטים
 back_to_order	חזרה להזמנה
 new_items_head	עדיין לא נשלח
@@ -1275,6 +1280,7 @@ creating_server	יוצר שרת…
 setup_restoring	משחזרים גיבוי…
 setup_restored	שוחזר — בטל נעילה עם PIN הבעלים מאותו גיבוי.
 restore_pictures_missing	בגיבוי הזה אין תמונות או קבצים מצורפים: חסרים {n}. Khaynjo Cloud מחזיר את מה שהוא שומר; קובץ הגדרות החנות מחזיר רק תמונות.
+restore_pictures_missing_one	בגיבוי הזה אין תמונות או קבצים מצורפים: חסר 1. Khaynjo Cloud מחזיר את מה שהוא שומר; קובץ הגדרות החנות מחזיר רק תמונות.
 cloud_restore_files_missing	{n} קבצים מצורפים לא חזרו: הם מעולם לא נשמרו ב-Khaynjo Cloud.
 split_help	הקישו על המנות שאורח אחד משלם עליהן · {n} נבחרו
 split_send_first	שלחו קודם KOT — רק מנות שהמטבח כבר קיבל יכולות לעבור לחשבון נפרד
@@ -1289,11 +1295,13 @@ printer_mode_first	הראשונה שעובדת
 printer_mode_all	הדפס בכולן
 kot_show_area	אזור
 dishes_n	{n} מנות
+dishes_one	מנה אחת
 recipe_ph	מתכון (לא חובה) — מנה אחת משתמשת: אורז=0.2, Paneer=0.15
 reorder_ph	קנו עוד ב־
 set_reorder	קבע רמת הזמנה מחדש
 low_stock_alert	המלאי יורד — קנו בקרוב: {items}
 unpriced_note	ל־{n} מנות בתפריט שלכם עדיין אין מחיר — הן מחויבות ב־0 עד שתקבעו אחד.
+unpriced_note_one	למנה אחת בתפריט שלכם עדיין אין מחיר — היא מחויבת ב־0 עד שתקבעו אחד.
 show_unpriced	הצג רק מנות בלי מחיר
 show_all_dishes	הצג את כל המנות
 role_waiter	מלצר
@@ -1351,9 +1359,13 @@ msg_welcome_note	ברוכים הבאים, {name} · {note}
 msg_welcome	ברוכים הבאים, {name}
 msg_pins_locked_for	יותר מדי קודי PIN שגויים — נעול ל־{secs} שניות
 msg_wrong_owner_pin	PIN בעלים שגוי — נותרו {left} ניסיונות
+msg_wrong_owner_pin_one	PIN בעלים שגוי — נותר ניסיון אחד
 msg_add_staff_first	הוסיפו קודם אנשי צוות במסך «צוות», או פתחו בתור «בעלים»
 msg_selected_staff	איש הצוות שנבחר
 msg_wrong_pin_for	PIN שגוי עבור {who} — נותרו {left} ניסיונות
+msg_wrong_pin_for_one	PIN שגוי עבור {who} — נותר ניסיון אחד
+msg_supplier_not_on_bill	{name} הוא ספק ולא לקוח, ולכן אינו בחשבון הזה. בחרו או הקלידו לקוח, או סמנו אותו כ"שניהם" בצדדים.
+msg_customer_not_supplier	{name} הוא לקוח ולא ספק. כדי לקנות ממנו בהקפה, סמנו אותו כ"שניהם" בצדדים.
 msg_owner_new_pin_first	על הבעלים לקבוע PIN חדש קודם
 msg_wrong_login	שם משתמש או סיסמה שגויים
 msg_pair_this_device_first	זווגו קודם את המכשיר הזה עם החנות
@@ -1427,6 +1439,9 @@ msg_paid_short	הלקוח שילם {paid}, אבל חלק המזומן והטיפ
 msg_type_pay_amounts	הקלידו סכומים בשדות מזומן / UPI / כרטיס / אשראי, ואז «גבה תשלום»
 msg_parts_mismatch	סכום החלקים {parts} אבל החשבון {bill} — תקנו את הסכומים
 msg_redeem_needs_customer	בחרו לקוח כדי לממש נקודות נאמנות, ארנק או שובר
+msg_redeem_not_on_bill	נקודות הנאמנות, הארנק או השובר למימוש אינם תואמים לחשבון הזה. הקישו נקה מימוש, החילו שוב ואז גבה תשלום.
+msg_amend_split_needs_way	החשבון הזה שולם בחלקים. הקישו איך שולם הסכום החדש (מזומן, UPI, כרטיס או אשראי), ואז תקן.
+msg_amend_credit_needs_customer	לחשבון הזה אין לקוח, ולכן אי אפשר לרשום אותו באשראי. בחרו דרך תשלום אחרת.
 msg_credit_needs_customer	חלק האשראי דורש לקוח — הקלידו שם או הקישו «בחר»
 msg_payment_place	תשלום {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} נשמר — שולחים לדלפק
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	מעודכן מול הענן.
 msg_cloud_sync_in_progress	הסנכרון מתבצע…
 msg_cloud_paused_after_wipe	הסנכרון הושהה אחרי המחיקה — «שחזר» או «התחל מחדש» ב«גיבוי».
 msg_cloud_not_backed_up	שינויים שעדיין לא גובו: {n}.
+msg_cloud_one_not_backed_up	שינויים שעדיין לא גובו: 1.
 msg_cloud_waiting_to_apply	שינויים מהענן שממתינים להחלה: {n}.
+msg_cloud_one_waiting_to_apply	שינויים מהענן שממתינים להחלה: 1.
 msg_cloud_unsent_and_waiting	לא נשלחו מקומית: {unsent}, ממתינים להחלה מהענן: {n}.
 msg_cloud_sync_sent_received	סנכרון ענן: נשלחו {n} · התקבלו {total} · {state}
 msg_cloud_plan_live_size	ענן חי · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	עובדים על העותק בענן…
 msg_cloud_clear_already	העותק בענן כבר נוקה עד לתאריך הזה.
 msg_cloud_clear_date	הזינו את התאריך בצורה YYYY-MM-DD.
 msg_cloud_clear_done	ההיסטוריה בענן לפני {day} נוקתה: הוסרו {n} רשומות, התפנו {mb} MB. המכשיר הזה שומר הכול.
+msg_cloud_clear_done_one	ההיסטוריה בענן לפני {day} נוקתה: הוסרה רשומה אחת, התפנו {mb} MB. המכשיר הזה שומר הכול.
 msg_cloud_photos_done	{n} תמונות נמחקו מהענן. הן נשארות במכשיר הזה.
+msg_cloud_photos_done_one	תמונה אחת נמחקה מהענן. היא נשארת במכשיר הזה.
 msg_cloud_shop_done	החנות בענן נמחקה. החנות הזו נותקה מהענן ושומרת את הספרים שלה כאן.
 cloud_mode_restore	שחזור כאן
 cloud_mode_view	צפייה בלבד
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	חנויות אחרות
 cloud_view_title	{shop} · צפייה בלבד
 cloud_view_bills_hint	חשבונות היום, החדשים קודם. הקישו על אחד כדי לראות אותו.
 view_takings	{n} חשבונות · {amount}
+view_takings_one	חשבון אחד · {amount}
 view_tax_in	מס כלול: {amount}
 view_voided	מבוטלים: {n} חשבונות, {amount}
+view_voided_one	מבוטלים: חשבון אחד, {amount}
 view_refunded	הוחזרו: {n} חשבונות, {amount}
+view_refunded_one	הוחזרו: חשבון אחד, {amount}
 view_by_payment	לפי אמצעי תשלום
 view_sold_most	הנמכרים ביותר
 view_no_bills	אין חשבונות ביום הזה.
@@ -2596,6 +2618,7 @@ setup_open_copy	פתיחת עותק הקמה…
 setup_copy_banner	זהו עותק הקמה של {shop}. הוא לא מפיק חשבונות ואף פעם לא עולה לענן. בצעו את השינויים, שמרו אותם כקובץ ושלחו אותו לחנות.
 setup_review_title	בדקו מה הקובץ משנה
 setup_review_from	מאת {who}, נוצר {when}. מסומנים ✓: {n} מתוך {m} שינויים.
+setup_review_from_one	מאת {who}, נוצר {when}. מסומנים ✓: {n} מתוך שינוי אחד.
 setup_review_before	הקובץ הזה כבר נטען כאן בעבר.
 setup_review_open_orders	יש הזמנות פתוחות: שיעורי המס ישתנו רק אחרי שייסגרו.
 setup_review_tap	שורות עם ✓ יוחלו: הקישו על שורה כדי להוסיף או להסיר את ה-✓ שלה. שורה עם ? שואלת למה הכוונה: הקישו עליה כדי לבחור.
@@ -2613,11 +2636,13 @@ setup_val_empty	ריק
 setup_val_on	פעיל
 setup_val_off	כבוי
 setup_applied	ההקמה נטענה ({n} שינויים). כדי לבטל: הגדרות → גיבוי → ביטול ייבוא ההקמה האחרון.
+setup_applied_one	ההקמה נטענה (שינוי אחד). כדי לבטל: הגדרות → גיבוי → ביטול ייבוא ההקמה האחרון.
 setup_saved	קובץ ההקמה נשמר.
 setup_save_failed	לא ניתן היה לשמור את קובץ ההקמה.
 setup_nothing	שום דבר בקובץ הזה לא משנה את החנות הזו.
 setup_undone	ייבוא ההקמה בוטל: {n} הוחזרו, {k} נשארו כי השתנו מאז.
 setup_first_summary	לטעון את ההקמה של “{shop}” שהכין {who}? היא מבצעת {n} שינויים בחנות החדשה: {what}. הצוות יקבל ממך את קודי ה-PIN מאוחר יותר.
+setup_first_summary_one	לטעון את ההקמה של “{shop}” שהכין {who}? היא מבצעת שינוי אחד בחנות החדשה: {what}. הצוות יקבל ממך את קודי ה-PIN מאוחר יותר.
 setup_load_it	טעינה
 setup_copy_opened	עותק ההקמה של {shop} נפתח. בחרו לו PIN, בצעו את השינויים ושמרו אותם כקובץ בהגדרות → גיבוי.
 setup_copy_name	{shop} (עותק הקמה)

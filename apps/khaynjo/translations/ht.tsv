@@ -339,6 +339,7 @@ chip_clear_credit	efase — Kredi oswa pran avans
 chip_missing_customer	Kliyan chwazi a pa la — chwazi ankò
 chip_no_customer	Pa gen kliyan ankò — ekri yon non, epi peze Kredi
 credit_summary_fmt	{} kliyan · kredi ouvè {} · avans kenbe {}
+credit_summary_one	1 kliyan · kredi ouvè {} · avans kenbe {}
 recent_label	Resan:
 kot_new_waiting	NOUVO — ap tann
 kot_preparing	Y AP PREPARE
@@ -573,7 +574,9 @@ drafts_empty	Poko gen bouyon.
 drafts_card_kind	Bouyon
 drafts_card_no_lines	Pa gen liy
 drafts_card_lines	liy
+drafts_card_one_line	1 liy
 drafts_summary_fmt	{n} bouyon ouvè
+drafts_summary_one	1 bouyon ouvè
 drafts_cols_fmt	{n} kolòn
 note_gstin_ph	Nòt / GSTIN / rapèl akò
 notes_attach_party	Nòt ak atachman (patnè chwazi)
@@ -687,6 +690,7 @@ pair_intro	Chèche sèvè a, oswa ekri adrès li ak kòd makonnen an.
 pair_resume_hint	Deja makonnen — antre PIN boutik ou a, oswa peze “Bliye boutik sa a” pou makonnen yon lòt.
 queue_waiting	Ap tann rive nan boutik la ({n}):
 queue_tries	Eseye {n} fwa · dènye repons: {e}
+queue_tries_one	Eseye 1 fwa · dènye repons: {e}
 save_backup_copy	Sove yon kopi sovgad…
 backup_copy_saved	Kopi sovgad sove — kenbe l deyò aparèy sa a (yon kle USB oswa yon lòt aparèy)
 backup_copy_overdue	Okenn kopi sovgad pa kite aparèy sa a depi {n} jou — Paramèt → Sovgad
@@ -1241,6 +1245,7 @@ choose_table	Chwazi yon tab
 change_table	Chanje tab
 pick_table_banner	Chwazi yon tab pou kòmand sa a
 items_word	atik
+items_one	1 atik
 items_section	Atik
 back_to_order	Retou nan kòmand
 new_items_head	Poko voye
@@ -1275,6 +1280,7 @@ creating_server	Ap kreye sèvè…
 setup_restoring	Ap retabli kopi…
 setup_restored	Retabli — debloke ak PIN Pwopriyetè nan kopi sa a.
 restore_pictures_missing	Backup sa a pa gen foto ni fichye ki atache: {n} manke. Khaynjo Cloud ramene sa li kenbe; yon fichye konfigirasyon boutik ramene foto sèlman.
+restore_pictures_missing_one	Backup sa a pa gen foto ni fichye ki atache: 1 manke. Khaynjo Cloud ramene sa li kenbe; yon fichye konfigirasyon boutik ramene foto sèlman.
 cloud_restore_files_missing	{n} fichye ki atache pa tounen: yo pa t janm sove nan Khaynjo Cloud.
 split_help	Peze plat yon envite ap peye · {n} chwazi
 split_send_first	Voye KOT anvan — sèlman plat kwizin nan deja genyen ka ale sou yon kont apa
@@ -1289,11 +1295,13 @@ printer_mode_first	Premye ki mache
 printer_mode_all	Enprime sou tout
 kot_show_area	Zòn
 dishes_n	{n} plat
+dishes_one	1 plat
 recipe_ph	Resèt (opsyonèl) — yon pòsyon sèvi: Rice=0.2, Paneer=0.15
 reorder_ph	Achte plis nan
 set_reorder	Mete nivo rekòmand
 low_stock_alert	Ap fini — achte byento: {items}
 unpriced_note	{n} plat nan meni ou poko gen pri — yo chaje a 0 jiskaske ou mete youn.
+unpriced_note_one	1 plat nan meni ou poko gen pri — li chaje a 0 jiskaske ou mete youn.
 show_unpriced	Montre sèlman plat san pri
 show_all_dishes	Montre tout plat
 role_waiter	Sèvitè
@@ -1351,9 +1359,13 @@ msg_welcome_note	Byenvini, {name} · {note}
 msg_welcome	Byenvini, {name}
 msg_pins_locked_for	Twòp PIN ki pa bon — bloke pou {secs} segonn
 msg_wrong_owner_pin	PIN Pwopriyetè a pa bon — {left} esè ki rete
+msg_wrong_owner_pin_one	PIN Pwopriyetè a pa bon — 1 esè ki rete
 msg_add_staff_first	Ajoute anplwaye nan «Ekip» anvan, oswa debloke kòm Pwopriyetè
 msg_selected_staff	anplwaye ki chwazi a
 msg_wrong_pin_for	PIN pa bon pou {who} — {left} esè ki rete
+msg_wrong_pin_for_one	PIN pa bon pou {who} — 1 esè ki rete
+msg_supplier_not_on_bill	{name} se yon founisè, pa yon kliyan, kidonk li pa sou fakti sa a. Chwazi oswa tape yon kliyan, oswa make l Tou de nan Patnè.
+msg_customer_not_supplier	{name} se yon kliyan, pa yon founisè. Pou achte kredi nan men l, make l Tou de nan Patnè.
 msg_owner_new_pin_first	Pwopriyetè a dwe mete yon nouvo PIN anvan
 msg_wrong_login	Non itilizatè oswa modpas la pa bon
 msg_pair_this_device_first	Makonnen aparèy sa a ak boutik la anvan
@@ -1427,6 +1439,9 @@ msg_paid_short	Kliyan an peye {paid} men pati kach la ak poubwa a bezwen {need}
 msg_type_pay_amounts	Ekri montan yo nan Kach / UPI / Kat / Kredi, epi «Pran peman»
 msg_parts_mismatch	Pati yo bay {parts} men kont lan se {bill} — ajiste montan yo
 msg_redeem_needs_customer	Chwazi yon kliyan pou echanje pwen fidelite, bous oswa bon
+msg_redeem_not_on_bill	Pwen fidelite, bous oswa bon pou echanje a pa koresponn ak kont sa a. Tape Efase echanj, aplike l ankò, epi Pran peman.
+msg_amend_split_needs_way	Kont sa a te peye an plizyè pati. Tape kijan nouvo total la te peye (Kach, UPI, Kat oswa Kredi), epi Korije.
+msg_amend_credit_needs_customer	Kont sa a pa gen kliyan, kidonk li pa ka mete sou kredi. Chwazi yon lòt fason li te peye.
 msg_credit_needs_customer	Pati Kredi a bezwen yon kliyan — ekri yon non oswa «Chwazi» youn
 msg_payment_place	Peman {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} anrejistre — n ap voye l nan kontwa a
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	Ajou ak nwaj la.
 msg_cloud_sync_in_progress	Senkwonizasyon ap fèt…
 msg_cloud_paused_after_wipe	Senkwonizasyon an kanpe apre efasman an — chwazi Remete oswa Kòmanse de zewo nan Sovgad.
 msg_cloud_not_backed_up	Chanjman ki poko fè sovgad: {n}.
+msg_cloud_one_not_backed_up	Chanjman ki poko fè sovgad: 1.
 msg_cloud_waiting_to_apply	Chanjman nwaj k ap tann pou aplike: {n}.
+msg_cloud_one_waiting_to_apply	Chanjman nwaj k ap tann pou aplike: 1.
 msg_cloud_unsent_and_waiting	{unsent} poko voye sou aparèy la, {n} ap tann pou aplike soti nan nwaj la.
 msg_cloud_sync_sent_received	Senkwonizasyon nwaj: voye {n} · resevwa {total} · {state}
 msg_cloud_plan_live_size	Nwaj an dirèk · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	N ap travay sou kopi nan nwaj la…
 msg_cloud_clear_already	Kopi nan nwaj la deja efase jiska dat sa a.
 msg_cloud_clear_date	Antre dat la tankou YYYY-MM-DD.
 msg_cloud_clear_done	Istwa nwaj anvan {day} efase: {n} antre retire, {mb} MB libere. Aparèy sa a kenbe tout.
+msg_cloud_clear_done_one	Istwa nwaj anvan {day} efase: 1 antre retire, {mb} MB libere. Aparèy sa a kenbe tout.
 msg_cloud_photos_done	{n} foto efase nan nwaj la. Yo rete sou aparèy sa a.
+msg_cloud_photos_done_one	1 foto efase nan nwaj la. Li rete sou aparèy sa a.
 msg_cloud_shop_done	Boutik nan nwaj la efase. Boutik sa a dekonekte nan nwaj la epi li kenbe liv li isit la.
 cloud_mode_restore	Retabli isit la
 cloud_mode_view	Gade sèlman
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	Lòt boutik
 cloud_view_title	{shop} · gade sèlman
 cloud_view_bills_hint	Fakti jou a, sa ki pi nouvo an premye. Tape youn pou wè li.
 view_takings	{n} fakti · {amount}
+view_takings_one	1 fakti · {amount}
 view_tax_in	Taks ladan l: {amount}
 view_voided	Anile: {n} fakti, {amount}
+view_voided_one	Anile: 1 fakti, {amount}
 view_refunded	Ranbouse: {n} fakti, {amount}
+view_refunded_one	Ranbouse: 1 fakti, {amount}
 view_by_payment	Dapre peman
 view_sold_most	Sa ki vann plis
 view_no_bills	Pa gen fakti jou sa a.
@@ -2596,6 +2618,7 @@ setup_open_copy	Louvri yon kopi konfigirasyon…
 setup_copy_banner	Sa a se yon kopi konfigirasyon {shop}. Li pa pran bòdwo epi li pa janm ale nan nwaj la. Fè chanjman yo, apre sa sove yo kòm fichye epi voye l bay boutik la.
 setup_review_title	Gade sa fichye a chanje
 setup_review_from	Soti nan men {who}, fèt {when}. Make ✓: {n} sou {m} chanjman.
+setup_review_from_one	Soti nan men {who}, fèt {when}. Make ✓: {n} sou 1 chanjman.
 setup_review_before	Fichye sa a te deja chaje isit la.
 setup_review_open_orders	Gen kòmand ki louvri: to taks yo ap chanje sèlman apre yo fin fèmen.
 setup_review_tap	Liy ki gen ✓ yo ap aplike: tape sou yon liy pou mete oswa retire ✓ li. Yon liy ki gen ? ap mande kilès ou vle di: tape l pou chwazi.
@@ -2613,11 +2636,13 @@ setup_val_empty	vid
 setup_val_on	limen
 setup_val_off	etenn
 setup_applied	Konfigirasyon chaje ({n} chanjman). Pou anile l: Paramèt → Sovgad → Anile dènye enpòtasyon konfigirasyon an.
+setup_applied_one	Konfigirasyon chaje (1 chanjman). Pou anile l: Paramèt → Sovgad → Anile dènye enpòtasyon konfigirasyon an.
 setup_saved	Fichye konfigirasyon sove.
 setup_save_failed	Pa t ka sove fichye konfigirasyon an.
 setup_nothing	Anyen nan fichye sa a pa chanje boutik sa a.
 setup_undone	Enpòtasyon konfigirasyon anile: {n} remete, {k} kenbe paske yo te chanje depi lè sa a.
 setup_first_summary	Chaje konfigirasyon “{shop}” {who} prepare a? Li fè {n} chanjman nan nouvo boutik sa a: {what}. Anplwaye yo ap jwenn PIN yo nan men ou pita.
+setup_first_summary_one	Chaje konfigirasyon “{shop}” {who} prepare a? Li fè 1 chanjman nan nouvo boutik sa a: {what}. Anplwaye yo ap jwenn PIN yo nan men ou pita.
 setup_load_it	Chaje l
 setup_copy_opened	Kopi konfigirasyon {shop} louvri. Chwazi yon PIN pou li, fè chanjman yo, apre sa sove yo kòm fichye nan Paramèt → Sovgad.
 setup_copy_name	{shop} (kopi konfigirasyon)

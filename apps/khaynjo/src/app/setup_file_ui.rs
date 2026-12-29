@@ -314,7 +314,7 @@ impl App {
             let ticked = r.plan.changes.iter().filter(|c| r.ticked.contains(&c.key)).count();
             let all = r.plan.changes.iter().filter(|c| c.action != store::setup::ChangeAction::Choose).count();
             let mut summary = st
-                .t("setup_review_from")
+                .t(if all == 1 { "setup_review_from_one" } else { "setup_review_from" })
                 .replace("{who}", &r.plan.prepared_by)
                 .replace("{when}", &short_when(&setup_file::made_at_here(&r.plan.made_at)))
                 .replace("{n}", &ticked.to_string())
@@ -347,7 +347,7 @@ impl App {
                 }
             }
             let what = kinds.iter().map(|k| setup_kind_word(&st, k)).collect::<Vec<_>>().join(", ");
-            st.t("setup_first_summary")
+            st.t(if n == 1 { "setup_first_summary_one" } else { "setup_first_summary" })
                 // A shop never given a name showed as “” (emulator, 2026-12-24).
                 .replace(
                     "{shop}",
@@ -687,7 +687,7 @@ impl App {
         match result {
             Ok(n) => {
                 setup_ui().lock().unwrap().review = None;
-                self.show_ok(cx, app_t("setup_applied").replace("{n}", &n.to_string()));
+                self.show_ok(cx, app_t(if n == 1 { "setup_applied_one" } else { "setup_applied" }).replace("{n}", &n.to_string()));
                 self.sync_chrome(cx);
             }
             Err(e) => self.show_refusal(cx, e),
@@ -723,7 +723,7 @@ impl App {
         };
         match result {
             Ok(n) => {
-                self.show_ok(cx, app_t("setup_applied").replace("{n}", &n.to_string()));
+                self.show_ok(cx, app_t(if n == 1 { "setup_applied_one" } else { "setup_applied" }).replace("{n}", &n.to_string()));
                 self.sync_chrome(cx);
             }
             Err(e) => self.show_refusal(cx, e),

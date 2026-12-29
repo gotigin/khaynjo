@@ -425,17 +425,134 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
     }
 
     /// In-memory party chrome only — no store SQL.
+    /// The bill's name and phone boxes follow the bill's customer when that
+    /// changes (picked, parked, paid, a draft opened, taken off). They kept
+    /// the last one after Park draft, and the next bill was billed to them.
+    /// Typing a new name changes no customer, so it is left alone.
+    fn sync_bill_customer_fields(&mut self, cx: &mut Cx) {
+        static SHOWN: std::sync::Mutex<Option<Option<String>>> = std::sync::Mutex::new(None);
+        // The customer and the table (or counter) they were picked on.
+        static PICKED_ON: std::sync::Mutex<Option<(String, Option<String>)>> = std::sync::Mutex::new(None);
+        // The bill on the desk: its table, its parked draft, whether empty.
+        type BillKey = (Option<String>, Option<String>, bool);
+        static BILL: std::sync::Mutex<Option<BillKey>> = std::sync::Mutex::new(None);
+        let mut redeem_dropped = false;
+        let bill_changed: bool;
+        let clear_typed: bool;
+        let bill_customer = {
+            let mut st = app_state().lock().unwrap();
+            // A customer picked on one table is not the next table's or the
+            // counter's: they stayed on the bill when the till moved on. A
+            // counter order seated on a table is the same order: they go along.
+            let seated = st.order_seated_onto.take();
+            {
+                let mut picked_on = PICKED_ON.lock().unwrap_or_else(|e| e.into_inner());
+                match (st.selected_customer_id.clone(), picked_on.clone()) {
+                    (Some(id), Some((was, table))) if was == id => {
+                        if AppState::customer_follows_bill(&table, &st.selected_table_id, &seated) {
+                            *picked_on = Some((id, st.selected_table_id.clone()));
+                        } else {
+                            st.selected_customer_id = None;
+                            *picked_on = None;
+                        }
+                    }
+                    (Some(id), _) => *picked_on = Some((id, st.selected_table_id.clone())),
+                    (None, _) => *picked_on = None,
+                }
+            }
+            // Points, wallet or a voucher applied are this customer's: another
+            // customer on the bill (or none) does not spend them.
+            let shown_id = SHOWN.lock().unwrap_or_else(|e| e.into_inner()).clone();
+            if shown_id.is_some_and(|was| was != st.selected_customer_id) {
+                st.drop_till_redeem();
+                redeem_dropped = true;
+            }
+            // "Customer paid", the tip, split amounts and redeem boxes are the
+            // bill's: typed on one table or a parked bill, they were taken on
+            // the next one (a tip recorded on the wrong bill, expected in the
+            // drawer at day close).
+            {
+                let key = (
+                    st.selected_table_id.clone(),
+                    st.active_counter_draft_id.clone(),
+                    st.cart.lines.is_empty(),
+                );
+                let mut bill = BILL.lock().unwrap_or_else(|e| e.into_inner());
+                (bill_changed, clear_typed) = AppState::desk_bill_moved(bill.as_ref(), &key, &seated);
+                *bill = Some(key);
+            }
+            st.selected_customer_id.as_ref().map(|id| {
+                let c = st.customers.iter().find(|c| &c.id == id);
+                (
+                    id.clone(),
+                    c.map(|c| c.name.clone()).unwrap_or_default(),
+                    c.map(|c| c.phone.clone()).unwrap_or_default(),
+                )
+            })
+        };
+        let redeem_boxes = [
+            ids!(till_loyalty_input),
+            ids!(till_wallet_input),
+            ids!(till_voucher_input),
+            ids!(till_voucher_amt_input),
+        ];
+        let pay_boxes = [
+            ids!(tendered_input),
+            ids!(tip_input),
+            ids!(mix_cash_input),
+            ids!(mix_upi_input),
+            ids!(mix_card_input),
+            ids!(mix_credit_input),
+        ];
+        if redeem_dropped || bill_changed {
+            for id in redeem_boxes {
+                self.ui.text_input(cx, id).set_text(cx, "");
+            }
+        }
+        if bill_changed {
+            for id in pay_boxes {
+                self.ui.text_input(cx, id).set_text(cx, "");
+            }
+        }
+        let now = bill_customer.as_ref().map(|(id, ..)| id.clone());
+        let mut shown = SHOWN.lock().unwrap_or_else(|e| e.into_inner());
+        // A name or number typed (not picked) was the old bill's: the next
+        // bill was sent to them (WhatsApp / SMS) after Next order or Park.
+        if shown.as_ref() == Some(&now) && !clear_typed {
+            return;
+        }
+        *shown = Some(now);
+        drop(shown);
+        let (name, phone) = bill_customer
+            .as_ref()
+            .map(|(_, n, p)| (n.as_str(), p.as_str()))
+            .unwrap_or(("", ""));
+        self.ui.text_input(cx, ids!(customer_name_input)).set_text(cx, name);
+        self.ui.text_input(cx, ids!(customer_phone_input)).set_text(cx, phone);
+    }
+
     fn paint_party_pick_chrome(&mut self, cx: &mut Cx) {
-        let party_picked = {
+        let (party_picked, bill_customer) = {
             let st = app_state().lock().unwrap();
-            st.selected_customer_id.is_some()
+            (
+                st.party_edit_id.is_some(),
+                st.selected_customer_id.as_ref().map(|id| {
+                    let c = st.customers.iter().find(|c| &c.id == id);
+                    (
+                        id.clone(),
+                        c.map(|c| c.name.clone()).unwrap_or_default(),
+                        c.map(|c| c.phone.clone()).unwrap_or_default(),
+                    )
+                }),
+            )
         };
         self.ui.view(cx, ids!(party_detail)).set_visible(cx, party_picked);
         self.ui.button(cx, ids!(party_delete)).set_visible(cx, party_picked);
         self.ui.button(cx, ids!(party_form_clear)).set_visible(cx, party_picked);
         self.ui
             .view(cx, ids!(till_loyalty_panel))
-            .set_visible(cx, party_picked);
+            .set_visible(cx, bill_customer.is_some());
+        self.sync_bill_customer_fields(cx);
 
         let (credit_chip, credit_summary, empty_hint, selected_label, form_btn, till_line, wa_label) = {
             let st = app_state().lock().unwrap();
@@ -496,9 +613,14 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 &st.amount_keys_peek,
                 "credit_summary",
             );
-            let credit_summary = st
-                .t("credit_summary_fmt")
-                .replacen("{}", &st.customers.len().to_string(), 1)
+            // Customers only: a supplier is a party too, and was counted here
+            // ("2 customers" with one customer and one supplier).
+            let customer_count = st.customers.iter().filter(|c| c.is_customer() || !c.is_supplier()).count();
+            let credit_summary = if customer_count == 1 {
+                st.t("credit_summary_one")
+            } else {
+                st.t("credit_summary_fmt").replacen("{}", &customer_count.to_string(), 1)
+            }
                 .replacen(
                     "{}",
                     &display_money(&st.money(Money(open)), credit_summary_visible),
@@ -515,7 +637,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 st.t("till_customers_tap_pick")
             };
             let (selected_label, form_btn) = match st
-                .selected_customer_id
+                .party_edit_id
                 .as_ref()
                 .and_then(|id| st.customers.iter().find(|c| &c.id == id))
             {
@@ -618,7 +740,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         let (credit_recent, wa_ok, wa_help, attach_txt, ar_rows, ap_rows, crm_text, on_credit) = {
             let st = app_state().lock().unwrap();
             let mut credit_recent = Vec::new();
-            if let Some(id) = &st.selected_customer_id
+            if let Some(id) = &st.party_edit_id
                 && let Some(store) = st.store.as_ref()
                 && let Ok(entries) = store.list_credit_ledger(id, 6)
                 && !entries.is_empty()
@@ -636,12 +758,12 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 }));
             }
             let wa_ok = st
-                .selected_customer_id
+                .party_edit_id
                 .as_ref()
                 .and_then(|id| st.store.as_ref().and_then(|s| s.party_whatsapp_ok(id).ok()))
                 .unwrap_or(false);
             let wa_help = st.t("whatsapp_consent_help");
-            let attach_txt = match (&st.selected_customer_id, st.store.as_ref()) {
+            let attach_txt = match (&st.party_edit_id, st.store.as_ref()) {
                 (Some(id), Some(store)) => store
                     .attachments_summary_text(AttachmentEntity::Party, id)
                     .unwrap_or_default()
@@ -666,7 +788,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 }));
                 rows
             };
-            let (ar_rows, ap_rows) = match (&st.selected_customer_id, st.store.as_ref()) {
+            let (ar_rows, ap_rows) = match (&st.party_edit_id, st.store.as_ref()) {
                 (Some(id), Some(store)) => (
                     rows(store.open_credit_bills(id).unwrap_or_default(), &st),
                     rows(store.open_payable_bills(id).unwrap_or_default(), &st),
@@ -1475,7 +1597,11 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     st.t("pick_table_banner")
                 };
                 if pending > 0 {
-                    format!("{base} · {pending} {}", st.t("items_word"))
+                    if pending == 1 {
+                        format!("{base} · {}", st.t("items_one"))
+                    } else {
+                        format!("{base} · {pending} {}", st.t("items_word"))
+                    }
                 } else {
                     base
                 }
@@ -1539,7 +1665,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 .button(cx, ids!(receipt_whatsapp_cloud_btn))
                 .set_visible(cx, st.selected_sale_id.is_some() && wa_cloud_on);
 
-            let party_picked = st.selected_customer_id.is_some();
+            let party_picked = st.party_edit_id.is_some();
             self.ui.view(cx, ids!(party_detail)).set_visible(cx, party_picked);
             self.ui.button(cx, ids!(party_delete)).set_visible(cx, party_picked);
             self.ui.button(cx, ids!(party_form_clear)).set_visible(cx, party_picked);
@@ -1550,9 +1676,17 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 (ids!(amend_pay_cash), ids!(amend_pay_cash_on), PayMethod::Cash),
                 (ids!(amend_pay_upi), ids!(amend_pay_upi_on), PayMethod::Upi),
                 (ids!(amend_pay_card), ids!(amend_pay_card_on), PayMethod::Card),
+                (ids!(amend_pay_credit), ids!(amend_pay_credit_on), PayMethod::Credit),
             ] {
                 self.paint_choice_pair(cx, idle, on, st.amend_pay == m);
             }
+            // Credit only for a sale that was taken on credit: amending
+            // one showed no payment chip at all.
+            let sale_on_credit = st.amend_pay == PayMethod::Credit
+                || st.selected_sale_id.as_ref().is_some_and(|id| {
+                    st.recent_sales.iter().any(|s| &s.id == id && s.pay_method == "credit")
+                });
+            self.ui.view(cx, ids!(amend_pay_credit_box)).set_visible(cx, sale_on_credit);
             let inclusive = st.fiscal.tax_pricing == TaxPricing::InsidePrice;
             self.paint_choice_pair(cx, ids!(tax_inclusive_btn), ids!(tax_inclusive_btn_on), inclusive);
             self.paint_choice_pair(cx, ids!(tax_exclusive_btn), ids!(tax_exclusive_btn_on), !inclusive);
@@ -1729,7 +1863,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             } else {
                 let qty: i64 = cart_qty_by_product(&st.cart.lines).values().sum();
                 st.t("order_so_far")
-                    .replace("{n}", &st.t("dishes_n").replace("{n}", &milli_as_count(qty)))
+                    .replace("{n}", &if qty == 1000 { st.t("dishes_one") } else { st.t("dishes_n").replace("{n}", &milli_as_count(qty)) })
                     .replace("{total}", &st.money(st.cart.rounded_total()))
             };
             self.ui.widget(cx, ids!(menu_modal_summary)).set_text(cx, &summary);
@@ -1911,7 +2045,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 let st = app_state().lock().unwrap();
                 let n = st.unpriced_count();
                 let btn = if st.menu_unpriced_only { st.t("show_all_dishes") } else { st.t("show_unpriced") };
-                (n, st.menu_unpriced_only, st.t("unpriced_note").replace("{n}", &n.to_string()), btn)
+                (n, st.menu_unpriced_only, st.t(if n == 1 { "unpriced_note_one" } else { "unpriced_note" }).replace("{n}", &n.to_string()), btn)
             };
             self.ui
                 .widget(cx, ids!(menu_unpriced_note))
@@ -2281,6 +2415,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             .widget(cx, ids!(undo_snack_label)).set_text(cx, &plain_display_text(&undo_snack_text));
         self.paint_app_snackbar(cx);
 
+        self.sync_bill_customer_fields(cx);
         let (credit_chip, credit_summary, credit_recent, empty_hint) = {
             let st = app_state().lock().unwrap();
             let credit_chip = match &st.selected_customer_id {
@@ -2344,9 +2479,12 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 "credit_summary",
             );
             // Per-language sentence with {} slots filled in order — mask money only.
-            let credit_summary = st
-                .t("credit_summary_fmt")
-                .replacen("{}", &st.customers.len().to_string(), 1)
+            let customer_count = st.customers.iter().filter(|c| c.is_customer() || !c.is_supplier()).count();
+            let credit_summary = if customer_count == 1 {
+                st.t("credit_summary_one")
+            } else {
+                st.t("credit_summary_fmt").replacen("{}", &customer_count.to_string(), 1)
+            }
                 .replacen(
                     "{}",
                     &display_money(&st.money(Money(open)), credit_summary_visible),
@@ -2359,7 +2497,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 );
             // The picked party's latest ledger entries, one row each.
             let mut credit_recent = Vec::new();
-            if let Some(id) = &st.selected_customer_id
+            if let Some(id) = &st.party_edit_id
                 && let Some(store) = st.store.as_ref()
                 && let Ok(entries) = store.list_credit_ledger(id, 6)
                 && !entries.is_empty()
@@ -2383,7 +2521,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             let (selected_label, form_btn_label) = {
                 let st = app_state().lock().unwrap();
                 match st
-                    .selected_customer_id
+                    .party_edit_id
                     .as_ref()
                     .and_then(|id| st.customers.iter().find(|c| &c.id == id))
                 {
@@ -2411,7 +2549,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             let (wa_ok, wa_label, wa_help) = {
                 let st = app_state().lock().unwrap();
                 let ok = st
-                    .selected_customer_id
+                    .party_edit_id
                     .as_ref()
                     .and_then(|id| st.store.as_ref().and_then(|s| s.party_whatsapp_ok(id).ok()))
                     .unwrap_or(false);
@@ -2510,13 +2648,19 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     .collect::<Vec<_>>()
                     .join(", ");
                 // The lines and totals are right below; the header only says
-                // which bill this is.
+                // which bill this is, as it stands in the books. The edits
+                // below are a draft until Amend: the header showed the draft
+                // total and payment before anything was saved.
                 let _ = (short, lines);
-                format!(
-                    "{} · {}",
-                    st.money(st.amend_cart.rounded_total()),
-                    st.amend_pay.label_for(&st.fiscal)
-                )
+                let saved = st.recent_sales.iter().find(|s| &s.id == id);
+                let (total, pay) = match saved {
+                    Some(s) => (
+                        Money(s.total_paise),
+                        PayMethod::parse(&s.pay_method).unwrap_or(st.amend_pay),
+                    ),
+                    None => (st.amend_cart.rounded_total(), st.amend_pay),
+                };
+                format!("{} · {}", st.money(total), pay.label_for(&st.fiscal))
             } else {
                 "No sale selected".into()
             };
@@ -2618,7 +2762,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         {
             let attach_txt = {
                 let st = app_state().lock().unwrap();
-                match (&st.selected_customer_id, st.store.as_ref()) {
+                match (&st.party_edit_id, st.store.as_ref()) {
                     (Some(id), Some(store)) => store
                         .attachments_summary_text(AttachmentEntity::Party, id)
                         .unwrap_or_default()
@@ -2656,7 +2800,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     }));
                     rows
                 };
-                match (&st.selected_customer_id, st.store.as_ref()) {
+                match (&st.party_edit_id, st.store.as_ref()) {
                     (Some(id), Some(store)) => (
                         rows(store.open_credit_bills(id).unwrap_or_default(), &st),
                         rows(store.open_payable_bills(id).unwrap_or_default(), &st),
@@ -3685,7 +3829,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                                 let label = st.shown(&item.label).text;
                                 let line = if item.attempts > 0 {
                                     let tries = st
-                                        .t("queue_tries")
+                                        .t(if item.attempts == 1 { "queue_tries_one" } else { "queue_tries" })
                                         .replace("{n}", &item.attempts.to_string())
                                         .replace("{e}", &st.shown(item.last_error.trim()).text);
                                     format!("{label} — {tries}")

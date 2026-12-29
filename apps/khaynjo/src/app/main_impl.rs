@@ -31,6 +31,9 @@ impl AppMain for App {
     fn handle_event(&mut self, cx: &mut Cx, event: &Event) {
         let started = Instant::now();
         let tree_before = cx.widget_tree().stats();
+        // What the status said before this event (`show_screen` drops a
+        // status left over from the screen being left). Never waits.
+        *status_before_event().lock().unwrap() = app_state().try_lock().ok().map(|st| st.status.clone());
         let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             self.handle_event_unguarded(cx, event)
         }));
@@ -38,6 +41,14 @@ impl AppMain for App {
             // A half-drawn frame or half-applied action: paint everything
             // again from AppState.
             cx.redraw_all();
+        }
+        // A role open: "Opening…" is drawn now, so its result may switch the
+        // screen (`take_role_open_result`); wake the Signal path for it.
+        if matches!(event, Event::Draw(_))
+            && role_open_busy().load(std::sync::atomic::Ordering::SeqCst)
+            && !role_open_busy_drawn().swap(true, std::sync::atomic::Ordering::SeqCst)
+        {
+            makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
         }
         // A job that ended without its own result line must not leave its
         // progress text behind ("Preparing desk…" on Lock, DEV.md 7b).
@@ -97,7 +108,7 @@ impl App {
             }
             self.take_lan_answers(cx);
             self.take_cloud_restore_answer(cx);
-            if let Some(result) = role_open_once().lock().unwrap().take() {
+            if let Some(result) = take_role_open_result() {
                 note_role_open_ui_took();
                 match result {
                     Ok(RoleOpenReady::Client(store)) => {
@@ -770,7 +781,7 @@ impl App {
                 self.paint_submit_busy_chrome(cx);
             }
             self.take_cloud_restore_answer(cx);
-            if let Some(result) = role_open_once().lock().unwrap().take() {
+            if let Some(result) = take_role_open_result() {
                 note_role_open_ui_took();
                 match result {
                     Ok(RoleOpenReady::Client(store)) => {

@@ -339,6 +339,7 @@ chip_clear_credit	lunas — beri kredit atau ambil uang muka
 chip_missing_customer	Pelanggan terpilih hilang — pilih lagi
 chip_no_customer	Belum ada pelanggan — tulis nama, lalu ketuk Kredit
 credit_summary_fmt	{} pelanggan · kredit terbuka {} · uang muka disimpan {}
+credit_summary_one	1 pelanggan · kredit terbuka {} · uang muka disimpan {}
 recent_label	Terbaru:
 kot_new_waiting	BARU — menunggu
 kot_preparing	SEDANG DISIAPKAN
@@ -573,7 +574,9 @@ drafts_empty	Belum ada draf.
 drafts_card_kind	Draf
 drafts_card_no_lines	Tidak ada item
 drafts_card_lines	item
+drafts_card_one_line	1 item
 drafts_summary_fmt	{n} draf terbuka
+drafts_summary_one	1 draf terbuka
 drafts_cols_fmt	{n} kol
 note_gstin_ph	Catatan / GSTIN / pengingat perjanjian
 notes_attach_party	Catatan & lampiran (pihak terpilih)
@@ -687,6 +690,7 @@ pair_intro	Cari server, atau ketik alamat dan kode pasangannya.
 pair_resume_hint	Sudah dipasangkan — masukkan PIN toko Anda, atau ketuk “Lupakan toko ini” untuk memasangkan toko lain.
 queue_waiting	Menunggu sampai ke toko ({n}):
 queue_tries	{n} kali dicoba · jawaban terakhir: {e}
+queue_tries_one	1 kali dicoba · jawaban terakhir: {e}
 save_backup_copy	Simpan salinan cadangan…
 backup_copy_saved	Salinan cadangan disimpan — simpan di luar perangkat ini (USB atau perangkat lain)
 backup_copy_overdue	Sudah {n} hari tidak ada salinan cadangan yang keluar dari perangkat ini — Pengaturan → Cadangan
@@ -1241,6 +1245,7 @@ choose_table	Pilih meja
 change_table	Ganti meja
 pick_table_banner	Pilih meja untuk pesanan ini
 items_word	item
+items_one	1 item
 items_section	Item
 back_to_order	Kembali ke pesanan
 new_items_head	Belum dikirim
@@ -1275,6 +1280,7 @@ creating_server	Membuat pelayan…
 setup_restoring	Memulihkan cadangan…
 setup_restored	Dipulihkan — buka kunci dengan PIN Pemilik dari cadangan itu.
 restore_pictures_missing	Cadangan ini tidak berisi foto atau file lampiran: {n} hilang. Khaynjo Cloud mengembalikan apa yang disimpannya; file penyiapan toko hanya mengembalikan foto.
+restore_pictures_missing_one	Cadangan ini tidak berisi foto atau file lampiran: 1 hilang. Khaynjo Cloud mengembalikan apa yang disimpannya; file penyiapan toko hanya mengembalikan foto.
 cloud_restore_files_missing	{n} file lampiran tidak kembali: file tersebut tidak pernah disimpan di Khaynjo Cloud.
 split_help	Ketuk hidangan yang dibayar satu tamu · {n} dipilih
 split_send_first	Kirim KOT dulu — hanya hidangan di dapur yang bisa dipisah
@@ -1289,11 +1295,13 @@ printer_mode_first	Yang pertama yang berfungsi
 printer_mode_all	Cetak di semua
 kot_show_area	Area
 dishes_n	{n} hidangan
+dishes_one	1 hidangan
 recipe_ph	Resep (opsional) — satu porsi memakai: Rice=0.2, Paneer=0.15
 reorder_ph	Beli lagi saat
 set_reorder	Atur batas pemesanan ulang
 low_stock_alert	Hampir habis — segera beli: {items}
 unpriced_note	{n} hidangan di menu Anda belum punya harga — ditagih 0 sampai Anda menetapkannya.
+unpriced_note_one	1 hidangan di menu Anda belum punya harga — ditagih 0 sampai Anda menetapkannya.
 show_unpriced	Tampilkan hanya hidangan tanpa harga
 show_all_dishes	Tampilkan semua hidangan
 role_waiter	Pelayan
@@ -1351,9 +1359,13 @@ msg_welcome_note	Selamat datang, {name} · {note}
 msg_welcome	Selamat datang, {name}
 msg_pins_locked_for	Terlalu banyak PIN salah — terkunci {secs} detik
 msg_wrong_owner_pin	PIN Pemilik salah — sisa {left} percobaan
+msg_wrong_owner_pin_one	PIN Pemilik salah — sisa 1 percobaan
 msg_add_staff_first	Tambahkan staf di «Tim» dulu, atau buka kunci sebagai Pemilik
 msg_selected_staff	staf terpilih
 msg_wrong_pin_for	PIN salah untuk {who} — sisa {left} percobaan
+msg_wrong_pin_for_one	PIN salah untuk {who} — sisa 1 percobaan
+msg_supplier_not_on_bill	{name} adalah pemasok, bukan pelanggan, jadi tidak ada di nota ini. Pilih atau ketik pelanggan, atau tandai sebagai Keduanya di Pihak.
+msg_customer_not_supplier	{name} adalah pelanggan, bukan pemasok. Untuk membeli darinya secara kredit, tandai sebagai Keduanya di Pihak.
 msg_owner_new_pin_first	Pemilik harus mengatur PIN baru dulu
 msg_wrong_login	Login atau kata sandi salah
 msg_pair_this_device_first	Pasangkan perangkat ini dengan toko dulu
@@ -1427,6 +1439,9 @@ msg_paid_short	Pelanggan membayar {paid}, tetapi bagian tunai dan tip perlu {nee
 msg_type_pay_amounts	Ketik jumlah di Tunai / UPI / Kartu / Kredit, lalu «Terima pembayaran»
 msg_parts_mismatch	Jumlah bagian {parts}, tetapi tagihan {bill} — sesuaikan nominalnya
 msg_redeem_needs_customer	Pilih pelanggan untuk menebus poin loyalitas, dompet, atau voucher
+msg_redeem_not_on_bill	Poin loyalitas, dompet, atau voucher yang ditebus tidak cocok dengan tagihan ini. Ketuk Hapus tebus, terapkan lagi, lalu Terima pembayaran.
+msg_amend_split_needs_way	Tagihan ini dibayar sebagian-sebagian. Ketuk cara total baru dibayar (Tunai, UPI, Kartu, atau Kredit), lalu Ubah.
+msg_amend_credit_needs_customer	Tagihan ini tidak punya pelanggan, jadi tidak bisa dibayar Kredit. Pilih cara bayar lain.
 msg_credit_needs_customer	Bagian kredit perlu pelanggan — ketik nama atau «Pilih»
 msg_payment_place	Pembayaran {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} disimpan — dikirim ke kasir
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	Sudah sinkron dengan cloud.
 msg_cloud_sync_in_progress	Sinkronisasi berjalan…
 msg_cloud_paused_after_wipe	Sinkronisasi dijeda setelah penghapusan — pilih «Pulihkan» atau «Mulai baru» di «Cadangan».
 msg_cloud_not_backed_up	{n} perubahan belum dicadangkan.
+msg_cloud_one_not_backed_up	1 perubahan belum dicadangkan.
 msg_cloud_waiting_to_apply	{n} perubahan cloud menunggu diterapkan.
+msg_cloud_one_waiting_to_apply	1 perubahan cloud menunggu diterapkan.
 msg_cloud_unsent_and_waiting	{unsent} belum terkirim dari sini, {n} menunggu diterapkan dari cloud.
 msg_cloud_sync_sent_received	Sinkronisasi cloud: terkirim {n} · diterima {total} · {state}
 msg_cloud_plan_live_size	Cloud langsung · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	Mengerjakan salinan cloud…
 msg_cloud_clear_already	Salinan cloud sudah dihapus sampai tanggal itu.
 msg_cloud_clear_date	Masukkan tanggal sebagai YYYY-MM-DD.
 msg_cloud_clear_done	Riwayat cloud sebelum {day} dihapus: {n} entri dihapus, {mb} MB dibebaskan. Perangkat ini menyimpan semuanya.
+msg_cloud_clear_done_one	Riwayat cloud sebelum {day} dihapus: 1 entri dihapus, {mb} MB dibebaskan. Perangkat ini menyimpan semuanya.
 msg_cloud_photos_done	{n} foto dihapus dari cloud. Foto tetap ada di perangkat ini.
+msg_cloud_photos_done_one	1 foto dihapus dari cloud. Foto tetap ada di perangkat ini.
 msg_cloud_shop_done	Toko cloud dihapus. Toko ini keluar dari cloud dan menyimpan bukunya di sini.
 cloud_mode_restore	Pulihkan di sini
 cloud_mode_view	Lihat saja
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	Toko lain
 cloud_view_title	{shop} · lihat saja
 cloud_view_bills_hint	Nota hari ini, terbaru dulu. Ketuk salah satu untuk melihatnya.
 view_takings	{n} nota · {amount}
+view_takings_one	1 nota · {amount}
 view_tax_in	Pajak di dalamnya: {amount}
 view_voided	Dibatalkan: {n} nota, {amount}
+view_voided_one	Dibatalkan: 1 nota, {amount}
 view_refunded	Dikembalikan: {n} nota, {amount}
+view_refunded_one	Dikembalikan: 1 nota, {amount}
 view_by_payment	Menurut pembayaran
 view_sold_most	Paling laku
 view_no_bills	Tidak ada nota pada hari ini.
@@ -2596,6 +2618,7 @@ setup_open_copy	Buka salinan pengaturan…
 setup_copy_banner	Ini salinan pengaturan {shop}. Salinan ini tidak menerima tagihan dan tidak pernah masuk ke cloud. Lakukan perubahan, lalu simpan sebagai file dan kirim ke toko.
 setup_review_title	Periksa apa yang diubah file ini
 setup_review_from	Dari {who}, dibuat {when}. Ditandai ✓: {n} dari {m} perubahan.
+setup_review_from_one	Dari {who}, dibuat {when}. Ditandai ✓: {n} dari 1 perubahan.
 setup_review_before	File ini sudah pernah dimuat di sini.
 setup_review_open_orders	Ada pesanan yang masih terbuka: tarif pajak baru berubah setelah pesanan itu ditutup.
 setup_review_tap	Baris dengan ✓ akan diterapkan: ketuk baris untuk menambah atau menghapus ✓-nya. Baris dengan ? menanyakan mana yang dimaksud: ketuk untuk memilih.
@@ -2613,11 +2636,13 @@ setup_val_empty	kosong
 setup_val_on	aktif
 setup_val_off	nonaktif
 setup_applied	Pengaturan dimuat ({n} perubahan). Untuk membatalkan: Pengaturan → Cadangan → Batalkan impor pengaturan terakhir.
+setup_applied_one	Pengaturan dimuat (1 perubahan). Untuk membatalkan: Pengaturan → Cadangan → Batalkan impor pengaturan terakhir.
 setup_saved	File pengaturan disimpan.
 setup_save_failed	Tidak dapat menyimpan file pengaturan.
 setup_nothing	Tidak ada isi file ini yang mengubah toko ini.
 setup_undone	Impor pengaturan dibatalkan: {n} dikembalikan, {k} dipertahankan karena sudah berubah sejak itu.
 setup_first_summary	Muat pengaturan “{shop}” yang disiapkan oleh {who}? Ini membuat {n} perubahan di toko baru ini: {what}. Staf mendapat PIN mereka dari Anda nanti.
+setup_first_summary_one	Muat pengaturan “{shop}” yang disiapkan oleh {who}? Ini membuat 1 perubahan di toko baru ini: {what}. Staf mendapat PIN mereka dari Anda nanti.
 setup_load_it	Muat
 setup_copy_opened	Salinan pengaturan {shop} dibuka. Pilih PIN untuknya, lakukan perubahan, lalu simpan sebagai file di Pengaturan → Cadangan.
 setup_copy_name	{shop} (salinan pengaturan)

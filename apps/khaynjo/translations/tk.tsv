@@ -339,6 +339,7 @@ chip_clear_credit	hasaplaşylan — Karz beriň ýa-da öňünden alyň
 chip_missing_customer	Saýlanan müşderi ýitirim - täzeden saýlaň
 chip_no_customer	Entek müşderi ýok - at ýazyň, soňra Kredit düwmesine basyň
 credit_summary_fmt	{} müşderiler · açyk karz {} · öňe gidişlikler {}
+credit_summary_one	1 müşderi · açyk karz {} · öňe gidişlikler {}
 recent_label	Soňky:
 kot_new_waiting	T NEWZE - garaşýaryn
 kot_preparing	Taýýarlyk
@@ -573,7 +574,9 @@ drafts_empty	Entek garalama ýok.
 drafts_card_kind	Garalama
 drafts_card_no_lines	Setir ýok
 drafts_card_lines	setir
+drafts_card_one_line	1 setir
 drafts_summary_fmt	{n} açyk garalama
+drafts_summary_one	1 açyk garalama
 drafts_cols_fmt	{n} sütün
 note_gstin_ph	Bellik / GSTIN / şertnamany ýatlatma
 notes_attach_party	Bellikler we goşundylar (saýlanan müşderi ýa-da üpjün ediji)
@@ -687,6 +690,7 @@ pair_intro	Serweri tapyň ýa-da onuň salgysyny we jübüt koduny ýazyň.
 pair_resume_hint	Eýýäm jübütlenen — dükanyňyzyň PIN koduny giriziň ýa-da başga dükany jübütlemek üçin “Bu dükany ýatdan çykaryň” düwmesine basyň.
 queue_waiting	Dükana ýetmek üçin garaşmak ({n}):
 queue_tries	{n} gezek synanyşdy · soňky jogap: {e}
+queue_tries_one	1 gezek synanyşdy · soňky jogap: {e}
 save_backup_copy	Ätiýaçlyk nusgasyny ýazdyryň ...
 backup_copy_saved	Backtiýaçlyk nusgasy saklandy - ony bu enjamdan (USB taýagy ýa-da başga bir enjam) saklaň
 backup_copy_overdue	Bu enjamy {n} günüň dowamynda ätiýaçlyk nusgasy galdyrmady - Sazlamalar → ätiýaçlyk
@@ -1241,6 +1245,7 @@ choose_table	Stol saýlaň
 change_table	Nahar stoluny çalyşyň
 pick_table_banner	Bu sargyt üçin nahar stoluny saýlaň
 items_word	menýu elementleri
+items_one	1 menýu elementi
 items_section	Harytlar
 back_to_order	Sargyt
 new_items_head	Entek iberilmedi
@@ -1275,6 +1280,7 @@ creating_server	Serwer döretmek…
 setup_restoring	Ätiýaçlyk dikeldilýär…
 setup_restored	Dikeldildi — şol ätiýaçlykdaky Eýe PIN bilen açyň.
 restore_pictures_missing	Bu ätiýaçlyk nusgada surat ýa-da goşulan faýl ýok: {n} ýetmeýär. Khaynjo Cloud saklaýanyny yzyna getirýär; dükan sazlama faýly diňe suratlary yzyna getirýär.
+restore_pictures_missing_one	Bu ätiýaçlyk nusgada surat ýa-da goşulan faýl ýok: 1 ýetmeýär. Khaynjo Cloud saklaýanyny yzyna getirýär; dükan sazlama faýly diňe suratlary yzyna getirýär.
 cloud_restore_files_missing	{n} goşulan faýl yzyna gelmedi: olar hiç haçan Khaynjo Cloud-da saklanmandyr.
 split_help	Bir myhmanyň saýlan · {n} üçin töleýän gap-gaçlaryna degiň
 split_send_first	Ilki bilen KOT iberiň - diňe aşhananyň bar tagamlary aýratyn töleg alyp biler
@@ -1289,11 +1295,13 @@ printer_mode_first	Ilki bilen işleýär
 printer_mode_all	Hemmesini çap et
 kot_show_area	Meýdany
 dishes_n	{n} tagam
+dishes_one	1 tagam
 recipe_ph	Resept (islege görä) - bir bölegi ulanýar: Tüwi = 0,2, Paneer = 0.15
 reorder_ph	Has köp satyn alyň
 set_reorder	Düzediş derejesini düzüň
 low_stock_alert	Pes işleýär - basym satyn alyň: {items}
 unpriced_note	Menýudaky {n} tagamlaryň entek bahasy ýok - birini düzýänçäňiz 0-a töleýärler.
+unpriced_note_one	Menýudaky 1 tagamyň entek bahasy ýok - birini düzýänçäňiz 0-a töleýär.
 show_unpriced	Diňe tagamlary bahasyz görkeziň
 show_all_dishes	Naharlaryň hemmesini görkeziň
 role_waiter	Ofisiant
@@ -1351,9 +1359,13 @@ msg_welcome_note	Hoş geldiňiz, {name} · {note}
 msg_welcome	Hoş geldiňiz, {name}
 msg_pins_locked_for	Nädogry PIN gaty köp gezek girizildi — {secs} sek gulplandy
 msg_wrong_owner_pin	Eýesiniň PIN-i nädogry — {left} synanyşyk galdy
+msg_wrong_owner_pin_one	Eýesiniň PIN-i nädogry — 1 synanyşyk galdy
 msg_add_staff_first	Ilki «Topar» bölüminde işgär goşuň ýa-da eýesi hökmünde gulpy açyň
 msg_selected_staff	saýlanan işgär
 msg_wrong_pin_for	PIN {who} üçin nädogry — {left} synanyşyk galdy
+msg_wrong_pin_for_one	PIN {who} üçin nädogry — 1 synanyşyk galdy
+msg_supplier_not_on_bill	{name} müşderi däl-de, üpjünçi, şonuň üçin bu hasapda ýok. Müşderi saýlaň ýa-da ýazyň, ýa-da Taraplarda ony Ikisem diýip belläň.
+msg_customer_not_supplier	{name} üpjünçi däl-de, müşderi. Ondan nesýe satyn almak üçin Taraplarda ony Ikisem diýip belläň.
 msg_owner_new_pin_first	Ilki eýesi täze PIN bellemeli
 msg_wrong_login	Ulanyjy ady ýa-da parol nädogry
 msg_pair_this_device_first	Ilki bu enjamy dükan bilen jübütläň
@@ -1427,6 +1439,9 @@ msg_paid_short	Müşderi {paid} töledi, ýöne nagt bölegi we çaýpul üçin 
 msg_type_pay_amounts	Nagt / UPI / Kart / Hasapda meýdançalaryna mukdarlary ýazyň, soňra «Töleg alyň»
 msg_parts_mismatch	Bölekleriň jemi {parts}, ýöne hasap {bill} — mukdarlary düzediň
 msg_redeem_needs_customer	Ballary, gapjygy ýa-da talony ulanmak üçin müşderi saýlaň
+msg_redeem_not_on_bill	Ulanyljak ballar, gapjyk ýa-da talon bu hasaba gabat gelmeýär. Girdejini arassalaň basyň, ony täzeden ulanyň, soňra Töleg alyň.
+msg_amend_split_needs_way	Bu hasap bölekleýin tölendi. Täze jemiň nähili tölenendigine basyň (Nagt, UPI, Kart ýa-da Hasapda), soňra Düzediş.
+msg_amend_credit_needs_customer	Bu hasabyň müşderisi ýok, şonuň üçin ony hasaba ýazyp bolmaýar. Tölegiň başga usulyny saýlaň.
 msg_credit_needs_customer	Hasapda bölegi üçin müşderi gerek — adyny ýazyň ýa-da «Saýlaň» basyň
 msg_payment_place	Töleg {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} saklandy — kassa iberilýär
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	Bulut bilen deňleşdirildi.
 msg_cloud_sync_in_progress	Sinhronlaşdyrma dowam edýär…
 msg_cloud_paused_after_wipe	Arassalanandan soň sinhronlaşdyrma saklandy — «Ätiýaçlyk» bölüminde «Dikelt» ýa-da «Täze başlaň» saýlaň.
 msg_cloud_not_backed_up	Ätiýaçlyk nusgasy alynmadyk {n} üýtgeşme bar.
+msg_cloud_one_not_backed_up	Ätiýaçlyk nusgasy alynmadyk 1 üýtgeşme bar.
 msg_cloud_waiting_to_apply	Ulanylmagyna garaşýan {n} bulut üýtgeşmesi bar.
+msg_cloud_one_waiting_to_apply	Ulanylmagyna garaşýan 1 bulut üýtgeşmesi bar.
 msg_cloud_unsent_and_waiting	Bu ýerde iberilmedik {unsent}, bulutdan ulanylmagyna garaşýan {n}.
 msg_cloud_sync_sent_received	Bulut sinhronlaşdyrmasy: iberildi {n} · alyndy {total} · {state}
 msg_cloud_plan_live_size	Janly bulut · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	Bulutdaky göçürme bilen işlenýär…
 msg_cloud_clear_already	Bulutdaky göçürme şol sena çenli eýýäm arassalandy.
 msg_cloud_clear_date	Senäni YYYY-MM-DD görnüşinde giriziň.
 msg_cloud_clear_done	{day} senesinden öňki bulut taryhy arassalandy: {n} ýazgy aýryldy, {mb} MB boşadyldy. Bu enjam hemmesini saklaýar.
+msg_cloud_clear_done_one	{day} senesinden öňki bulut taryhy arassalandy: 1 ýazgy aýryldy, {mb} MB boşadyldy. Bu enjam hemmesini saklaýar.
 msg_cloud_photos_done	Bulutdan {n} surat pozuldy. Olar bu enjamda galýar.
+msg_cloud_photos_done_one	Bulutdan 1 surat pozuldy. Ol bu enjamda galýar.
 msg_cloud_shop_done	Bulut dükany pozuldy. Bu dükan bulutdan çykdy we kitaplaryny şu ýerde saklaýar.
 cloud_mode_restore	Şu ýerde dikelt
 cloud_mode_view	Diňe görmek
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	Beýleki dükanlar
 cloud_view_title	{shop} · diňe görmek
 cloud_view_bills_hint	Günüň hasaplary, iň täzesi ilki. Görmek üçin birine basyň.
 view_takings	{n} hasap · {amount}
+view_takings_one	1 hasap · {amount}
 view_tax_in	Içindäki salgyt: {amount}
 view_voided	Ýatyrylan: {n} hasap, {amount}
+view_voided_one	Ýatyrylan: 1 hasap, {amount}
 view_refunded	Gaýtarylan: {n} hasap, {amount}
+view_refunded_one	Gaýtarylan: 1 hasap, {amount}
 view_by_payment	Töleg boýunça
 view_sold_most	Iň köp satylan
 view_no_bills	Bu gün hasap ýok.
@@ -2596,6 +2618,7 @@ setup_open_copy	Sazlama nusgasyny açyň…
 setup_copy_banner	Bu {shop} dükanynyň sazlama nusgasy. Ol hasap kabul etmeýär we hiç haçan bulut bilen baglanmaýar. Üýtgeşmeleri giriziň, soňra olary faýl edip saklaň we dükana iberiň.
 setup_review_title	Faýlyň näme üýtgedýändigini barlaň
 setup_review_from	{who} tarapyndan, {when} taýýarlandy. ✓ bellenen: {m} üýtgeşmeden {n}.
+setup_review_from_one	{who} tarapyndan, {when} taýýarlandy. ✓ bellenen: 1 üýtgeşmeden {n}.
 setup_review_before	Bu faýl öň hem şu ýerde ýüklenipdi.
 setup_review_open_orders	Käbir sargytlar açyk: salgyt stawkalary diňe olar ýapylandan soň üýtgeýär.
 setup_review_tap	✓ bellenen setirler ulanylar: ✓ goşmak ýa-da aýyrmak üçin setire basyň. ? bellenen setir haýsysynyň göz öňünde tutulýandygyny soraýar: saýlamak üçin oňa basyň.
@@ -2613,11 +2636,13 @@ setup_val_empty	boş
 setup_val_on	açyk
 setup_val_off	ýapyk
 setup_applied	Sazlama ýüklendi ({n} üýtgeşme). Yza gaýtarmak üçin: Sazlamalar → Ätiýaçlyk → Soňky sazlama importyny yza gaýtar.
+setup_applied_one	Sazlama ýüklendi (1 üýtgeşme). Yza gaýtarmak üçin: Sazlamalar → Ätiýaçlyk → Soňky sazlama importyny yza gaýtar.
 setup_saved	Sazlama faýly saklandy.
 setup_save_failed	Sazlama faýlyny saklap bolmady.
 setup_nothing	Bu faýlda bu dükany üýtgedýän hiç zat ýok.
 setup_undone	Sazlama importy yza gaýtaryldy: {n} yzyna goýuldy, {k} şondan bäri üýtgändigi üçin galdyryldy.
 setup_first_summary	{who} tarapyndan taýýarlanan “{shop}” sazlamasy ýüklensinmi? Ol bu täze dükanda {n} üýtgeşme girizýär: {what}. Işgärler PIN-lerini soňra sizden alarlar.
+setup_first_summary_one	{who} tarapyndan taýýarlanan “{shop}” sazlamasy ýüklensinmi? Ol bu täze dükanda 1 üýtgeşme girizýär: {what}. Işgärler PIN-lerini soňra sizden alarlar.
 setup_load_it	Ýükle
 setup_copy_opened	{shop} dükanynyň sazlama nusgasy açyldy. Onuň üçin PIN saýlaň, üýtgeşmeleri giriziň, soňra olary Sazlamalar → Ätiýaçlyk bölüminde faýl edip saklaň.
 setup_copy_name	{shop} (sazlama nusgasy)

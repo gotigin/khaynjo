@@ -339,6 +339,7 @@ chip_clear_credit	tozalash — Nasiya yoki avans olish
 chip_missing_customer	Tanlangan mijoz yoʻq — qayta tanlang
 chip_no_customer	Hali mijoz yoʻq — ism yozing, soʻng Nasiyani bosing
 credit_summary_fmt	{} mijoz · ochiq nasiya {} · ushlab turilgan avans {}
+credit_summary_one	1 mijoz · ochiq nasiya {} · ushlab turilgan avans {}
 recent_label	Yaqinda:
 kot_new_waiting	YANGI — kutilmoqda
 kot_preparing	TAYYORLANMOQDA
@@ -573,7 +574,9 @@ drafts_empty	Hali qoralama yoʻq.
 drafts_card_kind	Qoralama
 drafts_card_no_lines	Qatorlar yoʻq
 drafts_card_lines	qator
+drafts_card_one_line	1 qator
 drafts_summary_fmt	{n} ta ochiq qoralama
+drafts_summary_one	1 ta ochiq qoralama
 drafts_cols_fmt	{n} ustun
 note_gstin_ph	Izoh / GSTIN / shartnoma eslatmasi
 notes_attach_party	Izohlar va ilovalar (tanlangan kontragent)
@@ -687,6 +690,7 @@ pair_intro	Serverni toping yoki manzil va juftlash kodini yozing.
 pair_resume_hint	Allaqachon juftlangan — doʻkoningiz PIN kodini kiriting yoki boshqasini juftlash uchun “Bu doʻkonni unutish” tugmasini bosing.
 queue_waiting	Doʻkonga yetishni kutmoqda ({n}):
 queue_tries	{n} marta urinib koʻrildi · oxirgi javob: {e}
+queue_tries_one	1 marta urinib koʻrildi · oxirgi javob: {e}
 save_backup_copy	Zaxira nusxa saqlash…
 backup_copy_saved	Zaxira nusxa saqlandi — uni shu qurilmadan tashqarida saqlang (USB yoki boshqa qurilma)
 backup_copy_overdue	{n} kundan beri zaxira nusxa bu qurilmadan chiqmadi — Sozlamalar → Zaxira nusxa
@@ -1241,6 +1245,7 @@ choose_table	Stol tanlash
 change_table	Stolni almashtirish
 pick_table_banner	Bu buyurtma uchun stol tanlang
 items_word	mahsulot
+items_one	1 mahsulot
 items_section	Mahsulotlar
 back_to_order	Buyurtmaga qaytish
 new_items_head	Hali yuborilmagan
@@ -1275,6 +1280,7 @@ creating_server	Server yaratilmoqda…
 setup_restoring	Zaxira tiklanmoqda…
 setup_restored	Tiklandi — o‘sha zaxiradagi Egasi PIN bilan oching.
 restore_pictures_missing	Bu zaxira nusxada rasm yoki biriktirilgan fayl yoʻq: {n} ta yetishmaydi. Khaynjo Cloud saqlaganini qaytaradi; doʻkon sozlash fayli faqat rasmlarni qaytaradi.
+restore_pictures_missing_one	Bu zaxira nusxada rasm yoki biriktirilgan fayl yoʻq: 1 ta yetishmaydi. Khaynjo Cloud saqlaganini qaytaradi; doʻkon sozlash fayli faqat rasmlarni qaytaradi.
 cloud_restore_files_missing	{n} ta biriktirilgan fayl qaytmadi: ular hech qachon Khaynjo Cloud'da saqlanmagan.
 split_help	Bir mehmon toʻlaydigan taomlarni bosing · {n} tanlandi
 split_send_first	Avval KOT yuboring — alohida hisobga faqat oshxonada bor taomlar boradi
@@ -1289,11 +1295,13 @@ printer_mode_first	Birinchi ishlagani
 printer_mode_all	Hammasiga chop etish
 kot_show_area	Hudud
 dishes_n	{n} taom
+dishes_one	1 taom
 recipe_ph	Retsept (ixtiyoriy) — bir porsiya ishlatadi: Guruch=0.2, Paneer=0.15
 reorder_ph	Yana sotib olish
 set_reorder	Qayta buyurtma darajasini qoʻyish
 low_stock_alert	Tugab bormoqda — tez orada sotib oling: {items}
 unpriced_note	Menyuingizdagi {n} taomning hali narxi yoʻq — qoʻyguncha hisob 0.
+unpriced_note_one	Menyuingizdagi 1 taomning hali narxi yoʻq — qoʻyguncha hisob 0.
 show_unpriced	Faqat narxsiz taomlarni koʻrsatish
 show_all_dishes	Barcha taomlarni koʻrsatish
 role_waiter	Ofitsiant
@@ -1351,9 +1359,13 @@ msg_welcome_note	Xush kelibsiz, {name} · {note}
 msg_welcome	Xush kelibsiz, {name}
 msg_pins_locked_for	Notoʻgʻri PIN juda koʻp — {secs} soniyaga qulflandi
 msg_wrong_owner_pin	Egasining PIN kodi notoʻgʻri — {left} ta urinish qoldi
+msg_wrong_owner_pin_one	Egasining PIN kodi notoʻgʻri — 1 ta urinish qoldi
 msg_add_staff_first	Avval «Jamoa» boʻlimida xodim qoʻshing yoki Egasi sifatida qulfni oching
 msg_selected_staff	tanlangan xodim
 msg_wrong_pin_for	PIN notoʻgʻri: {who} — {left} ta urinish qoldi
+msg_wrong_pin_for_one	PIN notoʻgʻri: {who} — 1 ta urinish qoldi
+msg_supplier_not_on_bill	{name} mijoz emas, yetkazib beruvchi, shuning uchun bu chekda yoʻq. Mijozni tanlang yoki yozing, yoki Kontragentlarda uni Ikkalasi deb belgilang.
+msg_customer_not_supplier	{name} yetkazib beruvchi emas, mijoz. Undan nasiyaga sotib olish uchun Kontragentlarda uni Ikkalasi deb belgilang.
 msg_owner_new_pin_first	Avval Egasi yangi PIN oʻrnatishi kerak
 msg_wrong_login	Foydalanuvchi nomi yoki parol notoʻgʻri
 msg_pair_this_device_first	Avval bu qurilmani doʻkon bilan juftlang
@@ -1427,6 +1439,9 @@ msg_paid_short	Mijoz {paid} toʻladi, lekin naqd qism va choychaqa uchun {need} 
 msg_type_pay_amounts	Naqd / UPI / Karta / Kredit maydonlariga summalarni yozing, soʻng «Toʻlov qabul qilish»
 msg_parts_mismatch	Qismlar jami {parts}, hisob esa {bill} — summalarni toʻgʻrilang
 msg_redeem_needs_customer	Sodiqlik ballari, hamyon yoki vaucherdan foydalanish uchun mijozni tanlang
+msg_redeem_not_on_bill	Ishlatiladigan sodiqlik ballari, hamyon yoki vaucher bu hisobga mos emas. Ishlatishni tozalash tugmasini bosing, uni qayta qoʻllang, soʻng Toʻlov qabul qilish.
+msg_amend_split_needs_way	Bu hisob qismlarga boʻlib toʻlangan. Yangi jami qanday toʻlanganini bosing (Naqd, UPI, Karta yoki Kredit), soʻng Tuzatish.
+msg_amend_credit_needs_customer	Bu hisobda mijoz yoʻq, shuning uchun uni kreditga yozib boʻlmaydi. Toʻlovning boshqa usulini tanlang.
 msg_credit_needs_customer	Kredit qismi uchun mijoz kerak — ism yozing yoki «Tanlash» orqali tanlang
 msg_payment_place	Toʻlov {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} saqlandi — kassaga yuborilmoqda
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	Bulut bilan sinxronlangan.
 msg_cloud_sync_in_progress	Sinxronlash davom etmoqda…
 msg_cloud_paused_after_wipe	Tozalashdan keyin sinxronlash toʻxtatildi — Zaxira nusxa boʻlimida Tiklash yoki Yangidan boshlash ni tanlang.
 msg_cloud_not_backed_up	Hali zaxira nusxasi olinmagan oʻzgarishlar: {n}.
+msg_cloud_one_not_backed_up	Hali zaxira nusxasi olinmagan oʻzgarishlar: 1.
 msg_cloud_waiting_to_apply	Qoʻllanishini kutayotgan bulut oʻzgarishlari: {n}.
+msg_cloud_one_waiting_to_apply	Qoʻllanishini kutayotgan bulut oʻzgarishlari: 1.
 msg_cloud_unsent_and_waiting	Mahalliy yuborilmagan: {unsent}, bulutdan qoʻllanishini kutmoqda: {n}.
 msg_cloud_sync_sent_received	Bulut sinxronlash: yuborildi {n} · qabul qilindi {total} · {state}
 msg_cloud_plan_live_size	Jonli bulut · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	Bulutdagi nusxa ustida ishlanmoqda…
 msg_cloud_clear_already	Bulutdagi nusxa oʻsha sanagacha allaqachon tozalangan.
 msg_cloud_clear_date	Sanani YYYY-MM-DD koʻrinishida kiriting.
 msg_cloud_clear_done	{day} dan oldingi bulut tarixi tozalandi: {n} yozuv olib tashlandi, {mb} MB boʻshadi. Bu qurilma hammasini saqlaydi.
+msg_cloud_clear_done_one	{day} dan oldingi bulut tarixi tozalandi: 1 yozuv olib tashlandi, {mb} MB boʻshadi. Bu qurilma hammasini saqlaydi.
 msg_cloud_photos_done	Bulutdan {n} ta rasm oʻchirildi. Ular bu qurilmada qoladi.
+msg_cloud_photos_done_one	Bulutdan 1 ta rasm oʻchirildi. U bu qurilmada qoladi.
 msg_cloud_shop_done	Bulutdagi doʻkon oʻchirildi. Bu doʻkon bulutdan chiqdi va daftarlarini shu yerda saqlaydi.
 cloud_mode_restore	Shu yerga tiklash
 cloud_mode_view	Faqat koʻrish
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	Boshqa doʻkonlar
 cloud_view_title	{shop} · faqat koʻrish
 cloud_view_bills_hint	Kun cheklari, eng yangisi birinchi. Koʻrish uchun bittasini bosing.
 view_takings	{n} chek · {amount}
+view_takings_one	1 chek · {amount}
 view_tax_in	Ichidagi soliq: {amount}
 view_voided	Bekor qilingan: {n} chek, {amount}
+view_voided_one	Bekor qilingan: 1 chek, {amount}
 view_refunded	Qaytarilgan: {n} chek, {amount}
+view_refunded_one	Qaytarilgan: 1 chek, {amount}
 view_by_payment	Toʻlov turi boʻyicha
 view_sold_most	Eng koʻp sotilgan
 view_no_bills	Bu kunda chek yoʻq.
@@ -2596,6 +2618,7 @@ setup_open_copy	Sozlash nusxasini ochish…
 setup_copy_banner	Bu {shop} doʻkonining sozlash nusxasi. U hisob olmaydi va hech qachon bulutga chiqmaydi. Oʻzgarishlarni kiriting, soʻng ularni fayl sifatida saqlab, doʻkonga yuboring.
 setup_review_title	Fayl nimani oʻzgartirishini tekshiring
 setup_review_from	{who} dan, {when} da tayyorlangan. ✓ belgilangan: {m} ta oʻzgarishdan {n} tasi.
+setup_review_from_one	{who} dan, {when} da tayyorlangan. ✓ belgilangan: 1 ta oʻzgarishdan {n} tasi.
 setup_review_before	Bu fayl bu yerda avval ham yuklangan.
 setup_review_open_orders	Baʼzi buyurtmalar ochiq: soliq stavkalari ular yopilgandan keyingina oʻzgaradi.
 setup_review_tap	✓ belgili qatorlar qoʻllanadi: ✓ qoʻyish yoki olib tashlash uchun qatorga bosing. ? belgili qator qaysi biri nazarda tutilganini soʻraydi: tanlash uchun unga bosing.
@@ -2613,11 +2636,13 @@ setup_val_empty	boʻsh
 setup_val_on	yoqilgan
 setup_val_off	oʻchirilgan
 setup_applied	Sozlash yuklandi ({n} ta oʻzgarish). Bekor qilish uchun: Sozlamalar → Zaxira nusxa → Oxirgi sozlash importini bekor qilish.
+setup_applied_one	Sozlash yuklandi (1 ta oʻzgarish). Bekor qilish uchun: Sozlamalar → Zaxira nusxa → Oxirgi sozlash importini bekor qilish.
 setup_saved	Sozlash fayli saqlandi.
 setup_save_failed	Sozlash faylini saqlab boʻlmadi.
 setup_nothing	Bu fayldagi hech narsa bu doʻkonni oʻzgartirmaydi.
 setup_undone	Sozlash importi bekor qilindi: {n} tasi qaytarildi, {k} tasi qoldirildi, chunki ular shundan beri oʻzgargan.
 setup_first_summary	{who} tayyorlagan “{shop}” sozlashi yuklansinmi? U bu yangi doʻkonda {n} ta oʻzgarish qiladi: {what}. Xodimlar PIN kodlarini keyinroq sizdan oladi.
+setup_first_summary_one	{who} tayyorlagan “{shop}” sozlashi yuklansinmi? U bu yangi doʻkonda 1 ta oʻzgarish qiladi: {what}. Xodimlar PIN kodlarini keyinroq sizdan oladi.
 setup_load_it	Yuklash
 setup_copy_opened	{shop} sozlash nusxasi ochildi. Unga PIN kod tanlang, oʻzgarishlarni kiriting, soʻng ularni Sozlamalar → Zaxira nusxa boʻlimida fayl sifatida saqlang.
 setup_copy_name	{shop} (sozlash nusxasi)

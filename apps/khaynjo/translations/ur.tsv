@@ -339,6 +339,7 @@ chip_clear_credit	صاف — ادھار دیں یا ایڈوانس لیں
 chip_missing_customer	منتخب گاہک نہیں ملا — دوبارہ منتخب کریں
 chip_no_customer	ابھی کوئی گاہک نہیں — نام لکھیں، پھر Credit دبائیں
 credit_summary_fmt	{} گاہک · کھلا ادھار {} · ایڈوانس رکھا {}
+credit_summary_one	1 گاہک · کھلا ادھار {} · ایڈوانس رکھا {}
 recent_label	حالیہ:
 kot_new_waiting	نیا — انتظار میں
 kot_preparing	تیار ہو رہا ہے
@@ -573,7 +574,9 @@ drafts_empty	ابھی کوئی ڈرافٹ نہیں۔
 drafts_card_kind	ڈرافٹ
 drafts_card_no_lines	کوئی آئٹم نہیں
 drafts_card_lines	آئٹمز
+drafts_card_one_line	1 آئٹم
 drafts_summary_fmt	{n} کھلے ڈرافٹ
+drafts_summary_one	1 کھلا ڈرافٹ
 drafts_cols_fmt	{n} کالم
 note_gstin_ph	نوٹ / GSTIN / معاہدہ یاددہانی
 notes_attach_party	نوٹس اور منسلکات (منتخب پارٹی)
@@ -687,6 +690,7 @@ pair_intro	سرور تلاش کریں، یا اس کا پتا اور پیئرن�
 pair_resume_hint	پہلے سے جڑا ہوا ہے — اپنی دکان کا PIN درج کریں، یا دوسری دکان جوڑنے کے لیے “یہ دکان بھول جائیں” دبائیں۔
 queue_waiting	دکان تک پہنچنے کے انتظار میں ({n}):
 queue_tries	{n} بار کوشش · آخری جواب: {e}
+queue_tries_one	1 بار کوشش · آخری جواب: {e}
 save_backup_copy	بیک اپ کی کاپی محفوظ کریں…
 backup_copy_saved	بیک اپ کاپی محفوظ ہو گئی — اسے اس ڈیوائس سے باہر رکھیں (USB اسٹک یا دوسری ڈیوائس)
 backup_copy_overdue	{n} دن سے کوئی بیک اپ کاپی اس ڈیوائس سے باہر نہیں گئی — سیٹنگز → بیک اپ
@@ -1241,6 +1245,7 @@ choose_table	ٹیبل منتخب کریں
 change_table	ٹیبل بدلیں
 pick_table_banner	اس آرڈر کے لیے ٹیبل منتخب کریں
 items_word	آئٹمز
+items_one	1 آئٹم
 items_section	آئٹمز
 back_to_order	آرڈر پر واپس
 new_items_head	ابھی نہیں بھیجا
@@ -1275,6 +1280,7 @@ creating_server	سرور بن رہا ہے…
 setup_restoring	بیک اپ بحال ہو رہا ہے…
 setup_restored	بحال ہو گیا — اس بیک اپ کے مالک PIN سے ان لاک کریں۔
 restore_pictures_missing	اس بیک اپ میں کوئی تصویر یا منسلک فائل نہیں ہے: {n} غائب ہیں۔ Khaynjo Cloud جو رکھتا ہے وہ واپس لاتا ہے؛ دکان کی سیٹ اپ فائل صرف تصویریں واپس لاتی ہے۔
+restore_pictures_missing_one	اس بیک اپ میں کوئی تصویر یا منسلک فائل نہیں ہے: 1 غائب ہے۔ Khaynjo Cloud جو رکھتا ہے وہ واپس لاتا ہے؛ دکان کی سیٹ اپ فائل صرف تصویریں واپس لاتی ہے۔
 cloud_restore_files_missing	{n} منسلک فائلیں واپس نہیں آئیں: یہ کبھی Khaynjo Cloud میں محفوظ نہیں ہوئیں۔
 split_help	ایک مہمان جن ڈشوں کی ادائیگی کرے گا انہیں دبائیں · {n} چنی
 split_send_first	پہلے KOT بھیجیں — صرف کچن تک پہنچی ڈشیں الگ بل میں جا سکتی ہیں
@@ -1289,11 +1295,13 @@ printer_mode_first	جو پہلے چلے
 printer_mode_all	سب پر چھاپیں
 kot_show_area	علاقہ
 dishes_n	{n} ڈشیں
+dishes_one	1 ڈش
 recipe_ph	ترکیب (اختیاری) — ایک پلیٹ میں لگتا ہے: Rice=0.2, Paneer=0.15
 reorder_ph	اتنے پر مزید خریدیں
 set_reorder	دوبارہ آرڈر کی حد رکھیں
 low_stock_alert	کم ہو رہا ہے — جلد خریدیں: {items}
 unpriced_note	آپ کے مینو کی {n} ڈشوں کی ابھی کوئی قیمت نہیں — قیمت رکھنے تک ان کا بل 0 بنے گا۔
+unpriced_note_one	آپ کے مینو کی 1 ڈش کی ابھی کوئی قیمت نہیں — قیمت رکھنے تک اس کا بل 0 بنے گا۔
 show_unpriced	صرف بغیر قیمت والی ڈشیں دکھائیں
 show_all_dishes	تمام ڈشیں دکھائیں
 role_waiter	ویٹر
@@ -1351,9 +1359,13 @@ msg_welcome_note	خوش آمدید، {name} · {note}
 msg_welcome	خوش آمدید، {name}
 msg_pins_locked_for	بار بار غلط PIN — {secs} سیکنڈ کے لیے لاک
 msg_wrong_owner_pin	مالک کا PIN غلط ہے — {left} کوششیں باقی
+msg_wrong_owner_pin_one	مالک کا PIN غلط ہے — 1 کوشش باقی
 msg_add_staff_first	پہلے «ٹیم» میں عملہ شامل کریں، یا «مالک» کے طور پر ان لاک کریں
 msg_selected_staff	منتخب عملہ
 msg_wrong_pin_for	{who}: غلط PIN — {left} کوششیں باقی
+msg_wrong_pin_for_one	{who}: غلط PIN — 1 کوشش باقی
+msg_supplier_not_on_bill	{name} سپلائر ہیں، گاہک نہیں، اس لیے اس بل پر نہیں ہیں۔ کوئی گاہک چنیں یا لکھیں، یا پارٹیوں میں انہیں دونوں نشان زد کریں۔
+msg_customer_not_supplier	{name} گاہک ہیں، سپلائر نہیں۔ ان سے ادھار پر خریدنے کے لیے پارٹیوں میں انہیں دونوں نشان زد کریں۔
 msg_owner_new_pin_first	پہلے مالک کو نیا PIN سیٹ کرنا ہوگا
 msg_wrong_login	لاگ ان آئی ڈی یا پاس ورڈ غلط ہے
 msg_pair_this_device_first	پہلے اس ڈیوائس کو دکان سے جوڑیں
@@ -1427,6 +1439,9 @@ msg_paid_short	گاہک نے {paid} دیے، مگر نقد حصے اور ٹپ ک
 msg_type_pay_amounts	نقد / UPI / کارڈ / ادھار میں رقم لکھیں، پھر «ادائیگی لیں»
 msg_parts_mismatch	حصوں کا جوڑ {parts} ہے مگر بل {bill} ہے — رقمیں درست کریں
 msg_redeem_needs_customer	لائلٹی، والیٹ یا واؤچر ریڈیم کرنے کے لیے گاہک چنیں
+msg_redeem_not_on_bill	ریڈیم ہونے والی لائلٹی، والیٹ یا واؤچر اس بل سے میل نہیں کھاتا۔ ریڈیم صاف دبائیں، اسے دوبارہ لگائیں، پھر ادائیگی لیں۔
+msg_amend_split_needs_way	یہ بل حصوں میں ادا ہوا تھا۔ دبائیں کہ نئی کل رقم کیسے ادا ہوئی (نقد، UPI، کارڈ یا ادھار)، پھر ترمیم۔
+msg_amend_credit_needs_customer	اس بل پر کوئی گاہک نہیں، اس لیے یہ ادھار پر نہیں جا سکتا۔ ادائیگی کا کوئی اور طریقہ چنیں۔
 msg_credit_needs_customer	ادھار حصے کے لیے گاہک چاہیے — نام لکھیں یا «چنیں» دبائیں
 msg_payment_place	ادائیگی {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} محفوظ — کاؤنٹر کو بھیجا جا رہا ہے
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	کلاؤڈ کے ساتھ ہم آہنگ ہے۔
 msg_cloud_sync_in_progress	ہم آہنگی جاری ہے…
 msg_cloud_paused_after_wipe	صفایا کرنے کے بعد ہم آہنگی رکی ہوئی ہے — “بیک اپ” میں “بحال کریں” یا “نئے سرے سے شروع کریں” منتخب کریں۔
 msg_cloud_not_backed_up	{n} تبدیلیوں کا ابھی بیک اپ نہیں ہوا۔
+msg_cloud_one_not_backed_up	1 تبدیلی کا ابھی بیک اپ نہیں ہوا۔
 msg_cloud_waiting_to_apply	کلاؤڈ کی {n} تبدیلیاں لاگو ہونے کی منتظر ہیں۔
+msg_cloud_one_waiting_to_apply	کلاؤڈ کی 1 تبدیلی لاگو ہونے کی منتظر ہے۔
 msg_cloud_unsent_and_waiting	اس ڈیوائس سے {unsent} تبدیلیاں نہیں بھیجی گئیں، کلاؤڈ سے {n} لاگو ہونے کی منتظر ہیں۔
 msg_cloud_sync_sent_received	کلاؤڈ ہم آہنگی: بھیجی گئیں {n} · موصول {total} · {state}
 msg_cloud_plan_live_size	لائیو کلاؤڈ · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	کلاؤڈ کاپی پر کام جاری ہے…
 msg_cloud_clear_already	کلاؤڈ کاپی اس تاریخ تک پہلے ہی صاف ہو چکی ہے۔
 msg_cloud_clear_date	تاریخ YYYY-MM-DD کی صورت میں درج کریں۔
 msg_cloud_clear_done	{day} سے پہلے کی کلاؤڈ تاریخ صاف ہو گئی: {n} اندراجات ہٹائے گئے، {mb} MB خالی ہوئے۔ یہ ڈیوائس سب کچھ رکھتی ہے۔
+msg_cloud_clear_done_one	{day} سے پہلے کی کلاؤڈ تاریخ صاف ہو گئی: 1 اندراج ہٹایا گیا، {mb} MB خالی ہوئے۔ یہ ڈیوائس سب کچھ رکھتی ہے۔
 msg_cloud_photos_done	کلاؤڈ سے {n} تصاویر حذف ہوئیں۔ وہ اس ڈیوائس پر رہتی ہیں۔
+msg_cloud_photos_done_one	کلاؤڈ سے 1 تصویر حذف ہوئی۔ وہ اس ڈیوائس پر رہتی ہے۔
 msg_cloud_shop_done	کلاؤڈ دکان حذف ہو گئی۔ یہ دکان کلاؤڈ سے سائن آؤٹ ہو گئی ہے اور اپنے کھاتے یہیں رکھتی ہے۔
 cloud_mode_restore	یہاں بحال کریں
 cloud_mode_view	صرف دیکھیں
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	دوسری دکانیں
 cloud_view_title	{shop} · صرف دیکھیں
 cloud_view_bills_hint	دن کے بل، نئے پہلے۔ دیکھنے کے لیے ایک پر ٹیپ کریں۔
 view_takings	{n} بل · {amount}
+view_takings_one	1 بل · {amount}
 view_tax_in	ان میں ٹیکس: {amount}
 view_voided	منسوخ: {n} بل، {amount}
+view_voided_one	منسوخ: 1 بل، {amount}
 view_refunded	واپس: {n} بل، {amount}
+view_refunded_one	واپس: 1 بل، {amount}
 view_by_payment	ادائیگی کے لحاظ سے
 view_sold_most	سب سے زیادہ بکا
 view_no_bills	اس دن کوئی بل نہیں۔
@@ -2596,6 +2618,7 @@ setup_open_copy	سیٹ اپ کاپی کھولیں…
 setup_copy_banner	یہ {shop} کی سیٹ اپ کاپی ہے۔ اس میں بل نہیں بنتے اور یہ کبھی کلاؤڈ پر نہیں جاتی۔ تبدیلیاں کریں، پھر انہیں فائل کے طور پر محفوظ کریں اور دکان کو بھیج دیں۔
 setup_review_title	دیکھیں فائل کیا بدلتی ہے
 setup_review_from	{who} کی طرف سے، {when} کو بنی۔ ✓ لگی ہوئی: {m} میں سے {n} تبدیلیاں۔
+setup_review_from_one	{who} کی طرف سے، {when} کو بنی۔ ✓ لگی ہوئی: 1 میں سے {n} تبدیلیاں۔
 setup_review_before	یہ فائل پہلے بھی یہاں لوڈ ہو چکی ہے۔
 setup_review_open_orders	کچھ آرڈر کھلے ہیں: ٹیکس کی شرحیں ان کے بند ہونے کے بعد ہی بدلیں گی۔
 setup_review_tap	✓ والی لائنیں لاگو ہوں گی: لائن پر ٹیپ کر کے اس کا ✓ لگائیں یا ہٹائیں۔ ? والی لائن پوچھتی ہے کہ کون سی مراد ہے: چننے کے لیے اس پر ٹیپ کریں۔
@@ -2613,11 +2636,13 @@ setup_val_empty	خالی
 setup_val_on	آن
 setup_val_off	آف
 setup_applied	سیٹ اپ لوڈ ہو گیا ({n} تبدیلیاں)۔ واپس لینے کے لیے: سیٹنگز → بیک اپ → آخری سیٹ اپ امپورٹ واپس لیں۔
+setup_applied_one	سیٹ اپ لوڈ ہو گیا (1 تبدیلی)۔ واپس لینے کے لیے: سیٹنگز → بیک اپ → آخری سیٹ اپ امپورٹ واپس لیں۔
 setup_saved	سیٹ اپ فائل محفوظ ہو گئی۔
 setup_save_failed	سیٹ اپ فائل محفوظ نہیں ہو سکی۔
 setup_nothing	اس فائل میں اس دکان کے لیے کوئی تبدیلی نہیں۔
 setup_undone	سیٹ اپ امپورٹ واپس لے لیا گیا: {n} واپس رکھی گئیں، {k} رہنے دی گئیں کیونکہ وہ تب سے بدل چکی ہیں۔
 setup_first_summary	{who} کا تیار کیا ہوا “{shop}” کا سیٹ اپ لوڈ کریں؟ اس سے اس نئی دکان میں {n} تبدیلیاں ہوں گی: {what}۔ عملے کو ان کے PIN بعد میں آپ سے ملیں گے۔
+setup_first_summary_one	{who} کا تیار کیا ہوا “{shop}” کا سیٹ اپ لوڈ کریں؟ اس سے اس نئی دکان میں 1 تبدیلی ہوگی: {what}۔ عملے کو ان کے PIN بعد میں آپ سے ملیں گے۔
 setup_load_it	لوڈ کریں
 setup_copy_opened	{shop} کی سیٹ اپ کاپی کھل گئی۔ اس کے لیے ایک PIN چنیں، تبدیلیاں کریں، پھر سیٹنگز → بیک اپ میں انہیں فائل کے طور پر محفوظ کریں۔
 setup_copy_name	{shop} (سیٹ اپ کاپی)

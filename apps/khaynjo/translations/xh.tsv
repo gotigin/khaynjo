@@ -339,6 +339,7 @@ chip_clear_credit	cima — Ikhredithi okanye thatha imali yangaphambili
 chip_missing_customer	Umthengi okhethiweyo ulahlekile — khetha kwakhona
 chip_no_customer	Akukho mthengi — chwetheza igama, emva koko ucofe Ikhredithi
 credit_summary_fmt	{} abathengi · ikhredithi evulekileyo {} · imali yangaphambili ebanjiweyo {}
+credit_summary_one	1 umthengi · ikhredithi evulekileyo {} · imali yangaphambili ebanjiweyo {}
 recent_label	Kutshanje:
 kot_new_waiting	ENTSHA — ilindile
 kot_preparing	IYALUNGISWA
@@ -573,7 +574,9 @@ drafts_empty	Akukabikho zidrafti.
 drafts_card_kind	Idrafti
 drafts_card_no_lines	Akukho migca
 drafts_card_lines	imigca
+drafts_card_one_line	1 umgca
 drafts_summary_fmt	Iidrafti ezivulekileyo ezi-{n}
+drafts_summary_one	Idrafti evulekileyo e-1
 drafts_cols_fmt	Iikholamu ezi-{n}
 note_gstin_ph	Inqaku / i-GSTIN / isikhumbuzi sesivumelwano
 notes_attach_party	Amanqaku nokuqhotyoshelweyo (iqabane elikhethiweyo)
@@ -687,6 +690,7 @@ pair_intro	Fumana iseva, okanye chwetheza idilesi yayo ngekhowudi yokudibanisa.
 pair_resume_hint	Sele idityanisiwe — faka i-PIN yevenkile yakho, okanye uchukumise “Libala le venkile” ukuze udibanise enye.
 queue_waiting	Kulindwe ukufikelela evenkileni ({n}):
 queue_tries	Kuzanywe amaxesha {n} · impendulo yokugqibela: {e}
+queue_tries_one	Kuzanywe amaxesha 1 · impendulo yokugqibela: {e}
 save_backup_copy	Gcina ikopi yogcino lwasemva…
 backup_copy_saved	Ikopi yogcino lwasemva igciniwe — yigcine ngaphandle kwesi sixhobo (istiki ye-USB okanye esinye isixhobo)
 backup_copy_overdue	Akukho kopi yogcino lwasemva ishiye esi sixhobo iintsuku ezingama-{n} — uSeto → Ugcino lwasemva
@@ -1241,6 +1245,7 @@ choose_table	Khetha itafile
 change_table	Tshintsha itafile
 pick_table_banner	Khetha itafile yale odolo
 items_word	izinto
+items_one	1 into
 items_section	Izinto
 back_to_order	Buyela kwi-odolo
 new_items_head	Ayikathunyelwa
@@ -1275,6 +1280,7 @@ creating_server	Yenza iseva…
 setup_restoring	Ibuyisela i-backup…
 setup_restored	Ibuyiselwe — vula nge-PIN yoMnini kulo backup.
 restore_pictures_missing	Le khophi ayinazo iifoto okanye iifayile ezincanyathiselweyo: ezi-{n} azikho. I-Khaynjo Cloud ibuyisa oko ikugcinayo; ifayile yokuseta ivenkile ibuyisa iifoto kuphela.
+restore_pictures_missing_one	Le khophi ayinazo iifoto okanye iifayile ezincanyathiselweyo: e-1 ayikho. I-Khaynjo Cloud ibuyisa oko ikugcinayo; ifayile yokuseta ivenkile ibuyisa iifoto kuphela.
 cloud_restore_files_missing	Iifayile ezincanyathiselweyo ezi-{n} azibuyanga: azizange zigcinwe kwi-Khaynjo Cloud.
 split_help	Cofa ukutya undwendwe olunye oluhlawula · kukhethwe {n}
 split_send_first	Thumela i-KOT kuqala — ukutya ikhitshi eselenakho kuphela kunokuya kwityala elahlukileyo
@@ -1289,11 +1295,13 @@ printer_mode_first	Eyokuqala esebenzayo
 printer_mode_all	Shicilela kuzo zonke
 kot_show_area	Indawo
 dishes_n	ukutya {n}
+dishes_one	ukutya 1
 recipe_ph	Iresiphi (akuyomfuneko) — isiqingatha esinye sisebenzisa: iRice=0.2, iPaneer=0.15
 reorder_ph	Thenga ngakumbi ku
 set_reorder	Misa inqanaba lokuphinda uthenge
 low_stock_alert	Iyaphela — thenga ngokukhawuleza: {items}
 unpriced_note	Ukutya {n} kuluhlu lwakho akunaxabiso — lihlawuliswa ngo-0 de umise elinye.
+unpriced_note_one	Ukutya 1 kuluhlu lwakho akunaxabiso — lihlawuliswa ngo-0 de umise elinye.
 show_unpriced	Bonisa ukutya okungenaxabiso kuphela
 show_all_dishes	Bonisa konke ukutya
 role_waiter	Umphakeli
@@ -1351,9 +1359,13 @@ msg_welcome_note	Wamkelekile, {name} · {note}
 msg_welcome	Wamkelekile, {name}
 msg_pins_locked_for	Ufake i-PIN engachanekanga kaninzi kakhulu — kutshixiwe imizuzwana engama-{secs}
 msg_wrong_owner_pin	I-PIN yoMnini ayichanekanga — amathuba asele: {left}
+msg_wrong_owner_pin_one	I-PIN yoMnini ayichanekanga — amathuba asele: 1
 msg_add_staff_first	Yongeza abasebenzi ku-«Iqela» kuqala, okanye uvule njengoMnini
 msg_selected_staff	umsebenzi okhethiweyo
 msg_wrong_pin_for	I-PIN ayichanekanga ku-{who} — amathuba asele: {left}
+msg_wrong_pin_for_one	I-PIN ayichanekanga ku-{who} — amathuba asele: 1
+msg_supplier_not_on_bill	{name} ngumboneleli, hayi umthengi, ngoko akakho kule bhili. Khetha okanye uchwetheze umthengi, okanye umphawule njengo-Bobabini kwi-Abathengi nababoneleli.
+msg_customer_not_supplier	{name} ngumthengi, hayi umboneleli. Ukuthenga kuye ngetyala, mphawule njengo-Bobabini kwi-Abathengi nababoneleli.
 msg_owner_new_pin_first	Umnini kufuneka amise i-PIN entsha kuqala
 msg_wrong_login	Igama lomsebenzisi okanye igama lokugqitha alichanekanga
 msg_pair_this_device_first	Dibanisa esi sixhobo nevenkile kuqala
@@ -1427,6 +1439,9 @@ msg_paid_short	Umthengi uhlawule {paid} kodwa inxalenye yemali ephathekayo nethi
 msg_type_pay_amounts	Chwetheza izixa ku-«Imali ephathekayo / UPI / Ikhadi / Ikhredithi», emva koko ucofe «Qokelela intlawulo»
 msg_parts_mismatch	Iinxalenye zifikelela ku-{parts} kodwa ityala lifikelela ku-{bill} — lungisa izixa
 msg_redeem_needs_customer	Khetha umthengi ukuze usebenzise amanqaku okunyaniseka, isipaji okanye ivawutsha
+msg_redeem_not_on_bill	Amanqaku okunyaniseka, isipaji okanye ivawutsha ekufuneka isetyenziswe ayihambelani neli tyala. Cofa Cima ukusebenzisa, uyisebenzise kwakhona, emva koko Qokelela intlawulo.
+msg_amend_split_needs_way	Eli tyala lihlawulwe ngamacandelo. Cofa indlela eyahlawulwa ngayo isixa esitsha (Imali ephathekayo, UPI, Ikhadi okanye Ikhredithi), emva koko Lungisa.
+msg_amend_credit_needs_customer	Eli tyala alinamthengi, ngoko alinakubhalwa kwikhredithi. Khetha enye indlela eyahlawulwa ngayo.
 msg_credit_needs_customer	Inxalenye ye-«Ikhredithi» ifuna umthengi — chwetheza igama okanye ucofe «Khetha»
 msg_payment_place	Intlawulo {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} kugciniwe — kuyathunyelwa kwikhawuntara
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	Ihambelana nelifu.
 msg_cloud_sync_in_progress	Ukuvumelanisa kuyaqhubeka…
 msg_cloud_paused_after_wipe	Ukuvumelanisa kumisiwe emva kokucima — «Buyisela» okanye «Qala entsha» ku-«Ugcino lwasemva».
 msg_cloud_not_backed_up	Utshintsho olungekenzelwa ugcino lwasemva: {n}.
+msg_cloud_one_not_backed_up	Utshintsho olungekenzelwa ugcino lwasemva: 1.
 msg_cloud_waiting_to_apply	Utshintsho lwasefini olulindele ukusetyenziswa: {n}.
+msg_cloud_one_waiting_to_apply	Utshintsho lwasefini olulindele ukusetyenziswa: 1.
 msg_cloud_unsent_and_waiting	Olungathunyelwanga apha: {unsent}, olulindele ukusetyenziswa olusuka efini: {n}.
 msg_cloud_sync_sent_received	Ukuvumelanisa nelifu: kuthunyelwe {n} · kufunyenwe {total} · {state}
 msg_cloud_plan_live_size	Ilifu langoku · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	Kusetyenzwa kwikopi ekwi-cloud…
 msg_cloud_clear_already	Ikopi ekwi-cloud sele icociwe ukuya kuloo mhla.
 msg_cloud_clear_date	Faka umhla njenge-YYYY-MM-DD.
 msg_cloud_clear_done	Imbali ekwi-cloud phambi kwe-{day} icociwe: kususwe amangeniso angu-{n}, kukhululwe i-{mb} MB. Esi sixhobo sigcina yonke into.
+msg_cloud_clear_done_one	Imbali ekwi-cloud phambi kwe-{day} icociwe: kususwe ingeniso eli-1, kukhululwe i-{mb} MB. Esi sixhobo sigcina yonke into.
 msg_cloud_photos_done	Kucinywe iifoto ezingu-{n} kwi-cloud. Zihlala kwesi sixhobo.
+msg_cloud_photos_done_one	Kucinywe ifoto e-1 kwi-cloud. Ihlala kwesi sixhobo.
 msg_cloud_shop_done	Ivenkile ekwi-cloud icinyiwe. Le venkile iphumile kwi-cloud kwaye igcina iincwadi zayo apha.
 cloud_mode_restore	Buyisela apha
 cloud_mode_view	Jonga kuphela
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	Ezinye iivenkile
 cloud_view_title	{shop} · jonga kuphela
 cloud_view_bills_hint	Iibhili zosuku, ezintsha kuqala. Cofa enye ukuze uyibone.
 view_takings	Iibhili ezingu-{n} · {amount}
+view_takings_one	Ibhili e-1 · {amount}
 view_tax_in	Irhafu ekuzo: {amount}
 view_voided	Zirhoxisiwe: iibhili ezingu-{n}, {amount}
+view_voided_one	Zirhoxisiwe: ibhili e-1, {amount}
 view_refunded	Zibuyiselwe imali: iibhili ezingu-{n}, {amount}
+view_refunded_one	Zibuyiselwe imali: ibhili e-1, {amount}
 view_by_payment	Ngendlela yokuhlawula
 view_sold_most	Ezithengiswe kakhulu
 view_no_bills	Akukho bhili ngolu suku.
@@ -2596,6 +2618,7 @@ setup_open_copy	Vula ikopi yolungiselelo…
 setup_copy_banner	Le yikopi yolungiselelo ye-{shop}. Ayithathi iibhili kwaye ayize iye efini. Yenza utshintsho, uze ulugcine njengefayile uyithumele evenkileni.
 setup_review_title	Jonga ukuba ifayile itshintsha ntoni
 setup_review_from	Ivela ku-{who}, yenziwe ngo-{when}. Ziphawulwe ngo-✓: {n} kutshintsho olu-{m}.
+setup_review_from_one	Ivela ku-{who}, yenziwe ngo-{when}. Ziphawulwe ngo-✓: {n} kutshintsho olu-1.
 setup_review_before	Le fayile yakhe yalayishwa apha ngaphambili.
 setup_review_open_orders	Ezinye ii-odolo zisavulekile: amazinga erhafu aya kutshintsha kuphela emva kokuba zivaliwe.
 setup_review_tap	Imigca ene-✓ iya kusetyenziswa: cofa umgca ukuze wongeze okanye ususe i-✓ yawo. Umgca one-? ubuza ukuba kuthethwa eyiphi: wucofe ukuze ukhethe.
@@ -2613,11 +2636,13 @@ setup_val_empty	ayinanto
 setup_val_on	ivuliwe
 setup_val_off	icinyiwe
 setup_applied	Ulungiselelo lulayishiwe (utshintsho olu-{n}). Ukulurhoxisa: Useto → Ugcino lwasemva → Rhoxisa ukungeniswa kolungiselelo kokugqibela.
+setup_applied_one	Ulungiselelo lulayishiwe (utshintsho olu-1). Ukulurhoxisa: Useto → Ugcino lwasemva → Rhoxisa ukungeniswa kolungiselelo kokugqibela.
 setup_saved	Ifayile yolungiselelo igcinwe.
 setup_save_failed	Ayikwazanga ukugcina ifayile yolungiselelo.
 setup_nothing	Akukho nto kule fayile etshintsha le venkile.
 setup_undone	Ukungeniswa kolungiselelo kurhoxisiwe: {n} zibuyiselwe, {k} zigcinwe kuba zatshintsha emva koko.
 setup_first_summary	Layisha ulungiselelo lwe-“{shop}” olulungiswe ngu-{who}? Lwenza utshintsho olu-{n} kule venkile intsha: {what}. Abasebenzi baya kufumana ii-PIN zabo kuwe kamva.
+setup_first_summary_one	Layisha ulungiselelo lwe-“{shop}” olulungiswe ngu-{who}? Lwenza utshintsho olu-1 kule venkile intsha: {what}. Abasebenzi baya kufumana ii-PIN zabo kuwe kamva.
 setup_load_it	Yilayishe
 setup_copy_opened	Ikopi yolungiselelo ye-{shop} ivuliwe. Khetha i-PIN yayo, yenza utshintsho, uze ulugcine njengefayile ku-Useto → Ugcino lwasemva.
 setup_copy_name	{shop} (ikopi yolungiselelo)

@@ -153,14 +153,22 @@ pub fn cutoff_of(typed: &str) -> Result<String, String> {
 /// What the owner reads after a clear.
 pub fn clear_done_message(day: &str, o: &ClearOutcome) -> String {
     let mb = format!("{:.1}", o.freed_bytes as f64 / 1_048_576.0);
-    format!(
-        "Cloud history before {day} cleared: {} entries removed, {mb} MB freed. This device keeps all of it.",
-        o.deleted
-    )
+    if o.deleted == 1 {
+        format!("Cloud history before {day} cleared: 1 entry removed, {mb} MB freed. This device keeps all of it.")
+    } else {
+        format!(
+            "Cloud history before {day} cleared: {} entries removed, {mb} MB freed. This device keeps all of it.",
+            o.deleted
+        )
+    }
 }
 
 pub fn photos_done_message(n: i64) -> String {
-    format!("{n} photos deleted from the cloud. They stay on this device.")
+    if n == 1 {
+        "1 photo deleted from the cloud. It stays on this device.".to_string()
+    } else {
+        format!("{n} photos deleted from the cloud. They stay on this device.")
+    }
 }
 
 pub const MSG_SHOP_DONE: &str =

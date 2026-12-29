@@ -339,6 +339,7 @@ chip_clear_credit	تصفیه — کریډیټ یا مخکې اخیستل
 chip_missing_customer	ټاکل شوی پیرودونکي ورک شوي - بیا غوره کړئ
 chip_no_customer	تراوسه هیڅ پیرودونکی نشته - نوم ولیکئ، بیا کریډیټ ټایپ کړئ
 credit_summary_fmt	{} پیرودونکي · خلاص کریډیټ {} · پرمختګونه ترسره شوي {}
+credit_summary_one	1 پیرودونکی · خلاص کریډیټ {} · پرمختګونه ترسره شوي {}
 recent_label	وروستي:
 kot_new_waiting	نوی - انتظار
 kot_preparing	چمتو کول
@@ -573,7 +574,9 @@ drafts_empty	تر اوسه هیڅ مسوده نشته.
 drafts_card_kind	مسوده
 drafts_card_no_lines	هیڅ توکي نشته
 drafts_card_lines	توکي
+drafts_card_one_line	1 توکی
 drafts_summary_fmt	{n} پرانستل شوي مسودې
+drafts_summary_one	1 پرانستل شوې مسوده
 drafts_cols_fmt	{n} کالمونه
 note_gstin_ph	یادښت / GSTIN / د تړون یادونه
 notes_attach_party	یادښتونه او ضمیمې (ټاکل شوې ګوند)
@@ -687,6 +690,7 @@ pair_intro	سرور ومومئ، یا د هغې پته او جوړه کوډ ټا
 pair_resume_hint	له مخکې جوړه شوې ده — د خپلې هټۍ PIN ولیکئ، یا د بلې هټۍ سره د جوړېدو لپاره “دا هټۍ هېر کړئ” کېکاږئ.
 queue_waiting	هټۍ ته د رسیدو انتظار ({n}):
 queue_tries	{n} ځله هڅه شوې · وروستی ځواب: {e}
+queue_tries_one	1 ځله هڅه شوې · وروستی ځواب: {e}
 save_backup_copy	یو بیک اپ کاپي خوندي کړئ ...
 backup_copy_saved	د بیک اپ کاپي خوندي شوې - دا له دې وسیله لرې وساتئ (یو USB سټیک یا بل وسیله)
 backup_copy_overdue	هیڅ بیک اپ کاپي دا وسیله د {n} ورځو لپاره نه ده پریښې — ترتیبات → بیک اپ
@@ -1241,6 +1245,7 @@ choose_table	یو میز غوره کړئ
 change_table	میز بدل کړئ
 pick_table_banner	د دې امر لپاره میز غوره کړئ
 items_word	توکي
+items_one	1 توکی
 items_section	توکي
 back_to_order	بیرته امر ته
 new_items_head	تراوسه نه دی لیږل شوی
@@ -1275,6 +1280,7 @@ creating_server	سرور جوړول...
 setup_restoring	بیک اپ بیرته راګرځول کیږي…
 setup_restored	بیرته راوګرځېد — د هغه بیک اپ د خاوند PIN سره خلاص یې کړئ.
 restore_pictures_missing	په دې بیک اپ کې هېڅ عکس یا نښلول شوې فایل نشته: {n} ورک دي. Khaynjo Cloud هغه څه بېرته راوړي چې ساتي یې؛ د دوکان د تنظیم فایل یوازې عکسونه بېرته راوړي.
+restore_pictures_missing_one	په دې بیک اپ کې هېڅ عکس یا نښلول شوې فایل نشته: 1 ورک دی. Khaynjo Cloud هغه څه بېرته راوړي چې ساتي یې؛ د دوکان د تنظیم فایل یوازې عکسونه بېرته راوړي.
 cloud_restore_files_missing	{n} نښلول شوې فایلونه بېرته رانغلل: هېڅکله په Khaynjo Cloud کې نه وو خوندي شوي.
 split_help	هغه لوښي ټایپ کړئ چې یو مېلمه یې تادیه کوي · {n} غوره شوی
 split_send_first	لومړی واستوئ - یوازې هغه لوښي چې پخلنځي لري کولی شي جال بیل ته الړ شي KOT
@@ -1289,11 +1295,13 @@ printer_mode_first	لومړی دا کار کوي
 printer_mode_all	په ټولو کې چاپ کړئ
 kot_show_area	ساحه
 dishes_n	{n} لوښي
+dishes_one	1 لوښی
 recipe_ph	ترکیب (اختیاري) - یوه برخه کاروي: وريجې = 2.0، پنیر = 15.0
 reorder_ph	نور په کې واخلئ
 set_reorder	د بیا تنظیم کچه تنظیم کړئ
 low_stock_alert	ټيټ روان - ژر وپېرئ: {items}
 unpriced_note	{n} وښي ال تر اوسه هیڅ قیمت نلري - دوی په 0 کې بیل کوي تر هغه چې تاسو یو ترتیب کړئ.
+unpriced_note_one	1 لوښی ال تر اوسه هیڅ قیمت نلري - دا په 0 کې بیل کوي تر هغه چې تاسو یو ترتیب کړئ.
 show_unpriced	پرته له نرخ څخه یوازې خواړه وښایاست
 show_all_dishes	ټول خواړه وښایاست
 role_waiter	ویټر
@@ -1351,9 +1359,13 @@ msg_welcome_note	ښه راغلاست، {name} · {note}
 msg_welcome	ښه راغلاست، {name}
 msg_pins_locked_for	ډېر ځله غلط PIN — د {secs} ثانیو لپاره بند
 msg_wrong_owner_pin	د مالک PIN غلط دی — {left} هڅې پاتې دي
+msg_wrong_owner_pin_one	د مالک PIN غلط دی — 1 هڅه پاتې ده
 msg_add_staff_first	لومړی په «ټیم» کې کارکوونکي اضافه کړئ، یا د «خاوند» په توګه خلاص کړئ
 msg_selected_staff	ټاکل شوی کارکوونکی
 msg_wrong_pin_for	{who}: PIN غلط دی — {left} هڅې پاتې دي
+msg_wrong_pin_for_one	{who}: PIN غلط دی — 1 هڅه پاتې ده
+msg_supplier_not_on_bill	{name} عرضه کوونکی دی، پیرودونکی نه، نو په دې بل کې نشته. پیرودونکی وټاکئ یا ولیکئ، یا یې په اړخونو کې دواړه نښه کړئ.
+msg_customer_not_supplier	{name} پیرودونکی دی، عرضه کوونکی نه. له هغه څخه په پور اخیستلو لپاره یې په اړخونو کې دواړه نښه کړئ.
 msg_owner_new_pin_first	لومړی باید مالک نوی PIN وټاکي
 msg_wrong_login	کارن نوم یا پټنوم غلط دی
 msg_pair_this_device_first	لومړی دا وسیله له هټۍ سره جوړه کړئ
@@ -1427,6 +1439,9 @@ msg_paid_short	پېرودونکي {paid} ورکړل، خو نغدې برخې ا�
 msg_type_pay_amounts	مقدارونه په نغدې / UPI / کارت / کریډیټ کې ولیکئ، بیا «تادیه واخلئ»
 msg_parts_mismatch	د برخو مجموعه {parts} ده خو بل {bill} دی — مقدارونه سم کړئ
 msg_redeem_needs_customer	د وفادارۍ ټکو، بټوې یا واؤچر د کارولو لپاره یو پېرودونکی غوره کړئ
+msg_redeem_not_on_bill	د کارولو لپاره د وفادارۍ ټکي، بټوه یا واؤچر له دې بل سره سمون نه خوري. پاکه خالصون کېکاږئ، بیا یې پلي کړئ، بیا تادیه واخلئ.
+msg_amend_split_needs_way	دا بل په برخو کې ورکړل شوی و. کېکاږئ چې نوې مجموعه څنګه ورکړل شوه (نغدې، UPI، کارت یا کریډیټ)، بیا ترمیم کېکاږئ.
+msg_amend_credit_needs_customer	دا بل پېرودونکی نه لري، نو په کریډیټ نشي تللی. د تادیې بله لاره غوره کړئ.
 msg_credit_needs_customer	کریډیټ برخې ته پېرودونکی پکار دی — نوم ولیکئ یا «غوره کړه» کېکاږئ
 msg_payment_place	تادیه {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} خوندي شو — کاونټر ته لېږل کېږي
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	له کلاوډ سره برابر دی.
 msg_cloud_sync_in_progress	همغږي روانه ده…
 msg_cloud_paused_after_wipe	له ړنګولو وروسته همغږي ودرول شوې — په «بیک اپ» کې «بیا رغول» یا «تازه پیل کړئ» وټاکئ.
 msg_cloud_not_backed_up	هغه بدلونونه چې لا بیک اپ شوي نه دي: {n}.
+msg_cloud_one_not_backed_up	هغه بدلونونه چې لا بیک اپ شوي نه دي: 1.
 msg_cloud_waiting_to_apply	د کلاوډ بدلونونه چې د پلي کېدو په تمه دي: {n}.
+msg_cloud_one_waiting_to_apply	د کلاوډ بدلونونه چې د پلي کېدو په تمه دي: 1.
 msg_cloud_unsent_and_waiting	دلته نه دي لېږل شوي: {unsent}، له کلاوډ نه د پلي کېدو په تمه: {n}.
 msg_cloud_sync_sent_received	کلاوډ همغږي: لېږل شوي {n} · ترلاسه شوي {total} · {state}
 msg_cloud_plan_live_size	ژوندی کلاوډ · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	د کلاوډ په کاپي کار روان دی…
 msg_cloud_clear_already	د کلاوډ کاپي تر هغې نېټې دمخه پاکه شوې ده.
 msg_cloud_clear_date	نېټه د YYYY-MM-DD په بڼه ولیکئ.
 msg_cloud_clear_done	له {day} مخکې د کلاوډ تاریخ پاک شو: {n} ثبتونه لرې شول، {mb} MB خالي شول. دا وسیله هر څه ساتي.
+msg_cloud_clear_done_one	له {day} مخکې د کلاوډ تاریخ پاک شو: 1 ثبت لرې شو، {mb} MB خالي شول. دا وسیله هر څه ساتي.
 msg_cloud_photos_done	له کلاوډ څخه {n} عکسونه ړنګ شول. هغه په دې وسیله کې پاتې کېږي.
+msg_cloud_photos_done_one	له کلاوډ څخه 1 عکس ړنګ شو. هغه په دې وسیله کې پاتې کېږي.
 msg_cloud_shop_done	د کلاوډ هټۍ ړنګه شوه. دا هټۍ له کلاوډ څخه وتلې ده او خپل دفترونه دلته ساتي.
 cloud_mode_restore	دلته بېرته راوړئ
 cloud_mode_view	یوازې کتل
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	نورې هټۍ
 cloud_view_title	{shop} · یوازې کتل
 cloud_view_bills_hint	د ورځې بلونه، نوي لومړی. د لیدو لپاره یو ټک کړئ.
 view_takings	{n} بلونه · {amount}
+view_takings_one	1 بل · {amount}
 view_tax_in	په کې مالیه: {amount}
 view_voided	لغوه: {n} بلونه، {amount}
+view_voided_one	لغوه: 1 بل، {amount}
 view_refunded	بېرته ورکړل شوي: {n} بلونه، {amount}
+view_refunded_one	بېرته ورکړل شوي: 1 بل، {amount}
 view_by_payment	د تادیې له مخې
 view_sold_most	تر ټولو ډېر پلورل شوي
 view_no_bills	په دې ورځ هېڅ بل نشته.
@@ -2596,6 +2618,7 @@ setup_open_copy	د تنظیم کاپي پرانیزئ…
 setup_copy_banner	دا د {shop} د تنظیم کاپي ده. بلونه نه اخلي او هېڅکله کلاوډ ته نه ځي. بدلونونه وکړئ، بیا یې د فایل په توګه خوندي کړئ او هټۍ ته یې ولېږئ.
 setup_review_title	وګورئ چې فایل څه بدلوي
 setup_review_from	له {who} څخه، په {when} جوړ شوی. ✓ نښه شوي: له {m} بدلونونو {n}.
+setup_review_from_one	له {who} څخه، په {when} جوړ شوی. ✓ نښه شوي: له 1 بدلون {n}.
 setup_review_before	دا فایل مخکې هم دلته پورته شوی و.
 setup_review_open_orders	ځینې امرونه خلاص دي: د مالیې نرخونه یوازې د هغوی له تړلو وروسته بدلېږي.
 setup_review_tap	د ✓ لرونکې کرښې به پلي شي: د ✓ اضافه کولو یا لرې کولو لپاره پر کرښه ټک وکړئ. د ? لرونکې کرښه پوښتي چې کوم یو مراد دی: د ټاکلو لپاره پرې ټک وکړئ.
@@ -2613,11 +2636,13 @@ setup_val_empty	خالي
 setup_val_on	چالان
 setup_val_off	بند
 setup_applied	تنظیم پورته شو ({n} بدلونونه). د بېرته اخیستلو لپاره: ترتیبات → بیک اپ → وروستی د تنظیم راوړل بېرته واخلئ.
+setup_applied_one	تنظیم پورته شو (1 بدلون). د بېرته اخیستلو لپاره: ترتیبات → بیک اپ → وروستی د تنظیم راوړل بېرته واخلئ.
 setup_saved	د تنظیم فایل خوندي شو.
 setup_save_failed	د تنظیم فایل خوندي نه شو.
 setup_nothing	په دې فایل کې هېڅ شی دا هټۍ نه بدلوي.
 setup_undone	د تنظیم راوړل بېرته واخیستل شول: {n} بېرته راوګرځېدل، {k} وساتل شول ځکه چې له هغه وروسته بدل شوي.
 setup_first_summary	د “{shop}” تنظیم چې {who} چمتو کړی پورته کړئ؟ دا په دې نوې هټۍ کې {n} بدلونونه کوي: {what}. کارکوونکي به خپل PIN وروسته له تاسو واخلي.
+setup_first_summary_one	د “{shop}” تنظیم چې {who} چمتو کړی پورته کړئ؟ دا په دې نوې هټۍ کې 1 بدلون کوي: {what}. کارکوونکي به خپل PIN وروسته له تاسو واخلي.
 setup_load_it	پورته یې کړئ
 setup_copy_opened	د {shop} د تنظیم کاپي پرانیستل شوه. ورته یو PIN وټاکئ، بدلونونه وکړئ، بیا یې په ترتیبات → بیک اپ کې د فایل په توګه خوندي کړئ.
 setup_copy_name	{shop} (د تنظیم کاپي)

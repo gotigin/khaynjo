@@ -339,6 +339,7 @@ chip_clear_credit	klara — Kreditera eller ta förskott
 chip_missing_customer	Vald kund saknas — välj igen
 chip_no_customer	Ingen kund ännu – skriv ett namn och tryck sedan på Kredit
 credit_summary_fmt	{} kunder · öppen kredit {} · hållna förskott {}
+credit_summary_one	1 kund · öppen kredit {} · hållna förskott {}
 recent_label	Senaste:
 kot_new_waiting	NYTT — väntar
 kot_preparing	FÖRBEREDELSER
@@ -573,7 +574,9 @@ drafts_empty	Inga utkast än.
 drafts_card_kind	Utkast
 drafts_card_no_lines	Inga rader
 drafts_card_lines	rader
+drafts_card_one_line	1 rad
 drafts_summary_fmt	{n} öppna utkast
+drafts_summary_one	1 öppet utkast
 drafts_cols_fmt	{n} kol.
 note_gstin_ph	Anmärkning / GSTIN / avtalspåminnelse
 notes_attach_party	Anteckningar och bilagor (vald part)
@@ -687,6 +690,7 @@ pair_intro	Hitta servern eller skriv in dess adress och kopplingskod.
 pair_resume_hint	Redan ihopparad — ange butikens PIN, eller tryck på ”Glöm den här butiken” för att para ihop en annan.
 queue_waiting	Väntar på att nå butiken ({n}):
 queue_tries	Försökt {n} gånger · senaste svar: {e}
+queue_tries_one	Försökt 1 gång · senaste svar: {e}
 save_backup_copy	Spara en säkerhetskopia...
 backup_copy_saved	Säkerhetskopiering sparad – håll den borta från den här enheten (ett USB-minne eller annan enhet)
 backup_copy_overdue	Ingen säkerhetskopia har lämnat den här enheten på {n} dagar — Inställningar → Säkerhetskopiering
@@ -1241,6 +1245,7 @@ choose_table	Välj ett bord
 change_table	Byt bord
 pick_table_banner	Välj ett bord för denna beställning
 items_word	föremål
+items_one	1 föremål
 items_section	Föremål
 back_to_order	Tillbaka till beställning
 new_items_head	Inte skickat ännu
@@ -1275,6 +1280,7 @@ creating_server	Skapar server...
 setup_restoring	Återställer säkerhetskopia…
 setup_restored	Återställd — lås upp med ägar-PIN från den säkerhetskopian.
 restore_pictures_missing	Den här säkerhetskopian har inga bilder eller bifogade filer: {n} saknas. Khaynjo Cloud hämtar tillbaka det som den sparar; en butiksinställningsfil hämtar bara tillbaka bilder.
+restore_pictures_missing_one	Den här säkerhetskopian har inga bilder eller bifogade filer: 1 saknas. Khaynjo Cloud hämtar tillbaka det som den sparar; en butiksinställningsfil hämtar bara tillbaka bilder.
 cloud_restore_files_missing	{n} bifogad(e) fil(er) kom inte tillbaka: de sparades aldrig i Khaynjo Cloud.
 split_help	Tryck på rätterna en gäst betalar för · {n} plockade
 split_send_first	Skicka KOT först — endast rätter köket har kan gå till en separat räkning
@@ -1289,11 +1295,13 @@ printer_mode_first	Först fungerar det
 printer_mode_all	Skriv ut på alla
 kot_show_area	Område
 dishes_n	{n} rätter
+dishes_one	1 rätt
 recipe_ph	Recept (valfritt) — en portion använder: Ris=0,2, Paneer=0,15
 reorder_ph	Köp fler på
 set_reorder	Ställ in omordningsnivå
 low_stock_alert	Snart slut – köp snart: {items}
 unpriced_note	{n} rätter på din meny har inget pris än – de faktureras till 0 tills du ställer in en.
+unpriced_note_one	1 rätt på din meny har inget pris än – den faktureras till 0 tills du ställer in en.
 show_unpriced	Visa endast rätter utan pris
 show_all_dishes	Visa alla rätter
 role_waiter	Servitör
@@ -1351,9 +1359,13 @@ msg_welcome_note	Välkommen, {name} · {note}
 msg_welcome	Välkommen, {name}
 msg_pins_locked_for	För många felaktiga PIN-koder — låst i {secs} s
 msg_wrong_owner_pin	Fel ägar-PIN — {left} försök kvar
+msg_wrong_owner_pin_one	Fel ägar-PIN — 1 försök kvar
 msg_add_staff_first	Lägg först till personal under «Team», eller lås upp som ägare
 msg_selected_staff	den valda personen
 msg_wrong_pin_for	Fel PIN-kod för {who} — {left} försök kvar
+msg_wrong_pin_for_one	Fel PIN-kod för {who} — 1 försök kvar
+msg_supplier_not_on_bill	{name} är leverantör, inte kund, och finns därför inte på det här kvittot. Välj eller skriv en kund, eller markera dem som Båda under Parter.
+msg_customer_not_supplier	{name} är kund, inte leverantör. För att köpa från dem på kredit, markera dem som Båda under Parter.
 msg_owner_new_pin_first	Ägaren måste först ställa in en ny PIN-kod
 msg_wrong_login	Fel inloggning eller lösenord
 msg_pair_this_device_first	Parkoppla först den här enheten med butiken
@@ -1427,6 +1439,9 @@ msg_paid_short	Kunden betalade {paid}, men kontantdelen och dricksen kräver {ne
 msg_type_pay_amounts	Skriv belopp i Kontant / UPI / Kort / Kredit och tryck sedan på «Ta betalt»
 msg_parts_mismatch	Delarna blir {parts}, men räkningen är {bill} — justera beloppen
 msg_redeem_needs_customer	Välj en kund för att lösa in poäng, plånbok eller kupong
+msg_redeem_not_on_bill	Poängen, plånboken eller kupongen som ska lösas in stämmer inte med den här räkningen. Tryck på Rensa inlösen, lägg till den igen och sedan Ta betalt.
+msg_amend_split_needs_way	Den här räkningen betalades i delar. Tryck på hur den nya summan betalades (Kontant, UPI, Kort eller Kredit) och sedan Ändra.
+msg_amend_credit_needs_customer	Den här räkningen har ingen kund, så den kan inte gå på kredit. Välj ett annat sätt den betalades på.
 msg_credit_needs_customer	Kreditdelen kräver en kund — skriv ett namn eller tryck på «Välj»
 msg_payment_place	Betalning {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} sparat — skickas till kassan
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	I fas med molnet.
 msg_cloud_sync_in_progress	Synkronisering pågår…
 msg_cloud_paused_after_wipe	Synkroniseringen är pausad efter rensning — välj Återställ eller Börja fräscht under Säkerhetskopiering.
 msg_cloud_not_backed_up	Ändringar som ännu inte säkerhetskopierats: {n}.
+msg_cloud_one_not_backed_up	Ändringar som ännu inte säkerhetskopierats: 1.
 msg_cloud_waiting_to_apply	Molnändringar som väntar på att tillämpas: {n}.
+msg_cloud_one_waiting_to_apply	Molnändringar som väntar på att tillämpas: 1.
 msg_cloud_unsent_and_waiting	{unsent} oskickade lokalt, {n} väntar på att tillämpas från molnet.
 msg_cloud_sync_sent_received	Molnsynk: skickade {n} · mottagna {total} · {state}
 msg_cloud_plan_live_size	Live-moln · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	Arbetar med molnkopian…
 msg_cloud_clear_already	Molnkopian är redan rensad fram till det datumet.
 msg_cloud_clear_date	Ange datumet som YYYY-MM-DD.
 msg_cloud_clear_done	Molnhistorik före {day} rensad: {n} poster borttagna, {mb} MB frigjort. Den här enheten behåller allt.
+msg_cloud_clear_done_one	Molnhistorik före {day} rensad: 1 post borttagen, {mb} MB frigjort. Den här enheten behåller allt.
 msg_cloud_photos_done	{n} foton borttagna från molnet. De finns kvar på den här enheten.
+msg_cloud_photos_done_one	1 foto borttaget från molnet. Det finns kvar på den här enheten.
 msg_cloud_shop_done	Molnbutiken är borttagen. Butiken är utloggad från molnet och behåller sina böcker här.
 cloud_mode_restore	Återställ här
 cloud_mode_view	Bara visa
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	Andra butiker
 cloud_view_title	{shop} · bara visa
 cloud_view_bills_hint	Dagens kvitton, nyaste först. Tryck på ett för att se det.
 view_takings	{n} kvitton · {amount}
+view_takings_one	1 kvitto · {amount}
 view_tax_in	Skatt i dem: {amount}
 view_voided	Makulerade: {n} kvitton, {amount}
+view_voided_one	Makulerade: 1 kvitto, {amount}
 view_refunded	Återbetalda: {n} kvitton, {amount}
+view_refunded_one	Återbetalda: 1 kvitto, {amount}
 view_by_payment	Per betalsätt
 view_sold_most	Mest sålt
 view_no_bills	Inga kvitton den här dagen.
@@ -2596,6 +2618,7 @@ setup_open_copy	Öppna en konfigurationskopia…
 setup_copy_banner	Det här är en konfigurationskopia av {shop}. Den tar inga notor och går aldrig till molnet. Gör ändringarna, spara dem sedan som fil och skicka den till butiken.
 setup_review_title	Kontrollera vad filen ändrar
 setup_review_from	Från {who}, gjord {when}. Markerade med ✓: {n} av {m} ändringar.
+setup_review_from_one	Från {who}, gjord {when}. Markerade med ✓: {n} av 1 ändring.
 setup_review_before	Den här filen har lästs in här tidigare.
 setup_review_open_orders	Vissa beställningar är öppna: skattesatser ändras först när de är stängda.
 setup_review_tap	Rader med ✓ tillämpas: tryck på en rad för att lägga till eller ta bort dess ✓. En rad med ? frågar vilken som avses: tryck på den för att välja.
@@ -2613,11 +2636,13 @@ setup_val_empty	tom
 setup_val_on	på
 setup_val_off	av
 setup_applied	Konfiguration inläst ({n} ändringar). För att ångra: Inställningar → Säkerhetskopiering → Ångra senaste konfigurationsimport.
+setup_applied_one	Konfiguration inläst (1 ändring). För att ångra: Inställningar → Säkerhetskopiering → Ångra senaste konfigurationsimport.
 setup_saved	Konfigurationsfilen har sparats.
 setup_save_failed	Det gick inte att spara konfigurationsfilen.
 setup_nothing	Inget i den här filen ändrar den här butiken.
 setup_undone	Konfigurationsimport ångrad: {n} återställda, {k} behållna eftersom de har ändrats sedan dess.
 setup_first_summary	Läsa in konfigurationen för ”{shop}” som {who} har förberett? Den gör {n} ändringar i den här nya butiken: {what}. Personalen får sina PIN-koder av dig senare.
+setup_first_summary_one	Läsa in konfigurationen för ”{shop}” som {who} har förberett? Den gör 1 ändring i den här nya butiken: {what}. Personalen får sina PIN-koder av dig senare.
 setup_load_it	Läs in
 setup_copy_opened	Konfigurationskopian av {shop} är öppnad. Välj en PIN-kod för den, gör ändringarna och spara dem sedan som fil under Inställningar → Säkerhetskopiering.
 setup_copy_name	{shop} (konfigurationskopia)

@@ -809,3 +809,39 @@ fn an_extra_tills_notes_about_the_shop_read_in_the_persons_language() {
     assert!(refused.text.contains(&t("hi", "msg_bill_on_table_no_paper")), "{}", refused.text);
     assert!(!refused.text.contains("Bill now"), "{}", refused.text);
 }
+
+/// One of something reads as one ("1 try left", "1 change not yet backed up"),
+/// in every language, and still reads back to its English.
+#[test]
+fn one_of_something_has_its_own_words() {
+    for (msg, key) in [
+        ("Wrong Owner PIN — 1 try left", "msg_wrong_owner_pin_one"),
+        ("1 change not yet backed up.", "msg_cloud_one_not_backed_up"),
+        ("1 cloud change waiting to apply.", "msg_cloud_one_waiting_to_apply"),
+        ("1 photo deleted from the cloud. It stays on this device.", "msg_cloud_photos_done_one"),
+    ] {
+        let shown = shown_message("de", msg);
+        assert_eq!(shown.text, t("de", key), "{msg}");
+        assert_eq!(shown_message("de", &shown.text).english, msg);
+    }
+    let shown = shown_message("ru", "Wrong PIN for Asha — 1 try left");
+    assert_eq!(shown.text, t("ru", "msg_wrong_pin_for_one").replace("{who}", "Asha"));
+    assert_eq!(classify(&shown.english), SnackKind::Error);
+    assert_eq!(t("en", "drafts_card_one_line"), "1 line");
+    assert_eq!(t("de", "dishes_one"), "1 Gericht");
+}
+
+/// A supplier is never a bill's customer, and a customer never a supplier
+/// on account: both refusals read in the person's language, name untouched.
+#[test]
+fn party_role_refusals_are_translated() {
+    let msg = crate::domain::supplier_not_on_bill("Mehta Traders");
+    let shown = shown_message("hi", &msg);
+    assert_eq!(shown.text, t("hi", "msg_supplier_not_on_bill").replace("{name}", "Mehta Traders"));
+    assert!(shown.text.contains("Mehta Traders"));
+    let msg = crate::domain::customer_not_supplier("Asha");
+    let shown = shown_message("de", &msg);
+    assert_eq!(shown.text, t("de", "msg_customer_not_supplier").replace("{name}", "Asha"));
+    assert_eq!(t("en", "msg_supplier_not_on_bill").replace("{name}", "X"), crate::domain::supplier_not_on_bill("X"));
+    assert_eq!(t("en", "msg_customer_not_supplier").replace("{name}", "X"), crate::domain::customer_not_supplier("X"));
+}

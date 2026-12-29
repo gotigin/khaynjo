@@ -10,6 +10,7 @@ impl AppState {
             selected_table_id: None,
             floor_focus_table_id: None,
             selected_customer_id: None,
+            party_edit_id: None,
             active_counter_draft_id: None,
             counter_wip_saved: None,
             counter_drafts_rows: Vec::new(),
@@ -169,6 +170,7 @@ impl AppState {
             format_save_sms: false,
             picking_table: false,
             picking_from_table_id: None,
+            order_seated_onto: None,
             sel_menu: None,
             suggest_open: None,
             suggest_rows: Vec::new(),
@@ -1103,10 +1105,32 @@ impl AppState {
     /// Open a table on the Order desk from the Server running order (pending +
     /// sent). First-seat / Change-table side-effects live in `open_table`.
     fn load_table_cart(&mut self, table_id: &str) -> Result<(), String> {
-        if self.selected_table_id.as_deref() != Some(table_id) {
+        let same_table = self.selected_table_id.as_deref() == Some(table_id);
+        if !same_table {
             self.split_mode = false;
             self.split_pick.clear();
+            // A redeem applied on another table (or the counter) is not this
+            // table's.
+            self.drop_till_redeem();
         }
+        // The bill's discount and typed total live only on the ticket. A
+        // reload of the same table (another till wrote, a Send, a sync)
+        // took them off, and the bill was paid without the discount just
+        // given, or a redeem was debited with none on the bill. The typed
+        // total stays only while the dishes still add up to what it was
+        // typed over. Only for the same order: once the table was paid or
+        // cleared elsewhere, the next guests there get no discount of theirs.
+        let was_lines: std::collections::HashSet<String> = self
+            .cart
+            .lines
+            .iter()
+            .map(|l| l.running_line_id.clone())
+            .filter(|id| !id.is_empty())
+            .collect();
+        let kept_discount = same_table.then(|| self.cart.discount.clone()).flatten();
+        let kept_total = same_table
+            .then(|| self.cart.charge_total.map(|t| (t, self.cart.applied_total())))
+            .flatten();
         let mut lines = self
             .store
             .as_ref()
@@ -1143,6 +1167,18 @@ impl AppState {
         self.cart.lines = lines;
         self.cart.lines.extend(waiting.into_iter().map(|(_, line)| line));
         self.selected_table_id = Some(table_id.to_string());
+        let same_order = self.cart.lines.iter().any(|l| was_lines.contains(&l.running_line_id));
+        if same_order {
+            self.cart.discount = kept_discount;
+        } else {
+            self.drop_till_redeem();
+        }
+        if let Some((total, over)) = kept_total
+            && same_order
+            && self.cart.applied_total() == over
+        {
+            self.cart.charge_total = Some(total);
+        }
         let mut ids: Vec<String> = Vec::new();
         for l in &self.cart.lines {
             if !l.kot_id.is_empty() && !ids.contains(&l.kot_id) {
@@ -1235,10 +1271,12 @@ impl AppState {
             self.selected_table_id = Some(table_id.to_string());
             self.cart.set_order_type(OrderType::DineIn);
             self.cart.lines = to_seat;
+            self.order_seated_onto = Some(table_id.to_string());
             return Ok(());
         }
         let store = self.store.as_ref().ok_or("Storage not ready")?;
         store.seat_unsent_lines(table_id, &to_seat, &actor)?;
+        self.order_seated_onto = Some(table_id.to_string());
         Ok(())
     }
 
@@ -1617,8 +1655,9 @@ impl AppState {
         }
         use suggest::SuggestRow;
         let lang = self.locale.language.clone();
-        let parties = |suppliers_first: bool| {
-            let mut v: Vec<&Customer> = self.customers.iter().filter(|c| c.active).collect();
+        // `which`: who may be offered here (Order: customers; Buy: suppliers).
+        let parties = |suppliers_first: bool, which: fn(&Customer) -> bool| {
+            let mut v: Vec<&Customer> = self.customers.iter().filter(|c| c.active && which(c)).collect();
             if suppliers_first {
                 v.sort_by_key(|c| !c.kind_label.to_lowercase().contains("supplier"));
             }
@@ -1850,8 +1889,8 @@ impl AppState {
                     SuggestRow::new(p.name.clone(), sub.trim().to_string())
                 })
                 .collect(),
-            SuggestField::BuySupplier => parties(true),
-            SuggestField::CreditParty => parties(false),
+            SuggestField::BuySupplier => parties(true, Customer::can_be_supplier),
+            SuggestField::CreditParty => parties(false, |_| true),
             SuggestField::TeamPick
             | SuggestField::TeamCopyHire
             | SuggestField::TeamCopyEdit => self
@@ -2010,7 +2049,7 @@ impl AppState {
                 .filter(|b| b.active)
                 .map(|b| SuggestRow::new(b.name, b.code))
                 .collect(),
-            SuggestField::CustomerName => parties(false),
+            SuggestField::CustomerName => parties(false, Customer::can_be_customer),
             SuggestField::ResvTable => self
                 .tables
                 .iter()
@@ -2851,14 +2890,54 @@ impl AppState {
         locale::shown_message(&self.locale.language, msg)
     }
 
+    /// Order's saved-customer list: indexes into `customers` of the parties
+    /// that can be a bill's customer (never a supplier-only one).
+    pub(crate) fn till_customer_rows(&self) -> Vec<usize> {
+        self.customers
+            .iter()
+            .enumerate()
+            .filter(|(_, c)| c.can_be_customer())
+            .map(|(i, _)| i)
+            .collect()
+    }
+
+    /// Whether a customer picked on `picked_on` (`None` = the counter) is
+    /// still the bill's on `now`: the same table, or the counter order the
+    /// till just seated on `now` (`seated`), which is the same order.
+    fn customer_follows_bill(
+        picked_on: &Option<String>,
+        now: &Option<String>,
+        seated: &Option<String>,
+    ) -> bool {
+        picked_on == now || (picked_on.is_none() && now.is_some() && seated == now)
+    }
+
+    /// The desk moved on to another bill, from `was` to `now` (each: its
+    /// table, its parked draft, whether the cart is empty): another table
+    /// or draft, or the cart emptied (paid, parked, Next order). Returns
+    /// (bill changed, typed customer name and phone to be cleared): what
+    /// was typed is the old bill's, except on the counter order the till
+    /// just seated on `now`'s table (`seated`), which is the same order.
+    fn desk_bill_moved(
+        was: Option<&(Option<String>, Option<String>, bool)>,
+        now: &(Option<String>, Option<String>, bool),
+        seated: &Option<String>,
+    ) -> (bool, bool) {
+        let changed = was.is_some_and(|was| was.0 != now.0 || was.1 != now.1 || (!was.2 && now.2));
+        let same_order = seated.is_some() && *seated == now.0 && !now.2;
+        (changed, changed && !same_order)
+    }
+
     /// Reset the order desk for the next order: empty cart, no table or
     /// customer attached. Called after a bill is paid / a KOT is sent.
     fn clear_order_desk(&mut self) {
         self.cart.clear();
+        self.drop_till_redeem();
         self.pay_choice = PayChoice::Cash;
         self.open_cart_line = None;
         self.selected_table_id = None;
         self.selected_customer_id = None;
+        self.order_seated_onto = None;
         self.split_mode = false;
         self.split_pick.clear();
     }
@@ -2872,6 +2951,20 @@ impl AppState {
     fn set_session(&mut self, who: Option<StaffMember>) {
         // Save the outgoing person's unfinished counter order first.
         self.persist_counter_wip();
+        // The desk is theirs: once their order is saved under them, the next
+        // person starts with an empty one. It stayed on the desk after Lock,
+        // and the next person saw it with its customer, discount and redeem,
+        // and could charge it under their own name, while the first got it
+        // back again at their next unlock (found 2026-12-29). Shop device
+        // only: an extra till keeps no saved order, so its desk stays.
+        let leaving = self
+            .session
+            .as_ref()
+            .is_some_and(|s| who.as_ref().is_none_or(|w| w.id != s.id));
+        if leaving && self.device_role == DeviceRole::Server {
+            self.clear_order_desk();
+            self.active_counter_draft_id = None;
+        }
         if who.is_none() {
             self.pending_cloud_link = None;
         }
@@ -3283,8 +3376,13 @@ impl AppState {
                     .map(|c| c.name.clone())
             })
             .unwrap_or_default();
+        // Points, wallet and vouchers are debited when the bill is paid, from
+        // what the till applied then: a bill put aside keeps no redeem
+        // discount, or it came back off the bill with nothing debited.
+        let mut cart = self.cart.clone();
+        cart.drop_till_redeem();
         CounterDeskSnapshot {
-            cart: self.cart.clone(),
+            cart,
             selected_customer_id: self.selected_customer_id.clone(),
             customer_label,
         }
@@ -3369,12 +3467,48 @@ impl AppState {
         true
     }
 
+    /// The loyalty, wallet or voucher applied on the bill being made belongs
+    /// to that bill and its customer: dropped (with its discount) when the
+    /// bill is paid, put aside, swapped for another or its customer changes.
+    /// It stayed, and the next bill debited it with no discount on it.
+    pub(crate) fn drop_till_redeem(&mut self) {
+        self.pending_loyalty_points = 0;
+        self.pending_wallet_paise = 0;
+        self.pending_voucher_code.clear();
+        self.pending_voucher_paise = 0;
+        self.cart.drop_till_redeem();
+    }
+
     fn apply_counter_desk_snapshot(&mut self, snap: &CounterDeskSnapshot) {
         self.cart = snap.cart.clone();
+        // A redeem is applied on the bill being paid; one put aside comes
+        // back without it (and the bill before it loses its own).
+        self.drop_till_redeem();
         self.money_lane = snap.cart.money_lane;
         self.selected_customer_id = snap.selected_customer_id.clone();
         self.selected_table_id = None;
         self.open_cart_line = None;
+        // A draft parked in 1.0.12 could carry a supplier (the party being
+        // edited in Parties went on the bill): it opens and pays as before,
+        // without them.
+        self.drop_supplier_from_bill();
+    }
+
+    /// Take a supplier-only party off the bill being made, saying so. Returns
+    /// whether one was taken off.
+    pub(crate) fn drop_supplier_from_bill(&mut self) -> bool {
+        let Some(name) = self
+            .selected_customer_id
+            .as_ref()
+            .and_then(|id| self.customers.iter().find(|c| &c.id == id))
+            .filter(|c| !c.can_be_customer())
+            .map(|c| c.name.clone())
+        else {
+            return false;
+        };
+        self.selected_customer_id = None;
+        self.status = domain::supplier_not_on_bill(&name);
+        true
     }
 
     fn refresh_counter_drafts(&mut self) -> Result<(), String> {
@@ -3390,6 +3524,8 @@ impl AppState {
             });
             let line3 = if snap.cart.lines.is_empty() {
                 self.t("drafts_card_no_lines")
+            } else if snap.cart.lines.len() == 1 {
+                self.t("drafts_card_one_line")
             } else {
                 format!(
                     "{} {}",

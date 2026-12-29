@@ -339,6 +339,7 @@ chip_clear_credit	saldjat — Ikkredita jew tieħu bil-quddiem
 chip_missing_customer	Klijent magħżul nieqes — agħżel mill-ġdid
 chip_no_customer	Għadu l-ebda klijent — ikteb isem, imbagħad tektek Kreditu
 credit_summary_fmt	{} klijenti · kreditu miftuħ {} · avvanzi miżmuma {}
+credit_summary_one	1 klijent · kreditu miftuħ {} · avvanzi miżmuma {}
 recent_label	Riċenti:
 kot_new_waiting	ĠODDA — stennija
 kot_preparing	PREPARAZZJONI
@@ -573,7 +574,9 @@ drafts_empty	Għad m'hemmx abbozzi.
 drafts_card_kind	Abbozz
 drafts_card_no_lines	Ebda linji
 drafts_card_lines	linji
+drafts_card_one_line	1 linja
 drafts_summary_fmt	{n} abbozzi miftuħa
+drafts_summary_one	1 abbozz miftuħ
 drafts_cols_fmt	{n} kolonni
 note_gstin_ph	Nota / GSTIN / tfakkira tal-ftehim
 notes_attach_party	Noti u annessi (parti magħżula)
@@ -687,6 +690,7 @@ pair_intro	Sib is-server, jew ittajpja l-indirizz u l-kodiċi tat-tqabbil tiegħ
 pair_resume_hint	Diġà mqabbad — daħħal il-PIN tal-ħanut tiegħek, jew agħfas “Tinsa dan il-ħanut” biex tqabbad ieħor.
 queue_waiting	Stennija biex tilħaq il-ħanut ({n}):
 queue_tries	Ippruvajt {n} darbiet · l-aħħar tweġiba: {e}
+queue_tries_one	Ippruvajt darba · l-aħħar tweġiba: {e}
 save_backup_copy	Issejvja kopja ta' backup...
 backup_copy_saved	Kopja ta' backup ssejvjata — żommha off dan l-apparat (USB stick jew apparat ieħor)
 backup_copy_overdue	L-ebda kopja ta' backup ma ħalliet dan l-apparat għal {n} ijiem — Għażliet → Backup
@@ -1241,6 +1245,7 @@ choose_table	Agħżel mejda
 change_table	Mejda tal-bidla
 pick_table_banner	Agħżel mejda għal din l-ordni
 items_word	oġġetti
+items_one	1 oġġett
 items_section	Oġġetti
 back_to_order	Lura għall-ordni
 new_items_head	Mhux mibgħut għadu
@@ -1275,6 +1280,7 @@ creating_server	Qed noħolqu server…
 setup_restoring	Qed jirrestawra l-backup…
 setup_restored	Irrestawrat — spoċċja bil-PIN tas-Sid minn dak il-backup.
 restore_pictures_missing	Dan il-backup m'għandux ritratti jew fajls mehmużin: {n} neqsin. Khaynjo Cloud iġib lura dak li jżomm; fajl tas-setup tal-ħanut iġib lura r-ritratti biss.
+restore_pictures_missing_one	Dan il-backup m'għandux ritratti jew fajls mehmużin: wieħed nieqes. Khaynjo Cloud iġib lura dak li jżomm; fajl tas-setup tal-ħanut iġib lura r-ritratti biss.
 cloud_restore_files_missing	{n} fajl(s) mehmuż(in) ma reġgħux lura: qatt ma ġew issejvjati f'Khaynjo Cloud.
 split_help	Agħfas fuq l-platti li xi mistieden iħallas għalihom · {n} magħżula
 split_send_first	Ibgħat KOT l-ewwel — biss platti li għandha l-kċina jistgħu jmorru f'kont separati
@@ -1289,11 +1295,13 @@ printer_mode_first	L-ewwel li taħdem
 printer_mode_all	Ippprintja fuq kollox
 kot_show_area	Żona
 dishes_n	{n} platti
+dishes_one	platt wieħed
 recipe_ph	Riċetta (għażla) — porzjon wieħed juża: Rizz=0.2, Paneer=0.15
 reorder_ph	Ixtri aktar f’
 set_reorder	Stabbilixxi livelli ta' riordnar
 low_stock_alert	Qed naqsu — xtri dalwaqt: {items}
 unpriced_note	{n} platti fuq il-menu tiegħek għadhom mingħandhom l-ebda prezz — se jħallsu 0 sa meta tistabbilixxi wieħed.
+unpriced_note_one	platt wieħed fuq il-menu tiegħek għad m'għandu l-ebda prezz — se jħallas 0 sa meta tistabbilixxi wieħed.
 show_unpriced	Uri biss platti mingħajr prezz
 show_all_dishes	Uri l-platti kollha
 role_waiter	Camerier
@@ -1351,9 +1359,13 @@ msg_welcome_note	Merħba, {name} · {note}
 msg_welcome	Merħba, {name}
 msg_pins_locked_for	Wisq PINs żbaljati — imsakkar għal {secs} s
 msg_wrong_owner_pin	PIN tas-Sid żbaljat — fadal {left} tentattivi
+msg_wrong_owner_pin_one	PIN tas-Sid żbaljat — fadal tentattiv wieħed
 msg_add_staff_first	Żid persunal f'«Tim» l-ewwel, jew iftaħ bħala Sid
 msg_selected_staff	il-persuna magħżula
 msg_wrong_pin_for	PIN żbaljat ({who}) — fadal {left} tentattivi
+msg_wrong_pin_for_one	PIN żbaljat ({who}) — fadal tentattiv wieħed
+msg_supplier_not_on_bill	{name} huwa fornitur, mhux klijent, għalhekk mhux fuq dan il-kont. Agħżel jew ikteb klijent, jew immarkah bħala It-tnejn f'Partijiet.
+msg_customer_not_supplier	{name} huwa klijent, mhux fornitur. Biex tixtri mingħandu fuq kreditu, immarkah bħala It-tnejn f'Partijiet.
 msg_owner_new_pin_first	Is-Sid irid jissettja PIN ġdid l-ewwel
 msg_wrong_login	Isem tal-utent jew password żbaljati
 msg_pair_this_device_first	Qabbad dan l-apparat mal-ħanut l-ewwel
@@ -1427,6 +1439,9 @@ msg_paid_short	Il-klijent ħallas {paid} iżda l-parti tal-kontanti u l-baqxix j
 msg_type_pay_amounts	Ikteb l-ammonti f'«Kontanti» / «UPI» / «Kard» / «Kreditu», imbagħad «Ħu ħlas»
 msg_parts_mismatch	Il-partijiet jagħmlu {parts} iżda l-kont huwa {bill} — irranġa l-ammonti
 msg_redeem_needs_customer	Agħżel klijent biex tuża l-punti tal-lealtà, il-kartiera jew il-vawċer
+msg_redeem_not_on_bill	Il-punti tal-lealtà, il-kartiera jew il-vawċer li trid tuża ma jaqblux ma' dan il-kont. Agħfas Ifdi ċar, erġa' applikah, imbagħad Ħu ħlas.
+msg_amend_split_needs_way	Dan il-kont tħallas f'partijiet. Agħfas kif tħallas it-total il-ġdid (Kontanti, UPI, Kard jew Kreditu), imbagħad Emenda.
+msg_amend_credit_needs_customer	Dan il-kont m'għandux klijent, għalhekk ma jistax imur fuq Kreditu. Agħżel mod ieħor kif tħallas.
 msg_credit_needs_customer	Il-parti tal-kreditu teħtieġ klijent — ikteb isem jew «Agħżel» wieħed
 msg_payment_place	Ħlas {amount} · {place}
 msg_saved_sending_counter	{amount} · {summary} issejvjat — qed jintbagħat lill-bank
@@ -1515,7 +1530,9 @@ msg_cloud_caught_up	Aġġornat mal-cloud.
 msg_cloud_sync_in_progress	Sinkronizzazzjoni għaddejja…
 msg_cloud_paused_after_wipe	Is-sinkronizzazzjoni twaqqfet wara t-tħassir — agħżel Irrestawra jew Ibda frisk f'Backup.
 msg_cloud_not_backed_up	Bidliet li għadhom mingħajr backup: {n}.
+msg_cloud_one_not_backed_up	Bidliet li għadhom mingħajr backup: 1.
 msg_cloud_waiting_to_apply	Bidliet mill-cloud li qed jistennew li jiġu applikati: {n}.
+msg_cloud_one_waiting_to_apply	Bidliet mill-cloud li qed jistennew li jiġu applikati: 1.
 msg_cloud_unsent_and_waiting	{unsent} mhux mibgħuta lokalment, {n} qed jistennew li jiġu applikati mill-cloud.
 msg_cloud_sync_sent_received	Sinkronizzazzjoni tal-cloud: mibgħuta {n} · riċevuti {total} · {state}
 msg_cloud_plan_live_size	Cloud dirett · {gb} GB
@@ -2468,7 +2485,9 @@ msg_cloud_ctl_working	Qed naħdmu fuq il-kopja fil-cloud…
 msg_cloud_clear_already	Il-kopja fil-cloud diġà tneħħiet sa dik id-data.
 msg_cloud_clear_date	Daħħal id-data bħala YYYY-MM-DD.
 msg_cloud_clear_done	L-istorja tal-cloud qabel {day} tneħħiet: {n} entrati mħassra, {mb} MB meħlusa. Dan l-apparat iżomm kollox.
+msg_cloud_clear_done_one	L-istorja tal-cloud qabel {day} tneħħiet: entrata waħda mħassra, {mb} MB meħlusa. Dan l-apparat iżomm kollox.
 msg_cloud_photos_done	{n} ritratti mħassra mill-cloud. Jibqgħu fuq dan l-apparat.
+msg_cloud_photos_done_one	ritratt wieħed imħassar mill-cloud. Jibqa' fuq dan l-apparat.
 msg_cloud_shop_done	Il-ħanut fil-cloud tħassar. Dan il-ħanut ħareġ mill-cloud u jżomm il-kotba tiegħu hawn.
 cloud_mode_restore	Irrestawra hawn
 cloud_mode_view	Ara biss
@@ -2481,9 +2500,12 @@ cloud_view_shops_btn	Ħwienet oħra
 cloud_view_title	{shop} · ara biss
 cloud_view_bills_hint	Il-kontijiet tal-jum, l-aktar ġodda l-ewwel. Agħfas waħda biex tarah.
 view_takings	{n} kontijiet · {amount}
+view_takings_one	kont wieħed · {amount}
 view_tax_in	Taxxa fihom: {amount}
 view_voided	Imħassra: {n} kontijiet, {amount}
+view_voided_one	Imħassra: kont wieħed, {amount}
 view_refunded	Rimborżati: {n} kontijiet, {amount}
+view_refunded_one	Rimborżati: kont wieħed, {amount}
 view_by_payment	Skont il-ħlas
 view_sold_most	L-aktar mibjugħ
 view_no_bills	Ma hemm l-ebda kont f'dan il-jum.
@@ -2596,6 +2618,7 @@ setup_open_copy	Iftaħ kopja tat-twaqqif…
 setup_copy_banner	Din hija kopja tat-twaqqif ta' {shop}. Ma tieħux kontijiet u qatt ma tmur fil-cloud. Agħmel il-bidliet, imbagħad issejvjahom bħala fajl u ibgħatu lill-ħanut.
 setup_review_title	Iċċekkja x'ibiddel il-fajl
 setup_review_from	Minn {who}, magħmul {when}. Immarkati ✓: {n} minn {m}-il bidla.
+setup_review_from_one	Minn {who}, magħmul {when}. Immarkati ✓: {n} minn bidla waħda.
 setup_review_before	Dan il-fajl kien diġà mgħobbi hawn qabel.
 setup_review_open_orders	Xi ordnijiet għadhom miftuħa: ir-rati tat-taxxa jinbidlu biss wara li jingħalqu.
 setup_review_tap	Il-linji b'✓ se jiġu applikati: agħfas fuq linja biex iżżid jew tneħħi l-✓ tagħha. Linja b'? tistaqsi liema waħda hi intenzjonata: agħfas fuqha biex tagħżel.
@@ -2613,11 +2636,13 @@ setup_val_empty	vojt
 setup_val_on	mixgħul
 setup_val_off	mitfi
 setup_applied	It-twaqqif ġie mgħobbi ({n} bidliet). Biex terġa' lura: Għażliet → Backup → Erġa' lura l-aħħar importazzjoni tat-twaqqif.
+setup_applied_one	It-twaqqif ġie mgħobbi (bidla waħda). Biex terġa' lura: Għażliet → Backup → Erġa' lura l-aħħar importazzjoni tat-twaqqif.
 setup_saved	Fajl tat-twaqqif issejvjat.
 setup_save_failed	Ma setax jiġi ssejvjat il-fajl tat-twaqqif.
 setup_nothing	Xejn f'dan il-fajl ma jbiddel dan il-ħanut.
 setup_undone	Importazzjoni tat-twaqqif imħassra: {n} reġgħu lura, {k} inżammu għax inbidlu minn dakinhar.
 setup_first_summary	Ittella' t-twaqqif ta' “{shop}” ippreparat minn {who}? Jagħmel {n} bidliet f'dan il-ħanut ġdid: {what}. Il-persunal jieħu l-PINs tiegħu mingħandek aktar tard.
+setup_first_summary_one	Ittella' t-twaqqif ta' “{shop}” ippreparat minn {who}? Jagħmel bidla waħda f'dan il-ħanut ġdid: {what}. Il-persunal jieħu l-PINs tiegħu mingħandek aktar tard.
 setup_load_it	Tellgħu
 setup_copy_opened	Kopja tat-twaqqif ta' {shop} miftuħa. Agħżel PIN għaliha, agħmel il-bidliet, imbagħad issejvjahom bħala fajl f'Għażliet → Backup.
 setup_copy_name	{shop} (kopja tat-twaqqif)
