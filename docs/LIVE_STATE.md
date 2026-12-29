@@ -43,8 +43,43 @@ value here, only where it lives. No costs or margins (AGENTS.md, Confidential).
 - **Database snapshot before 1.0.11:** manual RDS snapshot
   `khaynjo-cloud-before-1-0-11-20261227` (taken 2026-12-27, kept until
   deleted). Automated backups are kept 7 days.
+- **Database snapshot before agent terms:** manual RDS snapshot
+  `khaynjo-cloud-before-agent-terms-20261229` (taken 2026-12-29, before
+  rev 25 and migration 0028; kept until deleted).
 
 ## Log
+
+### 2026-12-29 — agent terms live (Claude, owner approved "yes, update live" 05:58 UTC)
+
+- Before: **rev 24**, image `khaynjo-cloud:2c9559e` (PR 112 merge; migrations
+  up to 0027, includes 6c0e646), registered 2026-12-28 18:15 UTC.
+- Manual RDS snapshot `khaynjo-cloud-before-agent-terms-20261229`
+  (2026-12-29 05:59 UTC, available).
+- Cloud: image `khaynjo-cloud:dc0b2bb` (`main` dc0b2bb8 = PRs 118, 120, 121),
+  digest `sha256:0f69d12a…`. Task definition **rev 25** = rev 24 with only
+  the image changed (same env and secrets, `PIN_SEAL_KEY` kept,
+  `MAIL_ENABLED` on, onsite product id kept). Migration 0028 (agent terms)
+  applied at start. Live since 2026-12-29 06:05 UTC: `/healthz` ok, billing
+  live, staff PIN backup on, mail on, house accounts 1, no errors in the
+  start log.
+  **Current live: rev 25. Fall back to rev 24** (image 2c9559e): it starts
+  on the newer database (`set_ignore_missing`), the 0028 tables stay unused.
+- Agents on the live cloud (ops API): `1` Ahmed Kangda (created 2026-12-28 as
+  "Ahmed Kangra", name corrected 2026-12-29 with `onsite-jobs.sh terms 1
+  --name`), `2` Marjan Umarbhai Bhagad (created 2026-12-29). Both
+  sales and support, both on the default terms (no own share, maximum,
+  sales part or payment plan set).
+- Website: deployed from `main` dc0b2bb8 on 2026-12-29 at 06:27 UTC
+  (cache-bust `v=20261229062714-dc0b2bb8`), with an update file that
+  announces nothing (`KHAYNJO_UPDATE_KINDS=""`). Checked: `/`, `/shop`,
+  `/account`, `/agent-job`, `/terms` (no "25%"), `/cancellation` and
+  `/privacy` answer 200; `/updates/latest.json` has `latest: {}`; all 45
+  links and files on those pages answer 200 (curl; `check-site-links.js`
+  was not run, as this machine has no Playwright browser). Previous site:
+  the 2026-12-28 deploy (update file published 18:12 UTC). Undo: Firebase
+  console → Hosting → Release history → roll back to that release.
+- Deployed from the worktree `local/wt-main-1012` (on `main`, fast-forwarded
+  to dc0b2bb8), because the deploy script refuses a detached checkout.
 
 ### 2026-12-27 — release 1.0.11 (Claude, owner approved each step)
 
@@ -90,7 +125,8 @@ value here, only where it lives. No costs or margins (AGENTS.md, Confidential).
   older version now starts on a newer database). Live since 2026-12-27
   11:58 UTC: `/healthz` ok, billing live, staff PIN backup on, house
   accounts 1 (support@ only), onsite product id kept.
-  **Current live: rev 23. Fall back to rev 22** (image f3aaac0, same
+  Rev 23 was live until 2026-12-28 (rev 24); see the newest entry above.
+  **Then: rev 23. Fall back to rev 22** (image f3aaac0, same
   settings).
 - Website: deployed from `main` bb10541 (PR 100) on 2026-12-27 about
   08:05 UTC; live link check: all 112 links and buttons answer.
