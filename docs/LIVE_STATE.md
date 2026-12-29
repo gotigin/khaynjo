@@ -49,6 +49,22 @@ value here, only where it lives. No costs or margins (AGENTS.md, Confidential).
 
 ## Log
 
+### 2026-12-29 — site: Microsoft Store buttons open KhaynjoPinjo (Claude, owner approved "yes and yes" 17:07 UTC)
+
+- KhaynjoPinjo 1.0.12 published on the Microsoft Store (company account,
+  product 9P797D4TZJ9R; Partner Center mail 2026-12-29 ~17:00 UTC). The page
+  answered 200 for India before the deploy. Google Play 1.0.12 (code 11) went
+  live earlier the same day. Tag `v1.0.12` = `main` 2c9559e6 (tree b261fb5f).
+- Site: khaynjo.com deployed from `main` 82e92ad8 (PR 123) at about 17:21 UTC.
+  The three Microsoft Store buttons open
+  `https://apps.microsoft.com/detail/9P797D4TZJ9R` instead of the old,
+  unavailable 9n89hx706mqt. Checked after: /, /shop, /account, /privacy and
+  /terms answer 200; the live wasm is byte-identical to the build and holds
+  only the new Store id; the hero button opens apps.microsoft.com;
+  /updates/latest.json unchanged (`latest: {}`, published 06:17 UTC).
+- Undo: Firebase Hosting → Release history → roll back to the 2026-12-29
+  06:27 UTC release.
+
 ### 2026-12-29 — agent terms live (Claude, owner approved "yes, update live" 05:58 UTC)
 
 - Before: **rev 24**, image `khaynjo-cloud:2c9559e` (PR 112 merge; migrations
