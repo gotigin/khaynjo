@@ -231,4 +231,26 @@ mod counter_wip_tests {
         st.seat_cart_onto_table(&d6.id).unwrap();
         assert!(st.order_seated_onto.is_none());
     }
+
+    #[test]
+    fn a_typed_customer_does_not_go_on_the_next_bill() {
+        let k = |t: Option<&str>, d: Option<&str>, empty: bool| {
+            (t.map(String::from), d.map(String::from), empty)
+        };
+        let moved = |was, now, seated: Option<&str>| {
+            AppState::desk_bill_moved(Some(&was), &now, &seated.map(String::from))
+        };
+        // Next order / Park draft / Lock / paid: the cart empties.
+        assert_eq!(moved(k(None, None, false), k(None, None, true), None), (true, true));
+        // Another parked draft or another table opened.
+        assert_eq!(moved(k(None, None, false), k(None, Some("dr2"), false), None), (true, true));
+        assert_eq!(moved(k(Some("D1"), None, false), k(Some("D2"), None, false), None), (true, true));
+        // The name being typed for this order stays: first dish, more dishes.
+        assert_eq!(moved(k(None, None, true), k(None, None, false), None), (false, false));
+        assert_eq!(moved(k(None, None, false), k(None, None, false), None), (false, false));
+        // The counter order seated on D5 is the same order: name goes along.
+        assert_eq!(moved(k(None, None, false), k(Some("D5"), None, false), Some("D5")), (true, false));
+        // First paint: nothing to compare.
+        assert_eq!(AppState::desk_bill_moved(None, &k(None, None, false), &None), (false, false));
+    }
 }

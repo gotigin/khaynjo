@@ -2912,6 +2912,22 @@ impl AppState {
         picked_on == now || (picked_on.is_none() && now.is_some() && seated == now)
     }
 
+    /// The desk moved on to another bill, from `was` to `now` (each: its
+    /// table, its parked draft, whether the cart is empty): another table
+    /// or draft, or the cart emptied (paid, parked, Next order). Returns
+    /// (bill changed, typed customer name and phone to be cleared): what
+    /// was typed is the old bill's, except on the counter order the till
+    /// just seated on `now`'s table (`seated`), which is the same order.
+    fn desk_bill_moved(
+        was: Option<&(Option<String>, Option<String>, bool)>,
+        now: &(Option<String>, Option<String>, bool),
+        seated: &Option<String>,
+    ) -> (bool, bool) {
+        let changed = was.is_some_and(|was| was.0 != now.0 || was.1 != now.1 || (!was.2 && now.2));
+        let same_order = seated.is_some() && *seated == now.0 && !now.2;
+        (changed, changed && !same_order)
+    }
+
     /// Reset the order desk for the next order: empty cart, no table or
     /// customer attached. Called after a bill is paid / a KOT is sent.
     fn clear_order_desk(&mut self) {

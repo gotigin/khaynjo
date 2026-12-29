@@ -438,13 +438,14 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         static BILL: std::sync::Mutex<Option<BillKey>> = std::sync::Mutex::new(None);
         let mut redeem_dropped = false;
         let bill_changed: bool;
+        let clear_typed: bool;
         let bill_customer = {
             let mut st = app_state().lock().unwrap();
             // A customer picked on one table is not the next table's or the
             // counter's: they stayed on the bill when the till moved on. A
             // counter order seated on a table is the same order: they go along.
+            let seated = st.order_seated_onto.take();
             {
-                let seated = st.order_seated_onto.take();
                 let mut picked_on = PICKED_ON.lock().unwrap_or_else(|e| e.into_inner());
                 match (st.selected_customer_id.clone(), picked_on.clone()) {
                     (Some(id), Some((was, table))) if was == id => {
@@ -477,9 +478,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     st.cart.lines.is_empty(),
                 );
                 let mut bill = BILL.lock().unwrap_or_else(|e| e.into_inner());
-                bill_changed = bill
-                    .as_ref()
-                    .is_some_and(|was| was.0 != key.0 || was.1 != key.1 || (!was.2 && key.2));
+                (bill_changed, clear_typed) = AppState::desk_bill_moved(bill.as_ref(), &key, &seated);
                 *bill = Some(key);
             }
             st.selected_customer_id.as_ref().map(|id| {
@@ -517,7 +516,9 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         }
         let now = bill_customer.as_ref().map(|(id, ..)| id.clone());
         let mut shown = SHOWN.lock().unwrap_or_else(|e| e.into_inner());
-        if shown.as_ref() == Some(&now) {
+        // A name or number typed (not picked) was the old bill's: the next
+        // bill was sent to them (WhatsApp / SMS) after Next order or Park.
+        if shown.as_ref() == Some(&now) && !clear_typed {
             return;
         }
         *shown = Some(now);
