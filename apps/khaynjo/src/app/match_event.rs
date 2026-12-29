@@ -1742,8 +1742,13 @@ impl MatchEvent for App {
                 if cash < 0 || upi < 0 || card < 0 || credit < 0 {
                     return Err("Payment amounts cannot be negative".into());
                 }
-                let tendered = parse_part(&tendered_text, &currency)?;
-                let tip = parse_part(&tip_text, &currency)?;
+                // "Customer paid" and the tip sit under Cash (and Split) only.
+                // Typed there and then UPI, Card or Credit tapped, they were
+                // hidden but still taken: a cash tip and change on a UPI bill,
+                // and the day close expected that tip in the drawer.
+                let cash_shown = matches!(st.pay_choice, PayChoice::Cash | PayChoice::Split);
+                let tendered = if cash_shown { parse_part(&tendered_text, &currency)? } else { 0 };
+                let tip = if cash_shown { parse_part(&tip_text, &currency)? } else { 0 };
                 if tendered < 0 || tip < 0 {
                     return Err("Customer paid and tip cannot be negative".into());
                 }
@@ -1941,6 +1946,8 @@ impl MatchEvent for App {
                     st.active_counter_draft_id = None;
                     // The next bill starts with no customer.
                     st.selected_customer_id = None;
+                    // Nor this bill's points, wallet or voucher.
+                    st.drop_till_redeem();
                     st.status = format!("{amount} · {summary} saved — sending to the counter");
                     return Ok(Pending::Queued);
                 }

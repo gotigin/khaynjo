@@ -433,15 +433,25 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         static SHOWN: std::sync::Mutex<Option<Option<String>>> = std::sync::Mutex::new(None);
         // The customer and the table (or counter) they were picked on.
         static PICKED_ON: std::sync::Mutex<Option<(String, Option<String>)>> = std::sync::Mutex::new(None);
+        // The bill on the desk: its table, its parked draft, whether empty.
+        type BillKey = (Option<String>, Option<String>, bool);
+        static BILL: std::sync::Mutex<Option<BillKey>> = std::sync::Mutex::new(None);
+        let mut redeem_dropped = false;
+        let bill_changed: bool;
+        let clear_typed: bool;
         let bill_customer = {
             let mut st = app_state().lock().unwrap();
             // A customer picked on one table is not the next table's or the
-            // counter's: they stayed on the bill when the till moved on.
+            // counter's: they stayed on the bill when the till moved on. A
+            // counter order seated on a table is the same order: they go along.
+            let seated = st.order_seated_onto.take();
             {
                 let mut picked_on = PICKED_ON.lock().unwrap_or_else(|e| e.into_inner());
                 match (st.selected_customer_id.clone(), picked_on.clone()) {
                     (Some(id), Some((was, table))) if was == id => {
-                        if table != st.selected_table_id {
+                        if AppState::customer_follows_bill(&table, &st.selected_table_id, &seated) {
+                            *picked_on = Some((id, st.selected_table_id.clone()));
+                        } else {
                             st.selected_customer_id = None;
                             *picked_on = None;
                         }
@@ -449,6 +459,27 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     (Some(id), _) => *picked_on = Some((id, st.selected_table_id.clone())),
                     (None, _) => *picked_on = None,
                 }
+            }
+            // Points, wallet or a voucher applied are this customer's: another
+            // customer on the bill (or none) does not spend them.
+            let shown_id = SHOWN.lock().unwrap_or_else(|e| e.into_inner()).clone();
+            if shown_id.is_some_and(|was| was != st.selected_customer_id) {
+                st.drop_till_redeem();
+                redeem_dropped = true;
+            }
+            // "Customer paid", the tip, split amounts and redeem boxes are the
+            // bill's: typed on one table or a parked bill, they were taken on
+            // the next one (a tip recorded on the wrong bill, expected in the
+            // drawer at day close).
+            {
+                let key = (
+                    st.selected_table_id.clone(),
+                    st.active_counter_draft_id.clone(),
+                    st.cart.lines.is_empty(),
+                );
+                let mut bill = BILL.lock().unwrap_or_else(|e| e.into_inner());
+                (bill_changed, clear_typed) = AppState::desk_bill_moved(bill.as_ref(), &key, &seated);
+                *bill = Some(key);
             }
             st.selected_customer_id.as_ref().map(|id| {
                 let c = st.customers.iter().find(|c| &c.id == id);
@@ -459,9 +490,35 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 )
             })
         };
+        let redeem_boxes = [
+            ids!(till_loyalty_input),
+            ids!(till_wallet_input),
+            ids!(till_voucher_input),
+            ids!(till_voucher_amt_input),
+        ];
+        let pay_boxes = [
+            ids!(tendered_input),
+            ids!(tip_input),
+            ids!(mix_cash_input),
+            ids!(mix_upi_input),
+            ids!(mix_card_input),
+            ids!(mix_credit_input),
+        ];
+        if redeem_dropped || bill_changed {
+            for id in redeem_boxes {
+                self.ui.text_input(cx, id).set_text(cx, "");
+            }
+        }
+        if bill_changed {
+            for id in pay_boxes {
+                self.ui.text_input(cx, id).set_text(cx, "");
+            }
+        }
         let now = bill_customer.as_ref().map(|(id, ..)| id.clone());
         let mut shown = SHOWN.lock().unwrap_or_else(|e| e.into_inner());
-        if shown.as_ref() == Some(&now) {
+        // A name or number typed (not picked) was the old bill's: the next
+        // bill was sent to them (WhatsApp / SMS) after Next order or Park.
+        if shown.as_ref() == Some(&now) && !clear_typed {
             return;
         }
         *shown = Some(now);
