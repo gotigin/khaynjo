@@ -166,6 +166,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         for (idle, on, key) in [
             (ids!(amend_pay_cash), ids!(amend_pay_cash_on), "cash"),
             (ids!(amend_pay_card), ids!(amend_pay_card_on), "card"),
+            (ids!(amend_pay_credit), ids!(amend_pay_credit_on), "pay_credit"),
         ] {
             self.ui.button(cx, idle).set_text(cx, &s(key));
             self.ui.button(cx, on).set_text(cx, &s(key));
@@ -1489,6 +1490,15 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         } else if !screen_keeps_history(next) || !screen_keeps_history(st.screen) {
             st.nav_back.clear();
             st.nav_forward.clear();
+        }
+        // A message from the screen being left does not follow to the next
+        // one (Menu, Lock and DeviceSetup show the status on the page). One
+        // written while handling this same tap is for the new screen.
+        if let Some(before) = status_before_event().lock().unwrap().as_ref()
+            && !before.trim().is_empty()
+            && st.status == *before
+        {
+            st.status.clear();
         }
         // Every screen change (peer tab, drill-down, Back, Forward) closes an
         // open list: the next screen never inherits one (popup.rs).

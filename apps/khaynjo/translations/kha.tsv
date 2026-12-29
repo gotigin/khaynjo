@@ -339,6 +339,7 @@ chip_clear_credit	shai — Kredit ne shim lypa .
 chip_missing_customer	U nongthied ba la jied u la jah — jied biang .
 chip_no_customer	Ym pat don nongthied — thoh ia ka kyrteng, nangta tap ia ka Credit .
 credit_summary_fmt	{} ki nongthied · ka ram ba plie {} · ki jingsiew lypa ba la bat {}
+credit_summary_one	1 u nongthied · ka ram ba plie {} · ki jingsiew lypa ba la bat {}
 recent_label	Dang shen:
 kot_new_waiting	THYMMAI — ka jingap .
 kot_preparing	KA JINGPYNKHREH
@@ -573,7 +574,9 @@ drafts_empty	Ym pat don ki draft.
 drafts_card_kind	Draft
 drafts_card_no_lines	Ym don tiar
 drafts_card_lines	ki tiar
+drafts_card_one_line	1 tiar
 drafts_summary_fmt	{n} plie ia ki jingthoh
+drafts_summary_one	1 plie ia ka jingthoh
 drafts_cols_fmt	{n} ki tnum
 note_gstin_ph	Jingpynkynmaw / GSTIN / jingpynkynmaw ia ka jingiateh
 notes_attach_party	Ki jingthoh bad ki jingpyndait (nongthied ne nongsam ba la jied)
@@ -687,6 +690,7 @@ pair_intro	Peit ia u server, lane type ia ka address bad pairing code jong u.
 pair_resume_hint	La pair lypa — thoh ia ka PIN jong ka dukan jong phi, lane nion “Klet noh ia kane ka dukan .” ban pair ia kawei pat.
 queue_waiting	Ka jingap ban poi ha ka dukan ({n}):
 queue_tries	La pyrshang {n} sien · ka jubab ba khatduh: {e}
+queue_tries_one	La pyrshang 1 sien · ka jubab ba khatduh: {e}
 save_backup_copy	Save ia ka kopi ba la buh...
 backup_copy_saved	La buh ia ka kopi ba la buh — buh ia ka ha kane ka tiar (ka USB lane kawei pat ka tiar)
 backup_copy_overdue	Ym don kopi ba la buh kyrpang na kane ka tiar haduh {n} sngi — Ki jingpynbeit → Ka jingpynkylla .
@@ -1241,6 +1245,7 @@ choose_table	Jied ia ka miej bam
 change_table	Pynkylla ia ka miej bam
 pick_table_banner	Jied ia ka miej bam na ka bynta kane ka jingpan
 items_word	ki tiar
+items_one	1 tiar
 items_section	Ki tiar
 back_to_order	Ka jingpan biang
 new_items_head	Ym pat phah
@@ -1275,6 +1280,7 @@ creating_server	Ka jingshna ia ka server...
 setup_restoring	Ka backup ka long ban pynwan…
 setup_restored	La pynwan — plie da ka PIN u Nongdon na kata ka backup.
 restore_pictures_missing	Ka backup kane ym don ki dur lane ki file ba la pyndep: {n} ki jah. Khaynjo Cloud ka wanrah biang ia kaei kaba ka buh; ka file setup jong ka dukan ka wanrah biang tang ia ki dur.
+restore_pictures_missing_one	Ka backup kane ym don ki dur lane ki file ba la pyndep: 1 ka jah. Khaynjo Cloud ka wanrah biang ia kaei kaba ka buh; ka file setup jong ka dukan ka wanrah biang tang ia ki dur.
 cloud_restore_files_missing	{n} ki file ba la pyndep ym wan biang: ym la buh ia ki ha Khaynjo Cloud.
 split_help	Tap ia ki jingbam ba uwei u nongwan u siew · {n} la shim
 split_send_first	Phah shwa KOT — tang ki jingbam ba ka kamra shet ka don ki lah ban leit sha ka bill ba kyrpang .
@@ -1289,11 +1295,13 @@ printer_mode_first	Nyngkong kata ka treikam
 printer_mode_all	Pynmih ha baroh
 kot_show_area	Ka jaka
 dishes_n	{n} ki jingbam
+dishes_one	1 ka jingbam
 recipe_ph	Ka rukom shet (da jied) — kawei ka bynta ka pyndonkam: U khaw=0.2, u phan=0.15
 reorder_ph	Thied shuh shuh ha
 set_reorder	Pynbeit biang ia ka kyrdan
 low_stock_alert	Ka jingduna — thied kloi: {items} .
 unpriced_note	{n} ki jingbam ha ka menu jong phi kim pat don dor haduh mynta — ki bill ha ka 0 haduh ba phin da buh ia kawei.
+unpriced_note_one	1 ka jingbam ha ka menu jong phi kam pat don dor haduh mynta — ka bill ha ka 0 haduh ba phin da buh ia kawei.
 show_unpriced	Pyni tang ia ki jingbam khlem dor
 show_all_dishes	Pyni ia baroh ki jingbam
 role_waiter	U nongshakri
@@ -1351,9 +1359,11 @@ msg_welcome_note	Pdiang sngewbha, {name} · {note}
 msg_welcome	Pdiang sngewbha, {name}
 msg_pins_locked_for	Ki PIN ba bakla ki bun palat — la khang na ka bynta {secs} sekhon
 msg_wrong_owner_pin	Ka PIN jong u Trai ka bakla — dang sah {left} sien
+msg_wrong_owner_pin_one	Ka PIN jong u Trai ka bakla — dang sah 1 sien
 msg_add_staff_first	Pyndap shwa ia ki nongtrei ha «Ka kynhun», lane plie kum u Trai
 msg_selected_staff	nongtrei ba la jied
 msg_wrong_pin_for	Ka PIN jong {who} ka bakla — dang sah {left} sien
+msg_wrong_pin_for_one	Ka PIN jong {who} ka bakla — dang sah 1 sien
 msg_owner_new_pin_first	U Trai u dei ban buh shwa ia ka PIN thymmai
 msg_wrong_login	Ka kyrteng nongpyndonkam lane ka ktien rieh ka bakla
 msg_pair_this_device_first	Pyniasoh shwa ia kane ka tiar bad ka dukan
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	La sync baroh bad ka cloud.
 msg_cloud_sync_in_progress	Ka sync ka dang iaid…
 msg_cloud_paused_after_wipe	Ka sync ka la sangeh hadien ba la pynkhuid — jied «Pynphai biang» lane «Sdang thymmai» ha «Ka jingpynneh».
 msg_cloud_not_backed_up	{n} tylli ki jingkylla kim pat pynneh.
+msg_cloud_one_not_backed_up	1 tylli ka jingkylla kam pat pynneh.
 msg_cloud_waiting_to_apply	{n} tylli ki jingkylla na ka cloud ki dang ap ban pyndonkam.
+msg_cloud_one_waiting_to_apply	1 tylli ka jingkylla na ka cloud ka dang ap ban pyndonkam.
 msg_cloud_unsent_and_waiting	{unsent} kim pat phah na hangne, {n} ki dang ap ban pyndonkam na ka cloud.
 msg_cloud_sync_sent_received	Ka cloud sync: la phah {n} · la ioh {total} · {state}
 msg_cloud_plan_live_size	Ka cloud kaba im · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Dang trei ha ka kopi ha cloud…
 msg_cloud_clear_already	Ka kopi ha cloud la pynkhuid lypa haduh ka tarik.
 msg_cloud_clear_date	Thep ia ka tarik kum YYYY-MM-DD.
 msg_cloud_clear_done	La pynkhuid ia ka histori cloud shuwa ia {day}: la pyndam {n} ki entri, la pyllait {mb} MB. Kane ka device ka bat ia baroh.
+msg_cloud_clear_done_one	La pynkhuid ia ka histori cloud shuwa ia {day}: la pyndam 1 ka entri, la pyllait {mb} MB. Kane ka device ka bat ia baroh.
 msg_cloud_photos_done	La pyndam {n} ki dur na ka cloud. Ki sah ha kane ka device.
+msg_cloud_photos_done_one	La pyndam 1 ka dur na ka cloud. Ka sah ha kane ka device.
 msg_cloud_shop_done	La pyndam ia ka dukan ha cloud. Kane ka dukan ka la sign out na ka cloud bad ka bat ia ki kot jong ka hangne.
 cloud_mode_restore	Pynwan biang hangne
 cloud_mode_view	Peit tang
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Kiwei ki dukan
 cloud_view_title	{shop} · peit tang
 cloud_view_bills_hint	Ki bill jong ka sngi, ba thymmai shuwa. Nym ïa kawei ban peit.
 view_takings	{n} bill · {amount}
+view_takings_one	1 bill · {amount}
 view_tax_in	Ka khajna ha ka: {amount}
 view_voided	Pynkut: {n} bill, {amount}
+view_voided_one	Pynkut: 1 bill, {amount}
 view_refunded	Pynwan pisa: {n} bill, {amount}
+view_refunded_one	Pynwan pisa: 1 bill, {amount}
 view_by_payment	Kum ka rukom siew
 view_sold_most	Ba die kham bun
 view_no_bills	Ym don bill ha kane ka sngi.
@@ -2596,6 +2613,7 @@ setup_open_copy	Plie ia ka kopi setup…
 setup_copy_banner	Kane ka long ka kopi setup jong {shop}. Ka ym shna bill bad ka ym ju leit sha ka cloud. Pynkylla ia kiba donkam, nangta pynsah ia ki kum ka file bad phah ia ka sha ka dukan.
 setup_review_title	Peit ia kaei ka file ka pynkylla
 setup_review_from	Na {who}, la shna {when}. La mak ✓: {n} na ki {m} ki jingkylla.
+setup_review_from_one	Na {who}, la shna {when}. La mak ✓: {n} na 1 ka jingkylla.
 setup_review_before	Kane ka file la pynrung hangne lypa.
 setup_review_open_orders	Katto katne ki order ki dang plie: ki rit khajna kin kylla tang hadien ba la khang ia ki.
 setup_review_tap	Ki line ba don ✓ yn pyndonkam: tap ha ka line ban buh ne ban pynduh ia ka ✓. Ka line ba don ? ka kylli kaei kaba thmu: tap ha ka ban jied.
@@ -2613,11 +2631,13 @@ setup_val_empty	khlem ei ei
 setup_val_on	plie
 setup_val_off	lip
 setup_applied	La pynrung ia ka setup ({n} ki jingkylla). Ban pynkylla: Ki jingpynbeit → Ka jingpynneh → Pynkylla ia ka jingpynrung setup ba khatduh.
+setup_applied_one	La pynrung ia ka setup (1 ka jingkylla). Ban pynkylla: Ki jingpynbeit → Ka jingpynneh → Pynkylla ia ka jingpynrung setup ba khatduh.
 setup_saved	La pynsah ia ka file setup.
 setup_save_failed	Ym lah ban pynsah ia ka file setup.
 setup_nothing	Kane ka file kam pynkylla ei ei ha kane ka dukan.
 setup_undone	La pynkylla ia ka jingpynrung setup: {n} la pynphai biang, {k} la ieh namar ki la kylla hadien.
 setup_first_summary	Pynrung ia ka setup jong “{shop}” ba la pynkhreh da {who}? Ka shna {n} ki jingkylla ha kane ka dukan thymmai: {what}. Ki nongtrei kin ioh ia ki PIN jong ki na phi hadien.
+setup_first_summary_one	Pynrung ia ka setup jong “{shop}” ba la pynkhreh da {who}? Ka shna 1 ka jingkylla ha kane ka dukan thymmai: {what}. Ki nongtrei kin ioh ia ki PIN jong ki na phi hadien.
 setup_load_it	Pynrung
 setup_copy_opened	La plie ia ka kopi setup jong {shop}. Jied ia ka PIN na ka bynta jong ka, pynkylla ia kiba donkam, nangta pynsah ia ki kum ka file ha Ki jingpynbeit → Ka jingpynneh.
 setup_copy_name	{shop} (kopi setup)

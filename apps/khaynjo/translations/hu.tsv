@@ -339,6 +339,7 @@ chip_clear_credit	rendezve — Hitel vagy előleg felvétele
 chip_missing_customer	Hiányzik a kiválasztott ügyfél – válasszon újra
 chip_no_customer	Még nincs ügyfél – írjon be egy nevet, majd koppintson a Hitel gombra
 credit_summary_fmt	{} ügyfél · nyitott hitel {} · visszatartott előlegek {}
+credit_summary_one	1 ügyfél · nyitott hitel {} · visszatartott előlegek {}
 recent_label	Legutóbbi:
 kot_new_waiting	ÚJ – vár
 kot_preparing	KÉSZÜL
@@ -573,7 +574,9 @@ drafts_empty	Még nincs piszkozat.
 drafts_card_kind	Piszkozat
 drafts_card_no_lines	Nincs tétel
 drafts_card_lines	tétel
+drafts_card_one_line	1 tétel
 drafts_summary_fmt	{n} nyitott piszkozat
+drafts_summary_one	1 nyitott piszkozat
 drafts_cols_fmt	{n} oszl.
 note_gstin_ph	Megjegyzés / GSTIN / megállapodás emlékeztető
 notes_attach_party	Megjegyzések és mellékletek (kiválasztott ügyfél vagy szállító)
@@ -687,6 +690,7 @@ pair_intro	Keresse meg a szervert, vagy írja be a címét és a párosítási k
 pair_resume_hint	Már párosítva — adja meg a boltja PIN-kódját, vagy koppintson a(z) „Felejtsd el ezt a boltot” gombra másik párosításához.
 queue_waiting	Várakozás az üzletbe ({n}):
 queue_tries	{n} alkalommal próbálva · utolsó válasz: {e}
+queue_tries_one	1 alkalommal próbálva · utolsó válasz: {e}
 save_backup_copy	Biztonsági másolat mentése…
 backup_copy_saved	Biztonsági másolat mentve – tartsa távol erről az eszközről (USB-meghajtóról vagy más eszközről)
 backup_copy_overdue	{n} napig nem készült biztonsági másolat az eszközről — Beállítások → Biztonsági mentés
@@ -1241,6 +1245,7 @@ choose_table	Válassz egy étkezőasztalt
 change_table	Cserélje ki az étkezőasztalt
 pick_table_banner	Válasszon étkezőasztalt ehhez a rendeléshez
 items_word	tételeket
+items_one	1 tétel
 items_section	Tételek
 back_to_order	Vissza a rendeléshez
 new_items_head	Még nem küldték el
@@ -1275,6 +1280,7 @@ creating_server	Szerver létrehozása…
 setup_restoring	Biztonsági mentés visszaállítása…
 setup_restored	Visszaállítva — oldja fel a mentés tulajdonosi PIN-jével.
 restore_pictures_missing	Ebben a biztonsági mentésben nincsenek fotók vagy csatolt fájlok: {n} hiányzik. A Khaynjo Cloud visszahozza, amit tárol; a bolti beállítási fájl csak a fotókat hozza vissza.
+restore_pictures_missing_one	Ebben a biztonsági mentésben nincsenek fotók vagy csatolt fájlok: 1 hiányzik. A Khaynjo Cloud visszahozza, amit tárol; a bolti beállítási fájl csak a fotókat hozza vissza.
 cloud_restore_files_missing	{n} csatolt fájl nem jött vissza: soha nem kerültek mentésre a Khaynjo Cloudba.
 split_help	Érintse meg azokat az ételeket, amelyekért egy vendég fizet · {n} kiválasztott
 split_send_first	Először küldje el a KOT-ot – csak a konyhában lévő ételeket lehet külön számlára tenni
@@ -1289,11 +1295,13 @@ printer_mode_first	Először is ez működik
 printer_mode_all	Nyomtatás az összesre
 kot_show_area	Terület
 dishes_n	{n} ételek
+dishes_one	1 ételek
 recipe_ph	Recept (opcionális) – egy adag felhasználása: rizs = 0,2, Paneer = 0,15
 reorder_ph	Vásároljon többet itt
 set_reorder	Állítsa be az újrarendelési szintet
 low_stock_alert	Fogyóban – vásárolja meg hamarosan: {items}
 unpriced_note	Az étlapon {n} ételnek még nincs ára – 0-val számlázódnak, amíg be nem állít egyet.
+unpriced_note_one	Az étlapon 1 ételnek még nincs ára – 0-val számlázódik, amíg be nem állít egyet.
 show_unpriced	Csak ételeket mutasson ár nélkül
 show_all_dishes	Mutasd az összes ételt
 role_waiter	Pincér
@@ -1351,9 +1359,11 @@ msg_welcome_note	Üdvözöljük, {name} · {note}
 msg_welcome	Üdvözöljük, {name}
 msg_pins_locked_for	Túl sok hibás PIN-kód — zárolva {secs} másodpercre
 msg_wrong_owner_pin	Hibás tulajdonosi PIN-kód — még {left} próbálkozás
+msg_wrong_owner_pin_one	Hibás tulajdonosi PIN-kód — még 1 próbálkozás
 msg_add_staff_first	Először adjon hozzá munkatársat itt: «Csapat», vagy oldja fel Tulajdonosként
 msg_selected_staff	a kiválasztott munkatárs
 msg_wrong_pin_for	Hibás PIN-kód: {who} — még {left} próbálkozás
+msg_wrong_pin_for_one	Hibás PIN-kód: {who} — még 1 próbálkozás
 msg_owner_new_pin_first	Először a Tulajdonosnak kell új PIN-kódot beállítania
 msg_wrong_login	Hibás felhasználónév vagy jelszó
 msg_pair_this_device_first	Először párosítsa ezt az eszközt a bolttal
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	Naprakész a felhővel.
 msg_cloud_sync_in_progress	Szinkronizálás folyamatban…
 msg_cloud_paused_after_wipe	A szinkronizálás szünetel a törlés után — «Visszaállítás» vagy «Kezdje frissen» itt: «Biztonsági mentés».
 msg_cloud_not_backed_up	{n} változásról még nem készült biztonsági mentés.
+msg_cloud_one_not_backed_up	1 változásról még nem készült biztonsági mentés.
 msg_cloud_waiting_to_apply	{n} felhőbeli változás vár alkalmazásra.
+msg_cloud_one_waiting_to_apply	1 felhőbeli változás vár alkalmazásra.
 msg_cloud_unsent_and_waiting	{unsent} helyben el nem küldött, {n} a felhőből alkalmazásra vár.
 msg_cloud_sync_sent_received	Felhőszinkron: elküldve {n} · fogadva {total} · {state}
 msg_cloud_plan_live_size	Élő felhő · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Munka a felhőmásolaton…
 msg_cloud_clear_already	A felhőmásolat már törölve van eddig a dátumig.
 msg_cloud_clear_date	Adja meg a dátumot YYYY-MM-DD formában.
 msg_cloud_clear_done	A felhőelőzmények {day} előtt törölve: {n} bejegyzés eltávolítva, {mb} MB felszabadult. Ez az eszköz mindent megtart.
+msg_cloud_clear_done_one	A felhőelőzmények {day} előtt törölve: 1 bejegyzés eltávolítva, {mb} MB felszabadult. Ez az eszköz mindent megtart.
 msg_cloud_photos_done	{n} fotó törölve a felhőből. Ezen az eszközön maradnak.
+msg_cloud_photos_done_one	1 fotó törölve a felhőből. Ezen az eszközön marad.
 msg_cloud_shop_done	A felhőbolt törölve. Ez a bolt kijelentkezett a felhőből, és a könyveit itt tartja.
 cloud_mode_restore	Visszaállítás ide
 cloud_mode_view	Csak megtekintés
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Más boltok
 cloud_view_title	{shop} · csak megtekintés
 cloud_view_bills_hint	A nap számlái, a legújabb elöl. Koppintson egyre a megtekintéshez.
 view_takings	{n} számla · {amount}
+view_takings_one	1 számla · {amount}
 view_tax_in	Benne lévő adó: {amount}
 view_voided	Sztornózva: {n} számla, {amount}
+view_voided_one	Sztornózva: 1 számla, {amount}
 view_refunded	Visszatérítve: {n} számla, {amount}
+view_refunded_one	Visszatérítve: 1 számla, {amount}
 view_by_payment	Fizetési mód szerint
 view_sold_most	Legtöbbet eladott
 view_no_bills	Ezen a napon nincs számla.
@@ -2596,6 +2613,7 @@ setup_open_copy	Beállítási másolat megnyitása…
 setup_copy_banner	Ez {shop} beállítási másolata. Nem vesz fel számlát, és soha nem kerül a felhőbe. Végezze el a módosításokat, mentse őket fájlba, és küldje el a boltnak.
 setup_review_title	Nézze meg, mit módosít a fájl
 setup_review_from	Küldő: {who}, készült: {when}. ✓ jelölve: {n} / {m} módosítás.
+setup_review_from_one	Küldő: {who}, készült: {when}. ✓ jelölve: {n} / 1 módosítás.
 setup_review_before	Ezt a fájlt már betöltötték itt korábban.
 setup_review_open_orders	Vannak nyitott rendelések: az adókulcsok csak lezárásuk után változnak.
 setup_review_tap	A ✓ jelű sorok lesznek alkalmazva: koppintson egy sorra a ✓ hozzáadásához vagy eltávolításához. A ? jelű sor megkérdezi, melyikre gondol: koppintson rá a választáshoz.
@@ -2613,11 +2631,13 @@ setup_val_empty	üres
 setup_val_on	be
 setup_val_off	ki
 setup_applied	Beállítás betöltve ({n} módosítás). Visszavonás: Beállítások → Biztonsági mentés → Utolsó beállítás-importálás visszavonása.
+setup_applied_one	Beállítás betöltve (1 módosítás). Visszavonás: Beállítások → Biztonsági mentés → Utolsó beállítás-importálás visszavonása.
 setup_saved	Beállítási fájl mentve.
 setup_save_failed	Nem sikerült menteni a beállítási fájlt.
 setup_nothing	A fájlban semmi sem módosítja ezt a boltot.
 setup_undone	Beállítás-importálás visszavonva: {n} visszaállítva, {k} megtartva, mert azóta módosultak.
 setup_first_summary	Betölti „{shop}” beállításait, amelyeket {who} készített? {n} módosítást végez ebben az új boltban: {what}. A személyzet később Öntől kapja meg a PIN-kódját.
+setup_first_summary_one	Betölti „{shop}” beállításait, amelyeket {who} készített? 1 módosítást végez ebben az új boltban: {what}. A személyzet később Öntől kapja meg a PIN-kódját.
 setup_load_it	Betöltés
 setup_copy_opened	{shop} beállítási másolata megnyitva. Válasszon hozzá PIN-kódot, végezze el a módosításokat, majd mentse őket fájlba itt: Beállítások → Biztonsági mentés.
 setup_copy_name	{shop} (beállítási másolat)

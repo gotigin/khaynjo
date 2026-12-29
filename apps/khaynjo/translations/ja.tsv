@@ -339,6 +339,7 @@ chip_clear_credit	精算済み — 掛けにするか前払いを受ける
 chip_missing_customer	選択した顧客が見つかりません — 選び直してください
 chip_no_customer	顧客はまだいません — 名前を入力して「掛け」をタップ
 credit_summary_fmt	{} 顧客 · 未精算 {} · 前払い {}
+credit_summary_one	1 顧客 · 未精算 {} · 前払い {}
 recent_label	最近:
 kot_new_waiting	新規 — 待機中
 kot_preparing	準備中
@@ -573,7 +574,9 @@ drafts_empty	下書きはまだありません。
 drafts_card_kind	下書き
 drafts_card_no_lines	品目なし
 drafts_card_lines	品目
+drafts_card_one_line	1 品目
 drafts_summary_fmt	未完了の下書き {n} 件
+drafts_summary_one	未完了の下書き 1 件
 drafts_cols_fmt	{n} 列
 note_gstin_ph	メモ／GSTIN／契約リマインダー
 notes_attach_party	メモと添付（選択した取引先）
@@ -687,6 +690,7 @@ pair_intro	サーバーを探すか、アドレスとペアリングコードを
 pair_resume_hint	すでにペアリング済みです — 店舗の PIN を入力するか、別の店舗とペアリングするには「この店舗を忘れる」をタップしてください。
 queue_waiting	店への送信待ち（{n}）:
 queue_tries	{n} 回試行 · 最後の応答：{e}
+queue_tries_one	1 回試行 · 最後の応答：{e}
 save_backup_copy	バックアップのコピーを保存…
 backup_copy_saved	バックアップのコピーを保存しました — この端末の外に保管してください（USB メモリや別の端末）
 backup_copy_overdue	{n} 日間、バックアップのコピーがこの端末の外に出ていません — 設定 → バックアップ
@@ -1241,6 +1245,7 @@ choose_table	テーブルを選択
 change_table	テーブルを変更
 pick_table_banner	この注文のテーブルを選択
 items_word	品
+items_one	1 品
 items_section	品目
 back_to_order	注文に戻る
 new_items_head	未送信
@@ -1275,6 +1280,7 @@ creating_server	サーバーを作成しています…
 setup_restoring	バックアップを復元しています…
 setup_restored	復元しました — そのバックアップのオーナーPINでロック解除してください。
 restore_pictures_missing	このバックアップには写真も添付ファイルも含まれていません：{n} 件ありません。Khaynjo Cloud は保存しているものを戻します。店舗設定ファイルで戻るのは写真だけです。
+restore_pictures_missing_one	このバックアップには写真も添付ファイルも含まれていません：1 件ありません。Khaynjo Cloud は保存しているものを戻します。店舗設定ファイルで戻るのは写真だけです。
 cloud_restore_files_missing	添付ファイル {n} 件が戻りませんでした：Khaynjo Cloud に保存されたことがありません。
 split_help	1人が払う料理をタップ · {n} 件選択
 split_send_first	先に厨房へ送信 — 厨房にある料理だけ別会計にできます
@@ -1289,11 +1295,13 @@ printer_mode_first	最初に動作するもの
 printer_mode_all	すべてで印刷
 kot_show_area	エリア
 dishes_n	{n} 品
+dishes_one	1 品
 recipe_ph	レシピ（任意）— 1人前の使用量: Rice=0.2, Paneer=0.15
 reorder_ph	この数で補充
 set_reorder	発注点を設定
 low_stock_alert	残りわずか — 早めに補充: {items}
 unpriced_note	メニューの {n} 品にまだ価格がありません — 設定するまで 0 で会計されます。
+unpriced_note_one	メニューの 1 品にまだ価格がありません — 設定するまで 0 で会計されます。
 show_unpriced	価格のない料理だけ表示
 show_all_dishes	すべての料理を表示
 role_waiter	ウェイター
@@ -1351,9 +1359,11 @@ msg_welcome_note	ようこそ、{name} さん · {note}
 msg_welcome	ようこそ、{name} さん
 msg_pins_locked_for	PIN の誤りが多すぎます — {secs} 秒間ロックされます
 msg_wrong_owner_pin	オーナー PIN が違います — 残り {left} 回
+msg_wrong_owner_pin_one	オーナー PIN が違います — 残り 1 回
 msg_add_staff_first	先に「チーム」でスタッフを追加するか、オーナーとしてロック解除してください
 msg_selected_staff	選択したスタッフ
 msg_wrong_pin_for	{who} の PIN が違います — 残り {left} 回
+msg_wrong_pin_for_one	{who} の PIN が違います — 残り 1 回
 msg_owner_new_pin_first	先にオーナーが新しい PIN を設定する必要があります
 msg_wrong_login	ユーザー名またはパスワードが違います
 msg_pair_this_device_first	先にこの端末を店舗とペアリングしてください
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	クラウドと同期済みです。
 msg_cloud_sync_in_progress	同期中…
 msg_cloud_paused_after_wipe	消去後のため同期を一時停止中 — 「バックアップ」で「復元」または「最初から始める」を選んでください。
 msg_cloud_not_backed_up	{n} 件の変更がまだバックアップされていません。
+msg_cloud_one_not_backed_up	1 件の変更がまだバックアップされていません。
 msg_cloud_waiting_to_apply	クラウドの変更 {n} 件が適用待ちです。
+msg_cloud_one_waiting_to_apply	クラウドの変更 1 件が適用待ちです。
 msg_cloud_unsent_and_waiting	この端末で未送信 {unsent} 件、クラウドからの適用待ち {n} 件。
 msg_cloud_sync_sent_received	クラウド同期：送信 {n} · 受信 {total} · {state}
 msg_cloud_plan_live_size	ライブクラウド · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	クラウドのコピーを処理中…
 msg_cloud_clear_already	クラウドのコピーはその日付まですでに消去されています。
 msg_cloud_clear_date	日付を YYYY-MM-DD の形式で入力してください。
 msg_cloud_clear_done	{day} より前のクラウド履歴を消去しました：{n} 件を削除、{mb} MB を解放。この端末にはすべて残っています。
+msg_cloud_clear_done_one	{day} より前のクラウド履歴を消去しました：1 件を削除、{mb} MB を解放。この端末にはすべて残っています。
 msg_cloud_photos_done	クラウドから写真を {n} 枚削除しました。この端末には残ります。
+msg_cloud_photos_done_one	クラウドから写真を 1 枚削除しました。この端末には残ります。
 msg_cloud_shop_done	クラウドの店舗を削除しました。この店舗はクラウドからサインアウトし、帳簿はこの端末に残ります。
 cloud_mode_restore	ここに復元
 cloud_mode_view	表示のみ
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	ほかの店
 cloud_view_title	{shop} · 表示のみ
 cloud_view_bills_hint	その日の会計、新しい順。タップすると表示します。
 view_takings	{n} 件の会計 · {amount}
+view_takings_one	1 件の会計 · {amount}
 view_tax_in	うち税: {amount}
 view_voided	取消: {n} 件、{amount}
+view_voided_one	取消: 1 件、{amount}
 view_refunded	返金: {n} 件、{amount}
+view_refunded_one	返金: 1 件、{amount}
 view_by_payment	支払方法別
 view_sold_most	売れ筋
 view_no_bills	この日の会計はありません。
@@ -2596,6 +2613,7 @@ setup_open_copy	セットアップコピーを開く…
 setup_copy_banner	これは {shop} のセットアップコピーです。伝票は作れず、クラウドにも送られません。変更してからファイルに保存し、店舗に送ってください。
 setup_review_title	ファイルの変更内容を確認
 setup_review_from	{who} が {when} に作成。✓ 付き：{m} 件中 {n} 件の変更。
+setup_review_from_one	{who} が {when} に作成。✓ 付き：1 件中 {n} 件の変更。
 setup_review_before	このファイルは以前ここで読み込まれています。
 setup_review_open_orders	未完了の注文があります：税率は注文を閉じた後に変わります。
 setup_review_tap	✓ 付きの行が適用されます：行をタップすると ✓ を付けたり外したりできます。? の行はどれのことか確認しています：タップして選んでください。
@@ -2613,11 +2631,13 @@ setup_val_empty	空
 setup_val_on	オン
 setup_val_off	オフ
 setup_applied	セットアップを読み込みました（{n} 件の変更）。元に戻すには：設定 → バックアップ → 最後のセットアップ取り込みを元に戻す。
+setup_applied_one	セットアップを読み込みました（1 件の変更）。元に戻すには：設定 → バックアップ → 最後のセットアップ取り込みを元に戻す。
 setup_saved	セットアップファイルを保存しました。
 setup_save_failed	セットアップファイルを保存できませんでした。
 setup_nothing	このファイルにこの店舗への変更はありません。
 setup_undone	セットアップの取り込みを元に戻しました：{n} 件を戻し、{k} 件はその後変更されたため残しました。
 setup_first_summary	{who} が用意した「{shop}」のセットアップを読み込みますか？この新しい店舗に {n} 件の変更を加えます：{what}。スタッフの PIN は後であなたが渡します。
+setup_first_summary_one	{who} が用意した「{shop}」のセットアップを読み込みますか？この新しい店舗に 1 件の変更を加えます：{what}。スタッフの PIN は後であなたが渡します。
 setup_load_it	読み込む
 setup_copy_opened	{shop} のセットアップコピーを開きました。PIN を決めて変更し、設定 → バックアップ でファイルに保存してください。
 setup_copy_name	{shop}（セットアップコピー）

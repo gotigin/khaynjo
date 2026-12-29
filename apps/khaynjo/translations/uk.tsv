@@ -339,6 +339,7 @@ chip_clear_credit	закрити — Кредит або взяти аванс
 chip_missing_customer	Вибраного клієнта немає — оберіть знову
 chip_no_customer	Клієнта ще немає — впишіть ім'я, потім торкніться Кредит
 credit_summary_fmt	{} клієнтів · відкритий кредит {} · утримані аванси {}
+credit_summary_one	1 клієнт · відкритий кредит {} · утримані аванси {}
 recent_label	Нещодавні:
 kot_new_waiting	НОВИЙ — чекає
 kot_preparing	ГОТУЄТЬСЯ
@@ -573,7 +574,9 @@ drafts_empty	Чернеток поки немає.
 drafts_card_kind	Чернетка
 drafts_card_no_lines	Немає позицій
 drafts_card_lines	поз.
+drafts_card_one_line	1 поз.
 drafts_summary_fmt	Відкритих чернеток: {n}
+drafts_summary_one	Відкритих чернеток: 1
 drafts_cols_fmt	{n} стовп.
 note_gstin_ph	Нотатка / GSTIN / нагадування про домовленість
 notes_attach_party	Нотатки й вкладення (вибрана сторона)
@@ -687,6 +690,7 @@ pair_intro	Знайдіть сервер або впишіть його адре
 pair_resume_hint	Уже з'єднано — введіть PIN вашої крамниці або натисніть «Забути цю крамницю», щоб з'єднати іншу.
 queue_waiting	Очікує крамниці ({n}):
 queue_tries	Спроб {n} · остання відповідь: {e}
+queue_tries_one	Спроб 1 · остання відповідь: {e}
 save_backup_copy	Зберегти копію резервної копії…
 backup_copy_saved	Копію резервної копії збережено — тримайте її поза цим пристроєм (USB-накопичувач або інший пристрій)
 backup_copy_overdue	Копія резервної копії не залишала цей пристрій {n} днів — Налаштування → Резервна копія
@@ -1241,6 +1245,7 @@ choose_table	Оберіть стіл
 change_table	Змінити стіл
 pick_table_banner	Оберіть стіл для цього замовлення
 items_word	позиції
+items_one	1 позиція
 items_section	Позиції
 back_to_order	Назад до замовлення
 new_items_head	Ще не надіслано
@@ -1275,6 +1280,7 @@ creating_server	Створення сервера…
 setup_restoring	Відновлення резервної копії…
 setup_restored	Відновлено — розблокуйте PIN власника з тієї копії.
 restore_pictures_missing	У цій резервній копії немає фото та вкладених файлів: бракує {n}. Khaynjo Cloud поверне те, що зберігає; файл налаштувань магазину поверне лише фото.
+restore_pictures_missing_one	У цій резервній копії немає фото та вкладених файлів: бракує 1. Khaynjo Cloud поверне те, що зберігає; файл налаштувань магазину поверне лише фото.
 cloud_restore_files_missing	{n} вкладених файл(ів) не повернулися: їх ніколи не зберігали в Khaynjo Cloud.
 split_help	Торкніться страв, за які платить один гість · вибрано {n}
 split_send_first	Спочатку надішліть KOT — до окремого рахунку можуть піти лише страви, які вже має кухня
@@ -1289,11 +1295,13 @@ printer_mode_first	Перший, що спрацює
 printer_mode_all	Друкувати на всіх
 kot_show_area	Зона
 dishes_n	{n} страв
+dishes_one	1 страва
 recipe_ph	Рецепт (необов'язково) — одна порція використовує: Rice=0.2, Paneer=0.15
 reorder_ph	Докупити при
 set_reorder	Задати рівень дозамовлення
 low_stock_alert	Закінчується — купіть незабаром: {items}
 unpriced_note	{n} страв у вашому меню ще без ціни — рахуються як 0, доки ви не поставите ціну.
+unpriced_note_one	1 страва у вашому меню ще без ціни — рахується як 0, доки ви не поставите ціну.
 show_unpriced	Показати лише страви без ціни
 show_all_dishes	Показати всі страви
 role_waiter	Офіціант
@@ -1351,9 +1359,11 @@ msg_welcome_note	Ласкаво просимо, {name} · {note}
 msg_welcome	Ласкаво просимо, {name}
 msg_pins_locked_for	Забагато неправильних PIN — блокування на {secs} с
 msg_wrong_owner_pin	Неправильний PIN Власника — залишилося спроб: {left}
+msg_wrong_owner_pin_one	Неправильний PIN Власника — залишилося спроб: 1
 msg_add_staff_first	Спочатку додайте персонал у розділі «Команда» або розблокуйте як Власник
 msg_selected_staff	вибраного працівника
 msg_wrong_pin_for	Неправильний PIN для {who} — залишилося спроб: {left}
+msg_wrong_pin_for_one	Неправильний PIN для {who} — залишилося спроб: 1
 msg_owner_new_pin_first	Спершу Власник має встановити новий PIN
 msg_wrong_login	Неправильний логін або пароль
 msg_pair_this_device_first	Спочатку з'єднайте цей пристрій із крамницею
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	Синхронізовано з хмарою.
 msg_cloud_sync_in_progress	Триває синхронізація…
 msg_cloud_paused_after_wipe	Синхронізацію призупинено після стирання — «Відновити» або «Почати з нуля» в розділі «Резервна копія».
 msg_cloud_not_backed_up	Змін без резервної копії: {n}.
+msg_cloud_one_not_backed_up	Змін без резервної копії: 1.
 msg_cloud_waiting_to_apply	Змін із хмари очікують застосування: {n}.
+msg_cloud_one_waiting_to_apply	Змін із хмари очікують застосування: 1.
 msg_cloud_unsent_and_waiting	Не надіслано локально: {unsent}, очікують застосування з хмари: {n}.
 msg_cloud_sync_sent_received	Синхронізація з хмарою: надіслано {n} · отримано {total} · {state}
 msg_cloud_plan_live_size	Жива хмара · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Працюємо з копією в хмарі…
 msg_cloud_clear_already	Копію в хмарі вже очищено до цієї дати.
 msg_cloud_clear_date	Введіть дату як YYYY-MM-DD.
 msg_cloud_clear_done	Історію в хмарі до {day} очищено: видалено записів: {n}, звільнено {mb} МБ. Цей пристрій зберігає все.
+msg_cloud_clear_done_one	Історію в хмарі до {day} очищено: видалено записів: 1, звільнено {mb} МБ. Цей пристрій зберігає все.
 msg_cloud_photos_done	З хмари видалено фото: {n}. Вони лишаються на цьому пристрої.
+msg_cloud_photos_done_one	З хмари видалено фото: 1. Воно лишається на цьому пристрої.
 msg_cloud_shop_done	Магазин у хмарі видалено. Цей магазин вийшов із хмари й зберігає свої книги тут.
 cloud_mode_restore	Відновити тут
 cloud_mode_view	Лише перегляд
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Інші крамниці
 cloud_view_title	{shop} · лише перегляд
 cloud_view_bills_hint	Чеки за день, нові спочатку. Торкніться, щоб переглянути.
 view_takings	Чеків: {n} · {amount}
+view_takings_one	Чеків: 1 · {amount}
 view_tax_in	Податок у них: {amount}
 view_voided	Анульовано: чеків {n}, {amount}
+view_voided_one	Анульовано: чеків 1, {amount}
 view_refunded	Повернено: чеків {n}, {amount}
+view_refunded_one	Повернено: чеків 1, {amount}
 view_by_payment	За способом оплати
 view_sold_most	Найкраще продається
 view_no_bills	За цей день чеків немає.
@@ -2596,6 +2613,7 @@ setup_open_copy	Відкрити копію налаштування…
 setup_copy_banner	Це копія налаштування крамниці {shop}. Вона не приймає рахунків і ніколи не потрапляє в хмару. Внесіть зміни, потім збережіть їх як файл і надішліть його крамниці.
 setup_review_title	Перевірте, що змінює файл
 setup_review_from	Від {who}, створено {when}. Позначено ✓: {n} з {m} змін.
+setup_review_from_one	Від {who}, створено {when}. Позначено ✓: {n} з 1 зміни.
 setup_review_before	Цей файл уже завантажували тут раніше.
 setup_review_open_orders	Деякі замовлення відкриті: ставки податку зміняться лише після їх закриття.
 setup_review_tap	Рядки з ✓ буде застосовано: торкніться рядка, щоб додати або зняти ✓. Рядок із ? питає, що мається на увазі: торкніться, щоб вибрати.
@@ -2613,11 +2631,13 @@ setup_val_empty	порожньо
 setup_val_on	увімк.
 setup_val_off	вимк.
 setup_applied	Налаштування завантажено (змін: {n}). Щоб скасувати: Налаштування → Резервна копія → Скасувати останній імпорт налаштування.
+setup_applied_one	Налаштування завантажено (змін: 1). Щоб скасувати: Налаштування → Резервна копія → Скасувати останній імпорт налаштування.
 setup_saved	Файл налаштування збережено.
 setup_save_failed	Не вдалося зберегти файл налаштування.
 setup_nothing	Цей файл нічого не змінює в цій крамниці.
 setup_undone	Імпорт налаштування скасовано: повернуто {n}, залишено {k}, бо їх відтоді змінили.
 setup_first_summary	Завантажити налаштування «{shop}», підготовлене {who}? Змін у цій новій крамниці: {n} ({what}). Персонал отримає свої PIN від вас пізніше.
+setup_first_summary_one	Завантажити налаштування «{shop}», підготовлене {who}? Змін у цій новій крамниці: 1 ({what}). Персонал отримає свої PIN від вас пізніше.
 setup_load_it	Завантажити
 setup_copy_opened	Копію налаштування {shop} відкрито. Виберіть для неї PIN, внесіть зміни, потім збережіть їх як файл у Налаштування → Резервна копія.
 setup_copy_name	{shop} (копія налаштування)

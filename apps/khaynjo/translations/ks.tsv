@@ -339,6 +339,7 @@ chip_clear_credit	صاف — کریڈٹ یا ایڈوانس لے
 chip_missing_customer	ژارنہٕ آمُت گراہک لاپتہٕ — دوبارٕ تُلِو
 chip_no_customer	وٕنیُک تام چھُنہٕ کانٛہہ خٔریٖدار — ناو ٹایپ کٔرِو، پتہٕ کٔرِو کریڈِٹَس پٮ۪ٹھ دبٲی
 credit_summary_fmt	{} گراہک · اوپن کریڈٹ {} · ایڈوانس منعقد {}
+credit_summary_one	1 گراہک · اوپن کریڈٹ {} · ایڈوانس منعقد {}
 recent_label	حالیہٕ:
 kot_new_waiting	نٔو — انتظار
 kot_preparing	تیاری
@@ -573,7 +574,9 @@ drafts_empty	وُنہِ چھُ نہٕ کانٛہہ ڈرافٹ۔
 drafts_card_kind	ڈرافٹ
 drafts_card_no_lines	کانٛہہ چیز نہٕ
 drafts_card_lines	چیز
+drafts_card_one_line	1 چیز
 drafts_summary_fmt	{n} کھُلؠ ڈرافٹ
+drafts_summary_one	1 کھُلؠ ڈرافٹ
 drafts_cols_fmt	{n} کالم
 note_gstin_ph	نوٹ / GSTIN / معاہدٕ یاد دہانی
 notes_attach_party	نوٹ تہٕ اٹیچمینٹ (منتخب پارٹی)
@@ -687,6 +690,7 @@ pair_intro	سرور ژھانٛڑِو، یا کٔرِو اَمیُک پتہ تہ�
 pair_resume_hint	گۄڈٕ پٮ۪ٹھے جوڑ چھُ — پننہِ دُکانُک PIN دِیِو، نَتہٕ بیٚیہِ دُکان جوڑنہٕ خٲطرٕ “یہِ دُکان مٔشِد کٔرِو” دَبٲیِو۔
 queue_waiting	دُکانس تام واتنُک انتظار ({n}):
 queue_tries	کوٗشِش کٔرِتھ {n} لٹہِ · ٲخری جواب: {e}
+queue_tries_one	کوٗشِش کٔرِتھ 1 لٹہِ · ٲخری جواب: {e}
 save_backup_copy	بیک اپ کاپی کٔرِو محفوظ...
 backup_copy_saved	بیک اپ کاپی محفوظ کْریو — یہ تھٲوِو یَتھ ڈیوائس نِش (اکھ USB سٹِک یا بیاکھ ڈیوائس)
 backup_copy_overdue	کانہہ بیک اپ کاپی چُھ نہٕ یہِ ڈیوائس {n} دۄہَو پیٹھٕ ترٲومُت — سیٹینگ → بیک اپ
@@ -1241,6 +1245,7 @@ choose_table	اکھ ٹیبل ژوٗر کَرُن
 change_table	ٹیبل بدلاو
 pick_table_banner	اَمہِ ترتیبہٕ خٲطرٕ تُلِو اکھ ٹیبل
 items_word	چیٖز
+items_one	1 چیٖز
 items_section	چیز
 back_to_order	بیک ٹو آرڈر۔
 new_items_head	وُنیُک تام چھُنہٕ سوزنہٕ آم
@@ -1275,6 +1280,7 @@ creating_server	سرور بناوُن...
 setup_restoring	بیک اپ بحال گژھان…
 setup_restored	بحال گومُت — تَمِس بیک اپ کِس مٲلِک PIN سٟتۍ ان لاک کٔرِو۔
 restore_pictures_missing	یتھ بیک اپس منٛز چھُ نہٕ کانٛہہ فوٹو یا جوڑمٕژ فایل: {n} چھِ غایب۔ Khaynjo Cloud چھُ یُس تھاوان سُہ واپس انان؛ دوکانٕچ سیٹ اپ فایل چھےٚ صرف فوٹو واپس انان۔
+restore_pictures_missing_one	یتھ بیک اپس منٛز چھُ نہٕ کانٛہہ فوٹو یا جوڑمٕژ فایل: 1 چھُ غایب۔ Khaynjo Cloud چھُ یُس تھاوان سُہ واپس انان؛ دوکانٕچ سیٹ اپ فایل چھےٚ صرف فوٹو واپس انان۔
 cloud_restore_files_missing	{n} جوڑمٕژ فایل آیہٕ نہٕ واپس: یِم آیہٕ نہٕ زانٛہہ Khaynjo Cloud منٛز محفوظ کرنہٕ۔
 split_help	تِمن پکوانن پیٹھ دبٲیِو یِمن خٲطرٕ اکھ مہمان ادا کران چھُ۔ {n} چُھ منتخب کرنہٕ آمُت
 split_send_first	گۅڈٕ سوزِو KOT — صرف تِم پکوان یِم کچنس منز آسان چھِ تِم ہیکن الگ بِلہِ منز گٔژھِتھ
@@ -1289,11 +1295,13 @@ printer_mode_first	گۄڈٕ یُس کٲم کران چھُ
 printer_mode_all	سارنی پیٹھ چھاپ
 kot_show_area	رقبہ
 dishes_n	{n} ڈِش
+dishes_one	1 ڈِش
 recipe_ph	ریسپی (اختیاری) — اکھ حصہٕ چھُ استعمال کران: توٚمل=0.2، پٔنیر=0.15
 reorder_ph	مٔزیٖد ہیٚیِو
 set_reorder	ری آرڈرُک لیول سیٹ کَرُن
 low_stock_alert	کم گژھُن — جلدٕے ہییِو: {items}
 unpriced_note	{n} تُہنٛدِس مینوَس منٛز چھُنہٕ وٕنیُک کانٛہہ قۭمتھ — تِم یِن 0 پیٹھ بِل کرنہٕ یوٚت تام نہٕ تُہۍ قۭمتھ مُقرر کٔرِو۔
+unpriced_note_one	1 تُہنٛدِس مینوَس منٛز چھُنہٕ وٕنیُک کانٛہہ قۭمتھ — تِم یِن 0 پیٹھ بِل کرنہٕ یوٚت تام نہٕ تُہۍ قۭمتھ مُقرر کٔرِو۔
 show_unpriced	قۭمتہٕ ورٲے ہاو صِرف پکوان
 show_all_dishes	سٲری ڈِشَن ہاو
 role_waiter	ویٹر
@@ -1351,9 +1359,11 @@ msg_welcome_note	خوش آمدید، {name} · {note}
 msg_welcome	خوش آمدید، {name}
 msg_pins_locked_for	واریاہ غلط PIN — {secs} سیکنڈن خٲطرٕ لاک
 msg_wrong_owner_pin	مٲلِکُن PIN غلط — {left} کوشش باقی
+msg_wrong_owner_pin_one	مٲلِکُن PIN غلط — 1 کوشش باقی
 msg_add_staff_first	گۄڈٕ کٔرِو «ٹیم» منٛز سٹاف شٲمِل، یا کٔرِو مٲلِک سٕندِ طورٕ ان لاک
 msg_selected_staff	ژارنہٕ آمُت سٹاف
 msg_wrong_pin_for	{who} خٲطرٕ PIN غلط — {left} کوشش باقی
+msg_wrong_pin_for_one	{who} خٲطرٕ PIN غلط — 1 کوشش باقی
 msg_owner_new_pin_first	گۄڈٕ پَزِ مٲلِکَن نوٚو PIN سیٹ کرُن
 msg_wrong_login	لاگ اِن یا پاس ورڈ غلط
 msg_pair_this_device_first	گۄڈٕ کٔرِو یہِ ڈیوائس دُکانہِ سٟتؠ جوڑ
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	کلاؤڈس سٟتۍ چھُ سورُے سِنک۔
 msg_cloud_sync_in_progress	سِنک چھُ جٲری…
 msg_cloud_paused_after_wipe	مِٹاونہٕ پتہٕ چھُ سِنک رُکمُت — «بیک اپ» منٛز ژٲرِو «بحال کٔرِو» یا «تازٕ شروٗع کٔرِو»۔
 msg_cloud_not_backed_up	{n} تبدیلیَن ہُند بیک اپ چھُ نہٕ وُنی سپُدمُت۔
+msg_cloud_one_not_backed_up	1 تبدیلیَن ہُند بیک اپ چھُ نہٕ وُنی سپُدمُت۔
 msg_cloud_waiting_to_apply	کلاؤڈچہِ {n} تبدیلیہٕ چھےٚ لاگوٗ سپدنہٕ خٲطرٕ پراران۔
+msg_cloud_one_waiting_to_apply	کلاؤڈچہِ 1 تبدیلیہٕ چھےٚ لاگوٗ سپدنہٕ خٲطرٕ پراران۔
 msg_cloud_unsent_and_waiting	{unsent} یَتہِ پیٹھٕ چھِ نہٕ سوزنہٕ آمٕتۍ، کلاؤڈٕ پیٹھٕ {n} چھِ لاگوٗ سپدنہٕ خٲطرٕ پراران۔
 msg_cloud_sync_sent_received	کلاؤڈ سِنک: سوزِتھ {n} · مِلِتھ {total} · {state}
 msg_cloud_plan_live_size	لائیو کلاؤڈ · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	کلاؤڈ کاپی پؠٹھ کٲم چھےٚ جٲری…
 msg_cloud_clear_already	کلاؤڈ کاپی چھےٚ تَتھ تاریخہِ تام گۄڈے صاف۔
 msg_cloud_clear_date	تاریخ دِیو YYYY-MM-DD ہِشہِ پٲٹھۍ۔
 msg_cloud_clear_done	{day} برونٛہہ کلاؤڈ تأریخ صاف گٔیہِ: {n} اندراج ہٹاونہٕ آیہِ، {mb} MB خٲلی گٔیہِ۔ یہ ڈیوائس تھاوِ سؠتھاہ کینٛژھا۔
+msg_cloud_clear_done_one	{day} برونٛہہ کلاؤڈ تأریخ صاف گٔیہِ: 1 اندراج ہٹاونہٕ آیہِ، {mb} MB خٲلی گٔیہِ۔ یہ ڈیوائس تھاوِ سؠتھاہ کینٛژھا۔
 msg_cloud_photos_done	کلاؤڈ پؠٹھہٕ {n} فوٹو مِٹاونہٕ آیہِ۔ تِم روزن یَتھ ڈیوائسس پؠٹھ۔
+msg_cloud_photos_done_one	کلاؤڈ پؠٹھہٕ 1 فوٹو مِٹاونہٕ آیہِ۔ سُہ روزِ یَتھ ڈیوائسس پؠٹھ۔
 msg_cloud_shop_done	کلاؤڈ دُکان مِٹاونہٕ آو۔ یہ دُکان گٔیہِ کلاؤڈ پؠٹھہٕ سائن آؤٹ تہٕ تھاوِ پنٕنۍ کھاتہٕ یتیٚے۔
 cloud_mode_restore	یتیٚ بحال کٔرِو
 cloud_mode_view	صِرف وُچھِو
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	بییہٕ دُکانہٕ
 cloud_view_title	{shop} · صِرف وُچھِو
 cloud_view_bills_hint	دۄہچہِ بِل، نوٚو گۄڈٕ۔ وُچھنہٕ خٲطرٕ اَکِس پؠٹھ دبٲوِو۔
 view_takings	{n} بِل · {amount}
+view_takings_one	1 بِل · {amount}
 view_tax_in	اَتھ منٛز ٹیکس: {amount}
 view_voided	منسوٗخ: {n} بِل، {amount}
+view_voided_one	منسوٗخ: 1 بِل، {amount}
 view_refunded	واپس: {n} بِل، {amount}
+view_refunded_one	واپس: 1 بِل، {amount}
 view_by_payment	پیمنٹ کِس حِسابہٕ
 view_sold_most	سارِوٕے کھوتہٕ زیادٕ کِنٛنہٕ آمُت
 view_no_bills	یَتھ دۄہس چھُنہٕ کانٛہہ بِل۔
@@ -2596,6 +2613,7 @@ setup_open_copy	سیٹ اپ کاپی کھولِو…
 setup_copy_banner	یہِ چھےٚ {shop} ہٕنز سیٹ اپ کاپی۔ اَتھ منٛز بنان نہٕ کانٛہہ بِل تہٕ یہِ گژھان نہٕ زانٛہہ کلاؤڈس پؠٹھ۔ تبدیلی کٔرِو، پتہٕ تِم فائلہِ ہِشہِ محفوظ کٔرِو تہٕ دُکانس سوزِو۔
 setup_review_title	وُچھِو فائل کیاہ بدلاوان چھےٚ
 setup_review_from	{who} سٕنٛدِ طرفہٕ، {when} بنیومٕژ۔ ✓ نشان: {m} منٛزٕ {n} تبدیلی۔
+setup_review_from_one	{who} سٕنٛدِ طرفہٕ، {when} بنیومٕژ۔ ✓ نشان: 1 منٛزٕ {n} تبدیلی۔
 setup_review_before	یہِ فائل آیہِ یتھ پؠٹھ گۄڈٕ تہِ لوڈ کرنہٕ۔
 setup_review_open_orders	کیٛنہہ آرڈر چھِ کھلہٕ: ٹیکس ریٹ بدلن تِمن بند گژھنہٕ پتہٕ۔
 setup_review_tap	یِمن لائنن ✓ چھُ، تِم گژھن لاگوٗ: ✓ ایڈ یا ہٹاونہٕ خٲطرٕ لائنہِ پؠٹھ ٹیپ کٔرِو۔ ? والہِ لائن چھےٚ پرژھان کُس چھُ مطلب: ژارنہٕ خٲطرٕ ٹیپ کٔرِو۔
@@ -2613,11 +2631,13 @@ setup_val_empty	خالی
 setup_val_on	آن
 setup_val_off	آف
 setup_applied	سیٹ اپ گوٚو لوڈ ({n} تبدیلی)۔ واپس کرنہٕ خٲطرٕ: سیٹنگ → بیک اپ → آخری سیٹ اپ امپورٹ واپس کٔرِو۔
+setup_applied_one	سیٹ اپ گوٚو لوڈ (1 تبدیلی)۔ واپس کرنہٕ خٲطرٕ: سیٹنگ → بیک اپ → آخری سیٹ اپ امپورٹ واپس کٔرِو۔
 setup_saved	سیٹ اپ فائل گٔیہِ محفوظ۔
 setup_save_failed	سیٹ اپ فائل ہیچ نہٕ محفوظ گٔژھِتھ۔
 setup_nothing	یہِ فائل چھےٚ نہٕ یتھ دُکانس منٛز کینٛہہ بدلاوان۔
 setup_undone	سیٹ اپ امپورٹ گوٚو واپس: {n} واپس، {k} رٔٹۍ کیازِ تِم بدلییہِ پتہٕ۔
 setup_first_summary	{who} سٕنٛز تیار کٔرمٕژ “{shop}” ہٕنز سیٹ اپ لوڈ کرٕو؟ یہِ کرِ یتھ نٔوِس دُکانس منٛز {n} تبدیلی: {what}۔ مُلازِمن مِلن تِہندۍ PIN پتہٕ توہہِ نِشہِ۔
+setup_first_summary_one	{who} سٕنٛز تیار کٔرمٕژ “{shop}” ہٕنز سیٹ اپ لوڈ کرٕو؟ یہِ کرِ یتھ نٔوِس دُکانس منٛز 1 تبدیلی: {what}۔ مُلازِمن مِلن تِہندۍ PIN پتہٕ توہہِ نِشہِ۔
 setup_load_it	لوڈ کٔرِو
 setup_copy_opened	{shop} ہٕنز سیٹ اپ کاپی کھٕلٕو۔ اَمہِ خٲطرٕ PIN ژارِو، تبدیلی کٔرِو، پتہٕ تِم سیٹنگ → بیک اپ منٛز فائلہِ ہِشہِ محفوظ کٔرِو۔
 setup_copy_name	{shop} (سیٹ اپ کاپی)

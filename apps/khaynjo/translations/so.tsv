@@ -339,6 +339,7 @@ chip_clear_credit	nadiifi — Deyn ama qaado hormaris
 chip_missing_customer	Macmiilkii la doortay waa maqan — mar kale dooro
 chip_no_customer	Weli macmiil ma jiro — qor magac, ka dibna taabo Deyn
 credit_summary_fmt	macaamiil {} · deyn furan {} · hormaris la haystay {}
+credit_summary_one	macaamiil 1 · deyn furan {} · hormaris la haystay {}
 recent_label	Dhawaan:
 kot_new_waiting	CUSUB — waa sugayaa
 kot_preparing	WAA LA DIYAARINAYAA
@@ -573,7 +574,9 @@ drafts_empty	Weli qabyo-qoraal ma jiro.
 drafts_card_kind	Qabyo
 drafts_card_no_lines	Sadarro ma jiraan
 drafts_card_lines	sadar
+drafts_card_one_line	1 sadar
 drafts_summary_fmt	{n} qabyo-qoraal oo furan
+drafts_summary_one	1 qabyo-qoraal oo furan
 drafts_cols_fmt	{n} tiir
 note_gstin_ph	Qoraal / GSTIN / xusuusin heshiis
 notes_attach_party	Qoraallo iyo ku-darisyo (dhinaca la doortay)
@@ -687,6 +690,7 @@ pair_intro	Raadi server-ka, ama qor cinwaankiisa iyo koodhka isku-xirka.
 pair_resume_hint	Horey ayaa la isugu xiray — geli PIN-ka dukaankaaga, ama taabo “Iska ilow dukaankan” si aad mid kale ugu xirto.
 queue_waiting	Waxay sugayaan inay gaaraan dukaanka ({n}):
 queue_tries	Waxaa la isku dayay {n} jeer · jawaabtii u dambeysay: {e}
+queue_tries_one	Waxaa la isku dayay 1 jeer · jawaabtii u dambeysay: {e}
 save_backup_copy	Kaydi nuqul kayd…
 backup_copy_saved	Nuqulka kaydka waa la kaydiyay — ka hayso qalabkan (USB ama qalab kale)
 backup_copy_overdue	Muddo {n} maalmood ah nuqul kayd kama bixin qalabkan — Dejinta → Kaydka
@@ -1241,6 +1245,7 @@ choose_table	Dooro miis
 change_table	Beddel miiska
 pick_table_banner	U dooro miis dalabkan
 items_word	alaab
+items_one	1 alaab
 items_section	Alaabta
 back_to_order	Ku noqo dalabka
 new_items_head	Weli lama dirin
@@ -1275,6 +1280,7 @@ creating_server	Server ayaa la samaynayaa…
 setup_restoring	Dib u soo celinta kaydka…
 setup_restored	Dib ayaa loo soo celiyay — fur PIN-ka Mulkiilaha ee kaydkaas.
 restore_pictures_missing	Kaydkan ma laha sawirro ama faylal ku lifaaqan: {n} ayaa maqan. Khaynjo Cloud waxay soo celisaa waxa ay kaydiso; faylka dejinta dukaanku wuxuu soo celiyaa sawirrada oo keliya.
+restore_pictures_missing_one	Kaydkan ma laha sawirro ama faylal ku lifaaqan: 1 ayaa maqan. Khaynjo Cloud waxay soo celisaa waxa ay kaydiso; faylka dejinta dukaanku wuxuu soo celiyaa sawirrada oo keliya.
 cloud_restore_files_missing	{n} fayl oo ku lifaaqan dib uma soo noqon: weligood laguma kaydin Khaynjo Cloud.
 split_help	Taabo cuntooyinka marti bixinayso · {n} ayaa la doortay
 split_send_first	Marka hore dir KOT — cuntooyinka jikadu haysato oo keliya ayaa aadi kara biil gooni ah
@@ -1289,11 +1295,13 @@ printer_mode_first	Kan ugu horreeya ee shaqeeya
 printer_mode_all	Ku daabac dhammaan
 kot_show_area	Goob
 dishes_n	cunto {n}
+dishes_one	cunto 1
 recipe_ph	Cunto-karis (ikhtiyaari) — qayb keliya waxay isticmaashaa: Bariis=0.2, Paneer=0.15
 reorder_ph	Mar kale iibso marka
 set_reorder	Deji heerka dib-u-dalabka
 low_stock_alert	Wuu yaraanayaa — dhawaan iibso: {items}
 unpriced_note	cunto {n} oo menu-gaaga ku jira weli qiimo ma laha — waxay ku biilaan 0 ilaa aad mid dejiso.
+unpriced_note_one	cunto 1 oo menu-gaaga ku jira weli qiimo ma laha — wuxuu ku biilaa 0 ilaa aad mid dejiso.
 show_unpriced	Muuji oo keliya cuntooyinka qiimo la'aanta ah
 show_all_dishes	Muuji dhammaan cuntooyinka
 role_waiter	Adeege
@@ -1351,9 +1359,11 @@ msg_welcome_note	Soo dhawoow, {name} · {note}
 msg_welcome	Soo dhawoow, {name}
 msg_pins_locked_for	PIN khaldan ayaa marar badan la geliyay — waa la xiray {secs} ilbiriqsi
 msg_wrong_owner_pin	PIN-ka Milkiilaha waa khalad — {left} isku day ayaa haray
+msg_wrong_owner_pin_one	PIN-ka Milkiilaha waa khalad — 1 isku day ayaa haray
 msg_add_staff_first	Marka hore ku dar shaqaale «Kooxda», ama u fur sidii Milkiile
 msg_selected_staff	shaqaalaha la doortay
 msg_wrong_pin_for	PIN-ka {who} waa khalad — {left} isku day ayaa haray
+msg_wrong_pin_for_one	PIN-ka {who} waa khalad — 1 isku day ayaa haray
 msg_owner_new_pin_first	Marka hore PIN cusub oo Milkiile ayaa loo baahan yahay
 msg_wrong_login	Magaca isticmaalaha ama furaha sirta waa khalad
 msg_pair_this_device_first	Marka hore qalabkan ku xir dukaanka
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	Waa la isku-dubbariday daruurta.
 msg_cloud_sync_in_progress	Isku-dubbaridku wuu socdaa…
 msg_cloud_paused_after_wipe	Isku-dubbaridka waa la hakiyay tirtirka kadib — dooro «Soo celi» ama «Ka bilow nadiif» qaybta «Kayd».
 msg_cloud_not_backed_up	{n} isbeddel weli lama kaydin.
+msg_cloud_one_not_backed_up	1 isbeddel weli lama kaydin.
 msg_cloud_waiting_to_apply	{n} isbeddel oo daruurta ka yimid ayaa sugaya in la dabaqo.
+msg_cloud_one_waiting_to_apply	1 isbeddel oo daruurta ka yimid ayaa sugaya in la dabaqo.
 msg_cloud_unsent_and_waiting	{unsent} halkan lagama dirin, {n} oo daruurta ka yimid ayaa sugaya in la dabaqo.
 msg_cloud_sync_sent_received	Isku-dubbaridka daruurta: la diray {n} · la helay {total} · {state}
 msg_cloud_plan_live_size	Daruur toos ah · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Waxaa laga shaqeynayaa nuqulka daruuraha…
 msg_cloud_clear_already	Nuqulka daruuraha horey ayaa loo nadiifiyey ilaa taariikhdaas.
 msg_cloud_clear_date	Geli taariikhda sida YYYY-MM-DD.
 msg_cloud_clear_done	Taariikhda daruuraha ka hor {day} waa la nadiifiyey: {n} gal ayaa la tirtiray, {mb} MB ayaa la xoreeyey. Qalabkani wax walba wuu hayaa.
+msg_cloud_clear_done_one	Taariikhda daruuraha ka hor {day} waa la nadiifiyey: 1 gal ayaa la tirtiray, {mb} MB ayaa la xoreeyey. Qalabkani wax walba wuu hayaa.
 msg_cloud_photos_done	{n} sawir ayaa laga tirtiray daruuraha. Waxay ku hadhayaan qalabkan.
+msg_cloud_photos_done_one	1 sawir ayaa laga tirtiray daruuraha. Wuxuu ku hadhayaa qalabkan.
 msg_cloud_shop_done	Dukaanka daruuraha waa la tirtiray. Dukaankan wuu ka baxay daruuraha wuxuuna buugaagtiisa ku hayaa halkan.
 cloud_mode_restore	Halkan ku soo celi
 cloud_mode_view	Eeg kaliya
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Dukaamo kale
 cloud_view_title	{shop} · eeg kaliya
 cloud_view_bills_hint	Biilasha maalinta, kuwa cusub marka hore. Taabo mid si aad u aragto.
 view_takings	{n} biil · {amount}
+view_takings_one	1 biil · {amount}
 view_tax_in	Canshuurta ku jirta: {amount}
 view_voided	La joojiyay: {n} biil, {amount}
+view_voided_one	La joojiyay: 1 biil, {amount}
 view_refunded	La celiyay: {n} biil, {amount}
+view_refunded_one	La celiyay: 1 biil, {amount}
 view_by_payment	Habka lacag bixinta
 view_sold_most	Kuwa ugu iibka badan
 view_no_bills	Maalintan biil ma jiro.
@@ -2596,6 +2613,7 @@ setup_open_copy	Fur nuqul habayn…
 setup_copy_banner	Kani waa nuqul habayn oo {shop} ah. Biil ma qaato, marnaba daruurta uma baxo. Samee isbeddellada, kadib fayl ahaan u kaydi oo u dir dukaanka.
 setup_review_title	Hubi waxa faylku beddelayo
 setup_review_from	Ka yimid {who}, la sameeyay {when}. Lagu calaamadeeyay ✓: {n} ka mid ah {m} isbeddel.
+setup_review_from_one	Ka yimid {who}, la sameeyay {when}. Lagu calaamadeeyay ✓: {n} ka mid ah 1 isbeddel.
 setup_review_before	Faylkan horay ayaa halkan loogu soo raray.
 setup_review_open_orders	Dalabaad qaar ayaa furan: heerarka canshuurta waxay isbeddelaan kaliya marka la xiro.
 setup_review_tap	Sadarrada leh ✓ waa la dabaqi doonaa: taabo sadar si aad ugu darto ama uga saarto ✓. Sadar leh ? wuxuu weydiinayaa midka la ula jeedo: taabo si aad u doorato.
@@ -2613,11 +2631,13 @@ setup_val_empty	madhan
 setup_val_on	shidan
 setup_val_off	dansan
 setup_applied	Habaynta waa la soo raray ({n} isbeddel). Si aad uga noqoto: Dejinta → Kaydka → Ka noqo soo dejintii habaynta ee ugu dambeysay.
+setup_applied_one	Habaynta waa la soo raray (1 isbeddel). Si aad uga noqoto: Dejinta → Kaydka → Ka noqo soo dejintii habaynta ee ugu dambeysay.
 setup_saved	Faylka habaynta waa la kaydiyay.
 setup_save_failed	Faylka habaynta lama kaydin karin.
 setup_nothing	Waxba faylkan kuma beddelayaan dukaankan.
 setup_undone	Soo dejinta habaynta waa la noqoday: {n} waa la celiyay, {k} waa la hayay maxaa yeelay way isbeddeleen tan iyo markaas.
 setup_first_summary	Ma soo rartaa habaynta “{shop}” ee uu diyaariyay {who}? Waxay samaynaysaa {n} isbeddel dukaankan cusub: {what}. Shaqaaluhu PIN-kooda adiga ayay kaa heli doonaan mar dambe.
+setup_first_summary_one	Ma soo rartaa habaynta “{shop}” ee uu diyaariyay {who}? Waxay samaynaysaa 1 isbeddel dukaankan cusub: {what}. Shaqaaluhu PIN-kooda adiga ayay kaa heli doonaan mar dambe.
 setup_load_it	Soo rar
 setup_copy_opened	Nuqulka habaynta ee {shop} waa la furay. U dooro PIN, samee isbeddellada, kadib fayl ahaan ugu kaydi Dejinta → Kaydka.
 setup_copy_name	{shop} (nuqul habayn)

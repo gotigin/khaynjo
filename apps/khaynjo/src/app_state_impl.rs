@@ -3390,6 +3390,8 @@ impl AppState {
             });
             let line3 = if snap.cart.lines.is_empty() {
                 self.t("drafts_card_no_lines")
+            } else if snap.cart.lines.len() == 1 {
+                self.t("drafts_card_one_line")
             } else {
                 format!(
                     "{} {}",

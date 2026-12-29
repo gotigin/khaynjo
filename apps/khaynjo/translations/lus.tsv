@@ -339,6 +339,7 @@ chip_clear_credit	thianghlim — Ba emaw hma sum la
 chip_missing_customer	Customer thlan a bo — thlang leh
 chip_no_customer	Customer a la awm lo — hming ziak la, Ba khawih
 credit_summary_fmt	customer {} · ba hawng {} · hma sum vawng {}
+credit_summary_one	customer 1 · ba hawng {} · hma sum vawng {}
 recent_label	Tun hnai:
 kot_new_waiting	THAR — nghak mek
 kot_preparing	BUATSAI MEK
@@ -573,7 +574,9 @@ drafts_empty	Draft a la awm lo.
 drafts_card_kind	Draft
 drafts_card_no_lines	Items a awm lo
 drafts_card_lines	thil chi hrang hrang
+drafts_card_one_line	1 thil
 drafts_summary_fmt	{n} open drafts te pawh a awm
+drafts_summary_one	Draft inhawng 1 a awm
 drafts_cols_fmt	{n} column-ah a awm
 note_gstin_ph	Lehkha / GSTIN / thuthlung hriat reng
 notes_attach_party	Lehkha leh thlun (mi thlan)
@@ -687,6 +690,7 @@ pair_intro	Server zawng, emaw a address leh pair code ziak.
 pair_resume_hint	Pair tawh a ni — i dawr PIN chu ziak lut rawh, a nih loh leh dawr dang pair turin “He dawr hreh” hmet rawh.
 queue_waiting	Dawr thlen nghak ({n}):
 queue_tries	Vawi {n} tih tawh · chhanna tawp: {e}
+queue_tries_one	Vawi 1 tih tawh · chhanna tawp: {e}
 save_backup_copy	Backup copy dah tha…
 backup_copy_saved	Backup copy dah tha a ni — he device pawnah vawng (USB emaw device dang)
 backup_copy_overdue	Ni {n} chhung he device atanga backup copy a chhuak lo — Remkhawh → Backup
@@ -1241,6 +1245,7 @@ choose_table	Dawhkan thlang
 change_table	Dawhkan thlak
 pick_table_banner	He order atan dawhkan thlang
 items_word	thil
+items_one	1 thil
 items_section	Thil
 back_to_order	Order ah kir
 new_items_head	Thawn la lo
@@ -1275,6 +1280,7 @@ creating_server	Server siam mek…
 setup_restoring	Backup thawh leh mek…
 setup_restored	Thawh leh a ni — Owner PIN backup ata hmangin on rawh.
 restore_pictures_missing	He backup-ah hian thlalak emaw file belhte a awm lo: {n} a bo. Khaynjo Cloud chuan a vawn chu a rawn pe let a; dawr setup file chuan thlalak chauh a rawn pe let.
+restore_pictures_missing_one	He backup-ah hian thlalak emaw file belhte a awm lo: 1 a bo. Khaynjo Cloud chuan a vawn chu a rawn pe let a; dawr setup file chuan thlalak chauh a rawn pe let.
 cloud_restore_files_missing	File belh {n} a lo kir leh lo: Khaynjo Cloud-ah an la dahkhawm ngai lo.
 split_help	Khual pakhat pe tur chaw khawih · {n} thlan
 split_send_first	KOT thawn hmasa — buh chhumna neih chaw chauh bill then a kal thei
@@ -1289,11 +1295,13 @@ printer_mode_first	Hmasa thawk
 printer_mode_all	Zawng zawng print
 kot_show_area	Hmun
 dishes_n	chaw {n}
+dishes_one	chaw 1
 recipe_ph	Recipe (duh chuan) — then pakhat hman: Buh=0.2, Paneer=0.15
 reorder_ph	Lei leh hun
 set_reorder	Lei leh zat dah
 low_stock_alert	A tlem mek — lei thuai: {items}
 unpriced_note	I menu-a chaw {n} hian man a la nei lo — pakhat i dah hma chu 0 an bill.
+unpriced_note_one	I menu-a chaw 1 hian man a la nei lo — pakhat i dah hma chu 0 a bill.
 show_unpriced	Man nei lo chaw chauh lantir
 show_all_dishes	Chaw zawng zawng lantir
 role_waiter	Rawih tu
@@ -1351,9 +1359,11 @@ msg_welcome_note	Kan lo lawm a che, {name} · {note}
 msg_welcome	Kan lo lawm a che, {name}
 msg_pins_locked_for	PIN dik lo vawi tam lutuk — second {secs} chhung khar a ni
 msg_wrong_owner_pin	Neitu PIN a dik lo — vawi {left} i la ti thei
+msg_wrong_owner_pin_one	Neitu PIN a dik lo — vawi 1 i la ti thei
 msg_add_staff_first	«Pawl»-ah hnathawk telh hmasa rawh, a nih loh leh Neitu angin hawng rawh
 msg_selected_staff	hnathawk thlan
 msg_wrong_pin_for	{who} PIN a dik lo — vawi {left} i la ti thei
+msg_wrong_pin_for_one	{who} PIN a dik lo — vawi 1 i la ti thei
 msg_owner_new_pin_first	Neitu hian PIN thar a dah hmasa tur a ni
 msg_wrong_login	Login emaw password a dik lo
 msg_pair_this_device_first	He device hi dawr nen pair hmasa rawh
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	Cloud nen a inmil tawh.
 msg_cloud_sync_in_progress	Sync mek a ni…
 msg_cloud_paused_after_wipe	Hrufai hnuah sync a chawl — «Backup»-ah «Kir leh» emaw «Thar tan» emaw thlang rawh.
 msg_cloud_not_backed_up	Thlak {n} backup siam a la ni lo.
+msg_cloud_one_not_backed_up	Thlak 1 backup siam a la ni lo.
 msg_cloud_waiting_to_apply	Cloud atanga thlak {n} hman tur a nghak mek.
+msg_cloud_one_waiting_to_apply	Cloud atanga thlak 1 hman tur a nghak mek.
 msg_cloud_unsent_and_waiting	Hetah thawn loh {unsent}, cloud atanga hman tur nghak {n}.
 msg_cloud_sync_sent_received	Cloud sync: thawn {n} · dawn {total} · {state}
 msg_cloud_plan_live_size	Cloud nung · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Cloud copy-ah hna thawh mek…
 msg_cloud_clear_already	Cloud copy chu chumi ni thleng chu tihfai tawh a ni.
 msg_cloud_clear_date	Ni chu YYYY-MM-DD angin dah rawh.
 msg_cloud_clear_done	{day} hmaa cloud history tihfai a ni: entry {n} paih a ni, {mb} MB a ruak. He device hian engkim a vawng.
+msg_cloud_clear_done_one	{day} hmaa cloud history tihfai a ni: entry 1 paih a ni, {mb} MB a ruak. He device hian engkim a vawng.
 msg_cloud_photos_done	Cloud atangin thlalak {n} paih a ni. He device-ah an la awm.
+msg_cloud_photos_done_one	Cloud atangin thlalak 1 paih a ni. He device-ah a la awm.
 msg_cloud_shop_done	Cloud dawr paih a ni. He dawr hi cloud atangin sign out a ni a, a lehkhabu te hetah a vawng.
 cloud_mode_restore	Hetah lakir leh rawh
 cloud_mode_view	En mai
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Dawr dangte
 cloud_view_title	{shop} · en mai
 cloud_view_bills_hint	Ni khat chhung bill-te, a thar ber hmasa. En turin pakhat hmet rawh.
 view_takings	Bill {n} · {amount}
+view_takings_one	Bill 1 · {amount}
 view_tax_in	A chhunga chhiah: {amount}
 view_voided	Sut: bill {n}, {amount}
+view_voided_one	Sut: bill 1, {amount}
 view_refunded	Pek let: bill {n}, {amount}
+view_refunded_one	Pek let: bill 1, {amount}
 view_by_payment	Pek dan azirin
 view_sold_most	Hralh tam ber
 view_no_bills	He niah hian bill a awm lo.
@@ -2596,6 +2613,7 @@ setup_open_copy	Remna copy hawng…
 setup_copy_banner	Hei hi {shop} remna copy a ni. Bill a la thei lo va, cloud-ah a kal ngai lo. Danglamna siam la, chu chu file angin dah ṭha la, dawr hnenah thawn rawh.
 setup_review_title	File-in eng nge a thlak en rawh
 setup_review_from	{who} hnen aṭangin, {when} a siam. ✓ chhinchhiah: danglamna {m} zinga {n}.
+setup_review_from_one	{who} hnen aṭangin, {when} a siam. ✓ chhinchhiah: danglamna 1 zinga {n}.
 setup_review_before	He file hi hetah hian lak luh tawh a ni.
 setup_review_open_orders	Order ṭhenkhat an la inhawng: chhiah rate chu an khar hnuah chauh a danglam ang.
 setup_review_tap	✓ nei tlarte chu hman a ni ang: ✓ telh emaw paih emaw nan tlar khawih rawh. ? nei tlar chuan eng nge a sawi tum zawt a ni: thlan nan khawih rawh.
@@ -2613,11 +2631,13 @@ setup_val_empty	a ruak
 setup_val_on	on
 setup_val_off	off
 setup_applied	Remna lak luh a ni (danglamna {n}). Ti lo leh nan: Remkhawh → Backup → Remna import hnuhnung ber ti lo leh.
+setup_applied_one	Remna lak luh a ni (danglamna 1). Ti lo leh nan: Remkhawh → Backup → Remna import hnuhnung ber ti lo leh.
 setup_saved	Remna file dah ṭhat a ni.
 setup_save_failed	Remna file dah ṭhat theih a ni lo.
 setup_nothing	He file hian he dawrah engmah a thlak lo.
 setup_undone	Remna import ti lo leh a ni: {n} dah let a ni, {k} chu a hnua thlak an nih avangin dah reng a ni.
 setup_first_summary	{who} siam “{shop}” remna lak luh em? He dawr tharah hian danglamna {n} a siam ang: {what}. Hnathawkin an PIN i hnen aṭangin nakinah an la ang.
+setup_first_summary_one	{who} siam “{shop}” remna lak luh em? He dawr tharah hian danglamna 1 a siam ang: {what}. Hnathawkin an PIN i hnen aṭangin nakinah an la ang.
 setup_load_it	Lak luh rawh
 setup_copy_opened	{shop} remna copy hawn a ni. A tan PIN thlang la, danglamna siam la, chu chu Remkhawh → Backup-ah file angin dah ṭha rawh.
 setup_copy_name	{shop} (remna copy)

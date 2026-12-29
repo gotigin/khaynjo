@@ -2117,7 +2117,29 @@ impl MatchEvent for App {
             }
             self.sync_chrome(cx);
         }
-        if self.ui.text_input(cx, ids!(customer_phone_input)).changed(actions).is_some() {
+        let name_typed = self.ui.text_input(cx, ids!(customer_name_input)).changed(actions).is_some();
+        let phone_typed = self.ui.text_input(cx, ids!(customer_phone_input)).changed(actions).is_some();
+        if name_typed || phone_typed {
+            // "Customer name required" (and the pick-a-customer asks) go once
+            // a name or number is being typed; they stayed until the next
+            // payment or screen.
+            let cleared = {
+                let mut st = app_state().lock().unwrap();
+                let said = st.shown(&st.status).english;
+                let ask = said.starts_with("Customer name")
+                    || said.starts_with("Type a customer")
+                    || said.starts_with("Pick a customer");
+                if ask {
+                    st.status.clear();
+                }
+                ask
+            };
+            if cleared {
+                self.set_status_line_only(cx, "");
+                self.paint_party_pick_chrome(cx);
+            }
+        }
+        if phone_typed {
             // The WhatsApp choice shows once there is a number.
             self.paint_ticket_extras(cx);
         }
@@ -5103,6 +5125,10 @@ impl MatchEvent for App {
         }
         if self.choice_chip_clicked(cx, actions, ids!(amend_pay_card), ids!(amend_pay_card_on)) {
             app_state().lock().unwrap().amend_pay = PayMethod::Card;
+            self.sync_chrome(cx);
+        }
+        if self.choice_chip_clicked(cx, actions, ids!(amend_pay_credit), ids!(amend_pay_credit_on)) {
+            app_state().lock().unwrap().amend_pay = PayMethod::Credit;
             self.sync_chrome(cx);
         }
 

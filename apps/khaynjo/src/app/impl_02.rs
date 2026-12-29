@@ -496,9 +496,14 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 &st.amount_keys_peek,
                 "credit_summary",
             );
-            let credit_summary = st
-                .t("credit_summary_fmt")
-                .replacen("{}", &st.customers.len().to_string(), 1)
+            // Customers only: a supplier is a party too, and was counted here
+            // ("2 customers" with one customer and one supplier).
+            let customer_count = st.customers.iter().filter(|c| c.is_customer() || !c.is_supplier()).count();
+            let credit_summary = if customer_count == 1 {
+                st.t("credit_summary_one")
+            } else {
+                st.t("credit_summary_fmt").replacen("{}", &customer_count.to_string(), 1)
+            }
                 .replacen(
                     "{}",
                     &display_money(&st.money(Money(open)), credit_summary_visible),
@@ -1475,7 +1480,11 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     st.t("pick_table_banner")
                 };
                 if pending > 0 {
-                    format!("{base} · {pending} {}", st.t("items_word"))
+                    if pending == 1 {
+                        format!("{base} · {}", st.t("items_one"))
+                    } else {
+                        format!("{base} · {pending} {}", st.t("items_word"))
+                    }
                 } else {
                     base
                 }
@@ -1550,9 +1559,17 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 (ids!(amend_pay_cash), ids!(amend_pay_cash_on), PayMethod::Cash),
                 (ids!(amend_pay_upi), ids!(amend_pay_upi_on), PayMethod::Upi),
                 (ids!(amend_pay_card), ids!(amend_pay_card_on), PayMethod::Card),
+                (ids!(amend_pay_credit), ids!(amend_pay_credit_on), PayMethod::Credit),
             ] {
                 self.paint_choice_pair(cx, idle, on, st.amend_pay == m);
             }
+            // Credit only for a sale that was taken on credit: amending
+            // one showed no payment chip at all.
+            let sale_on_credit = st.amend_pay == PayMethod::Credit
+                || st.selected_sale_id.as_ref().is_some_and(|id| {
+                    st.recent_sales.iter().any(|s| &s.id == id && s.pay_method == "credit")
+                });
+            self.ui.view(cx, ids!(amend_pay_credit_box)).set_visible(cx, sale_on_credit);
             let inclusive = st.fiscal.tax_pricing == TaxPricing::InsidePrice;
             self.paint_choice_pair(cx, ids!(tax_inclusive_btn), ids!(tax_inclusive_btn_on), inclusive);
             self.paint_choice_pair(cx, ids!(tax_exclusive_btn), ids!(tax_exclusive_btn_on), !inclusive);
@@ -1729,7 +1746,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
             } else {
                 let qty: i64 = cart_qty_by_product(&st.cart.lines).values().sum();
                 st.t("order_so_far")
-                    .replace("{n}", &st.t("dishes_n").replace("{n}", &milli_as_count(qty)))
+                    .replace("{n}", &if qty == 1000 { st.t("dishes_one") } else { st.t("dishes_n").replace("{n}", &milli_as_count(qty)) })
                     .replace("{total}", &st.money(st.cart.rounded_total()))
             };
             self.ui.widget(cx, ids!(menu_modal_summary)).set_text(cx, &summary);
@@ -1911,7 +1928,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 let st = app_state().lock().unwrap();
                 let n = st.unpriced_count();
                 let btn = if st.menu_unpriced_only { st.t("show_all_dishes") } else { st.t("show_unpriced") };
-                (n, st.menu_unpriced_only, st.t("unpriced_note").replace("{n}", &n.to_string()), btn)
+                (n, st.menu_unpriced_only, st.t(if n == 1 { "unpriced_note_one" } else { "unpriced_note" }).replace("{n}", &n.to_string()), btn)
             };
             self.ui
                 .widget(cx, ids!(menu_unpriced_note))
@@ -2344,9 +2361,12 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 "credit_summary",
             );
             // Per-language sentence with {} slots filled in order — mask money only.
-            let credit_summary = st
-                .t("credit_summary_fmt")
-                .replacen("{}", &st.customers.len().to_string(), 1)
+            let customer_count = st.customers.iter().filter(|c| c.is_customer() || !c.is_supplier()).count();
+            let credit_summary = if customer_count == 1 {
+                st.t("credit_summary_one")
+            } else {
+                st.t("credit_summary_fmt").replacen("{}", &customer_count.to_string(), 1)
+            }
                 .replacen(
                     "{}",
                     &display_money(&st.money(Money(open)), credit_summary_visible),
@@ -2510,13 +2530,19 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                     .collect::<Vec<_>>()
                     .join(", ");
                 // The lines and totals are right below; the header only says
-                // which bill this is.
+                // which bill this is, as it stands in the books. The edits
+                // below are a draft until Amend: the header showed the draft
+                // total and payment before anything was saved.
                 let _ = (short, lines);
-                format!(
-                    "{} · {}",
-                    st.money(st.amend_cart.rounded_total()),
-                    st.amend_pay.label_for(&st.fiscal)
-                )
+                let saved = st.recent_sales.iter().find(|s| &s.id == id);
+                let (total, pay) = match saved {
+                    Some(s) => (
+                        Money(s.total_paise),
+                        PayMethod::parse(&s.pay_method).unwrap_or(st.amend_pay),
+                    ),
+                    None => (st.amend_cart.rounded_total(), st.amend_pay),
+                };
+                format!("{} · {}", st.money(total), pay.label_for(&st.fiscal))
             } else {
                 "No sale selected".into()
             };
@@ -3685,7 +3711,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                                 let label = st.shown(&item.label).text;
                                 let line = if item.attempts > 0 {
                                     let tries = st
-                                        .t("queue_tries")
+                                        .t(if item.attempts == 1 { "queue_tries_one" } else { "queue_tries" })
                                         .replace("{n}", &item.attempts.to_string())
                                         .replace("{e}", &st.shown(item.last_error.trim()).text);
                                     format!("{label} — {tries}")

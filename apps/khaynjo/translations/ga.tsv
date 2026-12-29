@@ -339,6 +339,7 @@ chip_clear_credit	glanta — Creidmheas nó glac réamhíocaíocht
 chip_missing_customer	Níor aimsíodh an custaiméir roghnaithe — roghnaigh arís
 chip_no_customer	Gan custaiméir fós — clóscríobh ainm, ansin sconna ar Creidmheas
 credit_summary_fmt	{} custaiméirí · creidmheas oscailte {} · réamhíocaíochtaí coimeádta {}
+credit_summary_one	1 chustaiméir · creidmheas oscailte {} · réamhíocaíochtaí coimeádta {}
 recent_label	Le déanaí:
 kot_new_waiting	NUA — ag fanacht
 kot_preparing	AG ULLMHÚ
@@ -573,7 +574,9 @@ drafts_empty	Níl aon dréachtaí fós.
 drafts_card_kind	Dréacht
 drafts_card_no_lines	Gan línte
 drafts_card_lines	línte
+drafts_card_one_line	1 líne
 drafts_summary_fmt	{n} dréacht oscailte
+drafts_summary_one	1 dréacht oscailte
 drafts_cols_fmt	{n} colún
 note_gstin_ph	Nóta / "GST IN" / meabhrúchán comhaontaithe
 notes_attach_party	Nótaí & ceangaltáin (páirtí roghnaithe)
@@ -687,6 +690,7 @@ pair_intro	Faigh an freastalaí, nó clóscríobh a sheoladh agus a chód péire
 pair_resume_hint	Péireáilte cheana — cuir isteach PIN do shiopa, nó tapáil “Déan dearmad ar an siopa seo” chun ceann eile a phéireáil.
 queue_waiting	Ag fanacht le teacht chuig an siopa ({n}):
 queue_tries	Iarracht {n} uair · freagra deireanach: {e}
+queue_tries_one	Iarracht 1 uair · freagra deireanach: {e}
 save_backup_copy	Sábháil cóip chúltaca…
 backup_copy_saved	Cóip chúltaca sábháilte — coinnigh é as an bhfeiste seo (stioc USB nó feiste eile)
 backup_copy_overdue	Níor fhág aon chóip cúltaca an ghléis seo le {n} lá — Socruithe → Cúltaca
@@ -1241,6 +1245,7 @@ choose_table	Roghnaigh tábla
 change_table	Tábla athraithe
 pick_table_banner	Roghnaigh bord don ordú seo
 items_word	míreanna
+items_one	1 mhír
 items_section	Míreanna
 back_to_order	Ar ais chuig ord
 new_items_head	Níor seoladh fós
@@ -1275,6 +1280,7 @@ creating_server	Ag cruthú freastalaí…
 setup_restoring	Cúltaca á athchóiriú…
 setup_restored	Athchóirithe — díghlasáil le PIN an Úinéara ón gcúltaca sin.
 restore_pictures_missing	Níl aon ghrianghraif ná comhaid cheangailte sa chúltaca seo: tá {n} ar iarraidh. Tugann Khaynjo Cloud ar ais a bhfuil aige; ní thugann comhad socraithe siopa ar ais ach grianghraif.
+restore_pictures_missing_one	Níl aon ghrianghraif ná comhaid cheangailte sa chúltaca seo: tá 1 ar iarraidh. Tugann Khaynjo Cloud ar ais a bhfuil aige; ní thugann comhad socraithe siopa ar ais ach grianghraif.
 cloud_restore_files_missing	Níor tháinig {n} comhad ceangailte ar ais: níor sábháladh riamh iad i Khaynjo Cloud.
 split_help	Beannaigh na miasa a íocann aoi amháin astu · {n} roghnaithe
 split_send_first	Seol KOT ar dtús — is féidir ach na miasa atá sa chistin a théann chuig bille ar leith
@@ -1289,11 +1295,13 @@ printer_mode_first	Ar dtús sin a oibríonn
 printer_mode_all	Clóigh ar gach rud
 kot_show_area	Réimse
 dishes_n	{n} miasa
+dishes_one	1 mhias
 recipe_ph	Oideas (roghnach) — úsáidtear ceann amháin: Rís=0.2, Paneer=0.15
 reorder_ph	Ceannaigh tuilleadh ag
 set_reorder	Socraigh leibhéal athordaithe
 low_stock_alert	Ag rith íseal — ceannaigh go luath: {items}
 unpriced_note	Níl praghas fós ar {n} mhias ar do bhlaschlár — ghearrfar 0 orthu go dtí go socraíonn tú ceann.
+unpriced_note_one	Níl praghas fós ar 1 mhias ar do bhlaschlár — ghearrfar 0 air go dtí go socraíonn tú ceann.
 show_unpriced	Taispeáin ach miasa gan phraghas
 show_all_dishes	Taispeáin gach mias
 role_waiter	Freastalaí
@@ -1351,9 +1359,11 @@ msg_welcome_note	Fáilte, {name} · {note}
 msg_welcome	Fáilte, {name}
 msg_pins_locked_for	An iomarca PINanna míchearta — faoi ghlas ar feadh {secs} s
 msg_wrong_owner_pin	PIN an Úinéara mícheart — {left} iarracht fágtha
+msg_wrong_owner_pin_one	PIN an Úinéara mícheart — 1 iarracht fágtha
 msg_add_staff_first	Cuir baill foirne leis in «Foireann» ar dtús, nó díghlasáil mar Úinéir
 msg_selected_staff	an ball foirne roghnaithe
 msg_wrong_pin_for	PIN mícheart ({who}) — {left} iarracht fágtha
+msg_wrong_pin_for_one	PIN mícheart ({who}) — 1 iarracht fágtha
 msg_owner_new_pin_first	Caithfidh an tÚinéir PIN nua a shocrú ar dtús
 msg_wrong_login	Ainm úsáideora nó pasfhocal mícheart
 msg_pair_this_device_first	Péireáil an gléas seo leis an siopa ar dtús
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	Suas chun dáta leis an scamall.
 msg_cloud_sync_in_progress	Sioncrónú ar siúl…
 msg_cloud_paused_after_wipe	Sioncrónú ar sos tar éis glanadh — roghnaigh «Athchóirigh» nó «Tosaigh úr» in «Cúltaca».
 msg_cloud_not_backed_up	Níl cúltaca déanta fós de {n} athrú.
+msg_cloud_one_not_backed_up	Níl cúltaca déanta fós de 1 athrú.
 msg_cloud_waiting_to_apply	Tá {n} athrú ón scamall ag fanacht le cur i bhfeidhm.
+msg_cloud_one_waiting_to_apply	Tá 1 athrú ón scamall ag fanacht le cur i bhfeidhm.
 msg_cloud_unsent_and_waiting	{unsent} gan seoladh go háitiúil, {n} ag fanacht le cur i bhfeidhm ón scamall.
 msg_cloud_sync_sent_received	Sioncrónú scamaill: seolta {n} · faighte {total} · {state}
 msg_cloud_plan_live_size	Scamall beo · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Ag obair ar an gcóip sa scamall…
 msg_cloud_clear_already	Tá an chóip sa scamall glanta cheana go dtí an dáta sin.
 msg_cloud_clear_date	Cuir isteach an dáta mar YYYY-MM-DD.
 msg_cloud_clear_done	Stair an scamaill roimh {day} glanta: {n} iontráil bainte, {mb} MB saor. Coinníonn an gléas seo é ar fad.
+msg_cloud_clear_done_one	Stair an scamaill roimh {day} glanta: 1 iontráil bainte, {mb} MB saor. Coinníonn an gléas seo é ar fad.
 msg_cloud_photos_done	{n} grianghraf scriosta ón scamall. Fanann siad ar an ngléas seo.
+msg_cloud_photos_done_one	1 grianghraf scriosta ón scamall. Fanann sé ar an ngléas seo.
 msg_cloud_shop_done	Siopa an scamaill scriosta. Tá an siopa seo sínithe amach as an scamall agus coinníonn sé a leabhair anseo.
 cloud_mode_restore	Athchóirigh anseo
 cloud_mode_view	Féach amháin
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Siopaí eile
 cloud_view_title	{shop} · féach amháin
 cloud_view_bills_hint	Billí an lae, an ceann is nuaí ar dtús. Tapáil ceann chun é a fheiceáil.
 view_takings	{n} bille · {amount}
+view_takings_one	1 bille · {amount}
 view_tax_in	Cáin ann: {amount}
 view_voided	Curtha ar neamhní: {n} bille, {amount}
+view_voided_one	Curtha ar neamhní: 1 bille, {amount}
 view_refunded	Aisíoctha: {n} bille, {amount}
+view_refunded_one	Aisíoctha: 1 bille, {amount}
 view_by_payment	De réir íocaíochta
 view_sold_most	Is mó a díoladh
 view_no_bills	Níl aon bhille ar an lá seo.
@@ -2596,6 +2613,7 @@ setup_open_copy	Oscail cóip socraithe…
 setup_copy_banner	Is cóip socraithe de {shop} í seo. Ní ghlacann sí billí agus ní théann sí chuig an scamall riamh. Déan na hathruithe, sábháil iad mar chomhad agus seol chuig an siopa é.
 setup_review_title	Seiceáil cad a athraíonn an comhad
 setup_review_from	Ó {who}, déanta {when}. Marcáilte le ✓: {n} as {m} athrú.
+setup_review_from_one	Ó {who}, déanta {when}. Marcáilte le ✓: {n} as 1 athrú.
 setup_review_before	Lódáladh an comhad seo anseo cheana.
 setup_review_open_orders	Tá roinnt orduithe oscailte: ní athraíonn rátaí cánach go dtí go ndúnfar iad.
 setup_review_tap	Cuirfear línte le ✓ i bhfeidhm: tapáil líne chun a ✓ a chur leis nó a bhaint. Fiafraíonn líne le ? cé acu atá i gceist: tapáil í chun roghnú.
@@ -2613,11 +2631,13 @@ setup_val_empty	folamh
 setup_val_on	air
 setup_val_off	as
 setup_applied	Socrú lódáilte ({n} athrú). Chun é a chealú: Socruithe → Cúltaca → Cealaigh an t-allmhairiú socraithe deireanach.
+setup_applied_one	Socrú lódáilte (1 athrú). Chun é a chealú: Socruithe → Cúltaca → Cealaigh an t-allmhairiú socraithe deireanach.
 setup_saved	Comhad socraithe sábháilte.
 setup_save_failed	Níorbh fhéidir an comhad socraithe a shábháil.
 setup_nothing	Níl aon rud sa chomhad seo a athraíonn an siopa seo.
 setup_undone	Allmhairiú socraithe cealaithe: {n} curtha ar ais, {k} coinnithe toisc gur athraíodh iad ó shin.
 setup_first_summary	Lódáil socrú “{shop}” a d'ullmhaigh {who}? Déanann sé {n} athrú sa siopa nua seo: {what}. Gheobhaidh an fhoireann a bPINanna uait níos déanaí.
+setup_first_summary_one	Lódáil socrú “{shop}” a d'ullmhaigh {who}? Déanann sé 1 athrú sa siopa nua seo: {what}. Gheobhaidh an fhoireann a bPINanna uait níos déanaí.
 setup_load_it	Lódáil é
 setup_copy_opened	Osclaíodh cóip socraithe de {shop}. Roghnaigh PIN di, déan na hathruithe, ansin sábháil iad mar chomhad i Socruithe → Cúltaca.
 setup_copy_name	{shop} (cóip socraithe)

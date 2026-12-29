@@ -339,6 +339,7 @@ chip_clear_credit	lunas — beri kredit atau ambil pendahuluan
 chip_missing_customer	Pelanggan terpilih tiada — pilih lagi
 chip_no_customer	Belum ada pelanggan — taip nama, kemudian ketik Kredit
 credit_summary_fmt	{} pelanggan · kredit terbuka {} · pendahuluan dipegang {}
+credit_summary_one	1 pelanggan · kredit terbuka {} · pendahuluan dipegang {}
 recent_label	terbaru:
 kot_new_waiting	BARU — menunggu
 kot_preparing	MENYEDIAKAN
@@ -573,7 +574,9 @@ drafts_empty	Belum ada draf.
 drafts_card_kind	Draf
 drafts_card_no_lines	Tiada baris
 drafts_card_lines	baris
+drafts_card_one_line	1 baris
 drafts_summary_fmt	{n} draf terbuka
+drafts_summary_one	1 draf terbuka
 drafts_cols_fmt	{n} lajur
 note_gstin_ph	Nota / GSTIN / peringatan perjanjian
 notes_attach_party	Nota dan lampiran (pelanggan atau pembekal terpilih)
@@ -687,6 +690,7 @@ pair_intro	Cari pelayan, atau taip alamat dan kod pasangannya.
 pair_resume_hint	Sudah dipasangkan — masukkan PIN kedai anda, atau ketik “Lupakan kedai ini” untuk memasangkan kedai lain.
 queue_waiting	Menunggu untuk sampai ke kedai ({n}):
 queue_tries	Mencuba {n} kali · jawapan terakhir: {e}
+queue_tries_one	Mencuba 1 kali · jawapan terakhir: {e}
 save_backup_copy	Simpan salinan sandaran…
 backup_copy_saved	Salinan sandaran disimpan — jauhkannya dari peranti ini (stik USB atau peranti lain)
 backup_copy_overdue	Tiada salinan sandaran meninggalkan peranti ini selama {n} hari — Tetapan → Sandaran
@@ -1241,6 +1245,7 @@ choose_table	Pilih meja makan
 change_table	Tukar meja makan
 pick_table_banner	Pilih meja makan untuk pesanan ini
 items_word	item
+items_one	1 item
 items_section	Item
 back_to_order	Kembali kepada pesanan
 new_items_head	Belum dihantar lagi
@@ -1275,6 +1280,7 @@ creating_server	Mencipta pelayan…
 setup_restoring	Memulihkan sandaran…
 setup_restored	Dipulihkan — buka kunci dengan PIN Pemilik daripada sandaran itu.
 restore_pictures_missing	Sandaran ini tiada foto atau fail lampiran: {n} hilang. Khaynjo Cloud mengembalikan apa yang disimpannya; fail persediaan kedai hanya mengembalikan foto.
+restore_pictures_missing_one	Sandaran ini tiada foto atau fail lampiran: 1 hilang. Khaynjo Cloud mengembalikan apa yang disimpannya; fail persediaan kedai hanya mengembalikan foto.
 cloud_restore_files_missing	{n} fail lampiran tidak kembali: fail itu tidak pernah disimpan dalam Khaynjo Cloud.
 split_help	Ketik hidangan yang dibayar oleh seorang tetamu · {n} dipilih
 split_send_first	Hantar KOT dahulu — hanya hidangan yang ada di dapur boleh pergi ke bil yang berasingan
@@ -1289,11 +1295,13 @@ printer_mode_first	Pertama yang berfungsi
 printer_mode_all	Cetak pada semua
 kot_show_area	Kawasan
 dishes_n	{n} hidangan
+dishes_one	1 hidangan
 recipe_ph	Resipi (pilihan) — satu bahagian menggunakan: Beras=0.2, Paneer=0.15
 reorder_ph	Beli lebih banyak di
 set_reorder	Tetapkan tahap susunan semula
 low_stock_alert	Hampir habis — beli segera: {items}
 unpriced_note	{n} hidangan pada menu anda belum mempunyai harga lagi — ia mengebil pada 0 sehingga anda menetapkan satu.
+unpriced_note_one	1 hidangan pada menu anda belum mempunyai harga lagi — ia mengebil pada 0 sehingga anda menetapkan satu.
 show_unpriced	Tunjukkan hidangan sahaja tanpa harga
 show_all_dishes	Tunjukkan semua hidangan
 role_waiter	pelayan
@@ -1351,9 +1359,11 @@ msg_welcome_note	Selamat datang, {name} · {note}
 msg_welcome	Selamat datang, {name}
 msg_pins_locked_for	Terlalu banyak PIN salah — dikunci selama {secs} saat
 msg_wrong_owner_pin	PIN Pemilik salah — tinggal {left} cubaan
+msg_wrong_owner_pin_one	PIN Pemilik salah — tinggal 1 cubaan
 msg_add_staff_first	Tambah kakitangan dalam «Pasukan» dahulu, atau buka kunci sebagai Pemilik
 msg_selected_staff	kakitangan yang dipilih
 msg_wrong_pin_for	PIN salah untuk {who} — tinggal {left} cubaan
+msg_wrong_pin_for_one	PIN salah untuk {who} — tinggal 1 cubaan
 msg_owner_new_pin_first	Pemilik mesti menetapkan PIN baharu dahulu
 msg_wrong_login	Log masuk atau kata laluan salah
 msg_pair_this_device_first	Pasangkan peranti ini dengan kedai dahulu
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	Sudah selari dengan awan.
 msg_cloud_sync_in_progress	Penyegerakan sedang berjalan…
 msg_cloud_paused_after_wipe	Penyegerakan dijeda selepas pemadaman — Pulihkan atau Mulakan dengan segar dalam Sandaran.
 msg_cloud_not_backed_up	{n} perubahan belum disandarkan.
+msg_cloud_one_not_backed_up	1 perubahan belum disandarkan.
 msg_cloud_waiting_to_apply	{n} perubahan awan menunggu untuk digunakan.
+msg_cloud_one_waiting_to_apply	1 perubahan awan menunggu untuk digunakan.
 msg_cloud_unsent_and_waiting	{unsent} belum dihantar dari peranti ini, {n} menunggu untuk digunakan daripada awan.
 msg_cloud_sync_sent_received	Penyegerakan awan: dihantar {n} · diterima {total} · {state}
 msg_cloud_plan_live_size	Awan langsung · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Sedang mengurus salinan awan…
 msg_cloud_clear_already	Salinan awan sudah dikosongkan sehingga tarikh itu.
 msg_cloud_clear_date	Masukkan tarikh sebagai YYYY-MM-DD.
 msg_cloud_clear_done	Sejarah awan sebelum {day} dikosongkan: {n} entri dibuang, {mb} MB dibebaskan. Peranti ini menyimpan semuanya.
+msg_cloud_clear_done_one	Sejarah awan sebelum {day} dikosongkan: 1 entri dibuang, {mb} MB dibebaskan. Peranti ini menyimpan semuanya.
 msg_cloud_photos_done	{n} foto dipadam daripada awan. Ia kekal pada peranti ini.
+msg_cloud_photos_done_one	1 foto dipadam daripada awan. Ia kekal pada peranti ini.
 msg_cloud_shop_done	Kedai awan dipadam. Kedai ini telah log keluar daripada awan dan menyimpan bukunya di sini.
 cloud_mode_restore	Pulihkan di sini
 cloud_mode_view	Lihat sahaja
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Kedai lain
 cloud_view_title	{shop} · lihat sahaja
 cloud_view_bills_hint	Bil hari ini, terbaru dahulu. Ketik satu untuk melihatnya.
 view_takings	{n} bil · {amount}
+view_takings_one	1 bil · {amount}
 view_tax_in	Cukai di dalamnya: {amount}
 view_voided	Dibatalkan: {n} bil, {amount}
+view_voided_one	Dibatalkan: 1 bil, {amount}
 view_refunded	Dipulangkan: {n} bil, {amount}
+view_refunded_one	Dipulangkan: 1 bil, {amount}
 view_by_payment	Mengikut bayaran
 view_sold_most	Paling laris
 view_no_bills	Tiada bil pada hari ini.
@@ -2596,6 +2613,7 @@ setup_open_copy	Buka salinan persediaan…
 setup_copy_banner	Ini salinan persediaan {shop}. Ia tidak menerima bil dan tidak pernah ke awan. Buat perubahan, kemudian simpan sebagai fail dan hantar ke kedai.
 setup_review_title	Semak perkara yang diubah oleh fail
 setup_review_from	Daripada {who}, dibuat {when}. Ditanda ✓: {n} daripada {m} perubahan.
+setup_review_from_one	Daripada {who}, dibuat {when}. Ditanda ✓: {n} daripada 1 perubahan.
 setup_review_before	Fail ini pernah dimuatkan di sini sebelum ini.
 setup_review_open_orders	Ada pesanan yang masih terbuka: kadar cukai hanya berubah selepas pesanan itu ditutup.
 setup_review_tap	Baris bertanda ✓ akan digunakan: ketik baris untuk menambah atau membuang ✓. Baris bertanda ? bertanya yang mana satu dimaksudkan: ketik untuk memilih.
@@ -2613,11 +2631,13 @@ setup_val_empty	kosong
 setup_val_on	hidup
 setup_val_off	mati
 setup_applied	Persediaan dimuatkan ({n} perubahan). Untuk membatalkannya: Tetapan → Sandaran → Buat asal import persediaan terakhir.
+setup_applied_one	Persediaan dimuatkan (1 perubahan). Untuk membatalkannya: Tetapan → Sandaran → Buat asal import persediaan terakhir.
 setup_saved	Fail persediaan disimpan.
 setup_save_failed	Tidak dapat menyimpan fail persediaan.
 setup_nothing	Tiada apa-apa dalam fail ini yang mengubah kedai ini.
 setup_undone	Import persediaan dibatalkan: {n} dipulihkan, {k} dikekalkan kerana telah berubah sejak itu.
 setup_first_summary	Muatkan persediaan “{shop}” yang disediakan oleh {who}? Ia membuat {n} perubahan dalam kedai baharu ini: {what}. Kakitangan akan mendapat PIN mereka daripada anda kemudian.
+setup_first_summary_one	Muatkan persediaan “{shop}” yang disediakan oleh {who}? Ia membuat 1 perubahan dalam kedai baharu ini: {what}. Kakitangan akan mendapat PIN mereka daripada anda kemudian.
 setup_load_it	Muatkan
 setup_copy_opened	Salinan persediaan {shop} dibuka. Pilih PIN untuknya, buat perubahan, kemudian simpan sebagai fail dalam Tetapan → Sandaran.
 setup_copy_name	{shop} (salinan persediaan)

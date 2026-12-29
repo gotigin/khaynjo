@@ -339,6 +339,7 @@ chip_clear_credit	пок — Қарз ё пешпардохт
 chip_missing_customer	Муштарии интихобшуда нест — боз интихоб кунед
 chip_no_customer	Ҳанӯз муштарӣ нест — ном нависед, сипас Қарзро зер кунед
 credit_summary_fmt	муштарӣ {} · қарзи кушода {} · пешпардохти нигоҳдошта {}
+credit_summary_one	муштарӣ 1 · қарзи кушода {} · пешпардохти нигоҳдошта {}
 recent_label	Ба наздикӣ:
 kot_new_waiting	НАВ — интизор
 kot_preparing	ТАЙЁР МЕШАВАД
@@ -573,7 +574,9 @@ drafts_empty	Ҳоло сиёҳнавис нест.
 drafts_card_kind	Сиёҳнавис
 drafts_card_no_lines	Мол нест
 drafts_card_lines	мол
+drafts_card_one_line	1 мол
 drafts_summary_fmt	{n} сиёҳнависи кушода
+drafts_summary_one	1 сиёҳнависи кушода
 drafts_cols_fmt	{n} сутун
 note_gstin_ph	Ёддошт / GSTIN / ёдраскунии шартнома
 notes_attach_party	Ёддоштҳо ва замимаҳо (тарафи интихобшуда)
@@ -687,6 +690,7 @@ pair_intro	Server-ро ёбед, ё суроға ва рамзи ҷуфташр�
 pair_resume_hint	Аллакай ҷуфт шудааст — PIN-и дӯкони худро ворид кунед ё барои ҷуфт кардани дигаре «Ин дӯконро фаромӯш кунед»-ро пахш кунед.
 queue_waiting	Интизори расидан ба дӯкон ({n}):
 queue_tries	{n} бор кӯшиш шуд · ҷавоби охирин: {e}
+queue_tries_one	1 бор кӯшиш шуд · ҷавоби охирин: {e}
 save_backup_copy	Захираи нусхаи эҳтиётӣ…
 backup_copy_saved	Нусхаи эҳтиётӣ захира шуд — онро берун аз ин дастгоҳ нигоҳ доред (USB ё дастгоҳи дигар)
 backup_copy_overdue	{n} рӯз аст, ки нусхаи эҳтиётӣ аз ин дастгоҳ набаромадааст — Танзимот → Нусха
@@ -1241,6 +1245,7 @@ choose_table	Интихоби миз
 change_table	Иваз кардани миз
 pick_table_banner	Барои ин фармоиш миз интихоб кунед
 items_word	молҳо
+items_one	1 мол
 items_section	Молҳо
 back_to_order	Бозгашт ба фармоиш
 new_items_head	Ҳанӯз фиристода нашудааст
@@ -1275,6 +1280,7 @@ creating_server	Server сохта мешавад…
 setup_restoring	Нусхаи эҳтиётӣ барқарор мешавад…
 setup_restored	Барқарор шуд — бо PIN-и Соҳиб аз он нусха кушоед.
 restore_pictures_missing	Дар ин нусхаи эҳтиётӣ акс ё файлҳои замимашуда нест: {n} намерасад. Khaynjo Cloud он чиро, ки нигоҳ медорад, бармегардонад; файли танзимоти мағоза танҳо аксҳоро бармегардонад.
+restore_pictures_missing_one	Дар ин нусхаи эҳтиётӣ акс ё файлҳои замимашуда нест: 1 намерасад. Khaynjo Cloud он чиро, ки нигоҳ медорад, бармегардонад; файли танзимоти мағоза танҳо аксҳоро бармегардонад.
 cloud_restore_files_missing	{n} файли замимашуда барнагашт: онҳо ҳеҷ гоҳ дар Khaynjo Cloud нигоҳ дошта нашудаанд.
 split_help	Таомҳоеро, ки як меҳмон мепардозад, зер кунед · {n} интихоб шуд
 split_send_first	Аввал KOT фиристед — танҳо таомҳое, ки ошхона дорад, ба ҳисоби ҷудо мераванд
@@ -1289,11 +1295,13 @@ printer_mode_first	Аввалине, ки кор мекунад
 printer_mode_all	Дар ҳама чоп
 kot_show_area	Ҷой
 dishes_n	{n} таом
+dishes_one	1 таом
 recipe_ph	Рецепт (ихтиёрӣ) — як ҳисса истифода мебарад: Биринҷ=0.2, Paneer=0.15
 reorder_ph	Боз харед вақте
 set_reorder	Гузоштани сатҳи бозхарид
 low_stock_alert	Кам мешавад — ба зудӣ харед: {items}
 unpriced_note	{n} таом дар менюи шумо ҳанӯз нарх надорад — то нарх гузоред, бо 0 ҳисоб мешаванд.
+unpriced_note_one	1 таом дар менюи шумо ҳанӯз нарх надорад — то нарх гузоред, бо 0 ҳисоб мешавад.
 show_unpriced	Танҳо таомҳои бе нарх
 show_all_dishes	Ҳамаи таомҳо
 role_waiter	Пешхизмат
@@ -1351,9 +1359,11 @@ msg_welcome_note	Хуш омадед, {name} · {note}
 msg_welcome	Хуш омадед, {name}
 msg_pins_locked_for	PIN-и нодуруст аз ҳад зиёд — барои {secs} сония қулф шуд
 msg_wrong_owner_pin	PIN-и Соҳиб нодуруст аст — {left} кӯшиш монд
+msg_wrong_owner_pin_one	PIN-и Соҳиб нодуруст аст — 1 кӯшиш монд
 msg_add_staff_first	Аввал дар «Даста» корманд илова кунед ё ҳамчун Соҳиб кушоед
 msg_selected_staff	корманди интихобшуда
 msg_wrong_pin_for	PIN барои {who} нодуруст аст — {left} кӯшиш монд
+msg_wrong_pin_for_one	PIN барои {who} нодуруст аст — 1 кӯшиш монд
 msg_owner_new_pin_first	Аввал Соҳиб бояд PIN-и нав гузорад
 msg_wrong_login	Номи корбар ё парол нодуруст аст
 msg_pair_this_device_first	Аввал ин дастгоҳро бо дӯкон ҷуфт кунед
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	Бо абр ҳамоҳанг аст.
 msg_cloud_sync_in_progress	Ҳамоҳангсозӣ идома дорад…
 msg_cloud_paused_after_wipe	Ҳамоҳангсозӣ пас аз тозакунӣ боздошта шуд — дар бахши «Нусха» «Бозгашт» ё «Аз нав оғоз»-ро интихоб кунед.
 msg_cloud_not_backed_up	Аз {n} тағйир ҳанӯз нусха гирифта нашудааст.
+msg_cloud_one_not_backed_up	Аз 1 тағйир ҳанӯз нусха гирифта нашудааст.
 msg_cloud_waiting_to_apply	{n} тағйири абрӣ дар интизори татбиқ аст.
+msg_cloud_one_waiting_to_apply	1 тағйири абрӣ дар интизори татбиқ аст.
 msg_cloud_unsent_and_waiting	{unsent} тағйир дар ин дастгоҳ фиристода нашудааст, {n} тағйир аз абр дар интизори татбиқ аст.
 msg_cloud_sync_sent_received	Ҳамоҳангсозии абрӣ: фиристода {n} · гирифта {total} · {state}
 msg_cloud_plan_live_size	Абри зинда · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Кор бо нусхаи абрӣ…
 msg_cloud_clear_already	Нусхаи абрӣ аллакай то ҳамон сана тоза шудааст.
 msg_cloud_clear_date	Санаро ҳамчун YYYY-MM-DD ворид кунед.
 msg_cloud_clear_done	Таърихи абр то {day} тоза шуд: {n} сабт нест шуд, {mb} МБ озод шуд. Ин дастгоҳ ҳамаро нигоҳ медорад.
+msg_cloud_clear_done_one	Таърихи абр то {day} тоза шуд: 1 сабт нест шуд, {mb} МБ озод шуд. Ин дастгоҳ ҳамаро нигоҳ медорад.
 msg_cloud_photos_done	Аз абр {n} акс нест шуд. Онҳо дар ин дастгоҳ мемонанд.
+msg_cloud_photos_done_one	Аз абр 1 акс нест шуд. Он дар ин дастгоҳ мемонад.
 msg_cloud_shop_done	Мағозаи абрӣ нест шуд. Ин мағоза аз абр баромад ва дафтарҳояшро дар ин ҷо нигоҳ медорад.
 cloud_mode_restore	Дар ин ҷо барқарор кунед
 cloud_mode_view	Танҳо дидан
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Мағозаҳои дигар
 cloud_view_title	{shop} · танҳо дидан
 cloud_view_bills_hint	Ҳисобҳои рӯз, навтаринҳо аввал. Барои дидан якеро зер кунед.
 view_takings	{n} ҳисоб · {amount}
+view_takings_one	1 ҳисоб · {amount}
 view_tax_in	Андоз дар онҳо: {amount}
 view_voided	Бекоршуда: {n} ҳисоб, {amount}
+view_voided_one	Бекоршуда: 1 ҳисоб, {amount}
 view_refunded	Баргардонидашуда: {n} ҳисоб, {amount}
+view_refunded_one	Баргардонидашуда: 1 ҳисоб, {amount}
 view_by_payment	Аз рӯи пардохт
 view_sold_most	Аз ҳама бештар фурӯхташуда
 view_no_bills	Дар ин рӯз ҳисоб нест.
@@ -2596,6 +2613,7 @@ setup_open_copy	Кушодани нусхаи танзим…
 setup_copy_banner	Ин нусхаи танзими {shop} аст. Он ҳисоб намегирад ва ҳеҷ гоҳ ба абр намеравад. Тағйирот ворид кунед, сипас онҳоро ҳамчун файл захира карда, ба мағоза фиристед.
 setup_review_title	Санҷед, ки файл чиро тағйир медиҳад
 setup_review_from	Аз {who}, сохта шуда {when}. Бо ✓: {n} аз {m} тағйирот.
+setup_review_from_one	Аз {who}, сохта шуда {when}. Бо ✓: {n} аз 1 тағйирот.
 setup_review_before	Ин файл пештар дар ин ҷо бор шуда буд.
 setup_review_open_orders	Баъзе фармоишҳо кушодаанд: меъёрҳои андоз танҳо пас аз бастани онҳо тағйир меёбанд.
 setup_review_tap	Сатрҳои дорои ✓ татбиқ мешаванд: барои илова ё хориҷ кардани ✓ ба сатр зарба занед. Сатри дорои ? мепурсад, ки кадомаш дар назар аст: барои интихоб ба он зарба занед.
@@ -2613,11 +2631,13 @@ setup_val_empty	холӣ
 setup_val_on	фаъол
 setup_val_off	хомӯш
 setup_applied	Танзим бор шуд ({n} тағйирот). Барои бекор кардан: Танзимот → Нусха → Бекор кардани воридоти охирини танзим.
+setup_applied_one	Танзим бор шуд (1 тағйирот). Барои бекор кардан: Танзимот → Нусха → Бекор кардани воридоти охирини танзим.
 setup_saved	Файли танзим захира шуд.
 setup_save_failed	Файли танзимро захира кардан нашуд.
 setup_nothing	Дар ин файл чизе нест, ки ин мағозаро тағйир диҳад.
 setup_undone	Воридоти танзим бекор шуд: {n} баргардонида шуд, {k} нигоҳ дошта шуд, зеро аз он вақт тағйир ёфтаанд.
 setup_first_summary	Танзими “{shop}”-ро, ки {who} омода кардааст, бор кунем? Он дар ин мағозаи нав {n} тағйирот ворид мекунад: {what}. Кормандон PIN-ҳояшонро баъдтар аз шумо мегиранд.
+setup_first_summary_one	Танзими “{shop}”-ро, ки {who} омода кардааст, бор кунем? Он дар ин мағозаи нав 1 тағйирот ворид мекунад: {what}. Кормандон PIN-ҳояшонро баъдтар аз шумо мегиранд.
 setup_load_it	Бор кардан
 setup_copy_opened	Нусхаи танзими {shop} кушода шуд. Барои он PIN интихоб кунед, тағйирот ворид кунед, сипас онҳоро дар Танзимот → Нусха ҳамчун файл захира кунед.
 setup_copy_name	{shop} (нусхаи танзим)

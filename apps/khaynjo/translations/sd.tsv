@@ -339,6 +339,7 @@ chip_clear_credit	صاف ڪريو — ڪريڊٽ يا اڳواٽ وٺو
 chip_missing_customer	منتخب ٿيل گراهڪ غائب — ٻيهر چونڊيو
 chip_no_customer	اڃا ڪوبه گراهڪ ناهي — نالو لکو، پوءِ ڪريڊٽ تي ٽيپ ڪريو
 credit_summary_fmt	{} گراهڪ · کليل ڪريڊٽ {} · رکيون ويون اڳواڻيون {}
+credit_summary_one	1 گراهڪ · کليل ڪريڊٽ {} · رکيون ويون اڳواڻيون {}
 recent_label	تازو:
 kot_new_waiting	نئون — انتظار
 kot_preparing	تيار ڪري رهيو آهيون
@@ -573,7 +574,9 @@ drafts_empty	اڃا ڪو ڊرافٽ ناهي.
 drafts_card_kind	ڊرافٽ
 drafts_card_no_lines	ڪا شيءِ ناهي
 drafts_card_lines	شيون
+drafts_card_one_line	1 شيءِ
 drafts_summary_fmt	{n} کليل ڊرافٽ
+drafts_summary_one	1 کليل ڊرافٽ
 drafts_cols_fmt	{n} ڪالم
 note_gstin_ph	نوٽ / GSTIN / معاهدي جي ياددھاني
 notes_attach_party	نوٽس ۽ منسلڪ (منتخب پارٽي)
@@ -687,6 +690,7 @@ pair_intro	سرور ڳوليو، يا انجو پتو ۽ پئيرنگ ڪوڊ ل�
 pair_resume_hint	اڳ ۾ ئي جڙيل آهي — پنهنجي دڪان جو PIN داخل ڪريو، يا ٻئي دڪان سان جوڙڻ لاءِ “ھن دڪان کي وساريو” دٻايو.
 queue_waiting	دوڪان تائين پهچڻ جو انتظار ({n}):
 queue_tries	ڪوشش ڪئي {n} ڀيرا · آخري جواب: {e}
+queue_tries_one	ڪوشش ڪئي 1 ڀيرا · آخري جواب: {e}
 save_backup_copy	بيڪ اپ ڪاپي محفوظ ڪريو...
 backup_copy_saved	بيڪ اپ ڪاپي محفوظ ٿي وئي — ان کي هن ڊوائيس کان ٻاهر رکو (هڪ USB اسٽڪ يا ٻيو ڊوائيس)
 backup_copy_overdue	هن ڊوائيس مان {n} ڏينهن لاءِ ڪو به بيڪ اپ ڪاپي نه نڪتو — سيٽنگون → بيڪ اپ
@@ -1241,6 +1245,7 @@ choose_table	ميز چونڊيو
 change_table	ميز تبديل ڪريو
 pick_table_banner	هن آرڊر لاءِ ٽيبل چونڊيو
 items_word	اشياءُ
+items_one	1 شيءِ
 items_section	شيون
 back_to_order	آرڊر ڏانهن واپس
 new_items_head	اڃا نه موڪليو
@@ -1275,6 +1280,7 @@ creating_server	سرور ٺاهي پيو وڃي...
 setup_restoring	بيڪ اپ بحال ٿي رهيو آهي…
 setup_restored	بحال ٿي ويو — ان بيڪ اپ جي مالڪ PIN سان ان لاڪ ڪريو.
 restore_pictures_missing	هن بيڪ اپ ۾ ڪا به تصوير يا ڳنڍيل فائل ناهي: {n} گم آهن. Khaynjo Cloud جيڪو رکي ٿو اهو واپس آڻي ٿو؛ دڪان جي سيٽ اپ فائل رڳو تصويرون واپس آڻي ٿي.
+restore_pictures_missing_one	هن بيڪ اپ ۾ ڪا به تصوير يا ڳنڍيل فائل ناهي: 1 گم آهي. Khaynjo Cloud جيڪو رکي ٿو اهو واپس آڻي ٿو؛ دڪان جي سيٽ اپ فائل رڳو تصويرون واپس آڻي ٿي.
 cloud_restore_files_missing	{n} ڳنڍيل فائلون واپس نه آيون: اهي ڪڏهن به Khaynjo Cloud ۾ محفوظ نه ٿيون هيون.
 split_help	هر مهمان جي لاءِ جن کا ئونڻيون ڏيو · {n} چونڊيا ويا
 split_send_first	KOT پهريون موڪليو — رڳو اهي کا ئونڻيون جيڪي ڪچن وٽ آهن الڳ بل ۾ وڃڻ جي قابل آهن
@@ -1289,11 +1295,13 @@ printer_mode_first	پهريون جيڪو ڪم ڪري ٿو
 printer_mode_all	سڀ تي ڇپيو
 kot_show_area	علائقو
 dishes_n	{n} ڊشز
+dishes_one	1 ڊش
 recipe_ph	ترڪيب (اختياري) — هڪ حصو استعمال ڪري ٿو: چانور=0.2، پنير=0.15
 reorder_ph	وڌيڪ خريد ڪريو
 set_reorder	ري آرڊر ليول مقرر ڪريو
 low_stock_alert	گهٽ ٿي رهيو آهي — جلد خريد ڪريو: {items}
 unpriced_note	{n} توهان جي مينيو ۾ شامل ڊشز تنهنجو اڃا ڪو قيمت ناهي — اهي 0 تي بل ٿينديون جيستائين توهان قيمت مقرر نه ڪريو.
+unpriced_note_one	1 ڊش جي توهان جي مينيو ۾ اڃا ڪا قيمت ناهي — اها 0 تي بل ٿيندي جيستائين توهان قيمت مقرر نه ڪريو.
 show_unpriced	صرف اهي ڊشز ڏيکاريو جن جي قيمت ناهي
 show_all_dishes	سڀئي ڊشز ڏيکاريو
 role_waiter	ويٽر
@@ -1351,9 +1359,11 @@ msg_welcome_note	ڀلي ڪري آيا، {name} · {note}
 msg_welcome	ڀلي ڪري آيا، {name}
 msg_pins_locked_for	گهڻا ڀيرا غلط PIN — {secs} سيڪنڊن لاءِ لاڪ
 msg_wrong_owner_pin	مالڪ جو PIN غلط — {left} ڪوششون باقي
+msg_wrong_owner_pin_one	مالڪ جو PIN غلط — 1 ڪوشش باقي
 msg_add_staff_first	پهريان «ٽيم» ۾ اسٽاف شامل ڪريو، يا مالڪ طور ان لاڪ ڪريو
 msg_selected_staff	چونڊيل اسٽاف
 msg_wrong_pin_for	{who} لاءِ PIN غلط — {left} ڪوششون باقي
+msg_wrong_pin_for_one	{who} لاءِ PIN غلط — 1 ڪوشش باقي
 msg_owner_new_pin_first	پهريان مالڪ کي نئون PIN مقرر ڪرڻو پوندو
 msg_wrong_login	لاگ ان يا پاسورڊ غلط آهي
 msg_pair_this_device_first	پهريان هن ڊوائيس کي دڪان سان ڳنڍيو
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	ڪلائوڊ سان هم وقت ٿي چڪو.
 msg_cloud_sync_in_progress	هم وقت سازي جاري آهي…
 msg_cloud_paused_after_wipe	صفائي کان پوءِ هم وقت سازي روڪيل آهي — "بيڪ اپ" ۾ "ري اسٽور" يا "نئون شروع ڪريو" چونڊيو.
 msg_cloud_not_backed_up	{n} تبديلين جو اڃا بيڪ اپ نه ٿيو آهي.
+msg_cloud_one_not_backed_up	1 تبديلي جو اڃا بيڪ اپ نه ٿيو آهي.
 msg_cloud_waiting_to_apply	ڪلائوڊ جون {n} تبديليون لاڳو ٿيڻ جو انتظار ڪري رهيون آهن.
+msg_cloud_one_waiting_to_apply	ڪلائوڊ جي 1 تبديلي لاڳو ٿيڻ جو انتظار ڪري رهي آهي.
 msg_cloud_unsent_and_waiting	هن ڊوائيس تان {unsent} تبديليون نه موڪليون ويون، ڪلائوڊ مان {n} لاڳو ٿيڻ جو انتظار ڪري رهيون آهن.
 msg_cloud_sync_sent_received	ڪلائوڊ هم وقت سازي: موڪليون {n} · مليون {total} · {state}
 msg_cloud_plan_live_size	لائيو ڪلائوڊ · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	ڪلائوڊ ڪاپي تي ڪم ٿي رهيو آهي…
 msg_cloud_clear_already	ڪلائوڊ ڪاپي ان تاريخ تائين اڳ ئي صاف ٿي چڪي آهي.
 msg_cloud_clear_date	تاريخ YYYY-MM-DD طور داخل ڪريو.
 msg_cloud_clear_done	{day} کان اڳ جي ڪلائوڊ تاريخ صاف ٿي: {n} داخلائون هٽايون ويون، {mb} MB خالي ٿيا. هي ڊوائيس سڀ ڪجهه رکي ٿي.
+msg_cloud_clear_done_one	{day} کان اڳ جي ڪلائوڊ تاريخ صاف ٿي: 1 داخلا هٽائي وئي، {mb} MB خالي ٿيا. هي ڊوائيس سڀ ڪجهه رکي ٿي.
 msg_cloud_photos_done	ڪلائوڊ مان {n} فوٽو ڊليٽ ٿيا. اهي هن ڊوائيس تي رهن ٿا.
+msg_cloud_photos_done_one	ڪلائوڊ مان 1 فوٽو ڊليٽ ٿيو. اهو هن ڊوائيس تي رهي ٿو.
 msg_cloud_shop_done	ڪلائوڊ دڪان ڊليٽ ٿيو. هي دڪان ڪلائوڊ مان سائن آئوٽ ٿي ويو آهي ۽ پنهنجا کاتا هتي رکي ٿو.
 cloud_mode_restore	هتي بحال ڪريو
 cloud_mode_view	رڳو ڏسو
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	ٻيا دڪان
 cloud_view_title	{shop} · رڳو ڏسو
 cloud_view_bills_hint	ڏينهن جا بل، نوان پهريان. ڏسڻ لاءِ هڪ تي ٽيپ ڪريو.
 view_takings	{n} بل · {amount}
+view_takings_one	1 بل · {amount}
 view_tax_in	انهن ۾ ٽيڪس: {amount}
 view_voided	رد ٿيل: {n} بل، {amount}
+view_voided_one	رد ٿيل: 1 بل، {amount}
 view_refunded	واپس ڪيل: {n} بل، {amount}
+view_refunded_one	واپس ڪيل: 1 بل، {amount}
 view_by_payment	ادائگي موجب
 view_sold_most	سڀ کان وڌيڪ وڪاميل
 view_no_bills	هن ڏينهن ڪو بل ناهي.
@@ -2596,6 +2613,7 @@ setup_open_copy	سيٽ اپ ڪاپي کوليو…
 setup_copy_banner	هي {shop} جي سيٽ اپ ڪاپي آهي. هي بل نٿي وٺي ۽ ڪڏهن به ڪلائوڊ ڏانهن نٿي وڃي. تبديليون ڪريو، پوءِ انهن کي فائل طور محفوظ ڪري دڪان ڏانهن موڪليو.
 setup_review_title	ڏسو ته فائل ڇا ٿي بدلائي
 setup_review_from	{who} طرفان، {when} ٺهيل. ✓ نشان لڳل: {m} تبديلين مان {n}.
+setup_review_from_one	{who} طرفان، {when} ٺهيل. ✓ نشان لڳل: 1 تبديلين مان {n}.
 setup_review_before	هي فائل اڳ ۾ به هتي لوڊ ٿي هئي.
 setup_review_open_orders	ڪجهه آرڊر کليل آهن: ٽيڪس جي شرح انهن جي بند ٿيڻ کان پوءِ ئي بدلبي.
 setup_review_tap	✓ واريون لائينون لاڳو ٿينديون: ✓ شامل ڪرڻ يا هٽائڻ لاءِ لائين تي ٽيپ ڪريو. ? واري لائين پڇي ٿي ته ڪهڙي مراد آهي: چونڊڻ لاءِ ان تي ٽيپ ڪريو.
@@ -2613,11 +2631,13 @@ setup_val_empty	خالي
 setup_val_on	آن
 setup_val_off	آف
 setup_applied	سيٽ اپ لوڊ ٿيو ({n} تبديليون). واپس ڪرڻ لاءِ: سيٽنگون → بيڪ اپ → آخري سيٽ اپ امپورٽ واپس ڪريو.
+setup_applied_one	سيٽ اپ لوڊ ٿيو (1 تبديلي). واپس ڪرڻ لاءِ: سيٽنگون → بيڪ اپ → آخري سيٽ اپ امپورٽ واپس ڪريو.
 setup_saved	سيٽ اپ فائل محفوظ ٿي.
 setup_save_failed	سيٽ اپ فائل محفوظ نه ٿي سگهي.
 setup_nothing	هن فائل ۾ ڪجهه به هن دڪان کي نٿو بدلائي.
 setup_undone	سيٽ اپ امپورٽ واپس ٿي: {n} واپس رکيون ويون، {k} رکيون ويون ڇو ته اهي ان کان پوءِ بدليون.
 setup_first_summary	{who} جو تيار ڪيل “{shop}” جو سيٽ اپ لوڊ ڪجي؟ هي هن نئين دڪان ۾ {n} تبديليون ڪري ٿو: {what}. عملي کي سندن PIN بعد ۾ توهان کان ملندا.
+setup_first_summary_one	{who} جو تيار ڪيل “{shop}” جو سيٽ اپ لوڊ ڪجي؟ هي هن نئين دڪان ۾ 1 تبديلي ڪري ٿو: {what}. عملي کي سندن PIN بعد ۾ توهان کان ملندا.
 setup_load_it	لوڊ ڪريو
 setup_copy_opened	{shop} جي سيٽ اپ ڪاپي کلي وئي. ان لاءِ PIN چونڊيو، تبديليون ڪريو، پوءِ انهن کي سيٽنگون → بيڪ اپ ۾ فائل طور محفوظ ڪريو.
 setup_copy_name	{shop} (سيٽ اپ ڪاپي)

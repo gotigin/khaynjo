@@ -339,6 +339,7 @@ chip_clear_credit	temiz — veresiye verin veya avans alın
 chip_missing_customer	Seçilen müşteri bulunamadı — tekrar seçin
 chip_no_customer	Henüz müşteri yok — bir isim yazın, sonra Veresiye'ye dokunun
 credit_summary_fmt	{} müşteri · açık veresiye {} · avans tutuluyor {}
+credit_summary_one	1 müşteri · açık veresiye {} · avans tutuluyor {}
 recent_label	Son:
 kot_new_waiting	YENİ — bekliyor
 kot_preparing	HAZIRLANIYOR
@@ -573,7 +574,9 @@ drafts_empty	Henüz taslak yok.
 drafts_card_kind	Taslak
 drafts_card_no_lines	Kalem yok
 drafts_card_lines	kalem
+drafts_card_one_line	1 kalem
 drafts_summary_fmt	{n} açık taslak
+drafts_summary_one	1 açık taslak
 drafts_cols_fmt	{n} sütun
 note_gstin_ph	Not / GSTIN / anlaşma hatırlatıcısı
 notes_attach_party	Notlar ve ekler (seçili taraf)
@@ -687,6 +690,7 @@ pair_intro	Sunucuyu bulun ya da adresini ve eşleştirme kodunu yazın.
 pair_resume_hint	Zaten eşleştirildi — dükkanınızın PIN'ini girin veya başka birini eşleştirmek için “Bu dükkanı unut” düğmesine dokunun.
 queue_waiting	Dükkâna ulaşmayı bekleyenler ({n}):
 queue_tries	{n} deneme · son yanıt: {e}
+queue_tries_one	1 deneme · son yanıt: {e}
 save_backup_copy	Yedek kopyasını kaydet…
 backup_copy_saved	Yedek kopyası kaydedildi — bu cihazın dışında saklayın (USB bellek veya başka cihaz)
 backup_copy_overdue	{n} gündür hiçbir yedek kopyası bu cihazın dışına çıkmadı — Ayarlar → Yedek
@@ -1241,6 +1245,7 @@ choose_table	Masa seçin
 change_table	Masayı değiştir
 pick_table_banner	Bu sipariş için masa seçin
 items_word	ürün
+items_one	1 ürün
 items_section	Ürünler
 back_to_order	Siparişe dön
 new_items_head	Henüz gönderilmedi
@@ -1275,6 +1280,7 @@ creating_server	Sunucu oluşturuluyor…
 setup_restoring	Yedek geri yükleniyor…
 setup_restored	Geri yüklendi — o yedekteki Sahip PIN’i ile kilidi açın.
 restore_pictures_missing	Bu yedekte fotoğraf veya ekli dosya yok: {n} eksik. Khaynjo Cloud sakladığını geri getirir; mağaza kurulum dosyası yalnızca fotoğrafları geri getirir.
+restore_pictures_missing_one	Bu yedekte fotoğraf veya ekli dosya yok: 1 eksik. Khaynjo Cloud sakladığını geri getirir; mağaza kurulum dosyası yalnızca fotoğrafları geri getirir.
 cloud_restore_files_missing	{n} ekli dosya geri gelmedi: hiçbir zaman Khaynjo Cloud'a kaydedilmemişti.
 split_help	Bir misafirin ödeyeceği yemeklere dokunun · {n} seçili
 split_send_first	Önce mutfağa gönderin — yalnızca mutfaktaki yemekler ayrı hesaba geçer
@@ -1289,11 +1295,13 @@ printer_mode_first	Çalışanı olan ilkini
 printer_mode_all	Hepsi üzerinde baskı al
 kot_show_area	Alan
 dishes_n	{n} yemek
+dishes_one	1 yemek
 recipe_ph	Tarif (isteğe bağlı) — bir porsiyon kullanır: Rice=0.2, Paneer=0.15
 reorder_ph	Şu miktarda yeniden al
 set_reorder	Yeniden sipariş seviyesini ayarla
 low_stock_alert	Azalıyor — yakında alın: {items}
 unpriced_note	Menünüzdeki {n} yemeğin henüz fiyatı yok — fiyat girene kadar 0 olarak faturalanır.
+unpriced_note_one	Menünüzdeki 1 yemeğin henüz fiyatı yok — fiyat girene kadar 0 olarak faturalanır.
 show_unpriced	Yalnızca fiyatı olmayan yemekleri göster
 show_all_dishes	Tüm yemekleri göster
 role_waiter	Garson
@@ -1351,9 +1359,11 @@ msg_welcome_note	Hoş geldiniz, {name} · {note}
 msg_welcome	Hoş geldiniz, {name}
 msg_pins_locked_for	Çok fazla yanlış PIN — {secs} sn kilitli
 msg_wrong_owner_pin	Yanlış Sahip PIN'i — {left} deneme hakkı kaldı
+msg_wrong_owner_pin_one	Yanlış Sahip PIN'i — 1 deneme hakkı kaldı
 msg_add_staff_first	Önce «Ekip» bölümünde personel ekleyin ya da Sahip olarak kilidi açın
 msg_selected_staff	seçili personel
 msg_wrong_pin_for	Yanlış PIN: {who} — {left} deneme hakkı kaldı
+msg_wrong_pin_for_one	Yanlış PIN: {who} — 1 deneme hakkı kaldı
 msg_owner_new_pin_first	Önce Sahip yeni bir PIN belirlemeli
 msg_wrong_login	Yanlış kullanıcı adı veya parola
 msg_pair_this_device_first	Önce bu cihazı dükkânla eşleştirin
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	Bulutla güncel.
 msg_cloud_sync_in_progress	Senkronizasyon sürüyor…
 msg_cloud_paused_after_wipe	Silme sonrası senkronizasyon duraklatıldı — «Yedek» bölümünde «Geri yükle» veya «Sıfırdan başla» seçin.
 msg_cloud_not_backed_up	{n} değişiklik henüz yedeklenmedi.
+msg_cloud_one_not_backed_up	1 değişiklik henüz yedeklenmedi.
 msg_cloud_waiting_to_apply	{n} bulut değişikliği uygulanmayı bekliyor.
+msg_cloud_one_waiting_to_apply	1 bulut değişikliği uygulanmayı bekliyor.
 msg_cloud_unsent_and_waiting	Yerelde {unsent} gönderilmemiş, buluttan {n} uygulanmayı bekliyor.
 msg_cloud_sync_sent_received	Bulut senkronizasyonu: gönderilen {n} · alınan {total} · {state}
 msg_cloud_plan_live_size	Canlı bulut · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Bulut kopyası üzerinde çalışılıyor…
 msg_cloud_clear_already	Bulut kopyası o tarihe kadar zaten temizlendi.
 msg_cloud_clear_date	Tarihi YYYY-MM-DD olarak girin.
 msg_cloud_clear_done	{day} öncesi bulut geçmişi temizlendi: {n} kayıt kaldırıldı, {mb} MB boşaldı. Bu cihaz her şeyi saklar.
+msg_cloud_clear_done_one	{day} öncesi bulut geçmişi temizlendi: 1 kayıt kaldırıldı, {mb} MB boşaldı. Bu cihaz her şeyi saklar.
 msg_cloud_photos_done	Buluttan {n} fotoğraf silindi. Bu cihazda kalırlar.
+msg_cloud_photos_done_one	Buluttan 1 fotoğraf silindi. Bu cihazda kalır.
 msg_cloud_shop_done	Bulut dükkânı silindi. Bu dükkân buluttan çıkış yaptı ve defterlerini burada tutar.
 cloud_mode_restore	Buraya geri yükle
 cloud_mode_view	Yalnızca görüntüle
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Diğer mağazalar
 cloud_view_title	{shop} · yalnızca görüntüle
 cloud_view_bills_hint	Günün fişleri, en yenisi önce. Görmek için birine dokunun.
 view_takings	{n} fiş · {amount}
+view_takings_one	1 fiş · {amount}
 view_tax_in	İçindeki vergi: {amount}
 view_voided	İptal: {n} fiş, {amount}
+view_voided_one	İptal: 1 fiş, {amount}
 view_refunded	İade: {n} fiş, {amount}
+view_refunded_one	İade: 1 fiş, {amount}
 view_by_payment	Ödeme yöntemine göre
 view_sold_most	En çok satanlar
 view_no_bills	Bu günde fiş yok.
@@ -2596,6 +2613,7 @@ setup_open_copy	Kurulum kopyası aç…
 setup_copy_banner	Bu, {shop} mağazasının kurulum kopyası. Hesap almaz ve asla buluta gitmez. Değişiklikleri yapın, sonra bunları dosya olarak kaydedip mağazaya gönderin.
 setup_review_title	Dosyanın neyi değiştirdiğini kontrol edin
 setup_review_from	{who} tarafından, {when} hazırlandı. ✓ işaretli: {m} değişiklikten {n}.
+setup_review_from_one	{who} tarafından, {when} hazırlandı. ✓ işaretli: 1 değişiklikten {n}.
 setup_review_before	Bu dosya daha önce burada yüklendi.
 setup_review_open_orders	Bazı siparişler açık: vergi oranları ancak bunlar kapatıldıktan sonra değişir.
 setup_review_tap	✓ olan satırlar uygulanır: ✓ eklemek veya kaldırmak için satıra dokunun. ? olan bir satır hangisinin kastedildiğini sorar: seçmek için ona dokunun.
@@ -2613,11 +2631,13 @@ setup_val_empty	boş
 setup_val_on	açık
 setup_val_off	kapalı
 setup_applied	Kurulum yüklendi ({n} değişiklik). Geri almak için: Ayarlar → Yedek → Son kurulum içe aktarmasını geri al.
+setup_applied_one	Kurulum yüklendi (1 değişiklik). Geri almak için: Ayarlar → Yedek → Son kurulum içe aktarmasını geri al.
 setup_saved	Kurulum dosyası kaydedildi.
 setup_save_failed	Kurulum dosyası kaydedilemedi.
 setup_nothing	Bu dosyada bu mağazayı değiştiren bir şey yok.
 setup_undone	Kurulum içe aktarması geri alındı: {n} geri kondu, {k} o zamandan beri değiştiği için korundu.
 setup_first_summary	{who} tarafından hazırlanan “{shop}” kurulumu yüklensin mi? Bu yeni mağazada {n} değişiklik yapar: {what}. Personel PIN'lerini daha sonra sizden alır.
+setup_first_summary_one	{who} tarafından hazırlanan “{shop}” kurulumu yüklensin mi? Bu yeni mağazada 1 değişiklik yapar: {what}. Personel PIN'lerini daha sonra sizden alır.
 setup_load_it	Yükle
 setup_copy_opened	{shop} kurulum kopyası açıldı. Bunun için bir PIN seçin, değişiklikleri yapın, sonra bunları Ayarlar → Yedek bölümünde dosya olarak kaydedin.
 setup_copy_name	{shop} (kurulum kopyası)

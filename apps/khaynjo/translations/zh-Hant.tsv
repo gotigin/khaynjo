@@ -339,6 +339,7 @@ chip_clear_credit	已結清 — 賒帳或預付
 chip_missing_customer	所選客戶不存在 — 請重新選擇
 chip_no_customer	尚無客戶 — 輸入姓名，然後點賒帳
 credit_summary_fmt	{} 位客戶 · 未結賒帳 {} · 預付 {}
+credit_summary_one	1 位客戶 · 未結賒帳 {} · 預付 {}
 recent_label	最近:
 kot_new_waiting	新單 — 等待中
 kot_preparing	準備中
@@ -573,7 +574,9 @@ drafts_empty	還沒有草稿。
 drafts_card_kind	草稿
 drafts_card_no_lines	無項目
 drafts_card_lines	項
+drafts_card_one_line	1 項
 drafts_summary_fmt	{n} 個未完成草稿
+drafts_summary_one	1 個未完成草稿
 drafts_cols_fmt	{n} 列
 note_gstin_ph	備註/GSTIN/協議提醒
 notes_attach_party	備註與附件（所選往來方）
@@ -687,6 +690,7 @@ pair_intro	查找服務器，或輸入其地址和配對碼。
 pair_resume_hint	已配對 — 輸入你店鋪的 PIN，或點按「忘記此店鋪」以配對另一家。
 queue_waiting	等待發送到店裡（{n}）：
 queue_tries	已嘗試 {n} 次 · 最後回覆：{e}
+queue_tries_one	已嘗試 1 次 · 最後回覆：{e}
 save_backup_copy	保存備份副本…
 backup_copy_saved	備份副本已保存——請放在本設備之外（U 盤或另一臺設備）
 backup_copy_overdue	已有 {n} 天沒有備份副本離開本設備——設置 → 備份
@@ -1241,6 +1245,7 @@ choose_table	選擇桌臺
 change_table	更換桌臺
 pick_table_banner	為此訂單選擇桌臺
 items_word	項
+items_one	1 項
 items_section	項目
 back_to_order	返回訂單
 new_items_head	尚未發送
@@ -1275,6 +1280,7 @@ creating_server	正在創建服務員…
 setup_restoring	正在還原備份…
 setup_restored	已還原 — 用該備份中的店主 PIN 解鎖。
 restore_pictures_missing	此備份中沒有照片或附加檔案：缺少 {n} 個。Khaynjo Cloud 可以取回它保存的內容；商店設定檔只能取回照片。
+restore_pictures_missing_one	此備份中沒有照片或附加檔案：缺少 1 個。Khaynjo Cloud 可以取回它保存的內容；商店設定檔只能取回照片。
 cloud_restore_files_missing	{n} 個附加檔案沒有回來：它們從未儲存到 Khaynjo Cloud。
 split_help	點選一位客人要付的菜 · 已選 {n}
 split_send_first	先送廚房單 — 只有已下廚的菜能分單
@@ -1289,11 +1295,13 @@ printer_mode_first	第一個可用的
 printer_mode_all	全部打印
 kot_show_area	區域
 dishes_n	{n} 道菜
+dishes_one	1 道菜
 recipe_ph	配方（可選）— 每份用料：Rice=0.2, Paneer=0.15
 reorder_ph	低於此數補貨
 set_reorder	設置補貨線
 low_stock_alert	庫存不足——儘快補貨：{items}
 unpriced_note	菜單中有 {n} 道菜還沒有價格——設定價格前按 0 計費。
+unpriced_note_one	菜單中有 1 道菜還沒有價格——設定價格前按 0 計費。
 show_unpriced	只顯示沒有價格的菜
 show_all_dishes	顯示全部菜品
 role_waiter	服務員
@@ -1351,9 +1359,11 @@ msg_welcome_note	歡迎您，{name} · {note}
 msg_welcome	歡迎您，{name}
 msg_pins_locked_for	PIN 錯誤次數過多 — 已鎖定 {secs} 秒
 msg_wrong_owner_pin	店主 PIN 錯誤 — 還可嘗試 {left} 次
+msg_wrong_owner_pin_one	店主 PIN 錯誤 — 還可嘗試 1 次
 msg_add_staff_first	請先在「團隊」中添加員工，或以店主身分解鎖
 msg_selected_staff	所選員工
 msg_wrong_pin_for	{who} 的 PIN 錯誤 — 還可嘗試 {left} 次
+msg_wrong_pin_for_one	{who} 的 PIN 錯誤 — 還可嘗試 1 次
 msg_owner_new_pin_first	店主須先設定新的 PIN
 msg_wrong_login	使用者名稱或密碼錯誤
 msg_pair_this_device_first	請先將本設備與店鋪配對
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	已與雲端同步完成。
 msg_cloud_sync_in_progress	同步中…
 msg_cloud_paused_after_wipe	抹除後同步已暫停 — 請在「備份」中選擇「恢復」或「從頭開始」。
 msg_cloud_not_backed_up	{n} 項變動尚未備份。
+msg_cloud_one_not_backed_up	1 項變動尚未備份。
 msg_cloud_waiting_to_apply	{n} 項雲端變動等待套用。
+msg_cloud_one_waiting_to_apply	1 項雲端變動等待套用。
 msg_cloud_unsent_and_waiting	本機尚有 {unsent} 項未傳送，雲端有 {n} 項等待套用。
 msg_cloud_sync_sent_received	雲端同步：已傳送 {n} · 已接收 {total} · {state}
 msg_cloud_plan_live_size	即時雲端 · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	正在處理雲端副本…
 msg_cloud_clear_already	雲端副本已清除至該日期。
 msg_cloud_clear_date	請以 YYYY-MM-DD 格式輸入日期。
 msg_cloud_clear_done	已清除 {day} 前的雲端紀錄：移除 {n} 筆，釋出 {mb} MB。此裝置會保留全部資料。
+msg_cloud_clear_done_one	已清除 {day} 前的雲端紀錄：移除 1 筆，釋出 {mb} MB。此裝置會保留全部資料。
 msg_cloud_photos_done	已從雲端刪除 {n} 張照片。照片仍保留在此裝置上。
+msg_cloud_photos_done_one	已從雲端刪除 1 張照片。照片仍保留在此裝置上。
 msg_cloud_shop_done	雲端店鋪已刪除。此店已登出雲端，帳簿保留在這裡。
 cloud_mode_restore	還原到這裡
 cloud_mode_view	僅檢視
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	其他商店
 cloud_view_title	{shop} · 僅檢視
 cloud_view_bills_hint	當天帳單，最新在前。點一張即可查看。
 view_takings	{n} 張帳單 · {amount}
+view_takings_one	1 張帳單 · {amount}
 view_tax_in	其中稅額：{amount}
 view_voided	已作廢：{n} 張帳單，{amount}
+view_voided_one	已作廢：1 張帳單，{amount}
 view_refunded	已退款：{n} 張帳單，{amount}
+view_refunded_one	已退款：1 張帳單，{amount}
 view_by_payment	依付款方式
 view_sold_most	最暢銷
 view_no_bills	這天沒有帳單。
@@ -2596,6 +2613,7 @@ setup_open_copy	開啟設置副本…
 setup_copy_banner	這是 {shop} 的設置副本。它不能開帳單，也絕不會上傳到雲端。請完成變更，然後存為檔案並發送給店鋪。
 setup_review_title	檢查檔案會變更什麼
 setup_review_from	來自 {who}，建立於 {when}。已標記 ✓：{m} 項變更中的 {n} 項。
+setup_review_from_one	來自 {who}，建立於 {when}。已標記 ✓：1 項變更中的 {n} 項。
 setup_review_before	此檔案之前已在這裡載入過。
 setup_review_open_orders	有些訂單尚未結束：稅率要等這些訂單結束後才會變更。
 setup_review_tap	帶 ✓ 的行將被套用：點按一行即可加上或移除它的 ✓。帶 ? 的行在詢問指的是哪一個：點按它進行選擇。
@@ -2613,11 +2631,13 @@ setup_val_empty	空
 setup_val_on	開
 setup_val_off	關
 setup_applied	設置已載入（{n} 項變更）。如需撤銷：設置 → 備份 → 撤銷上一次設置匯入。
+setup_applied_one	設置已載入（1 項變更）。如需撤銷：設置 → 備份 → 撤銷上一次設置匯入。
 setup_saved	設置檔案已儲存。
 setup_save_failed	無法儲存設置檔案。
 setup_nothing	此檔案中沒有任何內容會變更這家店鋪。
 setup_undone	已撤銷設置匯入：{n} 項已還原，{k} 項因之後有變更而保留。
 setup_first_summary	要載入由 {who} 準備的「{shop}」設置嗎？它會在這家新店鋪中進行 {n} 項變更：{what}。員工的 PIN 稍後由您提供。
+setup_first_summary_one	要載入由 {who} 準備的「{shop}」設置嗎？它會在這家新店鋪中進行 1 項變更：{what}。員工的 PIN 稍後由您提供。
 setup_load_it	載入
 setup_copy_opened	已開啟 {shop} 的設置副本。請為它選擇一個 PIN，完成變更，然後在 設置 → 備份 中存為檔案。
 setup_copy_name	{shop}（設置副本）

@@ -339,6 +339,7 @@ chip_clear_credit	share — Bashi ko ɗauki biyan gaba
 chip_missing_customer	Abokin cinikin da aka zaɓa ya ɓace — sake zaɓa
 chip_no_customer	Babu abokin ciniki tukuna — rubuta suna, sai ka taɓa Bashi
 credit_summary_fmt	abokan ciniki {} · bashi a buɗe {} · ci gaba da aka riƙe {}
+credit_summary_one	abokin ciniki 1 · bashi a buɗe {} · ci gaba da aka riƙe {}
 recent_label	Na baya-bayan nan:
 kot_new_waiting	SABO — yana jira
 kot_preparing	ANA GIRKAWA
@@ -573,7 +574,9 @@ drafts_empty	Babu daftarin aiki tukuna.
 drafts_card_kind	Daftari
 drafts_card_no_lines	Babu abubuwa
 drafts_card_lines	abubuwa
+drafts_card_one_line	1 abu
 drafts_summary_fmt	{n} buɗaɗɗen zane
+drafts_summary_one	1 buɗaɗɗen zane
 drafts_cols_fmt	{n} ginshiƙai
 note_gstin_ph	Bayani / GSTIN / tunatar da yarjejeniya
 notes_attach_party	Bayani da haɗe-haɗe (abokin hulɗar da aka zaɓa)
@@ -687,6 +690,7 @@ pair_intro	Nemo server, ko rubuta adireshi da lambar haɗinsa.
 pair_resume_hint	An riga an haɗa — shigar da PIN na shagonka, ko taɓa “Manta da wannan shago” don haɗa wani.
 queue_waiting	Yana jiran isa shago ({n}):
 queue_tries	An gwada sau {n} · amsar ƙarshe: {e}
+queue_tries_one	An gwada sau 1 · amsar ƙarshe: {e}
 save_backup_copy	Ajiye kwafin ajiyar madadin…
 backup_copy_saved	An ajiye kwafin ajiyar madadin — ajiye shi a wajen wannan na'ura (USB ko wata na'ura)
 backup_copy_overdue	Babu kwafin ajiyar madadin da ya bar wannan na'ura na kwanaki {n} — Saituna → Ajiyar madadin
@@ -1241,6 +1245,7 @@ choose_table	Zaɓi tebur
 change_table	Canza tebur
 pick_table_banner	Zaɓi tebur ga wannan oda
 items_word	kayayyaki
+items_one	1 kaya
 items_section	Kayayyaki
 back_to_order	Komawa oda
 new_items_head	Ba a aika tukuna
@@ -1275,6 +1280,7 @@ creating_server	Ana ƙirƙirar server…
 setup_restoring	Ana maido da belu…
 setup_restored	An maido — buɗe da PIN na Mai shi daga wannan belu.
 restore_pictures_missing	Wannan madadin ba shi da hotuna ko fayilolin da aka haɗa: {n} sun ɓace. Khaynjo Cloud yana dawo da abin da yake ajiye; fayil ɗin saitin shago yana dawo da hotuna kawai.
+restore_pictures_missing_one	Wannan madadin ba shi da hotuna ko fayilolin da aka haɗa: 1 ya ɓace. Khaynjo Cloud yana dawo da abin da yake ajiye; fayil ɗin saitin shago yana dawo da hotuna kawai.
 cloud_restore_files_missing	Fayil(oli) {n} da aka haɗa ba su dawo ba: ba a taɓa ajiye su a Khaynjo Cloud ba.
 split_help	Taɓa abincin da baƙo ɗaya zai biya · an zaɓa {n}
 split_send_first	Da fari Aika KOT — abincin da kicin ya samu kaɗai ne zai iya zuwa lissafi daban
@@ -1289,11 +1295,13 @@ printer_mode_first	Na farko da ya yi aiki
 printer_mode_all	Buga a duka
 kot_show_area	Wuri
 dishes_n	abinci {n}
+dishes_one	abinci 1
 recipe_ph	Girke-girke (ba dole ba) — rabo ɗaya yana amfani: Shinkafa=0.2, Paneer=0.15
 reorder_ph	Sake saya a
 set_reorder	Sa matakin sake saya
 low_stock_alert	Yana ƙarewa — saya ba da daɗewa ba: {items}
 unpriced_note	Abinci {n} a menu naka ba su da farashi tukuna — ana caje su da 0 har ka sa ɗaya.
+unpriced_note_one	Abinci 1 a menu naka ba shi da farashi tukuna — ana caje shi da 0 har ka sa ɗaya.
 show_unpriced	Nuna abincin da babu farashi kawai
 show_all_dishes	Nuna duk abinci
 role_waiter	Mai sabis
@@ -1351,9 +1359,11 @@ msg_welcome_note	Barka da zuwa, {name} · {note}
 msg_welcome	Barka da zuwa, {name}
 msg_pins_locked_for	An shigar da PIN mara daidai sau da yawa — an kulle na daƙiƙa {secs}
 msg_wrong_owner_pin	PIN na Mamallaki ba daidai ba ne — saura ƙoƙari {left}
+msg_wrong_owner_pin_one	PIN na Mamallaki ba daidai ba ne — saura ƙoƙari 1
 msg_add_staff_first	Da fari ƙara ma'aikata a «Tawaga», ko buɗe a matsayin Mamallaki
 msg_selected_staff	ma'aikacin da aka zaɓa
 msg_wrong_pin_for	PIN ba daidai ba ne ga {who} — saura ƙoƙari {left}
+msg_wrong_pin_for_one	PIN ba daidai ba ne ga {who} — saura ƙoƙari 1
 msg_owner_new_pin_first	Dole Mamallaki ya saita sabon PIN da farko
 msg_wrong_login	Sunan mai amfani ko kalmar sirri ba daidai ba ne
 msg_pair_this_device_first	Da fari haɗa wannan na'ura da shago
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	An daidaita da gajimare.
 msg_cloud_sync_in_progress	Ana daidaitawa…
 msg_cloud_paused_after_wipe	An dakatar da daidaitawa bayan gogewa — «Mayar» ko «Fara sabo» a «Ajiyar madadin».
 msg_cloud_not_backed_up	Canje-canje {n} ba a ajiyar madadinsu ba tukuna.
+msg_cloud_one_not_backed_up	Canji 1 ba a ajiyar madadinsa ba tukuna.
 msg_cloud_waiting_to_apply	Canje-canje {n} daga gajimare suna jiran a aiwatar da su.
+msg_cloud_one_waiting_to_apply	Canji 1 daga gajimare yana jiran a aiwatar da shi.
 msg_cloud_unsent_and_waiting	{unsent} ba a aika ba a nan, {n} suna jiran a aiwatar daga gajimare.
 msg_cloud_sync_sent_received	Daidaita gajimare: an aika {n} · an karɓa {total} · {state}
 msg_cloud_plan_live_size	Gajimare kai tsaye · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Ana aiki a kan kwafin girgije…
 msg_cloud_clear_already	An riga an share kwafin girgije har zuwa wannan ranar.
 msg_cloud_clear_date	Shigar da ranar a matsayin YYYY-MM-DD.
 msg_cloud_clear_done	An share tarihin girgije kafin {day}: an cire shigarwa {n}, an 'yantar da {mb} MB. Wannan na'ura tana adana komai.
+msg_cloud_clear_done_one	An share tarihin girgije kafin {day}: an cire shigarwa 1, an 'yantar da {mb} MB. Wannan na'ura tana adana komai.
 msg_cloud_photos_done	An share hotuna {n} daga girgije. Suna nan a wannan na'ura.
+msg_cloud_photos_done_one	An share hoto 1 daga girgije. Yana nan a wannan na'ura.
 msg_cloud_shop_done	An share shagon girgije. An fitar da wannan shago daga girgije kuma yana adana littattafansa a nan.
 cloud_mode_restore	Maido a nan
 cloud_mode_view	Duba kawai
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Sauran shaguna
 cloud_view_title	{shop} · duba kawai
 cloud_view_bills_hint	Rasitan ranar, sabo a farko. Taɓa ɗaya don ganinsa.
 view_takings	Rasit {n} · {amount}
+view_takings_one	Rasit 1 · {amount}
 view_tax_in	Haraji a ciki: {amount}
 view_voided	An soke: rasit {n}, {amount}
+view_voided_one	An soke: rasit 1, {amount}
 view_refunded	An mayar: rasit {n}, {amount}
+view_refunded_one	An mayar: rasit 1, {amount}
 view_by_payment	Bisa biyan kuɗi
 view_sold_most	Mafi sayarwa
 view_no_bills	Babu rasit a wannan rana.
@@ -2596,6 +2613,7 @@ setup_open_copy	Buɗe kwafin saiti…
 setup_copy_banner	Wannan kwafin saiti ne na {shop}. Ba ya karɓar bili kuma ba ya zuwa girgije. Yi canje-canjen, sannan ka ajiye su a matsayin fayil ka aika wa shagon.
 setup_review_title	Duba abin da fayil ɗin ke canzawa
 setup_review_from	Daga {who}, an yi {when}. An yi wa alama ✓: {n} cikin canje-canje {m}.
+setup_review_from_one	Daga {who}, an yi {when}. An yi wa alama ✓: {n} cikin canji 1.
 setup_review_before	An taɓa loda wannan fayil a nan a baya.
 setup_review_open_orders	Akwai odar da ke buɗe: ƙimar haraji tana canzawa ne kawai bayan an rufe su.
 setup_review_tap	Layukan da ke da ✓ za a aiwatar da su: taɓa layi don ƙara ko cire ✓ ɗinsa. Layi mai ? yana tambayar wanne ake nufi: taɓa shi don zaɓa.
@@ -2613,11 +2631,13 @@ setup_val_empty	babu komai
 setup_val_on	kunne
 setup_val_off	a kashe
 setup_applied	An loda saiti (canje-canje {n}). Don soke shi: Saituna → Ajiyar madadin → Soke shigo da saiti na ƙarshe.
+setup_applied_one	An loda saiti (canji 1). Don soke shi: Saituna → Ajiyar madadin → Soke shigo da saiti na ƙarshe.
 setup_saved	An ajiye fayil ɗin saiti.
 setup_save_failed	Ba a iya ajiye fayil ɗin saiti ba.
 setup_nothing	Babu abin da ke cikin wannan fayil da zai canza wannan shago.
 setup_undone	An soke shigo da saiti: an mayar da {n}, an bar {k} saboda sun canza tun daga lokacin.
 setup_first_summary	A loda saitin “{shop}” da {who} ya shirya? Zai yi canje-canje {n} a wannan sabon shago: {what}. Ma'aikata za su sami PIN ɗinsu daga gare ka daga baya.
+setup_first_summary_one	A loda saitin “{shop}” da {who} ya shirya? Zai yi canji 1 a wannan sabon shago: {what}. Ma'aikata za su sami PIN ɗinsu daga gare ka daga baya.
 setup_load_it	Loda shi
 setup_copy_opened	An buɗe kwafin saiti na {shop}. Zaɓi masa PIN, yi canje-canjen, sannan ka ajiye su a matsayin fayil a Saituna → Ajiyar madadin.
 setup_copy_name	{shop} (kwafin saiti)

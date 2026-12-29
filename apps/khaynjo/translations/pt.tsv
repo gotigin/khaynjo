@@ -339,6 +339,7 @@ chip_clear_credit	zerado — dar crédito ou receber adiantamento
 chip_missing_customer	Cliente escolhido não encontrado — escolha de novo
 chip_no_customer	Nenhum cliente ainda — digite um nome e toque em Crédito
 credit_summary_fmt	{} clientes · crédito aberto {} · adiantamentos {}
+credit_summary_one	1 cliente · crédito aberto {} · adiantamentos {}
 recent_label	Recente:
 kot_new_waiting	NOVO — aguardando
 kot_preparing	PREPARANDO
@@ -573,7 +574,9 @@ drafts_empty	Ainda sem rascunhos.
 drafts_card_kind	Rascunho
 drafts_card_no_lines	Sem itens
 drafts_card_lines	itens
+drafts_card_one_line	1 item
 drafts_summary_fmt	{n} rascunhos abertos
+drafts_summary_one	1 rascunho aberto
 drafts_cols_fmt	{n} col.
 note_gstin_ph	Nota / GSTIN / lembrete
 notes_attach_party	Notas e anexos (parte selecionada)
@@ -687,6 +690,7 @@ pair_intro	Encontre o servidor ou digite o endereço e o código de pareamento.
 pair_resume_hint	Já pareado — digite o PIN da sua loja ou toque em «Esquecer esta loja» para parear outra.
 queue_waiting	Aguardando envio para a loja ({n}):
 queue_tries	{n} tentativas · última resposta: {e}
+queue_tries_one	1 tentativa · última resposta: {e}
 save_backup_copy	Salvar uma cópia de segurança…
 backup_copy_saved	Cópia de segurança salva — guarde-a fora deste dispositivo (pen drive ou outro dispositivo)
 backup_copy_overdue	Nenhuma cópia de segurança saiu deste dispositivo nos últimos {n} dias — Configurações → Cópia de segurança
@@ -1241,6 +1245,7 @@ choose_table	Escolher mesa
 change_table	Trocar mesa
 pick_table_banner	Escolha uma mesa para este pedido
 items_word	itens
+items_one	1 item
 items_section	Itens
 back_to_order	Voltar ao pedido
 new_items_head	Ainda não enviado
@@ -1275,6 +1280,7 @@ creating_server	Criando servidor…
 setup_restoring	Restaurando a cópia de segurança…
 setup_restored	Restaurada — desbloqueie com o PIN de proprietário dessa cópia.
 restore_pictures_missing	Este backup não tem fotos nem arquivos anexados: faltam {n}. O Khaynjo Cloud recupera o que guarda; um arquivo de configuração da loja recupera só fotos.
+restore_pictures_missing_one	Este backup não tem fotos nem arquivos anexados: falta 1. O Khaynjo Cloud recupera o que guarda; um arquivo de configuração da loja recupera só fotos.
 cloud_restore_files_missing	{n} arquivo(s) anexado(s) não voltaram: nunca foram salvos no Khaynjo Cloud.
 split_help	Toque nos pratos que um cliente paga · {n} escolhidos
 split_send_first	Envie a comanda primeiro — só o que a cozinha tem passa para outra conta
@@ -1289,11 +1295,13 @@ printer_mode_first	A primeira que funciona
 printer_mode_all	Imprimir em todas
 kot_show_area	Área
 dishes_n	{n} pratos
+dishes_one	1 prato
 recipe_ph	Receita (opcional) — uma porção usa: Rice=0.2, Paneer=0.15
 reorder_ph	Comprar mais em
 set_reorder	Definir nível de reposição
 low_stock_alert	Está acabando — compre logo: {items}
 unpriced_note	{n} pratos do seu cardápio ainda não têm preço — saem na conta por 0 até você definir um.
+unpriced_note_one	1 prato do seu cardápio ainda não tem preço — sai na conta por 0 até você definir um.
 show_unpriced	Mostrar só pratos sem preço
 show_all_dishes	Mostrar todos os pratos
 role_waiter	Garçom
@@ -1351,9 +1359,11 @@ msg_welcome_note	Olá, {name} · {note}
 msg_welcome	Olá, {name}
 msg_pins_locked_for	Muitos PINs errados — bloqueado por {secs} s
 msg_wrong_owner_pin	PIN do dono errado — tentativas restantes: {left}
+msg_wrong_owner_pin_one	PIN do dono errado — tentativas restantes: 1
 msg_add_staff_first	Primeiro cadastre a equipe em Equipe, ou desbloqueie como Dono
 msg_selected_staff	a pessoa selecionada
 msg_wrong_pin_for	PIN errado para {who} — tentativas restantes: {left}
+msg_wrong_pin_for_one	PIN errado para {who} — tentativas restantes: 1
 msg_owner_new_pin_first	O dono precisa definir um novo PIN primeiro
 msg_wrong_login	Usuário ou senha incorretos
 msg_pair_this_device_first	Primeiro pareie este dispositivo com a loja
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	Em dia com a nuvem.
 msg_cloud_sync_in_progress	Sincronização em curso…
 msg_cloud_paused_after_wipe	Sincronização em pausa após a limpeza — escolha «Restaurar» ou «Começar do zero» em «Cópia de segurança».
 msg_cloud_not_backed_up	{n} alteração(ões) ainda sem cópia de segurança.
+msg_cloud_one_not_backed_up	1 alteração ainda sem cópia de segurança.
 msg_cloud_waiting_to_apply	{n} alteração(ões) da nuvem à espera de serem aplicadas.
+msg_cloud_one_waiting_to_apply	1 alteração da nuvem à espera de ser aplicada.
 msg_cloud_unsent_and_waiting	{unsent} por enviar localmente, {n} à espera de serem aplicadas a partir da nuvem.
 msg_cloud_sync_sent_received	Sincronização na nuvem: enviadas {n} · recebidas {total} · {state}
 msg_cloud_plan_live_size	Nuvem em tempo real · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Trabalhando na cópia na nuvem…
 msg_cloud_clear_already	A cópia na nuvem já está limpa até essa data.
 msg_cloud_clear_date	Digite a data como YYYY-MM-DD.
 msg_cloud_clear_done	Histórico na nuvem antes de {day} limpo: {n} registros removidos, {mb} MB liberados. Este dispositivo guarda tudo.
+msg_cloud_clear_done_one	Histórico na nuvem antes de {day} limpo: 1 registro removido, {mb} MB liberados. Este dispositivo guarda tudo.
 msg_cloud_photos_done	{n} fotos excluídas da nuvem. Elas continuam neste dispositivo.
+msg_cloud_photos_done_one	1 foto excluída da nuvem. Ela continua neste dispositivo.
 msg_cloud_shop_done	Loja na nuvem excluída. Esta loja saiu da nuvem e guarda seus livros aqui.
 cloud_mode_restore	Restaurar aqui
 cloud_mode_view	Só ver
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Outras lojas
 cloud_view_title	{shop} · só ver
 cloud_view_bills_hint	Contas do dia, as mais novas primeiro. Toque em uma para ver.
 view_takings	{n} contas · {amount}
+view_takings_one	1 conta · {amount}
 view_tax_in	Imposto incluído: {amount}
 view_voided	Canceladas: {n} contas, {amount}
+view_voided_one	Canceladas: 1 conta, {amount}
 view_refunded	Reembolsadas: {n} contas, {amount}
+view_refunded_one	Reembolsadas: 1 conta, {amount}
 view_by_payment	Por forma de pagamento
 view_sold_most	Mais vendidos
 view_no_bills	Nenhuma conta neste dia.
@@ -2596,6 +2613,7 @@ setup_open_copy	Abrir uma cópia de configuração…
 setup_copy_banner	Esta é uma cópia de configuração de {shop}. Ela não emite contas e nunca vai para a nuvem. Faça as alterações, salve-as em um arquivo e envie-o para a loja.
 setup_review_title	Confira o que o arquivo altera
 setup_review_from	De {who}, feito em {when}. Marcadas com ✓: {n} de {m} alterações.
+setup_review_from_one	De {who}, feito em {when}. Marcadas com ✓: {n} de 1 alteração.
 setup_review_before	Este arquivo já foi carregado aqui antes.
 setup_review_open_orders	Há pedidos abertos: as alíquotas de imposto só mudam depois que forem fechados.
 setup_review_tap	As linhas com ✓ serão aplicadas: toque numa linha para pôr ou tirar o ✓. Uma linha com ? pergunta qual é: toque nela para escolher.
@@ -2613,11 +2631,13 @@ setup_val_empty	vazio
 setup_val_on	ligado
 setup_val_off	desligado
 setup_applied	Configuração carregada ({n} alterações). Para desfazer: Ajustes → Backup → Desfazer a última importação de configuração.
+setup_applied_one	Configuração carregada (1 alteração). Para desfazer: Ajustes → Backup → Desfazer a última importação de configuração.
 setup_saved	Arquivo de configuração salvo.
 setup_save_failed	Não foi possível salvar o arquivo de configuração.
 setup_nothing	Nada neste arquivo altera esta loja.
 setup_undone	Importação desfeita: {n} restaurados, {k} mantidos porque mudaram depois.
 setup_first_summary	Carregar a configuração de “{shop}” preparada por {who}? Ela faz {n} alterações nesta loja nova: {what}. A equipe recebe os PINs de você depois.
+setup_first_summary_one	Carregar a configuração de “{shop}” preparada por {who}? Ela faz 1 alteração nesta loja nova: {what}. A equipe recebe os PINs de você depois.
 setup_load_it	Carregar
 setup_copy_opened	Cópia de configuração de {shop} aberta. Escolha um PIN para ela, faça as alterações e depois salve-as em um arquivo em Ajustes → Backup.
 setup_copy_name	{shop} (cópia de configuração)

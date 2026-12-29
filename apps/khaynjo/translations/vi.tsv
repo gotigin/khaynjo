@@ -339,6 +339,7 @@ chip_clear_credit	đã xong — cho ghi nợ hoặc nhận tạm ứng
 chip_missing_customer	Không thấy khách đã chọn — chọn lại
 chip_no_customer	Chưa có khách — viết tên, rồi chạm Ghi nợ
 credit_summary_fmt	{} khách · ghi nợ mở {} · tạm ứng giữ {}
+credit_summary_one	1 khách · ghi nợ mở {} · tạm ứng giữ {}
 recent_label	Gần đây:
 kot_new_waiting	MỚI — đang chờ
 kot_preparing	ĐANG CHUẨN BỊ
@@ -573,7 +574,9 @@ drafts_empty	Chưa có bản nháp.
 drafts_card_kind	Nháp
 drafts_card_no_lines	Chưa có dòng nào
 drafts_card_lines	dòng
+drafts_card_one_line	1 dòng
 drafts_summary_fmt	{n} bản nháp đang mở
+drafts_summary_one	1 bản nháp đang mở
 drafts_cols_fmt	{n} cột
 note_gstin_ph	Ghi chú / GSTIN / nhắc thỏa thuận
 notes_attach_party	Ghi chú & đính kèm (đối tác đã chọn)
@@ -687,6 +690,7 @@ pair_intro	Tìm máy chủ, hoặc nhập địa chỉ và mã ghép đôi.
 pair_resume_hint	Đã ghép đôi — nhập PIN của cửa hàng, hoặc chạm “Quên cửa hàng này” để ghép đôi cửa hàng khác.
 queue_waiting	Đang chờ gửi tới quán ({n}):
 queue_tries	Đã thử {n} lần · trả lời cuối: {e}
+queue_tries_one	Đã thử 1 lần · trả lời cuối: {e}
 save_backup_copy	Lưu bản sao lưu…
 backup_copy_saved	Đã lưu bản sao lưu — hãy giữ bên ngoài thiết bị này (USB hoặc thiết bị khác)
 backup_copy_overdue	Đã {n} ngày không có bản sao lưu nào rời khỏi thiết bị này — Cài đặt → Sao lưu
@@ -1241,6 +1245,7 @@ choose_table	Chọn bàn
 change_table	Đổi bàn
 pick_table_banner	Chọn bàn cho đơn này
 items_word	món
+items_one	1 món
 items_section	Món
 back_to_order	Quay lại đơn
 new_items_head	Chưa gửi
@@ -1275,6 +1280,7 @@ creating_server	Đang tạo nhân viên phục vụ…
 setup_restoring	Đang khôi phục bản sao lưu…
 setup_restored	Đã khôi phục — mở khóa bằng PIN Chủ từ bản sao lưu đó.
 restore_pictures_missing	Bản sao lưu này không có ảnh hay tệp đính kèm: thiếu {n}. Khaynjo Cloud lấy lại những gì nó lưu giữ; tệp thiết lập cửa hàng chỉ lấy lại ảnh.
+restore_pictures_missing_one	Bản sao lưu này không có ảnh hay tệp đính kèm: thiếu 1. Khaynjo Cloud lấy lại những gì nó lưu giữ; tệp thiết lập cửa hàng chỉ lấy lại ảnh.
 cloud_restore_files_missing	{n} tệp đính kèm không quay lại: chúng chưa từng được lưu vào Khaynjo Cloud.
 split_help	Chạm các món một khách trả · đã chọn {n}
 split_send_first	Gửi bếp trước — chỉ món đã vào bếp mới tách được
@@ -1289,11 +1295,13 @@ printer_mode_first	Máy đầu tiên hoạt động
 printer_mode_all	In trên tất cả
 kot_show_area	Khu vực
 dishes_n	{n} món
+dishes_one	1 món
 recipe_ph	Công thức (tùy chọn) — một suất dùng: Rice=0.2, Paneer=0.15
 reorder_ph	Mua thêm khi còn
 set_reorder	Đặt mức đặt lại hàng
 low_stock_alert	Sắp hết — mua sớm: {items}
 unpriced_note	{n} món trong thực đơn chưa có giá — sẽ tính 0 cho đến khi bạn đặt giá.
+unpriced_note_one	1 món trong thực đơn chưa có giá — sẽ tính 0 cho đến khi bạn đặt giá.
 show_unpriced	Chỉ hiện món chưa có giá
 show_all_dishes	Hiện tất cả món
 role_waiter	Phục vụ
@@ -1351,9 +1359,11 @@ msg_welcome_note	Chào mừng, {name} · {note}
 msg_welcome	Chào mừng, {name}
 msg_pins_locked_for	Sai PIN quá nhiều lần — bị khóa {secs} giây
 msg_wrong_owner_pin	Sai PIN Chủ — còn {left} lần thử
+msg_wrong_owner_pin_one	Sai PIN Chủ — còn 1 lần thử
 msg_add_staff_first	Hãy thêm nhân viên trong «Nhóm» trước, hoặc mở khóa với tư cách Chủ
 msg_selected_staff	nhân viên đã chọn
 msg_wrong_pin_for	Sai PIN của {who} — còn {left} lần thử
+msg_wrong_pin_for_one	Sai PIN của {who} — còn 1 lần thử
 msg_owner_new_pin_first	Chủ phải đặt PIN mới trước
 msg_wrong_login	Sai tên đăng nhập hoặc mật khẩu
 msg_pair_this_device_first	Hãy ghép nối thiết bị này với cửa hàng trước
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	Đã đồng bộ với đám mây.
 msg_cloud_sync_in_progress	Đang đồng bộ…
 msg_cloud_paused_after_wipe	Đồng bộ tạm dừng sau khi xóa — chọn «Khôi phục» hoặc «Bắt đầu mới» trong «Sao lưu».
 msg_cloud_not_backed_up	{n} thay đổi chưa được sao lưu.
+msg_cloud_one_not_backed_up	1 thay đổi chưa được sao lưu.
 msg_cloud_waiting_to_apply	{n} thay đổi từ đám mây đang chờ áp dụng.
+msg_cloud_one_waiting_to_apply	1 thay đổi từ đám mây đang chờ áp dụng.
 msg_cloud_unsent_and_waiting	{unsent} chưa gửi trên máy này, {n} đang chờ áp dụng từ đám mây.
 msg_cloud_sync_sent_received	Đồng bộ đám mây: đã gửi {n} · đã nhận {total} · {state}
 msg_cloud_plan_live_size	Đám mây trực tiếp · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Đang xử lý bản sao trên đám mây…
 msg_cloud_clear_already	Bản sao trên đám mây đã được xóa đến ngày đó.
 msg_cloud_clear_date	Nhập ngày theo dạng YYYY-MM-DD.
 msg_cloud_clear_done	Đã xóa lịch sử trên đám mây trước {day}: xóa {n} mục, giải phóng {mb} MB. Thiết bị này giữ mọi thứ.
+msg_cloud_clear_done_one	Đã xóa lịch sử trên đám mây trước {day}: xóa 1 mục, giải phóng {mb} MB. Thiết bị này giữ mọi thứ.
 msg_cloud_photos_done	Đã xóa {n} ảnh khỏi đám mây. Ảnh vẫn còn trên thiết bị này.
+msg_cloud_photos_done_one	Đã xóa 1 ảnh khỏi đám mây. Ảnh vẫn còn trên thiết bị này.
 msg_cloud_shop_done	Đã xóa cửa hàng trên đám mây. Cửa hàng này đã đăng xuất khỏi đám mây và giữ sổ sách tại đây.
 cloud_mode_restore	Khôi phục tại đây
 cloud_mode_view	Chỉ xem
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Cửa hàng khác
 cloud_view_title	{shop} · chỉ xem
 cloud_view_bills_hint	Hóa đơn trong ngày, mới nhất trước. Chạm vào một hóa đơn để xem.
 view_takings	{n} hóa đơn · {amount}
+view_takings_one	1 hóa đơn · {amount}
 view_tax_in	Thuế trong đó: {amount}
 view_voided	Đã hủy: {n} hóa đơn, {amount}
+view_voided_one	Đã hủy: 1 hóa đơn, {amount}
 view_refunded	Đã hoàn tiền: {n} hóa đơn, {amount}
+view_refunded_one	Đã hoàn tiền: 1 hóa đơn, {amount}
 view_by_payment	Theo cách thanh toán
 view_sold_most	Bán chạy nhất
 view_no_bills	Không có hóa đơn trong ngày này.
@@ -2596,6 +2613,7 @@ setup_open_copy	Mở bản sao thiết lập…
 setup_copy_banner	Đây là bản sao thiết lập của {shop}. Bản này không nhận hóa đơn và không bao giờ lên đám mây. Hãy thay đổi, rồi lưu thành tệp và gửi cho cửa hàng.
 setup_review_title	Kiểm tra tệp thay đổi những gì
 setup_review_from	Từ {who}, tạo lúc {when}. Đã đánh dấu ✓: {n} trên {m} thay đổi.
+setup_review_from_one	Từ {who}, tạo lúc {when}. Đã đánh dấu ✓: {n} trên 1 thay đổi.
 setup_review_before	Tệp này đã được tải ở đây trước đó.
 setup_review_open_orders	Một số đơn đang mở: thuế suất chỉ thay đổi sau khi các đơn đó được đóng.
 setup_review_tap	Các dòng có ✓ sẽ được áp dụng: chạm vào một dòng để thêm hoặc bỏ ✓. Dòng có ? hỏi ý bạn là cái nào: chạm vào để chọn.
@@ -2613,11 +2631,13 @@ setup_val_empty	trống
 setup_val_on	bật
 setup_val_off	tắt
 setup_applied	Đã tải thiết lập ({n} thay đổi). Để hoàn tác: Cài đặt → Sao lưu → Hoàn tác lần nhập thiết lập gần nhất.
+setup_applied_one	Đã tải thiết lập (1 thay đổi). Để hoàn tác: Cài đặt → Sao lưu → Hoàn tác lần nhập thiết lập gần nhất.
 setup_saved	Đã lưu tệp thiết lập.
 setup_save_failed	Không lưu được tệp thiết lập.
 setup_nothing	Tệp này không thay đổi gì ở cửa hàng này.
 setup_undone	Đã hoàn tác nhập thiết lập: khôi phục {n}, giữ {k} vì đã thay đổi từ đó.
 setup_first_summary	Tải thiết lập của “{shop}” do {who} chuẩn bị? Sẽ có {n} thay đổi trong cửa hàng mới này: {what}. Nhân viên sẽ nhận mã PIN từ bạn sau.
+setup_first_summary_one	Tải thiết lập của “{shop}” do {who} chuẩn bị? Sẽ có 1 thay đổi trong cửa hàng mới này: {what}. Nhân viên sẽ nhận mã PIN từ bạn sau.
 setup_load_it	Tải
 setup_copy_opened	Đã mở bản sao thiết lập của {shop}. Hãy chọn mã PIN cho bản này, thay đổi, rồi lưu thành tệp trong Cài đặt → Sao lưu.
 setup_copy_name	{shop} (bản sao thiết lập)

@@ -339,6 +339,7 @@ chip_clear_credit	wyczyść — Kredyt lub pobranie zaliczki
 chip_missing_customer	Brak wybranego klienta — wybierz ponownie
 chip_no_customer	Nie masz jeszcze klienta — wpisz nazwę, a następnie stuknij opcję Kredyt
 credit_summary_fmt	{} klienci · otwarty kredyt {} · posiadane zaliczki {}
+credit_summary_one	1 klient · otwarty kredyt {} · posiadane zaliczki {}
 recent_label	Najnowsze:
 kot_new_waiting	NOWOŚĆ — czekam
 kot_preparing	PRZYGOTOWANIE
@@ -573,7 +574,9 @@ drafts_empty	Nie ma jeszcze szkiców.
 drafts_card_kind	Szkic
 drafts_card_no_lines	Brak pozycji
 drafts_card_lines	poz.
+drafts_card_one_line	1 poz.
 drafts_summary_fmt	Otwarte szkice: {n}
+drafts_summary_one	Otwarte szkice: 1
 drafts_cols_fmt	{n} kol.
 note_gstin_ph	Uwaga / GSTIN / przypomnienie o umowie
 notes_attach_party	Notatki i załączniki (wybrany klient lub dostawca)
@@ -687,6 +690,7 @@ pair_intro	Znajdź serwer lub wpisz jego adres i kod parowania.
 pair_resume_hint	Już sparowano — wpisz PIN swojego sklepu albo dotknij „Zapomnij o tym sklepie”, aby sparować inny.
 queue_waiting	Oczekiwanie na dotarcie do sklepu ({n}):
 queue_tries	Próbowałem {n} razy · ostatnia odpowiedź: {e}
+queue_tries_one	Próbowałem 1 raz · ostatnia odpowiedź: {e}
 save_backup_copy	Zapisz kopię zapasową…
 backup_copy_saved	Kopia zapasowa została zapisana — trzymaj ją poza tym urządzeniem (pamięcią USB lub innym urządzeniem)
 backup_copy_overdue	Żadna kopia zapasowa nie opuściła tego urządzenia przez {n} dni — Ustawienia → Kopia zapasowa
@@ -1241,6 +1245,7 @@ choose_table	Wybierz stół do jadalni
 change_table	Zmień stół jadalny
 pick_table_banner	Wybierz stół do jadalni dla tego zamówienia
 items_word	przedmioty
+items_one	1 przedmiot
 items_section	Przedmioty
 back_to_order	Powrót do porządku
 new_items_head	Jeszcze nie wysłane
@@ -1275,6 +1280,7 @@ creating_server	Tworzę serwer…
 setup_restoring	Przywracanie kopii zapasowej…
 setup_restored	Przywrócono — odblokuj PIN-em właściciela z tej kopii.
 restore_pictures_missing	Ta kopia zapasowa nie zawiera zdjęć ani załączonych plików: brakuje {n}. Khaynjo Cloud przywraca to, co przechowuje; plik ustawień sklepu przywraca tylko zdjęcia.
+restore_pictures_missing_one	Ta kopia zapasowa nie zawiera zdjęć ani załączonych plików: brakuje 1. Khaynjo Cloud przywraca to, co przechowuje; plik ustawień sklepu przywraca tylko zdjęcia.
 cloud_restore_files_missing	{n} załączonych plików nie wróciło: nigdy nie zostały zapisane w Khaynjo Cloud.
 split_help	Kliknij dania, za które płaci jeden gość · {n} wybrane
 split_send_first	Najpierw wyślij KOT – tylko dania, którymi dysponuje kuchnia, mogą zostać wykazane na osobnym rachunku
@@ -1289,11 +1295,13 @@ printer_mode_first	Po pierwsze, to działa
 printer_mode_all	Drukuj na wszystkim
 kot_show_area	Obszar
 dishes_n	{n} potraw
+dishes_one	1 potrawa
 recipe_ph	Przepis (opcjonalnie) – w jednej porcji wykorzystano: Ryż=0,2, Paneer=0,15
 reorder_ph	Kup więcej na
 set_reorder	Ustaw poziom ponownego zamówienia
 low_stock_alert	Kończy się — kup wkrótce: {items}
 unpriced_note	{n} dania w Twoim menu nie mają jeszcze ceny — naliczana jest stawka 0, dopóki jej nie ustalisz.
+unpriced_note_one	1 danie w Twoim menu nie ma jeszcze ceny — naliczana jest stawka 0, dopóki jej nie ustalisz.
 show_unpriced	Pokaż tylko dania bez ceny
 show_all_dishes	Pokaż wszystkie dania
 role_waiter	Kelner
@@ -1351,9 +1359,11 @@ msg_welcome_note	Witaj, {name} · {note}
 msg_welcome	Witaj, {name}
 msg_pins_locked_for	Zbyt wiele błędnych PIN-ów — blokada na {secs} s
 msg_wrong_owner_pin	Błędny PIN właściciela — pozostało prób: {left}
+msg_wrong_owner_pin_one	Błędny PIN właściciela — pozostało prób: 1
 msg_add_staff_first	Najpierw dodaj personel w «Zespół» albo odblokuj jako Właściciel
 msg_selected_staff	wybrana osoba
 msg_wrong_pin_for	Błędny PIN ({who}) — pozostało prób: {left}
+msg_wrong_pin_for_one	Błędny PIN ({who}) — pozostało prób: 1
 msg_owner_new_pin_first	Właściciel musi najpierw ustawić nowy PIN
 msg_wrong_login	Błędny login lub hasło
 msg_pair_this_device_first	Najpierw sparuj to urządzenie ze sklepem
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	Zsynchronizowano z chmurą.
 msg_cloud_sync_in_progress	Synchronizacja w toku…
 msg_cloud_paused_after_wipe	Synchronizacja wstrzymana po wymazaniu — «Przywróć» lub «Zacznij od nowa» w sekcji «Kopia zapasowa».
 msg_cloud_not_backed_up	Zmiany jeszcze bez kopii zapasowej: {n}.
+msg_cloud_one_not_backed_up	Zmiany jeszcze bez kopii zapasowej: 1.
 msg_cloud_waiting_to_apply	Zmiany z chmury czekające na zastosowanie: {n}.
+msg_cloud_one_waiting_to_apply	Zmiany z chmury czekające na zastosowanie: 1.
 msg_cloud_unsent_and_waiting	Niewysłane lokalnie: {unsent}, czeka na zastosowanie z chmury: {n}.
 msg_cloud_sync_sent_received	Synchronizacja z chmurą: wysłano {n} · odebrano {total} · {state}
 msg_cloud_plan_live_size	Chmura na żywo · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Trwa praca na kopii w chmurze…
 msg_cloud_clear_already	Kopia w chmurze jest już wyczyszczona do tej daty.
 msg_cloud_clear_date	Wpisz datę jako YYYY-MM-DD.
 msg_cloud_clear_done	Wyczyszczono historię w chmurze przed {day}: usunięte wpisy: {n}, zwolniono {mb} MB. To urządzenie zachowuje wszystko.
+msg_cloud_clear_done_one	Wyczyszczono historię w chmurze przed {day}: usunięte wpisy: 1, zwolniono {mb} MB. To urządzenie zachowuje wszystko.
 msg_cloud_photos_done	Usunięto z chmury zdjęcia: {n}. Pozostają na tym urządzeniu.
+msg_cloud_photos_done_one	Usunięto z chmury zdjęcia: 1. Pozostaje na tym urządzeniu.
 msg_cloud_shop_done	Sklep w chmurze usunięty. Ten sklep jest wylogowany z chmury i trzyma swoje księgi tutaj.
 cloud_mode_restore	Przywróć tutaj
 cloud_mode_view	Tylko podgląd
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Inne sklepy
 cloud_view_title	{shop} · tylko podgląd
 cloud_view_bills_hint	Rachunki z dnia, najnowsze najpierw. Dotknij, aby zobaczyć.
 view_takings	Rachunków: {n} · {amount}
+view_takings_one	Rachunków: 1 · {amount}
 view_tax_in	Podatek w nich: {amount}
 view_voided	Anulowane: rachunków {n}, {amount}
+view_voided_one	Anulowane: rachunków 1, {amount}
 view_refunded	Zwrócone: rachunków {n}, {amount}
+view_refunded_one	Zwrócone: rachunków 1, {amount}
 view_by_payment	Według płatności
 view_sold_most	Najlepiej sprzedawane
 view_no_bills	Brak rachunków tego dnia.
@@ -2596,6 +2613,7 @@ setup_open_copy	Otwórz kopię konfiguracji…
 setup_copy_banner	To jest kopia konfiguracji sklepu {shop}. Nie przyjmuje rachunków i nigdy nie trafia do chmury. Wprowadź zmiany, zapisz je jako plik i wyślij go do sklepu.
 setup_review_title	Sprawdź, co zmienia plik
 setup_review_from	Od: {who}, utworzono {when}. Zaznaczone ✓: {n} z {m} zmian.
+setup_review_from_one	Od: {who}, utworzono {when}. Zaznaczone ✓: {n} z 1 zmiany.
 setup_review_before	Ten plik był już tu wczytany.
 setup_review_open_orders	Niektóre zamówienia są otwarte: stawki podatku zmienią się dopiero po ich zamknięciu.
 setup_review_tap	Wiersze z ✓ zostaną zastosowane: dotknij wiersza, aby dodać lub usunąć ✓. Wiersz z ? pyta, o który chodzi: dotknij go, aby wybrać.
@@ -2613,11 +2631,13 @@ setup_val_empty	puste
 setup_val_on	wł.
 setup_val_off	wył.
 setup_applied	Wczytano konfigurację (zmiany: {n}). Aby cofnąć: Ustawienia → Kopia zapasowa → Cofnij ostatni import konfiguracji.
+setup_applied_one	Wczytano konfigurację (zmiany: 1). Aby cofnąć: Ustawienia → Kopia zapasowa → Cofnij ostatni import konfiguracji.
 setup_saved	Zapisano plik konfiguracji.
 setup_save_failed	Nie udało się zapisać pliku konfiguracji.
 setup_nothing	Nic w tym pliku nie zmienia tego sklepu.
 setup_undone	Cofnięto import konfiguracji: przywrócono {n}, zachowano {k}, bo zmieniły się od tego czasu.
 setup_first_summary	Wczytać konfigurację „{shop}” przygotowaną przez: {who}? Wprowadzi zmiany ({n}) w tym nowym sklepie: {what}. Personel dostanie PIN-y od ciebie później.
+setup_first_summary_one	Wczytać konfigurację „{shop}” przygotowaną przez: {who}? Wprowadzi zmiany (1) w tym nowym sklepie: {what}. Personel dostanie PIN-y od ciebie później.
 setup_load_it	Wczytaj
 setup_copy_opened	Otwarto kopię konfiguracji sklepu {shop}. Wybierz dla niej PIN, wprowadź zmiany, a potem zapisz je jako plik w Ustawienia → Kopia zapasowa.
 setup_copy_name	{shop} (kopia konfiguracji)

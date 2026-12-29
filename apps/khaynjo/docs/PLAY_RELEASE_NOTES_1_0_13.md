@@ -9,6 +9,9 @@ Written 2026-12-29 for what pre-production holds after:
 - PR 124: saves, amends, voids and refunds say they went through, plus
   setup file and money message fixes.
 - PR 125: Menu cards and Drafts cards are whole, with long two-line names.
+- In this PR: one-item wording for every count, in every language; messages that
+  stayed on the next screen; "Opening…" at once; amending a credit sale; the Sales
+  header; the Parties count; the customer-name message going once a name is typed.
 
 Books schema is unchanged since 1.0.11. Updating keeps the books; never
 uninstall to update. 1.0.13 is the first version that copies of 1.0.12
@@ -28,6 +31,7 @@ Play's Payments policy: these notes name no price, no buy call and no link.
 • Sales: amend, void and refund say when they went through, and a closed sale's panel closes.
 • Saving an expense, staff or settings now says it was saved.
 • Setup files load much faster and no longer make duplicate categories.
+• Amending a credit sale keeps it on credit; a message no longer follows you to the next screen.
 ```
 
 ## hi-IN (optional; no native-speaker read yet)
@@ -38,6 +42,7 @@ Play's Payments policy: these notes name no price, no buy call and no link.
 • सेल्स: बदलाव, रद्द और रिफ़ंड होने पर बताता है, और बंद हुई सेल का पैनल बंद हो जाता है।
 • खर्च, स्टाफ़ या सेटिंग सेव करने पर अब बताता है कि सेव हो गया।
 • सेटअप फ़ाइल बहुत जल्दी लोड होती है और अब दोहरी कैटेगरी नहीं बनती।
+• उधार की सेल बदलने पर वह उधार पर ही रहती है; कोई संदेश अब अगली स्क्रीन पर साथ नहीं जाता।
 ```
 
 ## Microsoft Store — What's new in this version (≤1500 chars)
@@ -49,6 +54,9 @@ Play's Payments policy: these notes name no price, no buy call and no link.
 • Saving an expense, staff, tax or other settings now says it was saved.
 • Paying a supplier shows the amount really recorded.
 • Setup files load much faster and no longer make duplicate categories.
+• Amending a credit sale keeps it on credit, and the Sales header shows the bill as saved until you press Amend.
+• Parties counts customers only, and every count reads right for one ("1 line", "1 open draft").
+• A message no longer follows you to the next screen, and "Opening…" shows at once when the shop opens.
 ```
 
 ## Pre-upload gate

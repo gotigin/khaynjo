@@ -339,6 +339,7 @@ chip_clear_credit	পরিষ্কার — বাকি দিন বা অ
 chip_missing_customer	নির্বাচিত গ্রাহক পাওয়া যাচ্ছে না — আবার বেছে নিন
 chip_no_customer	এখনও কোনো গ্রাহক নেই — নাম লিখুন, তারপর Credit চাপুন
 credit_summary_fmt	{} গ্রাহক · খোলা বাকি {} · অগ্রিম রাখা {}
+credit_summary_one	1 গ্রাহক · খোলা বাকি {} · অগ্রিম রাখা {}
 recent_label	সাম্প্রতিক:
 kot_new_waiting	নতুন — অপেক্ষায়
 kot_preparing	তৈরি হচ্ছে
@@ -573,7 +574,9 @@ drafts_empty	এখনও কোনো খসড়া নেই।
 drafts_card_kind	খসড়া
 drafts_card_no_lines	কোনো আইটেম নেই
 drafts_card_lines	আইটেম
+drafts_card_one_line	1 আইটেম
 drafts_summary_fmt	{n}টি খোলা খসড়া
+drafts_summary_one	1টি খোলা খসড়া
 drafts_cols_fmt	{n} কলাম
 note_gstin_ph	নোট / GSTIN / চুক্তির রিমাইন্ডার
 notes_attach_party	নোট ও সংযুক্তি (বাছাই করা পার্টি)
@@ -687,6 +690,7 @@ pair_intro	সার্ভার খুঁজুন, অথবা তার ঠ�
 pair_resume_hint	আগেই জোড়া লাগানো আছে — আপনার দোকানের PIN দিন, অথবা অন্য দোকান জুড়তে “এই দোকান ভুলে যান” চাপুন।
 queue_waiting	দোকানে পৌঁছানোর অপেক্ষায় ({n}):
 queue_tries	{n} বার চেষ্টা · শেষ উত্তর: {e}
+queue_tries_one	1 বার চেষ্টা · শেষ উত্তর: {e}
 save_backup_copy	ব্যাকআপের কপি সংরক্ষণ…
 backup_copy_saved	ব্যাকআপ কপি সংরক্ষিত — এটি এই ডিভাইসের বাইরে রাখুন (USB স্টিক বা অন্য ডিভাইস)
 backup_copy_overdue	{n} দিন ধরে কোনো ব্যাকআপ কপি এই ডিভাইসের বাইরে যায়নি — সেটিংস → ব্যাকআপ
@@ -1241,6 +1245,7 @@ choose_table	টেবিল বেছে নিন
 change_table	টেবিল বদলান
 pick_table_banner	এই অর্ডারের জন্য টেবিল বেছে নিন
 items_word	আইটেম
+items_one	1 আইটেম
 items_section	আইটেম
 back_to_order	অর্ডারে ফিরুন
 new_items_head	এখনও পাঠানো হয়নি
@@ -1275,6 +1280,7 @@ creating_server	সার্ভার তৈরি হচ্ছে…
 setup_restoring	ব্যাকআপ পুনরুদ্ধার হচ্ছে…
 setup_restored	পুনরুদ্ধার হয়েছে — সেই ব্যাকআপের মালিক PIN দিয়ে আনলক করুন।
 restore_pictures_missing	এই ব্যাকআপে কোনো ছবি বা সংযুক্ত ফাইল নেই: {n}টি নেই। Khaynjo Cloud যা রাখে তা ফিরিয়ে আনে; দোকানের সেটআপ ফাইল শুধু ছবি ফিরিয়ে আনে।
+restore_pictures_missing_one	এই ব্যাকআপে কোনো ছবি বা সংযুক্ত ফাইল নেই: 1টি নেই। Khaynjo Cloud যা রাখে তা ফিরিয়ে আনে; দোকানের সেটআপ ফাইল শুধু ছবি ফিরিয়ে আনে।
 cloud_restore_files_missing	{n}টি সংযুক্ত ফাইল ফিরে আসেনি: সেগুলো কখনো Khaynjo Cloud-এ সংরক্ষিত হয়নি।
 split_help	একজন অতিথি যে পদের দাম দেবেন সেগুলো চাপুন · {n}টি বাছা
 split_send_first	আগে KOT পাঠান — শুধু রান্নাঘরে যাওয়া পদ আলাদা বিলে যেতে পারে
@@ -1289,11 +1295,13 @@ printer_mode_first	যেটা আগে চলে
 printer_mode_all	সবগুলোতে ছাপুন
 kot_show_area	এলাকা
 dishes_n	{n}টি পদ
+dishes_one	1টি পদ
 recipe_ph	রেসিপি (ঐচ্ছিক) — এক প্লেটে লাগে: Rice=0.2, Paneer=0.15
 reorder_ph	এতে পৌঁছালে আরও কিনুন
 set_reorder	পুনরায় অর্ডারের মাত্রা ঠিক করুন
 low_stock_alert	কমে আসছে — শীঘ্রই কিনুন: {items}
 unpriced_note	আপনার মেনুর {n}টি পদের এখনও দাম নেই — দাম না দেওয়া পর্যন্ত সেগুলো 0-তে বিল হবে।
+unpriced_note_one	আপনার মেনুর 1টি পদের এখনও দাম নেই — দাম না দেওয়া পর্যন্ত সেটি 0-তে বিল হবে।
 show_unpriced	শুধু দামহীন পদ দেখান
 show_all_dishes	সব পদ দেখান
 role_waiter	ওয়েটার
@@ -1351,9 +1359,11 @@ msg_welcome_note	স্বাগতম, {name} · {note}
 msg_welcome	স্বাগতম, {name}
 msg_pins_locked_for	অনেকবার ভুল PIN — {secs} সেকেন্ডের জন্য লক
 msg_wrong_owner_pin	মালিকের PIN ভুল — আর {left} বার চেষ্টা বাকি
+msg_wrong_owner_pin_one	মালিকের PIN ভুল — আর 1 বার চেষ্টা বাকি
 msg_add_staff_first	আগে «দল»-এ কর্মী যোগ করুন, অথবা মালিক হিসেবে আনলক করুন
 msg_selected_staff	বাছাই করা কর্মী
 msg_wrong_pin_for	{who}: PIN ভুল — আর {left} বার চেষ্টা বাকি
+msg_wrong_pin_for_one	{who}: PIN ভুল — আর 1 বার চেষ্টা বাকি
 msg_owner_new_pin_first	আগে মালিককে নতুন PIN সেট করতে হবে
 msg_wrong_login	লগইন আইডি বা পাসওয়ার্ড ভুল
 msg_pair_this_device_first	আগে এই ডিভাইসটি দোকানের সাথে জোড়া লাগান
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	ক্লাউডের সঙ্গে সম্পূর�
 msg_cloud_sync_in_progress	সিঙ্ক চলছে…
 msg_cloud_paused_after_wipe	মোছার পরে সিঙ্ক থামানো আছে — «ব্যাকআপ»-এ «ফিরিয়ে আনুন» বা «নতুন করে শুরু করুন» বেছে নিন।
 msg_cloud_not_backed_up	{n}টি পরিবর্তনের এখনো ব্যাকআপ হয়নি।
+msg_cloud_one_not_backed_up	1টি পরিবর্তনের এখনো ব্যাকআপ হয়নি।
 msg_cloud_waiting_to_apply	ক্লাউডের {n}টি পরিবর্তন প্রয়োগের অপেক্ষায়।
+msg_cloud_one_waiting_to_apply	ক্লাউডের 1টি পরিবর্তন প্রয়োগের অপেক্ষায়।
 msg_cloud_unsent_and_waiting	এখানে {unsent}টি পাঠানো হয়নি, ক্লাউড থেকে {n}টি প্রয়োগের অপেক্ষায়।
 msg_cloud_sync_sent_received	ক্লাউড সিঙ্ক: পাঠানো {n} · পাওয়া {total} · {state}
 msg_cloud_plan_live_size	লাইভ ক্লাউড · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	ক্লাউড কপিতে কাজ চলছে�
 msg_cloud_clear_already	ক্লাউড কপি ওই তারিখ পর্যন্ত আগেই মোছা হয়েছে।
 msg_cloud_clear_date	তারিখ YYYY-MM-DD হিসেবে দিন।
 msg_cloud_clear_done	{day}-এর আগের ক্লাউড ইতিহাস মোছা হয়েছে: {n}টি এন্ট্রি সরানো হয়েছে, {mb} MB খালি হয়েছে। এই ডিভাইস সব রাখে।
+msg_cloud_clear_done_one	{day}-এর আগের ক্লাউড ইতিহাস মোছা হয়েছে: 1টি এন্ট্রি সরানো হয়েছে, {mb} MB খালি হয়েছে। এই ডিভাইস সব রাখে।
 msg_cloud_photos_done	ক্লাউড থেকে {n}টি ছবি মোছা হয়েছে। সেগুলো এই ডিভাইসে থাকে।
+msg_cloud_photos_done_one	ক্লাউড থেকে 1টি ছবি মোছা হয়েছে। সেটি এই ডিভাইসে থাকে।
 msg_cloud_shop_done	ক্লাউড দোকান মোছা হয়েছে। এই দোকান ক্লাউড থেকে সাইন আউট হয়েছে এবং তার খাতা এখানেই রাখে।
 cloud_mode_restore	এখানে ফেরান
 cloud_mode_view	শুধু দেখুন
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	অন্য দোকান
 cloud_view_title	{shop} · শুধু দেখুন
 cloud_view_bills_hint	দিনের বিল, নতুনটি আগে। দেখতে একটিতে ট্যাপ করুন।
 view_takings	{n}টি বিল · {amount}
+view_takings_one	1টি বিল · {amount}
 view_tax_in	এতে কর: {amount}
 view_voided	বাতিল: {n}টি বিল, {amount}
+view_voided_one	বাতিল: 1টি বিল, {amount}
 view_refunded	ফেরত: {n}টি বিল, {amount}
+view_refunded_one	ফেরত: 1টি বিল, {amount}
 view_by_payment	পেমেন্ট অনুযায়ী
 view_sold_most	সবচেয়ে বেশি বিক্রি
 view_no_bills	এই দিনে কোনো বিল নেই।
@@ -2596,6 +2613,7 @@ setup_open_copy	সেটআপ কপি খুলুন…
 setup_copy_banner	এটি {shop}-এর সেটআপ কপি। এতে বিল হয় না এবং এটি কখনও ক্লাউডে যায় না। পরিবর্তন করুন, তারপর সেগুলো ফাইলে সেভ করে দোকানে পাঠান।
 setup_review_title	ফাইলটি কী বদলায় দেখুন
 setup_review_from	{who}-এর কাছ থেকে, {when}-এ তৈরি। ✓ দেওয়া: {m}টির মধ্যে {n}টি পরিবর্তন।
+setup_review_from_one	{who}-এর কাছ থেকে, {when}-এ তৈরি। ✓ দেওয়া: 1টির মধ্যে {n}টি পরিবর্তন।
 setup_review_before	এই ফাইলটি এখানে আগেও লোড হয়েছিল।
 setup_review_open_orders	কিছু অর্ডার খোলা আছে: সেগুলো বন্ধ হওয়ার পরেই ট্যাক্সের হার বদলাবে।
 setup_review_tap	✓ দেওয়া লাইনগুলো প্রয়োগ হবে: ✓ দিতে বা সরাতে লাইনে ট্যাপ করুন। ? দেওয়া লাইন জানতে চায় কোনটি বোঝানো হয়েছে: বেছে নিতে তাতে ট্যাপ করুন।
@@ -2613,11 +2631,13 @@ setup_val_empty	খালি
 setup_val_on	চালু
 setup_val_off	বন্ধ
 setup_applied	সেটআপ লোড হয়েছে ({n}টি পরিবর্তন)। ফিরিয়ে নিতে: সেটিংস → ব্যাকআপ → শেষ সেটআপ ইমপোর্ট ফিরিয়ে নিন।
+setup_applied_one	সেটআপ লোড হয়েছে (1টি পরিবর্তন)। ফিরিয়ে নিতে: সেটিংস → ব্যাকআপ → শেষ সেটআপ ইমপোর্ট ফিরিয়ে নিন।
 setup_saved	সেটআপ ফাইল সেভ হয়েছে।
 setup_save_failed	সেটআপ ফাইল সেভ করা গেল না।
 setup_nothing	এই ফাইলে এই দোকানের কিছুই বদলায় না।
 setup_undone	সেটআপ ইমপোর্ট ফিরিয়ে নেওয়া হয়েছে: {n}টি আগের মতো করা হয়েছে, {k}টি রাখা হয়েছে কারণ সেগুলো পরে বদলেছে।
 setup_first_summary	{who}-এর তৈরি “{shop}”-এর সেটআপ লোড করবেন? এটি এই নতুন দোকানে {n}টি পরিবর্তন করবে: {what}। কর্মীরা পরে আপনার কাছ থেকে PIN পাবে।
+setup_first_summary_one	{who}-এর তৈরি “{shop}”-এর সেটআপ লোড করবেন? এটি এই নতুন দোকানে 1টি পরিবর্তন করবে: {what}। কর্মীরা পরে আপনার কাছ থেকে PIN পাবে।
 setup_load_it	লোড করুন
 setup_copy_opened	{shop}-এর সেটআপ কপি খোলা হয়েছে। এর জন্য একটি PIN বেছে নিন, পরিবর্তন করুন, তারপর সেটিংস → ব্যাকআপ-এ সেগুলো ফাইলে সেভ করুন।
 setup_copy_name	{shop} (সেটআপ কপি)

@@ -339,6 +339,7 @@ chip_clear_credit	পৰিষ্কাৰ — বাকী দিয়ক ব�
 chip_missing_customer	বাছনি কৰা গ্ৰাহক পোৱা নাই — পুনৰ বাছক
 chip_no_customer	এতিয়ালৈ কোনো গ্ৰাহক নাই — নাম লিখক, তাৰ পিছত Credit টিপক
 credit_summary_fmt	{} গ্ৰাহক · মুকলি বাকী {} · আগধন ৰখা {}
+credit_summary_one	1 গ্ৰাহক · মুকলি বাকী {} · আগধন ৰখা {}
 recent_label	শেহতীয়া:
 kot_new_waiting	নতুন — অপেক্ষাত
 kot_preparing	প্ৰস্তুত হৈ আছে
@@ -573,7 +574,9 @@ drafts_empty	এতিয়াও কোনো খচৰা নাই।
 drafts_card_kind	খচৰা
 drafts_card_no_lines	কোনো বস্তু নাই
 drafts_card_lines	বস্তু
+drafts_card_one_line	1 বস্তু
 drafts_summary_fmt	{n}টা খোলা খচৰা
+drafts_summary_one	1টা খোলা খচৰা
 drafts_cols_fmt	{n} স্তম্ভ
 note_gstin_ph	টোকা / GSTIN / চুক্তি স্মাৰক
 notes_attach_party	টোকা আৰু সংলগ্ন (বাছনি কৰা পাৰ্টি)
@@ -687,6 +690,7 @@ pair_intro	চাৰ্ভাৰ বিচাৰক, নহয় ইয়া�
 pair_resume_hint	আগতেই যোৰ কৰা আছে — আপোনাৰ দোকানৰ PIN দিয়ক, বা আন দোকান যোৰ কৰিবলৈ “এই দোকান পাহৰক” টিপক।
 queue_waiting	দোকানত পাবলৈ অপেক্ষাত ({n}):
 queue_tries	{n} বাৰ চেষ্টা · শেষ উত্তৰ: {e}
+queue_tries_one	1 বাৰ চেষ্টা · শেষ উত্তৰ: {e}
 save_backup_copy	বেকআপৰ কপি সংৰক্ষণ কৰক…
 backup_copy_saved	বেকআপ কপি সংৰক্ষিত — ইয়াক এই ডিভাইচৰ বাহিৰত ৰাখক (USB ষ্টিক বা আন ডিভাইচ)
 backup_copy_overdue	{n} দিনৰ পৰা কোনো বেকআপ কপি এই ডিভাইচৰ বাহিৰলৈ যোৱা নাই — ছেটিংছ → বেকআপ
@@ -1241,6 +1245,7 @@ choose_table	টেবুল বাছক
 change_table	টেবুল সলনি কৰক
 pick_table_banner	এই অৰ্ডাৰৰ বাবে টেবুল বাছক
 items_word	বস্তু
+items_one	1 বস্তু
 items_section	বস্তু
 back_to_order	অৰ্ডাৰলৈ উভতি যাওক
 new_items_head	এতিয়াও পঠোৱা হোৱা নাই
@@ -1275,6 +1280,7 @@ creating_server	চাৰ্ভাৰ সৃষ্টি হৈছে…
 setup_restoring	বেকআপ পুনৰুদ্ধাৰ হৈ আছে…
 setup_restored	পুনৰুদ্ধাৰ হ’ল — সেই বেকআপৰ মালিক PIN ৰে আনলক কৰক।
 restore_pictures_missing	এই বেকআপত কোনো ফটো বা সংলগ্ন ফাইল নাই: {n}টা নাই। Khaynjo Cloud এ যি ৰাখে সেয়া ঘূৰাই আনে; দোকানৰ ছেটআপ ফাইলে কেৱল ফটো ঘূৰাই আনে।
+restore_pictures_missing_one	এই বেকআপত কোনো ফটো বা সংলগ্ন ফাইল নাই: 1টা নাই। Khaynjo Cloud এ যি ৰাখে সেয়া ঘূৰাই আনে; দোকানৰ ছেটআপ ফাইলে কেৱল ফটো ঘূৰাই আনে।
 cloud_restore_files_missing	{n}টা সংলগ্ন ফাইল ঘূৰি নাহিল: সেইবোৰ কেতিয়াও Khaynjo Cloud ত সাঁচি থোৱা হোৱা নাছিল।
 split_help	এজন অতিথিয়ে দিব লগা ব্যঞ্জন টিপক · {n}টা বাছা
 split_send_first	প্ৰথমে KOT পঠিয়াওক — কেৱল পাকঘৰলৈ যোৱা ব্যঞ্জনহে পৃথক বিললৈ যায়
@@ -1289,11 +1295,13 @@ printer_mode_first	যিটো প্ৰথমে চলে
 printer_mode_all	সকলোতে ছপাওক
 kot_show_area	এলেকা
 dishes_n	{n}টা ব্যঞ্জন
+dishes_one	1টা ব্যঞ্জন
 recipe_ph	ৰেচিপি (ঐচ্ছিক) — এখন প্লেটত লাগে: Rice=0.2, Paneer=0.15
 reorder_ph	ইমানত আৰু কিনক
 set_reorder	পুনৰ অৰ্ডাৰৰ স্তৰ ঠিক কৰক
 low_stock_alert	কমি আহিছে — সোনকালে কিনক: {items}
 unpriced_note	আপোনাৰ মেনুৰ {n}টা ব্যঞ্জনৰ এতিয়াও দাম নাই — দাম নিদিয়ালৈকে সেইবোৰ 0ত বিল হ'ব।
+unpriced_note_one	আপোনাৰ মেনুৰ 1টা ব্যঞ্জনৰ এতিয়াও দাম নাই — দাম নিদিয়ালৈকে সেইটো 0ত বিল হ'ব।
 show_unpriced	কেৱল দাম নথকা ব্যঞ্জন দেখুৱাওক
 show_all_dishes	সকলো ব্যঞ্জন দেখুৱাওক
 role_waiter	ৱেটাৰ
@@ -1351,9 +1359,11 @@ msg_welcome_note	স্বাগতম, {name} · {note}
 msg_welcome	স্বাগতম, {name}
 msg_pins_locked_for	বহুবাৰ ভুল PIN — {secs} ছেকেণ্ডৰ বাবে লক
 msg_wrong_owner_pin	মালিকৰ PIN ভুল — আৰু {left} বাৰ চেষ্টা বাকী
+msg_wrong_owner_pin_one	মালিকৰ PIN ভুল — আৰু 1 বাৰ চেষ্টা বাকী
 msg_add_staff_first	প্ৰথমে «দল»ত কৰ্মচাৰী যোগ কৰক, নহয় মালিক হিচাপে আনলক কৰক
 msg_selected_staff	বাছনি কৰা কৰ্মচাৰী
 msg_wrong_pin_for	{who}: PIN ভুল — আৰু {left} বাৰ চেষ্টা বাকী
+msg_wrong_pin_for_one	{who}: PIN ভুল — আৰু 1 বাৰ চেষ্টা বাকী
 msg_owner_new_pin_first	প্ৰথমে মালিকে নতুন PIN ছেট কৰিব লাগিব
 msg_wrong_login	লগইন আইডি বা পাছৱৰ্ড ভুল
 msg_pair_this_device_first	প্ৰথমে এই ডিভাইচটো দোকানৰ সৈতে যোৰ কৰক
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	ক্লাউডৰ সৈতে সম্পূৰ্ণ 
 msg_cloud_sync_in_progress	ছিংক চলি আছে…
 msg_cloud_paused_after_wipe	মচাৰ পিছত ছিংক ৰখোৱা হৈছে — «বেকআপ»ত «পুনৰুদ্ধাৰ কৰক» বা «নতুনকৈ আৰম্ভ কৰক» বাছক।
 msg_cloud_not_backed_up	{n}টা সলনিৰ এতিয়াও বেকআপ হোৱা নাই।
+msg_cloud_one_not_backed_up	1টা সলনিৰ এতিয়াও বেকআপ হোৱা নাই।
 msg_cloud_waiting_to_apply	ক্লাউডৰ {n}টা সলনি প্ৰয়োগৰ অপেক্ষাত আছে।
+msg_cloud_one_waiting_to_apply	ক্লাউডৰ 1টা সলনি প্ৰয়োগৰ অপেক্ষাত আছে।
 msg_cloud_unsent_and_waiting	ইয়াত {unsent}টা পঠোৱা হোৱা নাই, ক্লাউডৰ পৰা {n}টা প্ৰয়োগৰ অপেক্ষাত।
 msg_cloud_sync_sent_received	ক্লাউড ছিংক: পঠোৱা {n} · পোৱা {total} · {state}
 msg_cloud_plan_live_size	লাইভ ক্লাউড · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	ক্লাউড কপিত কাম চলি আছ
 msg_cloud_clear_already	ক্লাউড কপি সেই তাৰিখলৈকে ইতিমধ্যে মচা হৈছে।
 msg_cloud_clear_date	তাৰিখ YYYY-MM-DD হিচাপে দিয়ক।
 msg_cloud_clear_done	{day}ৰ আগৰ ক্লাউড ইতিহাস মচা হ'ল: {n}টা এণ্ট্ৰি আঁতৰোৱা হ'ল, {mb} MB মুকলি হ'ল। এই ডিভাইচে সকলো ৰাখে।
+msg_cloud_clear_done_one	{day}ৰ আগৰ ক্লাউড ইতিহাস মচা হ'ল: 1টা এণ্ট্ৰি আঁতৰোৱা হ'ল, {mb} MB মুকলি হ'ল। এই ডিভাইচে সকলো ৰাখে।
 msg_cloud_photos_done	ক্লাউডৰ পৰা {n}খন ফটো মচা হ'ল। সেইবোৰ এই ডিভাইচত থাকে।
+msg_cloud_photos_done_one	ক্লাউডৰ পৰা 1খন ফটো মচা হ'ল। সেইখন এই ডিভাইচত থাকে।
 msg_cloud_shop_done	ক্লাউড দোকান মচা হ'ল। এই দোকান ক্লাউডৰ পৰা চাইন আউট হ'ল আৰু ইয়াৰ হিচাপ ইয়াতে থাকে।
 cloud_mode_restore	ইয়াতে পুনৰুদ্ধাৰ
 cloud_mode_view	কেৱল চোৱা
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	আন দোকান
 cloud_view_title	{shop} · কেৱল চোৱা
 cloud_view_bills_hint	দিনটোৰ বিল, শেহতীয়াটো প্ৰথমে। চাবলৈ এখনত টিপক।
 view_takings	{n}খন বিল · {amount}
+view_takings_one	1খন বিল · {amount}
 view_tax_in	ইয়াত থকা কৰ: {amount}
 view_voided	বাতিল: {n}খন বিল, {amount}
+view_voided_one	বাতিল: 1খন বিল, {amount}
 view_refunded	ঘূৰাই দিয়া: {n}খন বিল, {amount}
+view_refunded_one	ঘূৰাই দিয়া: 1খন বিল, {amount}
 view_by_payment	পৰিশোধ অনুসৰি
 view_sold_most	সৰ্বাধিক বিক্ৰী
 view_no_bills	এই দিনত কোনো বিল নাই।
@@ -2596,6 +2613,7 @@ setup_open_copy	এটা ছেটআপ কপি খোলক…
 setup_copy_banner	এইটো {shop}ৰ এটা ছেটআপ কপি। ই কোনো বিল নলয় আৰু কেতিয়াও ক্লাউডলৈ নাযায়। সলনিবোৰ কৰক, তাৰ পিছত সেইবোৰ ফাইল হিচাপে ছেভ কৰি দোকানলৈ পঠিয়াওক।
 setup_review_title	ফাইলে কি সলনি কৰে চাওক
 setup_review_from	{who}ৰ পৰা, বনোৱা {when}। ✓ চিহ্নিত: {m}টা সলনিৰ ভিতৰত {n}টা।
+setup_review_from_one	{who}ৰ পৰা, বনোৱা {when}। ✓ চিহ্নিত: 1টা সলনিৰ ভিতৰত {n}টা।
 setup_review_before	এই ফাইলটো আগতেও ইয়াত ল'ড কৰা হৈছিল।
 setup_review_open_orders	কিছুমান অৰ্ডাৰ খোলা আছে: সেইবোৰ বন্ধ হোৱাৰ পিছতহে কৰৰ হাৰ সলনি হ'ব।
 setup_review_tap	✓ থকা শাৰীবোৰ প্ৰয়োগ কৰা হ'ব: ✓ যোগ বা আঁতৰাবলৈ এটা শাৰীত টিপক। ? থকা শাৰীয়ে কোনটো বুজোৱা হৈছে সোধে: বাছিবলৈ তাত টিপক।
@@ -2613,11 +2631,13 @@ setup_val_empty	খালী
 setup_val_on	অন
 setup_val_off	অফ
 setup_applied	ছেটআপ ল'ড হ'ল ({n}টা সলনি)। পূৰ্বৱত কৰিবলৈ: ছেটিংছ → বেকআপ → শেষৰ ছেটআপ আমদানি পূৰ্বৱত কৰক।
+setup_applied_one	ছেটআপ ল'ড হ'ল (1টা সলনি)। পূৰ্বৱত কৰিবলৈ: ছেটিংছ → বেকআপ → শেষৰ ছেটআপ আমদানি পূৰ্বৱত কৰক।
 setup_saved	ছেটআপ ফাইল ছেভ হ'ল।
 setup_save_failed	ছেটআপ ফাইল ছেভ কৰিব পৰা নগ'ল।
 setup_nothing	এই ফাইলৰ একোৱেই এই দোকান সলনি নকৰে।
 setup_undone	ছেটআপ আমদানি পূৰ্বৱত কৰা হ'ল: {n}টা ঘূৰাই দিয়া হ'ল, {k}টা ৰখা হ'ল কাৰণ সেইবোৰ পিছত সলনি হৈছে।
 setup_first_summary	{who}য়ে সাজু কৰা “{shop}”ৰ ছেটআপ ল'ড কৰিবনে? ই এই নতুন দোকানত {n}টা সলনি কৰিব: {what}। কৰ্মচাৰীসকলে পিছত আপোনাৰ পৰা তেওঁলোকৰ PIN পাব।
+setup_first_summary_one	{who}য়ে সাজু কৰা “{shop}”ৰ ছেটআপ ল'ড কৰিবনে? ই এই নতুন দোকানত 1টা সলনি কৰিব: {what}। কৰ্মচাৰীসকলে পিছত আপোনাৰ পৰা তেওঁলোকৰ PIN পাব।
 setup_load_it	ল'ড কৰক
 setup_copy_opened	{shop}ৰ ছেটআপ কপি খোলা হ'ল। ইয়াৰ বাবে এটা PIN বাছক, সলনিবোৰ কৰক, তাৰ পিছত ছেটিংছ → বেকআপত সেইবোৰ ফাইল হিচাপে ছেভ কৰক।
 setup_copy_name	{shop} (ছেটআপ কপি)

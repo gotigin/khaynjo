@@ -339,6 +339,7 @@ chip_clear_credit	təmizlə — Kredit və ya avans al
 chip_missing_customer	Seçilmiş müştəri yoxdur — yenidən seçin
 chip_no_customer	Hələ müştəri yoxdur — ad yazın, sonra Kreditə toxunun
 credit_summary_fmt	{} müştəri · açıq kredit {} · saxlanılan avanslar {}
+credit_summary_one	1 müştəri · açıq kredit {} · saxlanılan avanslar {}
 recent_label	Son:
 kot_new_waiting	YENİ — gözləyir
 kot_preparing	HAZIRLANIR
@@ -573,7 +574,9 @@ drafts_empty	Hələ qaralama yoxdur.
 drafts_card_kind	Qaralama
 drafts_card_no_lines	Sətir yoxdur
 drafts_card_lines	sətir
+drafts_card_one_line	1 sətir
 drafts_summary_fmt	{n} açıq qaralama
+drafts_summary_one	1 açıq qaralama
 drafts_cols_fmt	{n} sütun
 note_gstin_ph	Qeyd / GSTIN / müqavilə xatırlatması
 notes_attach_party	Qeydlər və əlavələr (seçilmiş tərəf)
@@ -687,6 +690,7 @@ pair_intro	Serveri tapın və ya onun ünvanını və qoşulma kodunu yazın.
 pair_resume_hint	Artıq qoşulub — mağazanızın PIN kodunu daxil edin və ya başqasına qoşulmaq üçün “Bu mağazanı unut” düyməsinə toxunun.
 queue_waiting	Mağazaya çatmağı gözləyir ({n}):
 queue_tries	{n} dəfə cəhd olundu · son cavab: {e}
+queue_tries_one	1 dəfə cəhd olundu · son cavab: {e}
 save_backup_copy	Ehtiyat nüsxə saxla…
 backup_copy_saved	Ehtiyat nüsxə saxlandı — onu bu cihazdan kənarda saxlayın (USB yaddaş və ya başqa cihaz)
 backup_copy_overdue	{n} gündür bu cihazdan ehtiyat nüsxə çıxmayıb — Ayarlar → Ehtiyat nüsxə
@@ -1241,6 +1245,7 @@ choose_table	Masa seçin
 change_table	Masanı dəyiş
 pick_table_banner	Bu sifariş üçün masa seçin
 items_word	məhsul
+items_one	1 məhsul
 items_section	Məhsullar
 back_to_order	Sifarişə qayıt
 new_items_head	Hələ göndərilməyib
@@ -1275,6 +1280,7 @@ creating_server	Server yaradılır…
 setup_restoring	Ehtiyat bərpa olunur…
 setup_restored	Bərpa olundu — həmin ehtiyatdakı Sahib PIN ilə kilidi açın.
 restore_pictures_missing	Bu ehtiyat nüsxədə foto və ya əlavə edilmiş fayl yoxdur: {n} çatışmır. Khaynjo Cloud saxladığını qaytarır; mağaza quraşdırma faylı yalnız fotoları qaytarır.
+restore_pictures_missing_one	Bu ehtiyat nüsxədə foto və ya əlavə edilmiş fayl yoxdur: 1 çatışmır. Khaynjo Cloud saxladığını qaytarır; mağaza quraşdırma faylı yalnız fotoları qaytarır.
 cloud_restore_files_missing	{n} əlavə edilmiş fayl geri qayıtmadı: onlar heç vaxt Khaynjo Cloud-da saxlanmayıb.
 split_help	Bir qonağın ödədiyi yeməklərə toxunun · {n} seçildi
 split_send_first	Əvvəlcə KOT göndərin — ayrı hesaba yalnız mətbəxin aldığı yeməklər gedə bilər
@@ -1289,11 +1295,13 @@ printer_mode_first	Birinci işləyən
 printer_mode_all	Hamısına çap et
 kot_show_area	Zona
 dishes_n	{n} yemək
+dishes_one	1 yemək
 recipe_ph	Resept (istəyə bağlı) — bir porsiya işlədir: Rice=0.2, Paneer=0.15
 reorder_ph	Bu səviyyədə yenidən al
 set_reorder	Yenidən alma səviyyəsini qoy
 low_stock_alert	Azalır — tezliklə alın: {items}
 unpriced_note	Menyunuzda {n} yeməyin hələ qiyməti yoxdur — qoyana qədər 0 ilə hesablanır.
+unpriced_note_one	Menyunuzda 1 yeməyin hələ qiyməti yoxdur — qoyana qədər 0 ilə hesablanır.
 show_unpriced	Yalnız qiyməti olmayan yeməkləri göstər
 show_all_dishes	Bütün yeməkləri göstər
 role_waiter	Ofisiant
@@ -1351,9 +1359,11 @@ msg_welcome_note	Xoş gəldiniz, {name} · {note}
 msg_welcome	Xoş gəldiniz, {name}
 msg_pins_locked_for	Çox sayda yanlış PIN — {secs} saniyəlik kilidləndi
 msg_wrong_owner_pin	Yanlış Sahib PIN-i — {left} cəhd qaldı
+msg_wrong_owner_pin_one	Yanlış Sahib PIN-i — 1 cəhd qaldı
 msg_add_staff_first	Əvvəlcə «Heyət» bölməsində işçi əlavə edin və ya Sahib kimi kilidi açın
 msg_selected_staff	seçilmiş işçi
 msg_wrong_pin_for	Yanlış PIN: {who} — {left} cəhd qaldı
+msg_wrong_pin_for_one	Yanlış PIN: {who} — 1 cəhd qaldı
 msg_owner_new_pin_first	Əvvəlcə Sahib yeni PIN təyin etməlidir
 msg_wrong_login	Yanlış istifadəçi adı və ya parol
 msg_pair_this_device_first	Əvvəlcə bu cihazı mağazaya qoşun
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	Buludla tam uyğunlaşdırılıb.
 msg_cloud_sync_in_progress	Sinxronizasiya gedir…
 msg_cloud_paused_after_wipe	Silinmədən sonra sinxronizasiya dayandırılıb — «Ehtiyat nüsxə» bölməsində «Bərpa et» və ya «Sıfırdan başla» seçin.
 msg_cloud_not_backed_up	{n} dəyişikliyin hələ ehtiyat nüsxəsi çıxarılmayıb.
+msg_cloud_one_not_backed_up	1 dəyişikliyin hələ ehtiyat nüsxəsi çıxarılmayıb.
 msg_cloud_waiting_to_apply	{n} bulud dəyişikliyi tətbiq olunmağı gözləyir.
+msg_cloud_one_waiting_to_apply	1 bulud dəyişikliyi tətbiq olunmağı gözləyir.
 msg_cloud_unsent_and_waiting	{unsent} dəyişiklik yerli olaraq göndərilməyib, buluddan {n} dəyişiklik tətbiq olunmağı gözləyir.
 msg_cloud_sync_sent_received	Bulud sinxronizasiyası: göndərildi {n} · alındı {total} · {state}
 msg_cloud_plan_live_size	Canlı bulud · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Bulud nüsxəsi üzərində işlənir…
 msg_cloud_clear_already	Bulud nüsxəsi həmin tarixə qədər artıq təmizlənib.
 msg_cloud_clear_date	Tarixi YYYY-MM-DD kimi daxil edin.
 msg_cloud_clear_done	{day} tarixindən əvvəlki bulud tarixçəsi təmizləndi: {n} qeyd silindi, {mb} MB boşaldı. Bu cihaz hamısını saxlayır.
+msg_cloud_clear_done_one	{day} tarixindən əvvəlki bulud tarixçəsi təmizləndi: 1 qeyd silindi, {mb} MB boşaldı. Bu cihaz hamısını saxlayır.
 msg_cloud_photos_done	Buluddan {n} şəkil silindi. Onlar bu cihazda qalır.
+msg_cloud_photos_done_one	Buluddan 1 şəkil silindi. O bu cihazda qalır.
 msg_cloud_shop_done	Bulud mağazası silindi. Bu mağaza buluddan çıxış etdi və kitablarını burada saxlayır.
 cloud_mode_restore	Burada bərpa et
 cloud_mode_view	Yalnız bax
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Digər mağazalar
 cloud_view_title	{shop} · yalnız bax
 cloud_view_bills_hint	Günün çekləri, ən yenisi əvvəl. Görmək üçün birinə toxunun.
 view_takings	{n} çek · {amount}
+view_takings_one	1 çek · {amount}
 view_tax_in	İçindəki vergi: {amount}
 view_voided	Ləğv edilib: {n} çek, {amount}
+view_voided_one	Ləğv edilib: 1 çek, {amount}
 view_refunded	Geri qaytarılıb: {n} çek, {amount}
+view_refunded_one	Geri qaytarılıb: 1 çek, {amount}
 view_by_payment	Ödənişə görə
 view_sold_most	Ən çox satılan
 view_no_bills	Bu gün çek yoxdur.
@@ -2596,6 +2613,7 @@ setup_open_copy	Quraşdırma nüsxəsini aç…
 setup_copy_banner	Bu, {shop} üçün quraşdırma nüsxəsidir. Hesab qəbul etmir və heç vaxt buluda getmir. Dəyişiklikləri edin, sonra onları fayl kimi saxlayıb mağazaya göndərin.
 setup_review_title	Faylın nəyi dəyişdiyini yoxlayın
 setup_review_from	{who} tərəfindən, {when} hazırlanıb. ✓ işarəli: {m} dəyişiklikdən {n}.
+setup_review_from_one	{who} tərəfindən, {when} hazırlanıb. ✓ işarəli: 1 dəyişiklikdən {n}.
 setup_review_before	Bu fayl əvvəllər burada yüklənib.
 setup_review_open_orders	Bəzi sifarişlər açıqdır: vergi dərəcələri yalnız onlar bağlandıqdan sonra dəyişir.
 setup_review_tap	✓ olan sətirlər tətbiq olunacaq: ✓ əlavə etmək və ya silmək üçün sətrə toxunun. ? olan sətir hansının nəzərdə tutulduğunu soruşur: seçmək üçün ona toxunun.
@@ -2613,11 +2631,13 @@ setup_val_empty	boş
 setup_val_on	açıq
 setup_val_off	bağlı
 setup_applied	Quraşdırma yükləndi ({n} dəyişiklik). Geri almaq üçün: Ayarlar → Ehtiyat nüsxə → Son quraşdırma idxalını geri al.
+setup_applied_one	Quraşdırma yükləndi (1 dəyişiklik). Geri almaq üçün: Ayarlar → Ehtiyat nüsxə → Son quraşdırma idxalını geri al.
 setup_saved	Quraşdırma faylı saxlanıldı.
 setup_save_failed	Quraşdırma faylını saxlamaq mümkün olmadı.
 setup_nothing	Bu fayldakı heç nə bu mağazanı dəyişmir.
 setup_undone	Quraşdırma idxalı geri alındı: {n} geri qaytarıldı, {k} sonradan dəyişdiyi üçün saxlanıldı.
 setup_first_summary	{who} tərəfindən hazırlanmış “{shop}” quraşdırması yüklənsin? Bu yeni mağazada {n} dəyişiklik edəcək: {what}. Heyət PIN-lərini sonra sizdən alacaq.
+setup_first_summary_one	{who} tərəfindən hazırlanmış “{shop}” quraşdırması yüklənsin? Bu yeni mağazada 1 dəyişiklik edəcək: {what}. Heyət PIN-lərini sonra sizdən alacaq.
 setup_load_it	Yüklə
 setup_copy_opened	{shop} quraşdırma nüsxəsi açıldı. Onun üçün PIN seçin, dəyişiklikləri edin, sonra onları Ayarlar → Ehtiyat nüsxə bölməsində fayl kimi saxlayın.
 setup_copy_name	{shop} (quraşdırma nüsxəsi)

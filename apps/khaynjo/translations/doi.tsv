@@ -339,6 +339,7 @@ chip_clear_credit	clear — क्रेडिट देना या अग्�
 chip_missing_customer	चयनित ग्राहक गायब — फिर चुनें
 chip_no_customer	अजें तगर कोई ग्राहक नेईं ऐ — इक नांऽ टाइप करो, फिर क्रेडिट टैप करो
 credit_summary_fmt	{} ग्राहक · खुला क्रेडिट {} · अग्रिम आयोजित {}
+credit_summary_one	1 ग्राहक · खुला क्रेडिट {} · अग्रिम आयोजित {}
 recent_label	हाल ही च:
 kot_new_waiting	NEW — इंतजार करदा ऐ
 kot_preparing	तैयारी करदे
@@ -573,7 +574,9 @@ drafts_empty	अजें कोई ड्राफ्ट नेईं।
 drafts_card_kind	ड्राफ्ट
 drafts_card_no_lines	कोई आइटम नेईं
 drafts_card_lines	आइटम
+drafts_card_one_line	1 आइटम
 drafts_summary_fmt	{n} खु'ल्ले ड्राफ्ट
+drafts_summary_one	1 खु'ल्ला ड्राफ्ट
 drafts_cols_fmt	{n} स्तंभ
 note_gstin_ph	नोट / GSTIN / समझौता याद दिलाओ
 notes_attach_party	नोट ते अटैचमेंट (चयनित ग्राहक जां आपूर्तिकर्ता)
@@ -687,6 +690,7 @@ pair_intro	सर्वर गी ढूंढो, जां उंदा पत
 pair_resume_hint	पैह्लें थमां जुड़े दा ऐ — अपनी दुकान दा PIN पाओ, जां दूई दुकान जोड़ने आस्तै “इस दुकान को भूल जाओ” दबाओ।
 queue_waiting	दुकान पर पहुंचने दा इंतजार ({n}):
 queue_tries	कोशिश कीती {n} बार · आखिरी जवाब: {e}
+queue_tries_one	कोशिश कीती 1 बार · आखिरी जवाब: {e}
 save_backup_copy	इक बैकअप कॉपी बचाओ...
 backup_copy_saved	बैकअप कापी सेव कीती गेई ऐ — इस डिवाइस (यूएसबी स्टिक जां कुसै होर डिवाइस) थमां दूर रक्खो
 backup_copy_overdue	{n} दिनें लेई इस डिवाइस गी कोई बी बैकअप कापी नेईं छड्डी ऐ — सेटिंग्स → बैकअप
@@ -1241,6 +1245,7 @@ choose_table	डाइनिंग टेबल चुनें
 change_table	डाइनिंग टेबल बदलो
 pick_table_banner	इस आर्डर लेई इक डाइनिंग टेबल चुनो
 items_word	मेनू आइटम
+items_one	1 मेनू आइटम
 items_section	आइटम
 back_to_order	वापस आर्डर पर
 new_items_head	अजे तक नहीं भेजा
@@ -1275,6 +1280,7 @@ creating_server	सर्वर बनाना...
 setup_restoring	बैकअप बहाल होआ करदा ऐ…
 setup_restored	बहाल होई गेआ — उस बैकअप दे मालिक PIN कन्नै अनलॉक करो।
 restore_pictures_missing	इस बैकअप च कोई फोटो जां जुड़ी दी फाइल नेईं: {n} गायब न। Khaynjo Cloud जो रखदा ऐ ओह् वापस लेई औंदा ऐ; दुकान दी सेटअप फाइल सिर्फ फोटो वापस लेई औंदी ऐ।
+restore_pictures_missing_one	इस बैकअप च कोई फोटो जां जुड़ी दी फाइल नेईं: 1 गायब ऐ। Khaynjo Cloud जो रखदा ऐ ओह् वापस लेई औंदा ऐ; दुकान दी सेटअप फाइल सिर्फ फोटो वापस लेई औंदी ऐ।
 cloud_restore_files_missing	{n} जुड़ी दी फाइलां वापस नेईं आइयां: एह् कदें बी Khaynjo Cloud च सेव नेईं होइयां।
 split_help	इक मेहमान दा भुगतान करदा ऐ · {n} चुने दा व्यंजन टैप करो
 split_send_first	पैह्ले KOT भेजो — रसोई च जेह्ड़े व्यंजन होंदे न ओह् गै बक्खरे बिल च जाई सकदे न
@@ -1289,11 +1295,13 @@ printer_mode_first	पैह्ले जेह्ड़ा कम्म कर�
 printer_mode_all	सब पर छापें
 kot_show_area	इलाका
 dishes_n	{n} पकवान
+dishes_one	1 पकवान
 recipe_ph	नुस्खा (वैकल्पिक) — इक हिस्से च इस्तेमाल कीता जंदा ऐ: चावल = 0.2, पनीर = 0.15
 reorder_ph	पर और खरीदें
 set_reorder	पुनर्क्रमण स्तर सेट करो
 low_stock_alert	कम चलने — जल्द ही खरीदें: {items}
 unpriced_note	{n} तुंदे मेनू पर व्यंजनें दी अजें तगर कोई कीमत नेईं ऐ — ओह् 0 पर बिल करदे न, जदूं तकर तुस इक सेट नेईं करदे।
+unpriced_note_one	1 तुंदे मेनू पर व्यंजनें दी अजें तगर कोई कीमत नेईं ऐ — ओह् 0 पर बिल करदा ऐ, जदूं तकर तुस इक सेट नेईं करदे।
 show_unpriced	बिना कीमत दे सिर्फ व्यंजन दिखाओ
 show_all_dishes	सारे पकवान दिखाओ
 role_waiter	वेटर
@@ -1351,9 +1359,11 @@ msg_welcome_note	स्वागत ऐ, {name} · {note}
 msg_welcome	स्वागत ऐ, {name}
 msg_pins_locked_for	मतियां बारी गलत PIN — {secs} सेकंड लेई ताला लग्गी गेआ
 msg_wrong_owner_pin	मालिक दा PIN गलत — {left} कोशशां बाकी न
+msg_wrong_owner_pin_one	मालिक दा PIN गलत — 1 कोशश बाकी ऐ
 msg_add_staff_first	पैह्लें टीम च स्टाफ जोड़ो, जां मालिक बनियै अनलॉक करो
 msg_selected_staff	चुने दा स्टाफ
 msg_wrong_pin_for	{who} दा PIN गलत — {left} कोशशां बाकी न
+msg_wrong_pin_for_one	{who} दा PIN गलत — 1 कोशश बाकी ऐ
 msg_owner_new_pin_first	पैह्लें मालिक गी नमां PIN लाना जरूरी ऐ
 msg_wrong_login	लॉगिन जां पासवर्ड गलत
 msg_pair_this_device_first	पैह्लें इस डिवाइस गी दुकान कन्नै जोड़ो
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	क्लाउड कन्नै तालमेल पू
 msg_cloud_sync_in_progress	सिंक चला करदा ऐ…
 msg_cloud_paused_after_wipe	मिटाने परैंत सिंक रुकी गेदा ऐ — "बैकअप लेना" च "बहाल कर दे" जां "ताजा शुरू करो" चुनो।
 msg_cloud_not_backed_up	{n} बदलावें दा अजें बैकअप नेईं होआ।
+msg_cloud_one_not_backed_up	1 बदलाव दा अजें बैकअप नेईं होआ।
 msg_cloud_waiting_to_apply	क्लाउड दे {n} बदलाव लागू होने दी उडीक च न।
+msg_cloud_one_waiting_to_apply	क्लाउड दे 1 बदलाव लागू होने दी उडीक च ऐ।
 msg_cloud_unsent_and_waiting	इस डिवाइस थमां {unsent} बदलाव नेईं भेजे गे, क्लाउड थमां {n} लागू होने दी उडीक च न।
 msg_cloud_sync_sent_received	क्लाउड सिंक: भेजे {n} · हासल {total} · {state}
 msg_cloud_plan_live_size	लाइव क्लाउड · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	क्लाउड कापी पर कम्म चल
 msg_cloud_clear_already	क्लाउड कापी उस तरीक तगर पैह्लें गै मटाई जाई चुकी ऐ।
 msg_cloud_clear_date	तरीक YYYY-MM-DD च पाओ।
 msg_cloud_clear_done	{day} थमां पैह्लें दा क्लाउड इतिहास मटाई दित्ता: {n} एंट्रियां हटाइयां, {mb} MB खाल्ली होए। एह् डिवाइस सब किश रखदा ऐ।
+msg_cloud_clear_done_one	{day} थमां पैह्लें दा क्लाउड इतिहास मटाई दित्ता: 1 एंट्री हटाई, {mb} MB खाल्ली होए। एह् डिवाइस सब किश रखदा ऐ।
 msg_cloud_photos_done	क्लाउड थमां {n} फोटो मटाई दित्तियां। ओह् इस डिवाइस पर रौंह्दियां न।
+msg_cloud_photos_done_one	क्लाउड थमां 1 फोटो मटाई दित्ती। ओह् इस डिवाइस पर रौंह्दी ऐ।
 msg_cloud_shop_done	क्लाउड दुकान मटाई दित्ती। एह् दुकान क्लाउड थमां साइन आउट होई गेई ऐ ते अपनी बही इत्थै रखदी ऐ।
 cloud_mode_restore	इत्थै बापस आन्नो
 cloud_mode_view	सिर्फ दिक्खो
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	होर दुकानां
 cloud_view_title	{shop} · सिर्फ दिक्खो
 cloud_view_bills_hint	दिन दे बिल, नमें पैह्लें। दिक्खने आस्तै इक दबाओ।
 view_takings	{n} बिल · {amount}
+view_takings_one	1 बिल · {amount}
 view_tax_in	इस च टैक्स: {amount}
 view_voided	रद्द: {n} बिल, {amount}
+view_voided_one	रद्द: 1 बिल, {amount}
 view_refunded	बापस कीते: {n} बिल, {amount}
+view_refunded_one	बापस कीते: 1 बिल, {amount}
 view_by_payment	भुगतान मताबक
 view_sold_most	सब्भै थमां मता बिकेआ
 view_no_bills	इस दिन कोई बिल नेईं।
@@ -2596,6 +2613,7 @@ setup_open_copy	सेटअप कॉपी खोह्‌लो…
 setup_copy_banner	एह् {shop} दी सेटअप कॉपी ऐ। एह् बिल नेईं बनांदी ते कदें बी क्लाउड च नेईं जंदी। बदलाव करो, फ्ही उनेंगी फाइल दे रूप च सेव करियै हट्टी गी भेजो।
 setup_review_title	दिक्खो फाइल केह् बदलदी ऐ
 setup_review_from	{who} पासेआ, {when} बनाई गेई। ✓ लग्गे दे: {m} चा {n} बदलाव।
+setup_review_from_one	{who} पासेआ, {when} बनाई गेई। ✓ लग्गे दे: 1 चा {n} बदलाव।
 setup_review_before	एह् फाइल इत्थें पैह्‌लें बी लोड होई ही।
 setup_review_open_orders	किश आर्डर खु’ल्ले न: कर दरां उंदे बंद होने परैंत गै बदलङन।
 setup_review_tap	✓ आह्‌लियां लाइनां लागू होङन: कुसै लाइन पर टैप करियै उसदा ✓ लाओ जां हटाओ। ? आह्‌ली लाइन पुछदी ऐ जे केह्‌ड़ी गल्ल ऐ: चुनने आस्तै उस पर टैप करो।
@@ -2613,11 +2631,13 @@ setup_val_empty	खाली
 setup_val_on	चालू
 setup_val_off	बंद
 setup_applied	सेटअप लोड होई गेआ ({n} बदलाव)। वापस लैने आस्तै: सेटिंग्स → बैकअप → पिछला सेटअप इंपोर्ट वापस लैओ।
+setup_applied_one	सेटअप लोड होई गेआ (1 बदलाव)। वापस लैने आस्तै: सेटिंग्स → बैकअप → पिछला सेटअप इंपोर्ट वापस लैओ।
 setup_saved	सेटअप फाइल सेव होई गेई।
 setup_save_failed	सेटअप फाइल सेव नेईं होई सकी।
 setup_nothing	इस फाइल च कोई चीज इस हट्टी गी नेईं बदलदी।
 setup_undone	सेटअप इंपोर्ट वापस लेई लेआ: {n} पैह्‌लें आंगर कीते, {k} रक्खे की जे ओह् उसदे बाद बदली गे हे।
 setup_first_summary	{who} दा तैयार कीता दा “{shop}” दा सेटअप लोड करना ऐ? एह् इस नमीं हट्टी च {n} बदलाव करदा ऐ: {what}। स्टाफ गी उंदे PIN बाद च तुंदे कोला मिलङन।
+setup_first_summary_one	{who} दा तैयार कीता दा “{shop}” दा सेटअप लोड करना ऐ? एह् इस नमीं हट्टी च 1 बदलाव करदा ऐ: {what}। स्टाफ गी उंदे PIN बाद च तुंदे कोला मिलङन।
 setup_load_it	लोड करो
 setup_copy_opened	{shop} दी सेटअप कॉपी खु’ल्ली गेई। इसदे आस्तै इक PIN चुनो, बदलाव करो, फ्ही उनेंगी सेटिंग्स → बैकअप च फाइल दे रूप च सेव करो।
 setup_copy_name	{shop} (सेटअप कॉपी)

@@ -9643,6 +9643,12 @@ script_mod! {
                                                 amend_pay_card := SegBtn{text: "Card"}
                                                 amend_pay_card_on := SegBtnOn{text: "Card" visible: false}
                                             }
+                                            // Only for a sale taken on credit (its ledger line follows
+                                            // the amended total); a cash sale cannot become credit here.
+                                            amend_pay_credit_box := View{width: Fixed(76.) height: Fit flow: Overlay visible: false
+                                                amend_pay_credit := SegBtn{text: "Credit"}
+                                                amend_pay_credit_on := SegBtnOn{text: "Credit" visible: false}
+                                            }
                                         }
                                     }
                                     reason_input := FieldInput{

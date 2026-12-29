@@ -339,6 +339,7 @@ chip_clear_credit	тазалау — Несие немесе аванс алу
 chip_missing_customer	Таңдалған клиент жоқ — қайта таңдаңыз
 chip_no_customer	Әлі клиент жоқ — ат жазып, Несиені түртіңіз
 credit_summary_fmt	{} клиент · ашық несие {} · ұсталған аванс {}
+credit_summary_one	1 клиент · ашық несие {} · ұсталған аванс {}
 recent_label	Жақындағы:
 kot_new_waiting	ЖАҢА — күтуде
 kot_preparing	ДАЙЫНДАЛУДА
@@ -573,7 +574,9 @@ drafts_empty	Әзірге нобайлар жоқ.
 drafts_card_kind	Нобай
 drafts_card_no_lines	Жолдар жоқ
 drafts_card_lines	жол
+drafts_card_one_line	1 жол
 drafts_summary_fmt	{n} ашық нобай
+drafts_summary_one	1 ашық нобай
 drafts_cols_fmt	{n} баған
 note_gstin_ph	Ескертпе / GSTIN / келісім еске салуы
 notes_attach_party	Ескертпелер мен тіркемелер (таңдалған контрагент)
@@ -687,6 +690,7 @@ pair_intro	Серверді табыңыз немесе мекенжай мен 
 pair_resume_hint	Жұпталып қойған — дүкеніңіздің PIN кодын енгізіңіз немесе басқасын жұптау үшін «Осы дүкенді ұмыту» түймесін басыңыз.
 queue_waiting	Дүкенге жетуді күтуде ({n}):
 queue_tries	{n} рет қайталанды · соңғы жауап: {e}
+queue_tries_one	1 рет қайталанды · соңғы жауап: {e}
 save_backup_copy	Сақтық көшірме сақтау…
 backup_copy_saved	Сақтық көшірме сақталды — оны осы құрылғыдан тыс ұстаңыз (USB немесе басқа құрылғы)
 backup_copy_overdue	{n} күн бойы сақтық көшірме бұл құрылғыдан шықпады — Параметрлер → Сақтық көшірме
@@ -1241,6 +1245,7 @@ choose_table	Үстел таңдау
 change_table	Үстелді ауыстыру
 pick_table_banner	Осы тапсырысқа үстел таңдаңыз
 items_word	тауар
+items_one	1 тауар
 items_section	Тауарлар
 back_to_order	Тапсырысқа оралу
 new_items_head	Әлі жіберілмеген
@@ -1275,6 +1280,7 @@ creating_server	Сервер жасалуда…
 setup_restoring	Сақтық көшірме қалпына келтірілуде…
 setup_restored	Қалпына келтірілді — сол сақтық көшірмедегі Ие PIN-імен ашыңыз.
 restore_pictures_missing	Бұл сақтық көшірмеде фото немесе тіркелген файлдар жоқ: {n} жетіспейді. Khaynjo Cloud сақтағанын қайтарады; дүкен баптау файлы тек фотоларды қайтарады.
+restore_pictures_missing_one	Бұл сақтық көшірмеде фото немесе тіркелген файлдар жоқ: 1 жетіспейді. Khaynjo Cloud сақтағанын қайтарады; дүкен баптау файлы тек фотоларды қайтарады.
 cloud_restore_files_missing	{n} тіркелген файл қайтып келмеді: олар ешқашан Khaynjo Cloud-та сақталмаған.
 split_help	Бір қонақ төлейтін тағамды түртіңіз · {n} таңдалды
 split_send_first	Алдымен KOT жіберіңіз — жеке шотқа тек асүйде бар тағам бара алады
@@ -1289,11 +1295,13 @@ printer_mode_first	Бірінші істегені
 printer_mode_all	Барлығына басу
 kot_show_area	Аймақ
 dishes_n	{n} тағам
+dishes_one	1 тағам
 recipe_ph	Рецепт (міндетті емес) — бір порция қолданады: Күріш=0.2, Панир=0.15
 reorder_ph	Тағы сатып алу
 set_reorder	Қайта тапсырыс деңгейін қою
 low_stock_alert	Таусылып барады — жақында сатып алыңыз: {items}
 unpriced_note	Мәзіріңіздегі {n} тағамның әлі бағасы жоқ — қойғанша шот 0.
+unpriced_note_one	Мәзіріңіздегі 1 тағамның әлі бағасы жоқ — қойғанша шот 0.
 show_unpriced	Тек бағасыз тағамды көрсету
 show_all_dishes	Барлық тағамды көрсету
 role_waiter	Даяшы
@@ -1351,9 +1359,11 @@ msg_welcome_note	Қош келдіңіз, {name} · {note}
 msg_welcome	Қош келдіңіз, {name}
 msg_pins_locked_for	Қате PIN тым көп — {secs} секундқа құлыпталды
 msg_wrong_owner_pin	Иесінің PIN коды қате — {left} әрекет қалды
+msg_wrong_owner_pin_one	Иесінің PIN коды қате — 1 әрекет қалды
 msg_add_staff_first	Алдымен «Топ» бөлімінде қызметкер қосыңыз немесе Иесі ретінде құлыпты ашыңыз
 msg_selected_staff	таңдалған қызметкер
 msg_wrong_pin_for	Қате PIN: {who} — {left} әрекет қалды
+msg_wrong_pin_for_one	Қате PIN: {who} — 1 әрекет қалды
 msg_owner_new_pin_first	Алдымен Иесі жаңа PIN орнатуы керек
 msg_wrong_login	Пайдаланушы аты не құпия сөз қате
 msg_pair_this_device_first	Алдымен осы құрылғыны дүкенмен жұптаңыз
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	Бұлтпен толық синхрондалды.
 msg_cloud_sync_in_progress	Синхрондау жүріп жатыр…
 msg_cloud_paused_after_wipe	Өшіруден кейін синхрондау тоқтатылды — «Сақтық көшірме» бөлімінде «Қалпына келтіру» немесе «Таза бастау» таңдаңыз.
 msg_cloud_not_backed_up	{n} өзгерістің сақтық көшірмесі әлі жасалмады.
+msg_cloud_one_not_backed_up	1 өзгерістің сақтық көшірмесі әлі жасалмады.
 msg_cloud_waiting_to_apply	Бұлттан {n} өзгеріс қолдануды күтуде.
+msg_cloud_one_waiting_to_apply	Бұлттан 1 өзгеріс қолдануды күтуде.
 msg_cloud_unsent_and_waiting	Жергілікті жіберілмегені {unsent}, бұлттан қолдануды күтетіні {n}.
 msg_cloud_sync_sent_received	Бұлттағы синхрондау: жіберілді {n} · алынды {total} · {state}
 msg_cloud_plan_live_size	Тікелей бұлт · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Бұлттағы көшірмемен жұмыс істе�
 msg_cloud_clear_already	Бұлттағы көшірме сол күнге дейін тазаланған.
 msg_cloud_clear_date	Күнді YYYY-MM-DD түрінде енгізіңіз.
 msg_cloud_clear_done	{day} дейінгі бұлт тарихы тазаланды: {n} жазба өшірілді, {mb} МБ босады. Бұл құрылғы бәрін сақтайды.
+msg_cloud_clear_done_one	{day} дейінгі бұлт тарихы тазаланды: 1 жазба өшірілді, {mb} МБ босады. Бұл құрылғы бәрін сақтайды.
 msg_cloud_photos_done	Бұлттан {n} фото жойылды. Олар осы құрылғыда қалады.
+msg_cloud_photos_done_one	Бұлттан 1 фото жойылды. Ол осы құрылғыда қалады.
 msg_cloud_shop_done	Бұлттағы дүкен жойылды. Бұл дүкен бұлттан шықты және кітаптарын осында сақтайды.
 cloud_mode_restore	Осында қалпына келтіру
 cloud_mode_view	Тек қарау
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Басқа дүкендер
 cloud_view_title	{shop} · тек қарау
 cloud_view_bills_hint	Күннің чектері, ең жаңасы бірінші. Көру үшін біреуін түртіңіз.
 view_takings	{n} чек · {amount}
+view_takings_one	1 чек · {amount}
 view_tax_in	Ішіндегі салық: {amount}
 view_voided	Жойылған: {n} чек, {amount}
+view_voided_one	Жойылған: 1 чек, {amount}
 view_refunded	Қайтарылған: {n} чек, {amount}
+view_refunded_one	Қайтарылған: 1 чек, {amount}
 view_by_payment	Төлем түрі бойынша
 view_sold_most	Ең көп сатылған
 view_no_bills	Бұл күні чек жоқ.
@@ -2596,6 +2613,7 @@ setup_open_copy	Баптау көшірмесін ашу…
 setup_copy_banner	Бұл — {shop} дүкенінің баптау көшірмесі. Онда шот ашылмайды және ол ешқашан бұлтқа жіберілмейді. Өзгерістерді енгізіп, оларды файлға сақтаңыз да, дүкенге жіберіңіз.
 setup_review_title	Файл нені өзгертетінін тексеріңіз
 setup_review_from	Жіберген: {who}, жасалған уақыты: {when}. ✓ белгіленген: {m} өзгерістің {n}.
+setup_review_from_one	Жіберген: {who}, жасалған уақыты: {when}. ✓ белгіленген: 1 өзгерістің {n}.
 setup_review_before	Бұл файл мұнда бұрын да жүктелген.
 setup_review_open_orders	Кейбір тапсырыстар ашық: салық мөлшерлемелері олар жабылғаннан кейін ғана өзгереді.
 setup_review_tap	✓ белгісі бар жолдар қолданылады: ✓ қою немесе алу үшін жолды түртіңіз. ? белгісі бар жол қайсысы екенін сұрайды: таңдау үшін оны түртіңіз.
@@ -2613,11 +2631,13 @@ setup_val_empty	бос
 setup_val_on	қосулы
 setup_val_off	өшірулі
 setup_applied	Баптау жүктелді ({n} өзгеріс). Болдырмау үшін: Параметрлер → Сақтық көшірме → Соңғы баптау импортын болдырмау.
+setup_applied_one	Баптау жүктелді (1 өзгеріс). Болдырмау үшін: Параметрлер → Сақтық көшірме → Соңғы баптау импортын болдырмау.
 setup_saved	Баптау файлы сақталды.
 setup_save_failed	Баптау файлын сақтау мүмкін болмады.
 setup_nothing	Бұл файл осы дүкенде ештеңе өзгертпейді.
 setup_undone	Баптау импорты болдырылмады: {n} қайтарылды, {k} содан бері өзгергендіктен қалдырылды.
 setup_first_summary	{who} дайындаған «{shop}» баптауын жүктейсіз бе? Ол осы жаңа дүкенде {n} өзгеріс жасайды: {what}. Қызметкерлер PIN кодтарын кейін сізден алады.
+setup_first_summary_one	{who} дайындаған «{shop}» баптауын жүктейсіз бе? Ол осы жаңа дүкенде 1 өзгеріс жасайды: {what}. Қызметкерлер PIN кодтарын кейін сізден алады.
 setup_load_it	Жүктеу
 setup_copy_opened	{shop} баптау көшірмесі ашылды. Оған PIN код таңдаңыз, өзгерістерді енгізіңіз, содан кейін оларды Параметрлер → Сақтық көшірме бөлімінде файлға сақтаңыз.
 setup_copy_name	{shop} (баптау көшірмесі)

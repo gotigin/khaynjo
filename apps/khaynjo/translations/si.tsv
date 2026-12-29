@@ -339,6 +339,7 @@ chip_clear_credit	පැහැදිලි - ණය හෝ අත්තිකා
 chip_missing_customer	තෝරාගත් පාරිභෝගිකයා අතුරුදහන් - නැවත තෝරන්න
 chip_no_customer	තවම පාරිභෝගිකයෙක් නැත - නමක් ටයිප් කරන්න, ඉන්පසු ණය තට්ටු කරන්න
 credit_summary_fmt	{} පාරිභෝගිකයන් · විවෘත ණය {} · අත්තිකාරම් රඳවා ඇත {}
+credit_summary_one	1 පාරිභෝගිකයා · විවෘත ණය {} · අත්තිකාරම් රඳවා ඇත {}
 recent_label	මෑත:
 kot_new_waiting	නව - බලා සිටීම
 kot_preparing	සූදානම් කිරීම
@@ -573,7 +574,9 @@ drafts_empty	තවම කෙටුම්පත් නැත.
 drafts_card_kind	කෙටුම්පත
 drafts_card_no_lines	අයිතම නැත
 drafts_card_lines	අයිතම
+drafts_card_one_line	1 අයිතම
 drafts_summary_fmt	විවෘත කෙටුම්පත් {n}
+drafts_summary_one	විවෘත කෙටුම්පත් 1
 drafts_cols_fmt	තීරු {n}
 note_gstin_ph	සටහන / GSTIN / ගිවිසුම් මතක් කිරීම
 notes_attach_party	සටහන් සහ ඇමුණුම් (තෝරාගත් පාරිභෝගිකයා හෝ සැපයුම්කරු)
@@ -687,6 +690,7 @@ pair_intro	සේවාදායකය සොයන්න, නැතහොත්
 pair_resume_hint	දැනටමත් යුගල කර ඇත — ඔබේ සාප්පුවේ PIN ඇතුළත් කරන්න, නැතහොත් වෙනත් සාප්පුවක් යුගල කිරීමට “මේ කඩේ අමතක කරන්න” ඔබන්න.
 queue_waiting	සාප්පුව වෙත ළඟා වීමට රැඳී සිටීම ({n}):
 queue_tries	{n} වරක් උත්සාහ කළා · අවසාන පිළිතුර: {e}
+queue_tries_one	1 වරක් උත්සාහ කළා · අවසාන පිළිතුර: {e}
 save_backup_copy	උපස්ථ පිටපතක් සුරකින්න...
 backup_copy_saved	උපස්ථ පිටපත සුරකින ලදි - එය මෙම උපාංගයෙන් බැහැරව තබන්න (USB ස්ටික් හෝ වෙනත් උපාංගයක්)
 backup_copy_overdue	{n} දින සඳහා කිසිදු උපස්ථ පිටපතක් මෙම උපාංගයෙන් පිටවී නැත - සැකසීම් → උපස්ථය
@@ -1241,6 +1245,7 @@ choose_table	කෑම මේසයක් තෝරන්න
 change_table	කෑම මේසය වෙනස් කරන්න
 pick_table_banner	මෙම ඇණවුම සඳහා කෑම මේසයක් තෝරන්න
 items_word	මෙනු අයිතම
+items_one	1 මෙනු අයිතම
 items_section	අයිතම
 back_to_order	ඇණවුමට ආපසු
 new_items_head	තවම යවා නැත
@@ -1275,6 +1280,7 @@ creating_server	සේවාදායකය නිර්මාණය කරම�
 setup_restoring	උපස්ථය යළි පිහිටුවමින්…
 setup_restored	යළි පිහිටුවන ලදී — එම උපස්ථයේ හිමිකරු PIN එකෙන් අගුළු හරින්න.
 restore_pictures_missing	මෙම උපස්ථයේ ඡායාරූප හෝ අමුණා ඇති ගොනු නැත: {n}ක් අස්ථානගතයි. Khaynjo Cloud එය තබාගන්නා දේ ආපසු ගෙන එයි; සාප්පු සැකසුම් ගොනුවක් ඡායාරූප පමණක් ආපසු ගෙන එයි.
+restore_pictures_missing_one	මෙම උපස්ථයේ ඡායාරූප හෝ අමුණා ඇති ගොනු නැත: 1ක් අස්ථානගතයි. Khaynjo Cloud එය තබාගන්නා දේ ආපසු ගෙන එයි; සාප්පු සැකසුම් ගොනුවක් ඡායාරූප පමණක් ආපසු ගෙන එයි.
 cloud_restore_files_missing	අමුණා ඇති ගොනු {n}ක් ආපසු ආවේ නැත: ඒවා කිසිදා Khaynjo Cloud හි සුරැකී නොතිබුණි.
 split_help	එක් අමුත්තෙක් ගෙවන · {n} තෝරාගත් කෑම වර්ග තට්ටු කරන්න
 split_send_first	පළමුව KOT යවන්න - කුස්සියේ ඇති කෑම වර්ග පමණක් වෙනම බිල්පතකට යා හැකිය
@@ -1289,11 +1295,13 @@ printer_mode_first	මුලින්ම එය ක්රියා කරයි
 printer_mode_all	සියල්ල මත මුද්‍රණය කරන්න
 kot_show_area	ප්රදේශය
 dishes_n	{n} කෑම වර්ග
+dishes_one	1 කෑම වර්ගය
 recipe_ph	වට්ටෝරුව (විකල්ප) - එක් කොටසක් භාවිතා කරයි: Rice=0.2, Paneer=0.15
 reorder_ph	නැවත මිලදී ගත යුතු මට්ටම
 set_reorder	නැවත ඇණවුම් මට්ටම සකසන්න
 low_stock_alert	අඩුයි - ඉක්මනින් මිලදී ගන්න: {items}
 unpriced_note	ඔබේ මෙනුවේ කෑම {n} කට තවමත් මිලක් නැත - ඔබ මිලක් සකසන තෙක් ඒවා 0 ට බිල් වේ.
+unpriced_note_one	ඔබේ මෙනුවේ කෑම 1 කට තවමත් මිලක් නැත - ඔබ මිලක් සකසන තෙක් එය 0 ට බිල් වේ.
 show_unpriced	මිලක් නොමැතිව කෑම වර්ග පමණක් පෙන්වන්න
 show_all_dishes	සියලුම කෑම වර්ග පෙන්වන්න
 role_waiter	වේටර්
@@ -1351,9 +1359,11 @@ msg_welcome_note	සාදරයෙන් පිළිගනිමු, {name} ·
 msg_welcome	සාදරයෙන් පිළිගනිමු, {name}
 msg_pins_locked_for	වැරදි PIN බොහෝ වාර ගණනක් — තත්පර {secs}ක් අගුළු දමා ඇත
 msg_wrong_owner_pin	හිමිකරු PIN වැරදියි — තව උත්සාහයන් {left}ක් ඉතිරියි
+msg_wrong_owner_pin_one	හිමිකරු PIN වැරදියි — තව උත්සාහයන් 1ක් ඉතිරියි
 msg_add_staff_first	පළමුව «කණ්ඩායම» කොටසේ කාර්ය මණ්ඩලය එක් කරන්න, නැතහොත් හිමිකරු ලෙස අගුළු හරින්න
 msg_selected_staff	තෝරාගත් කාර්ය මණ්ඩලය
 msg_wrong_pin_for	{who}: PIN වැරදියි — තව උත්සාහයන් {left}ක් ඉතිරියි
+msg_wrong_pin_for_one	{who}: PIN වැරදියි — තව උත්සාහයන් 1ක් ඉතිරියි
 msg_owner_new_pin_first	පළමුව හිමිකරු නව PIN එකක් සැකසිය යුතුය
 msg_wrong_login	පිවිසුම් නාමය හෝ මුරපදය වැරදියි
 msg_pair_this_device_first	පළමුව මෙම උපාංගය සාප්පුව සමඟ යුගල කරන්න
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	වලාකුළ සමඟ යාවත්කාලීන�
 msg_cloud_sync_in_progress	සමමුහුර්තකරණය සිදු වෙමින්…
 msg_cloud_paused_after_wipe	මැකීමෙන් පසු සමමුහුර්තකරණය විරාම කර ඇත — උපස්ථ තුළ ප්‍රතිෂ්ඨාපනය කරන්න හෝ අලුතින් පටන් ගන්න තෝරන්න.
 msg_cloud_not_backed_up	තවම උපස්ථ නොකළ වෙනස්කම්: {n}.
+msg_cloud_one_not_backed_up	තවම උපස්ථ නොකළ වෙනස්කම්: 1.
 msg_cloud_waiting_to_apply	යෙදීමට බලා සිටින වලාකුළු වෙනස්කම්: {n}.
+msg_cloud_one_waiting_to_apply	යෙදීමට බලා සිටින වලාකුළු වෙනස්කම්: 1.
 msg_cloud_unsent_and_waiting	දේශීයව නොයැවූ: {unsent}, වලාකුළෙන් යෙදීමට බලා සිටින: {n}.
 msg_cloud_sync_sent_received	වලාකුළු සමමුහුර්තකරණය: යැවූ {n} · ලැබුණු {total} · {state}
 msg_cloud_plan_live_size	සජීවී වලාකුළ · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	ක්ලවුඩ් පිටපත මත වැඩ ක
 msg_cloud_clear_already	ක්ලවුඩ් පිටපත එම දිනය දක්වා දැනටමත් හිස් කර ඇත.
 msg_cloud_clear_date	දිනය YYYY-MM-DD ලෙස ඇතුළත් කරන්න.
 msg_cloud_clear_done	{day} ට පෙර ක්ලවුඩ් ඉතිහාසය හිස් කළා: ඇතුළත් කිරීම් {n} ඉවත් කළා, {mb} MB නිදහස් විය. මෙම උපාංගය සියල්ල තබා ගනී.
+msg_cloud_clear_done_one	{day} ට පෙර ක්ලවුඩ් ඉතිහාසය හිස් කළා: ඇතුළත් කිරීම් 1 ඉවත් කළා, {mb} MB නිදහස් විය. මෙම උපාංගය සියල්ල තබා ගනී.
 msg_cloud_photos_done	ක්ලවුඩ් එකෙන් ඡායාරූප {n} මැකුවා. ඒවා මෙම උපාංගයේ රැඳේ.
+msg_cloud_photos_done_one	ක්ලවුඩ් එකෙන් ඡායාරූප 1 මැකුවා. එය මෙම උපාංගයේ රැඳේ.
 msg_cloud_shop_done	ක්ලවුඩ් සාප්පුව මැකුවා. මෙම සාප්පුව ක්ලවුඩ් එකෙන් ඉවත් වී ඇති අතර එහි පොත් මෙහි තබා ගනී.
 cloud_mode_restore	මෙහි ප්‍රතිසාධනය කරන්න
 cloud_mode_view	බලන්න පමණි
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	වෙනත් සාප්පු
 cloud_view_title	{shop} · බලන්න පමණි
 cloud_view_bills_hint	දිනයේ බිල්පත්, අලුත් ඒවා මුලින්. බැලීමට එකක් තට්ටු කරන්න.
 view_takings	බිල්පත් {n} · {amount}
+view_takings_one	බිල්පත් 1 · {amount}
 view_tax_in	එහි බදු: {amount}
 view_voided	අවලංගු: බිල්පත් {n}, {amount}
+view_voided_one	අවලංගු: බිල්පත් 1, {amount}
 view_refunded	ආපසු ගෙවූ: බිල්පත් {n}, {amount}
+view_refunded_one	ආපසු ගෙවූ: බිල්පත් 1, {amount}
 view_by_payment	ගෙවීම අනුව
 view_sold_most	වැඩියෙන්ම විකුණූ
 view_no_bills	මෙම දිනයේ බිල්පත් නැත.
@@ -2596,6 +2613,7 @@ setup_open_copy	පිහිටුම් පිටපතක් විවෘත �
 setup_copy_banner	මෙය {shop} හි පිහිටුම් පිටපතකි. එය බිල්පත් නොගනී, කිසිදා වලාකුළට නොයයි. වෙනස්කම් කර, ඒවා ගොනුවක් ලෙස සුරකින්න, එය සාප්පුවට යවන්න.
 setup_review_title	ගොනුව වෙනස් කරන දේ පරීක්ෂා කරන්න
 setup_review_from	{who} වෙතින්, {when} සාදන ලදී. ✓ ලකුණු කළ: වෙනස්කම් {m} න් {n}.
+setup_review_from_one	{who} වෙතින්, {when} සාදන ලදී. ✓ ලකුණු කළ: වෙනස්කම් 1 න් {n}.
 setup_review_before	මෙම ගොනුව මීට පෙරත් මෙහි පූරණය කර ඇත.
 setup_review_open_orders	සමහර ඇණවුම් විවෘතයි: ඒවා වසා දැමූ පසුව පමණක් බදු අනුපාත වෙනස් වේ.
 setup_review_tap	✓ ඇති පේළි යොදනු ලැබේ: ✓ එක් කිරීමට හෝ ඉවත් කිරීමට පේළියක් තට්ටු කරන්න. ? ඇති පේළියක් අදහස් කරන්නේ කුමක්දැයි අසයි: තෝරා ගැනීමට එය තට්ටු කරන්න.
@@ -2613,11 +2631,13 @@ setup_val_empty	හිස්
 setup_val_on	සක්‍රියයි
 setup_val_off	අක්‍රියයි
 setup_applied	පිහිටුම පූරණය විය (වෙනස්කම් {n}). අහෝසි කිරීමට: සැකසීම් → උපස්ථය → අවසන් පිහිටුම් ආයාතය අහෝසි කරන්න.
+setup_applied_one	පිහිටුම පූරණය විය (වෙනස්කම් 1). අහෝසි කිරීමට: සැකසීම් → උපස්ථය → අවසන් පිහිටුම් ආයාතය අහෝසි කරන්න.
 setup_saved	පිහිටුම් ගොනුව සුරකින ලදී.
 setup_save_failed	පිහිටුම් ගොනුව සුරැකිය නොහැකි විය.
 setup_nothing	මෙම ගොනුවේ කිසිවක් මෙම සාප්පුව වෙනස් නොකරයි.
 setup_undone	පිහිටුම් ආයාතය අහෝසි කළා: {n} ආපසු දැමුණා, {k} පසුව වෙනස් වූ නිසා තබා ගත්තා.
 setup_first_summary	{who} සකස් කළ “{shop}” හි පිහිටුම පූරණය කරන්නද? එය මෙම නව සාප්පුවේ වෙනස්කම් {n}ක් කරයි: {what}. කාර්ය මණ්ඩලයට ඔවුන්ගේ PIN පසුව ඔබෙන් ලැබේ.
+setup_first_summary_one	{who} සකස් කළ “{shop}” හි පිහිටුම පූරණය කරන්නද? එය මෙම නව සාප්පුවේ වෙනස්කම් 1ක් කරයි: {what}. කාර්ය මණ්ඩලයට ඔවුන්ගේ PIN පසුව ඔබෙන් ලැබේ.
 setup_load_it	පූරණය කරන්න
 setup_copy_opened	{shop} හි පිහිටුම් පිටපත විවෘත විය. ඒ සඳහා PIN එකක් තෝරා, වෙනස්කම් කර, සැකසීම් → උපස්ථය තුළ ඒවා ගොනුවක් ලෙස සුරකින්න.
 setup_copy_name	{shop} (පිහිටුම් පිටපත)

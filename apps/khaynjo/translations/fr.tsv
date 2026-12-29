@@ -339,6 +339,7 @@ chip_clear_credit	à zéro — faire crédit ou prendre une avance
 chip_missing_customer	Client choisi introuvable — choisissez à nouveau
 chip_no_customer	Aucun client pour l'instant — écrivez un nom, puis touchez Crédit
 credit_summary_fmt	{} clients · crédit ouvert {} · avances gardées {}
+credit_summary_one	1 client · crédit ouvert {} · avances gardées {}
 recent_label	Récent :
 kot_new_waiting	NOUVEAU — en attente
 kot_preparing	EN PRÉPARATION
@@ -573,7 +574,9 @@ drafts_empty	Pas encore de brouillon.
 drafts_card_kind	Brouillon
 drafts_card_no_lines	Aucun article
 drafts_card_lines	articles
+drafts_card_one_line	1 article
 drafts_summary_fmt	{n} brouillons ouverts
+drafts_summary_one	1 brouillon ouvert
 drafts_cols_fmt	{n} col.
 note_gstin_ph	Note / GSTIN / rappel d'accord
 notes_attach_party	Notes et pièces jointes (partie sélectionnée)
@@ -687,6 +690,7 @@ pair_intro	Trouvez le serveur, ou saisissez son adresse et le code d'appairage.
 pair_resume_hint	Déjà appairé — saisissez le PIN de votre boutique, ou touchez « Oublier cette boutique » pour en appairer une autre.
 queue_waiting	En attente d'envoi à l'établissement ({n}) :
 queue_tries	{n} essais · dernière réponse : {e}
+queue_tries_one	1 essai · dernière réponse : {e}
 save_backup_copy	Enregistrer une copie de sauvegarde…
 backup_copy_saved	Copie de sauvegarde enregistrée — gardez-la hors de cet appareil (clé USB ou autre appareil)
 backup_copy_overdue	Aucune copie de sauvegarde n'a quitté cet appareil depuis {n} jours — Réglages → Sauvegarde
@@ -1241,6 +1245,7 @@ choose_table	Choisir une table
 change_table	Changer de table
 pick_table_banner	Choisissez une table pour cette commande
 items_word	articles
+items_one	1 article
 items_section	Articles
 back_to_order	Retour à la commande
 new_items_head	Pas encore envoyé
@@ -1275,6 +1280,7 @@ creating_server	Création du serveur…
 setup_restoring	Restauration de la sauvegarde…
 setup_restored	Restaurée — déverrouillez avec le code PIN propriétaire de cette sauvegarde.
 restore_pictures_missing	Cette sauvegarde ne contient ni photos ni fichiers joints : {n} manquent. Khaynjo Cloud récupère ce qu'il garde ; un fichier de configuration de la boutique ne récupère que les photos.
+restore_pictures_missing_one	Cette sauvegarde ne contient ni photos ni fichiers joints : 1 manque. Khaynjo Cloud récupère ce qu'il garde ; un fichier de configuration de la boutique ne récupère que les photos.
 cloud_restore_files_missing	{n} fichier(s) joint(s) ne sont pas revenus : ils n'ont jamais été enregistrés dans Khaynjo Cloud.
 split_help	Touchez les plats qu'un convive paie · {n} choisis
 split_send_first	Envoyez d'abord le bon — seuls les plats en cuisine passent sur une autre addition
@@ -1289,11 +1295,13 @@ printer_mode_first	Le premier qui fonctionne
 printer_mode_all	Imprimer sur tous
 kot_show_area	Zone
 dishes_n	{n} plats
+dishes_one	1 plat
 recipe_ph	Recette (facultatif) — une portion utilise : Rice=0.2, Paneer=0.15
 reorder_ph	Racheter à
 set_reorder	Fixer le seuil de réapprovisionnement
 low_stock_alert	Bientôt épuisé — à racheter : {items}
 unpriced_note	{n} plats de votre carte n'ont pas encore de prix — ils sont facturés à 0 tant que vous n'en fixez pas.
+unpriced_note_one	1 plat de votre carte n'a pas encore de prix — il est facturé à 0 tant que vous n'en fixez pas.
 show_unpriced	Afficher seulement les plats sans prix
 show_all_dishes	Afficher tous les plats
 role_waiter	Serveur
@@ -1351,9 +1359,11 @@ msg_welcome_note	Bienvenue, {name} · {note}
 msg_welcome	Bienvenue, {name}
 msg_pins_locked_for	Trop de PIN erronés — verrouillé pendant {secs} s
 msg_wrong_owner_pin	PIN du propriétaire erroné — essais restants : {left}
+msg_wrong_owner_pin_one	PIN du propriétaire erroné — essais restants : 1
 msg_add_staff_first	Ajoutez d'abord du personnel dans Équipe, ou déverrouillez en tant que Propriétaire
 msg_selected_staff	la personne sélectionnée
 msg_wrong_pin_for	PIN erroné pour {who} — essais restants : {left}
+msg_wrong_pin_for_one	PIN erroné pour {who} — essais restants : 1
 msg_owner_new_pin_first	Le propriétaire doit d'abord définir un nouveau PIN
 msg_wrong_login	Identifiant ou mot de passe incorrect
 msg_pair_this_device_first	Appairez d'abord cet appareil avec la boutique
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	À jour avec le cloud.
 msg_cloud_sync_in_progress	Synchronisation en cours…
 msg_cloud_paused_after_wipe	Synchronisation en pause après l'effacement — «Restaurer» ou «Repartir de zéro» dans «Sauvegarde».
 msg_cloud_not_backed_up	{n} changement(s) pas encore sauvegardé(s).
+msg_cloud_one_not_backed_up	1 changement pas encore sauvegardé.
 msg_cloud_waiting_to_apply	{n} changement(s) du cloud en attente d'application.
+msg_cloud_one_waiting_to_apply	1 changement du cloud en attente d'application.
 msg_cloud_unsent_and_waiting	{unsent} non envoyé(s) en local, {n} en attente d'application depuis le cloud.
 msg_cloud_sync_sent_received	Synchronisation cloud : envoyés {n} · reçus {total} · {state}
 msg_cloud_plan_live_size	Cloud en direct · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Travail sur la copie dans le cloud…
 msg_cloud_clear_already	La copie dans le cloud est déjà effacée jusqu'à cette date.
 msg_cloud_clear_date	Saisissez la date au format YYYY-MM-DD.
 msg_cloud_clear_done	Historique du cloud avant le {day} effacé : {n} entrées supprimées, {mb} Mo libérés. Cet appareil garde tout.
+msg_cloud_clear_done_one	Historique du cloud avant le {day} effacé : 1 entrée supprimée, {mb} Mo libérés. Cet appareil garde tout.
 msg_cloud_photos_done	{n} photos supprimées du cloud. Elles restent sur cet appareil.
+msg_cloud_photos_done_one	1 photo supprimée du cloud. Elle reste sur cet appareil.
 msg_cloud_shop_done	Boutique du cloud supprimée. Cette boutique est déconnectée du cloud et garde ses registres ici.
 cloud_mode_restore	Restaurer ici
 cloud_mode_view	Consulter seulement
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Autres boutiques
 cloud_view_title	{shop} · consultation seule
 cloud_view_bills_hint	Tickets du jour, les plus récents d'abord. Touchez-en un pour le voir.
 view_takings	{n} tickets · {amount}
+view_takings_one	1 ticket · {amount}
 view_tax_in	Taxe incluse : {amount}
 view_voided	Annulés : {n} tickets, {amount}
+view_voided_one	Annulés : 1 ticket, {amount}
 view_refunded	Remboursés : {n} tickets, {amount}
+view_refunded_one	Remboursés : 1 ticket, {amount}
 view_by_payment	Par mode de paiement
 view_sold_most	Meilleures ventes
 view_no_bills	Aucun ticket ce jour-là.
@@ -2596,6 +2613,7 @@ setup_open_copy	Ouvrir une copie de configuration…
 setup_copy_banner	Ceci est une copie de configuration de {shop}. Elle ne prend aucune facture et ne va jamais dans le cloud. Faites les modifications, puis enregistrez-les dans un fichier et envoyez-le au commerce.
 setup_review_title	Vérifier ce que le fichier change
 setup_review_from	De {who}, créé le {when}. Marquées ✓ : {n} sur {m} modifications.
+setup_review_from_one	De {who}, créé le {when}. Marquées ✓ : {n} sur 1 modification.
 setup_review_before	Ce fichier a déjà été chargé ici.
 setup_review_open_orders	Des commandes sont ouvertes : les taux de taxe ne changent qu'une fois celles-ci clôturées.
 setup_review_tap	Les lignes avec ✓ seront appliquées : touchez une ligne pour ajouter ou retirer son ✓. Une ligne avec ? demande de quoi il s'agit : touchez-la pour choisir.
@@ -2613,11 +2631,13 @@ setup_val_empty	vide
 setup_val_on	activé
 setup_val_off	désactivé
 setup_applied	Configuration chargée ({n} modifications). Pour annuler : Réglages → Sauvegarde → Annuler le dernier import de configuration.
+setup_applied_one	Configuration chargée (1 modification). Pour annuler : Réglages → Sauvegarde → Annuler le dernier import de configuration.
 setup_saved	Fichier de configuration enregistré.
 setup_save_failed	Impossible d'enregistrer le fichier de configuration.
 setup_nothing	Rien dans ce fichier ne modifie ce commerce.
 setup_undone	Import de configuration annulé : {n} rétablis, {k} conservés car modifiés depuis.
 setup_first_summary	Charger la configuration de « {shop} » préparée par {who} ? Elle apporte {n} modifications à ce nouveau commerce : {what}. Le personnel recevra ses PIN de votre part plus tard.
+setup_first_summary_one	Charger la configuration de « {shop} » préparée par {who} ? Elle apporte 1 modification à ce nouveau commerce : {what}. Le personnel recevra ses PIN de votre part plus tard.
 setup_load_it	Charger
 setup_copy_opened	Copie de configuration de {shop} ouverte. Choisissez un PIN pour elle, faites les modifications, puis enregistrez-les dans un fichier dans Réglages → Sauvegarde.
 setup_copy_name	{shop} (copie de configuration)

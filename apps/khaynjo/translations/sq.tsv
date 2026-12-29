@@ -339,6 +339,7 @@ chip_clear_credit	pastro — Kredi ose merr paradhënie
 chip_missing_customer	Klienti i zgjedhur mungon — zgjidheni përsëri
 chip_no_customer	Ende pa klient — shkruani një emër, pastaj prekni Kredi
 credit_summary_fmt	{} klientë · kredi e hapur {} · paradhënie të mbajtura {}
+credit_summary_one	1 klient · kredi e hapur {} · paradhënie të mbajtura {}
 recent_label	Të fundit:
 kot_new_waiting	E RE — në pritje
 kot_preparing	PO PËRGATITET
@@ -573,7 +574,9 @@ drafts_empty	Ende nuk ka drafte.
 drafts_card_kind	Draft
 drafts_card_no_lines	Asnjë rresht
 drafts_card_lines	rreshta
+drafts_card_one_line	1 rresht
 drafts_summary_fmt	{n} drafte të hapura
+drafts_summary_one	1 draft i hapur
 drafts_cols_fmt	{n} kol.
 note_gstin_ph	Shënim / GSTIN / kujtesë marrëveshjeje
 notes_attach_party	Shënime dhe bashkëngjitje (pala e zgjedhur)
@@ -687,6 +690,7 @@ pair_intro	Gjeni serverin, ose shkruani adresën dhe kodin e çiftimit.
 pair_resume_hint	Tashmë i çiftuar — fut PIN-in e dyqanit tënd, ose prek “Harro këtë dyqan” për të çiftuar një tjetër.
 queue_waiting	Në pritje për të arritur dyqanin ({n}):
 queue_tries	U provua {n} herë · përgjigjja e fundit: {e}
+queue_tries_one	U provua 1 herë · përgjigjja e fundit: {e}
 save_backup_copy	Ruaj një kopje rezervë…
 backup_copy_saved	Kopja rezervë u ruajt — mbajeni jashtë kësaj pajisjeje (një USB ose një pajisje tjetër)
 backup_copy_overdue	Asnjë kopje rezervë nuk ka dalë nga kjo pajisje për {n} ditë — Cilësimet → Kopja rezervë
@@ -1241,6 +1245,7 @@ choose_table	Zgjidhni një tavolinë
 change_table	Ndrysho tavolinën
 pick_table_banner	Zgjidhni një tavolinë për këtë porosi
 items_word	artikuj
+items_one	1 artikull
 items_section	Artikujt
 back_to_order	Prapa te porosia
 new_items_head	Ende të padërguara
@@ -1275,6 +1280,7 @@ creating_server	Po krijohet serveri…
 setup_restoring	Po rivendoset kopja rezervë…
 setup_restored	U rivendos — zhbllokoni me PIN-in e Pronarit nga ajo kopje.
 restore_pictures_missing	Kjo kopje rezervë nuk ka foto ose skedarë të bashkëngjitur: mungojnë {n}. Khaynjo Cloud kthen atë që ruan; skedari i konfigurimit të dyqanit kthen vetëm fotot.
+restore_pictures_missing_one	Kjo kopje rezervë nuk ka foto ose skedarë të bashkëngjitur: mungon 1. Khaynjo Cloud kthen atë që ruan; skedari i konfigurimit të dyqanit kthen vetëm fotot.
 cloud_restore_files_missing	{n} skedar(ë) të bashkëngjitur nuk u kthyen: nuk janë ruajtur kurrë në Khaynjo Cloud.
 split_help	Prekni pjatat që paguan një mysafir · {n} të zgjedhura
 split_send_first	Dërgoni fillimisht KOT-in — vetëm pjatat që kuzhina i ka mund të shkojnë në një faturë të veçantë
@@ -1289,11 +1295,13 @@ printer_mode_first	I pari që punon
 printer_mode_all	Shtyp te të gjithë
 kot_show_area	Zona
 dishes_n	{n} pjata
+dishes_one	1 pjatë
 recipe_ph	Receta (opsionale) — një porcion përdor: Oriz=0.2, Paneer=0.15
 reorder_ph	Bli më shumë te
 set_reorder	Vendos nivelin e riblerjes
 low_stock_alert	Po mbaron — blini së shpejti: {items}
 unpriced_note	{n} pjata në menunë tuaj ende pa çmim — faturohen me 0 derisa të vendosni një.
+unpriced_note_one	1 pjatë në menunë tuaj ende pa çmim — faturohet me 0 derisa të vendosni një.
 show_unpriced	Shfaq vetëm pjatat pa çmim
 show_all_dishes	Shfaq të gjitha pjatat
 role_waiter	Kamarier
@@ -1351,9 +1359,11 @@ msg_welcome_note	Mirë se erdhët, {name} · {note}
 msg_welcome	Mirë se erdhët, {name}
 msg_pins_locked_for	Shumë PIN të gabuar — e bllokuar për {secs} s
 msg_wrong_owner_pin	PIN i gabuar i Pronarit — mbeten {left} përpjekje
+msg_wrong_owner_pin_one	PIN i gabuar i Pronarit — mbetet 1 përpjekje
 msg_add_staff_first	Shtoni fillimisht stafin te «Ekipi», ose zhbllokoni si Pronar
 msg_selected_staff	punonjësin e zgjedhur
 msg_wrong_pin_for	PIN i gabuar për {who} — mbeten {left} përpjekje
+msg_wrong_pin_for_one	PIN i gabuar për {who} — mbetet 1 përpjekje
 msg_owner_new_pin_first	Pronari duhet të vendosë fillimisht një PIN të ri
 msg_wrong_login	Emër përdoruesi ose fjalëkalim i gabuar
 msg_pair_this_device_first	Fillimisht çiftojeni këtë pajisje me dyqanin
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	I përditësuar me renë.
 msg_cloud_sync_in_progress	Sinkronizimi në vazhdim…
 msg_cloud_paused_after_wipe	Sinkronizimi u ndal pas fshirjes — «Rikthe» ose «Fillo nga e para» te «Kopje rezervë».
 msg_cloud_not_backed_up	Për {n} ndryshime nuk është bërë ende kopje rezervë.
+msg_cloud_one_not_backed_up	Për 1 ndryshim nuk është bërë ende kopje rezervë.
 msg_cloud_waiting_to_apply	{n} ndryshime nga reja presin të zbatohen.
+msg_cloud_one_waiting_to_apply	1 ndryshim nga reja pret të zbatohen.
 msg_cloud_unsent_and_waiting	{unsent} të padërguara lokalisht, {n} nga reja presin të zbatohen.
 msg_cloud_sync_sent_received	Sinkronizimi me renë: dërguar {n} · marrë {total} · {state}
 msg_cloud_plan_live_size	Re e drejtpërdrejtë · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Duke punuar me kopjen në re…
 msg_cloud_clear_already	Kopja në re është pastruar tashmë deri në atë datë.
 msg_cloud_clear_date	Vendosni datën si YYYY-MM-DD.
 msg_cloud_clear_done	Historia në re para {day} u pastrua: {n} regjistrime u hoqën, {mb} MB u liruan. Kjo pajisje i mban të gjitha.
+msg_cloud_clear_done_one	Historia në re para {day} u pastrua: 1 regjistrim u hoq, {mb} MB u liruan. Kjo pajisje i mban të gjitha.
 msg_cloud_photos_done	{n} foto u fshinë nga reja. Ato mbeten në këtë pajisje.
+msg_cloud_photos_done_one	1 foto u fshi nga reja. Ajo mbetet në këtë pajisje.
 msg_cloud_shop_done	Dyqani në re u fshi. Ky dyqan doli nga reja dhe i mban librat e tij këtu.
 cloud_mode_restore	Rikthe këtu
 cloud_mode_view	Vetëm shiko
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Dyqane të tjera
 cloud_view_title	{shop} · vetëm shiko
 cloud_view_bills_hint	Faturat e ditës, më të rejat së pari. Prekni një për ta parë.
 view_takings	{n} fatura · {amount}
+view_takings_one	1 fatura · {amount}
 view_tax_in	Taksa në to: {amount}
 view_voided	Të anuluara: {n} fatura, {amount}
+view_voided_one	Të anuluara: 1 fatura, {amount}
 view_refunded	Të rimbursuara: {n} fatura, {amount}
+view_refunded_one	Të rimbursuara: 1 fatura, {amount}
 view_by_payment	Sipas pagesës
 view_sold_most	Më të shiturat
 view_no_bills	Asnjë faturë këtë ditë.
@@ -2596,6 +2613,7 @@ setup_open_copy	Hap një kopje konfigurimi…
 setup_copy_banner	Kjo është një kopje konfigurimi e {shop}. Nuk lëshon fatura dhe nuk shkon kurrë në re. Bëni ndryshimet, pastaj ruajini si skedar dhe dërgojeni te dyqani.
 setup_review_title	Kontrolloni çfarë ndryshon skedari
 setup_review_from	Nga {who}, bërë më {when}. Të shënuara me ✓: {n} nga {m} ndryshime.
+setup_review_from_one	Nga {who}, bërë më {when}. Të shënuara me ✓: {n} nga 1 ndryshim.
 setup_review_before	Ky skedar është ngarkuar këtu më parë.
 setup_review_open_orders	Disa porosi janë të hapura: normat tatimore ndryshojnë vetëm pasi të mbyllen.
 setup_review_tap	Rreshtat me ✓ do të zbatohen: prekni një rresht për t'i shtuar ose hequr ✓. Një rresht me ? pyet cili nënkuptohet: prekeni për të zgjedhur.
@@ -2613,11 +2631,13 @@ setup_val_empty	bosh
 setup_val_on	aktiv
 setup_val_off	joaktiv
 setup_applied	Konfigurimi u ngarkua ({n} ndryshime). Për ta zhbërë: Cilësimet → Kopja rezervë → Zhbëj importin e fundit të konfigurimit.
+setup_applied_one	Konfigurimi u ngarkua (1 ndryshim). Për ta zhbërë: Cilësimet → Kopja rezervë → Zhbëj importin e fundit të konfigurimit.
 setup_saved	Skedari i konfigurimit u ruajt.
 setup_save_failed	Skedari i konfigurimit nuk mund të ruhej.
 setup_nothing	Asgjë në këtë skedar nuk e ndryshon këtë dyqan.
 setup_undone	Importi i konfigurimit u zhbë: {n} u rikthyen, {k} u mbajtën sepse kanë ndryshuar që atëherë.
 setup_first_summary	Të ngarkohet konfigurimi i “{shop}” përgatitur nga {who}? Bën {n} ndryshime në këtë dyqan të ri: {what}. Stafi i merr PIN-et e tyre nga ju më vonë.
+setup_first_summary_one	Të ngarkohet konfigurimi i “{shop}” përgatitur nga {who}? Bën 1 ndryshim në këtë dyqan të ri: {what}. Stafi i merr PIN-et e tyre nga ju më vonë.
 setup_load_it	Ngarkoje
 setup_copy_opened	Kopja e konfigurimit të {shop} u hap. Zgjidhni një PIN për të, bëni ndryshimet, pastaj ruajini si skedar te Cilësimet → Kopja rezervë.
 setup_copy_name	{shop} (kopje konfigurimi)

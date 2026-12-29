@@ -339,6 +339,7 @@ chip_clear_credit	साफ़ — उधार देऽ भा अग्रि
 chip_missing_customer	चुना गेल ग्राहक नइखे मिला — फिर चुनऽ
 chip_no_customer	अबहीं कोई ग्राहक नइखे — नाम लिखऽ, फिर Credit दबावऽ
 credit_summary_fmt	{} ग्राहक · खुला उधार {} · अग्रिम रखा {}
+credit_summary_one	1 ग्राहक · खुला उधार {} · अग्रिम रखा {}
 recent_label	हाल के:
 kot_new_waiting	नया — प्रतीक्षा में
 kot_preparing	तैयार हो रहल हई
@@ -573,7 +574,9 @@ drafts_empty	अबहीं कोय ड्राफ़्ट न हे।
 drafts_card_kind	ड्राफ़्ट
 drafts_card_no_lines	कोय आइटम न
 drafts_card_lines	आइटम
+drafts_card_one_line	1 आइटम
 drafts_summary_fmt	{n} खुलल ड्राफ़्ट
+drafts_summary_one	1 खुलल ड्राफ़्ट
 drafts_cols_fmt	{n} स्तंभ
 note_gstin_ph	नोट / GSTIN / समझौता रिमाइंडर
 notes_attach_party	नोट आउर अटैचमेंट (चुनी पार्टी)
@@ -687,6 +690,7 @@ pair_intro	सर्वर खोजऽ, भा ओकर पता आउर �
 pair_resume_hint	पहिलहीं से जुड़ल हे — अपन दुकान के PIN डालऽ, चाहे दोसर दुकान जोड़े खातिर “ई दुकान भूलेऽ” दबावऽ।
 queue_waiting	दुकान तक पहुँचने के प्रतीक्षा में ({n}):
 queue_tries	{n} बार कोशिश · आख़िरी जवाब: {e}
+queue_tries_one	1 बार कोशिश · आख़िरी जवाब: {e}
 save_backup_copy	बैकअप के कॉपी सहेजऽ…
 backup_copy_saved	बैकअप कॉपी सहेजी गेल — एकरा के ई डिवाइस से अलग रखेऽ (USB स्टिक भा दूसरा डिवाइस)
 backup_copy_overdue	{n} दिनों से कोई बैकअप कॉपी ई डिवाइस से बाहर नइखे गेल — सेटिंग्स → बैकअप
@@ -1241,6 +1245,7 @@ choose_table	टेबल चुनऽ
 change_table	टेबल बदलेऽ
 pick_table_banner	ई ऑर्डर खातिर टेबल चुनऽ
 items_word	आइटम
+items_one	1 आइटम
 items_section	आइटम
 back_to_order	ऑर्डर पर वापस
 new_items_head	अबहीं नइखे भेजा
@@ -1275,6 +1280,7 @@ creating_server	सर्वर बन रहल हई…
 setup_restoring	बैकअप बहाल हो रहल हई…
 setup_restored	बहाल हो गेल — ओ बैकअप के मालिक PIN से अनलॉक करऽ।
 restore_pictures_missing	ई बैकअप में कोनो फोटो चाहे जुड़ल फाइल नय हे: {n} गायब हे। Khaynjo Cloud जे रखऽ हे ऊ वापस लावऽ हे; दुकान के सेटअप फाइल खाली फोटो वापस लावऽ हे।
+restore_pictures_missing_one	ई बैकअप में कोनो फोटो चाहे जुड़ल फाइल नय हे: 1 गायब हे। Khaynjo Cloud जे रखऽ हे ऊ वापस लावऽ हे; दुकान के सेटअप फाइल खाली फोटो वापस लावऽ हे।
 cloud_restore_files_missing	{n} जुड़ल फाइल वापस नय अइलइ: ई कभियो Khaynjo Cloud में सहेजल नय गेल।
 split_help	एक मेहमान जिन व्यंजनों के भुगतान करेगा ओकरा के दबावऽ · {n} चुने
 split_send_first	पहिले KOT भेजऽ — अलग बिल में सिर्फ़ रसोई तक पहुँचे व्यंजन जा सकऽ हथ
@@ -1289,11 +1295,13 @@ printer_mode_first	जो पहिले चले
 printer_mode_all	सब पर छापेऽ
 kot_show_area	एरिया
 dishes_n	{n} व्यंजन
+dishes_one	1 व्यंजन
 recipe_ph	रेसिपी (वैकल्पिक) — एक प्लेट में लगतऽ हई: Rice=0.2, Paneer=0.15
 reorder_ph	इतने पर आउर खरीदेऽ
 set_reorder	पुनः ऑर्डर स्तर रखेऽ
 low_stock_alert	कम हो रहल हई — जल्दी खरीदेऽ: {items}
 unpriced_note	अपन मेन्यू के {n} व्यंजनों के अबहीं कोई कीमत नइखे हई — कीमत रखने तक वे 0 पर बिल होंगे।
+unpriced_note_one	अपन मेन्यू के 1 व्यंजन के अबहीं कोई कीमत नइखे हई — कीमत रखने तक ऊ 0 पर बिल होई।
 show_unpriced	सिर्फ़ बिना कीमत वाले व्यंजन देखावऽ
 show_all_dishes	सभी व्यंजन देखावऽ
 role_waiter	वेटर
@@ -1351,9 +1359,11 @@ msg_welcome_note	स्वागत हे, {name} · {note}
 msg_welcome	स्वागत हे, {name}
 msg_pins_locked_for	ढेर बेरी गलत PIN — {secs} सेकंड ला बंद
 msg_wrong_owner_pin	मालिक के PIN गलत — {left} कोसिस बचल हे
+msg_wrong_owner_pin_one	मालिक के PIN गलत — 1 कोसिस बचल हे
 msg_add_staff_first	पहिले टीम में कर्मचारी जोड़ऽ, या मालिक बन के अनलॉक करऽ
 msg_selected_staff	चुनल कर्मचारी
 msg_wrong_pin_for	{who} के PIN गलत — {left} कोसिस बचल हे
+msg_wrong_pin_for_one	{who} के PIN गलत — 1 कोसिस बचल हे
 msg_owner_new_pin_first	पहिले मालिक के नयका PIN लगावे पड़तइ
 msg_wrong_login	लॉगिन या पासवर्ड गलत हे
 msg_pair_this_device_first	पहिले ई डिवाइस के दोकान से जोड़ऽ
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	क्लाउड के साथ सब सिंक ह�
 msg_cloud_sync_in_progress	सिंक हो रहल हे…
 msg_cloud_paused_after_wipe	डेटा मिटावे के बाद सिंक रुकल हे — «बैकअप» में «वापस लाऽ» या «नए सिरे से शुरू करऽ» चुनऽ।
 msg_cloud_not_backed_up	{n} बदलाव के बैकअप अभी न होल हे।
+msg_cloud_one_not_backed_up	1 बदलाव के बैकअप अभी न होल हे।
 msg_cloud_waiting_to_apply	क्लाउड के {n} बदलाव लागू होवे ला बाकी हे।
+msg_cloud_one_waiting_to_apply	क्लाउड के 1 बदलाव लागू होवे ला बाकी हे।
 msg_cloud_unsent_and_waiting	{unsent} बदलाव हियाँ से न भेजल गेल, क्लाउड से {n} लागू होवे ला बाकी हे।
 msg_cloud_sync_sent_received	क्लाउड सिंक: भेजल {n} · मिलल {total} · {state}
 msg_cloud_plan_live_size	लाइव क्लाउड · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	क्लाउड कॉपी पर काम चल �
 msg_cloud_clear_already	क्लाउड कॉपी ऊ तारीख तक पहिलहीं साफ हो चुकल हे।
 msg_cloud_clear_date	तारीख YYYY-MM-DD में डालऽ।
 msg_cloud_clear_done	{day} से पहिले के क्लाउड इतिहास साफ भेल: {n} एंट्री हटल, {mb} MB खाली भेल। ई डिवाइस सब रखऽ हे।
+msg_cloud_clear_done_one	{day} से पहिले के क्लाउड इतिहास साफ भेल: 1 एंट्री हटल, {mb} MB खाली भेल। ई डिवाइस सब रखऽ हे।
 msg_cloud_photos_done	क्लाउड से {n} फोटो मिटावल गेल। ऊ ई डिवाइस पर रहऽ हे।
+msg_cloud_photos_done_one	क्लाउड से 1 फोटो मिटावल गेल। ऊ ई डिवाइस पर रहऽ हे।
 msg_cloud_shop_done	क्लाउड दोकान मिटावल गेल। ई दोकान क्लाउड से साइन आउट हो गेल हे आउ अप्पन खाता इहें रखऽ हे।
 cloud_mode_restore	इहाँ वापस लावऽ
 cloud_mode_view	खाली देखऽ
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	दोसर दोकान
 cloud_view_title	{shop} · खाली देखऽ
 cloud_view_bills_hint	दिन के बिल, नया पहिले। देखे ला एगो दबावऽ।
 view_takings	{n} बिल · {amount}
+view_takings_one	1 बिल · {amount}
 view_tax_in	एकरा में टैक्स: {amount}
 view_voided	रद्द: {n} बिल, {amount}
+view_voided_one	रद्द: 1 बिल, {amount}
 view_refunded	लौटावल: {n} बिल, {amount}
+view_refunded_one	लौटावल: 1 बिल, {amount}
 view_by_payment	भुगतान के हिसाब से
 view_sold_most	सबसे जादे बिकल
 view_no_bills	ई दिन कोनो बिल न हे।
@@ -2596,6 +2613,7 @@ setup_open_copy	सेटअप कॉपी खोलऽ…
 setup_copy_banner	ई {shop} के सेटअप कॉपी हे। एकरा में बिल न बने आउर ई कभी क्लाउड में न जा हे। बदलाव करऽ, फिर ओकरा फाइल में सेव करके दोकान के भेज दऽ।
 setup_review_title	देखऽ कि फाइल का-का बदलऽ हे
 setup_review_from	{who} से, {when} के बनल। ✓ लगल: {m} में से {n} बदलाव।
+setup_review_from_one	{who} से, {when} के बनल। ✓ लगल: 1 में से {n} बदलाव।
 setup_review_before	ई फाइल हियाँ पहिले भी लोड होल हल।
 setup_review_open_orders	कुछ ऑर्डर खुलल हे: कर दर ओकनी के बंद होवे के बादे बदलत।
 setup_review_tap	✓ वाला लाइन लागू होत: लाइन पर टैप करके ओकर ✓ लगावऽ भा हटावऽ। ? वाला लाइन पूछऽ हे कि कउन वाला मतलब हे: चुने ला ओकरा पर टैप करऽ।
@@ -2613,11 +2631,13 @@ setup_val_empty	खाली
 setup_val_on	चालू
 setup_val_off	बंद
 setup_applied	सेटअप लोड होल ({n} बदलाव)। वापस ले ला: सेटिंग → बैकअप → पिछला सेटअप इंपोर्ट वापस लऽ।
+setup_applied_one	सेटअप लोड होल (1 बदलाव)। वापस ले ला: सेटिंग → बैकअप → पिछला सेटअप इंपोर्ट वापस लऽ।
 setup_saved	सेटअप फाइल सेव होल।
 setup_save_failed	सेटअप फाइल सेव न हो सकल।
 setup_nothing	ई फाइल में कुछ भी ई दोकान के न बदले।
 setup_undone	सेटअप इंपोर्ट वापस लेल गेल: {n} पहिले जइसन होल, {k} रहल काहे कि ऊ बाद में बदलल हल।
 setup_first_summary	{who} के बनावल “{shop}” के सेटअप लोड करीं? ई नया दोकान में {n} बदलाव करत: {what}। कर्मचारी के PIN बाद में रउआ से मिलत।
+setup_first_summary_one	{who} के बनावल “{shop}” के सेटअप लोड करीं? ई नया दोकान में 1 बदलाव करत: {what}। कर्मचारी के PIN बाद में रउआ से मिलत।
 setup_load_it	लोड करऽ
 setup_copy_opened	{shop} के सेटअप कॉपी खुल गेल। एकरा ला PIN चुनऽ, बदलाव करऽ, फिर सेटिंग → बैकअप में ओकरा फाइल में सेव करऽ।
 setup_copy_name	{shop} (सेटअप कॉपी)

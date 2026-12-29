@@ -339,6 +339,7 @@ chip_clear_credit	išvalyti — Kreditas arba imti avansą
 chip_missing_customer	Pasirinkto kliento nėra — rinkitės dar kartą
 chip_no_customer	Kliento dar nėra — įveskite vardą, tada bakstelėkite Kreditas
 credit_summary_fmt	{} klientų · atviras kreditas {} · laikomi avansai {}
+credit_summary_one	1 klientas · atviras kreditas {} · laikomi avansai {}
 recent_label	Naujausi:
 kot_new_waiting	NAUJA — laukia
 kot_preparing	RUOŠIAMA
@@ -573,7 +574,9 @@ drafts_empty	Juodraščių dar nėra.
 drafts_card_kind	Juodraštis
 drafts_card_no_lines	Nėra eilučių
 drafts_card_lines	eil.
+drafts_card_one_line	1 eil.
 drafts_summary_fmt	Atviri juodraščiai: {n}
+drafts_summary_one	Atviri juodraščiai: 1
 drafts_cols_fmt	{n} stulp.
 note_gstin_ph	Pastaba / GSTIN / sutarties priminimas
 notes_attach_party	Pastabos ir priedai (pasirinkta šalis)
@@ -687,6 +690,7 @@ pair_intro	Raskite serverį arba įveskite adresą ir susiejimo kodą.
 pair_resume_hint	Jau susieta — įveskite savo parduotuvės PIN arba palieskite „Pamiršti šią parduotuvę“, kad susietumėte kitą.
 queue_waiting	Laukia, kol pasieks parduotuvę ({n}):
 queue_tries	Bandyta {n} kartų · paskutinis atsakymas: {e}
+queue_tries_one	Bandyta 1 kartą · paskutinis atsakymas: {e}
 save_backup_copy	Išsaugoti atsarginę kopiją…
 backup_copy_saved	Atsarginė kopija išsaugota — laikykite ją ne šiame įrenginyje (USB arba kitas įrenginys)
 backup_copy_overdue	{n} dienų atsarginė kopija nepaliko šio įrenginio — Nustatymai → Atsarginė kopija
@@ -1241,6 +1245,7 @@ choose_table	Rinktis stalą
 change_table	Keisti stalą
 pick_table_banner	Pasirinkite stalą šiam užsakymui
 items_word	prekės
+items_one	1 prekė
 items_section	Prekės
 back_to_order	Atgal į užsakymą
 new_items_head	Dar neišsiųsta
@@ -1275,6 +1280,7 @@ creating_server	Kuriamas serveris…
 setup_restoring	Atkuriama atsarginė kopija…
 setup_restored	Atkurta — atrakinkite tos atsarginės kopijos savininko PIN.
 restore_pictures_missing	Šioje atsarginėje kopijoje nėra nuotraukų ar pridėtų failų: trūksta {n}. Khaynjo Cloud grąžina tai, ką saugo; parduotuvės sąrankos failas grąžina tik nuotraukas.
+restore_pictures_missing_one	Šioje atsarginėje kopijoje nėra nuotraukų ar pridėtų failų: trūksta 1. Khaynjo Cloud grąžina tai, ką saugo; parduotuvės sąrankos failas grąžina tik nuotraukas.
 cloud_restore_files_missing	{n} pridėt(as/i) fail(as/ai) negrįžo: jie niekada nebuvo išsaugoti Khaynjo Cloud.
 split_help	Bakstelėkite patiekalus, už kuriuos moka vienas svečias · pasirinkta {n}
 split_send_first	Pirmiausia išsiųskite KOT — į atskirą sąskaitą gali eiti tik patiekalai, kuriuos turi virtuvė
@@ -1289,11 +1295,13 @@ printer_mode_first	Pirmas, kuris veikia
 printer_mode_all	Spausdinti visuose
 kot_show_area	Zona
 dishes_n	{n} patiekalai
+dishes_one	1 patiekalas
 recipe_ph	Receptas (nebūtina) — viena porcija naudoja: Ryžiai=0.2, Paneer=0.15
 reorder_ph	Pirkti daugiau nuo
 set_reorder	Nustatyti pakartotinio užsakymo lygį
 low_stock_alert	Baigiasi — greitai pirkite: {items}
 unpriced_note	{n} patiekalų jūsų meniu dar neturi kainos — sąskaita 0, kol nenustatysite.
+unpriced_note_one	1 patiekalas jūsų meniu dar neturi kainos — sąskaita 0, kol nenustatysite.
 show_unpriced	Rodyti tik patiekalus be kainos
 show_all_dishes	Rodyti visus patiekalus
 role_waiter	Padavėjas
@@ -1351,9 +1359,11 @@ msg_welcome_note	Sveiki, {name} · {note}
 msg_welcome	Sveiki, {name}
 msg_pins_locked_for	Per daug neteisingų PIN kodų — užrakinta {secs} s
 msg_wrong_owner_pin	Neteisingas Savininko PIN — liko bandymų: {left}
+msg_wrong_owner_pin_one	Neteisingas Savininko PIN — liko bandymų: 1
 msg_add_staff_first	Pirmiausia pridėkite darbuotojų skiltyje «Komanda» arba atrakinkite kaip Savininkas
 msg_selected_staff	pasirinktas darbuotojas
 msg_wrong_pin_for	Neteisingas PIN: {who} — liko bandymų: {left}
+msg_wrong_pin_for_one	Neteisingas PIN: {who} — liko bandymų: 1
 msg_owner_new_pin_first	Savininkas pirmiausia turi nustatyti naują PIN
 msg_wrong_login	Neteisingas naudotojo vardas arba slaptažodis
 msg_pair_this_device_first	Pirmiausia susiekite šį įrenginį su parduotuve
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	Sinchronizuota su debesimi.
 msg_cloud_sync_in_progress	Sinchronizuojama…
 msg_cloud_paused_after_wipe	Sinchronizavimas pristabdytas po išvalymo — pasirinkite Atkurti arba Pradėti iš naujo skiltyje Atsarginė kopija.
 msg_cloud_not_backed_up	Dar nenukopijuotų pakeitimų: {n}.
+msg_cloud_one_not_backed_up	Dar nenukopijuotų pakeitimų: 1.
 msg_cloud_waiting_to_apply	Debesies pakeitimų, laukiančių pritaikymo: {n}.
+msg_cloud_one_waiting_to_apply	Debesies pakeitimų, laukiančių pritaikymo: 1.
 msg_cloud_unsent_and_waiting	Neišsiųsta vietoje: {unsent}, laukia pritaikymo iš debesies: {n}.
 msg_cloud_sync_sent_received	Debesies sinchronizavimas: išsiųsta {n} · gauta {total} · {state}
 msg_cloud_plan_live_size	Tiesioginis debesis · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Dirbama su kopija debesyje…
 msg_cloud_clear_already	Kopija debesyje jau išvalyta iki tos datos.
 msg_cloud_clear_date	Įveskite datą kaip YYYY-MM-DD.
 msg_cloud_clear_done	Debesies istorija iki {day} išvalyta: pašalinta įrašų: {n}, atlaisvinta {mb} MB. Šis įrenginys išsaugo viską.
+msg_cloud_clear_done_one	Debesies istorija iki {day} išvalyta: pašalinta įrašų: 1, atlaisvinta {mb} MB. Šis įrenginys išsaugo viską.
 msg_cloud_photos_done	Iš debesies ištrinta nuotraukų: {n}. Jos lieka šiame įrenginyje.
+msg_cloud_photos_done_one	Iš debesies ištrinta nuotraukų: 1. Ji lieka šiame įrenginyje.
 msg_cloud_shop_done	Parduotuvė debesyje ištrinta. Ši parduotuvė atsijungė nuo debesies ir savo knygas laiko čia.
 cloud_mode_restore	Atkurti čia
 cloud_mode_view	Tik peržiūra
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Kitos parduotuvės
 cloud_view_title	{shop} · tik peržiūra
 cloud_view_bills_hint	Dienos sąskaitos, naujausios pirmos. Bakstelėkite, kad pamatytumėte.
 view_takings	Sąskaitų: {n} · {amount}
+view_takings_one	Sąskaitų: 1 · {amount}
 view_tax_in	Mokesčiai: {amount}
 view_voided	Anuliuota: sąskaitų {n}, {amount}
+view_voided_one	Anuliuota: sąskaitų 1, {amount}
 view_refunded	Grąžinta: sąskaitų {n}, {amount}
+view_refunded_one	Grąžinta: sąskaitų 1, {amount}
 view_by_payment	Pagal mokėjimą
 view_sold_most	Perkamiausi
 view_no_bills	Šią dieną sąskaitų nėra.
@@ -2596,6 +2613,7 @@ setup_open_copy	Atidaryti sąrankos kopiją…
 setup_copy_banner	Tai parduotuvės {shop} sąrankos kopija. Ji neišrašo sąskaitų ir niekada nesiunčiama į debesį. Atlikite pakeitimus, tada išsaugokite juos kaip failą ir nusiųskite parduotuvei.
 setup_review_title	Patikrinkite, ką failas keičia
 setup_review_from	Nuo {who}, sukurta {when}. Pažymėta ✓: {n} iš {m} pakeitimų.
+setup_review_from_one	Nuo {who}, sukurta {when}. Pažymėta ✓: {n} iš 1 pakeitimo.
 setup_review_before	Šis failas čia jau buvo įkeltas.
 setup_review_open_orders	Kai kurie užsakymai atviri: mokesčių tarifai pasikeis tik juos uždarius.
 setup_review_tap	Eilutės su ✓ bus pritaikytos: bakstelėkite eilutę, kad pridėtumėte ar pašalintumėte ✓. Eilutė su ? klausia, kuris turimas omenyje: bakstelėkite ją ir pasirinkite.
@@ -2613,11 +2631,13 @@ setup_val_empty	tuščia
 setup_val_on	įjungta
 setup_val_off	išjungta
 setup_applied	Sąranka įkelta (pakeitimų: {n}). Norėdami anuliuoti: Nustatymai → Atsarginė kopija → Anuliuoti paskutinį sąrankos importą.
+setup_applied_one	Sąranka įkelta (pakeitimų: 1). Norėdami anuliuoti: Nustatymai → Atsarginė kopija → Anuliuoti paskutinį sąrankos importą.
 setup_saved	Sąrankos failas išsaugotas.
 setup_save_failed	Nepavyko išsaugoti sąrankos failo.
 setup_nothing	Šis failas šioje parduotuvėje nieko nekeičia.
 setup_undone	Sąrankos importas anuliuotas: grąžinta {n}, palikta {k}, nes nuo to laiko pakeista.
 setup_first_summary	Įkelti „{shop}“ sąranką, kurią paruošė {who}? Ji atliks {n} pakeitimų šioje naujoje parduotuvėje: {what}. Personalas savo PIN gaus iš jūsų vėliau.
+setup_first_summary_one	Įkelti „{shop}“ sąranką, kurią paruošė {who}? Ji atliks 1 pakeitimą šioje naujoje parduotuvėje: {what}. Personalas savo PIN gaus iš jūsų vėliau.
 setup_load_it	Įkelti
 setup_copy_opened	Atidaryta parduotuvės {shop} sąrankos kopija. Pasirinkite jai PIN, atlikite pakeitimus, tada išsaugokite juos kaip failą skiltyje Nustatymai → Atsarginė kopija.
 setup_copy_name	{shop} (sąrankos kopija)

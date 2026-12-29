@@ -339,6 +339,7 @@ chip_clear_credit	tøm — Kreditt eller ta forskudd
 chip_missing_customer	Valgt kunde mangler — velg på nytt
 chip_no_customer	Ingen kunde ennå — skriv et navn, og trykk Kreditt
 credit_summary_fmt	{} kunder · åpen kreditt {} · holdte forskudd {}
+credit_summary_one	1 kunde · åpen kreditt {} · holdte forskudd {}
 recent_label	Nylige:
 kot_new_waiting	NY — venter
 kot_preparing	TILBEREDES
@@ -573,7 +574,9 @@ drafts_empty	Ingen utkast ennå.
 drafts_card_kind	Utkast
 drafts_card_no_lines	Ingen linjer
 drafts_card_lines	linjer
+drafts_card_one_line	1 linje
 drafts_summary_fmt	{n} åpne utkast
+drafts_summary_one	1 åpent utkast
 drafts_cols_fmt	{n} kol.
 note_gstin_ph	Merknad / GSTIN / avtale-påminnelse
 notes_attach_party	Merknader og vedlegg (valgt part)
@@ -687,6 +690,7 @@ pair_intro	Finn serveren, eller skriv adressen og paringskoden.
 pair_resume_hint	Allerede paret — skriv inn butikkens PIN, eller trykk på «Glem denne butikken» for å pare en annen.
 queue_waiting	Venter på å nå butikken ({n}):
 queue_tries	Prøvd {n} ganger · siste svar: {e}
+queue_tries_one	Prøvd 1 gang · siste svar: {e}
 save_backup_copy	Lagre en sikkerhetskopi…
 backup_copy_saved	Sikkerhetskopi lagret — hold den unna denne enheten (en USB-pinne eller en annen enhet)
 backup_copy_overdue	Ingen sikkerhetskopi har forlatt denne enheten på {n} dager — Innstillinger → Sikkerhetskopi
@@ -1241,6 +1245,7 @@ choose_table	Velg et bord
 change_table	Bytt bord
 pick_table_banner	Velg et bord for denne bestillingen
 items_word	varer
+items_one	1 vare
 items_section	Varer
 back_to_order	Tilbake til bestillingen
 new_items_head	Ikke sendt ennå
@@ -1275,6 +1280,7 @@ creating_server	Oppretter server…
 setup_restoring	Gjenoppretter sikkerhetskopi…
 setup_restored	Gjenopprettet — lås opp med eier-PIN fra den sikkerhetskopien.
 restore_pictures_missing	Denne sikkerhetskopien har ingen bilder eller vedlagte filer: {n} mangler. Khaynjo Cloud henter tilbake det den lagrer; en butikkoppsettfil henter bare tilbake bilder.
+restore_pictures_missing_one	Denne sikkerhetskopien har ingen bilder eller vedlagte filer: 1 mangler. Khaynjo Cloud henter tilbake det den lagrer; en butikkoppsettfil henter bare tilbake bilder.
 cloud_restore_files_missing	{n} vedlagt(e) fil(er) kom ikke tilbake: de ble aldri lagret i Khaynjo Cloud.
 split_help	Trykk rettene én gjest betaler for · {n} valgt
 split_send_first	Send KOT først — bare retter kjøkkenet har kan gå til en egen regning
@@ -1289,11 +1295,13 @@ printer_mode_first	Første som virker
 printer_mode_all	Skriv ut på alle
 kot_show_area	Sone
 dishes_n	{n} retter
+dishes_one	1 rett
 recipe_ph	Oppskrift (valgfritt) — en porsjon bruker: Ris=0.2, Paneer=0.15
 reorder_ph	Kjøp mer ved
 set_reorder	Sett bestillingsnivå
 low_stock_alert	Holder på å gå tom — kjøp snart: {items}
 unpriced_note	{n} retter på menyen din har ingen pris ennå — de faktureres som 0 til du setter en.
+unpriced_note_one	1 rett på menyen din har ingen pris ennå — den faktureres som 0 til du setter en.
 show_unpriced	Vis bare retter uten pris
 show_all_dishes	Vis alle retter
 role_waiter	Servitør
@@ -1351,9 +1359,11 @@ msg_welcome_note	Velkommen, {name} · {note}
 msg_welcome	Velkommen, {name}
 msg_pins_locked_for	For mange feil PIN-koder — låst i {secs} s
 msg_wrong_owner_pin	Feil Eier-PIN — {left} forsøk igjen
+msg_wrong_owner_pin_one	Feil Eier-PIN — 1 forsøk igjen
 msg_add_staff_first	Legg først til ansatte under «Lag», eller lås opp som Eier
 msg_selected_staff	den valgte ansatte
 msg_wrong_pin_for	Feil PIN for {who} — {left} forsøk igjen
+msg_wrong_pin_for_one	Feil PIN for {who} — 1 forsøk igjen
 msg_owner_new_pin_first	Eieren må først sette en ny PIN
 msg_wrong_login	Feil brukernavn eller passord
 msg_pair_this_device_first	Par denne enheten med butikken først
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	Ajour med skyen.
 msg_cloud_sync_in_progress	Synkronisering pågår…
 msg_cloud_paused_after_wipe	Synkronisering satt på pause etter sletting — «Gjenopprett» eller «Start på nytt» under «Sikkerhetskopi».
 msg_cloud_not_backed_up	{n} endring(er) er ikke sikkerhetskopiert ennå.
+msg_cloud_one_not_backed_up	1 endring er ikke sikkerhetskopiert ennå.
 msg_cloud_waiting_to_apply	{n} endring(er) fra skyen venter på å bli tatt i bruk.
+msg_cloud_one_waiting_to_apply	1 endring fra skyen venter på å bli tatt i bruk.
 msg_cloud_unsent_and_waiting	{unsent} ikke sendt lokalt, {n} fra skyen venter på å bli tatt i bruk.
 msg_cloud_sync_sent_received	Skysynkronisering: sendt {n} · mottatt {total} · {state}
 msg_cloud_plan_live_size	Direkte sky · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Jobber med skykopien…
 msg_cloud_clear_already	Skykopien er allerede tømt frem til den datoen.
 msg_cloud_clear_date	Skriv datoen som YYYY-MM-DD.
 msg_cloud_clear_done	Skyhistorikk før {day} tømt: {n} oppføringer fjernet, {mb} MB frigjort. Denne enheten beholder alt.
+msg_cloud_clear_done_one	Skyhistorikk før {day} tømt: 1 oppføring fjernet, {mb} MB frigjort. Denne enheten beholder alt.
 msg_cloud_photos_done	{n} bilder slettet fra skyen. De blir værende på denne enheten.
+msg_cloud_photos_done_one	1 bilde slettet fra skyen. Det blir værende på denne enheten.
 msg_cloud_shop_done	Skybutikken er slettet. Denne butikken er logget ut av skyen og beholder regnskapet sitt her.
 cloud_mode_restore	Gjenopprett her
 cloud_mode_view	Bare vis
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Andre butikker
 cloud_view_title	{shop} · bare vis
 cloud_view_bills_hint	Dagens kvitteringer, nyeste først. Trykk på en for å se den.
 view_takings	{n} kvitteringer · {amount}
+view_takings_one	1 kvittering · {amount}
 view_tax_in	Skatt i dem: {amount}
 view_voided	Annullert: {n} kvitteringer, {amount}
+view_voided_one	Annullert: 1 kvittering, {amount}
 view_refunded	Refundert: {n} kvitteringer, {amount}
+view_refunded_one	Refundert: 1 kvittering, {amount}
 view_by_payment	Etter betaling
 view_sold_most	Mest solgt
 view_no_bills	Ingen kvitteringer denne dagen.
@@ -2596,6 +2613,7 @@ setup_open_copy	Åpne en oppsettkopi…
 setup_copy_banner	Dette er en oppsettkopi av {shop}. Den tar ingen regninger og går aldri til skyen. Gjør endringene, lagre dem som fil og send den til butikken.
 setup_review_title	Sjekk hva filen endrer
 setup_review_from	Fra {who}, laget {when}. Merket ✓: {n} av {m} endringer.
+setup_review_from_one	Fra {who}, laget {when}. Merket ✓: {n} av 1 endring.
 setup_review_before	Denne filen er lastet inn her før.
 setup_review_open_orders	Noen bestillinger er åpne: avgiftssatser endres først når de er lukket.
 setup_review_tap	Linjer med ✓ blir brukt: trykk på en linje for å legge til eller fjerne ✓. En linje med ? spør hvilken som menes: trykk for å velge.
@@ -2613,11 +2631,13 @@ setup_val_empty	tom
 setup_val_on	på
 setup_val_off	av
 setup_applied	Oppsett lastet inn ({n} endringer). For å angre: Innstillinger → Sikkerhetskopi → Angre siste oppsettimport.
+setup_applied_one	Oppsett lastet inn (1 endring). For å angre: Innstillinger → Sikkerhetskopi → Angre siste oppsettimport.
 setup_saved	Oppsettfil lagret.
 setup_save_failed	Kunne ikke lagre oppsettfilen.
 setup_nothing	Ingenting i denne filen endrer denne butikken.
 setup_undone	Oppsettimport angret: {n} satt tilbake, {k} beholdt fordi de er endret siden.
 setup_first_summary	Laste inn oppsettet til «{shop}» laget av {who}? Det gjør {n} endringer i denne nye butikken: {what}. Personalet får PIN fra deg senere.
+setup_first_summary_one	Laste inn oppsettet til «{shop}» laget av {who}? Det gjør 1 endring i denne nye butikken: {what}. Personalet får PIN fra deg senere.
 setup_load_it	Last inn
 setup_copy_opened	Oppsettkopi av {shop} åpnet. Velg en PIN for den, gjør endringene og lagre dem som fil i Innstillinger → Sikkerhetskopi.
 setup_copy_name	{shop} (oppsettkopi)

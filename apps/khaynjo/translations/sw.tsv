@@ -339,6 +339,7 @@ chip_clear_credit	safi — toa mkopo au chukua avans
 chip_missing_customer	Mteja aliyechaguliwa hayupo — chagua tena
 chip_no_customer	Bado hakuna mteja — andika jina, kisha gusa Mkopo
 credit_summary_fmt	{} wateja · mkopo wazi {} · avans iliyowekwa {}
+credit_summary_one	1 mteja · mkopo wazi {} · avans iliyowekwa {}
 recent_label	Hivi karibuni:
 kot_new_waiting	MPYA — inasubiri
 kot_preparing	INATAYARISHWA
@@ -573,7 +574,9 @@ drafts_empty	Bado hakuna rasimu.
 drafts_card_kind	Rasimu
 drafts_card_no_lines	Hakuna mistari
 drafts_card_lines	mistari
+drafts_card_one_line	1 mstari
 drafts_summary_fmt	Rasimu {n} zilizo wazi
+drafts_summary_one	Rasimu 1 iliyo wazi
 drafts_cols_fmt	Safu {n}
 note_gstin_ph	Kumbuka / GSTIN / ukumbusho wa makubaliano
 notes_attach_party	Kumbuka na viambatisho (mhusika aliyechaguliwa)
@@ -687,6 +690,7 @@ pair_intro	Tafuta seva, au andika anwani yake na msimbo wa kuoanisha.
 pair_resume_hint	Tayari imeoanishwa — weka PIN ya duka lako, au gusa “Sahau duka hili” ili kuoanisha jingine.
 queue_waiting	Zinasubiri kufika dukani ({n}):
 queue_tries	Majaribio {n} · jibu la mwisho: {e}
+queue_tries_one	Jaribio 1 · jibu la mwisho: {e}
 save_backup_copy	Hifadhi nakala ya akiba…
 backup_copy_saved	Nakala ya akiba imehifadhiwa — iweke nje ya kifaa hiki (USB au kifaa kingine)
 backup_copy_overdue	Kwa siku {n} hakuna nakala ya akiba iliyotoka kwenye kifaa hiki — Mipangilio → Akiba
@@ -1241,6 +1245,7 @@ choose_table	Chagua meza
 change_table	Badilisha meza
 pick_table_banner	Chagua meza kwa oda hii
 items_word	bidhaa
+items_one	1 bidhaa
 items_section	Bidhaa
 back_to_order	Rudi kwenye oda
 new_items_head	Bado haijatumwa
@@ -1275,6 +1280,7 @@ creating_server	Kuunda mtendaji…
 setup_restoring	Inarejesha nakala rudufu…
 setup_restored	Imerejeshwa — fungua kwa PIN ya Mmiliki kutoka nakala hiyo.
 restore_pictures_missing	Nakala hii haina picha wala faili zilizoambatishwa: {n} hazipo. Khaynjo Cloud hurudisha kile inachohifadhi; faili ya mipangilio ya duka hurudisha picha tu.
+restore_pictures_missing_one	Nakala hii haina picha wala faili zilizoambatishwa: 1 haipo. Khaynjo Cloud hurudisha kile inachohifadhi; faili ya mipangilio ya duka hurudisha picha tu.
 cloud_restore_files_missing	Faili {n} zilizoambatishwa hazikurudi: hazikuwahi kuhifadhiwa kwenye Khaynjo Cloud.
 split_help	Gusa vyakula atakavyolipia mgeni mmoja · {n} vimechaguliwa
 split_send_first	Tuma KOT kwanza — vyakula vilivyo jikoni tu vinaweza kwenda bili tofauti
@@ -1289,11 +1295,13 @@ printer_mode_first	Yake ya kwanza inayofanya kazi
 printer_mode_all	Piga kwa wote
 kot_show_area	Eneo
 dishes_n	Vyakula {n}
+dishes_one	Chakula 1
 recipe_ph	Mapishi (hiari) — sahani moja hutumia: Rice=0.2, Paneer=0.15
 reorder_ph	Nunua zaidi ikifika
 set_reorder	Weka kiwango cha kuagiza tena
 low_stock_alert	Inakaribia kwisha — nunua mapema: {items}
 unpriced_note	Vyakula {n} kwenye menyu yako bado havina bei — vinatozwa 0 hadi uweke bei.
+unpriced_note_one	Chakula 1 kwenye menyu yako bado hakina bei — kinatozwa 0 hadi uweke bei.
 show_unpriced	Onyesha vyakula visivyo na bei tu
 show_all_dishes	Onyesha vyakula vyote
 role_waiter	Mhudumu
@@ -1351,9 +1359,11 @@ msg_welcome_note	Karibu, {name} · {note}
 msg_welcome	Karibu, {name}
 msg_pins_locked_for	PIN zisizo sahihi zimezidi — imefungwa kwa sekunde {secs}
 msg_wrong_owner_pin	PIN ya Mmiliki si sahihi — majaribio {left} yamebaki
+msg_wrong_owner_pin_one	PIN ya Mmiliki si sahihi — jaribio 1 limebaki
 msg_add_staff_first	Ongeza wafanyakazi kwenye «Timu» kwanza, au fungua kama Mmiliki
 msg_selected_staff	mfanyakazi aliyechaguliwa
 msg_wrong_pin_for	PIN si sahihi kwa {who} — majaribio {left} yamebaki
+msg_wrong_pin_for_one	PIN si sahihi kwa {who} — jaribio 1 limebaki
 msg_owner_new_pin_first	Mmiliki lazima aweke PIN mpya kwanza
 msg_wrong_login	Kitambulisho cha kuingia au nenosiri si sahihi
 msg_pair_this_device_first	Oanisha kifaa hiki na duka kwanza
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	Imesawazishwa na wingu.
 msg_cloud_sync_in_progress	Usawazishaji unaendelea…
 msg_cloud_paused_after_wipe	Usawazishaji umesitishwa baada ya kufuta — «Rejesha» au «Anza upya» katika «Hifadhi nakala».
 msg_cloud_not_backed_up	Mabadiliko {n} bado hayajahifadhiwa nakala.
+msg_cloud_one_not_backed_up	Badiliko 1 bado halijahifadhiwa nakala.
 msg_cloud_waiting_to_apply	Mabadiliko {n} ya wingu yanasubiri kutumika.
+msg_cloud_one_waiting_to_apply	Badiliko 1 la wingu linasubiri kutumika.
 msg_cloud_unsent_and_waiting	{unsent} hayajatumwa hapa, {n} yanasubiri kutumika kutoka wingu.
 msg_cloud_sync_sent_received	Usawazishaji wa wingu: yametumwa {n} · yamepokelewa {total} · {state}
 msg_cloud_plan_live_size	Wingu hai · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Inashughulikia nakala ya wingu…
 msg_cloud_clear_already	Nakala ya wingu tayari imefutwa hadi tarehe hiyo.
 msg_cloud_clear_date	Weka tarehe kama YYYY-MM-DD.
 msg_cloud_clear_done	Historia ya wingu kabla ya {day} imefutwa: maingizo {n} yameondolewa, MB {mb} zimeachiliwa. Kifaa hiki huhifadhi kila kitu.
+msg_cloud_clear_done_one	Historia ya wingu kabla ya {day} imefutwa: ingizo 1 limeondolewa, MB {mb} zimeachiliwa. Kifaa hiki huhifadhi kila kitu.
 msg_cloud_photos_done	Picha {n} zimefutwa kwenye wingu. Zinabaki kwenye kifaa hiki.
+msg_cloud_photos_done_one	Picha 1 imefutwa kwenye wingu. Inabaki kwenye kifaa hiki.
 msg_cloud_shop_done	Duka la wingu limefutwa. Duka hili limetoka kwenye wingu na huhifadhi vitabu vyake hapa.
 cloud_mode_restore	Rejesha hapa
 cloud_mode_view	Tazama tu
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Maduka mengine
 cloud_view_title	{shop} · tazama tu
 cloud_view_bills_hint	Bili za siku, mpya kwanza. Gusa moja uione.
 view_takings	Bili {n} · {amount}
+view_takings_one	Bili 1 · {amount}
 view_tax_in	Kodi ndani yake: {amount}
 view_voided	Zilizobatilishwa: bili {n}, {amount}
+view_voided_one	Zilizobatilishwa: bili 1, {amount}
 view_refunded	Zilizorejeshewa pesa: bili {n}, {amount}
+view_refunded_one	Zilizorejeshewa pesa: bili 1, {amount}
 view_by_payment	Kwa njia ya malipo
 view_sold_most	Zilizouzwa zaidi
 view_no_bills	Hakuna bili siku hii.
@@ -2596,6 +2613,7 @@ setup_open_copy	Fungua nakala ya usanidi…
 setup_copy_banner	Hii ni nakala ya usanidi ya {shop}. Haichukui bili na haiendi kamwe kwenye wingu. Fanya mabadiliko, kisha yahifadhi kama faili na uitume kwa duka.
 setup_review_title	Angalia faili inabadilisha nini
 setup_review_from	Kutoka kwa {who}, imetengenezwa {when}. Zenye ✓: mabadiliko {n} kati ya {m}.
+setup_review_from_one	Kutoka kwa {who}, imetengenezwa {when}. Zenye ✓: mabadiliko {n} kati ya 1.
 setup_review_before	Faili hii ilishapakiwa hapa awali.
 setup_review_open_orders	Baadhi ya oda ziko wazi: viwango vya kodi vinabadilika tu baada ya kufungwa.
 setup_review_tap	Mistari yenye ✓ itatumika: gusa mstari kuongeza au kuondoa ✓ yake. Mstari wenye ? unauliza ni upi unaokusudiwa: uguse kuchagua.
@@ -2613,11 +2631,13 @@ setup_val_empty	tupu
 setup_val_on	imewashwa
 setup_val_off	imezimwa
 setup_applied	Usanidi umepakiwa (mabadiliko {n}). Kuutendua: Mipangilio → Hifadhi nakala → Tendua uingizaji wa mwisho wa usanidi.
+setup_applied_one	Usanidi umepakiwa (badiliko 1). Kuutendua: Mipangilio → Hifadhi nakala → Tendua uingizaji wa mwisho wa usanidi.
 setup_saved	Faili ya usanidi imehifadhiwa.
 setup_save_failed	Imeshindwa kuhifadhi faili ya usanidi.
 setup_nothing	Hakuna kitu katika faili hii kinachobadilisha duka hili.
 setup_undone	Uingizaji wa usanidi umetenduliwa: {n} yamerudishwa, {k} yamebaki kwa sababu yamebadilika tangu hapo.
 setup_first_summary	Pakia usanidi wa “{shop}” ulioandaliwa na {who}? Unafanya mabadiliko {n} katika duka hili jipya: {what}. Wafanyakazi watapata PIN zao kutoka kwako baadaye.
+setup_first_summary_one	Pakia usanidi wa “{shop}” ulioandaliwa na {who}? Unafanya badiliko 1 katika duka hili jipya: {what}. Wafanyakazi watapata PIN zao kutoka kwako baadaye.
 setup_load_it	Pakia
 setup_copy_opened	Nakala ya usanidi ya {shop} imefunguliwa. Chagua PIN yake, fanya mabadiliko, kisha yahifadhi kama faili katika Mipangilio → Hifadhi nakala.
 setup_copy_name	{shop} (nakala ya usanidi)

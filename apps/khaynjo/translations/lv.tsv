@@ -339,6 +339,7 @@ chip_clear_credit	notīrīt — kredīts vai ņemt avansu
 chip_missing_customer	Atlasītais klients pazudis — izvēlieties vēlreiz
 chip_no_customer	Vēl nav klienta — ierakstiet vārdu un pieskarieties Kredīts
 credit_summary_fmt	{} klienti · atvērts kredīts {} · turētie avansi {}
+credit_summary_one	1 klients · atvērts kredīts {} · turētie avansi {}
 recent_label	Nesenie:
 kot_new_waiting	JAUNS — gaida
 kot_preparing	GATAVO
@@ -573,7 +574,9 @@ drafts_empty	Melnrakstu vēl nav.
 drafts_card_kind	Melnraksts
 drafts_card_no_lines	Nav rindu
 drafts_card_lines	rindas
+drafts_card_one_line	1 rinda
 drafts_summary_fmt	Atvērti melnraksti: {n}
+drafts_summary_one	Atvērti melnraksti: 1
 drafts_cols_fmt	{n} kol.
 note_gstin_ph	Piezīme / GSTIN / līguma atgādinājums
 notes_attach_party	Piezīmes un pielikumi (atlasītā puse)
@@ -687,6 +690,7 @@ pair_intro	Atrodiet serveri vai ierakstiet tā adresi un pāra kodu.
 pair_resume_hint	Jau savienots pārī — ievadiet sava veikala PIN vai pieskarieties “Aizmirst šo veikalu”, lai savienotu citu.
 queue_waiting	Gaida, lai sasniegtu veikalu ({n}):
 queue_tries	Mēģināts {n} reizes · pēdējā atbilde: {e}
+queue_tries_one	Mēģināts 1 reizi · pēdējā atbilde: {e}
 save_backup_copy	Saglabāt dublējuma kopiju…
 backup_copy_saved	Dublējuma kopija saglabāta — glabājiet to ārpus šīs ierīces (USB vai cita ierīce)
 backup_copy_overdue	Dublējuma kopija nav atstājusi šo ierīci {n} dienas — Iestatījumi → Dublējums
@@ -1241,6 +1245,7 @@ choose_table	Izvēlieties galdu
 change_table	Mainīt galdu
 pick_table_banner	Izvēlieties galdu šim pasūtījumam
 items_word	pozīcijas
+items_one	1 pozīcija
 items_section	Pozīcijas
 back_to_order	Atpakaļ uz pasūtījumu
 new_items_head	Vēl nav nosūtīts
@@ -1275,6 +1280,7 @@ creating_server	Izveido serveri…
 setup_restoring	Atjauno dublējumu…
 setup_restored	Atjaunots — atbloķējiet ar tās dublējuma īpašnieka PIN.
 restore_pictures_missing	Šajā rezerves kopijā nav fotoattēlu vai pievienotu failu: trūkst {n}. Khaynjo Cloud atgriež to, ko glabā; veikala iestatījumu fails atgriež tikai fotoattēlus.
+restore_pictures_missing_one	Šajā rezerves kopijā nav fotoattēlu vai pievienotu failu: trūkst 1. Khaynjo Cloud atgriež to, ko glabā; veikala iestatījumu fails atgriež tikai fotoattēlus.
 cloud_restore_files_missing	{n} pievienot(s/i) fail(s/i) neatgriezās: tie nekad netika saglabāti Khaynjo Cloud.
 split_help	Pieskarieties ēdieniem, ko maksā viens viesis · {n} atlasīti
 split_send_first	Vispirms nosūtiet KOT — uz atsevišķu rēķinu var iet tikai ēdieni, kas virtuvei jau ir
@@ -1289,11 +1295,13 @@ printer_mode_first	Pirmais, kas darbojas
 printer_mode_all	Drukāt uz visiem
 kot_show_area	Zona
 dishes_n	{n} ēdieni
+dishes_one	1 ēdiens
 recipe_ph	Recepte (nav obligāta) — viena porcija lieto: Rīsi=0.2, Paneer=0.15
 reorder_ph	Pirkt vairāk pie
 set_reorder	Iestatīt papildināšanas līmeni
 low_stock_alert	Iet uz beigām — pērciet drīz: {items}
 unpriced_note	{n} ēdieniem jūsu ēdienkartē vēl nav cenas — tie tiek rēķināti par 0, līdz iestatāt cenu.
+unpriced_note_one	1 ēdienam jūsu ēdienkartē vēl nav cenas — tas tiek rēķināts par 0, līdz iestatāt cenu.
 show_unpriced	Rādīt tikai ēdienus bez cenas
 show_all_dishes	Rādīt visus ēdienus
 role_waiter	Viesmīlis
@@ -1351,9 +1359,11 @@ msg_welcome_note	Laipni lūdzam, {name} · {note}
 msg_welcome	Laipni lūdzam, {name}
 msg_pins_locked_for	Pārāk daudz nepareizu PIN kodu — bloķēts uz {secs} s
 msg_wrong_owner_pin	Nepareizs īpašnieka PIN — atlikušie mēģinājumi: {left}
+msg_wrong_owner_pin_one	Nepareizs īpašnieka PIN — atlikušie mēģinājumi: 1
 msg_add_staff_first	Vispirms pievienojiet darbiniekus sadaļā «Komanda» vai atbloķējiet kā īpašnieks
 msg_selected_staff	atlasītais darbinieks
 msg_wrong_pin_for	Nepareizs PIN: {who} — atlikušie mēģinājumi: {left}
+msg_wrong_pin_for_one	Nepareizs PIN: {who} — atlikušie mēģinājumi: 1
 msg_owner_new_pin_first	Īpašniekam vispirms jāiestata jauns PIN
 msg_wrong_login	Nepareizs lietotājvārds vai parole
 msg_pair_this_device_first	Vispirms savienojiet šo ierīci pārī ar veikalu
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	Sinhronizēts ar mākoni.
 msg_cloud_sync_in_progress	Notiek sinhronizācija…
 msg_cloud_paused_after_wipe	Sinhronizācija apturēta pēc dzēšanas — «Atjaunot» vai «Sākt no jauna» sadaļā «Dublējums».
 msg_cloud_not_backed_up	Vēl nedublētas izmaiņas: {n}.
+msg_cloud_one_not_backed_up	Vēl nedublētas izmaiņas: 1.
 msg_cloud_waiting_to_apply	Mākoņa izmaiņas, kas gaida lietošanu: {n}.
+msg_cloud_one_waiting_to_apply	Mākoņa izmaiņas, kas gaida lietošanu: 1.
 msg_cloud_unsent_and_waiting	Lokāli nenosūtītas: {unsent}, no mākoņa gaida lietošanu: {n}.
 msg_cloud_sync_sent_received	Mākoņa sinhronizācija: nosūtīts {n} · saņemts {total} · {state}
 msg_cloud_plan_live_size	Tiešsaistes mākonis · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Strādā ar kopiju mākonī…
 msg_cloud_clear_already	Kopija mākonī jau ir notīrīta līdz šim datumam.
 msg_cloud_clear_date	Ievadiet datumu kā YYYY-MM-DD.
 msg_cloud_clear_done	Mākoņa vēsture pirms {day} notīrīta: dzēsti ieraksti: {n}, atbrīvoti {mb} MB. Šī ierīce saglabā visu.
+msg_cloud_clear_done_one	Mākoņa vēsture pirms {day} notīrīta: dzēsti ieraksti: 1, atbrīvoti {mb} MB. Šī ierīce saglabā visu.
 msg_cloud_photos_done	No mākoņa dzēsti fotoattēli: {n}. Tie paliek šajā ierīcē.
+msg_cloud_photos_done_one	No mākoņa dzēsti fotoattēli: 1. Tas paliek šajā ierīcē.
 msg_cloud_shop_done	Mākoņa veikals dzēsts. Šis veikals ir izrakstījies no mākoņa un glabā savas grāmatas šeit.
 cloud_mode_restore	Atjaunot šeit
 cloud_mode_view	Tikai skatīt
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Citi veikali
 cloud_view_title	{shop} · tikai skatīt
 cloud_view_bills_hint	Dienas čeki, jaunākie vispirms. Pieskarieties, lai redzētu.
 view_takings	Čeki: {n} · {amount}
+view_takings_one	Čeki: 1 · {amount}
 view_tax_in	Nodoklis tajos: {amount}
 view_voided	Anulēti: {n} čeki, {amount}
+view_voided_one	Anulēti: 1 čeks, {amount}
 view_refunded	Atmaksāti: {n} čeki, {amount}
+view_refunded_one	Atmaksāti: 1 čeks, {amount}
 view_by_payment	Pēc maksājuma veida
 view_sold_most	Vislabāk pārdotie
 view_no_bills	Šajā dienā čeku nav.
@@ -2596,6 +2613,7 @@ setup_open_copy	Atvērt iestatījumu kopiju…
 setup_copy_banner	Šī ir veikala {shop} iestatījumu kopija. Tā neveido rēķinus un nekad nenonāk mākonī. Veiciet izmaiņas, tad saglabājiet tās kā failu un nosūtiet veikalam.
 setup_review_title	Pārbaudiet, ko fails maina
 setup_review_from	No {who}, izveidots {when}. Atzīmētas ✓: {n} no {m} izmaiņām.
+setup_review_from_one	No {who}, izveidots {when}. Atzīmētas ✓: {n} no 1 izmaiņām.
 setup_review_before	Šis fails šeit jau tika ielādēts.
 setup_review_open_orders	Daži pasūtījumi ir atvērti: nodokļu likmes mainās tikai pēc to slēgšanas.
 setup_review_tap	Rindas ar ✓ tiks piemērotas: pieskarieties rindai, lai pievienotu vai noņemtu tās ✓. Rinda ar ? jautā, kura ir domāta: pieskarieties, lai izvēlētos.
@@ -2613,11 +2631,13 @@ setup_val_empty	tukšs
 setup_val_on	ieslēgts
 setup_val_off	izslēgts
 setup_applied	Iestatījumi ielādēti (izmaiņas: {n}). Lai atsauktu: Iestatījumi → Dublējums → Atsaukt pēdējo iestatījumu importēšanu.
+setup_applied_one	Iestatījumi ielādēti (izmaiņas: 1). Lai atsauktu: Iestatījumi → Dublējums → Atsaukt pēdējo iestatījumu importēšanu.
 setup_saved	Iestatījumu fails saglabāts.
 setup_save_failed	Neizdevās saglabāt iestatījumu failu.
 setup_nothing	Nekas šajā failā nemaina šo veikalu.
 setup_undone	Iestatījumu importēšana atsaukta: atjaunoti {n}, paturēti {k}, jo kopš tā laika mainīti.
 setup_first_summary	Ielādēt veikala “{shop}” iestatījumus, ko sagatavoja {who}? Tas veiks {n} izmaiņas šajā jaunajā veikalā: {what}. Personāls savus PIN saņems no jums vēlāk.
+setup_first_summary_one	Ielādēt veikala “{shop}” iestatījumus, ko sagatavoja {who}? Tas veiks 1 izmaiņu šajā jaunajā veikalā: {what}. Personāls savus PIN saņems no jums vēlāk.
 setup_load_it	Ielādēt
 setup_copy_opened	Veikala {shop} iestatījumu kopija atvērta. Izvēlieties tai PIN, veiciet izmaiņas, tad saglabājiet tās kā failu sadaļā Iestatījumi → Dublējums.
 setup_copy_name	{shop} (iestatījumu kopija)

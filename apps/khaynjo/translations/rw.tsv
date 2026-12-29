@@ -339,6 +339,7 @@ chip_clear_credit	siba — Inguzanyo cyangwa fata amafaranga y'imbere
 chip_missing_customer	Umukiriya wahiswemo yabuze — ongera uhitemo
 chip_no_customer	Nta mukiriya — andika izina, hanyuma ukande Inguzanyo
 credit_summary_fmt	{} abakiriya · inguzanyo ifunguye {} · amafaranga y'imbere afashwe {}
+credit_summary_one	1 umukiriya · inguzanyo ifunguye {} · amafaranga y'imbere afashwe {}
 recent_label	Ibiheruka:
 kot_new_waiting	BISYA — birategereje
 kot_preparing	BIRATEGURWA
@@ -573,7 +574,9 @@ drafts_empty	Nta mbanzirizamushinga iracyahari.
 drafts_card_kind	Imbanzirizamushinga
 drafts_card_no_lines	Nta mirongo
 drafts_card_lines	imirongo
+drafts_card_one_line	1 umurongo
 drafts_summary_fmt	Imbanzirizamushinga {n} zifunguye
+drafts_summary_one	Imbanzirizamushinga 1 ifunguye
 drafts_cols_fmt	Inkingi {n}
 note_gstin_ph	Icyitonderwa / GSTIN / iwibutso ry'amasezerano
 notes_attach_party	Ibyitonderwa n'ibyashyizweho (umufatanyabikorwa wahiswemo)
@@ -687,6 +690,7 @@ pair_intro	Shaka seriveri, cyangwa wandike aderesi yayo na kode yo guhuza.
 pair_resume_hint	Byamaze guhuzwa — andika PIN y'iduka ryawe, cyangwa ukande “Ibira iri duka” kugira ngo uhuze irindi.
 queue_waiting	Itegereje kugera ku iduka ({n}):
 queue_tries	Byageragejwe inshuro {n} · igisubizo cya nyuma: {e}
+queue_tries_one	Byageragejwe inshuro 1 · igisubizo cya nyuma: {e}
 save_backup_copy	Bika kopi y'inyuma…
 backup_copy_saved	Kopi y'inyuma yabitswe — iyigumane hanze y'iki gikoresho (inkoni ya USB cyangwa ikindi gikoresho)
 backup_copy_overdue	Nta kopi y'inyuma yavuye kuri iki gikoresho mu minsi {n} — Igenamiterere → Kopi y'inyuma
@@ -1241,6 +1245,7 @@ choose_table	Hitamo imeza
 change_table	Hindura imeza
 pick_table_banner	Hitamo imeza y'iyi komande
 items_word	ibintu
+items_one	1 ikintu
 items_section	Ibintu
 back_to_order	Subira kuri komande
 new_items_head	Ntabwo byoherejwe
@@ -1275,6 +1280,7 @@ creating_server	Irimo gukora seriveri…
 setup_restoring	Biragarura backup…
 setup_restored	Byagaruye — fungura ukoresheje PIN nyirabyo ya backup.
 restore_pictures_missing	Iyi backup nta mafoto cyangwa amadosiye yometseho ifite: {n} arabura. Khaynjo Cloud igarura ibyo ibika; idosiye y'igenamiterere ry'iduka igarura amafoto gusa.
+restore_pictures_missing_one	Iyi backup nta mafoto cyangwa amadosiye yometseho ifite: 1 irabura. Khaynjo Cloud igarura ibyo ibika; idosiye y'igenamiterere ry'iduka igarura amafoto gusa.
 cloud_restore_files_missing	Amadosiye {n} yometseho ntiyagarutse: ntiyigeze abikwa muri Khaynjo Cloud.
 split_help	Kanda ibiryo umushyitsi umwe yishyura · byahiswemo {n}
 split_send_first	Ohereza KOT mbere — ibiryo igikoni gifite gusa ni byo bishobora kujya ku nyemezabuguzi itandukanye
@@ -1289,11 +1295,13 @@ printer_mode_first	Iya mbere ikora
 printer_mode_all	Capa kuri byose
 kot_show_area	Uturere
 dishes_n	ibiryo {n}
+dishes_one	ikiryo 1
 recipe_ph	Inyandiko y'iteka (bitari ngombwa) — igice kimwe gikoresha: Rice=0.2, Paneer=0.15
 reorder_ph	Ongera ugure kuri
 set_reorder	Shyira urwego rwo kongera kugura
 low_stock_alert	Birarangira — gura vuba: {items}
 unpriced_note	Ibiryo {n} kuri menu yawe nta giciro bifite — byishyurwa kuri 0 kugeza ushyizeho igiciro.
+unpriced_note_one	Ikiryo 1 kuri menu yawe nta giciro gifite — cyishyurwa kuri 0 kugeza ushyizeho igiciro.
 show_unpriced	Erekana ibiryo bidafite igiciro gusa
 show_all_dishes	Erekana ibiryo byose
 role_waiter	Umukozi w'ameza
@@ -1351,9 +1359,11 @@ msg_welcome_note	Murakaza neza, {name} · {note}
 msg_welcome	Murakaza neza, {name}
 msg_pins_locked_for	Wanditse PIN itari yo inshuro nyinshi cyane — bifunzwe amasegonda {secs}
 msg_wrong_owner_pin	PIN ya Nyir'iduka si yo — usigaje kugerageza inshuro {left}
+msg_wrong_owner_pin_one	PIN ya Nyir'iduka si yo — usigaje kugerageza inshuro 1
 msg_add_staff_first	Banza wongere abakozi muri «Ikipe», cyangwa ufungure uri Nyir'iduka
 msg_selected_staff	umukozi wahiswemo
 msg_wrong_pin_for	PIN ya {who} si yo — usigaje kugerageza inshuro {left}
+msg_wrong_pin_for_one	PIN ya {who} si yo — usigaje kugerageza inshuro 1
 msg_owner_new_pin_first	Nyir'iduka agomba kubanza gushyiraho PIN nshya
 msg_wrong_login	Izina ry'ukoresha cyangwa ijambo ry'ibanga si byo
 msg_pair_this_device_first	Banza uhuze iki gikoresho n'iduka
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	Byose bihuye n'igicu.
 msg_cloud_sync_in_progress	Guhuza birakomeje…
 msg_cloud_paused_after_wipe	Guhuza byahagaritswe nyuma yo gusiba — «Garura» cyangwa «Tangira bushya» muri «Kopi y'inyuma».
 msg_cloud_not_backed_up	Impinduka zitarashyirwa muri kopi y'inyuma: {n}.
+msg_cloud_one_not_backed_up	Impinduka zitarashyirwa muri kopi y'inyuma: 1.
 msg_cloud_waiting_to_apply	Impinduka zo mu gicu zitegereje gushyirwa mu bikorwa: {n}.
+msg_cloud_one_waiting_to_apply	Impinduka zo mu gicu zitegereje gushyirwa mu bikorwa: 1.
 msg_cloud_unsent_and_waiting	Izitoherejwe hano: {unsent}, izo mu gicu zitegereje gushyirwa mu bikorwa: {n}.
 msg_cloud_sync_sent_received	Guhuza n'igicu: byoherejwe {n} · byakiriwe {total} · {state}
 msg_cloud_plan_live_size	Igicu cy'ako kanya · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Turimo gukora kuri kopi iri kuri cloud…
 msg_cloud_clear_already	Kopi iri kuri cloud yamaze gusibwa kugeza kuri iyo tariki.
 msg_cloud_clear_date	Andika itariki nka YYYY-MM-DD.
 msg_cloud_clear_done	Amateka kuri cloud mbere ya {day} yasibwe: ibyanditswe {n} byakuweho, {mb} MB zabohowe. Iki gikoresho kibika byose.
+msg_cloud_clear_done_one	Amateka kuri cloud mbere ya {day} yasibwe: icyanditswe 1 cyakuweho, {mb} MB zabohowe. Iki gikoresho kibika byose.
 msg_cloud_photos_done	Amafoto {n} yasibwe kuri cloud. Aguma kuri iki gikoresho.
+msg_cloud_photos_done_one	Ifoto 1 yasibwe kuri cloud. Iguma kuri iki gikoresho.
 msg_cloud_shop_done	Iduka kuri cloud ryasibwe. Iri duka ryavuye kuri cloud kandi ribika ibitabo byaryo hano.
 cloud_mode_restore	Garura hano
 cloud_mode_view	Kureba gusa
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Andi maduka
 cloud_view_title	{shop} · kureba gusa
 cloud_view_bills_hint	Inyemezabuguzi z'umunsi, inshya mbere. Kanda imwe uyirebe.
 view_takings	Inyemezabuguzi {n} · {amount}
+view_takings_one	Inyemezabuguzi 1 · {amount}
 view_tax_in	Umusoro urimo: {amount}
 view_voided	Zahagaritswe: inyemezabuguzi {n}, {amount}
+view_voided_one	Zahagaritswe: inyemezabuguzi 1, {amount}
 view_refunded	Zasubijwe: inyemezabuguzi {n}, {amount}
+view_refunded_one	Zasubijwe: inyemezabuguzi 1, {amount}
 view_by_payment	Ukurikije uburyo bwo kwishyura
 view_sold_most	Byagurishijwe cyane
 view_no_bills	Nta nyemezabuguzi kuri uyu munsi.
@@ -2596,6 +2613,7 @@ setup_open_copy	Fungura kopi y'imitegurire…
 setup_copy_banner	Iyi ni kopi y'imitegurire ya {shop}. Ntiyakira inyemezabuguzi kandi ntijya muri cloud. Kora impinduka, hanyuma uzibike nka dosiye uyoherereze iduka.
 setup_review_title	Reba ibyo dosiye ihindura
 setup_review_from	Bivuye kuri {who}, byakozwe {when}. Byashyizweho ✓: {n} ku mpinduka {m}.
+setup_review_from_one	Bivuye kuri {who}, byakozwe {when}. Byashyizweho ✓: {n} ku mpinduka 1.
 setup_review_before	Iyi dosiye yigeze kwinjizwa hano.
 setup_review_open_orders	Hari komande zifunguye: igipimo cy'umusoro gihinduka ari uko zifunzwe.
 setup_review_tap	Imirongo ifite ✓ izashyirwa mu bikorwa: kanda ku murongo kugira ngo wongereho cyangwa ukureho ✓ yawo. Umurongo ufite ? ubaza icyo ushaka kuvuga: ukandeho uhitemo.
@@ -2613,11 +2631,13 @@ setup_val_empty	ubusa
 setup_val_on	birakora
 setup_val_off	ntibikora
 setup_applied	Imitegurire yinjijwe (impinduka {n}). Kuyisubiza inyuma: Igenamiterere → Kopi y'inyuma → Subiza inyuma iyinjizwa rya nyuma ry'imitegurire.
+setup_applied_one	Imitegurire yinjijwe (impinduka 1). Kuyisubiza inyuma: Igenamiterere → Kopi y'inyuma → Subiza inyuma iyinjizwa rya nyuma ry'imitegurire.
 setup_saved	Dosiye y'imitegurire yabitswe.
 setup_save_failed	Ntibyashobotse kubika dosiye y'imitegurire.
 setup_nothing	Nta kintu muri iyi dosiye gihindura iri duka.
 setup_undone	Kwinjiza imitegurire byasubijwe inyuma: {n} byagaruwe, {k} byagumishijweho kuko byahindutse nyuma.
 setup_first_summary	Winjize imitegurire ya “{shop}” yateguwe na {who}? Ikora impinduka {n} muri iri duka rishya: {what}. Abakozi bazahabwa PIN zabo nawe nyuma.
+setup_first_summary_one	Winjize imitegurire ya “{shop}” yateguwe na {who}? Ikora impinduka 1 muri iri duka rishya: {what}. Abakozi bazahabwa PIN zabo nawe nyuma.
 setup_load_it	Yinjize
 setup_copy_opened	Kopi y'imitegurire ya {shop} yafunguwe. Yihitiremo PIN, kora impinduka, hanyuma uzibike nka dosiye muri Igenamiterere → Kopi y'inyuma.
 setup_copy_name	{shop} (kopi y'imitegurire)

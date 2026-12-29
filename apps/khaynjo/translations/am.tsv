@@ -339,6 +339,7 @@ chip_clear_credit	አጽዳ — ብድር ወይም ቅድሚያ ውሰድ
 chip_missing_customer	የተመረጠው ደንበኛ ጠፍቷል — እንደገና ይምረጡ
 chip_no_customer	ገና ደንበኛ የለም — ስም ይጻፉ፣ ከዚያ ብድር ይንኩ
 credit_summary_fmt	{} ደንበኞች · ክፍት ብድር {} · የተያዘ ቅድሚያ {}
+credit_summary_one	1 ደንበኛ · ክፍት ብድር {} · የተያዘ ቅድሚያ {}
 recent_label	የቅርብ፦
 kot_new_waiting	አዲስ — በመጠባበቅ
 kot_preparing	በዝግጅት ላይ
@@ -573,7 +574,9 @@ drafts_empty	እስካሁን ምንም ረቂቆች የሉም።
 drafts_card_kind	ረቂቅ
 drafts_card_no_lines	ምንም እቃዎች የሉም
 drafts_card_lines	እቃዎች
+drafts_card_one_line	1 እቃ
 drafts_summary_fmt	{n} ክፍት ረቂቆች
+drafts_summary_one	1 ክፍት ረቂቅ
 drafts_cols_fmt	{n} አምዶች
 note_gstin_ph	ማስታወሻ / GSTIN / የስምምነት ማስታወሻ
 notes_attach_party	ማስታወሻዎች እና አባሪዎች (የተመረጠ ተዋዋይ)
@@ -687,6 +690,7 @@ pair_intro	ሰርቨሩን ያግኙ፣ ወይም አድራሻውን እና የ�
 pair_resume_hint	አስቀድሞ ተጣምሯል — የሱቅዎን PIN ያስገቡ፣ ወይም ሌላ ለማጣመር “ይህን ሱቅ እርሳ” ይንኩ።
 queue_waiting	ሱቁን ለመድረስ በመጠባበቅ ({n})፦
 queue_tries	{n} ጊዜ ተሞክሯል · የመጨረሻ መልስ፦ {e}
+queue_tries_one	1 ጊዜ ተሞክሯል · የመጨረሻ መልስ፦ {e}
 save_backup_copy	የምትኬ ቅጂ አስቀምጥ…
 backup_copy_saved	የምትኬ ቅጂ ተቀምጧል — ከዚህ መሣሪያ ውጭ ያቆዩት (USB ወይም ሌላ መሣሪያ)
 backup_copy_overdue	ለ {n} ቀናት የምትኬ ቅጂ ከዚህ መሣሪያ አልወጣም — ቅንብሮች → ምትኬ
@@ -1241,6 +1245,7 @@ choose_table	ጠረጴዛ ይምረጡ
 change_table	ጠረጴዛ ቀይር
 pick_table_banner	ለዚህ ትዕዛዝ ጠረጴዛ ይምረጡ
 items_word	እቃዎች
+items_one	1 እቃ
 items_section	እቃዎች
 back_to_order	ወደ ትዕዛዝ ተመለስ
 new_items_head	ገና አልተላከም
@@ -1275,6 +1280,7 @@ creating_server	ሰርቨር በመፍጠር ላይ…
 setup_restoring	ተተኪ እየተመለሰ ነው…
 setup_restored	ተመልሷል — ከዚያ ተተኪ የባለቤት PIN በመክፈት ይክፈቱ።
 restore_pictures_missing	ይህ ምትኬ ፎቶዎች ወይም የተያያዙ ፋይሎች የሉትም፦ {n} ጠፍተዋል። Khaynjo Cloud የያዘውን ይመልሳል፤ የሱቅ ማዋቀሪያ ፋይል ፎቶዎችን ብቻ ይመልሳል።
+restore_pictures_missing_one	ይህ ምትኬ ፎቶዎች ወይም የተያያዙ ፋይሎች የሉትም፦ 1 ጠፍቷል። Khaynjo Cloud የያዘውን ይመልሳል፤ የሱቅ ማዋቀሪያ ፋይል ፎቶዎችን ብቻ ይመልሳል።
 cloud_restore_files_missing	{n} የተያያዙ ፋይል(ሎች) አልተመለሱም፦ በ Khaynjo Cloud ውስጥ ፈጽሞ አልተቀመጡም።
 split_help	አንድ እንግዳ የሚከፍልባቸውን ምግቦች ይንኩ · {n} ተመርጧል
 split_send_first	መጀመሪያ KOT ይላኩ — ኩሽናው ያለው ምግብ ብቻ ወደ የተለየ ሂሳብ ሊሄድ ይችላል
@@ -1289,11 +1295,13 @@ printer_mode_first	የመጀመሪያው የሚሠራው
 printer_mode_all	በሁሉም ላይ አትም
 kot_show_area	አካባቢ
 dishes_n	{n} ምግቦች
+dishes_one	1 ምግብ
 recipe_ph	የምግብ አሰራር (አማራጭ) — አንድ ድርሻ ይጠቀማል፦ ሩዝ=0.2፣ ፓኒር=0.15
 reorder_ph	ተጨማሪ ግዛ በ
 set_reorder	የድጋሚ ትዕዛዝ ደረጃ አስቀምጥ
 low_stock_alert	እየቀነሰ ነው — በቅርቡ ይግዙ፦ {items}
 unpriced_note	በሜኑዎ ላይ {n} ምግቦች ገና ዋጋ የላቸውም — አንድ እስኪያስቀምጡ ድረስ በ 0 ይከፈላሉ።
+unpriced_note_one	በሜኑዎ ላይ 1 ምግብ ገና ዋጋ የለውም — አንድ እስኪያስቀምጡ ድረስ በ 0 ይከፈላል።
 show_unpriced	ዋጋ የሌላቸውን ምግቦች ብቻ አሳይ
 show_all_dishes	ሁሉንም ምግቦች አሳይ
 role_waiter	አስተናጋጅ
@@ -1351,9 +1359,11 @@ msg_welcome_note	እንኳን ደህና መጡ፣ {name} · {note}
 msg_welcome	እንኳን ደህና መጡ፣ {name}
 msg_pins_locked_for	ብዙ የተሳሳቱ ፒኖች — ለ{secs} ሰከንድ ተቆልፏል
 msg_wrong_owner_pin	የተሳሳተ የባለቤት ፒን — {left} ሙከራዎች ቀርተዋል
+msg_wrong_owner_pin_one	የተሳሳተ የባለቤት ፒን — 1 ሙከራ ቀርቷል
 msg_add_staff_first	መጀመሪያ በ«ቡድን» ውስጥ ሰራተኛ ይጨምሩ፣ ወይም እንደ ባለቤት ይክፈቱ
 msg_selected_staff	የተመረጠው ሰራተኛ
 msg_wrong_pin_for	{who}፦ የተሳሳተ ፒን — {left} ሙከራዎች ቀርተዋል
+msg_wrong_pin_for_one	{who}፦ የተሳሳተ ፒን — 1 ሙከራ ቀርቷል
 msg_owner_new_pin_first	መጀመሪያ አዲስ የባለቤት ፒን መቀመጥ አለበት
 msg_wrong_login	የተሳሳተ የተጠቃሚ ስም ወይም የይለፍ ቃል
 msg_pair_this_device_first	መጀመሪያ ይህን መሣሪያ ከሱቁ ጋር ያጣምሩ
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	ከደመናው ጋር ተመሳስሏል።
 msg_cloud_sync_in_progress	ማመሳሰል በሂደት ላይ…
 msg_cloud_paused_after_wipe	ከመሰረዙ በኋላ ማመሳሰል ቆሟል — በ«ምትኬ» ውስጥ «መልስ» ወይም «አዲስ ጀምር» ይምረጡ።
 msg_cloud_not_backed_up	ገና ምትኬ ያልተቀመጠላቸው ለውጦች፦ {n}።
+msg_cloud_one_not_backed_up	ገና ምትኬ ያልተቀመጠላቸው ለውጦች፦ 1።
 msg_cloud_waiting_to_apply	ለመተግበር የሚጠብቁ የደመና ለውጦች፦ {n}።
+msg_cloud_one_waiting_to_apply	ለመተግበር የሚጠብቁ የደመና ለውጦች፦ 1።
 msg_cloud_unsent_and_waiting	በአካባቢው ያልተላኩ፦ {unsent}፣ ከደመናው ለመተግበር የሚጠብቁ፦ {n}።
 msg_cloud_sync_sent_received	የደመና ማመሳሰል፦ የተላኩ {n} · የደረሱ {total} · {state}
 msg_cloud_plan_live_size	ቀጥታ ደመና · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	በደመና ቅጂው ላይ እየሰራ ነው…
 msg_cloud_clear_already	የደመና ቅጂው እስከዚያ ቀን ድረስ ቀድሞ ጸድቷል።
 msg_cloud_clear_date	ቀኑን በ YYYY-MM-DD ቅርጸት ያስገቡ።
 msg_cloud_clear_done	ከ{day} በፊት ያለው የደመና ታሪክ ጸድቷል፦ {n} ግቤቶች ተወግደዋል፣ {mb} MB ተለቅቋል። ይህ መሣሪያ ሁሉንም ይይዛል።
+msg_cloud_clear_done_one	ከ{day} በፊት ያለው የደመና ታሪክ ጸድቷል፦ 1 ግቤት ተወግዷል፣ {mb} MB ተለቅቋል። ይህ መሣሪያ ሁሉንም ይይዛል።
 msg_cloud_photos_done	{n} ፎቶዎች ከደመናው ተሰርዘዋል። በዚህ መሣሪያ ላይ ይቆያሉ።
+msg_cloud_photos_done_one	1 ፎቶ ከደመናው ተሰርዟል። በዚህ መሣሪያ ላይ ይቆያል።
 msg_cloud_shop_done	የደመና ሱቁ ተሰርዟል። ይህ ሱቅ ከደመናው ወጥቷል፤ መዝገቦቹን እዚህ ይይዛል።
 cloud_mode_restore	እዚህ መልስ
 cloud_mode_view	ለማየት ብቻ
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	ሌሎች ሱቆች
 cloud_view_title	{shop} · ለማየት ብቻ
 cloud_view_bills_hint	የቀኑ ደረሰኞች፣ አዲሱ መጀመሪያ። ለማየት አንዱን ይንኩ።
 view_takings	{n} ደረሰኞች · {amount}
+view_takings_one	1 ደረሰኝ · {amount}
 view_tax_in	በውስጡ ያለ ግብር፦ {amount}
 view_voided	የተሰረዙ፦ {n} ደረሰኞች፣ {amount}
+view_voided_one	የተሰረዙ፦ 1 ደረሰኝ፣ {amount}
 view_refunded	የተመለሱ፦ {n} ደረሰኞች፣ {amount}
+view_refunded_one	የተመለሱ፦ 1 ደረሰኝ፣ {amount}
 view_by_payment	በክፍያ ዓይነት
 view_sold_most	በብዛት የተሸጡ
 view_no_bills	በዚህ ቀን ደረሰኝ የለም።
@@ -2596,6 +2613,7 @@ setup_open_copy	የማዋቀሪያ ቅጂ ክፈት…
 setup_copy_banner	ይህ የ{shop} የማዋቀሪያ ቅጂ ነው። ሂሳብ አይወስድም፤ ወደ ደመናም ፈጽሞ አይሄድም። ለውጦቹን ያድርጉ፣ ከዚያ እንደ ፋይል አስቀምጠው ወደ ሱቁ ይላኩት።
 setup_review_title	ፋይሉ ምን እንደሚቀይር ይመልከቱ
 setup_review_from	ከ{who}፣ የተሰራው {when}። ✓ የተደረገባቸው፦ ከ{m} ለውጦች {n}።
+setup_review_from_one	ከ{who}፣ የተሰራው {when}። ✓ የተደረገባቸው፦ ከ1 ለውጥ {n}።
 setup_review_before	ይህ ፋይል ከዚህ በፊት እዚህ ተጭኗል።
 setup_review_open_orders	አንዳንድ ትዕዛዞች ክፍት ናቸው፦ የግብር መጠኖች የሚቀየሩት ከተዘጉ በኋላ ብቻ ነው።
 setup_review_tap	✓ ያላቸው መስመሮች ይተገበራሉ፦ ✓ ለመጨመር ወይም ለማስወገድ መስመሩን ይንኩ። ? ያለው መስመር የትኛው እንደታሰበ ይጠይቃል፦ ለመምረጥ ይንኩት።
@@ -2613,11 +2631,13 @@ setup_val_empty	ባዶ
 setup_val_on	በርቷል
 setup_val_off	ጠፍቷል
 setup_applied	ማዋቀሪያው ተጭኗል ({n} ለውጦች)። ለመቀልበስ፦ ቅንብሮች → ምትኬ → የመጨረሻውን የማዋቀሪያ ማስገባት ቀልብስ።
+setup_applied_one	ማዋቀሪያው ተጭኗል (1 ለውጥ)። ለመቀልበስ፦ ቅንብሮች → ምትኬ → የመጨረሻውን የማዋቀሪያ ማስገባት ቀልብስ።
 setup_saved	የማዋቀሪያ ፋይሉ ተቀምጧል።
 setup_save_failed	የማዋቀሪያ ፋይሉን ማስቀመጥ አልተቻለም።
 setup_nothing	በዚህ ፋይል ውስጥ ይህን ሱቅ የሚቀይር ምንም ነገር የለም።
 setup_undone	የማዋቀሪያ ማስገባት ተቀልብሷል፦ {n} ተመልሰዋል፣ {k} ከዚያ በኋላ ስለተቀየሩ ተይዘዋል።
 setup_first_summary	በ{who} የተዘጋጀውን የ“{shop}” ማዋቀሪያ ይጫን? በዚህ አዲስ ሱቅ ውስጥ {n} ለውጦችን ያደርጋል፦ {what}። ሰራተኞች PINዎቻቸውን በኋላ ከእርስዎ ያገኛሉ።
+setup_first_summary_one	በ{who} የተዘጋጀውን የ“{shop}” ማዋቀሪያ ይጫን? በዚህ አዲስ ሱቅ ውስጥ 1 ለውጥ ያደርጋል፦ {what}። ሰራተኞች PINዎቻቸውን በኋላ ከእርስዎ ያገኛሉ።
 setup_load_it	ጫነው
 setup_copy_opened	የ{shop} የማዋቀሪያ ቅጂ ተከፍቷል። ለእሱ PIN ይምረጡ፣ ለውጦቹን ያድርጉ፣ ከዚያ በቅንብሮች → ምትኬ ውስጥ እንደ ፋይል ያስቀምጡ።
 setup_copy_name	{shop} (የማዋቀሪያ ቅጂ)

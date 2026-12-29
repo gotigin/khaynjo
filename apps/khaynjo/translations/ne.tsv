@@ -339,6 +339,7 @@ chip_clear_credit	खाली — उधारो वा अग्रिम ल
 chip_missing_customer	छानिएको ग्राहक छैन — फेरि छान्नुहोस्
 chip_no_customer	अहिले ग्राहक छैन — नाम लेख्नुहोस्, अनि उधारो थिच्नुहोस्
 credit_summary_fmt	{} ग्राहक · खुला उधारो {} · राखिएको अग्रिम {}
+credit_summary_one	1 ग्राहक · खुला उधारो {} · राखिएको अग्रिम {}
 recent_label	हालैका:
 kot_new_waiting	नयाँ — पर्खाइमा
 kot_preparing	तयार हुँदै
@@ -573,7 +574,9 @@ drafts_empty	अहिलेसम्म कुनै मस्यौदा छ�
 drafts_card_kind	मस्यौदा
 drafts_card_no_lines	कुनै सामान छैन
 drafts_card_lines	सामान
+drafts_card_one_line	1 सामान
 drafts_summary_fmt	{n} खुला मस्यौदा
+drafts_summary_one	1 खुला मस्यौदा
 drafts_cols_fmt	{n} स्तम्भ
 note_gstin_ph	टिप्पणी / GSTIN / सम्झौता सम्झना
 notes_attach_party	टिप्पणी र संलग्न (छानिएको पार्टी)
@@ -687,6 +690,7 @@ pair_intro	सर्भर खोज्नुहोस्, वा यसको �
 pair_resume_hint	पहिले नै जोडिएको छ — आफ्नो पसलको PIN राख्नुहोस्, वा अर्को पसल जोड्न “यो पसल बिर्सनुहोस्” थिच्नुहोस्।
 queue_waiting	पसलमा पुग्न पर्खँदै ({n}):
 queue_tries	{n} पटक प्रयास · पछिल्लो जवाफ: {e}
+queue_tries_one	1 पटक प्रयास · पछिल्लो जवाफ: {e}
 save_backup_copy	ब्याकअप प्रति सुरक्षित गर्नुहोस्…
 backup_copy_saved	ब्याकअप प्रति सुरक्षित — यसलाई यो उपकरणबाहिर राख्नुहोस् (USB वा अर्को उपकरण)
 backup_copy_overdue	{n} दिनदेखि कुनै ब्याकअप प्रति यो उपकरणबाहिर गएको छैन — सेटिङ → ब्याकअप
@@ -1241,6 +1245,7 @@ choose_table	टेबल छान्नुहोस्
 change_table	टेबल बदल्नुहोस्
 pick_table_banner	यो अर्डरका लागि टेबल छान्नुहोस्
 items_word	सामान
+items_one	1 सामान
 items_section	सामान
 back_to_order	अर्डरमा फर्कनुहोस्
 new_items_head	अहिलेसम्म पठाइएको छैन
@@ -1275,6 +1280,7 @@ creating_server	सर्भर बन्दै…
 setup_restoring	ब्याकअप पुनर्स्थापना हुँदैछ…
 setup_restored	पुनर्स्थापित — त्यो ब्याकअपको मालिक PIN ले अनलक गर्नुहोस्।
 restore_pictures_missing	यो ब्याकअपमा कुनै फोटो वा जोडिएका फाइलहरू छैनन्: {n} हराइरहेका छन्। Khaynjo Cloud ले आफूले राखेको फर्काउँछ; पसलको सेटअप फाइलले फोटो मात्र फर्काउँछ।
+restore_pictures_missing_one	यो ब्याकअपमा कुनै फोटो वा जोडिएका फाइलहरू छैनन्: 1 हराइरहेको छ। Khaynjo Cloud ले आफूले राखेको फर्काउँछ; पसलको सेटअप फाइलले फोटो मात्र फर्काउँछ।
 cloud_restore_files_missing	{n} जोडिएका फाइलहरू फर्केनन्: ती कहिल्यै Khaynjo Cloud मा सुरक्षित गरिएका थिएनन्।
 split_help	एक पाहुनाले तिर्ने परिकार थिच्नुहोस् · {n} छानिए
 split_send_first	पहिले KOT पठाउनुहोस् — भान्सामा पुगेका परिकार मात्र छुट्टै बिलमा जान सक्छन्
@@ -1289,11 +1295,13 @@ printer_mode_first	पहिले चल्ने
 printer_mode_all	सबैमा छाप्नुहोस्
 kot_show_area	क्षेत्र
 dishes_n	{n} परिकार
+dishes_one	1 परिकार
 recipe_ph	विधि (ऐच्छिक) — एक भागमा लाग्ने: Rice=0.2, Paneer=0.15
 reorder_ph	यति पुगेपछि थप किन्नुहोस्
 set_reorder	पुनः अर्डर स्तर राख्नुहोस्
 low_stock_alert	कम हुँदैछ — छिट्टै किन्नुहोस्: {items}
 unpriced_note	तपाईंको मेनुका {n} परिकारको अहिलेसम्म मूल्य छैन — मूल्य नराखेसम्म 0 मा बिल हुन्छन्।
+unpriced_note_one	तपाईंको मेनुका 1 परिकारको अहिलेसम्म मूल्य छैन — मूल्य नराखेसम्म 0 मा बिल हुन्छ।
 show_unpriced	मूल्य नभएका परिकार मात्र देखाउनुहोस्
 show_all_dishes	सबै परिकार देखाउनुहोस्
 role_waiter	वेटर
@@ -1351,9 +1359,11 @@ msg_welcome_note	स्वागत छ, {name} · {note}
 msg_welcome	स्वागत छ, {name}
 msg_pins_locked_for	धेरै पटक गलत PIN — {secs} सेकेन्डका लागि लक
 msg_wrong_owner_pin	मालिकको PIN गलत — {left} पटक प्रयास बाँकी
+msg_wrong_owner_pin_one	मालिकको PIN गलत — 1 पटक प्रयास बाँकी
 msg_add_staff_first	पहिले «टोली» मा कर्मचारी थप्नुहोस्, वा मालिकका रूपमा अनलक गर्नुहोस्
 msg_selected_staff	छानिएको कर्मचारी
 msg_wrong_pin_for	{who}: गलत PIN — {left} पटक प्रयास बाँकी
+msg_wrong_pin_for_one	{who}: गलत PIN — 1 पटक प्रयास बाँकी
 msg_owner_new_pin_first	पहिले मालिकले नयाँ PIN राख्नुपर्छ
 msg_wrong_login	प्रयोगकर्ता नाम वा पासवर्ड गलत छ
 msg_pair_this_device_first	पहिले यो उपकरण पसलसँग जोड्नुहोस्
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	क्लाउडसँग पूरै मिलेको 
 msg_cloud_sync_in_progress	सिंक हुँदैछ…
 msg_cloud_paused_after_wipe	मेटाएपछि सिंक रोकिएको छ — «ब्याकअप» मा «फिर्ता ल्याउनुहोस्» वा «नयाँ सुरु गर्नुहोस्» रोज्नुहोस्।
 msg_cloud_not_backed_up	{n} परिवर्तनको अझै ब्याकअप भएको छैन।
+msg_cloud_one_not_backed_up	1 परिवर्तनको अझै ब्याकअप भएको छैन।
 msg_cloud_waiting_to_apply	क्लाउडका {n} परिवर्तन लागू हुन पर्खिरहेका छन्।
+msg_cloud_one_waiting_to_apply	क्लाउडका 1 परिवर्तन लागू हुन पर्खिरहेको छ।
 msg_cloud_unsent_and_waiting	यहाँ {unsent} पठाइएका छैनन्, क्लाउडबाट {n} लागू हुन पर्खिरहेका छन्।
 msg_cloud_sync_sent_received	क्लाउड सिंक: पठाइयो {n} · प्राप्त {total} · {state}
 msg_cloud_plan_live_size	लाइभ क्लाउड · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	क्लाउड प्रतिमा काम हु�
 msg_cloud_clear_already	क्लाउड प्रति त्यो मितिसम्म पहिल्यै खाली भइसकेको छ।
 msg_cloud_clear_date	मिति YYYY-MM-DD मा हाल्नुहोस्।
 msg_cloud_clear_done	{day} अघिको क्लाउड इतिहास खाली भयो: {n} प्रविष्टि हटाइयो, {mb} MB खाली भयो। यो उपकरणले सबै राख्छ।
+msg_cloud_clear_done_one	{day} अघिको क्लाउड इतिहास खाली भयो: 1 प्रविष्टि हटाइयो, {mb} MB खाली भयो। यो उपकरणले सबै राख्छ।
 msg_cloud_photos_done	क्लाउडबाट {n} फोटो मेटाइयो। ती यो उपकरणमा रहन्छन्।
+msg_cloud_photos_done_one	क्लाउडबाट 1 फोटो मेटाइयो। त्यो यो उपकरणमा रहन्छ।
 msg_cloud_shop_done	क्लाउड पसल मेटाइयो। यो पसल क्लाउडबाट साइन आउट भयो र आफ्ना खाता यहीँ राख्छ।
 cloud_mode_restore	यहीँ फर्काउनुहोस्
 cloud_mode_view	हेर्ने मात्र
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	अन्य पसल
 cloud_view_title	{shop} · हेर्ने मात्र
 cloud_view_bills_hint	दिनका बिलहरू, नयाँ पहिले। हेर्न एउटामा ट्याप गर्नुहोस्।
 view_takings	{n} बिल · {amount}
+view_takings_one	1 बिल · {amount}
 view_tax_in	यसमा कर: {amount}
 view_voided	रद्द: {n} बिल, {amount}
+view_voided_one	रद्द: 1 बिल, {amount}
 view_refunded	फिर्ता: {n} बिल, {amount}
+view_refunded_one	फिर्ता: 1 बिल, {amount}
 view_by_payment	भुक्तानी अनुसार
 view_sold_most	सबैभन्दा बढी बिक्री
 view_no_bills	यो दिन कुनै बिल छैन।
@@ -2596,6 +2613,7 @@ setup_open_copy	सेटअप प्रति खोल्नुहोस्�
 setup_copy_banner	यो {shop} को सेटअप प्रति हो। यसले बिल लिँदैन र कहिल्यै क्लाउडमा जाँदैन। परिवर्तनहरू गर्नुहोस्, त्यसपछि फाइलको रूपमा सेभ गरेर पसलमा पठाउनुहोस्।
 setup_review_title	फाइलले के बदल्छ जाँच गर्नुहोस्
 setup_review_from	{who} बाट, {when} मा बनाइएको। ✓ चिन्ह लगाइएका: {m} मध्ये {n} परिवर्तन।
+setup_review_from_one	{who} बाट, {when} मा बनाइएको। ✓ चिन्ह लगाइएका: 1 मध्ये {n} परिवर्तन।
 setup_review_before	यो फाइल यहाँ पहिले पनि लोड गरिएको थियो।
 setup_review_open_orders	केही अर्डर खुला छन्: कर दर ती बन्द भएपछि मात्र बदलिन्छ।
 setup_review_tap	✓ भएका लाइनहरू लागू हुनेछन्: ✓ थप्न वा हटाउन लाइनमा थिच्नुहोस्। ? भएको लाइनले कुन चाहिएको हो भनेर सोध्छ: छान्न यसमा थिच्नुहोस्।
@@ -2613,11 +2631,13 @@ setup_val_empty	खाली
 setup_val_on	खुला
 setup_val_off	बन्द
 setup_applied	सेटअप लोड भयो ({n} परिवर्तन)। पूर्ववत् गर्न: सेटिङ → ब्याकअप → पछिल्लो सेटअप आयात पूर्ववत् गर्नुहोस्।
+setup_applied_one	सेटअप लोड भयो (1 परिवर्तन)। पूर्ववत् गर्न: सेटिङ → ब्याकअप → पछिल्लो सेटअप आयात पूर्ववत् गर्नुहोस्।
 setup_saved	सेटअप फाइल सेभ भयो।
 setup_save_failed	सेटअप फाइल सेभ गर्न सकिएन।
 setup_nothing	यो फाइलमा यो पसल बदल्ने केही छैन।
 setup_undone	सेटअप आयात पूर्ववत् भयो: {n} फिर्ता राखियो, {k} पछि बदलिएकाले राखियो।
 setup_first_summary	{who} ले तयार पारेको “{shop}” को सेटअप लोड गर्ने? यसले यो नयाँ पसलमा {n} परिवर्तन गर्छ: {what}। कर्मचारीले आफ्नो PIN पछि तपाईंबाट पाउनेछन्।
+setup_first_summary_one	{who} ले तयार पारेको “{shop}” को सेटअप लोड गर्ने? यसले यो नयाँ पसलमा 1 परिवर्तन गर्छ: {what}। कर्मचारीले आफ्नो PIN पछि तपाईंबाट पाउनेछन्।
 setup_load_it	लोड गर्नुहोस्
 setup_copy_opened	{shop} को सेटअप प्रति खुल्यो। यसका लागि एउटा PIN छान्नुहोस्, परिवर्तनहरू गर्नुहोस्, त्यसपछि सेटिङ → ब्याकअपमा फाइलको रूपमा सेभ गर्नुहोस्।
 setup_copy_name	{shop} (सेटअप प्रति)

@@ -339,6 +339,7 @@ chip_clear_credit	vereffend – geef krediet of neem een voorschot
 chip_missing_customer	Gekozen klant ontbreekt – kies opnieuw
 chip_no_customer	Nog geen klant – typ een naam en tik op Krediet
 credit_summary_fmt	{} klanten · open krediet {} · voorschotten {}
+credit_summary_one	1 klant · open krediet {} · voorschotten {}
 recent_label	Recent:
 kot_new_waiting	NIEUW — wacht
 kot_preparing	WORDT BEREID
@@ -573,7 +574,9 @@ drafts_empty	Nog geen concepten.
 drafts_card_kind	Concept
 drafts_card_no_lines	Geen regels
 drafts_card_lines	regels
+drafts_card_one_line	1 regel
 drafts_summary_fmt	{n} open concepten
+drafts_summary_one	1 open concept
 drafts_cols_fmt	{n} kol.
 note_gstin_ph	Notitie / GSTIN / overeenkomstherinnering
 notes_attach_party	Notities & bijlagen (gekozen partij)
@@ -687,6 +690,7 @@ pair_intro	Zoek de server, of typ het adres en de koppelcode.
 pair_resume_hint	Al gekoppeld — voer de PIN van je winkel in, of tik op ‘Deze winkel vergeten’ om een andere te koppelen.
 queue_waiting	Wacht op verzending naar de zaak ({n}):
 queue_tries	{n} pogingen · laatste antwoord: {e}
+queue_tries_one	1 poging · laatste antwoord: {e}
 save_backup_copy	Back-upkopie opslaan…
 backup_copy_saved	Back-upkopie opgeslagen — bewaar die buiten dit apparaat (USB-stick of ander apparaat)
 backup_copy_overdue	Al {n} dagen heeft geen back-upkopie dit apparaat verlaten — Instellingen → Back-up
@@ -1241,6 +1245,7 @@ choose_table	Kies een tafel
 change_table	Andere tafel
 pick_table_banner	Kies een tafel voor deze bestelling
 items_word	items
+items_one	1 item
 items_section	Artikelen
 back_to_order	Terug naar bestelling
 new_items_head	Nog niet verzonden
@@ -1275,6 +1280,7 @@ creating_server	Bediende aanmaken…
 setup_restoring	Back-up terugzetten…
 setup_restored	Teruggezet — ontgrendel met de eigenaar-PIN uit die back-up.
 restore_pictures_missing	Deze back-up bevat geen foto's of bijlagen: er ontbreken {n}. Khaynjo Cloud haalt terug wat het bewaart; een winkelinstellingenbestand haalt alleen foto's terug.
+restore_pictures_missing_one	Deze back-up bevat geen foto's of bijlagen: er ontbreekt 1. Khaynjo Cloud haalt terug wat het bewaart; een winkelinstellingenbestand haalt alleen foto's terug.
 cloud_restore_files_missing	{n} bijlage(n) kwam(en) niet terug: ze zijn nooit in Khaynjo Cloud opgeslagen.
 split_help	Tik op de gerechten die één gast betaalt · {n} gekozen
 split_send_first	Eerst bon sturen — alleen gerechten in de keuken kunnen apart
@@ -1289,11 +1295,13 @@ printer_mode_first	Eerste die werkt
 printer_mode_all	Afdrukken op alle
 kot_show_area	Gebied
 dishes_n	{n} gerechten
+dishes_one	1 gerecht
 recipe_ph	Recept (optioneel) — één portie gebruikt: Rice=0.2, Paneer=0.15
 reorder_ph	Bijkopen bij
 set_reorder	Bestelniveau instellen
 low_stock_alert	Raakt op — koop snel bij: {items}
 unpriced_note	{n} gerechten op je menu hebben nog geen prijs — ze worden op 0 gerekend tot je er een instelt.
+unpriced_note_one	1 gerecht op je menu heeft nog geen prijs — het wordt op 0 gerekend tot je er een instelt.
 show_unpriced	Alleen gerechten zonder prijs tonen
 show_all_dishes	Alle gerechten tonen
 role_waiter	Ober
@@ -1351,9 +1359,11 @@ msg_welcome_note	Welkom, {name} · {note}
 msg_welcome	Welkom, {name}
 msg_pins_locked_for	Te vaak een verkeerde PIN — {secs} s vergrendeld
 msg_wrong_owner_pin	Verkeerde eigenaar-PIN — resterende pogingen: {left}
+msg_wrong_owner_pin_one	Verkeerde eigenaar-PIN — resterende pogingen: 1
 msg_add_staff_first	Voeg eerst personeel toe bij «Team», of ontgrendel als eigenaar
 msg_selected_staff	de gekozen medewerker
 msg_wrong_pin_for	Verkeerde PIN voor {who} — resterende pogingen: {left}
+msg_wrong_pin_for_one	Verkeerde PIN voor {who} — resterende pogingen: 1
 msg_owner_new_pin_first	De eigenaar moet eerst een nieuwe PIN instellen
 msg_wrong_login	Verkeerde login of wachtwoord
 msg_pair_this_device_first	Koppel dit apparaat eerst met de zaak
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	Bijgewerkt met de cloud.
 msg_cloud_sync_in_progress	Synchronisatie bezig…
 msg_cloud_paused_after_wipe	Synchronisatie gepauzeerd na wissen — kies «Herstellen» of «Opnieuw beginnen» onder «Back-up».
 msg_cloud_not_backed_up	Van {n} wijziging(en) is nog geen back-up gemaakt.
+msg_cloud_one_not_backed_up	Van 1 wijziging is nog geen back-up gemaakt.
 msg_cloud_waiting_to_apply	{n} cloudwijziging(en) wachten om te worden toegepast.
+msg_cloud_one_waiting_to_apply	1 cloudwijziging wacht om te worden toegepast.
 msg_cloud_unsent_and_waiting	{unsent} lokaal niet verzonden, {n} wachten op toepassing vanuit de cloud.
 msg_cloud_sync_sent_received	Cloudsynchronisatie: verzonden {n} · ontvangen {total} · {state}
 msg_cloud_plan_live_size	Live-cloud · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Bezig met de cloudkopie…
 msg_cloud_clear_already	De cloudkopie is al gewist tot die datum.
 msg_cloud_clear_date	Voer de datum in als YYYY-MM-DD.
 msg_cloud_clear_done	Cloudgeschiedenis vóór {day} gewist: {n} items verwijderd, {mb} MB vrijgemaakt. Dit apparaat bewaart alles.
+msg_cloud_clear_done_one	Cloudgeschiedenis vóór {day} gewist: 1 item verwijderd, {mb} MB vrijgemaakt. Dit apparaat bewaart alles.
 msg_cloud_photos_done	{n} foto's uit de cloud verwijderd. Ze blijven op dit apparaat.
+msg_cloud_photos_done_one	1 foto uit de cloud verwijderd. Hij blijft op dit apparaat.
 msg_cloud_shop_done	Cloudwinkel verwijderd. Deze winkel is uitgelogd uit de cloud en bewaart zijn boeken hier.
 cloud_mode_restore	Hier herstellen
 cloud_mode_view	Alleen bekijken
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Andere winkels
 cloud_view_title	{shop} · alleen bekijken
 cloud_view_bills_hint	Bonnen van de dag, nieuwste eerst. Tik op een bon om hem te zien.
 view_takings	{n} bonnen · {amount}
+view_takings_one	1 bon · {amount}
 view_tax_in	Belasting erin: {amount}
 view_voided	Geannuleerd: {n} bonnen, {amount}
+view_voided_one	Geannuleerd: 1 bon, {amount}
 view_refunded	Terugbetaald: {n} bonnen, {amount}
+view_refunded_one	Terugbetaald: 1 bon, {amount}
 view_by_payment	Per betaalwijze
 view_sold_most	Best verkocht
 view_no_bills	Geen bonnen op deze dag.
@@ -2596,6 +2613,7 @@ setup_open_copy	Instellingskopie openen…
 setup_copy_banner	Dit is een instellingskopie van {shop}. Ze maakt geen rekeningen en gaat nooit naar de cloud. Breng de wijzigingen aan, sla ze op als bestand en stuur dat naar de zaak.
 setup_review_title	Controleer wat het bestand verandert
 setup_review_from	Van {who}, gemaakt op {when}. Met ✓: {n} van {m} wijzigingen.
+setup_review_from_one	Van {who}, gemaakt op {when}. Met ✓: {n} van 1 wijziging.
 setup_review_before	Dit bestand is hier al eerder geladen.
 setup_review_open_orders	Er staan bestellingen open: btw-tarieven veranderen pas als die gesloten zijn.
 setup_review_tap	Regels met ✓ worden toegepast: tik op een regel om het ✓ te zetten of weg te halen. Een regel met ? vraagt welke bedoeld is: tik erop om te kiezen.
@@ -2613,11 +2631,13 @@ setup_val_empty	leeg
 setup_val_on	aan
 setup_val_off	uit
 setup_applied	Instellingen geladen ({n} wijzigingen). Ongedaan maken: Instellingen → Back-up → Laatste instellingsimport ongedaan maken.
+setup_applied_one	Instellingen geladen (1 wijziging). Ongedaan maken: Instellingen → Back-up → Laatste instellingsimport ongedaan maken.
 setup_saved	Instellingsbestand opgeslagen.
 setup_save_failed	Het instellingsbestand kon niet worden opgeslagen.
 setup_nothing	Niets in dit bestand verandert deze zaak.
 setup_undone	Instellingsimport ongedaan gemaakt: {n} teruggezet, {k} behouden omdat ze sindsdien zijn gewijzigd.
 setup_first_summary	De instellingen van ‘{shop}’ laden, voorbereid door {who}? Dit brengt {n} wijzigingen aan in deze nieuwe zaak: {what}. Het personeel krijgt later zijn pincodes van u.
+setup_first_summary_one	De instellingen van ‘{shop}’ laden, voorbereid door {who}? Dit brengt 1 wijziging aan in deze nieuwe zaak: {what}. Het personeel krijgt later zijn pincodes van u.
 setup_load_it	Laden
 setup_copy_opened	Instellingskopie van {shop} geopend. Kies er een pincode voor, breng de wijzigingen aan en sla ze dan op als bestand via Instellingen → Back-up.
 setup_copy_name	{shop} (instellingskopie)

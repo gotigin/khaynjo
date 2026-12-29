@@ -127,7 +127,11 @@ impl App {
             self.ui.button(cx, off).set_visible(cx, !active);
             self.ui.button(cx, on).set_visible(cx, active);
         }
-        let summary = t("drafts_summary_fmt").replace("{n}", &count.to_string());
+        let summary = if count == 1 {
+            t("drafts_summary_one")
+        } else {
+            t("drafts_summary_fmt").replace("{n}", &count.to_string())
+        };
         self.ui
             .widget(cx, ids!(drafts_summary))
             .set_text(cx, &plain_display_text(&summary));

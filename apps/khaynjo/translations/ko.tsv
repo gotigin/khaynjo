@@ -339,6 +339,7 @@ chip_clear_credit	정산 완료 — 외상을 주거나 선불 받기
 chip_missing_customer	선택한 고객이 없습니다 — 다시 선택하세요
 chip_no_customer	아직 고객이 없습니다 — 이름을 입력하고 외상을 누르세요
 credit_summary_fmt	{} 고객 · 미결제 외상 {} · 선불 보관 {}
+credit_summary_one	1 고객 · 미결제 외상 {} · 선불 보관 {}
 recent_label	최근:
 kot_new_waiting	신규 — 대기 중
 kot_preparing	준비 중
@@ -573,7 +574,9 @@ drafts_empty	아직 임시 보관이 없습니다.
 drafts_card_kind	임시
 drafts_card_no_lines	항목 없음
 drafts_card_lines	개 항목
+drafts_card_one_line	1 개 항목
 drafts_summary_fmt	열린 임시 보관 {n}건
+drafts_summary_one	열린 임시 보관 1건
 drafts_cols_fmt	{n}열
 note_gstin_ph	메모 / GSTIN / 계약 리마인더
 notes_attach_party	메모 및 첨부(선택한 거래처)
@@ -687,6 +690,7 @@ pair_intro	서버를 찾거나 주소와 페어링 코드를 입력하세요.
 pair_resume_hint	이미 페어링됨 — 매장 PIN을 입력하거나, 다른 매장을 페어링하려면 “이 매장 지우기”을(를) 누르세요.
 queue_waiting	매장으로 전송 대기 ({n}):
 queue_tries	{n}번 시도 · 마지막 응답: {e}
+queue_tries_one	1번 시도 · 마지막 응답: {e}
 save_backup_copy	백업 사본 저장…
 backup_copy_saved	백업 사본을 저장했습니다 — 이 기기 밖에 보관하세요(USB 또는 다른 기기)
 backup_copy_overdue	{n}일 동안 이 기기 밖으로 나간 백업 사본이 없습니다 — 설정 → 백업
@@ -1241,6 +1245,7 @@ choose_table	테이블 선택
 change_table	테이블 변경
 pick_table_banner	이 주문의 테이블 선택
 items_word	개
+items_one	1 개
 items_section	항목
 back_to_order	주문으로 돌아가기
 new_items_head	아직 안 보냄
@@ -1275,6 +1280,7 @@ creating_server	서버 생성 중…
 setup_restoring	백업 복원 중…
 setup_restored	복원됨 — 해당 백업의 소유자 PIN으로 잠금 해제하세요.
 restore_pictures_missing	이 백업에는 사진이나 첨부 파일이 없습니다: {n}개가 없습니다. Khaynjo Cloud는 보관 중인 것을 되돌려 주고, 매장 설정 파일은 사진만 되돌려 줍니다.
+restore_pictures_missing_one	이 백업에는 사진이나 첨부 파일이 없습니다: 1개가 없습니다. Khaynjo Cloud는 보관 중인 것을 되돌려 주고, 매장 설정 파일은 사진만 되돌려 줍니다.
 cloud_restore_files_missing	첨부 파일 {n}개가 돌아오지 않았습니다: Khaynjo Cloud에 저장된 적이 없습니다.
 split_help	한 손님이 낼 요리를 누르세요 · {n}개 선택
 split_send_first	먼저 주방에 보내세요 — 주방에 간 요리만 따로 계산 가능
@@ -1289,11 +1295,13 @@ printer_mode_first	작동하는 첫 번째 프린터
 printer_mode_all	모두 인쇄
 kot_show_area	영역
 dishes_n	요리 {n}개
+dishes_one	요리 1개
 recipe_ph	레시피(선택) — 1인분 사용량: Rice=0.2, Paneer=0.15
 reorder_ph	이 수량에서 추가 구매
 set_reorder	재주문 수준 설정
 low_stock_alert	재고 부족 — 곧 구매하세요: {items}
 unpriced_note	메뉴의 요리 {n}개에 아직 가격이 없습니다 — 가격을 정할 때까지 0으로 계산됩니다.
+unpriced_note_one	메뉴의 요리 1개에 아직 가격이 없습니다 — 가격을 정할 때까지 0으로 계산됩니다.
 show_unpriced	가격 없는 요리만 보기
 show_all_dishes	모든 요리 보기
 role_waiter	웨이터
@@ -1351,9 +1359,11 @@ msg_welcome_note	환영합니다, {name} 님 · {note}
 msg_welcome	환영합니다, {name} 님
 msg_pins_locked_for	잘못된 PIN 입력이 너무 많습니다 — {secs}초 동안 잠깁니다
 msg_wrong_owner_pin	점주 PIN이 틀렸습니다 — {left}번 남음
+msg_wrong_owner_pin_one	점주 PIN이 틀렸습니다 — 1번 남음
 msg_add_staff_first	먼저 «팀»에서 직원을 추가하거나 점주로 잠금 해제하세요
 msg_selected_staff	선택한 직원
 msg_wrong_pin_for	{who}의 PIN이 틀렸습니다 — {left}번 남음
+msg_wrong_pin_for_one	{who}의 PIN이 틀렸습니다 — 1번 남음
 msg_owner_new_pin_first	점주가 먼저 새 PIN을 설정해야 합니다
 msg_wrong_login	사용자 이름 또는 비밀번호가 틀렸습니다
 msg_pair_this_device_first	먼저 이 기기를 매장과 페어링하세요
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	클라우드와 동기화되었습니다.
 msg_cloud_sync_in_progress	동기화 중…
 msg_cloud_paused_after_wipe	삭제 후 동기화가 일시 중지됨 — «백업»에서 «복원» 또는 «처음부터 시작»을 선택하세요.
 msg_cloud_not_backed_up	아직 백업되지 않은 변경 사항 {n}개.
+msg_cloud_one_not_backed_up	아직 백업되지 않은 변경 사항 1개.
 msg_cloud_waiting_to_apply	적용 대기 중인 클라우드 변경 사항 {n}개.
+msg_cloud_one_waiting_to_apply	적용 대기 중인 클라우드 변경 사항 1개.
 msg_cloud_unsent_and_waiting	이 기기에서 보내지 않음 {unsent}개, 클라우드에서 적용 대기 {n}개.
 msg_cloud_sync_sent_received	클라우드 동기화: 보냄 {n} · 받음 {total} · {state}
 msg_cloud_plan_live_size	라이브 클라우드 · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	클라우드 사본 작업 중…
 msg_cloud_clear_already	클라우드 사본은 이미 그 날짜까지 지워졌습니다.
 msg_cloud_clear_date	날짜를 YYYY-MM-DD 형식으로 입력하세요.
 msg_cloud_clear_done	{day} 이전 클라우드 기록을 지웠습니다: {n}건 삭제, {mb} MB 확보. 이 기기에는 모두 남아 있습니다.
+msg_cloud_clear_done_one	{day} 이전 클라우드 기록을 지웠습니다: 1건 삭제, {mb} MB 확보. 이 기기에는 모두 남아 있습니다.
 msg_cloud_photos_done	클라우드에서 사진 {n}장을 삭제했습니다. 이 기기에는 남아 있습니다.
+msg_cloud_photos_done_one	클라우드에서 사진 1장을 삭제했습니다. 이 기기에는 남아 있습니다.
 msg_cloud_shop_done	클라우드 매장을 삭제했습니다. 이 매장은 클라우드에서 로그아웃되었고 장부는 여기에 남습니다.
 cloud_mode_restore	여기에 복원
 cloud_mode_view	보기만
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	다른 매장
 cloud_view_title	{shop} · 보기만
 cloud_view_bills_hint	그날의 계산서, 최신순. 하나를 누르면 볼 수 있습니다.
 view_takings	계산서 {n}건 · {amount}
+view_takings_one	계산서 1건 · {amount}
 view_tax_in	포함된 세금: {amount}
 view_voided	취소: {n}건, {amount}
+view_voided_one	취소: 1건, {amount}
 view_refunded	환불: {n}건, {amount}
+view_refunded_one	환불: 1건, {amount}
 view_by_payment	결제 수단별
 view_sold_most	가장 많이 팔린 품목
 view_no_bills	이날은 계산서가 없습니다.
@@ -2596,6 +2613,7 @@ setup_open_copy	설정 사본 열기…
 setup_copy_banner	{shop}의 설정 사본입니다. 계산서를 받을 수 없고 클라우드로 보내지지 않습니다. 변경한 뒤 파일로 저장해 매장에 보내세요.
 setup_review_title	파일이 바꾸는 내용 확인
 setup_review_from	{who}, {when}에 작성. ✓ 표시: 변경 {m}건 중 {n}건.
+setup_review_from_one	{who}, {when}에 작성. ✓ 표시: 변경 1건 중 {n}건.
 setup_review_before	이 파일은 전에 여기서 불러온 적이 있습니다.
 setup_review_open_orders	열려 있는 주문이 있습니다: 세율은 주문을 닫은 뒤에 바뀝니다.
 setup_review_tap	✓ 표시된 줄이 적용됩니다: 줄을 누르면 ✓를 넣거나 뺍니다. ? 표시된 줄은 어느 것인지 묻습니다: 눌러서 고르세요.
@@ -2613,11 +2631,13 @@ setup_val_empty	비어 있음
 setup_val_on	켜짐
 setup_val_off	꺼짐
 setup_applied	설정을 불러왔습니다(변경 {n}건). 취소하려면: 설정 → 백업 → 마지막 설정 가져오기 취소.
+setup_applied_one	설정을 불러왔습니다(변경 1건). 취소하려면: 설정 → 백업 → 마지막 설정 가져오기 취소.
 setup_saved	설정 파일을 저장했습니다.
 setup_save_failed	설정 파일을 저장할 수 없습니다.
 setup_nothing	이 파일에는 이 매장에서 바뀌는 내용이 없습니다.
 setup_undone	설정 가져오기를 취소했습니다: {n}건을 되돌리고, 그 뒤 변경된 {k}건은 유지했습니다.
 setup_first_summary	{who}님이 준비한 “{shop}” 설정을 불러올까요? 이 새 매장에 변경 {n}건이 적용됩니다: {what}. 직원 PIN은 나중에 직접 알려 주세요.
+setup_first_summary_one	{who}님이 준비한 “{shop}” 설정을 불러올까요? 이 새 매장에 변경 1건이 적용됩니다: {what}. 직원 PIN은 나중에 직접 알려 주세요.
 setup_load_it	불러오기
 setup_copy_opened	{shop} 설정 사본을 열었습니다. PIN을 정하고 변경한 뒤 설정 → 백업에서 파일로 저장하세요.
 setup_copy_name	{shop} (설정 사본)

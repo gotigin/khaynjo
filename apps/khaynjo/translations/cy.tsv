@@ -339,6 +339,7 @@ chip_clear_credit	clirio — Credyd neu gymryd rhagdaliad
 chip_missing_customer	Cwsmer a ddewiswyd ar goll — dewiswch eto
 chip_no_customer	Dim cwsmer eto — teipiwch enw, yna tapiwch Credyd
 credit_summary_fmt	{} cwsmer · credyd agored {} · rhagdaliadau a ddelir {}
+credit_summary_one	1 cwsmer · credyd agored {} · rhagdaliadau a ddelir {}
 recent_label	Diweddar:
 kot_new_waiting	NEWYDD — yn aros
 kot_preparing	YN PARATOI
@@ -573,7 +574,9 @@ drafts_empty	Dim drafftiau eto.
 drafts_card_kind	Drafft
 drafts_card_no_lines	Dim llinellau
 drafts_card_lines	llinell
+drafts_card_one_line	1 llinell
 drafts_summary_fmt	{n} drafft agored
+drafts_summary_one	1 drafft agored
 drafts_cols_fmt	{n} colofn
 note_gstin_ph	Nodyn / GSTIN / atgoffa cytundeb
 notes_attach_party	Nodiadau ac atodiadau (parti a ddewiswyd)
@@ -687,6 +690,7 @@ pair_intro	Dewch o hyd i'r gweinydd, neu teipiwch ei gyfeiriad a'r cod paru.
 pair_resume_hint	Wedi paru eisoes — rhowch PIN eich siop, neu tapiwch “Anghofio'r siop hon” i baru un arall.
 queue_waiting	Yn aros i gyrraedd y siop ({n}):
 queue_tries	Wedi ceisio {n} gwaith · ateb olaf: {e}
+queue_tries_one	Wedi ceisio 1 gwaith · ateb olaf: {e}
 save_backup_copy	Cadw copi wrth gefn…
 backup_copy_saved	Copi wrth gefn wedi'i gadw — cadwch ef oddi ar y ddyfais hon (ffon USB neu ddyfais arall)
 backup_copy_overdue	Nid oes copi wrth gefn wedi gadael y ddyfais hon ers {n} diwrnod — Gosodiadau → Copi wrth gefn
@@ -1241,6 +1245,7 @@ choose_table	Dewis bwrdd
 change_table	Newid bwrdd
 pick_table_banner	Dewiswch fwrdd ar gyfer yr archeb hon
 items_word	eitemau
+items_one	1 eitem
 items_section	Eitemau
 back_to_order	Yn ôl i'r archeb
 new_items_head	Heb ei anfon eto
@@ -1275,6 +1280,7 @@ creating_server	Yn creu gweinydd…
 setup_restoring	Yn adfer y copi wrth gefn…
 setup_restored	Wedi’i adfer — datgloi gyda PIN y Perchennog o’r copi hwnnw.
 restore_pictures_missing	Does dim lluniau na ffeiliau atodedig yn y copi wrth gefn hwn: mae {n} ar goll. Mae Khaynjo Cloud yn dod â'r hyn y mae'n ei gadw yn ôl; mae ffeil gosod siop yn dod â lluniau yn ôl yn unig.
+restore_pictures_missing_one	Does dim lluniau na ffeiliau atodedig yn y copi wrth gefn hwn: mae 1 ar goll. Mae Khaynjo Cloud yn dod â'r hyn y mae'n ei gadw yn ôl; mae ffeil gosod siop yn dod â lluniau yn ôl yn unig.
 cloud_restore_files_missing	Ni ddaeth {n} ffeil atodedig yn ôl: ni chawsant eu cadw yn Khaynjo Cloud erioed.
 split_help	Tapiwch y prydau y mae un gwestai yn talu amdanynt · {n} wedi'u dewis
 split_send_first	Anfonwch KOT yn gyntaf — dim ond prydau sydd gan y gegin all fynd i fil ar wahân
@@ -1289,11 +1295,13 @@ printer_mode_first	Y cyntaf sy'n gweithio
 printer_mode_all	Argraffu ar bob un
 kot_show_area	Ardal
 dishes_n	{n} pryd
+dishes_one	1 pryd
 recipe_ph	Rysáit (dewisol) — mae un dogn yn defnyddio: Reis=0.2, Paneer=0.15
 reorder_ph	Prynu mwy ar
 set_reorder	Gosod lefel ail-archebu
 low_stock_alert	Yn dod i ben — prynwch cyn bo hir: {items}
 unpriced_note	Mae gan {n} pryd ar eich dewislen ddim pris eto — maen nhw'n bilio ar 0 nes i chi osod un.
+unpriced_note_one	Mae gan 1 pryd ar eich dewislen ddim pris eto — mae'n bilio ar 0 nes i chi osod un.
 show_unpriced	Dangos prydau heb bris yn unig
 show_all_dishes	Dangos pob pryd
 role_waiter	Gweinydd
@@ -1351,9 +1359,11 @@ msg_welcome_note	Croeso, {name} · {note}
 msg_welcome	Croeso, {name}
 msg_pins_locked_for	Gormod o gynigion PIN anghywir — wedi cloi am {secs} eiliad
 msg_wrong_owner_pin	PIN y Perchennog yn anghywir — cynigion ar ôl: {left}
+msg_wrong_owner_pin_one	PIN y Perchennog yn anghywir — cynigion ar ôl: 1
 msg_add_staff_first	Ychwanegwch staff yn Tîm yn gyntaf, neu datglowch fel Perchennog
 msg_selected_staff	yr aelod staff a ddewiswyd
 msg_wrong_pin_for	PIN anghywir ar gyfer {who} — cynigion ar ôl: {left}
+msg_wrong_pin_for_one	PIN anghywir ar gyfer {who} — cynigion ar ôl: 1
 msg_owner_new_pin_first	Rhaid i'r Perchennog osod PIN newydd yn gyntaf
 msg_wrong_login	Enw defnyddiwr neu gyfrinair anghywir
 msg_pair_this_device_first	Parwch y ddyfais hon â'r siop yn gyntaf
@@ -1515,7 +1525,9 @@ msg_cloud_caught_up	Yn gyfredol â'r cwmwl.
 msg_cloud_sync_in_progress	Wrthi'n cysoni…
 msg_cloud_paused_after_wipe	Cysoni wedi'i oedi ar ôl dileu — “Adfer” neu “Dechrau o'r newydd” yn “Copi wrth gefn”.
 msg_cloud_not_backed_up	{n} newid heb gopi wrth gefn eto.
+msg_cloud_one_not_backed_up	1 newid heb gopi wrth gefn eto.
 msg_cloud_waiting_to_apply	{n} newid o'r cwmwl yn aros i'w rhoi ar waith.
+msg_cloud_one_waiting_to_apply	1 newid o'r cwmwl yn aros i'w rhoi ar waith.
 msg_cloud_unsent_and_waiting	{unsent} heb eu hanfon yn lleol, {n} yn aros i'w rhoi ar waith o'r cwmwl.
 msg_cloud_sync_sent_received	Cysoni â'r cwmwl: anfonwyd {n} · derbyniwyd {total} · {state}
 msg_cloud_plan_live_size	Cwmwl byw · {gb} GB
@@ -2468,7 +2480,9 @@ msg_cloud_ctl_working	Yn gweithio ar y copi yn y cwmwl…
 msg_cloud_clear_already	Mae'r copi yn y cwmwl eisoes wedi'i glirio hyd at y dyddiad hwnnw.
 msg_cloud_clear_date	Rhowch y dyddiad fel YYYY-MM-DD.
 msg_cloud_clear_done	Hanes y cwmwl cyn {day} wedi'i glirio: {n} cofnod wedi'u dileu, {mb} MB wedi'u rhyddhau. Mae'r ddyfais hon yn cadw'r cyfan.
+msg_cloud_clear_done_one	Hanes y cwmwl cyn {day} wedi'i glirio: 1 cofnod wedi'i ddileu, {mb} MB wedi'u rhyddhau. Mae'r ddyfais hon yn cadw'r cyfan.
 msg_cloud_photos_done	{n} llun wedi'u dileu o'r cwmwl. Maen nhw'n aros ar y ddyfais hon.
+msg_cloud_photos_done_one	1 llun wedi'i ddileu o'r cwmwl. Mae'n aros ar y ddyfais hon.
 msg_cloud_shop_done	Siop y cwmwl wedi'i dileu. Mae'r siop hon wedi allgofnodi o'r cwmwl ac yn cadw ei llyfrau yma.
 cloud_mode_restore	Adfer yma
 cloud_mode_view	Gweld yn unig
@@ -2481,9 +2495,12 @@ cloud_view_shops_btn	Siopau eraill
 cloud_view_title	{shop} · gweld yn unig
 cloud_view_bills_hint	Biliau'r dydd, y mwyaf newydd yn gyntaf. Tapiwch un i'w weld.
 view_takings	{n} bil · {amount}
+view_takings_one	1 bil · {amount}
 view_tax_in	Treth ynddo: {amount}
 view_voided	Wedi'u dileu: {n} bil, {amount}
+view_voided_one	Wedi'i ddileu: 1 bil, {amount}
 view_refunded	Wedi'u had-dalu: {n} bil, {amount}
+view_refunded_one	Wedi'i had-dalu: 1 bil, {amount}
 view_by_payment	Yn ôl taliad
 view_sold_most	Gwerthu fwyaf
 view_no_bills	Dim biliau ar y diwrnod hwn.
@@ -2596,6 +2613,7 @@ setup_open_copy	Agor copi gosod…
 setup_copy_banner	Copi gosod o {shop} yw hwn. Nid yw'n cymryd biliau ac nid yw byth yn mynd i'r cwmwl. Gwnewch y newidiadau, yna cadwch nhw fel ffeil a'i hanfon i'r siop.
 setup_review_title	Gwirio beth mae'r ffeil yn ei newid
 setup_review_from	Gan {who}, wedi'i gwneud {when}. Wedi'u marcio ✓: {n} o {m} newid.
+setup_review_from_one	Gan {who}, wedi'i gwneud {when}. Wedi'u marcio ✓: {n} o 1 newid.
 setup_review_before	Cafodd y ffeil hon ei llwytho yma o'r blaen.
 setup_review_open_orders	Mae rhai archebion ar agor: dim ond ar ôl eu cau y bydd cyfraddau treth yn newid.
 setup_review_tap	Bydd llinellau â ✓ yn cael eu rhoi ar waith: tapiwch linell i ychwanegu neu dynnu ei ✓. Mae llinell â ? yn gofyn pa un a olygir: tapiwch hi i ddewis.
@@ -2613,11 +2631,13 @@ setup_val_empty	gwag
 setup_val_on	ymlaen
 setup_val_off	i ffwrdd
 setup_applied	Gosod wedi'i lwytho ({n} newid). I'w ddadwneud: Gosodiadau → Copi wrth gefn → Dadwneud y mewnforio gosod diwethaf.
+setup_applied_one	Gosod wedi'i lwytho (1 newid). I'w ddadwneud: Gosodiadau → Copi wrth gefn → Dadwneud y mewnforio gosod diwethaf.
 setup_saved	Ffeil osod wedi'i chadw.
 setup_save_failed	Methu cadw'r ffeil osod.
 setup_nothing	Does dim yn y ffeil hon yn newid y siop hon.
 setup_undone	Mewnforio gosod wedi'i ddadwneud: {n} wedi'u rhoi'n ôl, {k} wedi'u cadw am eu bod wedi newid ers hynny.
 setup_first_summary	Llwytho gosod “{shop}” a baratowyd gan {who}? Mae'n gwneud {n} newid yn y siop newydd hon: {what}. Bydd gweithwyr yn cael eu PIN gennych chi yn nes ymlaen.
+setup_first_summary_one	Llwytho gosod “{shop}” a baratowyd gan {who}? Mae'n gwneud 1 newid yn y siop newydd hon: {what}. Bydd gweithwyr yn cael eu PIN gennych chi yn nes ymlaen.
 setup_load_it	Llwytho
 setup_copy_opened	Copi gosod o {shop} ar agor. Dewiswch PIN ar ei gyfer, gwnewch y newidiadau, yna cadwch nhw fel ffeil yn Gosodiadau → Copi wrth gefn.
 setup_copy_name	{shop} (copi gosod)
