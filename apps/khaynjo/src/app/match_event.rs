@@ -5011,8 +5011,9 @@ impl MatchEvent for App {
                     st.status = format!("Selected sale {short} — edit lines/total, then Amend");
                     Ok(())
                 })();
-                if let Err(e) = result {
-                    self.set_status(cx, e);
+                match result {
+                    Err(e) => self.set_status(cx, e),
+                    Ok(()) => self.clear_sale_action_fields(cx),
                 }
                 self.sync_chrome(cx);
             }
@@ -5185,8 +5186,9 @@ impl MatchEvent for App {
                 );
                 Ok(())
             })();
-            if let Err(e) = result {
-                self.set_status(cx, e);
+            match result {
+                Err(e) => self.set_status(cx, e),
+                Ok(()) => self.show_sale_action_done(cx),
             }
             self.sync_chrome(cx);
         }
@@ -5224,6 +5226,7 @@ impl MatchEvent for App {
                 let store = st.store.as_mut().ok_or_else(|| "Storage not ready".to_string())?;
                 store.void_sale(&sale_id, &reason, &approved_actor)?;
                 st.reload_all()?;
+                st.close_sale_detail();
                 st.status = if approved_actor.id == actor.id {
                     "Sale voided".into()
                 } else {
@@ -5233,10 +5236,7 @@ impl MatchEvent for App {
             })();
             match result {
                 Err(e) => self.set_status(cx, e),
-                Ok(()) => self
-                    .ui
-                    .text_input(cx, ids!(approval_pin_input))
-                    .set_text(cx, ""),
+                Ok(()) => self.show_sale_action_done(cx),
             }
             self.sync_chrome(cx);
         }
@@ -5274,6 +5274,7 @@ impl MatchEvent for App {
                 let store = st.store.as_mut().ok_or_else(|| "Storage not ready".to_string())?;
                 store.refund_sale(&sale_id, &reason, &approved_actor)?;
                 st.reload_all()?;
+                st.close_sale_detail();
                 st.status = if approved_actor.id == actor.id {
                     "Sale refunded".into()
                 } else {
@@ -5283,10 +5284,7 @@ impl MatchEvent for App {
             })();
             match result {
                 Err(e) => self.set_status(cx, e),
-                Ok(()) => self
-                    .ui
-                    .text_input(cx, ids!(approval_pin_input))
-                    .set_text(cx, ""),
+                Ok(()) => self.show_sale_action_done(cx),
             }
             self.sync_chrome(cx);
         }
