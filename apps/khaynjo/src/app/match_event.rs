@@ -2926,9 +2926,14 @@ impl MatchEvent for App {
         // "Next order (clear desk)" under Send KOT is the one way to clear.
         if self.ui.button(cx, ids!(next_order_btn)).clicked(actions)
         {
-            {
+            let said = {
                 let mut st = app_state().lock().unwrap();
-                st.clear_order_desk();
+                st.next_order_keeping_unpaid()
+            };
+            match said {
+                Ok(Some(msg)) => self.set_status(cx, msg),
+                Ok(None) => {}
+                Err(e) => self.set_status(cx, e),
             }
             self.sync_chrome(cx);
         }

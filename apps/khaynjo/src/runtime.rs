@@ -862,8 +862,12 @@ fn restore_busy() -> &'static std::sync::atomic::AtomicBool {
     &BUSY
 }
 
-/// A worker holds the books (import / restore / backup / printer search…):
-/// the UI runs no SQL then — busy_timeout waits look like a freeze.
+/// A worker holds the books (import / restore / backup…): the UI runs no
+/// SQL then — busy_timeout waits look like a freeze. A printer search is
+/// not one: it never opens the books, and counted here it froze every
+/// screen while Find printers ran (Order kept showing an empty ticket and
+/// ₹0.00 while dishes went on, and taps landed on buttons that had moved;
+/// seen on Windows 2027-01-01). See [`printer_job_busy`].
 fn heavy_books_job() -> bool {
     restore_busy().load(std::sync::atomic::Ordering::SeqCst)
         || csv_import_busy().load(std::sync::atomic::Ordering::SeqCst)
@@ -872,8 +876,6 @@ fn heavy_books_job() -> bool {
         || backup_copy_busy().load(std::sync::atomic::Ordering::SeqCst)
         || aggregator_import_busy().load(std::sync::atomic::Ordering::SeqCst)
         || diag_export_busy().load(std::sync::atomic::Ordering::SeqCst)
-        || printer_add_busy().load(std::sync::atomic::Ordering::SeqCst)
-        || print_share::is_finding_printers()
         || role_open_busy().load(std::sync::atomic::Ordering::SeqCst)
 }
 
@@ -2551,4 +2553,11 @@ fn field_reveal_frame() -> &'static Mutex<Option<(NextFrame, u8)>> {
 fn line_action_reveal_frame() -> &'static Mutex<Option<(NextFrame, u8)>> {
     static FRAME: OnceLock<Mutex<Option<(NextFrame, u8)>>> = OnceLock::new();
     FRAME.get_or_init(|| Mutex::new(None))
+}
+
+/// Find printers (or a printer being added) is running: only the printer
+/// lists wait for it (their Fill + wrap faces must not be rewritten
+/// mid-job, DEV.md bug 7). Every other screen keeps painting.
+fn printer_job_busy() -> bool {
+    printer_add_busy().load(std::sync::atomic::Ordering::SeqCst) || print_share::is_finding_printers()
 }

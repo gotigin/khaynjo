@@ -980,7 +980,13 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         // Still switch screens + shell so the user can leave the busy page.
         let heavy_job = heavy_books_job();
         let pair_busy = client_pair_busy().load(std::sync::atomic::Ordering::SeqCst);
-        if heavy_job || pair_busy {
+        // Find printers holds back only the screens that show its lists:
+        // Settings and the Printers sheet. The Order screen and the rest
+        // paint as usual while it looks (it used to freeze them all).
+        let printer_busy = printer_job_busy()
+            && (app_state().lock().unwrap().screen == Screen::Settings
+                || self.ui.modal(cx, ids!(printers_modal)).is_open());
+        if heavy_job || pair_busy || printer_busy {
             if heavy_job {
                 self.paint_import_progress_chrome(cx);
                 self.paint_role_open_busy_chrome(cx);

@@ -2947,6 +2947,24 @@ impl AppState {
 
     /// Reset the order desk for the next order: empty cart, no table or
     /// customer attached. Called after a bill is paid / a KOT is sent.
+    /// "Next order (clear desk)": a counter order with dishes on it is not
+    /// paid (a paid one leaves the desk by itself), so it is parked in
+    /// Drafts, never thrown away. The button wiped it with no word: at a
+    /// shop test an order whose KOT had gone nowhere vanished this way,
+    /// with no KOT, no sale and no draft. A table's dishes are on its
+    /// order already, so that desk just clears. What to say, if anything;
+    /// an Err leaves the desk as it was.
+    fn next_order_keeping_unpaid(&mut self) -> Result<Option<String>, String> {
+        let kept = if self.selected_table_id.is_none() && !self.cart.lines.is_empty() {
+            self.park_counter_desk()?;
+            Some(self.t("drafts_parked"))
+        } else {
+            None
+        };
+        self.clear_order_desk();
+        Ok(kept)
+    }
+
     fn clear_order_desk(&mut self) {
         self.cart.clear();
         self.drop_till_redeem();

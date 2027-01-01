@@ -356,4 +356,29 @@ mod kitchen_dropdown_tests {
         assert_eq!(by_name("Chaas"), "");
         assert_eq!(by_name("Naan"), shop.station("Tandoor"));
     }
+
+    /// "Next order (clear desk)" on a counter order not paid parks it in
+    /// Drafts: it used to throw it away with no word (an order vanished at
+    /// a shop test with no KOT, sale or draft). A table's desk just clears;
+    /// its dishes are on the table's order.
+    #[test]
+    fn next_order_keeps_an_unpaid_counter_order_in_drafts() {
+        let mut shop = DeskShop::new();
+        shop.punch(&["Chaas", "Naan"]);
+        let said = shop.st.next_order_keeping_unpaid().unwrap();
+        assert_eq!(said.as_deref(), Some(shop.st.t("drafts_parked").as_str()));
+        assert!(shop.st.cart.lines.is_empty());
+        let drafts = shop.st.store.as_ref().unwrap().list_open_counter_drafts().unwrap();
+        assert_eq!(drafts.len(), 1);
+        // An empty desk: nothing parked.
+        assert_eq!(shop.st.next_order_keeping_unpaid().unwrap(), None);
+        // A table: cleared, no draft, the dishes stay on its order.
+        shop.punch(&["Chaas"]);
+        shop.seat_and_open();
+        assert_eq!(shop.st.next_order_keeping_unpaid().unwrap(), None);
+        assert!(shop.st.cart.lines.is_empty());
+        assert_eq!(shop.st.store.as_ref().unwrap().list_open_counter_drafts().unwrap().len(), 1);
+        let tid = shop.table_id.clone();
+        assert!(shop.st.store.as_ref().unwrap().running_order(&tid).unwrap().is_some());
+    }
 }
