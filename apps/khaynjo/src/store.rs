@@ -301,6 +301,9 @@ pub enum BackupWipeFollowUp {
     PausedAskRestore,
     WillAutoRestore,
     NeedsCloudDestroy { books_id: String },
+    /// The shop never had a cloud copy (never linked, nothing pulled):
+    /// nothing to keep, restore or delete, so sync is not paused.
+    NoCloudCopy,
 }
 
 /// One attachment row insert — photo or file — kept as a bundle so the
@@ -8454,7 +8457,7 @@ impl Store {
         typed_cloud_confirm: Option<&str>,
     ) -> Result<BackupWipeFollowUp, String> {
         let policy = self.cloud_wipe_policy()?;
-        if policy == CloudWipePolicy::DeleteCloud {
+        if policy == CloudWipePolicy::DeleteCloud && self.has_cloud_copy()? {
             let confirm = typed_cloud_confirm.unwrap_or("").trim();
             if confirm != "DELETE CLOUD" {
                 return Err("Type DELETE CLOUD to wipe the cloud backup too".into());
@@ -8475,11 +8478,18 @@ impl Store {
         typed_cloud_confirm: Option<&str>,
     ) -> Result<BackupWipeFollowUp, String> {
         let policy = self.cloud_wipe_policy()?;
-        if policy == CloudWipePolicy::DeleteCloud {
+        if policy == CloudWipePolicy::DeleteCloud && self.has_cloud_copy()? {
             let confirm = typed_cloud_confirm.unwrap_or("").trim();
             if confirm != "DELETE CLOUD" {
                 return Err("Type DELETE CLOUD to wipe the cloud backup too".into());
             }
+        }
+        // Demo entries cleared before going live, in a shop that never met
+        // the cloud: pausing sync until "Start fresh shop" was tapped only
+        // confused (2027-01-01). Nothing to keep or delete.
+        // "Keep cloud · restore" changes nothing here: it never pauses.
+        if policy != CloudWipePolicy::AutoRestore && !self.has_cloud_copy()? {
+            return Ok(BackupWipeFollowUp::NoCloudCopy);
         }
         match policy {
             CloudWipePolicy::Pause => {
@@ -11640,6 +11650,17 @@ impl Store {
             .filter(|part| !part.is_empty())
             .collect::<Vec<_>>()
             .join(" · ")
+    }
+
+    /// Whether a cloud copy of this shop may exist: it was linked to an
+    /// account, the cloud ever took it, or anything was ever pulled. A shop
+    /// that never met the cloud has nothing there to keep or delete.
+    pub fn has_cloud_copy(&self) -> Result<bool, String> {
+        let set = |v: Option<String>| v.is_some_and(|s| !s.trim().is_empty());
+        Ok(set(self.cloud_firebase_uid()?)
+            || set(self.cloud_account_id()?)
+            || self.cloud_owner()?.is_some()
+            || self.cloud_pull_cursor()? > 0)
     }
 
     /// The Firebase user id of the account this shop was linked to (empty: never linked).
@@ -17272,10 +17293,38 @@ mod tests {
         let _ = std::fs::remove_file(path);
     }
 
+    /// Demo entries cleared before going live, in a shop that never used the
+    /// cloud: nothing to keep or delete there, so sync is not paused and
+    /// "Delete cloud too" needs no DELETE CLOUD typed (2027-01-01).
+    #[test]
+    fn clearing_history_in_a_shop_without_cloud_does_not_pause_sync() {
+        for policy in [CloudWipePolicy::Pause, CloudWipePolicy::DeleteCloud] {
+            let path = temp_db();
+            let store = Store::open_path(&path).unwrap();
+            let owner = store.list_staff().unwrap().into_iter().next().unwrap();
+            store.set_cloud_wipe_policy(policy).unwrap();
+            store.upsert_product(&test_product("Idli", 40)).unwrap();
+            let p = store.list_products(false).unwrap().remove(0);
+            let mut cart = Cart::default();
+            cart.add_or_bump(&p);
+            store
+                .finalize_sale(&cart.to_sale_draft().unwrap(), PayMethod::Cash, None, None, &owner)
+                .unwrap();
+            assert!(!store.has_cloud_copy().unwrap());
+            let follow = store.apply_intentional_trading_wipe(None).unwrap();
+            assert_eq!(follow, BackupWipeFollowUp::NoCloudCopy);
+            assert!(!store.cloud_sync_paused().unwrap());
+            assert_eq!(store.today_totals().unwrap().sale_count, 0);
+            drop(store);
+            let _ = std::fs::remove_file(path);
+        }
+    }
     #[test]
     fn backup_wipe_policy_pause_does_not_auto_restore() {
         let path = temp_db();
         let store = Store::open_path(&path).unwrap();
+        // A shop linked to a cloud account: there is a copy to keep.
+        store.meta_set("cloud_firebase_uid", "uid-1").unwrap();
         let owner = store.list_staff().unwrap().into_iter().next().unwrap();
         store
             .set_cloud_wipe_policy(CloudWipePolicy::Pause)
@@ -17309,6 +17358,7 @@ mod tests {
     fn delete_cloud_too_keeps_sync_off_until_the_cloud_copy_is_gone() {
         let path = temp_db();
         let store = Store::open_path(&path).unwrap();
+        store.meta_set("cloud_firebase_uid", "uid-1").unwrap();
         let owner = store.list_staff().unwrap().into_iter().next().unwrap();
         store.set_cloud_wipe_policy(CloudWipePolicy::DeleteCloud).unwrap();
         store.upsert_product(&test_product("Idli", 40)).unwrap();

@@ -4652,7 +4652,8 @@ impl App {
                 store::BackupWipeFollowUp::WillAutoRestore => {
                     maybe_kick_cloud_catchup(true);
                 }
-                store::BackupWipeFollowUp::PausedAskRestore => {}
+                store::BackupWipeFollowUp::PausedAskRestore
+                | store::BackupWipeFollowUp::NoCloudCopy => {}
             }
         }
         self.ui.text_input(cx, ids!(wipe_owner_pin)).set_text(cx, "");

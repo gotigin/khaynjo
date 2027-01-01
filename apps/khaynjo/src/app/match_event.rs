@@ -10226,7 +10226,12 @@ impl MatchEvent for App {
         {
             let _ = self.set_cloud_wipe_policy_ui(cx, "delete_cloud");
         }
-        if self.ui.button(cx, ids!(history_clear_now)).clicked(actions) {
+        if self.ui.button(cx, ids!(history_clear_now)).clicked(actions)
+            && !history_clear_confirmed()
+        {
+            // First tap: say what goes and ask for a second tap.
+            self.set_status(cx, app_t("history_clear_confirm"));
+        } else if self.ui.button(cx, ids!(history_clear_now)).clicked(actions) {
             let confirm = self.ui.text_input(cx, ids!(cloud_wipe_confirm)).text();
             let result = {
                 let mut st = app_state().lock().unwrap();

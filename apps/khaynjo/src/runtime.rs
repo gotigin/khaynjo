@@ -2620,3 +2620,24 @@ fn pay_methods_on(st: &AppState) -> [bool; 4] {
             .unwrap_or(true)
     })
 }
+
+/// Settings → Backup → "Clear history now" deletes every sale, bill and KOT:
+/// the first tap only warns, a second tap within this many seconds clears
+/// (it cleared at once until 2027-01-01).
+const HISTORY_CLEAR_CONFIRM_SECS: u64 = 10;
+
+/// True when this tap is the confirming second one; otherwise arms the
+/// confirmation and returns false.
+fn history_clear_confirmed() -> bool {
+    static SLOT: OnceLock<Mutex<Option<std::time::Instant>>> = OnceLock::new();
+    let mut armed = SLOT.get_or_init(|| Mutex::new(None)).lock().unwrap();
+    let now = std::time::Instant::now();
+    if let Some(prev) = *armed
+        && now.duration_since(prev) < Duration::from_secs(HISTORY_CLEAR_CONFIRM_SECS)
+    {
+        *armed = None;
+        return true;
+    }
+    *armed = Some(now);
+    false
+}

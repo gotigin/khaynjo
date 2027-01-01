@@ -1275,6 +1275,7 @@ fn en(key: &str) -> String {
         "history_hours_ph" => "Hours (1–168, default 4)",
         "history_hours_save" => "Save hours",
         "history_clear_now" => "Clear history now",
+        "history_clear_confirm" => "This deletes every sale, bill, KOT and expense in this shop. Menu, staff, settings and parties stay (remove demo customers in Parties). Tap Clear history now again within 10 seconds to do it.",
         "history_hours_saved" => "History hours saved",
         "rollup" => "Roll-up",
         "save_brand" => "Save brand",
@@ -2133,6 +2134,7 @@ fn en(key: &str) -> String {
         // Lock screen (2026-12-17, L6 wave 1).
         "msg_storage_not_ready" => "Storage not ready",
         "msg_storage_restart" => "Storage not ready — restart the app",
+        "msg_trading_history_cleared" => "Trading history cleared",
         "msg_staff_name_needed" => "Type a staff name or username, or pick from the list",
         "msg_username_shared" => "Several people share that username — fix Team logins",
         "msg_several_named" => "Several people named \"{name}\" — pick from the list or use their username",

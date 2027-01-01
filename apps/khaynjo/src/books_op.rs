@@ -1722,6 +1722,7 @@ impl Store {
                     crate::store::BackupWipeFollowUp::NeedsCloudDestroy { .. } => {
                         "Trading history cleared — DESTROY_CLOUD_PENDING"
                     }
+                    crate::store::BackupWipeFollowUp::NoCloudCopy => "Trading history cleared",
                 };
                 Ok(msg.into())
             }
