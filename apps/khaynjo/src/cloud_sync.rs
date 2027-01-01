@@ -329,6 +329,9 @@ pub fn bilateral_catch_up(
                 return Ok(report);
             }
             push_outbox(store, id_token, &books_id, &device_id, &mut report)?;
+            // Automatic history clearing: what went here goes from the cloud
+            // copy too (retried next round when it fails).
+            let _ = crate::cloud_controls::send_auto_clear(store, id_token, &books_id, &device_id);
             pull_and_apply(store, id_token, &books_id, &mut report)?;
             crate::cloud_photos::fetch_missing(store, id_token, &books_id, &mut report.photos)?;
             crate::cloud_photos::send_changes(store, id_token, &books_id, &device_id, &mut report.photos)?;

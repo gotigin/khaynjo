@@ -1859,6 +1859,16 @@ fn start_auto_backups(db_path: PathBuf) {
         .name("khaynjo-backup".into())
         .spawn(|| loop {
             let path = auto_backup_target().lock().unwrap().0.clone();
+            // Automatic history clearing (After hours) runs here too, so a
+            // till left open all day still clears on time.
+            if let Some(path) = path.as_ref()
+                && let Ok(store) = Store::open_path(path)
+                && let Ok(n) = store.maybe_run_history_retention()
+                && n > 0
+            {
+                FACET_DIRTY.store(true, std::sync::atomic::Ordering::SeqCst);
+                makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
+            }
             if let Some(path) = path
                 && let Ok(store) = Store::open_path(&path)
                 && let Ok(Some(_)) = store.auto_backup_if_due()
@@ -2629,6 +2639,73 @@ const HISTORY_CLEAR_CONFIRM_SECS: u64 = 10;
 /// True when this tap is the confirming second one; otherwise arms the
 /// confirmation and returns false.
 fn history_clear_confirmed() -> bool {
+    static SLOT: OnceLock<Mutex<Option<std::time::Instant>>> = OnceLock::new();
+    let mut armed = SLOT.get_or_init(|| Mutex::new(None)).lock().unwrap();
+    let now = std::time::Instant::now();
+    if let Some(prev) = *armed
+        && now.duration_since(prev) < Duration::from_secs(HISTORY_CLEAR_CONFIRM_SECS)
+    {
+        *armed = None;
+        return true;
+    }
+    *armed = Some(now);
+    false
+}
+
+/// Settings → Backup: the After hours chip was tapped and the time is being
+/// typed (nothing is saved until Start clearing).
+static HISTORY_HOURS_OPEN: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+/// 0 hours, 1 days, 2 months (30 days).
+static HISTORY_UNIT: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
+
+fn history_hours_open() -> bool {
+    HISTORY_HOURS_OPEN.load(std::sync::atomic::Ordering::SeqCst)
+}
+
+fn set_history_hours_open(on: bool) {
+    HISTORY_HOURS_OPEN.store(on, std::sync::atomic::Ordering::SeqCst);
+}
+
+fn history_unit() -> u8 {
+    HISTORY_UNIT.load(std::sync::atomic::Ordering::SeqCst).min(2)
+}
+
+fn set_history_unit(unit: u8) {
+    HISTORY_UNIT.store(unit.min(2), std::sync::atomic::Ordering::SeqCst);
+}
+
+/// Hours in one of the unit.
+fn history_unit_hours(unit: u8) -> u64 {
+    match unit {
+        2 => 720,
+        1 => 24,
+        _ => 1,
+    }
+}
+
+/// Saved hours shown in their largest whole unit.
+fn history_amount_of(hours: u32) -> (u32, u8) {
+    if hours >= 720 && hours % 720 == 0 {
+        (hours / 720, 2)
+    } else if hours >= 24 && hours % 24 == 0 {
+        (hours / 24, 1)
+    } else {
+        (hours, 0)
+    }
+}
+
+/// What was typed, in hours (empty or unreadable: 24 hours). Never more
+/// than [`business_day::HISTORY_MAX_HOURS`], never 0.
+fn history_typed_hours(typed: &str, unit: u8) -> u32 {
+    let n: u64 = typed.trim().parse().unwrap_or(0);
+    if n == 0 {
+        return 24;
+    }
+    n.saturating_mul(history_unit_hours(unit)).clamp(1, business_day::HISTORY_MAX_HOURS as u64) as u32
+}
+
+/// True when this tap on Start clearing is the confirming second one.
+fn history_hours_confirmed() -> bool {
     static SLOT: OnceLock<Mutex<Option<std::time::Instant>>> = OnceLock::new();
     let mut armed = SLOT.get_or_init(|| Mutex::new(None)).lock().unwrap();
     let now = std::time::Instant::now();

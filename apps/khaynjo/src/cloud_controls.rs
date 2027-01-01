@@ -217,3 +217,26 @@ mod tests {
         assert!(clear_calls(&CloudClearPlan::default(), "dev").is_empty());
     }
 }
+
+/// Send what automatic history clearing deleted here to the cloud copy
+/// (`store_auto_clear`). Runs in a sync round that holds the writer turn,
+/// after the outbox went up: only then can nothing sent later bring a
+/// cleared bill back. What fails is sent again next round.
+pub fn send_auto_clear(store: &Store, id_token: &str, books_id: &str, device_id: &str) -> Result<usize, String> {
+    let waiting = store.auto_clear_cloud_plan()?;
+    if waiting.is_empty() || store.sync_freshness()?.unsent_outbox > 0 {
+        return Ok(0);
+    }
+    let plan = CloudClearPlan {
+        before: String::new(),
+        sale_ids: waiting.sale_ids.clone(),
+        move_ids: Vec::new(),
+        rows: waiting.rows.clone(),
+        openings: Vec::new(),
+    };
+    for body in clear_calls(&plan, device_id) {
+        cloud_api::sync_clear(id_token, books_id, &body).map_err(|e| e.to_string())?;
+    }
+    store.auto_clear_cloud_sent(&waiting)?;
+    Ok(plan.named())
+}

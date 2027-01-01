@@ -165,6 +165,9 @@ mod sync_money;
 mod rows;
 #[path = "store_setup.rs"]
 pub mod setup;
+#[path = "store_auto_clear.rs"]
+mod auto_clear;
+pub use auto_clear::AutoClearPlan;
 pub use rows::{ROW_DEL, ROW_PUT};
 #[path = "store_photos.rs"]
 mod photos;
@@ -2841,12 +2844,13 @@ impl Store {
             .collect::<Vec<_>>()
             .join(" · ");
         self.audit(actor, "day.close", &detail)?;
-        // Retention: wipe trading history after the close is recorded.
+        // Retention: clear the history before this close (open orders,
+        // unfinished KOTs and, if chosen, customer balances stay).
         if matches!(
             self.history_retention()?,
             crate::business_day::HistoryRetention::OnDayClose
         ) {
-            let _ = self.purge_trading_history_keep_setup();
+            let _ = self.purge_trading_before(&now);
         }
         Ok(now)
     }
@@ -2881,7 +2885,7 @@ impl Store {
         let hours = self
             .meta_get("history_retention_hours")?
             .and_then(|s| s.parse().ok())
-            .unwrap_or(12);
+            .unwrap_or(24);
         Ok(crate::business_day::HistoryRetention::parse(&mode, hours))
     }
 
@@ -3129,54 +3133,21 @@ impl Store {
         Ok(())
     }
 
-    /// Drop rows older than retention hours (Server tick / unlock).
-    pub fn purge_trading_older_than_hours(&self, hours: u32) -> Result<(), String> {
-        // A local wipe is not a change to back up (`store_rows`).
-        self.quietly(|| self.purge_trading_older_than_hours_here(hours))
-    }
-
-    fn purge_trading_older_than_hours_here(&self, hours: u32) -> Result<(), String> {
-        self.assert_server_writer("Clear old history")?;
+    /// Clear history older than `hours` (`store_auto_clear`).
+    pub fn purge_trading_older_than_hours(&self, hours: u32) -> Result<usize, String> {
         let cutoff = (Local::now() - chrono::Duration::hours(hours as i64)).to_rfc3339();
-        let tx = self.begin()?;
-        for (sql, params_n) in [
-            (
-                "DELETE FROM sale_payments WHERE sale_id IN (SELECT id FROM sales WHERE created_at < ?1)",
-                true,
-            ),
-            (
-                "DELETE FROM sale_loyalty WHERE sale_id IN (SELECT id FROM sales WHERE created_at < ?1)",
-                true,
-            ),
-            (
-                "DELETE FROM sale_lines WHERE sale_id IN (SELECT id FROM sales WHERE created_at < ?1)",
-                true,
-            ),
-            ("DELETE FROM sales WHERE created_at < ?1", true),
-            ("DELETE FROM kot_tickets WHERE created_at < ?1", true),
-            ("DELETE FROM expenses WHERE created_at < ?1", true),
-            ("DELETE FROM money_movements WHERE created_at < ?1", true),
-            ("DELETE FROM credit_ledger WHERE created_at < ?1", true),
-            ("DELETE FROM payable_ledger WHERE created_at < ?1", true),
-            ("DELETE FROM audit_events WHERE created_at < ?1", true),
-        ] {
-            let _ = params_n;
-            match tx.execute(sql, params![cutoff]) {
-                Ok(_) => {}
-                Err(e) if e.to_string().contains("no such table") => {}
-                Err(e) => return Err(e.to_string()),
-            }
-        }
-        tx.commit().map_err(|e| e.to_string())?;
-        Ok(())
+        self.purge_trading_before(&cutoff)
     }
 
-    pub fn maybe_run_history_retention(&self) -> Result<(), String> {
+    /// The After hours clearing, when chosen: from the unlock, every
+    /// refresh and the background round every 10 minutes. Returns how many
+    /// rows went.
+    pub fn maybe_run_history_retention(&self) -> Result<usize, String> {
         match self.history_retention()? {
             crate::business_day::HistoryRetention::AfterHours(h) => {
                 self.purge_trading_older_than_hours(h)
             }
-            _ => Ok(()),
+            _ => Ok(0),
         }
     }
 
