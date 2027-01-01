@@ -83,7 +83,7 @@ mod extra_till_tests {
             A::TableReady { table_id: id() },
             A::SeatTable { table_id: id() },
             A::UndoBill { table_id: id() },
-            A::BumpPending { table_id: id(), product_id: id(), delta_milli: 1000, area: id() },
+            A::BumpPending { table_id: id(), product_id: id(), delta_milli: 1000, area: id(), station_id: None },
             A::SeatPending { table_id: id(), lines: vec![] },
             A::ReseatPending { from_table_id: id(), to_table_id: id() },
             A::FireCourse { table_id: id(), course_no: 1 },

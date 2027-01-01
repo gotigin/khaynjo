@@ -12206,9 +12206,19 @@ impl Store {
         if login_id.is_empty() {
             return Err("Username required".into());
         }
+        if !login_id
+            .chars()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_' || c == '.' || c == '-')
+        {
+            return Err("Username: letters, digits, . _ - only".into());
+        }
         self.assert_login_id_free(&login_id, Some(staff_id))?;
-        // Self: username-only when password left blank (keep existing hash).
-        if actor.id == staff_id && password.trim().is_empty() {
+        // Password left blank: the username alone changes and any password
+        // stays as it is. The password is optional (as on Add); a manager
+        // saving a waiter's username with no password used to be refused
+        // ("Password must be at least 4 characters"), and Save then kept the
+        // starting PIN typed beside it too.
+        if password.trim().is_empty() {
             let n = self
                 .conn
                 .execute(
@@ -16996,6 +17006,47 @@ mod tests {
         store
             .set_staff_login(&mgr_id, "meera", "pass1234", &manager)
             .unwrap();
+        let _ = std::fs::remove_file(path);
+    }
+
+    /// The Owner saves a waiter's username with the password box left empty
+    /// (it says optional): the username is saved, a password set earlier is
+    /// kept, and a taken or odd username is still refused. This used to fail
+    /// with "Password must be at least 4 characters" (seen at a shop).
+    #[test]
+    fn owner_saves_a_username_without_a_password() {
+        let path = temp_db();
+        let store = Store::open_path(&path).unwrap();
+        let owner = store.complete_owner_setup("1357").unwrap();
+        let hire = |name: &str, pin: &str, login: &str, password: &str| {
+            store
+                .add_staff_with_features(
+                    &StaffHire {
+                        name,
+                        role: StaffRole::Waiter,
+                        role_title: "Waiter",
+                        pin: pin,
+                        login_id: login,
+                        password,
+                        features: StaffFeatures::for_role(StaffRole::Waiter),
+                    },
+                    &owner,
+                )
+                .unwrap()
+        };
+        let ravi = hire("Ravi", "2468", "ravi", "");
+        let amit = hire("Amit", "1359", "amit", "pass1234");
+        store.set_staff_login(&ravi, "ravi2", "", &owner).unwrap();
+        store.set_staff_login(&amit, "amit2", "  ", &owner).unwrap();
+        let login_of = |id: &str| {
+            store.list_staff().unwrap().into_iter().find(|s| s.id == id).unwrap().login_id
+        };
+        assert_eq!(login_of(&ravi), "ravi2");
+        assert_eq!(login_of(&amit), "amit2");
+        assert!(store.authenticate_login("amit2", "pass1234").unwrap().is_some(), "password kept");
+        assert!(store.set_staff_login(&ravi, "amit2", "", &owner).is_err(), "taken");
+        assert!(store.set_staff_login(&ravi, "ravi bhai", "", &owner).is_err(), "space");
+        assert!(store.set_staff_login(&ravi, "", "", &owner).is_err(), "required");
         let _ = std::fs::remove_file(path);
     }
 

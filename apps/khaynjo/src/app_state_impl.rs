@@ -1008,12 +1008,17 @@ impl AppState {
             .clone()
             .ok_or_else(|| "Open a table first".to_string())?;
         let area = self.current_area();
+        // A dish new on the table goes to the remembered kitchen, as on the
+        // counter: it used to be written with no station, and every dish
+        // on a table went back to "Kitchen (no station)".
+        let station_id = (delta_milli > 0).then(|| self.remembered_kot_station()).filter(|s| !s.is_empty());
         self.table_action(
             net::RunningAction::BumpPending {
                 table_id,
                 product_id: product_id.to_string(),
                 delta_milli,
                 area,
+                station_id,
             },
             "",
             done,
@@ -2154,6 +2159,22 @@ impl AppState {
         self.persist_kot_station_prefs();
     }
 
+    /// The kitchen a new dish with no menu station goes to: the one last
+    /// ticked in the Order dropdown, while the shop still has it and this
+    /// person may send there; "" for none.
+    fn remembered_kot_station(&self) -> String {
+        let default = self.kot_station_default.trim().to_string();
+        if default.is_empty() || !self.stations.iter().any(|s| s.id == default) {
+            return String::new();
+        }
+        if let Some(session) = self.session.as_ref()
+            && !session.effective_features().allows_kot_station(&default)
+        {
+            return String::new();
+        }
+        default
+    }
+
     /// Put the remembered kitchen — the one the waiter last ticked — on
     /// desk punches that still have none (menu station, Hold, and a pick
     /// already made for that dish are left alone). Seated table lines keep
@@ -2161,14 +2182,10 @@ impl AppState {
     /// from the default after Don't use made the next Send print paper.
     /// Runs when a dish is added; Send itself never re-routes a dish.
     fn apply_remembered_kot_to_unassigned(&mut self) {
-        let default = self.kot_station_default.trim().to_string();
-        if default.is_empty() || !self.stations.iter().any(|s| s.id == default) {
+        let default = self.remembered_kot_station();
+        if default.is_empty() {
             return;
         }
-        if let Some(session) = self.session.as_ref()
-            && !session.effective_features().allows_kot_station(&default) {
-                return;
-            }
         let products = self.products.clone();
         let picked = &self.kot_line_station;
         for line in self
