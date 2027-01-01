@@ -215,7 +215,22 @@ impl Widget for StationCheckList {
         let full_h = if n == 0 {
             0.0
         } else {
-            list_content_height(n, row_h, 0.0).min(SUGGEST_MAX_HEIGHT)
+            let full = list_content_height(n, row_h, 0.0);
+            // Printer lists show every printer (3l, 2027-01-02: on Windows only
+            // the first 6 of a capped list could be reached, and a list cut
+            // at a row's edge gave no sign that more were below); the page
+            // scrolls instead. Other lists stay capped, cut through a row so
+            // the half row shows there is more.
+            let printers = matches!(
+                self.field.as_str(),
+                "station_vps" | "bill_printers" | "test_printers" | "kot_test_printers" | "printer_assign"
+            );
+            if printers || full <= SUGGEST_MAX_HEIGHT {
+                full
+            } else {
+                let step = row_h.max(1.0);
+                ((SUGGEST_MAX_HEIGHT / step).floor() - 0.5).max(1.5) * step
+            }
         };
         let (height, should_draw) = list_height_tween(&self.anim_key(), logic_open, full_h);
         if list_height_tweening(&self.anim_key())
