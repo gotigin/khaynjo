@@ -41,7 +41,11 @@
     <p class="account-back"><a href="/">← Khaynjo</a></p>
     <h1 data-i18n="del_heading">Delete your Khaynjo account</h1>
     <p class="account-lede" data-i18n="del_lede">Sign in to delete your account, or to get back an account you deleted.</p>
-    <p class="account-status" id="auth-status">Continue with email, a provider, or phone.</p>
+    <!-- Until sign-in answers, neither the form nor the signed-in view: a
+         signed-in visitor would otherwise see the sign-in form for a moment
+         (account-app.js renderSession swaps these). -->
+    <p class="account-status" id="auth-checking" data-i18n="shop_state_checking">Checking whether you are signed in…</p>
+    <p class="account-status" id="auth-status" hidden>Continue with email, a provider, or phone.</p>
     <p class="auth-ok" id="auth-ok" hidden></p>
     <p class="auth-error" id="auth-error" hidden></p>
 
@@ -57,7 +61,7 @@
         </div>
       </section>
 
-    <div id="auth-gate">
+    <div id="auth-gate" hidden>
       <section class="auth-card" aria-labelledby="email-heading">
         <h2 id="email-heading" data-i18n="acct_email">Email</h2>
         <form id="form-email">
