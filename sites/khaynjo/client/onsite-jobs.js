@@ -298,7 +298,7 @@ function jobCard(job) {
         )
       )
     );
-    card.append(el("p", "auth-hint", T("pay_gst_hint_onsite", "Buying for a GST-registered business? In the payment window, choose to add a tax number and enter your GSTIN.")));
+    card.append(el("p", "auth-hint", T("pay_gst_hint_onsite", "Buying for a GST-registered business? Before you pay, open the order summary in the payment window (on a phone, tap “Show order summary” at the top), tap “Add GST number” under the GST line, and enter your GSTIN, business name and address.")));
   }
   return card;
 }
