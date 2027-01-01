@@ -862,8 +862,12 @@ fn restore_busy() -> &'static std::sync::atomic::AtomicBool {
     &BUSY
 }
 
-/// A worker holds the books (import / restore / backup / printer search…):
-/// the UI runs no SQL then — busy_timeout waits look like a freeze.
+/// A worker holds the books (import / restore / backup…): the UI runs no
+/// SQL then — busy_timeout waits look like a freeze. A printer search is
+/// not one: it never opens the books, and counted here it froze every
+/// screen while Find printers ran (Order kept showing an empty ticket and
+/// ₹0.00 while dishes went on, and taps landed on buttons that had moved;
+/// seen on Windows 2027-01-01). See [`printer_job_busy`].
 fn heavy_books_job() -> bool {
     restore_busy().load(std::sync::atomic::Ordering::SeqCst)
         || csv_import_busy().load(std::sync::atomic::Ordering::SeqCst)
@@ -872,8 +876,6 @@ fn heavy_books_job() -> bool {
         || backup_copy_busy().load(std::sync::atomic::Ordering::SeqCst)
         || aggregator_import_busy().load(std::sync::atomic::Ordering::SeqCst)
         || diag_export_busy().load(std::sync::atomic::Ordering::SeqCst)
-        || printer_add_busy().load(std::sync::atomic::Ordering::SeqCst)
-        || print_share::is_finding_printers()
         || role_open_busy().load(std::sync::atomic::Ordering::SeqCst)
 }
 
@@ -2551,4 +2553,91 @@ fn field_reveal_frame() -> &'static Mutex<Option<(NextFrame, u8)>> {
 fn line_action_reveal_frame() -> &'static Mutex<Option<(NextFrame, u8)>> {
     static FRAME: OnceLock<Mutex<Option<(NextFrame, u8)>>> = OnceLock::new();
     FRAME.get_or_init(|| Mutex::new(None))
+}
+
+/// Find printers (or a printer being added) is running: only the printer
+/// lists wait for it (their Fill + wrap faces must not be rewritten
+/// mid-job, DEV.md bug 7). Every other screen keeps painting.
+fn printer_job_busy() -> bool {
+    printer_add_busy().load(std::sync::atomic::Ordering::SeqCst) || print_share::is_finding_printers()
+}
+
+/// Password boxes with their own eye: (box, eye). A tap shows what was
+/// typed, another hides it again; a lock hides them all (`set_session`).
+const PASSWORD_EYES: [(&[LiveId], &[LiveId], &str); 4] = [
+    (ids!(lock_cloud_password), ids!(lock_cloud_password_eye), "lock_cloud_password"),
+    (ids!(lock_login_password), ids!(lock_login_password_eye), "lock_login_password"),
+    (ids!(cloud_restore_password), ids!(cloud_restore_password_eye), "cloud_restore_password"),
+    (ids!(settings_cloud_password), ids!(settings_cloud_password_eye), "settings_cloud_password"),
+];
+
+/// Which of [`PASSWORD_EYES`] show their text now.
+fn passwords_shown() -> &'static Mutex<std::collections::HashSet<&'static str>> {
+    static SHOWN: OnceLock<Mutex<std::collections::HashSet<&'static str>>> = OnceLock::new();
+    SHOWN.get_or_init(|| Mutex::new(std::collections::HashSet::new()))
+}
+
+/// UPI, Card, Credit, Split: on in Settings → Payment methods?
+/// Open a folder in the computer's file manager (Settings → Backup → Open
+/// backups folder). Explorer on Windows, the desktop's own one on Linux.
+fn open_folder(dir: &std::path::Path) -> Result<(), String> {
+    #[cfg(target_os = "windows")]
+    {
+        std::process::Command::new("explorer.exe")
+            .arg(dir)
+            .spawn()
+            .map_err(|e| e.to_string())?;
+        return Ok(());
+    }
+    #[cfg(target_os = "macos")]
+    {
+        std::process::Command::new("open")
+            .arg(dir)
+            .spawn()
+            .map_err(|e| e.to_string())?;
+        return Ok(());
+    }
+    #[cfg(all(unix, not(target_os = "macos"), not(target_os = "android")))]
+    {
+        std::process::Command::new("xdg-open")
+            .arg(dir)
+            .spawn()
+            .map_err(|e| e.to_string())?;
+        return Ok(());
+    }
+    #[allow(unreachable_code)]
+    {
+        let _ = dir;
+        Err(String::new())
+    }
+}
+
+fn pay_methods_on(st: &AppState) -> [bool; 4] {
+    ["upi", "card", "credit", "split"].map(|key| {
+        st.store
+            .as_ref()
+            .and_then(|s| s.pay_method_enabled(key).ok())
+            .unwrap_or(true)
+    })
+}
+
+/// Settings → Backup → "Clear history now" deletes every sale, bill and KOT:
+/// the first tap only warns, a second tap within this many seconds clears
+/// (it cleared at once until 2027-01-01).
+const HISTORY_CLEAR_CONFIRM_SECS: u64 = 10;
+
+/// True when this tap is the confirming second one; otherwise arms the
+/// confirmation and returns false.
+fn history_clear_confirmed() -> bool {
+    static SLOT: OnceLock<Mutex<Option<std::time::Instant>>> = OnceLock::new();
+    let mut armed = SLOT.get_or_init(|| Mutex::new(None)).lock().unwrap();
+    let now = std::time::Instant::now();
+    if let Some(prev) = *armed
+        && now.duration_since(prev) < Duration::from_secs(HISTORY_CLEAR_CONFIRM_SECS)
+    {
+        *armed = None;
+        return true;
+    }
+    *armed = Some(now);
+    false
 }

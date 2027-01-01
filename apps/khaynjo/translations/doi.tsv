@@ -199,7 +199,7 @@ sms_bill_default	{shop} औने आस्तै धन्नवाद। ब�
 sms_format_note	दुकान दे SMS फोन थमां ग्राहक दे नंबर पर टैक्स्ट संदेश बनाइयै भेजेआ जंदा ऐ। अपना टैक्स्ट लिखो जां एह्दा गै रक्खो; जोड़ने आस्तै कोई फील्ड दबाओ।
 sms_format_ph	तुंदा बिल SMS टैक्स्ट
 sms_count_line	हर बिल च {n} SMS लगदे न: {used} अक्खर, इक SMS च {per} औंदे न।
-sms_no_gateway	हाली तगर कोई SMS फोन नेईं जोड़ेआ गेदा। सैटिंग → SMS च जोड़ो; फ्ही काउंटर SMS चुनी सकदा ऐ।
+sms_no_gateway	हाली तगर कोई SMS फोन नेईं जोड़ेआ गेदा। सैटिंग → {section} च जोड़ो; फ्ही काउंटर SMS चुनी सकदा ऐ।
 sms_format_reset_done	बिल SMS फ्ही तेआर टैक्स्ट बरतदा ऐ
 sms_send_bill	SMS भेजो
 sms_bill_waits	बिल SMS रुकेआ ऐ: SMS फोन जवाब नेईं दिंदा
@@ -626,6 +626,7 @@ history_after_hours	घंटों के बाद
 history_hours_ph	घंटे (1-168, डिफ़ॉल्ट 4) ऐ।
 history_hours_save	घंटों बचाओ
 history_clear_now	इतिहास साफ करो अब
+history_clear_confirm	इस कन्नै इस दुकान दी हर बिक्री, बिल, KOT ते खरच मिटी जाग। मेनू, स्टाफ, सेटिंग ते पार्टियां बनी रौंह्गन (डेमो ग्राहक पार्टी च हटाओ)। करने आस्तै 10 सकिंटें दे अंदर फ्ही "इतिहास साफ करो अब" दबाओ।
 history_hours_saved	इतिहास घंटे बचाया
 rollup	सारांश रोलअप करना
 save_brand	ब्रांड बचाओ
@@ -653,6 +654,10 @@ backup_auto_none	हर रोज स्वतः बैकअप लैता �
 backup_copy_to	प्रतियां बी {dir} च जांदे न।
 backup_store_note	एह् Microsoft Store आह्ली ऐप ऐ: इसगी अनइंस्टॉल करने कन्नै एह् दुकान ते इसदे बैकअप इस कंप्यूटर थमां मिटी जंदे न। कुसै होर थाह्र कॉपी रक्खने लेई "बैकअप गी बी इक फोल्डर च कॉपी करो..." बरतो।
 backup_copy_btn	बैकअप गी बी इक फोल्डर च कॉपी करो...
+open_backups_folder	बैकअप फोल्डर खोलो
+backup_created_at	बैकअप बनेआ: {path}
+server_removed_backup_kept	सर्वर डिवाइस हटाई दित्ता। इसदा पूरा बैकअप {path} च रक्खेआ गेआ — «बैकअप बहाल करो» इसगी वापस लेई औंदा ऐ।
+remove_server_backup_failed	किश बी नेईं हटाया गेआ: इस सर्वर डिवाइस दा बैकअप नेईं रक्खी सकेआ ({error})।
 autostart_off	इस कंप्यूटर कन्नै शुरू करो
 autostart_on	इस कंप्यूटर कन्नै शुरू होंदा ऐ ✓ — रुकने लेई टैप करो
 autostart_done_on	एह् कंप्यूटर हून शुरू होने पर ऐप खोह् लदा ऐ — बिजली कटौती दे बाद दुकान दा सर्वर वापस आई गेदा ऐ।
@@ -1335,6 +1340,7 @@ kot_copy_from	इस थमां कापी करो
 kot_copy_from_help	उस किस्म दी हर लाइन दा अकार, मोटाई ते संरेखण इस च कापी करदा ऐ। एह् किस्म अपना बैनर, आइटम उपसर्ग ते कट्टी लाइन रखदी ऐ। रक्खने आस्तै KOT फार्मेट सेव करो।
 msg_storage_not_ready	लेजर दा डेटाबेस अजें त्यार नेईं ऐ
 msg_storage_restart	लेजर दा डेटाबेस अजें त्यार नेईं ऐ — ऐप गी दुबारा शुरू करो
+msg_trading_history_cleared	कारोबार दा इतिहास साफ होई गेआ
 msg_staff_name_needed	स्टाफ दा नांऽ जां यूजरनेम लिखो, जां सूची थमां चुनो
 msg_username_shared	मते लोकें दा इक्कै यूजरनेम ऐ — टीम च लॉगिन ठीक करो
 msg_several_named	"{name}" नांऽ दे मते लोक न — सूची थमां चुनो जां उंदा यूजरनेम लिखो
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Android प्रिंट सेवा सि
 msg_area_order_saved	इलाकें दा क्रम सेव होई गेआ
 msg_at_most_custom_bill_lines	बिल पर बद्धोबद्ध {n} अपनियां लाइनां
 msg_at_most_custom_kot_lines	KOT पर बद्धोबद्ध {n} अपनियां लाइनां
-msg_backup_created	बैकअप बनी गेआ
 msg_bluetooth_address_must_be_six	Bluetooth पता छे बाइट दा होना चाहिदा (मिलेआ {s}) — bt:AA:BB:CC:DD:EE:FF बरतो
 msg_bluetooth_printing_is_not_supported	इस सिस्टम पर Bluetooth कन्नै छपाई नेईं होई सकदी
 msg_bluetooth_write_failed_for_pair	{mac} आस्तै Bluetooth लिखना फेल होई गेआ — प्रिंटर जोड़ो, ते जेकर Android "Nearby devices" दी इजाजत मंगै तां देओ ते फ्ही छापो
@@ -2608,7 +2613,7 @@ settings_side_menu_title	साइडबार
 act_setup_loaded	सेटअप फाइल लोड होई गेई
 act_setup_undone	सेटअप इंपोर्ट वापस लेई लेआ
 setup_files_title	हट्टी दी सेटअप फाइल
-setup_files_help	हट्टी च साइन इन कीते बगैर उसदा सेटअप इक डिवाइस थमां दूए डिवाइस पर लेई जाओ: मेनू, कीमतां, फोटो, टेबल, स्टाफ (उंदे PIN कदें नेईं) ते सेटिंग्स। बिल जां भुगतान कदें नेईं।
+setup_files_help	हट्टी च साइन इन कीते बगैर उसदा सेटअप इक डिवाइस थमां दूए डिवाइस पर लेई जाओ: मेनू, कीमतां, फोटो, टेबल, स्टाफ (उंदे PIN कदें नेईं), सेटिंग्स, ते हर प्रिंट लेआउट कन्नै बिल, KOT ते WhatsApp दे फॉर्मेट (प्रिंटर आपूं कदें नेईं)। बिल जां भुगतान कदें नेईं।
 setup_save_btn	हट्टी दा सेटअप फाइल दे रूप च सेव करो…
 setup_help_btn	सेटअप च मदद आस्तै कॉपी भेजो…
 setup_load_btn	सेटअप फाइल लोड करो…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	{who} दा तैयार कीता दा “{sho
 setup_load_it	लोड करो
 setup_copy_opened	{shop} दी सेटअप कॉपी खु’ल्ली गेई। इसदे आस्तै इक PIN चुनो, बदलाव करो, फ्ही उनेंगी सेटिंग्स → बैकअप च फाइल दे रूप च सेव करो।
 setup_copy_name	{shop} (सेटअप कॉपी)
+setup_not_copy_open	एह् हट्टी दी सेटअप फाइल ऐ, सेटअप कॉपी नेईं। इस कन्नै हट्टी शुरू करने आस्तै सर्वर डिवाइस (जां जेकर इस डिवाइस पर पैह्लें गै हट्टी ऐ तां नमां सर्वर बनाओ) दबाओ, फ्ही अगली स्क्रीन पर सेटअप फाइल लोड करो… दबाओ।
 setup_kind_unit	इकाई
 setup_kind_conversion	इकाई बदलना
 setup_kind_tax_rate	कर दर
@@ -2684,6 +2690,8 @@ setup_set_pay	भुगतान
 setup_set_shop	हट्टी दा नां ते लोगो
 setup_set_screens	स्क्रीनां ते साइडबार
 setup_set_other	होर सेटिंग्स
+setup_set_print	प्रिंट लेआउट
+setup_print_only	सिर्फ प्रिंट सेटिंग्स
 pin_hint_old_or_new	तुंदा मालक PIN क्लाउड थमां वापस आई गेआ: उसगी दर्ज करो, जां नमां चुनो
 msg_setup_photo_damaged	सेटअप फाइल च इक फोटो खराब ऐ। फाइल फ्ही मंगो।
 msg_setup_copy_no_tills	सेटअप कॉपी च होर टिल नेईं होई सकदे।

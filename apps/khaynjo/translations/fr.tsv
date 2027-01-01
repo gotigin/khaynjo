@@ -199,7 +199,7 @@ sms_bill_default	Merci de votre visite chez {shop}. Addition {bill_no}, total {t
 sms_format_note	Envoyé par SMS depuis le téléphone SMS de la boutique au numéro du client. Écrivez votre propre texte ou gardez celui-ci ; touchez un champ pour l'ajouter.
 sms_format_ph	Votre texte du SMS d'addition
 sms_count_line	Chaque addition utilise {n} SMS : {used} caractères, un SMS en contient {per}.
-sms_no_gateway	Aucun téléphone SMS n'est encore associé. Associez-le dans Paramètres → SMS ; la caisse pourra alors cocher SMS.
+sms_no_gateway	Aucun téléphone SMS n'est encore associé. Associez-le dans Paramètres → {section} ; la caisse pourra alors cocher SMS.
 sms_format_reset_done	Le SMS d'addition reprend le texte tout prêt
 sms_send_bill	Envoyer un SMS
 sms_bill_waits	le SMS d'addition attend : le téléphone SMS ne répond pas
@@ -626,6 +626,7 @@ history_after_hours	Après heures
 history_hours_ph	Heures (1–168, par défaut 4)
 history_hours_save	Enregistrer les heures
 history_clear_now	Vider l'historique maintenant
+history_clear_confirm	Ceci supprime chaque vente, addition, KOT et dépense de cette boutique. Le menu, le personnel, les réglages et les tiers restent (supprimez les clients de démo dans Tiers). Touchez à nouveau Vider l'historique maintenant dans les 10 secondes pour confirmer.
 history_hours_saved	Heures d'historique enregistrées
 rollup	Regroupé
 save_brand	Enregistrer la marque
@@ -653,6 +654,10 @@ backup_auto_none	Sauvegarde automatique chaque jour — la première se fait dan
 backup_copy_to	Des copies vont aussi dans {dir}.
 backup_store_note	Ceci est l'application Microsoft Store : la désinstaller supprime ce commerce et ses sauvegardes de cet ordinateur. Pour garder une copie ailleurs, utilisez « Copier aussi les sauvegardes dans un dossier… ».
 backup_copy_btn	Copier aussi les sauvegardes dans un dossier…
+open_backups_folder	Ouvrir le dossier des sauvegardes
+backup_created_at	Sauvegarde créée : {path}
+server_removed_backup_kept	Serveur supprimé. Une sauvegarde complète en a été conservée dans {path} — « Restaurer la sauvegarde » le rétablit.
+remove_server_backup_failed	Rien n'a été supprimé : impossible de conserver une sauvegarde de ce serveur ({error}).
 autostart_off	Démarrer avec cet ordinateur
 autostart_on	Démarre avec cet ordinateur ✓ — touchez pour arrêter
 autostart_done_on	L'app s'ouvre désormais au démarrage de cet ordinateur — le serveur revient après une coupure.
@@ -1335,6 +1340,7 @@ kot_copy_from	Copier depuis
 kot_copy_from_help	Copie la taille, l'épaisseur et l'alignement de chaque ligne de ce type vers celui-ci. Ce type garde sa bannière, son préfixe d'article et son barré. Enregistrez le format KOT pour le conserver.
 msg_storage_not_ready	Stockage indisponible
 msg_storage_restart	Stockage indisponible — redémarrez l'application
+msg_trading_history_cleared	Historique des ventes effacé
 msg_staff_name_needed	Saisissez le nom ou le nom d'utilisateur d'un membre du personnel, ou choisissez dans la liste
 msg_username_shared	Plusieurs personnes ont ce nom d'utilisateur — corrigez les identifiants dans Équipe
 msg_several_named	Plusieurs personnes s'appellent «{name}» — choisissez dans la liste ou utilisez leur nom d'utilisateur
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Le service d’impression Android n’existe q
 msg_area_order_saved	Ordre des zones enregistré
 msg_at_most_custom_bill_lines	Au plus {n} lignes personnalisées sur l’addition
 msg_at_most_custom_kot_lines	Au plus {n} lignes personnalisées sur le KOT
-msg_backup_created	Sauvegarde créée
 msg_bluetooth_address_must_be_six	L’adresse Bluetooth doit faire six octets (reçu : {s}) — utilisez bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	L’impression Bluetooth n’est pas prise en charge sur ce système
 msg_bluetooth_write_failed_for_pair	Échec d’envoi Bluetooth vers {mac} — appairez l’imprimante et, si Android demande d’autoriser «Appareils à proximité», autorisez-le puis imprimez de nouveau
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Barre latérale
 act_setup_loaded	Fichier de configuration chargé
 act_setup_undone	Import de configuration annulé
 setup_files_title	Fichier de configuration du commerce
-setup_files_help	Transférer la configuration d'un commerce entre appareils sans s'y connecter : menu, prix, photos, tables, personnel (jamais leurs PIN) et réglages. Jamais de factures ni de paiements.
+setup_files_help	Transférer la configuration d'un commerce entre appareils sans s'y connecter : menu, prix, photos, tables, personnel (jamais leurs PIN), réglages, et les formats de facture, KOT et WhatsApp avec chaque mise en page d'impression (jamais les imprimantes elles-mêmes). Jamais de factures ni de paiements.
 setup_save_btn	Enregistrer la configuration dans un fichier…
 setup_help_btn	Envoyer une copie pour aide à la configuration…
 setup_load_btn	Charger un fichier de configuration…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Charger la configuration de « {shop} » préparée par 
 setup_load_it	Charger
 setup_copy_opened	Copie de configuration de {shop} ouverte. Choisissez un PIN pour elle, faites les modifications, puis enregistrez-les dans un fichier dans Réglages → Sauvegarde.
 setup_copy_name	{shop} (copie de configuration)
+setup_not_copy_open	Ceci est un fichier de configuration du commerce, pas une copie de configuration. Pour démarrer un commerce à partir de celui-ci, touchez Serveur (ou Créer un nouveau serveur si cet appareil a déjà un commerce), puis Charger un fichier de configuration… sur l'écran suivant.
 setup_kind_unit	Unité
 setup_kind_conversion	Conversion d'unités
 setup_kind_tax_rate	Taux de taxe
@@ -2684,6 +2690,8 @@ setup_set_pay	paiements
 setup_set_shop	nom et logo du commerce
 setup_set_screens	écrans et barre latérale
 setup_set_other	autres réglages
+setup_set_print	mises en page d'impression
+setup_print_only	Seulement les réglages d'impression
 pin_hint_old_or_new	Votre PIN propriétaire est revenu du cloud : saisissez-le ou choisissez-en un nouveau
 msg_setup_photo_damaged	Une photo du fichier de configuration est endommagée. Redemandez le fichier.
 msg_setup_copy_no_tills	Une copie de configuration ne peut pas avoir de caisses supplémentaires.

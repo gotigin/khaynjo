@@ -199,7 +199,7 @@ sms_bill_default	Murakoze gusura {shop}. Fagitire {bill_no}, igiteranyo {total},
 sms_format_note	Byoherezwa nk'ubutumwa bugufi biturutse kuri telefone ya SMS y'iduka bijya kuri nimero y'umukiriya. Andika inyandiko yawe cyangwa ugumane iyi; kanda ahantu kugira ngo uhongereho.
 sms_format_ph	Inyandiko ya SMS ya fagitire yawe
 sms_count_line	Buri fagitire ikoresha SMS {n}: inyuguti {used}, SMS imwe ifata {per}.
-sms_no_gateway	Nta telefone ya SMS irahuzwa. Yihuze muri Igenamiterere → SMS; hanyuma kawunta ishobora guhitamo SMS.
+sms_no_gateway	Nta telefone ya SMS irahuzwa. Yihuze muri Igenamiterere → {section}; hanyuma kawunta ishobora guhitamo SMS.
 sms_format_reset_done	SMS ya fagitire yongeye gukoresha inyandiko yateguwe
 sms_send_bill	Ohereza SMS
 sms_bill_waits	SMS ya fagitire irategereje: telefone ya SMS ntisubiza
@@ -626,6 +626,7 @@ history_after_hours	Nyuma y'amasaha
 history_hours_ph	Amasaha (1–168, bisanzwe 4)
 history_hours_save	Bika amasaha
 history_clear_now	Siba amateka ubu
+history_clear_confirm	Ibi bisiba buri cyagurishijwe, fagitire, KOT n'amafaranga yakoreshejwe muri iri duka. Ibiryo, abakozi, igenamiterere n'abafatanyabikorwa bigumaho (kuraho abakiriya b'igerageza muri Abafatanyabikorwa). Kanda Siba amateka ubu nanone mu masegonda 10 kugira ngo ubikore.
 history_hours_saved	Amasaha y'amateka yabitswe
 rollup	Incamake
 save_brand	Bika ikirango
@@ -653,6 +654,10 @@ backup_auto_none	Birabikwa buri munsi ubwabyo — iya mbere iratangira mu kanya.
 backup_copy_to	Kopi zijya kandi muri {dir}.
 backup_store_note	Iyi ni porogaramu yo muri Microsoft Store: kuyikuraho bisiba iri duka n'ibyo ryabitse inyuma kuri iyi mudasobwa. Kugira ngo ubike kopi ahandi, koresha Kopi y'inyuma ijye kandi mu bubiko…
 backup_copy_btn	Kopi y'inyuma ijye kandi mu bubiko…
+open_backups_folder	Fungura ububiko bwa kopi y'inyuma
+backup_created_at	Kopi y'inyuma yakozwe: {path}
+server_removed_backup_kept	Seriveri yakuweho. Kopi y'inyuma yayo yuzuye yabitswe muri {path} — Garura kopi y'inyuma irayigarura.
+remove_server_backup_failed	Nta cyakuweho: kopi y'inyuma y'iyi seriveri ntiyashoboye kubikwa ({error}).
 autostart_off	Tangira na iyi mudasobwa
 autostart_on	Itangira na iyi mudasobwa ✓ — kanda uhagarike
 autostart_done_on	Iyi mudasobwa ubu ifungura porogaramu iyo itangiye — seriveri y'iduka isubira nyuma y'umuriro uhagaze.
@@ -1335,6 +1340,7 @@ kot_copy_from	Koporora kuri
 kot_copy_from_help	Ikoporora ingano, ubunini n'itondekanya rya buri murongo kuva kuri ubwo bwoko ijya kuri ubu. Ubu bwoko bugumana banneri yabwo, imbanziriza y'ikintu n'umurongo ukuraho. Bika imiterere ya KOT kugira ngo bigumeho.
 msg_storage_not_ready	Ububiko ntibwiteguye
 msg_storage_restart	Ububiko ntibwiteguye — ongera utangize porogaramu
+msg_trading_history_cleared	Amateka y'ubucuruzi yasibwe
 msg_staff_name_needed	Andika izina ry'umukozi cyangwa izina ry'ukoresha, cyangwa uhitemo ku rutonde
 msg_username_shared	Abantu benshi bafite iryo zina ry'ukoresha — kosora amazina yo kwinjira muri «Ikipe»
 msg_several_named	Hari abantu benshi bitwa "{name}" — hitamo ku rutonde cyangwa ukoreshe izina ry'ukoresha
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Serivisi yo gucapa ya Android iboneka kuri And
 msg_area_order_saved	Uko ibice bikurikirana byabitswe
 msg_at_most_custom_bill_lines	Ntibirenze imirongo {n} yawe bwite ku nyemezabuguzi
 msg_at_most_custom_kot_lines	Ntibirenze imirongo {n} yawe bwite ya KOT
-msg_backup_created	Kopi y'inyuma yakozwe
 msg_bluetooth_address_must_be_six	Aderesi ya Bluetooth igomba kuba bayiti esheshatu (habonetse {s}) — koresha bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Gucapa kuri Bluetooth ntibishoboka kuri iyi sisitemu
 msg_bluetooth_write_failed_for_pair	Kwandika kuri Bluetooth byanze kuri {mac} — huza icapyi, kandi niba Android isabye kwemera "Ibikoresho biri hafi", byemere hanyuma wongere ucape
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Uruhande
 act_setup_loaded	Dosiye y'imitegurire yinjijwe
 act_setup_undone	Kwinjiza imitegurire byasubijwe inyuma
 setup_files_title	Dosiye y'imitegurire y'iduka
-setup_files_help	Imura imitegurire y'iduka uyijyana ku kindi gikoresho utinjiye muri ryo: menu, ibiciro, amafoto, ameza, abakozi (nta na rimwe PIN zabo) n'igenamiterere. Nta na rimwe inyemezabuguzi cyangwa ubwishyu.
+setup_files_help	Imura imitegurire y'iduka uyijyana ku kindi gikoresho utinjiye muri ryo: menu, ibiciro, amafoto, ameza, abakozi (nta na rimwe PIN zabo), igenamiterere, n'imiterere y'inyemezabuguzi, KOT na WhatsApp hamwe na buri muterere wo gucapa (nta na rimwe mucapyi ubwazo). Nta na rimwe inyemezabuguzi cyangwa ubwishyu.
 setup_save_btn	Bika imitegurire y'iduka nka dosiye…
 setup_help_btn	Ohereza kopi yo gufashwa gutegura…
 setup_load_btn	Injiza dosiye y'imitegurire…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Winjize imitegurire ya “{shop}” yateguwe na {who}? I
 setup_load_it	Yinjize
 setup_copy_opened	Kopi y'imitegurire ya {shop} yafunguwe. Yihitiremo PIN, kora impinduka, hanyuma uzibike nka dosiye muri Igenamiterere → Kopi y'inyuma.
 setup_copy_name	{shop} (kopi y'imitegurire)
+setup_not_copy_open	Iyi ni dosiye y'imitegurire y'iduka, si kopi y'imitegurire. Kugira ngo utangize iduka uyikoresheje, kanda "Seriveri" (cyangwa "Kora seriveri nshya" niba iki gikoresho gisanzwe gifite iduka), hanyuma kuri ecran ikurikira ukande "Injiza dosiye y'imitegurire…".
 setup_kind_unit	Igipimo
 setup_kind_conversion	Guhindura ibipimo
 setup_kind_tax_rate	Igipimo cy'umusoro
@@ -2684,6 +2690,8 @@ setup_set_pay	ubwishyu
 setup_set_shop	izina n'ikirango by'iduka
 setup_set_screens	amashusho n'uruhande
 setup_set_other	irindi genamiterere
+setup_set_print	imiterere yo gucapa
+setup_print_only	Igenamiterere ryo gucapa gusa
 pin_hint_old_or_new	PIN yawe ya Nyir'iduka yagarutse ivuye muri cloud: yishyiremo, cyangwa uhitemo nshya
 msg_setup_photo_damaged	Ifoto iri muri dosiye y'imitegurire yangiritse. Saba dosiye na none.
 msg_setup_copy_no_tills	Kopi y'imitegurire ntishobora kugira ibindi bikoresho byo kwishyuriraho.

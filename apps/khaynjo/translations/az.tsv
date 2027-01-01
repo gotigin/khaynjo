@@ -199,7 +199,7 @@ sms_bill_default	{shop} ziyarətiniz üçün təşəkkür edirik. Hesab {bill_no
 sms_format_note	Mağazanın SMS telefonundan müştərinin nömrəsinə mətn mesajı kimi göndərilir. Öz mətninizi yazın və ya bunu saxlayın; əlavə etmək üçün sahəyə toxunun.
 sms_format_ph	Hesab SMS mətniniz
 sms_count_line	Hər hesab {n} SMS istifadə edir: {used} simvol, bir SMS-ə {per} sığır.
-sms_no_gateway	Hələ SMS telefonu qoşulmayıb. Onu Parametrlər → SMS bölməsində qoşun; sonra kassa SMS seçə bilər.
+sms_no_gateway	Hələ SMS telefonu qoşulmayıb. Onu Parametrlər → {section} bölməsində qoşun; sonra kassa SMS seçə bilər.
 sms_format_reset_done	Hesab SMS-i yenə hazır mətndən istifadə edir
 sms_send_bill	SMS göndər
 sms_bill_waits	hesab SMS-i gözləyir: SMS telefonu cavab vermir
@@ -626,6 +626,7 @@ history_after_hours	Saatlardan sonra
 history_hours_ph	Saat (1–168, susmaya görə 4)
 history_hours_save	Saatları saxla
 history_clear_now	Tarixçəni indi təmizlə
+history_clear_confirm	Bu, bu mağazadakı hər satışı, hesabı, KOT-u və xərci silir. Menyu, heyət, ayarlar və tərəflər qalır (demo müştəriləri Tərəflər bölməsində silin). Bunu etmək üçün 10 saniyə ərzində yenidən Tarixçəni indi təmizlə düyməsinə toxunun.
 history_hours_saved	Tarixçə saatları saxlandı
 rollup	Cəmləmə
 save_brand	Brendi saxla
@@ -653,6 +654,10 @@ backup_auto_none	Hər gün avtomatik ehtiyat nüsxə — birincisi bir azdan iş
 backup_copy_to	Nüsxələr həm də {dir} qovluğuna gedir.
 backup_store_note	Bu, Microsoft Store tətbiqidir: onu silsəniz, bu mağaza və onun ehtiyat nüsxələri bu kompüterdən silinəcək. Başqa yerdə surət saxlamaq üçün "Ehtiyat nüsxələri qovluğa da köçür…" seçimindən istifadə edin.
 backup_copy_btn	Ehtiyat nüsxələri qovluğa da köçür…
+open_backups_folder	Ehtiyat nüsxələr qovluğunu aç
+backup_created_at	Ehtiyat nüsxə yaradıldı: {path}
+server_removed_backup_kept	Server silindi. Onun tam ehtiyat nüsxəsi {path} yerində saxlanıldı — "Ehtiyat nüsxəni bərpa et" onu geri qaytarır.
+remove_server_backup_failed	Heç nə silinmədi: bu serverin ehtiyat nüsxəsini saxlamaq mümkün olmadı ({error}).
 autostart_off	Bu kompüterlə başla
 autostart_on	Bu kompüterlə başlayır ✓ — dayandırmaq üçün toxunun
 autostart_done_on	Bu kompüter indi işə düşəndə tətbiqi açır — elektrik kəsiləndən sonra mağazanın serveri geri qayıdır.
@@ -1335,6 +1340,7 @@ kot_copy_from	Buradan kopyala
 kot_copy_from_help	O növün hər sətrinin ölçüsünü, qalınlığını və düzülüşünü bu növə köçürür. Bu növ öz bannerini, məhsul prefiksini və üstündən xətti saxlayır. Saxlamaq üçün KOT formatını yadda saxlayın.
 msg_storage_not_ready	Verilənlər bazası hazır deyil
 msg_storage_restart	Verilənlər bazası hazır deyil — tətbiqi yenidən başladın
+msg_trading_history_cleared	Ticarət tarixçəsi təmizləndi
 msg_staff_name_needed	İşçi adını və ya istifadəçi adını yazın, ya da siyahıdan seçin
 msg_username_shared	Bu istifadəçi adını bir neçə nəfər istifadə edir — «Heyət» bölməsində girişləri düzəldin
 msg_several_named	«{name}» adlı bir neçə nəfər var — siyahıdan seçin və ya istifadəçi adından istifadə edin
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Android çap xidməti yalnız Android-də var
 msg_area_order_saved	Zonaların sırası saxlandı
 msg_at_most_custom_bill_lines	Ən çoxu {n} xüsusi hesab sətri
 msg_at_most_custom_kot_lines	Ən çoxu {n} xüsusi KOT sətri
-msg_backup_created	Ehtiyat nüsxə yaradıldı
 msg_bluetooth_address_must_be_six	Bluetooth ünvanı altı bayt olmalıdır ({s} alındı) — bt:AA:BB:CC:DD:EE:FF yazın
 msg_bluetooth_printing_is_not_supported	Bu sistemdə Bluetooth çapı dəstəklənmir
 msg_bluetooth_write_failed_for_pair	{mac} üçün Bluetooth yazısı alınmadı — printeri cütləşdirin, Android «Yaxınlıqdakı cihazlar» icazəsini soruşsa, icazə verin və yenidən çap edin
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Yan panel
 act_setup_loaded	Quraşdırma faylı yükləndi
 act_setup_undone	Quraşdırma idxalı geri alındı
 setup_files_title	Mağaza quraşdırma faylı
-setup_files_help	Mağazanın quraşdırmasını ona daxil olmadan cihazlar arasında köçürün: menyu, qiymətlər, şəkillər, masalar, heyət (onların PIN-ləri heç vaxt) və ayarlar. Hesablar və ödənişlər heç vaxt.
+setup_files_help	Mağazanın quraşdırmasını ona daxil olmadan cihazlar arasında köçürün: menyu, qiymətlər, şəkillər, masalar, heyət (onların PIN-ləri heç vaxt), ayarlar, həmçinin hər çap tərtibatı ilə hesab, KOT və WhatsApp formatları (printerlərin özləri heç vaxt). Hesablar və ödənişlər heç vaxt.
 setup_save_btn	Mağaza quraşdırmasını fayl kimi saxla…
 setup_help_btn	Quraşdırma köməyi üçün nüsxə göndər…
 setup_load_btn	Quraşdırma faylı yüklə…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	{who} tərəfindən hazırlanmış “{shop}” quraşd�
 setup_load_it	Yüklə
 setup_copy_opened	{shop} quraşdırma nüsxəsi açıldı. Onun üçün PIN seçin, dəyişiklikləri edin, sonra onları Ayarlar → Ehtiyat nüsxə bölməsində fayl kimi saxlayın.
 setup_copy_name	{shop} (quraşdırma nüsxəsi)
+setup_not_copy_open	Bu, mağaza quraşdırma faylıdır, quraşdırma nüsxəsi deyil. Ondan mağaza başlatmaq üçün Server düyməsinə (bu cihazda artıq mağaza varsa, Yeni server yarat düyməsinə), sonra növbəti ekranda Quraşdırma faylı yüklə… düyməsinə toxunun.
 setup_kind_unit	Vahid
 setup_kind_conversion	Vahid çevrilməsi
 setup_kind_tax_rate	Vergi dərəcəsi
@@ -2684,6 +2690,8 @@ setup_set_pay	ödənişlər
 setup_set_shop	mağaza adı və loqo
 setup_set_screens	ekranlar və yan panel
 setup_set_other	digər ayarlar
+setup_set_print	çap tərtibatları
+setup_print_only	Yalnız çap ayarları
 pin_hint_old_or_new	Sahib PIN-iniz buluddan qayıtdı: onu daxil edin və ya yenisini seçin
 msg_setup_photo_damaged	Quraşdırma faylındakı şəkil zədələnib. Faylı yenidən istəyin.
 msg_setup_copy_no_tills	Quraşdırma nüsxəsinin əlavə kassaları ola bilməz.

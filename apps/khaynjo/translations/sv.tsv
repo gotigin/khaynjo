@@ -199,7 +199,7 @@ sms_bill_default	Tack för besöket hos {shop}. Nota {bill_no}, totalt {total}, 
 sms_format_note	Skickas som sms från butikens SMS-telefon till kundens nummer. Skriv din egen text eller behåll den här; tryck på ett fält för att lägga till det.
 sms_format_ph	Din text för nota-sms
 sms_count_line	Varje nota använder {n} sms: {used} tecken, ett sms rymmer {per}.
-sms_no_gateway	Ingen SMS-telefon är parkopplad än. Parkoppla den under Inställningar → SMS; sedan kan kassan bocka för SMS.
+sms_no_gateway	Ingen SMS-telefon är parkopplad än. Parkoppla den under Inställningar → {section}; sedan kan kassan bocka för SMS.
 sms_format_reset_done	Nota-sms:et använder den färdiga texten igen
 sms_send_bill	Skicka SMS
 sms_bill_waits	nota-sms:et väntar: SMS-telefonen svarar inte
@@ -626,6 +626,7 @@ history_after_hours	Efter timmar
 history_hours_ph	Timmar (1–168, standard 4)
 history_hours_save	Spara timmar
 history_clear_now	Rensa historik nu
+history_clear_confirm	Detta raderar all försäljning, alla notor, KOT och utgifter i den här butiken. Meny, personal, inställningar och parter finns kvar (ta bort demokunder under Parter). Tryck på Rensa historik nu igen inom 10 sekunder för att göra det.
 history_hours_saved	Historik timmar sparade
 rollup	Sammanställning
 save_brand	Spara varumärke
@@ -653,6 +654,10 @@ backup_auto_none	Säkerhetskopieras automatiskt varje dag – den första körs 
 backup_copy_to	Kopior går också till {dir}.
 backup_store_note	Det här är appen från Microsoft Store: om du avinstallerar den raderas den här butiken och dess säkerhetskopior från den här datorn. Om du vill ha en kopia någon annanstans, använd Kopiera även säkerhetskopior till en mapp...
 backup_copy_btn	Kopiera även säkerhetskopior till en mapp...
+open_backups_folder	Öppna mappen med säkerhetskopior
+backup_created_at	Säkerhetskopia skapad: {path}
+server_removed_backup_kept	Servern har tagits bort. En fullständig säkerhetskopia av den sparades i {path} — Återställ säkerhetskopia tar tillbaka den.
+remove_server_backup_failed	Inget togs bort: det gick inte att spara en säkerhetskopia av den här servern ({error}).
 autostart_off	Börja med den här datorn
 autostart_on	Startar med den här datorn ✓ — tryck för att stoppa
 autostart_done_on	Den här datorn öppnar nu appen när den startar — butikens server är tillbaka efter ett strömavbrott.
@@ -1335,6 +1340,7 @@ kot_copy_from	Kopiera från
 kot_copy_from_help	Kopierar storlek, tjocklek och justering för varje rad från den typen till denna. Denna typ behåller sin egen banderoll, artikelprefix och genomstrykning. Spara KOT-format för att behålla det.
 msg_storage_not_ready	Lagringen är inte redo
 msg_storage_restart	Lagringen är inte redo — starta om appen
+msg_trading_history_cleared	Handelshistorik rensad
 msg_staff_name_needed	Skriv en anställds namn eller användarnamn, eller välj i listan
 msg_username_shared	Flera personer har det användarnamnet — rätta inloggningarna under «Team»
 msg_several_named	Flera personer heter ”{name}” — välj i listan eller använd deras användarnamn
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Androids utskriftstjänst finns bara på Andro
 msg_area_order_saved	Områdenas ordning sparad
 msg_at_most_custom_bill_lines	Högst {n} egna rader på notan
 msg_at_most_custom_kot_lines	Högst {n} egna KOT-rader
-msg_backup_created	Säkerhetskopia skapad
 msg_bluetooth_address_must_be_six	Bluetooth-adressen måste vara sex byte (fick {s}) — använd bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Bluetooth-utskrift stöds inte på det här systemet
 msg_bluetooth_write_failed_for_pair	Bluetooth-skrivning misslyckades för {mac} — parkoppla skrivaren, och om Android ber om att tillåta ”Enheter i närheten”, tillåt det och skriv ut igen
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Sidofält
 act_setup_loaded	Konfigurationsfil inläst
 act_setup_undone	Konfigurationsimport ångrad
 setup_files_title	Butikens konfigurationsfil
-setup_files_help	Flytta en butiks konfiguration mellan enheter utan att logga in i den: meny, priser, foton, bord, personal (aldrig deras PIN-koder) och inställningar. Aldrig notor eller betalningar.
+setup_files_help	Flytta en butiks konfiguration mellan enheter utan att logga in i den: meny, priser, foton, bord, personal (aldrig deras PIN-koder), inställningar samt format för nota, KOT och WhatsApp med varje utskriftslayout (aldrig själva skrivarna). Aldrig notor eller betalningar.
 setup_save_btn	Spara butikens konfiguration som fil…
 setup_help_btn	Skicka en kopia för hjälp med konfigurationen…
 setup_load_btn	Läs in en konfigurationsfil…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Läsa in konfigurationen för ”{shop}” som {who} har
 setup_load_it	Läs in
 setup_copy_opened	Konfigurationskopian av {shop} är öppnad. Välj en PIN-kod för den, gör ändringarna och spara dem sedan som fil under Inställningar → Säkerhetskopiering.
 setup_copy_name	{shop} (konfigurationskopia)
+setup_not_copy_open	Det här är butikens konfigurationsfil, inte en konfigurationskopia. För att starta en butik från den trycker du på ”Server” (eller ”Skapa ny server” när enheten redan har en butik) och sedan på ”Läs in en konfigurationsfil…” på nästa skärm.
 setup_kind_unit	Enhet
 setup_kind_conversion	Enhetsomvandling
 setup_kind_tax_rate	Skattesats
@@ -2684,6 +2690,8 @@ setup_set_pay	betalningar
 setup_set_shop	butikens namn och logotyp
 setup_set_screens	skärmar och sidofält
 setup_set_other	övriga inställningar
+setup_set_print	utskriftslayouter
+setup_print_only	Endast utskriftsinställningar
 pin_hint_old_or_new	Din ägar-PIN kom tillbaka från molnet: ange den eller välj en ny
 msg_setup_photo_damaged	Ett foto i konfigurationsfilen är skadat. Be om filen igen.
 msg_setup_copy_no_tills	En konfigurationskopia kan inte ha extra kassor.

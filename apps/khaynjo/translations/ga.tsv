@@ -199,7 +199,7 @@ sms_bill_default	Go raibh maith agat as cuairt a thabhairt ar {shop}. Bille {bil
 sms_format_note	Seoltar é mar theachtaireacht téacs ó fhón SMS an tsiopa chuig uimhir an chustaiméara. Scríobh do théacs féin nó coinnigh an ceann seo; tapáil réimse chun é a chur leis.
 sms_format_ph	Téacs SMS do bhille
 sms_count_line	Úsáideann gach bille {n} SMS: {used} carachtar, coinníonn SMS amháin {per}.
-sms_no_gateway	Níl aon fhón SMS péireáilte fós. Péireáil é i Socruithe → SMS; ansin is féidir leis an gcuntar SMS a thiceáil.
+sms_no_gateway	Níl aon fhón SMS péireáilte fós. Péireáil é i Socruithe → {section}; ansin is féidir leis an gcuntar SMS a thiceáil.
 sms_format_reset_done	Úsáideann SMS an bhille an téacs réamhdhéanta arís
 sms_send_bill	Seol SMS
 sms_bill_waits	tá SMS an bhille ag fanacht: níl an fón SMS ag freagairt
@@ -626,6 +626,7 @@ history_after_hours	Tar éis uaireanta
 history_hours_ph	Uaireanta (1–168, réamhshocrú 4)
 history_hours_save	Sábháil uaireanta
 history_clear_now	Glan stair anois
+history_clear_confirm	Scriosann sé seo gach díol, bille, KOT agus costas sa siopa seo. Fanann an biachlár, an fhoireann, na socruithe agus na páirtithe (bain custaiméirí taispeána in Páirtithe). Tapáil "Glan stair anois" arís laistigh de 10 soicind chun é a dhéanamh.
 history_hours_saved	Uaireanta staire sábháilte
 rollup	Preabadh suas
 save_brand	Sábháil branda
@@ -653,6 +654,10 @@ backup_auto_none	Cúltaca déanta go huathoibríoch gach lá — rithfidh an ch�
 backup_copy_to	Téann cóipeanna freisin go {dir}.
 backup_store_note	Seo í aip an Microsoft Store: má dhíshuiteálann tú í, scriosfar an siopa seo agus a chóipeanna cúltaca ón ríomhaire seo. Chun cóip a choinneáil áit éigin eile, úsáid "Cóipeáil cóipeanna cúltaca freisin chuig fillteán…".
 backup_copy_btn	Cóipeáil cóipeanna cúltaca freisin chuig fillteán…
+open_backups_folder	Oscail fillteán na gcúltacaí
+backup_created_at	Cruthaíodh cúltaca: {path}
+server_removed_backup_kept	Baineadh an server. Coinníodh cúltaca iomlán de in {path} — tugann «Athbhunú cúltaca» ar ais é.
+remove_server_backup_failed	Níor baineadh aon rud: níorbh fhéidir cúltaca den server seo a choinneáil ({error}).
 autostart_off	Tosaigh leis an ríomhaire seo
 autostart_on	Tosaíonn le ríomhaire seo ✓ — sconna chun stad a chur air
 autostart_done_on	Osclaíonn an ríomhaire seo an aip anois nuair a thosaíonn sé — tá freastalaí an tsiopa ar ais tar éis gearradh cumhachta.
@@ -1335,6 +1340,7 @@ kot_copy_from	Cóipeáil ó
 kot_copy_from_help	Cóipeálann sé méid, tiús agus ailíniú gach líne ón gcineál sin isteach sa cheann seo. Coinníonn an cineál seo a mheirge, a réimír míre agus a líne tríd féin. Sábháil formáid KOT chun é a choinneáil.
 msg_storage_not_ready	Níl an bunachar sonraí réidh
 msg_storage_restart	Níl an bunachar sonraí réidh — atosaigh an aip
+msg_trading_history_cleared	Glanadh stair na trádála
 msg_staff_name_needed	Clóscríobh ainm nó ainm úsáideora an bhaill foirne, nó roghnaigh ón liosta
 msg_username_shared	Tá an t-ainm úsáideora sin ag roinnt daoine — ceartaigh na logálacha isteach in «Foireann»
 msg_several_named	Tá roinnt daoine darb ainm “{name}” — roghnaigh ón liosta nó úsáid a n-ainm úsáideora
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Níl seirbhís phriontála Android ar fáil ac
 msg_area_order_saved	Sábháladh ord na gceantar
 msg_at_most_custom_bill_lines	{n} líne bhille saincheaptha ar a mhéad
 msg_at_most_custom_kot_lines	{n} líne KOT saincheaptha ar a mhéad
-msg_backup_created	Cruthaíodh cúltaca
 msg_bluetooth_address_must_be_six	Caithfidh seoladh Bluetooth a bheith sé bheart (fuarthas {s}) — úsáid bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Ní thacaítear le priontáil Bluetooth ar an gcóras seo
 msg_bluetooth_write_failed_for_pair	Theip ar scríobh Bluetooth do {mac} — péireáil an printéir, agus má iarrann Android cead do "Gléasanna in aice láimhe", tabhair cead agus priontáil arís
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Barra taoibh
 act_setup_loaded	Comhad socraithe lódáilte
 act_setup_undone	Allmhairiú socraithe cealaithe
 setup_files_title	Comhad socraithe an tsiopa
-setup_files_help	Aistrigh socrú siopa idir gléasanna gan síniú isteach ann: biachlár, praghsanna, grianghraif, táblaí, foireann (riamh a bPINanna) agus socruithe. Riamh billí ná íocaíochtaí.
+setup_files_help	Aistrigh socrú siopa idir gléasanna gan síniú isteach ann: biachlár, praghsanna, grianghraif, táblaí, foireann (riamh a bPINanna), socruithe, agus formáidí an bhille, KOT agus WhatsApp le gach leagan amach priontála (riamh na printéirí féin). Riamh billí ná íocaíochtaí.
 setup_save_btn	Sábháil socrú an tsiopa mar chomhad…
 setup_help_btn	Seol cóip le haghaidh cabhrach leis an socrú…
 setup_load_btn	Lódáil comhad socraithe…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Lódáil socrú “{shop}” a d'ullmhaigh {who}? Déana
 setup_load_it	Lódáil é
 setup_copy_opened	Osclaíodh cóip socraithe de {shop}. Roghnaigh PIN di, déan na hathruithe, ansin sábháil iad mar chomhad i Socruithe → Cúltaca.
 setup_copy_name	{shop} (cóip socraithe)
+setup_not_copy_open	Is comhad socraithe an tsiopa é seo, ní cóip socraithe. Chun siopa a thosú uaidh, tapáil Server (nó Cruthaigh freastalaí nua má tá siopa ar an ngléas seo cheana), ansin Lódáil comhad socraithe… ar an gcéad scáileán eile.
 setup_kind_unit	Aonad
 setup_kind_conversion	Tiontú aonad
 setup_kind_tax_rate	Ráta cánach
@@ -2684,6 +2690,8 @@ setup_set_pay	íocaíochtaí
 setup_set_shop	ainm agus lógó an tsiopa
 setup_set_screens	scáileáin agus barra taoibh
 setup_set_other	socruithe eile
+setup_set_print	leaganacha amach priontála
+setup_print_only	Socruithe priontála amháin
 pin_hint_old_or_new	Tháinig do PIN Úinéara ar ais ón scamall: cuir isteach é, nó roghnaigh ceann nua
 msg_setup_photo_damaged	Tá grianghraf sa chomhad socraithe damáistithe. Iarr an comhad arís.
 msg_setup_copy_no_tills	Ní féidir scipéid bhreise a bheith ag cóip socraithe.

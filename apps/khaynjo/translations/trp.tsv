@@ -199,7 +199,7 @@ sms_bill_default	{shop}-ও ফাইনানি বাগৈ কুবুই�
 sms_format_note	দোকানি SMS ফোননি ফাইদি খুলুমনি নম্বরো লিরিক খরং বাই ফাইনাই। নিনি লিরিক লিরদি তা অ'বো তংদি; তাংনানি বাগৈ ফিল্ড সা নাংদি।
 sms_format_ph	নিনি বিল SMS লিরিক
 sms_count_line	বিল মাখল {n} SMS নাংগো: {used} আখর, SMS সা-ও {per} তংগো।
-sms_no_gateway	তাবুক তাই SMS ফোন সা জরা জাকয়া। সেটিং → SMS-ও জরাদি; বিনি উলো কাউন্টারনো SMS বাসায় মান।
+sms_no_gateway	তাবুক তাই SMS ফোন সা জরা জাকয়া। সেটিং → {section}-ও জরাদি; বিনি উলো কাউন্টারনো SMS বাসায় মান।
 sms_format_reset_done	বিল SMS-নো ফিউক তৈয়ারি লিরিক খাগো
 sms_send_bill	SMS ফাইদি
 sms_bill_waits	বিল SMS সিনিগো: SMS ফোনন ফিরি রিয়া
@@ -626,6 +626,7 @@ history_after_hours	জরা নি উল
 history_hours_ph	জরা (1-168, সুকাংনি 4)
 history_hours_save	জরা মুথাংদি
 history_clear_now	তাবুক হিসতরয় ন সুকাক দি
+history_clear_confirm	বো দুকান নি ফালমানি, বিল, KOT বো খারজা বাই তাবুক নুক্লাই। মেনু, কাম তাংনাই রগ, সেটিং বো পার্টি থাংগো (ডেমো খরিদদার রগ ন পার্টি ও সুকাদি)। বো খালায়নানি 10 সেকেন্ড সিংও তাবুক হিসতরয় ন সুকাক দি ন কুফুর টেপদি।
 history_hours_saved	হিসতরয় জরা মুথাংজাক
 rollup	রল উপ
 save_brand	বরানদ মুথাংদি
@@ -653,6 +654,10 @@ backup_auto_none	সালবরুম ব্যাকআপ উঙুই তং
 backup_copy_to	চপয় রকব {dir} ও থাংনাই.
 backup_store_note	বো Microsoft Store নি অ্যাপ: বো অ্যাপ খালাইখে বো দোকান আরো বিনি ব্যাকআপ রক বো কম্পিউটার নি মাননাই। অ্যাবা জাগায়াও কপি রাখানি বাগই তেই ব্যাকআপ রক ন কাইসা ফলদা ও চপয় খাই দি... বাহাই দি।
 backup_copy_btn	তেই ব্যাকআপ রক ন কাইসা ফলদা ও চপয় খাই দি...
+open_backups_folder	ব্যাকআপ ফলদা খলকদি
+backup_created_at	ব্যাকআপ উংখা: {path}
+server_removed_backup_kept	Server সুকাকজাক খা. বিনি পুরা ব্যাকআপ {path} ও তনজাক — "ব্যাকআপ কিফিলুই তুবুদি" বন কিফিলুই ফাইনাই.
+remove_server_backup_failed	তামো সুকাকয়া: ও Server নি ব্যাকআপ তনউই মানয়া ({error}).
 autostart_off	ও চমপুতের বাই চেংদি
 autostart_on	ও চমপুতের বাই চেংজাক ✓ — থুংনা বাগুই তাপ দি
 autostart_done_on	ও চমপুতের তাবুক আপ ন সুকাং সুকাং খে ফুআরুই রুখা — দুকান নি সেরভের পউএর চুত উংমানি উল কিফিলুই ফাইখা.
@@ -1335,6 +1340,7 @@ kot_copy_from	Oro thani copy khlai
 kot_copy_from_help	Ade bwsa line bwsa size, thickness bai alignment oro copy khlaio. Ao bwsa bini banner, item prefix bai strike rwkhaio. Rwkhaini bagwi KOT format save khlai.
 msg_storage_not_ready	স্টোরেজ তিয়ার উংয়া
 msg_storage_restart	স্টোরেজ তিয়ার উংয়া — আপ ন তেইসা চালু খাইদি
+msg_trading_history_cleared	ফালমানি হিসতরয় সুকাখা
 msg_staff_name_needed	সামুং তাংনাইনি মুং এবা সুনামনাই মুং সুইদি, এবা লিস্টনি চংদি
 msg_username_shared	বরক কুবাংনি সুনামনাই মুং কাইসা — «তেআম»ও লগিন থিক খাইদি
 msg_several_named	“{name}” মুংনি বরক কুবাং তংও — লিস্টনি চংদি এবা বিনি সুনামনাই মুং সুইদি
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Android নি চাপনানি সেব
 msg_area_order_saved	এরিয়ানি সারি মুথাংজাক
 msg_at_most_custom_bill_lines	বিলও বিনি লাইন {n} নি বেশি তুবুনা মানলিয়া
 msg_at_most_custom_kot_lines	KOT ও বিনি লাইন {n} নি বেশি তুবুনা মানলিয়া
-msg_backup_created	ব্যাকআপ সুনামজাক
 msg_bluetooth_address_must_be_six	Bluetooth নি ঠিকানা বাইট দক উংনা নাংও ({s} মানখা) — bt:AA:BB:CC:DD:EE:FF সাদি
 msg_bluetooth_printing_is_not_supported	ও সিসটেমও Bluetooth বাই চাপনা মানলিয়া
 msg_bluetooth_write_failed_for_pair	{mac} ও Bluetooth বাই সুইনা মানয়া — প্রিন্টার জরা খাইদি, Android “কাসাকনি মানুইরক” নি অনুমতি সুংখে রুদি, আবনি উল তেইসা চাপদি
@@ -2608,7 +2613,7 @@ settings_side_menu_title	সাইডবার
 act_setup_loaded	সেতুপ ফাইল তুবুজাক
 act_setup_undone	সেতুপ তুবুমানি কিফিলুই লাজাক
 setup_files_title	দুকান নি সেতুপ ফাইল
-setup_files_help	দুকান নি সেতুপ ন সাইন ইন খলাইয়া ডিভাইস কাইসা নি কাইসা ও থাংদি: মেনু, রাং, ফত, মেজা, কামবরক (বরগ নি PIN বাই কাইসা ফান য়া) তেই সেতিংস। বিল এবা ফাইদি রাং বাই কাইসা ফান য়া।
+setup_files_help	দুকান নি সেতুপ ন সাইন ইন খলাইয়া ডিভাইস কাইসা নি কাইসা ও থাংদি: মেনু, রাং, ফত, মেজা, কামবরক (বরগ নি PIN বাই কাইসা ফান য়া), সেতিংস, তেই প্রিন্ট লেআউট বাই বিল, KOT তেই WhatsApp নি খা (প্রিন্টার বাই কাইসা ফান য়া)। বিল এবা ফাইদি রাং বাই কাইসা ফান য়া।
 setup_save_btn	দুকান নি সেতুপ ন ফাইল খলাইউই মুথাংদি…
 setup_help_btn	সেতুপ নি সাহায্য নি বাগই চপয় রুদি…
 setup_load_btn	সেতুপ ফাইল কাইসা তুবুদি…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	{who} সুনামমানি “{shop}” নি �
 setup_load_it	তুবুদি
 setup_copy_opened	{shop} নি সেতুপ চপয় খুলজাক। আবনি বাগই PIN কাইসা চংদি, বদল খলাইদি, তাবুক সেতিংস → ব্যাকআপ ও বরগ ন ফাইল খলাইউই মুথাংদি।
 setup_copy_name	{shop} (সেতুপ চপয়)
+setup_not_copy_open	ও দুকান নি সেতুপ ফাইল, সেতুপ চপয় তংয়া। বিনি বাগই দুকান সুরু খলাইনানি Server (তেই ও ডিভাইস ও দুকান তংখানোই সেরভের কুতাল সুনামদি) তাপ খলাইদি, তাবুক উলোনি স্ক্রিন ও সেতুপ ফাইল কাইসা তুবুদি… তাপ খলাইদি।
 setup_kind_unit	উনিত
 setup_kind_conversion	উনিত সুলাইমানি
 setup_kind_tax_rate	তাক্ষ নি রেট
@@ -2684,6 +2690,8 @@ setup_set_pay	ফাইদি রাং
 setup_set_shop	দুকান নি মুং তেই লোগো
 setup_set_screens	স্ক্রিন তেই সিদেবার
 setup_set_other	কুবুন সেতিংস
+setup_set_print	প্রিন্ট লেআউট
+setup_print_only	প্রিন্ট সেতিংস সা
 pin_hint_old_or_new	নুং নি মালিক PIN ক্লাউড নি ফাইফিলজাক: আব ন খলাইদি, এবা কুতাল কাইসা চংদি
 msg_setup_photo_damaged	সেতুপ ফাইল ও ফত কাইসা খায়জাক। ফাইল ন কিফিলুই সুংদি।
 msg_setup_copy_no_tills	সেতুপ চপয় ও উবাই তিল তংনা মানয়া।

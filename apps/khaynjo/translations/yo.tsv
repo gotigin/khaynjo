@@ -199,7 +199,7 @@ sms_bill_default	A dúpẹ́ pé o wá sí {shop}. Ìwé-owó {bill_no}, àpap�
 sms_format_note	A máa ń fi ránṣẹ́ gẹ́gẹ́ bí ìfiránṣẹ́ ọ̀rọ̀ láti fóònù SMS ilé ìtajà sí nọ́mbà oníbàárà. Kọ ọ̀rọ̀ tìrẹ tàbí fi èyí sílẹ̀; tẹ pápá kan láti fi kún un.
 sms_format_ph	Ọ̀rọ̀ SMS ìwé-owó rẹ
 sms_count_line	Ìwé-owó kọ̀ọ̀kan ń lo SMS {n}: lẹ́tà {used}, SMS kan gba {per}.
-sms_no_gateway	Kò sí fóònù SMS tí a so pọ̀ síbẹ̀. So ó pọ̀ ní Ètò → SMS; lẹ́yìn náà kántà lè yan SMS.
+sms_no_gateway	Kò sí fóònù SMS tí a so pọ̀ síbẹ̀. So ó pọ̀ ní Ètò → {section}; lẹ́yìn náà kántà lè yan SMS.
 sms_format_reset_done	SMS ìwé-owó tún ń lo ọ̀rọ̀ tí a ti pèsè
 sms_send_bill	Fi SMS ránṣẹ́
 sms_bill_waits	SMS ìwé-owó ń dúró: fóònù SMS kò dáhùn
@@ -626,6 +626,7 @@ history_after_hours	Lẹhin awọn wakati
 history_hours_ph	Awọn wakati (1-168, aiyipada 4)
 history_hours_save	Fi awọn wakati pamọ
 history_clear_now	Ko itan-akọọlẹ kuro ni bayi
+history_clear_confirm	Èyí máa pa gbogbo titaja, bíìlì, KOT àti inawo rẹ́ nínú ṣọ́ọ̀bù yìí. Àkójọ oúnjẹ, oṣiṣẹ, ètò àti àwọn alájọṣòwò yóò wà (yọ àwọn oníbàárà àpẹẹrẹ kúrò nínú Àwọn alájọṣòwò). Tẹ Ko itan-akọọlẹ kuro ni bayi lẹ́ẹ̀kan sí i láàárín ìṣẹ́jú-àáyá 10 láti ṣe é.
 history_hours_saved	Awọn wakati itan ti o fipamọ
 rollup	Akojọpọ Akojọ
 save_brand	Fi ami iyasọtọ pamọ
@@ -653,6 +654,10 @@ backup_auto_none	Ṣe afẹyinti laifọwọyi ni gbogbo ọjọ - akọkọ n�
 backup_copy_to	Awọn ẹda tun lọ si {dir}.
 backup_store_note	Èyí ni app Microsoft Store: tí o bá yọ ọ́ kúrò, ilé ìtajà yìí àti àwọn afẹ́yìntì rẹ̀ yóò parẹ́ lórí kọ̀ǹpútà yìí. Láti tọ́jú ẹ̀dà kan sí ibòmíràn, lo Bakannaa da awọn afẹyinti pada si folda kan…
 backup_copy_btn	Bakannaa da awọn afẹyinti pada si folda kan…
+open_backups_folder	Ṣí folda awọn afẹyinti
+backup_created_at	A ti ṣẹda afẹyinti: {path}
+server_removed_backup_kept	A ti yọ Ẹrọ olupin kuro. A tọju afẹyinti rẹ ni kikun sinu {path} — Mu afẹyinti pada yoo da a pada.
+remove_server_backup_failed	Ko si ohun ti a yọ kuro: a ko le tọju afẹyinti ẹrọ olupin yii ({error}).
 autostart_off	Bẹrẹ pẹlu kọmputa yii
 autostart_on	Bẹrẹ pẹlu kọmputa yii ✓ - tẹ ni kia kia lati da
 autostart_done_on	Kọmputa yii ṣii app naa nigbati o bẹrẹ — olupin ile itaja ti pada lẹhin gige agbara kan.
@@ -1335,6 +1340,7 @@ kot_copy_from	Daakọ lati
 kot_copy_from_help	O n daakọ iwọn, ìwúwo ati títò ìlà kọọkan lati iru yẹn sí èyí. Iru yìí ń pa àsíá rẹ̀, ìbẹ̀rẹ̀ ohun àti ìlà ìparẹ́ rẹ̀ mọ́. Fi ọna KOT pamọ́ láti pa á mọ́.
 msg_storage_not_ready	Ibi ìpamọ́ kò tíì ṣetán
 msg_storage_restart	Ibi ìpamọ́ kò tíì ṣetán — tún áàpù náà bẹ̀rẹ̀
+msg_trading_history_cleared	A ti pa ìtàn ìṣòwò rẹ́
 msg_staff_name_needed	Tẹ orúkọ òṣìṣẹ́ tàbí orúkọ olùmúlò, tàbí yan láti inú àkójọ
 msg_username_shared	Ọ̀pọ̀ ènìyàn ló ń lo orúkọ olùmúlò yẹn — ṣàtúnṣe ìwọlé wọn nínú «Egbe»
 msg_several_named	Ọ̀pọ̀ ènìyàn ló ń jẹ́ “{name}” — yan láti inú àkójọ tàbí lo orúkọ olùmúlò wọn
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Iṣẹ́ ìtẹ̀wé Android wà lórí Andro
 msg_area_order_saved	A ti fi ètò àwọn agbègbè pamọ́
 msg_at_most_custom_bill_lines	Ìlà àdáni {n} ní ìwé-owó ló pọ̀ jù
 msg_at_most_custom_kot_lines	Ìlà àdáni {n} ní KOT ló pọ̀ jù
-msg_backup_created	A ti ṣẹ̀dá afẹ́yìntì
 msg_bluetooth_address_must_be_six	Àdírẹ́sì Bluetooth gbọ́dọ̀ jẹ́ báìtì mẹ́fà (a rí {s}) — lo bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	A kò ṣe àtìlẹ́yìn ìtẹ̀wé Bluetooth lórí ètò yìí
 msg_bluetooth_write_failed_for_pair	Kíkọ Bluetooth sí {mac} kùnà — so ẹ̀rọ atẹ̀wé pọ̀, bí Android bá sì béèrè láti gba "Àwọn ẹ̀rọ nítòsí" láàyè, gbà á kí o sì tẹ̀ ẹ́ lẹ́ẹ̀kan sí i
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Ọ̀pá ẹ̀gbẹ́
 act_setup_loaded	A ti gbé fáìlì ìṣètò wọlé
 act_setup_undone	A ti yí ìkówọlé ìṣètò padà
 setup_files_title	Fáìlì ìṣètò ṣọ́ọ̀bù
-setup_files_help	Gbé ìṣètò ṣọ́ọ̀bù láti ẹ̀rọ kan sí òmíràn láìwọlé sínú rẹ̀: àkójọ oúnjẹ, iye owó, fọ́tò, tábìlì, òṣìṣẹ́ (kì í ṣe PIN wọn rárá) àti ètò. Kì í ṣe ìwé-owó tàbí ìsanwó rárá.
+setup_files_help	Gbé ìṣètò ṣọ́ọ̀bù láti ẹ̀rọ kan sí òmíràn láìwọlé sínú rẹ̀: àkójọ oúnjẹ, iye owó, fọ́tò, tábìlì, òṣìṣẹ́ (kì í ṣe PIN wọn rárá), ètò, àti ọ̀nà ìwé-owó, KOT àti WhatsApp pẹ̀lú ìlànà ìtẹ̀wé kọ̀ọ̀kan (kì í ṣe àwọn ìtẹ̀wé fúnra wọn rárá). Kì í ṣe ìwé-owó tàbí ìsanwó rárá.
 setup_save_btn	Fi ìṣètò ṣọ́ọ̀bù pamọ́ bí fáìlì…
 setup_help_btn	Fi ẹ̀dà ránṣẹ́ fún ìrànlọ́wọ́ ìṣètò…
 setup_load_btn	Gbé fáìlì ìṣètò wọlé…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Ṣé kí a gbé ìṣètò “{shop}” tí {who} pès�
 setup_load_it	Gbé e wọlé
 setup_copy_opened	A ti ṣí ẹ̀dà ìṣètò ti {shop}. Yan PIN fún un, ṣe àwọn àyípadà, lẹ́yìn náà fi wọ́n pamọ́ bí fáìlì ní Eto → Afẹyinti.
 setup_copy_name	{shop} (ẹ̀dà ìṣètò)
+setup_not_copy_open	Èyí jẹ́ fáìlì ìṣètò ṣọ́ọ̀bù, kì í ṣe ẹ̀dà ìṣètò. Láti bẹ̀rẹ̀ ṣọ́ọ̀bù láti inú rẹ̀, tẹ "Ẹrọ olupin" (tàbí "Ṣẹda titun olupin" bí ẹ̀rọ yìí bá ti ní ṣọ́ọ̀bù tẹ́lẹ̀), lẹ́yìn náà tẹ "Gbé fáìlì ìṣètò wọlé…" ní ojú-ìwé tó kàn.
 setup_kind_unit	Ẹ̀yà
 setup_kind_conversion	Ìyípadà ẹ̀yà
 setup_kind_tax_rate	Ìwọ̀n owó-orí
@@ -2684,6 +2690,8 @@ setup_set_pay	ìsanwó
 setup_set_shop	orúkọ àti àmì ṣọ́ọ̀bù
 setup_set_screens	ojú-ìwé àti ẹ̀gbẹ́
 setup_set_other	ètò mìíràn
+setup_set_print	ìlànà ìtẹ̀wé
+setup_print_only	Ètò ìtẹ̀wé nìkan
 pin_hint_old_or_new	PIN Olówó rẹ ti padà láti àwọsánmà: tẹ̀ ẹ́, tàbí yan tuntun
 msg_setup_photo_damaged	Fọ́tò kan nínú fáìlì ìṣètò ti bàjẹ́. Béèrè fáìlì náà lẹ́ẹ̀kan sí i.
 msg_setup_copy_no_tills	Ẹ̀dà ìṣètò kò lè ní àwọn káńtà àfikún.

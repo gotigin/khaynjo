@@ -199,7 +199,7 @@ sms_bill_default	Hvala na posjetu {shop}. Račun {bill_no}, ukupno {total}, {dat
 sms_format_note	Šalje se kao SMS poruka sa SMS telefona trgovine na broj kupca. Napišite svoj tekst ili zadržite ovaj; dodirnite polje da ga dodate.
 sms_format_ph	Vaš tekst SMS-a za račun
 sms_count_line	Svaki račun troši {n} SMS: {used} znakova, jedan SMS prima {per}.
-sms_no_gateway	Još nije uparen nijedan SMS telefon. Uparite ga u Postavke → SMS; tada blagajna može označiti SMS.
+sms_no_gateway	Još nije uparen nijedan SMS telefon. Uparite ga u Postavke → {section}; tada blagajna može označiti SMS.
 sms_format_reset_done	SMS za račun opet koristi gotov tekst
 sms_send_bill	Pošalji SMS
 sms_bill_waits	SMS za račun čeka: SMS telefon se ne javlja
@@ -626,6 +626,7 @@ history_after_hours	Nakon sati
 history_hours_ph	Sati (1–168, zadano 4)
 history_hours_save	Spremi sate
 history_clear_now	Očisti povijest sada
+history_clear_confirm	Ovo briše svaku prodaju, račun, KOT i trošak u ovoj trgovini. Jelovnik, osoblje, postavke i stranke ostaju (demo kupce uklonite u Stranke). Dodirnite Očisti povijest sada ponovno unutar 10 sekundi da to učinite.
 history_hours_saved	Sati povijesti spremljeni
 rollup	Sažetak
 save_brand	Spremi brend
@@ -653,6 +654,10 @@ backup_auto_none	Sigurnosna kopija svaki dan — prva kreće za trenutak.
 backup_copy_to	Kopije idu i u {dir}.
 backup_store_note	Ovo je aplikacija iz trgovine Microsoft Store: deinstaliranjem se s ovog računala brišu ova trgovina i njezine sigurnosne kopije. Da biste kopiju čuvali negdje drugdje, upotrijebite „Kopiraj sigurnosne kopije i u mapu…”
 backup_copy_btn	Kopiraj sigurnosne kopije i u mapu…
+open_backups_folder	Otvori mapu sigurnosnih kopija
+backup_created_at	Sigurnosna kopija napravljena: {path}
+server_removed_backup_kept	Server je uklonjen. Njegova potpuna sigurnosna kopija spremljena je u {path} — Vrati sigurnosnu kopiju vraća ga natrag.
+remove_server_backup_failed	Ništa nije uklonjeno: sigurnosna kopija ovog servera nije se mogla spremiti ({error}).
 autostart_off	Pokreni s ovim računalom
 autostart_on	Pokreće se s ovim računalom ✓ — dodirnite da zaustavite
 autostart_done_on	Ovo računalo sada otvara aplikaciju kad se uključi — server lokala se vraća nakon nestanka struje.
@@ -1335,6 +1340,7 @@ kot_copy_from	Kopiraj iz
 kot_copy_from_help	Kopira veličinu, debljinu i poravnanje svakog retka iz te vrste u ovu. Ova vrsta zadržava svoj natpis, prefiks stavke i precrtavanje. Spremite KOT format da ga zadržite.
 msg_storage_not_ready	Baza podataka nije spremna
 msg_storage_restart	Baza podataka nije spremna — ponovno pokrenite aplikaciju
+msg_trading_history_cleared	Povijest poslovanja očišćena
 msg_staff_name_needed	Upišite ime ili korisničko ime ili odaberite osobu s popisa
 msg_username_shared	To korisničko ime ima više osoba — ispravite prijave u odjeljku «Tim»
 msg_several_named	Više osoba zove se „{name}” — odaberite s popisa ili upotrijebite korisničko ime
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Android usluga ispisa postoji samo na Androidu
 msg_area_order_saved	Redoslijed zona spremljen
 msg_at_most_custom_bill_lines	Najviše {n} vlastitih redaka računa
 msg_at_most_custom_kot_lines	Najviše {n} vlastitih redaka KOT-a
-msg_backup_created	Sigurnosna kopija izrađena
 msg_bluetooth_address_must_be_six	Bluetooth adresa mora imati šest bajtova (dobiveno {s}) — koristite bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Bluetooth ispis nije podržan na ovom sustavu
 msg_bluetooth_write_failed_for_pair	Bluetooth zapis nije uspio za {mac} — uparite pisač, a ako Android traži dopuštenje za „Uređaji u blizini”, dopustite i ispišite ponovno
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Bočna traka
 act_setup_loaded	Datoteka postave učitana
 act_setup_undone	Uvoz postave poništen
 setup_files_title	Datoteka postave trgovine
-setup_files_help	Prenesite postavu trgovine s uređaja na uređaj bez prijave u nju: jelovnik, cijene, fotografije, stolovi, osoblje (nikad njihovi PIN-ovi) i postavke. Nikad računi ni plaćanja.
+setup_files_help	Prenesite postavu trgovine s uređaja na uređaj bez prijave u nju: jelovnik, cijene, fotografije, stolovi, osoblje (nikad njihovi PIN-ovi), postavke te formati računa, KOT-a i WhatsAppa sa svakim izgledom ispisa (nikad sami pisači). Nikad računi ni plaćanja.
 setup_save_btn	Spremi postavu trgovine kao datoteku…
 setup_help_btn	Pošalji kopiju za pomoć s postavom…
 setup_load_btn	Učitaj datoteku postave…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Učitati postavu trgovine „{shop}” koju je pripremio
 setup_load_it	Učitaj
 setup_copy_opened	Kopija postave trgovine {shop} otvorena. Odaberite PIN za nju, napravite promjene, zatim ih spremite kao datoteku u Postavke → Sigurnosna kopija.
 setup_copy_name	{shop} (kopija postave)
+setup_not_copy_open	Ovo je datoteka postave trgovine, a ne kopija postave. Da biste iz nje pokrenuli trgovinu, dodirnite „Server” (ili „Napravi novi Server” ako ovaj uređaj već ima trgovinu), a zatim na sljedećem zaslonu „Učitaj datoteku postave…”.
 setup_kind_unit	Jedinica
 setup_kind_conversion	Pretvorba jedinica
 setup_kind_tax_rate	Porezna stopa
@@ -2684,6 +2690,8 @@ setup_set_pay	plaćanja
 setup_set_shop	naziv i logotip trgovine
 setup_set_screens	zasloni i bočna traka
 setup_set_other	ostale postavke
+setup_set_print	izgledi ispisa
+setup_print_only	Samo postavke ispisa
 pin_hint_old_or_new	Vaš PIN vlasnika vratio se iz oblaka: unesite ga ili odaberite novi
 msg_setup_photo_damaged	Fotografija u datoteci postave je oštećena. Zatražite datoteku ponovno.
 msg_setup_copy_no_tills	Kopija postave ne može imati dodatne blagajne.

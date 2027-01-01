@@ -199,7 +199,7 @@ sms_bill_default	Enkosi ngokutyelela {shop}. Ityala {bill_no}, iyonke {total}, {
 sms_format_note	Ithunyelwa njengomyalezo obhaliweyo isuka kwifowuni ye-SMS yevenkile iye kwinombolo yomthengi. Bhala umbhalo wakho okanye ugcine lo; cofa indawo ukuyongeza.
 sms_format_ph	Umbhalo we-SMS wetyala lakho
 sms_count_line	Ityala ngalinye lisebenzisa ii-SMS ezi-{n}: oonobumba abangu-{used}, i-SMS enye ithwala {per}.
-sms_no_gateway	Akukabikho fowuni ye-SMS idityanisiweyo. Yidibanise kwiiSetingi → SMS; emva koko ikhawuntara ingakhetha i-SMS.
+sms_no_gateway	Akukabikho fowuni ye-SMS idityanisiweyo. Yidibanise kwiiSetingi → {section}; emva koko ikhawuntara ingakhetha i-SMS.
 sms_format_reset_done	I-SMS yetyala isebenzisa kwakhona umbhalo olungisiweyo
 sms_send_bill	Thumela i-SMS
 sms_bill_waits	i-SMS yetyala iyalinda: ifowuni ye-SMS ayiphenduli
@@ -626,6 +626,7 @@ history_after_hours	Emva kweeyure
 history_hours_ph	Iiyure (1–168, esisiseko 4)
 history_hours_save	Gcina iiyure
 history_clear_now	Cima imbali ngoku
+history_clear_confirm	Oku kucima yonke intengiso, ibhili, i-KOT kunye nenkcitho kule venkile. Uluhlu, abasebenzi, iisetingi kunye nabathengi nababoneleli bayahlala (susa abathengi bomboniso ku-Abathengi nababoneleli). Cofa u-Cima imbali ngoku kwakhona kwimizuzwana eli-10 ukwenza oku.
 history_hours_saved	Iiyure zembali zigciniwe
 rollup	Isishwankathelo
 save_brand	Gcina uphawu
@@ -653,6 +654,10 @@ backup_auto_none	Kuyagcinwa ngokuzenzekelayo yonke imihla — eyokuqala iqala ng
 backup_copy_to	Iikopi ziya nakuyo {dir}.
 backup_store_note	Le yi-app ye-Microsoft Store: ukuyikhupha kucima le venkile kunye nogcino lwayo lwasemva kule khompyutha. Ukugcina ikopi kwenye indawo, sebenzisa Kopisha ugcino lwasemva nakwifolda…
 backup_copy_btn	Kopisha ugcino lwasemva nakwifolda…
+open_backups_folder	Vula ifolda yogcino lwasemva
+backup_created_at	Ugcino lwasemva lwenziwe: {path}
+server_removed_backup_kept	Iseva isusiwe. Ugcino lwasemva olupheleleyo lwayo lugcinwe ku-{path} — Buyisela ugcino lwasemva luyayibuyisa.
+remove_server_backup_failed	Akukho nto isusiweyo: ugcino lwasemva lwale seva alukwazanga ukugcinwa ({error}).
 autostart_off	Qala nale khompyutha
 autostart_on	Iqala nale khompyutha ✓ — cofa ukuze uyime
 autostart_done_on	Le khompyutha ngoku ivula i-app xa iqala — iseva yevenkile ibuya emva kokuphela kombane.
@@ -1335,6 +1340,7 @@ kot_copy_from	Kopa ku
 kot_copy_from_help	Ikopa ubungakanani, ubukhulu kunye nolungelelwaniso lomgca ngamnye ukusuka kolo hlobo ukuya kolu. Olu hlobo lugcina ibhena yalo, isimaphambili sento kunye nomgca wokucima. Gcina ifomathi ye-KOT ukuze uyigcine.
 msg_storage_not_ready	Ugcino alukalungi
 msg_storage_restart	Ugcino alukalungi — qalisa i-app kwakhona
+msg_trading_history_cleared	Imbali yorhwebo icinyiwe
 msg_staff_name_needed	Chwetheza igama lomsebenzi okanye igama lomsebenzisi, okanye ukhethe kuluhlu
 msg_username_shared	Abantu abaliqela banegama lomsebenzisi elifanayo — lungisa ukungena ku-«Iqela»
 msg_several_named	Bakhona abantu abaliqela abanegama elithi "{name}" — khetha kuluhlu okanye usebenzise igama lomsebenzisi
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Inkonzo yokushicilela ye-Android ikhona kuphel
 msg_area_order_saved	Ulandelelwano lweendawo lugciniwe
 msg_at_most_custom_bill_lines	Imigca eyenziwe ngokwakho yetyala ayigqithi kwi-{n}
 msg_at_most_custom_kot_lines	Imigca eyenziwe ngokwakho ye-KOT ayigqithi kwi-{n}
-msg_backup_created	Ugcino lwasemva lwenziwe
 msg_bluetooth_address_must_be_six	Idilesi ye-Bluetooth kufuneka ibe ziibhayithi ezintandathu (kufunyenwe {s}) — sebenzisa bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Ukushicilela nge-Bluetooth akuxhaswa kule nkqubo
 msg_bluetooth_write_failed_for_pair	Ukubhala nge-Bluetooth ku-{mac} kusilele — dibanisa umshicileli, kwaye ukuba i-Android icela ukuvumela “Izixhobo ezikufutshane”, kuvumele uze ushicilele kwakhona
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Ibha esecaleni
 act_setup_loaded	Ifayile yolungiselelo ilayishiwe
 act_setup_undone	Ukungeniswa kolungiselelo kurhoxisiwe
 setup_files_title	Ifayile yolungiselelo lwevenkile
-setup_files_help	Thutha ulungiselelo lwevenkile phakathi kwezixhobo ngaphandle kokungena kuyo: imenyu, amaxabiso, iifoto, iitafile, abasebenzi (zingaze ii-PIN zabo) kunye noseto. Zingaze iibhili okanye iintlawulo.
+setup_files_help	Thutha ulungiselelo lwevenkile phakathi kwezixhobo ngaphandle kokungena kuyo: imenyu, amaxabiso, iifoto, iitafile, abasebenzi (zingaze ii-PIN zabo), useto, kunye neefomathi zebhili, ze-KOT nezika-WhatsApp nolwakhiwo ngalunye lokushicilela (zingaze abashicileli ngokwabo). Zingaze iibhili okanye iintlawulo.
 setup_save_btn	Gcina ulungiselelo lwevenkile njengefayile…
 setup_help_btn	Thumela ikopi ukuze ufumane uncedo kulungiselelo…
 setup_load_btn	Layisha ifayile yolungiselelo…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Layisha ulungiselelo lwe-“{shop}” olulungiswe ngu-{w
 setup_load_it	Yilayishe
 setup_copy_opened	Ikopi yolungiselelo ye-{shop} ivuliwe. Khetha i-PIN yayo, yenza utshintsho, uze ulugcine njengefayile ku-Useto → Ugcino lwasemva.
 setup_copy_name	{shop} (ikopi yolungiselelo)
+setup_not_copy_open	Le yifayile yolungiselelo lwevenkile, ayisiyokopi yolungiselelo. Ukuqalisa ivenkile ngayo, cofa Iseva (okanye Yenza iseva entsha xa esi sixhobo sele sinevenkile), uze ucofe Layisha ifayile yolungiselelo… kwisikrini esilandelayo.
 setup_kind_unit	Iyunithi
 setup_kind_conversion	Ukuguqula iyunithi
 setup_kind_tax_rate	Izinga lerhafu
@@ -2684,6 +2690,8 @@ setup_set_pay	iintlawulo
 setup_set_shop	igama nelogo yevenkile
 setup_set_screens	izikrini nebha esecaleni
 setup_set_other	olunye useto
+setup_set_print	ulwakhiwo lokushicilela
+setup_print_only	Useto lokushicilela kuphela
 pin_hint_old_or_new	I-PIN yakho yoMnini ibuyile ivela efini: yifake, okanye ukhethe entsha
 msg_setup_photo_damaged	Ifoto ekwifayile yolungiselelo yonakele. Cela ifayile kwakhona.
 msg_setup_copy_no_tills	Ikopi yolungiselelo ayinakuba neekhawuntara ezongezelelweyo.

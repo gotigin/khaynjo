@@ -70,10 +70,21 @@ fn setup_kind_word(st: &AppState, kind: &str) -> String {
     }
 }
 
+/// A setting that only decides how a bill, KOT, WhatsApp bill or SMS bill
+/// looks or prints (the "Only print settings" choice when loading).
+fn is_print_setting(key: &str) -> bool {
+    key.starts_with("print_format.")
+        || key.starts_with("bill_")
+        || key.starts_with("kot_")
+        || ["whatsapp_slip_format", "sms_bill_text", "standard_print_em", "print_stamp_key"].contains(&key)
+}
+
 /// The shown name of a field (a setting: its group).
 fn setup_field_word(st: &AppState, kind: &str, field: &str) -> String {
     if kind == "setting" {
-        let group = if field.starts_with("bill_") || field == "whatsapp_slip_format" || field == "sms_bill_text" {
+        let group = if field.starts_with("print_format.") || field == "standard_print_em" {
+            "print"
+        } else if field.starts_with("bill_") || field == "whatsapp_slip_format" || field == "sms_bill_text" {
             "bill"
         } else if field.starts_with("kot_") {
             "kot"
@@ -145,6 +156,26 @@ fn setup_value_text(st: &AppState, field: &str, v: &serde_json::Value) -> String
     }
 }
 
+/// The label of a print layout change (`print_format.<id>`), from the
+/// file's value or, failing that, the layout's id.
+fn setup_print_layout_name(c: &store::setup::SetupChange, key: &str) -> Option<String> {
+    let id = key.strip_prefix("print_format.")?;
+    if c.kind != "setting" {
+        return None;
+    }
+    let from = |v: &serde_json::Value| {
+        v.as_str()
+            .and_then(|s| serde_json::from_str::<serde_json::Value>(s).ok())
+            .and_then(|j| j.get("label").and_then(|l| l.as_str()).map(|l| l.trim().to_string()))
+            .filter(|l| !l.is_empty())
+    };
+    let name = match &c.action {
+        store::setup::ChangeAction::Field { new, old, .. } => from(new).or_else(|| from(old)),
+        _ => None,
+    };
+    Some(name.unwrap_or_else(|| id.to_string()))
+}
+
 /// The review's rows: first what to choose, then every change.
 fn setup_review_rows(st: &AppState, review: &SetupReview) -> (Vec<String>, Vec<SetupRowAct>) {
     use store::setup::{ChangeAction, RecordChoice};
@@ -154,7 +185,10 @@ fn setup_review_rows(st: &AppState, review: &SetupReview) -> (Vec<String>, Vec<S
         let Some(rec) = review.plan.records.get(c.record) else { continue };
         let kind = setup_kind_word(st, &c.kind);
         // A setting's name is the app's own key: its group is shown instead.
-        let head = if c.kind == "setting" {
+        let head = if let Some(name) = setup_print_layout_name(c, &rec.label) {
+            // A print layout is named by its own label (a name the owner typed).
+            format!("{kind} · {}: {name}", setup_field_word(st, "setting", &rec.label))
+        } else if c.kind == "setting" {
             format!("{kind} · {}", setup_field_word(st, "setting", &rec.label))
         } else {
             format!("{kind} · {}", rec.label)
@@ -277,6 +311,7 @@ impl App {
             (ids!(setup_load_btn), "setup_load_btn"),
             (ids!(setup_undo_btn), "setup_undo_btn"),
             (ids!(setup_review_cancel), "cancel"),
+            (ids!(setup_review_print_only), "setup_print_only"),
             (ids!(lock_setup_load), "setup_load_btn"),
             (ids!(lock_setup_apply), "setup_load_it"),
             (ids!(lock_setup_skip), "cancel"),
@@ -447,7 +482,7 @@ impl App {
             changed = true;
         }
         if self.ui.button(cx, ids!(lock_setup_apply)).clicked(actions) {
-            self.apply_fresh_setup(cx);
+            let _ = self.apply_fresh_setup(cx);
             changed = true;
         }
         if self.ui.button(cx, ids!(setup_review_yes)).clicked(actions) {
@@ -458,6 +493,22 @@ impl App {
         }
         if self.ui.button(cx, ids!(setup_apply_btn)).clicked(actions) {
             self.apply_setup_review(cx);
+            changed = true;
+        }
+        if self.ui.button(cx, ids!(setup_review_print_only)).clicked(actions) {
+            // Only the bill, KOT, WhatsApp and SMS formats and the print
+            // layouts: everything else in the file is left unticked.
+            if let Some(r) = setup_ui().lock().unwrap().review.as_mut() {
+                let keep: Vec<String> = r
+                    .plan
+                    .changes
+                    .iter()
+                    .filter(|c| !c.sensitive && c.kind == "setting")
+                    .filter(|c| r.plan.records.get(c.record).is_some_and(|rec| is_print_setting(&rec.label)))
+                    .map(|c| c.key.clone())
+                    .collect();
+                r.ticked = keep.into_iter().collect();
+            }
             changed = true;
         }
         let tapped = {
@@ -574,7 +625,12 @@ impl App {
                         .and_then(|s| s.plan_setup(&file, &std::collections::HashMap::new(), true))
                 };
                 match planned {
-                    Ok(plan) => setup_ui().lock().unwrap().fresh = Some((file, plan)),
+                    Ok(plan) => {
+                        setup_ui().lock().unwrap().fresh = Some((file, plan));
+                        // A refusal of an earlier pick stayed under Save.
+                        app_state().lock().unwrap().status.clear();
+                        self.ui.widget(cx, ids!(pin_status)).set_text(cx, " ");
+                    }
                     Err(e) => self.show_refusal(cx, e),
                 }
             }
@@ -695,9 +751,11 @@ impl App {
     }
 
     /// First run: the whole prepared setup into this new shop. The Owner's
-    /// tap on "Load it" is their yes for everything in it.
-    fn apply_fresh_setup(&mut self, cx: &mut Cx) {
-        let Some((file, plan)) = setup_ui().lock().unwrap().fresh.take() else { return };
+    /// tap on "Load it" is their yes for everything in it; so is saving the
+    /// Owner PIN with the file still waiting (`try_unlock`). True when it
+    /// loaded, or none was waiting.
+    fn apply_fresh_setup(&mut self, cx: &mut Cx) -> bool {
+        let Some((file, plan)) = setup_ui().lock().unwrap().fresh.take() else { return true };
         let result = {
             let mut st = app_state().lock().unwrap();
             let outcome = (|| -> Result<usize, String> {
@@ -725,8 +783,12 @@ impl App {
             Ok(n) => {
                 self.show_ok(cx, app_t(if n == 1 { "setup_applied_one" } else { "setup_applied" }).replace("{n}", &n.to_string()));
                 self.sync_chrome(cx);
+                true
             }
-            Err(e) => self.show_refusal(cx, e),
+            Err(e) => {
+                self.show_refusal(cx, e);
+                false
+            }
         }
     }
 
@@ -766,6 +828,12 @@ impl App {
     /// DeviceSetup: a new shop of its own on this install, holding the copy.
     fn open_setup_copy_job(&mut self, cx: &mut Cx, file: setup_file::SetupFile) {
         if role_open_busy().load(std::sync::atomic::Ordering::SeqCst) {
+            return;
+        }
+        // A normal shop setup file, not a copy for editing: say what to do
+        // with it, not only that it is the wrong kind (2027-01-01).
+        if file.kind != setup_file::SetupKind::Copy {
+            self.set_status(cx, app_t("setup_not_copy_open"));
             return;
         }
         let Some(base) = app_state().lock().unwrap().data_base.clone() else {

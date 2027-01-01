@@ -1269,6 +1269,23 @@ impl MatchEvent for App {
             self.set_status(cx, msg);
             self.sync_chrome(cx);
         }
+        if self.ui.button(cx, ids!(backup_save_copy_btn)).clicked(actions) {
+            self.save_backup_copy(cx);
+        }
+        if self.ui.button(cx, ids!(backup_open_folder)).clicked(actions) {
+            let dir = {
+                let st = app_state().lock().unwrap();
+                st.store.as_ref().map(|s| s.auto_backup_dir())
+            };
+            if let Some(dir) = dir {
+                let _ = std::fs::create_dir_all(&dir);
+                // The Store (MSIX) build: the folder Explorer can really see.
+                let dir = store_package::where_kept(&dir).path;
+                if let Err(e) = open_folder(&dir) {
+                    self.set_status(cx, format!("{} {e}", dir.display()).trim().to_string());
+                }
+            }
+        }
         if self.ui.button(cx, ids!(backup_copy_btn)).clicked(actions) {
             if cfg!(target_os = "android") {
                 self.save_backup_copy(cx);
@@ -1383,6 +1400,17 @@ impl MatchEvent for App {
             self.ui
                 .button(cx, ids!(pin_reveal))
                 .set_text(cx, eye_glyph(show));
+        }
+        for (_, eye, key) in PASSWORD_EYES {
+            if self.ui.button(cx, eye).clicked(actions) {
+                {
+                    let mut shown = passwords_shown().lock().unwrap();
+                    if !shown.remove(key) {
+                        shown.insert(key);
+                    }
+                }
+                self.paint_password_eyes(cx);
+            }
         }
         // Soft-keyboard Done / physical Enter on the PIN field = Unlock.
         if self.ui.text_input(cx, ids!(lock_pin_input)).returned(actions).is_some()
@@ -2926,9 +2954,14 @@ impl MatchEvent for App {
         // "Next order (clear desk)" under Send KOT is the one way to clear.
         if self.ui.button(cx, ids!(next_order_btn)).clicked(actions)
         {
-            {
+            let said = {
                 let mut st = app_state().lock().unwrap();
-                st.clear_order_desk();
+                st.next_order_keeping_unpaid()
+            };
+            match said {
+                Ok(Some(msg)) => self.set_status(cx, msg),
+                Ok(None) => {}
+                Err(e) => self.set_status(cx, e),
             }
             self.sync_chrome(cx);
         }
@@ -6048,6 +6081,8 @@ impl MatchEvent for App {
                     Err(e) => self.set_status(cx, e),
                 }
                 self.sync_chrome(cx);
+                let on = pay_methods_on(&app_state().lock().unwrap());
+                self.pay_method_chip_faces(cx, on);
             }
         }
         if self.ui.button(cx, ids!(fiscal_save)).clicked(actions) {
@@ -6752,6 +6787,17 @@ impl MatchEvent for App {
                         print_share::KotItemCol::Item => st.kot_slip_draft.item_header_item = raw,
                         print_share::KotItemCol::Qty => st.kot_slip_draft.item_header_qty = raw,
                     }
+                    slip_changed = true;
+                }
+            }
+            for (idle, on, shown) in [
+                (ids!(kot_banner_on), ids!(kot_banner_on_on), true),
+                (ids!(kot_banner_off), ids!(kot_banner_off_on), false),
+            ] {
+                if self.choice_chip_clicked(cx, actions, idle, on) {
+                    let mut st = app_state().lock().unwrap();
+                    let kind = st.kot_edit_kind;
+                    st.kot_slip_draft.kind_styles.get_mut(kind).show_banner = shown;
                     slip_changed = true;
                 }
             }
@@ -10180,7 +10226,12 @@ impl MatchEvent for App {
         {
             let _ = self.set_cloud_wipe_policy_ui(cx, "delete_cloud");
         }
-        if self.ui.button(cx, ids!(history_clear_now)).clicked(actions) {
+        if self.ui.button(cx, ids!(history_clear_now)).clicked(actions)
+            && !history_clear_confirmed()
+        {
+            // First tap: say what goes and ask for a second tap.
+            self.set_status(cx, app_t("history_clear_confirm"));
+        } else if self.ui.button(cx, ids!(history_clear_now)).clicked(actions) {
             let confirm = self.ui.text_input(cx, ids!(cloud_wipe_confirm)).text();
             let result = {
                 let mut st = app_state().lock().unwrap();

@@ -199,7 +199,7 @@ sms_bill_default	תודה שביקרתם ב-{shop}. חשבון {bill_no}, סה״
 sms_format_note	נשלח כהודעת טקסט מטלפון ה-SMS של החנות למספר של הלקוח. כתבו טקסט משלכם או השאירו את זה; הקישו על שדה כדי להוסיף אותו.
 sms_format_ph	טקסט ה-SMS של החשבון
 sms_count_line	כל חשבון משתמש ב-{n} SMS: {used} תווים, הודעה אחת מכילה {per}.
-sms_no_gateway	עדיין לא הוצמד טלפון SMS. הצמידו אותו בהגדרות ← SMS; אז הקופה תוכל לסמן SMS.
+sms_no_gateway	עדיין לא הוצמד טלפון SMS. הצמידו אותו בהגדרות ← {section}; אז הקופה תוכל לסמן SMS.
 sms_format_reset_done	ה-SMS של החשבון שוב משתמש בטקסט המוכן
 sms_send_bill	שליחת SMS
 sms_bill_waits	ה-SMS של החשבון ממתין: טלפון ה-SMS לא עונה
@@ -626,6 +626,7 @@ history_after_hours	אחרי שעות
 history_hours_ph	שעות (1–168, ברירת מחדל 4)
 history_hours_save	שמור שעות
 history_clear_now	נקה היסטוריה עכשיו
+history_clear_confirm	פעולה זו מוחקת כל מכירה, חשבון, KOT והוצאה בחנות זו. התפריט, הצוות, ההגדרות והצדדים נשארים (הסירו לקוחות הדגמה בצדדים). הקישו שוב על "נקה היסטוריה עכשיו" תוך 10 שניות כדי לבצע.
 history_hours_saved	שעות ההיסטוריה נשמרו
 rollup	סיכום
 save_brand	שמור מותג
@@ -653,6 +654,10 @@ backup_auto_none	גיבוי אוטומטי כל יום — הראשון רץ ב�
 backup_copy_to	עותקים הולכים גם אל {dir}.
 backup_store_note	זו אפליקציית Microsoft Store: הסרת ההתקנה שלה מוחקת את החנות הזו ואת הגיבויים שלה מהמחשב הזה. כדי לשמור עותק במקום אחר, השתמשו ב"העתק גיבויים גם לתיקייה…"
 backup_copy_btn	העתק גיבויים גם לתיקייה…
+open_backups_folder	פתח את תיקיית הגיבויים
+backup_created_at	הגיבוי נוצר: {path}
+server_removed_backup_kept	השרת הוסר. גיבוי מלא שלו נשמר ב-{path} — «שחזר גיבוי» מחזיר אותו.
+remove_server_backup_failed	שום דבר לא הוסר: לא ניתן היה לשמור גיבוי של השרת הזה ({error}).
 autostart_off	התחל עם המחשב הזה
 autostart_on	מתחיל עם המחשב הזה ✓ — הקישו כדי לעצור
 autostart_done_on	המחשב הזה פותח עכשיו את היישום כשהוא עולה — שרת החנות חוזר אחרי הפסקת חשמל.
@@ -1335,6 +1340,7 @@ kot_copy_from	העתק מ
 kot_copy_from_help	מעתיק את הגודל, העובי והיישור של כל שורה מאותו סוג לסוג הזה. הסוג הזה שומר על הבאנר, קידומת הפריט והקו החוצה שלו. שמור את תבנית ה-KOT כדי לשמור.
 msg_storage_not_ready	מסד הנתונים לא מוכן
 msg_storage_restart	מסד הנתונים לא מוכן — הפעילו מחדש את היישום
+msg_trading_history_cleared	היסטוריית המסחר נוקתה
 msg_staff_name_needed	הקלידו שם של איש צוות או שם משתמש, או בחרו מהרשימה
 msg_username_shared	כמה אנשים חולקים את אותו שם משתמש — תקנו את פרטי הכניסה במסך «צוות»
 msg_several_named	יש כמה אנשים בשם “{name}” — בחרו מהרשימה או השתמשו בשם המשתמש שלהם
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	שירות ההדפסה של Android קיים 
 msg_area_order_saved	סדר האזורים נשמר
 msg_at_most_custom_bill_lines	לכל היותר {n} שורות חשבון מותאמות
 msg_at_most_custom_kot_lines	לכל היותר {n} שורות KOT מותאמות
-msg_backup_created	הגיבוי נוצר
 msg_bluetooth_address_must_be_six	כתובת Bluetooth חייבת להיות בת שישה בתים (התקבל {s}) — השתמשו ב־bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	הדפסה ב־Bluetooth לא נתמכת במערכת הזו
 msg_bluetooth_write_failed_for_pair	הכתיבה ב־Bluetooth אל {mac} נכשלה — צמדו את המדפסת, ואם Android מבקש לאשר “מכשירים בקרבת מקום”, אשרו והדפיסו שוב
@@ -2608,7 +2613,7 @@ settings_side_menu_title	סרגל צד
 act_setup_loaded	קובץ הקמה נטען
 act_setup_undone	ייבוא ההקמה בוטל
 setup_files_title	קובץ הקמת החנות
-setup_files_help	העבירו את הקמת החנות בין מכשירים בלי להתחבר אליה: תפריט, מחירים, תמונות, שולחנות, צוות (אף פעם לא קודי ה-PIN שלהם) והגדרות. אף פעם לא חשבונות או תשלומים.
+setup_files_help	העבירו את הקמת החנות בין מכשירים בלי להתחבר אליה: תפריט, מחירים, תמונות, שולחנות, צוות (אף פעם לא קודי ה-PIN שלהם), הגדרות, ותבניות החשבון, ה־KOT וה-WhatsApp עם כל פריסת הדפסה (אף פעם לא המדפסות עצמן). אף פעם לא חשבונות או תשלומים.
 setup_save_btn	שמירת הקמת החנות כקובץ…
 setup_help_btn	שליחת עותק לעזרה בהקמה…
 setup_load_btn	טעינת קובץ הקמה…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	לטעון את ההקמה של “{shop}” שהכין 
 setup_load_it	טעינה
 setup_copy_opened	עותק ההקמה של {shop} נפתח. בחרו לו PIN, בצעו את השינויים ושמרו אותם כקובץ בהגדרות → גיבוי.
 setup_copy_name	{shop} (עותק הקמה)
+setup_not_copy_open	זהו קובץ הקמת חנות, לא עותק הקמה. כדי להפעיל חנות ממנו, הקישו על שרת (או על צור שרת חדש אם במכשיר הזה כבר יש חנות) ואז על טעינת קובץ הקמה… במסך הבא.
 setup_kind_unit	יחידה
 setup_kind_conversion	המרת יחידות
 setup_kind_tax_rate	שיעור מס
@@ -2684,6 +2690,8 @@ setup_set_pay	תשלומים
 setup_set_shop	שם החנות והלוגו
 setup_set_screens	מסכים וסרגל צד
 setup_set_other	הגדרות אחרות
+setup_set_print	פריסות הדפסה
+setup_print_only	רק הגדרות הדפסה
 pin_hint_old_or_new	קוד ה-PIN של הבעלים חזר מהענן: הזינו אותו, או בחרו חדש
 msg_setup_photo_damaged	תמונה בקובץ ההקמה פגומה. בקשו את הקובץ שוב.
 msg_setup_copy_no_tills	לעותק הקמה לא יכולות להיות קופות נוספות.

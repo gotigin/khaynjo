@@ -199,7 +199,7 @@ sms_bill_default	Terima kasih kerana berkunjung ke {shop}. Bil {bill_no}, jumlah
 sms_format_note	Dihantar sebagai mesej teks dari telefon SMS kedai ke nombor pelanggan. Tulis teks anda sendiri atau kekalkan yang ini; ketik medan untuk menambahnya.
 sms_format_ph	Teks SMS bil anda
 sms_count_line	Setiap bil menggunakan {n} SMS: {used} aksara, satu SMS memuatkan {per}.
-sms_no_gateway	Belum ada telefon SMS yang dipasangkan. Pasangkannya di Tetapan → SMS; kemudian kaunter boleh menanda SMS.
+sms_no_gateway	Belum ada telefon SMS yang dipasangkan. Pasangkannya di Tetapan → {section}; kemudian kaunter boleh menanda SMS.
 sms_format_reset_done	SMS bil kembali menggunakan teks sedia ada
 sms_send_bill	Hantar SMS
 sms_bill_waits	SMS bil sedang menunggu: telefon SMS tidak menjawab
@@ -626,6 +626,7 @@ history_after_hours	Selepas berjam-jam
 history_hours_ph	Jam (1–168, lalai 4)
 history_hours_save	Simpan jam
 history_clear_now	Kosongkan sejarah sekarang
+history_clear_confirm	Ini memadam setiap jualan, bil, KOT dan perbelanjaan dalam kedai ini. Menu, kakitangan, tetapan dan pihak kekal (buang pelanggan demo dalam Pihak). Ketik Kosongkan sejarah sekarang sekali lagi dalam masa 10 saat untuk melakukannya.
 history_hours_saved	Jam sejarah disimpan
 rollup	Penggulungan ringkasan
 save_brand	Simpan jenama
@@ -653,6 +654,10 @@ backup_auto_none	Disandarkan secara automatik setiap hari — yang pertama berja
 backup_copy_to	Salinan juga pergi ke {dir}.
 backup_store_note	Ini ialah aplikasi Microsoft Store: menyahpasangnya akan memadam kedai ini dan sandarannya daripada komputer ini. Untuk menyimpan salinan di tempat lain, gunakan Salin juga sandaran ke folder…
 backup_copy_btn	Salin juga sandaran ke folder…
+open_backups_folder	Buka folder sandaran
+backup_created_at	Sandaran dibuat: {path}
+server_removed_backup_kept	Peranti pelayan dialih keluar. Sandaran penuhnya disimpan dalam {path} — Pulihkan sandaran akan mengembalikannya.
+remove_server_backup_failed	Tiada apa-apa dialih keluar: sandaran peranti pelayan ini tidak dapat disimpan ({error}).
 autostart_off	Mulakan dengan komputer ini
 autostart_on	Bermula dengan komputer ini ✓ — ketik untuk berhenti
 autostart_done_on	Komputer ini kini membuka apl apabila ia dimulakan — pelayan kedai kembali selepas bekalan elektrik terputus.
@@ -1335,6 +1340,7 @@ kot_copy_from	Salin daripada
 kot_copy_from_help	Menyalin saiz, ketebalan dan penjajaran setiap baris daripada jenis itu ke jenis ini. Jenis ini mengekalkan sepanduk, awalan item dan coretannya sendiri. Simpan format KOT untuk mengekalkannya.
 msg_storage_not_ready	Storan belum sedia
 msg_storage_restart	Storan belum sedia — mulakan semula apl
+msg_trading_history_cleared	Sejarah dagangan dikosongkan
 msg_staff_name_needed	Taip nama kakitangan atau nama pengguna, atau pilih daripada senarai
 msg_username_shared	Beberapa orang berkongsi nama pengguna itu — betulkan log masuk dalam «Pasukan»
 msg_several_named	Beberapa orang bernama "{name}" — pilih daripada senarai atau guna nama pengguna mereka
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Perkhidmatan cetak Android hanya ada pada Andr
 msg_area_order_saved	Susunan kawasan disimpan
 msg_at_most_custom_bill_lines	Paling banyak {n} baris bil tersuai
 msg_at_most_custom_kot_lines	Paling banyak {n} baris KOT tersuai
-msg_backup_created	Sandaran dicipta
 msg_bluetooth_address_must_be_six	Alamat Bluetooth mesti enam bait (diterima {s}) — gunakan bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Pencetakan Bluetooth tidak disokong pada sistem ini
 msg_bluetooth_write_failed_for_pair	Tulis Bluetooth gagal untuk {mac} — pasangkan pencetak, dan jika Android minta membenarkan "Peranti berdekatan", benarkan dan cetak semula
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Bar sisi
 act_setup_loaded	Fail persediaan dimuatkan
 act_setup_undone	Import persediaan dibatalkan
 setup_files_title	Fail persediaan kedai
-setup_files_help	Pindahkan persediaan kedai antara peranti tanpa log masuk: menu, harga, foto, meja, kakitangan (tanpa PIN mereka) dan tetapan. Tidak termasuk bil atau bayaran.
+setup_files_help	Pindahkan persediaan kedai antara peranti tanpa log masuk: menu, harga, foto, meja, kakitangan (tanpa PIN mereka), tetapan, serta format bil, KOT dan WhatsApp dengan setiap susun atur cetakan (tanpa pencetak itu sendiri). Tidak termasuk bil atau bayaran.
 setup_save_btn	Simpan persediaan kedai sebagai fail…
 setup_help_btn	Hantar salinan untuk bantuan persediaan…
 setup_load_btn	Muatkan fail persediaan…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Muatkan persediaan “{shop}” yang disediakan oleh {wh
 setup_load_it	Muatkan
 setup_copy_opened	Salinan persediaan {shop} dibuka. Pilih PIN untuknya, buat perubahan, kemudian simpan sebagai fail dalam Tetapan → Sandaran.
 setup_copy_name	{shop} (salinan persediaan)
+setup_not_copy_open	Ini fail persediaan kedai, bukan salinan persediaan. Untuk memulakan kedai daripadanya, ketik "Peranti pelayan" (atau "Buat pelayan baharu" jika peranti ini sudah mempunyai kedai), kemudian "Muatkan fail persediaan…" pada skrin seterusnya.
 setup_kind_unit	Unit
 setup_kind_conversion	Penukaran unit
 setup_kind_tax_rate	Kadar cukai
@@ -2684,6 +2690,8 @@ setup_set_pay	bayaran
 setup_set_shop	nama dan logo kedai
 setup_set_screens	skrin dan bar sisi
 setup_set_other	tetapan lain
+setup_set_print	susun atur cetakan
+setup_print_only	Tetapan cetakan sahaja
 pin_hint_old_or_new	PIN Pemilik anda kembali daripada awan: masukkannya, atau pilih yang baharu
 msg_setup_photo_damaged	Satu foto dalam fail persediaan rosak. Minta fail itu sekali lagi.
 msg_setup_copy_no_tills	Salinan persediaan tidak boleh ada kaunter tambahan.

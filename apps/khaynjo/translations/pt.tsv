@@ -199,7 +199,7 @@ sms_bill_default	Obrigado pela visita ao {shop}. Conta {bill_no}, total {total},
 sms_format_note	Enviada como mensagem de texto do telefone SMS da loja para o número do cliente. Escreva seu próprio texto ou mantenha este; toque num campo para adicioná-lo.
 sms_format_ph	Seu texto do SMS da conta
 sms_count_line	Cada conta usa {n} SMS: {used} caracteres, um SMS comporta {per}.
-sms_no_gateway	Nenhum telefone SMS pareado ainda. Pareie em Configurações → SMS; depois o caixa pode marcar SMS.
+sms_no_gateway	Nenhum telefone SMS pareado ainda. Pareie em Configurações → {section}; depois o caixa pode marcar SMS.
 sms_format_reset_done	O SMS da conta voltou a usar o texto pronto
 sms_send_bill	Enviar SMS
 sms_bill_waits	o SMS da conta está aguardando: o telefone SMS não responde
@@ -626,6 +626,7 @@ history_after_hours	Após o horário
 history_hours_ph	Horas (1–168, padrão 4)
 history_hours_save	Salvar horas
 history_clear_now	Limpar histórico agora
+history_clear_confirm	Isto apaga todas as vendas, contas, KOT e despesas desta loja. Menu, equipe, configurações e contatos permanecem (remova os clientes de demonstração em Contatos). Toque em Limpar histórico agora de novo em até 10 segundos para fazer isso.
 history_hours_saved	Horas do histórico salvas
 rollup	Consolidado
 save_brand	Salvar marca
@@ -653,6 +654,10 @@ backup_auto_none	Cópia automática todos os dias — a primeira será feita em 
 backup_copy_to	As cópias também vão para {dir}.
 backup_store_note	Este é o app da Microsoft Store: desinstalá-lo apaga esta loja e as cópias dela deste computador. Para guardar uma cópia em outro lugar, use Copiar também as cópias para uma pasta…
 backup_copy_btn	Copiar também as cópias para uma pasta…
+open_backups_folder	Abrir pasta de cópias de segurança
+backup_created_at	Cópia de segurança criada: {path}
+server_removed_backup_kept	Servidor removido. Foi guardada uma cópia de segurança completa em {path} — Restaurar cópia recupera-o.
+remove_server_backup_failed	Nada foi removido: não foi possível guardar uma cópia de segurança deste servidor ({error}).
 autostart_off	Iniciar com este computador
 autostart_on	Inicia com este computador ✓ — toque para parar
 autostart_done_on	Agora o app abre quando este computador é ligado — o servidor da loja volta depois de uma queda de energia.
@@ -1335,6 +1340,7 @@ kot_copy_from	Copiar de
 kot_copy_from_help	Copia o tamanho, a espessura e o alinhamento de cada linha daquele tipo para este. Este tipo mantém seu próprio banner, prefixo de item e tachado. Salve o formato KOT para manter.
 msg_storage_not_ready	Armazenamento indisponível
 msg_storage_restart	Armazenamento indisponível — reinicie o app
+msg_trading_history_cleared	Histórico de vendas limpo
 msg_staff_name_needed	Digite um nome ou usuário da equipe, ou escolha na lista
 msg_username_shared	Várias pessoas usam esse usuário — corrija os logins em Equipe
 msg_several_named	Várias pessoas se chamam «{name}» — escolha na lista ou use o nome de usuário
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	O serviço de impressão do Android só existe
 msg_area_order_saved	Ordem das áreas salva
 msg_at_most_custom_bill_lines	No máximo {n} linhas personalizadas na conta
 msg_at_most_custom_kot_lines	No máximo {n} linhas personalizadas no KOT
-msg_backup_created	Backup criado
 msg_bluetooth_address_must_be_six	O endereço Bluetooth deve ter seis bytes (recebido {s}) — use bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	A impressão por Bluetooth não é suportada neste sistema
 msg_bluetooth_write_failed_for_pair	Falha ao enviar por Bluetooth para {mac} — emparelhe a impressora e, se o Android pedir para permitir «Dispositivos por perto», permita e imprima de novo
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Barra lateral
 act_setup_loaded	Arquivo de configuração carregado
 act_setup_undone	Importação de configuração desfeita
 setup_files_title	Arquivo de configuração da loja
-setup_files_help	Leve a configuração de uma loja entre aparelhos sem entrar nela: cardápio, preços, fotos, mesas, equipe (nunca os PINs) e ajustes. Nunca contas ou pagamentos.
+setup_files_help	Leve a configuração de uma loja entre aparelhos sem entrar nela: cardápio, preços, fotos, mesas, equipe (nunca os PINs), ajustes e os formatos de conta, KOT e WhatsApp com cada layout de impressão (nunca as impressoras em si). Nunca contas ou pagamentos.
 setup_save_btn	Salvar a configuração em um arquivo…
 setup_help_btn	Enviar uma cópia para ajuda na configuração…
 setup_load_btn	Carregar um arquivo de configuração…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Carregar a configuração de “{shop}” preparada por 
 setup_load_it	Carregar
 setup_copy_opened	Cópia de configuração de {shop} aberta. Escolha um PIN para ela, faça as alterações e depois salve-as em um arquivo em Ajustes → Backup.
 setup_copy_name	{shop} (cópia de configuração)
+setup_not_copy_open	Este é um arquivo de configuração da loja, não uma cópia de configuração. Para abrir uma loja a partir dele, toque em "Servidor" (ou em "Criar novo servidor" se este dispositivo já tiver uma loja) e depois em "Carregar um arquivo de configuração…" na próxima tela.
 setup_kind_unit	Unidade
 setup_kind_conversion	Conversão de unidades
 setup_kind_tax_rate	Alíquota de imposto
@@ -2684,6 +2690,8 @@ setup_set_pay	pagamentos
 setup_set_shop	nome e logo da loja
 setup_set_screens	telas e barra lateral
 setup_set_other	outros ajustes
+setup_set_print	layouts de impressão
+setup_print_only	Só ajustes de impressão
 pin_hint_old_or_new	Seu PIN de dono voltou da nuvem: digite-o ou escolha um novo
 msg_setup_photo_damaged	Uma foto do arquivo de configuração está danificada. Peça o arquivo de novo.
 msg_setup_copy_no_tills	Uma cópia de configuração não pode ter caixas extras.

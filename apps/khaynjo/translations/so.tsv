@@ -199,7 +199,7 @@ sms_bill_default	Waad ku mahadsan tahay booqashada {shop}. Biil {bill_no}, wadar
 sms_format_note	Waxaa loo diraa fariin qoraal ah oo ka timid taleefanka SMS ee dukaanka loona diro lambarka macmiilka. Qor qoraalkaaga ama hay kan; taabo goob si aad ugu darto.
 sms_format_ph	Qoraalka SMS-ka biilkaaga
 sms_count_line	Biil kastaa wuxuu isticmaalaa {n} SMS: {used} xaraf, hal SMS wuxuu qaadaa {per}.
-sms_no_gateway	Weli lama xidhin taleefan SMS. Ku xidh Dejinta → SMS; kadibna miiska lacagta wuxuu calaamadin karaa SMS.
+sms_no_gateway	Weli lama xidhin taleefan SMS. Ku xidh Dejinta → {section}; kadibna miiska lacagta wuxuu calaamadin karaa SMS.
 sms_format_reset_done	SMS-ka biilku mar kale wuxuu isticmaalayaa qoraalka diyaarsan
 sms_send_bill	Dir SMS
 sms_bill_waits	SMS-ka biilku wuu sugayaa: taleefanka SMS-ku ma jawaabayo
@@ -626,6 +626,7 @@ history_after_hours	Saacado ka dib
 history_hours_ph	Saacado (1–168, caadiga 4)
 history_hours_save	Kaydi saacadaha
 history_clear_now	Hadda nadiifi taariikhda
+history_clear_confirm	Tani waxay tirtiraysaa iib kasta, biil kasta, KOT iyo kharash kasta oo dukaankan ku jira. Menu-ga, shaqaalaha, dejinta iyo dhinacyadu way sii jiraan (macaamiisha tijaabada ka saar Dhinacyada). Si aad u samayso, mar kale taabo "Hadda nadiifi taariikhda" 10 ilbiriqsi gudahood.
 history_hours_saved	Saacadaha taariikhda waa la kaydiyay
 rollup	Isku soo ururi
 save_brand	Kaydi calaamadda
@@ -653,6 +654,10 @@ backup_auto_none	Maalin kasta si toos ah ayaa loo kaydiyaa — kii ugu horreeya 
 backup_copy_to	Nuqulladu sidoo kale waxay aadaan {dir}.
 backup_store_note	Kani waa app-ka Microsoft Store: haddii aad ka saarto, dukaankan iyo kaydyadiisa waa laga tirtirayaa kombiyuutarkan. Si aad nuqul meel kale ugu hayso, isticmaal Sidoo kale nuqul ka qaad kaydyada galka…
 backup_copy_btn	Sidoo kale nuqul ka qaad kaydyada galka…
+open_backups_folder	Fur galka kaydadka
+backup_created_at	Kayd waa la sameeyay: {path}
+server_removed_backup_kept	Server-ka waa la saaray. Kayd dhammaystiran oo isaga ah ayaa lagu hayaa {path} — «Soo celi kaydka» ayaa dib u soo celinaya.
+remove_server_backup_failed	Waxba lama saarin: kayd server-kan ah lama hayn karin ({error}).
 autostart_off	Ku bilow kombiyuutarkan
 autostart_on	Wuxuu ku bilaabmaa kombiyuutarkan ✓ — taabo si aad u joojiso
 autostart_done_on	Kombiyuutarkani hadda wuxuu furaa app-ka marka uu shido — server-ka dukaanka wuu soo noqdaa kadib koronto go'an.
@@ -1335,6 +1340,7 @@ kot_copy_from	Ka koobi
 kot_copy_from_help	Wuxuu koobiyeeyaa cabbirka, culeyska iyo toosinta sadar kasta oo ka yimid noocaas una gudbiyaa kan. Noocan wuxuu hayaa calankiisa, horgalaha shayga iyo xariiqda tirtirka. Kaydi qaabka KOT si uu u sii jiro.
 msg_storage_not_ready	Kaydku diyaar ma aha
 msg_storage_restart	Kaydku diyaar ma aha — dib u bilow app-ka
+msg_trading_history_cleared	Taariikhda ganacsiga waa la nadiifiyay
 msg_staff_name_needed	Qor magaca shaqaalaha ama magaca isticmaalaha, ama ka dooro liiska
 msg_username_shared	Dad dhowr ah ayaa wadaaga magacaas isticmaale — ku sax gelitaannada «Kooxda»
 msg_several_named	Dad dhowr ah ayaa la yiraahdaa “{name}” — ka dooro liiska ama isticmaal magaca isticmaalahooda
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Adeegga daabacaadda Android wuxuu ku jiraa And
 msg_area_order_saved	Kala horreynta aagagga waa la kaydiyay
 msg_at_most_custom_bill_lines	Ugu badnaan {n} sadar biil oo gaar ah
 msg_at_most_custom_kot_lines	Ugu badnaan {n} sadar KOT oo gaar ah
-msg_backup_created	Kaydka waa la sameeyay
 msg_bluetooth_address_must_be_six	Cinwaanka Bluetooth waa inuu ahaadaa lix bayt (waxaa la helay {s}) — isticmaal bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Daabacaadda Bluetooth laguma taageero nidaamkan
 msg_bluetooth_write_failed_for_pair	Qorista Bluetooth way ku guuldarraysatay {mac} — isku xir daabacaha, haddii Android ku weydiiyo inaad oggolaato “Qalabka u dhow”, oggolow oo mar kale daabac
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Barta dhinaca
 act_setup_loaded	Faylka habaynta waa la soo raray
 act_setup_undone	Soo dejinta habaynta waa la noqoday
 setup_files_title	Faylka habaynta dukaanka
-setup_files_help	U guuri habaynta dukaanka qalabyada kala duwan adoon gelin: menu-ga, qiimaha, sawirrada, miisaska, shaqaalaha (marnaba PIN-kooda) iyo dejinta. Marnaba biilasha ama lacag bixinta.
+setup_files_help	U guuri habaynta dukaanka qalabyada kala duwan adoon gelin: menu-ga, qiimaha, sawirrada, miisaska, shaqaalaha (marnaba PIN-kooda), dejinta, iyo qaababka biilka, KOT iyo WhatsApp oo wata naqshad daabacaad kasta (marnaba daabacayaasha laftooda). Marnaba biilasha ama lacag bixinta.
 setup_save_btn	U kaydi habaynta dukaanka fayl ahaan…
 setup_help_btn	U dir nuqul caawimo habayn…
 setup_load_btn	Soo rar fayl habayn…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Ma soo rartaa habaynta “{shop}” ee uu diyaariyay {wh
 setup_load_it	Soo rar
 setup_copy_opened	Nuqulka habaynta ee {shop} waa la furay. U dooro PIN, samee isbeddellada, kadib fayl ahaan ugu kaydi Dejinta → Kaydka.
 setup_copy_name	{shop} (nuqul habayn)
+setup_not_copy_open	Kani waa faylka habaynta dukaanka, ma aha nuqul habayn. Si aad dukaan uga bilowdo, taabo Server (ama Samee server cusub haddii qalabkan uu horey dukaan u leeyahay), kadib Soo rar fayl habayn… shaashadda xigta.
 setup_kind_unit	Halbeeg
 setup_kind_conversion	Beddelka halbeegga
 setup_kind_tax_rate	Heerka canshuurta
@@ -2684,6 +2690,8 @@ setup_set_pay	lacag bixin
 setup_set_shop	magaca iyo astaanta dukaanka
 setup_set_screens	shaashadaha iyo dhinaca
 setup_set_other	dejinta kale
+setup_set_print	naqshadaha daabacaadda
+setup_print_only	Dejinta daabacaadda oo keliya
 pin_hint_old_or_new	PIN-kaaga Milkiilaha wuxuu ka soo laabtay daruurta: geli, ama dooro mid cusub
 msg_setup_photo_damaged	Sawir ku jira faylka habaynta waa xumaaday. Mar kale codso faylka.
 msg_setup_copy_no_tills	Nuqul habayn ma yeelan karo sanduuqyo dheeraad ah.

@@ -199,7 +199,7 @@ sms_bill_default	{shop}ga tashrifingiz uchun rahmat. Hisob {bill_no}, jami {tota
 sms_format_note	Doʻkonning SMS telefonidan mijoz raqamiga matnli xabar sifatida yuboriladi. Oʻz matningizni yozing yoki shuni qoldiring; qoʻshish uchun maydonga bosing.
 sms_format_ph	Hisob SMS matningiz
 sms_count_line	Har bir hisob {n} SMS oladi: {used} belgi, bitta SMSga {per} sigʻadi.
-sms_no_gateway	Hali SMS telefoni ulanmagan. Uni Sozlamalar → SMS boʻlimida ulang; keyin kassa SMSni belgilashi mumkin.
+sms_no_gateway	Hali SMS telefoni ulanmagan. Uni Sozlamalar → {section} boʻlimida ulang; keyin kassa SMSni belgilashi mumkin.
 sms_format_reset_done	Hisob SMSi yana tayyor matndan foydalanadi
 sms_send_bill	SMS yuborish
 sms_bill_waits	hisob SMSi kutmoqda: SMS telefoni javob bermayapti
@@ -626,6 +626,7 @@ history_after_hours	Soatlardan keyin
 history_hours_ph	Soat (1–168, odatiy 4)
 history_hours_save	Soatlarni saqlash
 history_clear_now	Tarixni hozir tozalash
+history_clear_confirm	Bu doʻkondagi barcha sotuvlar, hisoblar, KOT va xarajatlarni oʻchiradi. Menyu, xodimlar, sozlamalar va kontragentlar saqlanib qoladi (demo mijozlarni Kontragentlar boʻlimida oʻchiring). Buni bajarish uchun 10 soniya ichida «Tarixni hozir tozalash» tugmasini yana bosing.
 history_hours_saved	Tarix soatlari saqlandi
 rollup	Jamlama
 save_brand	Brendni saqlash
@@ -653,6 +654,10 @@ backup_auto_none	Har kuni avtomatik zaxira nusxa — birinchisi birozdan ishga t
 backup_copy_to	Nusxa {dir} ga ham boradi.
 backup_store_note	Bu Microsoft Store ilovasi: uni o‘chirsangiz, ushbu do‘kon va uning zaxira nusxalari bu kompyuterdan o‘chib ketadi. Nusxani boshqa joyda saqlash uchun Zaxira nusxalarni jildga ham nusxalash… tugmasidan foydalaning.
 backup_copy_btn	Zaxira nusxalarni jildga ham nusxalash…
+open_backups_folder	Zaxira nusxalar jildini ochish
+backup_created_at	Zaxira nusxa yaratildi: {path}
+server_removed_backup_kept	Server oʻchirildi. Uning toʻliq zaxira nusxasi {path} ichida saqlandi — «Zaxira nusxadan tiklash» uni qaytaradi.
+remove_server_backup_failed	Hech narsa oʻchirilmadi: bu serverning zaxira nusxasini saqlab boʻlmadi ({error}).
 autostart_off	Shu kompyuter bilan boshlash
 autostart_on	Shu kompyuter bilan ishga tushadi ✓ — toʻxtatish uchun bosing
 autostart_done_on	Bu kompyuter ishga tushganda ilovani ochadi — tok oʻchganidan keyin doʻkon serveri qaytadi.
@@ -1335,6 +1340,7 @@ kot_copy_from	Nusxa olish
 kot_copy_from_help	O turdagi har bir qatorning o'lchami, qalinligi va tekislanishini shu turga ko'chiradi. Bu tur o'z banneri, mahsulot prefiksi va ustidan chizilishini saqlaydi. Saqlab qolish uchun KOT formatini saqlang.
 msg_storage_not_ready	Maʼlumotlar bazasi tayyor emas
 msg_storage_restart	Maʼlumotlar bazasi tayyor emas — ilovani qayta ishga tushiring
+msg_trading_history_cleared	Savdo tarixi tozalandi
 msg_staff_name_needed	Xodim ismi yoki foydalanuvchi nomini yozing yoxud roʻyxatdan tanlang
 msg_username_shared	Bu foydalanuvchi nomidan bir necha kishi foydalanadi — «Jamoa» boʻlimida kirishlarni tuzating
 msg_several_named	«{name}» ismli bir necha kishi bor — roʻyxatdan tanlang yoki foydalanuvchi nomidan foydalaning
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Android chop etish xizmati faqat Android’da 
 msg_area_order_saved	Hududlar tartibi saqlandi
 msg_at_most_custom_bill_lines	Koʻpi bilan {n} ta maxsus hisob qatori
 msg_at_most_custom_kot_lines	Koʻpi bilan {n} ta maxsus KOT qatori
-msg_backup_created	Zaxira nusxa yaratildi
 msg_bluetooth_address_must_be_six	Bluetooth manzili olti baytdan iborat boʻlishi kerak (kelgani: {s}) — bt:AA:BB:CC:DD:EE:FF dan foydalaning
 msg_bluetooth_printing_is_not_supported	Bu tizimda Bluetooth orqali chop etish qoʻllab-quvvatlanmaydi
 msg_bluetooth_write_failed_for_pair	{mac} ga Bluetooth orqali yuborib boʻlmadi — printerni juftlang, Android «Yaqin-atrofdagi qurilmalar» uchun ruxsat soʻrasa, ruxsat bering va qayta chop eting
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Yon panel
 act_setup_loaded	Sozlash fayli yuklandi
 act_setup_undone	Sozlash importi bekor qilindi
 setup_files_title	Doʻkon sozlash fayli
-setup_files_help	Doʻkonga kirmasdan uning sozlashini qurilmalar orasida koʻchiring: menyu, narxlar, rasmlar, stollar, xodimlar (ularning PIN kodlari hech qachon emas) va sozlamalar. Hisoblar yoki toʻlovlar hech qachon emas.
+setup_files_help	Doʻkonga kirmasdan uning sozlashini qurilmalar orasida koʻchiring: menyu, narxlar, rasmlar, stollar, xodimlar (ularning PIN kodlari hech qachon emas), sozlamalar, hamda har bir chop etish maketi bilan hisob, KOT va WhatsApp shakllari (printerlarning oʻzi hech qachon emas). Hisoblar yoki toʻlovlar hech qachon emas.
 setup_save_btn	Doʻkon sozlashini fayl sifatida saqlash…
 setup_help_btn	Sozlashda yordam uchun nusxa yuborish…
 setup_load_btn	Sozlash faylini yuklash…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	{who} tayyorlagan “{shop}” sozlashi yuklansinmi? U b
 setup_load_it	Yuklash
 setup_copy_opened	{shop} sozlash nusxasi ochildi. Unga PIN kod tanlang, oʻzgarishlarni kiriting, soʻng ularni Sozlamalar → Zaxira nusxa boʻlimida fayl sifatida saqlang.
 setup_copy_name	{shop} (sozlash nusxasi)
+setup_not_copy_open	Bu doʻkon sozlash fayli, sozlash nusxasi emas. Undan doʻkonni boshlash uchun Server tugmasini (yoki bu qurilmada allaqachon doʻkon boʻlsa, Yangi server yaratish tugmasini), soʻng keyingi ekranda Sozlash faylini yuklash… tugmasini bosing.
 setup_kind_unit	Birlik
 setup_kind_conversion	Birlik oʻgirish
 setup_kind_tax_rate	Soliq stavkasi
@@ -2684,6 +2690,8 @@ setup_set_pay	toʻlovlar
 setup_set_shop	doʻkon nomi va logotipi
 setup_set_screens	ekranlar va yon panel
 setup_set_other	boshqa sozlamalar
+setup_set_print	chop etish maketlari
+setup_print_only	Faqat chop etish sozlamalari
 pin_hint_old_or_new	Egasi PIN kodingiz bulutdan qaytdi: uni kiriting yoki yangisini tanlang
 msg_setup_photo_damaged	Sozlash faylidagi bitta rasm buzilgan. Faylni qayta soʻrang.
 msg_setup_copy_no_tills	Sozlash nusxasida qoʻshimcha kassalar boʻlishi mumkin emas.

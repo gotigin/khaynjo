@@ -199,7 +199,7 @@ sms_bill_default	Mun gode da ziyartar {shop}. Takardar kuɗi {bill_no}, jimilla 
 sms_format_note	Ana aika shi a matsayin saƙon tes daga wayar SMS ta shago zuwa lambar abokin ciniki. Rubuta naka saƙo ko ka bar wannan; taɓa fili don ƙara shi.
 sms_format_ph	Rubutun SMS na takardar kuɗinka
 sms_count_line	Kowace takardar kuɗi tana amfani da SMS {n}: haruffa {used}, SMS ɗaya yana ɗaukar {per}.
-sms_no_gateway	Har yanzu ba a haɗa wayar SMS ba. Haɗa ta a Saituna → SMS; sai kanti zai iya zaɓar SMS.
+sms_no_gateway	Har yanzu ba a haɗa wayar SMS ba. Haɗa ta a Saituna → {section}; sai kanti zai iya zaɓar SMS.
 sms_format_reset_done	SMS na takardar kuɗi yana sake amfani da rubutun da aka shirya
 sms_send_bill	Aika SMS
 sms_bill_waits	SMS na takardar kuɗi yana jira: wayar SMS ba ta amsawa
@@ -626,6 +626,7 @@ history_after_hours	Bayan awowi
 history_hours_ph	Awowi (1–168, tsoho 4)
 history_hours_save	Ajiye awowi
 history_clear_now	Share tarihi yanzu
+history_clear_confirm	Wannan yana share kowace sayarwa, lissafi, KOT da kuɗin fita a wannan shago. Menu, ma'aikata, saituna da abokan hulɗa suna nan (cire abokan cinikin gwaji a Abokan hulɗa). Sake taɓa Share tarihi yanzu cikin daƙiƙa 10 don yin hakan.
 history_hours_saved	An ajiye awowin tarihi
 rollup	Tattara
 save_brand	Ajiye alama
@@ -653,6 +654,10 @@ backup_auto_none	Ana yin ajiyar madadin da kansa kowace rana — ta farko za ta 
 backup_copy_to	Kwafi kuma suna zuwa {dir}.
 backup_store_note	Wannan manhajar Microsoft Store ce: cire ta zai goge wannan shago da ajiyar madadinsa daga wannan kwamfuta. Don ajiye kwafi a wani wuri, yi amfani da "Haka kuma kwafi ajiyar madadin zuwa babban fayil…"
 backup_copy_btn	Haka kuma kwafi ajiyar madadin zuwa babban fayil…
+open_backups_folder	Buɗe babban fayil na ajiyar madadin
+backup_created_at	An ƙirƙiri ajiyar madadin: {path}
+server_removed_backup_kept	An cire Server. An ajiye cikakkiyar ajiyar madadinsa a {path} — "Mayar da ajiyar madadin" yana dawo da shi.
+remove_server_backup_failed	Ba a cire komai ba: ba a iya ajiye ajiyar madadin wannan Server ba ({error}).
 autostart_off	Fara da wannan kwamfuta
 autostart_on	Yana farawa da wannan kwamfuta ✓ — taɓa don tsayawa
 autostart_done_on	Wannan kwamfuta yanzu tana buɗe manhaja idan ta fara — server na shago yana dawowa bayan katsewar wuta.
@@ -1335,6 +1340,7 @@ kot_copy_from	Kwafa daga
 kot_copy_from_help	Yana kwafa girma, kauri da daidaitawar kowane layi daga wannan nau'in zuwa wannan. Wannan nau'in yana riƙe tutarsa, prefix na abu da layin sokewa. Ajiye tsarin KOT don riƙe shi.
 msg_storage_not_ready	Ma'ajiya ba ta shirya ba
 msg_storage_restart	Ma'ajiya ba ta shirya ba — sake kunna manhajar
+msg_trading_history_cleared	An share tarihin ciniki
 msg_staff_name_needed	Rubuta sunan ma'aikaci ko sunan mai amfani, ko zaɓa daga jerin
 msg_username_shared	Mutane da dama suna amfani da wannan sunan mai amfani — gyara bayanan shiga a «Tawaga»
 msg_several_named	Akwai mutane da dama masu suna “{name}” — zaɓa daga jerin ko yi amfani da sunan mai amfani nasu
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Sabis ɗin bugu na Android yana kan Android ne
 msg_area_order_saved	An ajiye jerin wurare
 msg_at_most_custom_bill_lines	Layukan lissafi na musamman {n} ne iyaka
 msg_at_most_custom_kot_lines	Layukan KOT na musamman {n} ne iyaka
-msg_backup_created	An ƙirƙiri ajiyar madadin
 msg_bluetooth_address_must_be_six	Adireshin Bluetooth dole ya zama baiti shida (an samu {s}) — yi amfani da bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Wannan tsarin ba ya tallafa wa bugu ta Bluetooth
 msg_bluetooth_write_failed_for_pair	Rubutu ta Bluetooth zuwa {mac} ya kasa — haɗa firintar, kuma idan Android ya nemi a ba da izinin “Na'urori na kusa”, ba da izinin sai ka sake buga
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Sandar gefe
 act_setup_loaded	An loda fayil ɗin saiti
 act_setup_undone	An soke shigo da saiti
 setup_files_title	Fayil ɗin saitin shago
-setup_files_help	Matsar da saitin shago tsakanin na'urori ba tare da shiga cikinsa ba: menu, farashi, hotuna, teburori, ma'aikata (ba PIN ɗinsu ba) da saituna. Ba bili ko biya ba.
+setup_files_help	Matsar da saitin shago tsakanin na'urori ba tare da shiga cikinsa ba: menu, farashi, hotuna, teburori, ma'aikata (ba PIN ɗinsu ba), saituna, da tsarin bili, KOT da WhatsApp tare da kowane tsarin bugu (ba firintocin kansu ba). Ba bili ko biya ba.
 setup_save_btn	Ajiye saitin shago a matsayin fayil…
 setup_help_btn	Aika kwafi don taimakon saiti…
 setup_load_btn	Loda fayil ɗin saiti…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	A loda saitin “{shop}” da {who} ya shirya? Zai yi ca
 setup_load_it	Loda shi
 setup_copy_opened	An buɗe kwafin saiti na {shop}. Zaɓi masa PIN, yi canje-canjen, sannan ka ajiye su a matsayin fayil a Saituna → Ajiyar madadin.
 setup_copy_name	{shop} (kwafin saiti)
+setup_not_copy_open	Wannan fayil ɗin saitin shago ne, ba kwafin saiti ba. Don fara shago daga gare shi, taɓa Server (ko Ƙirƙiri sabon server idan wannan na'urar tana da shago tuni), sannan Loda fayil ɗin saiti… a allo na gaba.
 setup_kind_unit	Raka'a
 setup_kind_conversion	Canjin raka'a
 setup_kind_tax_rate	Ƙimar haraji
@@ -2684,6 +2690,8 @@ setup_set_pay	biya
 setup_set_shop	sunan shago da tambari
 setup_set_screens	allo da gefen menu
 setup_set_other	wasu saituna
+setup_set_print	tsarin bugu
+setup_print_only	Saitunan bugu kawai
 pin_hint_old_or_new	PIN na mamallaki ya dawo daga girgije: shigar da shi, ko zaɓi sabo
 msg_setup_photo_damaged	Wani hoto a cikin fayil ɗin saiti ya lalace. Nemi fayil ɗin kuma.
 msg_setup_copy_no_tills	Kwafin saiti ba zai iya samun ƙarin akwatunan kuɗi ba.

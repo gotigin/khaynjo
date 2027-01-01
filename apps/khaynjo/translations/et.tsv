@@ -199,7 +199,7 @@ sms_bill_default	Aitäh, et külastasite {shop}. Arve {bill_no}, kokku {total}, 
 sms_format_note	Saadetakse tekstisõnumina poe SMS-telefonist kliendi numbrile. Kirjutage oma tekst või jätke see; puudutage välja, et see lisada.
 sms_format_ph	Teie arve SMS-i tekst
 sms_count_line	Iga arve kasutab {n} SMS-i: {used} märki, üks SMS mahutab {per}.
-sms_no_gateway	SMS-telefoni pole veel seotud. Siduge see menüüs Seaded → SMS; siis saab kassa SMS-i märkida.
+sms_no_gateway	SMS-telefoni pole veel seotud. Siduge see menüüs Seaded → {section}; siis saab kassa SMS-i märkida.
 sms_format_reset_done	Arve SMS kasutab jälle valmisteksti
 sms_send_bill	Saada SMS
 sms_bill_waits	arve SMS ootab: SMS-telefon ei vasta
@@ -626,6 +626,7 @@ history_after_hours	Pärast tunde
 history_hours_ph	Tunnid (1–168, vaikimisi 4)
 history_hours_save	Säästke tunde
 history_clear_now	Kustuta ajalugu
+history_clear_confirm	See kustutab selle poe kõik müügid, arved, KOT-id ja kulud. Menüü, personal, seaded ja osapooled jäävad alles (eemaldage demokliendid jaotises Osapooled). Selleks puudutage 10 sekundi jooksul uuesti Kustuta ajalugu.
 history_hours_saved	Ajaloo tunnid salvestatud
 rollup	Koond
 save_brand	Salvestage kaubamärk
@@ -653,6 +654,10 @@ backup_auto_none	Varundatakse automaatselt iga päev – esimene käivitatakse h
 backup_copy_to	Koopiad lähevad ka aadressile {dir}.
 backup_store_note	See on Microsoft Store'i rakendus: selle desinstallimine kustutab selle poe ja selle varukoopiad sellest arvutist. Koopia hoidmiseks mujal kasutage valikut „Kopeerige ka varukoopiad kausta…“.
 backup_copy_btn	Kopeerige ka varukoopiad kausta…
+open_backups_folder	Ava varukoopiate kaust
+backup_created_at	Varukoopia loodud: {path}
+server_removed_backup_kept	Serveri seade eemaldati. Selle täielik varukoopia säilitati asukohas {path} — „Taasta varukoopia“ toob selle tagasi.
+remove_server_backup_failed	Midagi ei eemaldatud: selle serveri seadme varukoopiat ei õnnestunud säilitada ({error}).
 autostart_off	Alusta sellest arvutist
 autostart_on	Algab sellest arvutist ✓ – peatamiseks puudutage
 autostart_done_on	See arvuti avab nüüd rakenduse, kui see käivitub – poe server on pärast elektrikatkestust tagasi.
@@ -1335,6 +1340,7 @@ kot_copy_from	Kopeeri
 kot_copy_from_help	Kopeerib selle liigi iga rea suuruse, paksuse ja joonduse sellesse. See liik säilitab oma bänneri, kauba eesliite ja läbikriipsutuse. Säilitamiseks salvesta KOT-vorming.
 msg_storage_not_ready	Andmehoidla pole valmis
 msg_storage_restart	Andmehoidla pole valmis — taaskäivitage rakendus
+msg_trading_history_cleared	Tehingute ajalugu kustutatud
 msg_staff_name_needed	Sisestage töötaja nimi või kasutajanimi või valige loendist
 msg_username_shared	Mitmel inimesel on sama kasutajanimi — parandage sisselogimisandmed vaates «Meeskond»
 msg_several_named	Mitu inimest nimega „{name}“ — valige loendist või kasutage kasutajanime
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Androidi printimisteenus on olemas ainult Andr
 msg_area_order_saved	Alade järjekord salvestatud
 msg_at_most_custom_bill_lines	Kõige rohkem {n} kohandatud arverida
 msg_at_most_custom_kot_lines	Kõige rohkem {n} kohandatud KOT-rida
-msg_backup_created	Varukoopia loodud
 msg_bluetooth_address_must_be_six	Bluetooth-aadress peab olema kuus baiti (saadi {s}) — kasutage kuju bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Bluetooth-printimist see süsteem ei toeta
 msg_bluetooth_write_failed_for_pair	Bluetooth-kirjutamine ebaõnnestus seadmele {mac} — siduge printer ja kui Android küsib luba „Lähedal olevad seadmed“, lubage see ja printige uuesti
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Külgriba
 act_setup_loaded	Seadistusfail laaditud
 act_setup_undone	Seadistuse import tühistatud
 setup_files_title	Poe seadistusfail
-setup_files_help	Viige poe seadistus seadmete vahel üle ilma sinna sisse logimata: menüü, hinnad, fotod, lauad, personal (mitte kunagi nende PIN-e) ja seaded. Mitte kunagi arveid ega makseid.
+setup_files_help	Viige poe seadistus seadmete vahel üle ilma sinna sisse logimata: menüü, hinnad, fotod, lauad, personal (mitte kunagi nende PIN-e), seaded ning arve, KOT-i ja WhatsAppi vormingud koos iga prindipaigutusega (mitte kunagi printereid ennast). Mitte kunagi arveid ega makseid.
 setup_save_btn	Salvesta poe seadistus failina…
 setup_help_btn	Saada koopia seadistusabi jaoks…
 setup_load_btn	Laadi seadistusfail…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Kas laadida poe „{shop}” seadistus, mille koostas {w
 setup_load_it	Laadi
 setup_copy_opened	Poe {shop} seadistuskoopia avatud. Valige sellele PIN, tehke muudatused ja salvestage need failina jaotises Seaded → Varundamine.
 setup_copy_name	{shop} (seadistuskoopia)
+setup_not_copy_open	See on poe seadistusfail, mitte seadistuskoopia. Sellest poe käivitamiseks puudutage Serveri seade (või Loo uus server, kui selles seadmes on juba pood), seejärel järgmisel ekraanil Laadi seadistusfail….
 setup_kind_unit	Ühik
 setup_kind_conversion	Ühikute teisendus
 setup_kind_tax_rate	Maksumäär
@@ -2684,6 +2690,8 @@ setup_set_pay	maksed
 setup_set_shop	poe nimi ja logo
 setup_set_screens	ekraanid ja külgriba
 setup_set_other	muud seaded
+setup_set_print	prindipaigutused
+setup_print_only	Ainult prindiseaded
 pin_hint_old_or_new	Teie omaniku PIN tuli pilvest tagasi: sisestage see või valige uus
 msg_setup_photo_damaged	Seadistusfailis olev foto on rikutud. Küsige faili uuesti.
 msg_setup_copy_no_tills	Seadistuskoopial ei saa olla lisakassasid.

@@ -199,7 +199,7 @@ sms_bill_default	Děkujeme za návštěvu {shop}. Účet {bill_no}, celkem {tota
 sms_format_note	Posílá se jako textová zpráva z SMS telefonu obchodu na číslo zákazníka. Napište vlastní text nebo ponechte tento; klepnutím na pole ho přidáte.
 sms_format_ph	Váš text SMS s účtem
 sms_count_line	Každý účet zabere {n} SMS: {used} znaků, jedna SMS pojme {per}.
-sms_no_gateway	Zatím není spárován žádný SMS telefon. Spárujte ho v Nastavení → SMS; pak může pokladna zaškrtnout SMS.
+sms_no_gateway	Zatím není spárován žádný SMS telefon. Spárujte ho v Nastavení → {section}; pak může pokladna zaškrtnout SMS.
 sms_format_reset_done	SMS s účtem opět používá připravený text
 sms_send_bill	Poslat SMS
 sms_bill_waits	SMS s účtem čeká: SMS telefon neodpovídá
@@ -626,6 +626,7 @@ history_after_hours	Po hodinách
 history_hours_ph	Hodiny (1–168, výchozí 4)
 history_hours_save	Ušetřete hodiny
 history_clear_now	Vymazat historii nyní
+history_clear_confirm	Smaže všechny prodeje, účty, KOT a výdaje v tomto obchodě. Menu, zaměstnanci, nastavení a strany zůstanou (demo zákazníky odstraňte v sekci Strany). Pro provedení klepněte do 10 sekund znovu na Vymazat historii nyní.
 history_hours_saved	Hodiny historie uloženy
 rollup	Souhrn
 save_brand	Uložit značku
@@ -653,6 +654,10 @@ backup_auto_none	Automaticky zálohováno každý den – první se spustí běh
 backup_copy_to	Kopie také jdou do {dir}.
 backup_store_note	Toto je aplikace z Microsoft Store: její odinstalace smaže tento obchod a jeho zálohy z tohoto počítače. Chcete-li mít kopii jinde, použijte „Také zkopírovat zálohy do složky…“.
 backup_copy_btn	Také zkopírovat zálohy do složky…
+open_backups_folder	Otevřít složku se zálohami
+backup_created_at	Záloha vytvořena: {path}
+server_removed_backup_kept	Server byl odebrán. Jeho úplná záloha zůstala uložena v {path} — Obnovit zálohu ho vrátí zpět.
+remove_server_backup_failed	Nic nebylo odebráno: zálohu tohoto serveru se nepodařilo uložit ({error}).
 autostart_off	Začněte s tímto počítačem
 autostart_on	Spustí se s tímto počítačem ✓ – klepnutím zastavíte
 autostart_done_on	Tento počítač nyní otevře aplikaci při svém spuštění – server obchodu je po výpadku proudu zpět.
@@ -1335,6 +1340,7 @@ kot_copy_from	Kopírovat z
 kot_copy_from_help	Zkopíruje velikost, tloušťku a zarovnání každého řádku z daného druhu do tohoto. Tento druh si ponechá vlastní banner, předponu položek a přeškrtnutí. Pro zachování uložte formát KOT.
 msg_storage_not_ready	Databáze není připravena
 msg_storage_restart	Databáze není připravena — restartujte aplikaci
+msg_trading_history_cleared	Obchodní historie vymazána
 msg_staff_name_needed	Zadejte jméno nebo uživatelské jméno, nebo vyberte osobu ze seznamu
 msg_username_shared	Toto uživatelské jméno má více lidí — opravte přihlašování v části «Tým»
 msg_several_named	Více lidí se jmenuje „{name}“ — vyberte ze seznamu nebo použijte uživatelské jméno
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Tisková služba Android funguje jen v systém
 msg_area_order_saved	Pořadí oblastí uloženo
 msg_at_most_custom_bill_lines	Nejvýše {n} vlastních řádků účtu
 msg_at_most_custom_kot_lines	Nejvýše {n} vlastních řádků KOT
-msg_backup_created	Záloha vytvořena
 msg_bluetooth_address_must_be_six	Adresa Bluetooth musí mít šest bajtů (zadáno {s}) — použijte bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Tisk přes Bluetooth není v tomto systému podporován
 msg_bluetooth_write_failed_for_pair	Zápis přes Bluetooth na {mac} selhal — spárujte tiskárnu, a pokud Android požádá o povolení „Zařízení v okolí“, povolte ho a tiskněte znovu
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Postranní panel
 act_setup_loaded	Soubor nastavení načten
 act_setup_undone	Import nastavení vrácen zpět
 setup_files_title	Soubor nastavení obchodu
-setup_files_help	Přeneste nastavení obchodu mezi zařízeními bez přihlášení: menu, ceny, fotky, stoly, zaměstnance (nikdy jejich PIN) a nastavení. Nikdy účty ani platby.
+setup_files_help	Přeneste nastavení obchodu mezi zařízeními bez přihlášení: menu, ceny, fotky, stoly, zaměstnance (nikdy jejich PIN), nastavení a formáty účtu, KOT a WhatsApp s každým tiskovým rozvržením (nikdy samotné tiskárny). Nikdy účty ani platby.
 setup_save_btn	Uložit nastavení obchodu jako soubor…
 setup_help_btn	Poslat kopii pro pomoc s nastavením…
 setup_load_btn	Načíst soubor nastavení…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Načíst nastavení „{shop}“ připravené od {who}? 
 setup_load_it	Načíst
 setup_copy_opened	Kopie nastavení obchodu {shop} otevřena. Zvolte pro ni PIN, proveďte změny a pak je uložte jako soubor v Nastavení → Zálohování.
 setup_copy_name	{shop} (kopie nastavení)
+setup_not_copy_open	Toto je soubor nastavení obchodu, ne kopie nastavení. Chcete-li z něj spustit obchod, klepněte na Serverové zařízení (nebo na Vytvořit nový server, pokud už toto zařízení obchod má) a potom na další obrazovce na Načíst soubor nastavení…
 setup_kind_unit	Jednotka
 setup_kind_conversion	Převod jednotek
 setup_kind_tax_rate	Daňová sazba
@@ -2684,6 +2690,8 @@ setup_set_pay	platby
 setup_set_shop	název a logo obchodu
 setup_set_screens	obrazovky a boční panel
 setup_set_other	další nastavení
+setup_set_print	tisková rozvržení
+setup_print_only	Jen nastavení tisku
 pin_hint_old_or_new	Váš PIN vlastníka se vrátil z cloudu: zadejte ho, nebo zvolte nový
 msg_setup_photo_damaged	Fotka v souboru nastavení je poškozená. Požádejte o soubor znovu.
 msg_setup_copy_no_tills	Kopie nastavení nemůže mít další pokladny.

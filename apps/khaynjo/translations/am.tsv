@@ -199,7 +199,7 @@ sms_bill_default	{shop}ን ስለጎበኙ እናመሰግናለን። ሂሳብ
 sms_format_note	ከሱቁ የSMS ስልክ ወደ ደንበኛው ቁጥር እንደ የጽሑፍ መልዕክት ይላካል። የራስዎን ጽሑፍ ይጻፉ ወይም ይህንን ያቆዩ፤ ለመጨመር መስክ ይንኩ።
 sms_format_ph	የሂሳብ SMS ጽሑፍዎ
 sms_count_line	እያንዳንዱ ሂሳብ {n} SMS ይጠቀማል፦ {used} ቁምፊዎች፣ አንድ SMS {per} ይይዛል።
-sms_no_gateway	እስካሁን የተጣመረ የSMS ስልክ የለም። በቅንብሮች → SMS ውስጥ ያጣምሩት፤ ከዚያ ቆጣሪው SMS መምረጥ ይችላል።
+sms_no_gateway	እስካሁን የተጣመረ የSMS ስልክ የለም። በቅንብሮች → {section} ውስጥ ያጣምሩት፤ ከዚያ ቆጣሪው SMS መምረጥ ይችላል።
 sms_format_reset_done	የሂሳብ SMS እንደገና የተዘጋጀውን ጽሑፍ ይጠቀማል
 sms_send_bill	SMS ላክ
 sms_bill_waits	የሂሳብ SMS ይጠብቃል፦ የSMS ስልኩ አይመልስም
@@ -626,6 +626,7 @@ history_after_hours	ከሰዓታት በኋላ
 history_hours_ph	ሰዓታት (1–168፣ ነባሪ 4)
 history_hours_save	ሰዓታት አስቀምጥ
 history_clear_now	ታሪክ አሁን አጽዳ
+history_clear_confirm	ይህ በዚህ ሱቅ ውስጥ ያሉትን ሁሉንም ሽያጮች፣ ሂሳቦች፣ KOT እና ወጪዎች ይሰርዛል። ሜኑ፣ ሰራተኛ፣ ቅንብሮች እና ተዋዋዮች ይቀራሉ (የማሳያ ደንበኞችን በተዋዋዮች ውስጥ ያስወግዱ)። ይህን ለማድረግ በ10 ሰከንድ ውስጥ «ታሪክ አሁን አጽዳ»ን እንደገና ይንኩ።
 history_hours_saved	የታሪክ ሰዓታት ተቀምጠዋል
 rollup	ማጠቃለያ
 save_brand	ምልክት አስቀምጥ
@@ -653,6 +654,10 @@ backup_auto_none	በየቀኑ በራስ-ሰር ምትኬ ይቀመጣል — የ
 backup_copy_to	ቅጂዎችም ወደ {dir} ይሄዳሉ።
 backup_store_note	ይህ የMicrosoft Store መተግበሪያ ነው፤ ሲያራግፉት ይህ ሱቅ እና ምትኬዎቹ ከዚህ ኮምፒውተር ይሰረዛሉ። ቅጂ በሌላ ቦታ ለማስቀመጥ «ምትኬዎችን ወደ አቃፊም ቅዳ…» ይጠቀሙ።
 backup_copy_btn	ምትኬዎችን ወደ አቃፊም ቅዳ…
+open_backups_folder	የምትኬዎች አቃፊን ክፈት
+backup_created_at	ምትኬ ተፈጥሯል፦ {path}
+server_removed_backup_kept	ሰርቨር ተወግዷል። ሙሉ ምትኬው በ{path} ተቀምጧል — ምትኬ መልስ መልሶ ያመጣዋል።
+remove_server_backup_failed	ምንም አልተወገደም፦ የዚህ ሰርቨር ምትኬ ሊቀመጥ አልቻለም ({error})።
 autostart_off	ከዚህ ኮምፒውተር ጋር ጀምር
 autostart_on	ከዚህ ኮምፒውተር ጋር ይጀምራል ✓ — ለማቆም ይንኩ
 autostart_done_on	ይህ ኮምፒውተር ሲበራ መተግበሪያውን አሁን ይከፍታል — የሱቁ ሰርቨር ከኃይል መቋረጥ በኋላ ይመለሳል።
@@ -1335,6 +1340,7 @@ kot_copy_from	ቅዳ ከ
 kot_copy_from_help	የእያንዳንዱን መስመር መጠን፣ ውፍረት እና አሰላለፍ ከዚያ አይነት ወደዚህ ይቀዳል። ይህ አይነት የራሱን ባነር፣ የንጥል ቅድመ ቅጥያ እና መሰረዣ ይይዛል። ለማቆየት የKOT ቅርጸትን ያስቀምጡ።
 msg_storage_not_ready	ማከማቻው ዝግጁ አይደለም
 msg_storage_restart	ማከማቻው ዝግጁ አይደለም — መተግበሪያውን እንደገና ያስጀምሩ
+msg_trading_history_cleared	የግብይት ታሪክ ጸድቷል
 msg_staff_name_needed	የሰራተኛ ስም ወይም የተጠቃሚ ስም ይጻፉ፣ ወይም ከዝርዝሩ ይምረጡ
 msg_username_shared	ብዙ ሰዎች ያንን የተጠቃሚ ስም ይጋራሉ — በ«ቡድን» ውስጥ መግቢያዎቹን ያስተካክሉ
 msg_several_named	ብዙ ሰዎች “{name}” ይባላሉ — ከዝርዝሩ ይምረጡ ወይም የተጠቃሚ ስማቸውን ይጠቀሙ
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	የ Android ማተሚያ አገልግሎት �
 msg_area_order_saved	የቦታዎች ቅደም ተከተል ተቀምጧል
 msg_at_most_custom_bill_lines	ቢበዛ {n} ብጁ የሂሳብ መስመሮች
 msg_at_most_custom_kot_lines	ቢበዛ {n} ብጁ የ KOT መስመሮች
-msg_backup_created	ምትኬ ተፈጥሯል
 msg_bluetooth_address_must_be_six	የ Bluetooth አድራሻ ስድስት ባይት መሆን አለበት (የደረሰው {s}) — bt:AA:BB:CC:DD:EE:FF ይጠቀሙ
 msg_bluetooth_printing_is_not_supported	በ Bluetooth ማተም በዚህ ስርዓት ላይ አይደገፍም
 msg_bluetooth_write_failed_for_pair	ለ {mac} በ Bluetooth መጻፍ አልተሳካም — ማተሚያውን ያጣምሩ፣ Android «በአቅራቢያ ያሉ መሣሪያዎች»ን እንዲፈቅዱ ከጠየቀ ይፍቀዱ እና እንደገና ያትሙ
@@ -2608,7 +2613,7 @@ settings_side_menu_title	የጎን አሞሌ
 act_setup_loaded	የማዋቀሪያ ፋይል ተጭኗል
 act_setup_undone	የማዋቀሪያ ማስገባት ተቀልብሷል
 setup_files_title	የሱቅ ማዋቀሪያ ፋይል
-setup_files_help	ወደ ሱቁ ሳይገቡ የሱቁን ማዋቀሪያ በመሣሪያዎች መካከል ያንቀሳቅሱ፦ ሜኑ፣ ዋጋዎች፣ ፎቶዎች፣ ጠረጴዛዎች፣ ሰራተኛ (PINዎቻቸው ፈጽሞ አይደሉም) እና ቅንብሮች። ሂሳቦች ወይም ክፍያዎች ፈጽሞ አይካተቱም።
+setup_files_help	ወደ ሱቁ ሳይገቡ የሱቁን ማዋቀሪያ በመሣሪያዎች መካከል ያንቀሳቅሱ፦ ሜኑ፣ ዋጋዎች፣ ፎቶዎች፣ ጠረጴዛዎች፣ ሰራተኛ (PINዎቻቸው ፈጽሞ አይደሉም)፣ ቅንብሮች እና የሂሳብ፣ የKOT እና የWhatsApp ቅርጸቶች ከእያንዳንዱ የህትመት አቀማመጥ ጋር (ማተሚያዎቹ ራሳቸው ፈጽሞ አይደሉም)። ሂሳቦች ወይም ክፍያዎች ፈጽሞ አይካተቱም።
 setup_save_btn	የሱቁን ማዋቀሪያ እንደ ፋይል አስቀምጥ…
 setup_help_btn	ለማዋቀር እገዛ ቅጂ ላክ…
 setup_load_btn	የማዋቀሪያ ፋይል ጫን…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	በ{who} የተዘጋጀውን የ“{shop}” ማዋቀ
 setup_load_it	ጫነው
 setup_copy_opened	የ{shop} የማዋቀሪያ ቅጂ ተከፍቷል። ለእሱ PIN ይምረጡ፣ ለውጦቹን ያድርጉ፣ ከዚያ በቅንብሮች → ምትኬ ውስጥ እንደ ፋይል ያስቀምጡ።
 setup_copy_name	{shop} (የማዋቀሪያ ቅጂ)
+setup_not_copy_open	ይህ የሱቅ ማዋቀሪያ ፋይል ነው፣ የማዋቀሪያ ቅጂ አይደለም። ከእሱ ሱቅ ለመጀመር «ሰርቨር»ን ይንኩ (ይህ መሣሪያ አስቀድሞ ሱቅ ካለው «አዲስ ሰርቨር ፍጠር»ን)፣ ከዚያ በሚቀጥለው ገጽ ላይ «የማዋቀሪያ ፋይል ጫን…»ን ይንኩ።
 setup_kind_unit	መለኪያ
 setup_kind_conversion	የመለኪያ ልወጣ
 setup_kind_tax_rate	የግብር መጠን
@@ -2684,6 +2690,8 @@ setup_set_pay	ክፍያዎች
 setup_set_shop	የሱቅ ስም እና አርማ
 setup_set_screens	ስክሪኖች እና የጎን አሞሌ
 setup_set_other	ሌሎች ቅንብሮች
+setup_set_print	የህትመት አቀማመጦች
+setup_print_only	የህትመት ቅንብሮች ብቻ
 pin_hint_old_or_new	የባለቤት PINዎ ከደመና ተመልሷል፦ ያስገቡት፣ ወይም አዲስ ይምረጡ
 msg_setup_photo_damaged	በማዋቀሪያ ፋይሉ ውስጥ ያለ ፎቶ ተበላሽቷል። ፋይሉን እንደገና ይጠይቁ።
 msg_setup_copy_no_tills	የማዋቀሪያ ቅጂ ተጨማሪ ቆጣሪዎች ሊኖሩት አይችሉም።

@@ -199,7 +199,7 @@ sms_bill_default	{shop}へのご来店ありがとうございます。伝票 {b
 sms_format_note	店の SMS 用電話からお客様の番号へテキストメッセージで送ります。自分の文を書くか、この文のままにします。項目をタップすると追加できます。
 sms_format_ph	伝票 SMS の文
 sms_count_line	伝票ごとに SMS {n} 通: {used} 文字、1 通に {per} 文字まで。
-sms_no_gateway	SMS 用電話がまだペアリングされていません。設定 → SMS でペアリングすると、レジで SMS を選べます。
+sms_no_gateway	SMS 用電話がまだペアリングされていません。設定 → {section} でペアリングすると、レジで SMS を選べます。
 sms_format_reset_done	伝票 SMS は再び用意された文を使います
 sms_send_bill	SMS を送る
 sms_bill_waits	伝票 SMS は待機中: SMS 用電話が応答しません
@@ -626,6 +626,7 @@ history_after_hours	営業時間後
 history_hours_ph	時間数（1–168、デフォルト 4）
 history_hours_save	時間を保存
 history_clear_now	今すぐ履歴をクリア
+history_clear_confirm	この店舗のすべての売上、伝票、KOT、経費を削除します。メニュー、スタッフ、設定、取引先は残ります（デモ顧客は取引先で削除してください）。実行するには10秒以内にもう一度「今すぐ履歴をクリア」をタップしてください。
 history_hours_saved	履歴時間の設定が保存されました
 rollup	集計
 save_brand	ブランドを保存
@@ -653,6 +654,10 @@ backup_auto_none	毎日自動バックアップ — 最初の分はまもなく�
 backup_copy_to	コピーは {dir} にも保存します。
 backup_store_note	これは Microsoft Store 版のアプリです：アンインストールすると、このお店とそのバックアップがこのパソコンから削除されます。別の場所にコピーを残すには、「バックアップをフォルダーにもコピー…」を使ってください。
 backup_copy_btn	バックアップをフォルダーにもコピー…
+open_backups_folder	バックアップフォルダーを開く
+backup_created_at	バックアップを作成しました: {path}
+server_removed_backup_kept	サーバーを削除しました。完全なバックアップを {path} に保存しました — 「バックアップを復元」で元に戻せます。
+remove_server_backup_failed	何も削除されませんでした: このサーバーのバックアップを保存できませんでした ({error})。
 autostart_off	このパソコンと一緒に起動
 autostart_on	パソコンと一緒に起動 ✓ — タップで解除
 autostart_done_on	このパソコンの起動時にアプリが開きます — 停電後もサーバーが戻ります。
@@ -1335,6 +1340,7 @@ kot_copy_from	コピー元
 kot_copy_from_help	その種類の各行のサイズ・太さ・配置をこの種類にコピーします。この種類のバナー、品目の接頭辞、取り消し線はそのままです。保持するには KOT 形式を保存してください。
 msg_storage_not_ready	ストレージの準備ができていません
 msg_storage_restart	ストレージの準備ができていません — アプリを再起動してください
+msg_trading_history_cleared	取引履歴をクリアしました
 msg_staff_name_needed	スタッフ名かユーザー名を入力するか、一覧から選んでください
 msg_username_shared	同じユーザー名を使っている人が複数います — 「チーム」でログインを修正してください
 msg_several_named	「{name}」という名前の人が複数います — 一覧から選ぶか、ユーザー名を使ってください
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Android の印刷サービスは Android で�
 msg_area_order_saved	エリアの順番を保存しました
 msg_at_most_custom_bill_lines	独自の伝票行は最大 {n} 行です
 msg_at_most_custom_kot_lines	独自の KOT 行は最大 {n} 行です
-msg_backup_created	バックアップを作成しました
 msg_bluetooth_address_must_be_six	Bluetooth アドレスは 6 バイトでなければなりません（受け取った値: {s}）— bt:AA:BB:CC:DD:EE:FF の形式を使ってください
 msg_bluetooth_printing_is_not_supported	このシステムでは Bluetooth 印刷に対応していません
 msg_bluetooth_write_failed_for_pair	{mac} への Bluetooth 書き込みに失敗しました — プリンターをペアリングし、Android が「付近のデバイス」の許可を求めたら許可して、もう一度印刷してください
@@ -2608,7 +2613,7 @@ settings_side_menu_title	サイドバー
 act_setup_loaded	セットアップファイルを読み込みました
 act_setup_undone	セットアップの取り込みを元に戻しました
 setup_files_title	店舗セットアップファイル
-setup_files_help	サインインせずに店舗のセットアップを端末間で移せます：メニュー、価格、写真、テーブル、スタッフ（PINは含みません）、設定。伝票や支払いは含みません。
+setup_files_help	サインインせずに店舗のセットアップを端末間で移せます：メニュー、価格、写真、テーブル、スタッフ（PINは含みません）、設定、そして伝票・KOT・WhatsAppの形式と各印刷レイアウト（プリンター自体は含みません）。伝票や支払いは含みません。
 setup_save_btn	店舗のセットアップをファイルに保存…
 setup_help_btn	セットアップ支援用のコピーを送る…
 setup_load_btn	セットアップファイルを読み込む…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	{who} が用意した「{shop}」のセットアップ�
 setup_load_it	読み込む
 setup_copy_opened	{shop} のセットアップコピーを開きました。PIN を決めて変更し、設定 → バックアップ でファイルに保存してください。
 setup_copy_name	{shop}（セットアップコピー）
+setup_not_copy_open	これは店舗セットアップファイルで、セットアップコピーではありません。このファイルから店舗を始めるには、「サーバー」（この端末にすでに店舗がある場合は「新規サーバー作成」）をタップし、次の画面で「セットアップファイルを読み込む…」をタップしてください。
 setup_kind_unit	単位
 setup_kind_conversion	単位換算
 setup_kind_tax_rate	税率
@@ -2684,6 +2690,8 @@ setup_set_pay	支払い
 setup_set_shop	店名とロゴ
 setup_set_screens	画面とサイドバー
 setup_set_other	その他の設定
+setup_set_print	印刷レイアウト
+setup_print_only	印刷設定のみ
 pin_hint_old_or_new	オーナー PIN がクラウドから戻りました：入力するか、新しい PIN を決めてください
 msg_setup_photo_damaged	セットアップファイル内の写真が壊れています。ファイルをもう一度もらってください。
 msg_setup_copy_no_tills	セットアップコピーには追加レジを作れません。

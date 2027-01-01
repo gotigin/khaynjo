@@ -199,7 +199,7 @@ sms_bill_default	شكرًا لزيارتك {shop}. الفاتورة {bill_no}، 
 sms_format_note	تُرسل كرسالة نصية من هاتف SMS الخاص بالمتجر إلى رقم العميل. اكتب نصك الخاص أو احتفظ بهذا النص؛ اضغط على حقل لإضافته.
 sms_format_ph	نص رسالة SMS للفاتورة
 sms_count_line	كل فاتورة تستخدم {n} رسالة SMS: {used} حرفًا، والرسالة الواحدة تتسع لـ {per}.
-sms_no_gateway	لم يُقرن أي هاتف SMS بعد. اقرنه من الإعدادات ← SMS؛ ثم يمكن للكاشير تحديد SMS.
+sms_no_gateway	لم يُقرن أي هاتف SMS بعد. اقرنه من الإعدادات ← {section}؛ ثم يمكن للكاشير تحديد SMS.
 sms_format_reset_done	رسالة الفاتورة تستخدم النص الجاهز مرة أخرى
 sms_send_bill	إرسال SMS
 sms_bill_waits	رسالة الفاتورة تنتظر: هاتف SMS لا يستجيب
@@ -626,6 +626,7 @@ history_after_hours	بعد الساعات
 history_hours_ph	ساعات (1-168، الافتراضي 4)
 history_hours_save	حفظ الساعات
 history_clear_now	مسح السجل الآن
+history_clear_confirm	يحذف هذا كل عملية بيع وفاتورة وKOT ومصروف في هذا المتجر. تبقى القائمة والموظفون والإعدادات والعملاء (احذف العملاء التجريبيين في العملاء). اضغط مسح السجل الآن مرة أخرى خلال 10 ثوانٍ للتنفيذ.
 history_hours_saved	تم حفظ ساعات السجل
 rollup	تجميع
 save_brand	احفظ العلامة
@@ -653,6 +654,10 @@ backup_auto_none	نسخ احتياطي تلقائي يوميًا — الأول 
 backup_copy_to	تذهب نسخ أيضًا إلى {dir}.
 backup_store_note	هذا تطبيق Microsoft Store: إلغاء تثبيته يحذف هذا المتجر ونسخه الاحتياطية من هذا الكمبيوتر. للاحتفاظ بنسخة في مكان آخر، استخدم «انسخ النسخ الاحتياطية إلى مجلد أيضًا…».
 backup_copy_btn	انسخ النسخ الاحتياطية إلى مجلد أيضًا…
+open_backups_folder	افتح مجلد النسخ الاحتياطية
+backup_created_at	تم إنشاء نسخة احتياطية: {path}
+server_removed_backup_kept	أُزيل الخادم. حُفظت نسخة احتياطية كاملة منه في {path} — «استعد النسخة الاحتياطية» يعيده.
+remove_server_backup_failed	لم يُزَل أي شيء: تعذّر حفظ نسخة احتياطية من هذا الخادم ({error}).
 autostart_off	ابدأ مع هذا الحاسوب
 autostart_on	يبدأ مع هذا الحاسوب ✓ — اضغط للإيقاف
 autostart_done_on	يفتح التطبيق الآن عند تشغيل هذا الحاسوب — يعود الخادم بعد انقطاع الكهرباء.
@@ -1335,6 +1340,7 @@ kot_copy_from	نسخ من
 kot_copy_from_help	ينسخ حجم كل سطر ووزنه ومحاذاته من ذلك النوع إلى هذا النوع. يحتفظ هذا النوع بلافتته وبادئة العناصر والشطب الخاصة به. احفظ تنسيق KOT للاحتفاظ به.
 msg_storage_not_ready	قاعدة البيانات غير جاهزة
 msg_storage_restart	قاعدة البيانات غير جاهزة — أعد تشغيل التطبيق
+msg_trading_history_cleared	تم مسح سجل المعاملات
 msg_staff_name_needed	اكتب اسم الموظف أو معرف الدخول، أو اختر من القائمة
 msg_username_shared	عدة أشخاص يتشاركون معرف الدخول نفسه — صحّح بيانات الدخول في «الفريق»
 msg_several_named	يوجد أكثر من شخص باسم “{name}” — اختر من القائمة أو استخدم معرف الدخول
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	خدمة الطباعة في Android متاح�
 msg_area_order_saved	تم حفظ ترتيب المناطق
 msg_at_most_custom_bill_lines	{n} أسطر مخصصة في الفاتورة كحد أقصى
 msg_at_most_custom_kot_lines	{n} أسطر مخصصة في KOT كحد أقصى
-msg_backup_created	تم إنشاء النسخة الاحتياطية
 msg_bluetooth_address_must_be_six	يجب أن يكون عنوان Bluetooth ستة بايتات (وصل {s}) — استخدم bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	الطباعة عبر Bluetooth غير مدعومة على هذا النظام
 msg_bluetooth_write_failed_for_pair	فشل الإرسال عبر Bluetooth إلى {mac} — اقرن الطابعة، وإذا طلب Android السماح بـ«الأجهزة المجاورة» فاسمح بها واطبع مجدداً
@@ -2608,7 +2613,7 @@ settings_side_menu_title	الشريط الجانبي
 act_setup_loaded	تم تحميل ملف الإعداد
 act_setup_undone	تم التراجع عن استيراد الإعداد
 setup_files_title	ملف إعداد المتجر
-setup_files_help	انقل إعداد المتجر بين الأجهزة دون تسجيل الدخول إليه: القائمة والأسعار والصور والطاولات والموظفون (دون رموز PIN الخاصة بهم أبدًا) والإعدادات. لا يشمل الفواتير أو المدفوعات أبدًا.
+setup_files_help	انقل إعداد المتجر بين الأجهزة دون تسجيل الدخول إليه: القائمة والأسعار والصور والطاولات والموظفون (دون رموز PIN الخاصة بهم أبدًا) والإعدادات، وتنسيقات الفاتورة وKOT وWhatsApp مع تخطيط كل طباعة (دون الطابعات نفسها أبدًا). لا يشمل الفواتير أو المدفوعات أبدًا.
 setup_save_btn	احفظ إعداد المتجر كملف…
 setup_help_btn	أرسل نسخة للمساعدة في الإعداد…
 setup_load_btn	حمّل ملف إعداد…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	تحميل إعداد “{shop}” الذي أعدّه {
 setup_load_it	حمّله
 setup_copy_opened	تم فتح نسخة إعداد {shop}. اختر رمز PIN لها، وأجرِ التغييرات، ثم احفظها كملف في الإعدادات → نسخة احتياطية.
 setup_copy_name	{shop} (نسخة إعداد)
+setup_not_copy_open	هذا ملف إعداد المتجر، وليس نسخة إعداد. لبدء متجر منه، اضغط خادم (أو إنشاء خادم جديد عندما يكون في هذا الجهاز متجر بالفعل)، ثم حمّل ملف إعداد… في الشاشة التالية.
 setup_kind_unit	وحدة
 setup_kind_conversion	تحويل الوحدات
 setup_kind_tax_rate	نسبة الضريبة
@@ -2684,6 +2690,8 @@ setup_set_pay	المدفوعات
 setup_set_shop	اسم المتجر والشعار
 setup_set_screens	الشاشات والشريط الجانبي
 setup_set_other	إعدادات أخرى
+setup_set_print	تخطيطات الطباعة
+setup_print_only	إعدادات الطباعة فقط
 pin_hint_old_or_new	عاد رمز PIN للمالك من السحابة: أدخله، أو اختر رمزًا جديدًا
 msg_setup_photo_damaged	صورة في ملف الإعداد تالفة. اطلب الملف مرة أخرى.
 msg_setup_copy_no_tills	لا يمكن أن تحتوي نسخة الإعداد على كاونترات إضافية.

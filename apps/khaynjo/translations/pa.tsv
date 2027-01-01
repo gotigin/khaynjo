@@ -199,7 +199,7 @@ sms_bill_default	{shop} ਆਉਣ ਲਈ ਧੰਨਵਾਦ। ਬਿੱਲ {bil
 sms_format_note	ਦੁਕਾਨ ਦੇ SMS ਫ਼ੋਨ ਤੋਂ ਗਾਹਕ ਦੇ ਨੰਬਰ 'ਤੇ ਟੈਕਸਟ ਸੁਨੇਹੇ ਵਜੋਂ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ। ਆਪਣਾ ਟੈਕਸਟ ਲਿਖੋ ਜਾਂ ਇਹੀ ਰੱਖੋ; ਜੋੜਨ ਲਈ ਕੋਈ ਖੇਤਰ ਦਬਾਓ।
 sms_format_ph	ਤੁਹਾਡਾ ਬਿੱਲ SMS ਟੈਕਸਟ
 sms_count_line	ਹਰ ਬਿੱਲ ਵਿੱਚ {n} SMS ਲੱਗਦੇ ਹਨ: {used} ਅੱਖਰ, ਇੱਕ SMS ਵਿੱਚ {per} ਆਉਂਦੇ ਹਨ।
-sms_no_gateway	ਅਜੇ ਕੋਈ SMS ਫ਼ੋਨ ਜੋੜਿਆ ਨਹੀਂ ਗਿਆ। ਸੈਟਿੰਗਾਂ → SMS ਵਿੱਚ ਜੋੜੋ; ਫਿਰ ਕਾਊਂਟਰ SMS ਚੁਣ ਸਕਦਾ ਹੈ।
+sms_no_gateway	ਅਜੇ ਕੋਈ SMS ਫ਼ੋਨ ਜੋੜਿਆ ਨਹੀਂ ਗਿਆ। ਸੈਟਿੰਗਾਂ → {section} ਵਿੱਚ ਜੋੜੋ; ਫਿਰ ਕਾਊਂਟਰ SMS ਚੁਣ ਸਕਦਾ ਹੈ।
 sms_format_reset_done	ਬਿੱਲ SMS ਫਿਰ ਤੋਂ ਤਿਆਰ ਟੈਕਸਟ ਵਰਤਦਾ ਹੈ
 sms_send_bill	SMS ਭੇਜੋ
 sms_bill_waits	ਬਿੱਲ SMS ਰੁਕਿਆ ਹੈ: SMS ਫ਼ੋਨ ਜਵਾਬ ਨਹੀਂ ਦੇ ਰਿਹਾ
@@ -626,6 +626,7 @@ history_after_hours	ਘੰਟਿਆਂ ਬਾਅਦ
 history_hours_ph	ਘੰਟੇ (1–168, ਮੂਲ 4)
 history_hours_save	ਘੰਟੇ ਸਾਂਭੋ
 history_clear_now	ਇਤਿਹਾਸ ਹੁਣੇ ਸਾਫ਼ ਕਰੋ
+history_clear_confirm	ਇਹ ਇਸ ਦੁਕਾਨ ਦੀ ਹਰ ਵਿਕਰੀ, ਬਿੱਲ, KOT ਅਤੇ ਖਰਚ ਮਿਟਾ ਦਿੰਦਾ ਹੈ। ਮੀਨੂ, ਸਟਾਫ਼, ਸੈਟਿੰਗਾਂ ਅਤੇ ਪਾਰਟੀਆਂ ਬਣੀਆਂ ਰਹਿੰਦੀਆਂ ਹਨ (ਡੈਮੋ ਗਾਹਕ ਪਾਰਟੀਆਂ ਵਿੱਚ ਹਟਾਓ)। ਅਜਿਹਾ ਕਰਨ ਲਈ 10 ਸਕਿੰਟਾਂ ਦੇ ਅੰਦਰ ਦੁਬਾਰਾ "ਇਤਿਹਾਸ ਹੁਣੇ ਸਾਫ਼ ਕਰੋ" ਦਬਾਓ।
 history_hours_saved	ਇਤਿਹਾਸ ਦੇ ਘੰਟੇ ਸਾਂਭੇ
 rollup	ਰੋਲ-ਅੱਪ
 save_brand	ਬ੍ਰਾਂਡ ਸੇਵ ਕਰੋ
@@ -653,6 +654,10 @@ backup_auto_none	ਹਰ ਰੋਜ਼ ਆਪਣੇ-ਆਪ ਬੈਕਅੱਪ — 
 backup_copy_to	ਕਾਪੀਆਂ {dir} ਵਿੱਚ ਵੀ ਜਾਂਦੀਆਂ ਹਨ।
 backup_store_note	ਇਹ Microsoft Store ਵਾਲੀ ਐਪ ਹੈ: ਇਸਨੂੰ ਅਣਇੰਸਟਾਲ ਕਰਨ ਨਾਲ ਇਹ ਦੁਕਾਨ ਅਤੇ ਇਸਦੇ ਬੈਕਅੱਪ ਇਸ ਕੰਪਿਊਟਰ ਤੋਂ ਮਿਟ ਜਾਂਦੇ ਹਨ। ਕਿਤੇ ਹੋਰ ਕਾਪੀ ਰੱਖਣ ਲਈ, ਬੈਕਅੱਪ ਇੱਕ ਫੋਲਡਰ ਵਿੱਚ ਵੀ ਕਾਪੀ ਕਰੋ… ਵਰਤੋ।
 backup_copy_btn	ਬੈਕਅੱਪ ਇੱਕ ਫੋਲਡਰ ਵਿੱਚ ਵੀ ਕਾਪੀ ਕਰੋ…
+open_backups_folder	ਬੈਕਅਪ ਫੋਲਡਰ ਖੋਲ੍ਹੋ
+backup_created_at	ਬੈਕਅਪ ਬਣਾਇਆ ਗਿਆ: {path}
+server_removed_backup_kept	ਸਰਵਰ ਹਟਾ ਦਿੱਤਾ ਗਿਆ। ਇਸਦਾ ਪੂਰਾ ਬੈਕਅਪ {path} ਵਿੱਚ ਰੱਖਿਆ ਗਿਆ ਹੈ — «ਬੈਕਅਪ ਵਾਪਸ ਲਿਆਓ» ਇਸਨੂੰ ਵਾਪਸ ਲੈ ਆਉਂਦਾ ਹੈ।
+remove_server_backup_failed	ਕੁਝ ਵੀ ਨਹੀਂ ਹਟਾਇਆ ਗਿਆ: ਇਸ ਸਰਵਰ ਦਾ ਬੈਕਅਪ ਨਹੀਂ ਰੱਖਿਆ ਜਾ ਸਕਿਆ ({error})।
 autostart_off	ਇਸ ਕੰਪਿਊਟਰ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ
 autostart_on	ਇਸ ਕੰਪਿਊਟਰ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ ✓ — ਬੰਦ ਕਰਨ ਲਈ ਦਬਾਓ
 autostart_done_on	ਹੁਣ ਕੰਪਿਊਟਰ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹੀ ਐਪ ਖੁੱਲ੍ਹੇਗੀ — ਬਿਜਲੀ ਜਾਣ ਤੋਂ ਬਾਅਦ ਵੀ ਦੁਕਾਨ ਦਾ ਸਰਵਰ ਮੁੜ ਚੱਲੇਗਾ।
@@ -1335,6 +1340,7 @@ kot_copy_from	ਇਸ ਤੋਂ ਕਾਪੀ ਕਰੋ
 kot_copy_from_help	ਉਸ ਕਿਸਮ ਦੀ ਹਰ ਲਾਈਨ ਦਾ ਆਕਾਰ, ਮੋਟਾਈ ਅਤੇ ਇਕਸਾਰਤਾ ਇਸ ਵਿੱਚ ਕਾਪੀ ਕਰਦਾ ਹੈ। ਇਹ ਕਿਸਮ ਆਪਣਾ ਬੈਨਰ, ਆਈਟਮ ਅਗੇਤਰ ਅਤੇ ਕੱਟੀ ਲਕੀਰ ਰੱਖਦੀ ਹੈ। ਰੱਖਣ ਲਈ KOT ਫਾਰਮੈਟ ਸੇਵ ਕਰੋ।
 msg_storage_not_ready	ਸਟੋਰੇਜ ਤਿਆਰ ਨਹੀਂ
 msg_storage_restart	ਸਟੋਰੇਜ ਤਿਆਰ ਨਹੀਂ — ਐਪ ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ
+msg_trading_history_cleared	ਵਪਾਰ ਦਾ ਇਤਿਹਾਸ ਸਾਫ਼ ਹੋ ਗਿਆ
 msg_staff_name_needed	ਸਟਾਫ਼ ਦਾ ਨਾਂ ਜਾਂ ਲਾਗਇਨ ਆਈਡੀ ਲਿਖੋ, ਜਾਂ ਸੂਚੀ ਵਿੱਚੋਂ ਚੁਣੋ
 msg_username_shared	ਕਈ ਲੋਕਾਂ ਦੀ ਇੱਕੋ ਲਾਗਇਨ ਆਈਡੀ ਹੈ — «ਟੀਮ» ਵਿੱਚ ਲਾਗਇਨ ਠੀਕ ਕਰੋ
 msg_several_named	“{name}” ਨਾਂ ਦੇ ਕਈ ਲੋਕ ਹਨ — ਸੂਚੀ ਵਿੱਚੋਂ ਚੁਣੋ ਜਾਂ ਉਨ੍ਹਾਂ ਦੀ ਲਾਗਇਨ ਆਈਡੀ ਵਰਤੋ
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Android ਪ੍ਰਿੰਟ ਸੇਵਾ ਸਿ
 msg_area_order_saved	ਖੇਤਰਾਂ ਦਾ ਕ੍ਰਮ ਸੇਵ ਹੋ ਗਿਆ
 msg_at_most_custom_bill_lines	ਵੱਧ ਤੋਂ ਵੱਧ {n} ਆਪਣੀਆਂ ਬਿੱਲ ਲਾਈਨਾਂ
 msg_at_most_custom_kot_lines	ਵੱਧ ਤੋਂ ਵੱਧ {n} ਆਪਣੀਆਂ KOT ਲਾਈਨਾਂ
-msg_backup_created	ਬੈਕਅਪ ਬਣ ਗਿਆ
 msg_bluetooth_address_must_be_six	Bluetooth ਪਤਾ ਛੇ ਬਾਈਟ ਦਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ (ਮਿਲਿਆ {s}) — bt:AA:BB:CC:DD:EE:FF ਵਰਤੋ
 msg_bluetooth_printing_is_not_supported	ਇਸ ਸਿਸਟਮ 'ਤੇ Bluetooth ਛਪਾਈ ਨਹੀਂ ਚੱਲਦੀ
 msg_bluetooth_write_failed_for_pair	{mac} ਲਈ Bluetooth ਲਿਖਣਾ ਨਾਕਾਮ — ਪ੍ਰਿੰਟਰ ਜੋੜੋ, ਅਤੇ ਜੇ Android “ਨੇੜਲੇ ਡਿਵਾਈਸ” ਦੀ ਇਜਾਜ਼ਤ ਮੰਗੇ ਤਾਂ ਇਜਾਜ਼ਤ ਦਿਓ ਅਤੇ ਫਿਰ ਛਾਪੋ
@@ -2608,7 +2613,7 @@ settings_side_menu_title	ਸਾਈਡਬਾਰ
 act_setup_loaded	ਸੈੱਟਅੱਪ ਫ਼ਾਈਲ ਲੋਡ ਹੋਈ
 act_setup_undone	ਸੈੱਟਅੱਪ ਇੰਪੋਰਟ ਵਾਪਸ ਲਿਆ
 setup_files_title	ਦੁਕਾਨ ਸੈੱਟਅੱਪ ਫ਼ਾਈਲ
-setup_files_help	ਦੁਕਾਨ ਵਿੱਚ ਸਾਈਨ ਇਨ ਕੀਤੇ ਬਿਨਾਂ ਉਸਦਾ ਸੈੱਟਅੱਪ ਇੱਕ ਡਿਵਾਈਸ ਤੋਂ ਦੂਜੀ ਤੇ ਲੈ ਜਾਓ: ਮੀਨੂ, ਕੀਮਤਾਂ, ਫ਼ੋਟੋਆਂ, ਮੇਜ਼, ਸਟਾਫ਼ (ਉਨ੍ਹਾਂ ਦੇ PIN ਕਦੇ ਨਹੀਂ) ਅਤੇ ਸੈਟਿੰਗਾਂ। ਬਿੱਲ ਜਾਂ ਭੁਗਤਾਨ ਕਦੇ ਨਹੀਂ।
+setup_files_help	ਦੁਕਾਨ ਵਿੱਚ ਸਾਈਨ ਇਨ ਕੀਤੇ ਬਿਨਾਂ ਉਸਦਾ ਸੈੱਟਅੱਪ ਇੱਕ ਡਿਵਾਈਸ ਤੋਂ ਦੂਜੀ ਤੇ ਲੈ ਜਾਓ: ਮੀਨੂ, ਕੀਮਤਾਂ, ਫ਼ੋਟੋਆਂ, ਮੇਜ਼, ਸਟਾਫ਼ (ਉਨ੍ਹਾਂ ਦੇ PIN ਕਦੇ ਨਹੀਂ), ਸੈਟਿੰਗਾਂ, ਅਤੇ ਹਰ ਪ੍ਰਿੰਟ ਲੇਆਉਟ ਨਾਲ ਬਿੱਲ, KOT ਅਤੇ WhatsApp ਫ਼ਾਰਮੈਟ (ਪ੍ਰਿੰਟਰ ਖ਼ੁਦ ਕਦੇ ਨਹੀਂ)। ਬਿੱਲ ਜਾਂ ਭੁਗਤਾਨ ਕਦੇ ਨਹੀਂ।
 setup_save_btn	ਦੁਕਾਨ ਦਾ ਸੈੱਟਅੱਪ ਫ਼ਾਈਲ ਵਿੱਚ ਸੇਵ ਕਰੋ…
 setup_help_btn	ਸੈੱਟਅੱਪ ਮਦਦ ਲਈ ਕਾਪੀ ਭੇਜੋ…
 setup_load_btn	ਸੈੱਟਅੱਪ ਫ਼ਾਈਲ ਲੋਡ ਕਰੋ…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	{who} ਵੱਲੋਂ ਤਿਆਰ ਕੀਤਾ “{shop
 setup_load_it	ਲੋਡ ਕਰੋ
 setup_copy_opened	{shop} ਦੀ ਸੈੱਟਅੱਪ ਕਾਪੀ ਖੁੱਲ੍ਹ ਗਈ। ਇਸ ਲਈ PIN ਚੁਣੋ, ਤਬਦੀਲੀਆਂ ਕਰੋ, ਫਿਰ ਸੈਟਿੰਗਾਂ → ਬੈਕਅੱਪ ਵਿੱਚ ਉਨ੍ਹਾਂ ਨੂੰ ਫ਼ਾਈਲ ਵਿੱਚ ਸੇਵ ਕਰੋ।
 setup_copy_name	{shop} (ਸੈੱਟਅੱਪ ਕਾਪੀ)
+setup_not_copy_open	ਇਹ ਦੁਕਾਨ ਸੈੱਟਅੱਪ ਫ਼ਾਈਲ ਹੈ, ਸੈੱਟਅੱਪ ਕਾਪੀ ਨਹੀਂ। ਇਸ ਤੋਂ ਦੁਕਾਨ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਸਰਵਰ (ਜਾਂ ਜੇ ਇਸ ਡਿਵਾਈਸ ਤੇ ਪਹਿਲਾਂ ਹੀ ਦੁਕਾਨ ਹੈ ਤਾਂ ਨਵਾਂ ਸਰਵਰ ਬਣਾਓ) ਦਬਾਓ, ਫਿਰ ਅਗਲੀ ਸਕ੍ਰੀਨ ਤੇ ਸੈੱਟਅੱਪ ਫ਼ਾਈਲ ਲੋਡ ਕਰੋ… ਦਬਾਓ।
 setup_kind_unit	ਇਕਾਈ
 setup_kind_conversion	ਇਕਾਈ ਬਦਲਾਅ
 setup_kind_tax_rate	ਟੈਕਸ ਦਰ
@@ -2684,6 +2690,8 @@ setup_set_pay	ਭੁਗਤਾਨ
 setup_set_shop	ਦੁਕਾਨ ਦਾ ਨਾਂ ਅਤੇ ਲੋਗੋ
 setup_set_screens	ਸਕ੍ਰੀਨਾਂ ਅਤੇ ਸਾਈਡਬਾਰ
 setup_set_other	ਹੋਰ ਸੈਟਿੰਗਾਂ
+setup_set_print	ਪ੍ਰਿੰਟ ਲੇਆਉਟ
+setup_print_only	ਸਿਰਫ਼ ਪ੍ਰਿੰਟ ਸੈਟਿੰਗਾਂ
 pin_hint_old_or_new	ਤੁਹਾਡਾ ਮਾਲਕ PIN ਕਲਾਊਡ ਤੋਂ ਵਾਪਸ ਆ ਗਿਆ: ਉਹ ਪਾਓ, ਜਾਂ ਨਵਾਂ ਚੁਣੋ
 msg_setup_photo_damaged	ਸੈੱਟਅੱਪ ਫ਼ਾਈਲ ਦੀ ਇੱਕ ਫ਼ੋਟੋ ਖ਼ਰਾਬ ਹੈ। ਫ਼ਾਈਲ ਦੁਬਾਰਾ ਮੰਗੋ।
 msg_setup_copy_no_tills	ਸੈੱਟਅੱਪ ਕਾਪੀ ਵਿੱਚ ਵਾਧੂ ਟਿੱਲ ਨਹੀਂ ਹੋ ਸਕਦੇ।

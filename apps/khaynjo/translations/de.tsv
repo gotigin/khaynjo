@@ -199,7 +199,7 @@ sms_bill_default	Danke für Ihren Besuch bei {shop}. Rechnung {bill_no}, gesamt 
 sms_format_note	Wird als SMS vom SMS-Telefon des Geschäfts an die Nummer des Kunden gesendet. Schreiben Sie Ihren eigenen Text oder behalten Sie diesen; tippen Sie auf ein Feld, um es einzufügen.
 sms_format_ph	Ihr Rechnungs-SMS-Text
 sms_count_line	Jede Rechnung braucht {n} SMS: {used} Zeichen, eine SMS fasst {per}.
-sms_no_gateway	Noch kein SMS-Telefon gekoppelt. Koppeln Sie es unter Einstellungen → SMS; dann kann die Kasse SMS ankreuzen.
+sms_no_gateway	Noch kein SMS-Telefon gekoppelt. Koppeln Sie es unter Einstellungen → {section}; dann kann die Kasse SMS ankreuzen.
 sms_format_reset_done	Die Rechnungs-SMS nutzt wieder den vorgefertigten Text
 sms_send_bill	SMS senden
 sms_bill_waits	die Rechnungs-SMS wartet: das SMS-Telefon antwortet nicht
@@ -626,6 +626,7 @@ history_after_hours	Nach Geschäftszeiten
 history_hours_ph	Stunden (1–168, Standard 4)
 history_hours_save	Stunden speichern
 history_clear_now	Verlauf jetzt löschen
+history_clear_confirm	Dies löscht jeden Verkauf, jede Rechnung, jeden KOT und jede Ausgabe in diesem Geschäft. Menü, Personal, Einstellungen und Konten bleiben erhalten (Demo-Kunden unter Konten entfernen). Tippen Sie innerhalb von 10 Sekunden erneut auf Verlauf jetzt löschen, um es auszuführen.
 history_hours_saved	Stundeneinstellungen für den Verlauf gespeichert
 rollup	Zusammenfassung
 save_brand	Marke speichern
@@ -653,6 +654,10 @@ backup_auto_none	Täglich automatisch gesichert – die erste Sicherung läuft g
 backup_copy_to	Kopien gehen auch nach {dir}.
 backup_store_note	Dies ist die Microsoft Store-App: Beim Deinstallieren werden dieses Geschäft und seine Sicherungen von diesem Computer gelöscht. Um eine Kopie woanders aufzubewahren, nutzen Sie „Sicherungen auch in einen Ordner kopieren…“.
 backup_copy_btn	Sicherungen auch in einen Ordner kopieren…
+open_backups_folder	Sicherungsordner öffnen
+backup_created_at	Sicherung erstellt: {path}
+server_removed_backup_kept	Server entfernt. Eine vollständige Sicherung davon wurde in {path} aufbewahrt — „Sicherung wiederherstellen“ holt ihn zurück.
+remove_server_backup_failed	Nichts wurde entfernt: Von diesem Server konnte keine Sicherung aufbewahrt werden ({error}).
 autostart_off	Mit diesem Computer starten
 autostart_on	Startet mit diesem Computer ✓ – zum Beenden tippen
 autostart_done_on	Die App öffnet sich jetzt beim Start dieses Computers – der Server ist nach einem Stromausfall wieder da.
@@ -1335,6 +1340,7 @@ kot_copy_from	Kopieren von
 kot_copy_from_help	Kopiert Größe, Stärke und Ausrichtung jeder Zeile von dieser Art in diese. Diese Art behält ihr eigenes Banner, Artikelpräfix und Durchstreichen. KOT-Format speichern, um es zu behalten.
 msg_storage_not_ready	Speicher nicht bereit
 msg_storage_restart	Speicher nicht bereit — App neu starten
+msg_trading_history_cleared	Verkaufsverlauf gelöscht
 msg_staff_name_needed	Mitarbeiternamen oder Benutzernamen eingeben oder aus der Liste wählen
 msg_username_shared	Mehrere Personen haben diesen Benutzernamen — Anmeldungen unter «Team» korrigieren
 msg_several_named	Mehrere Personen heißen „{name}“ — aus der Liste wählen oder den Benutzernamen verwenden
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Den Android-Druckdienst gibt es nur auf Androi
 msg_area_order_saved	Reihenfolge der Bereiche gespeichert
 msg_at_most_custom_bill_lines	Höchstens {n} eigene Rechnungszeilen
 msg_at_most_custom_kot_lines	Höchstens {n} eigene KOT-Zeilen
-msg_backup_created	Sicherung erstellt
 msg_bluetooth_address_must_be_six	Bluetooth-Adresse muss sechs Bytes haben (erhalten: {s}) — bt:AA:BB:CC:DD:EE:FF verwenden
 msg_bluetooth_printing_is_not_supported	Bluetooth-Druck wird auf diesem System nicht unterstützt
 msg_bluetooth_write_failed_for_pair	Bluetooth-Schreiben an {mac} fehlgeschlagen — Drucker koppeln; wenn Android nach „Geräte in der Nähe“ fragt, erlauben und erneut drucken
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Seitenleiste
 act_setup_loaded	Einrichtungsdatei geladen
 act_setup_undone	Einrichtungsimport rückgängig gemacht
 setup_files_title	Einrichtungsdatei des Geschäfts
-setup_files_help	Die Einrichtung eines Geschäfts zwischen Geräten übertragen, ohne sich dort anzumelden: Speisekarte, Preise, Fotos, Tische, Personal (nie deren PINs) und Einstellungen. Nie Rechnungen oder Zahlungen.
+setup_files_help	Die Einrichtung eines Geschäfts zwischen Geräten übertragen, ohne sich dort anzumelden: Speisekarte, Preise, Fotos, Tische, Personal (nie deren PINs), Einstellungen sowie Rechnungs-, KOT- und WhatsApp-Format mit jedem Drucklayout (nie die Drucker selbst). Nie Rechnungen oder Zahlungen.
 setup_save_btn	Einrichtung als Datei speichern…
 setup_help_btn	Kopie für Einrichtungshilfe senden…
 setup_load_btn	Einrichtungsdatei laden…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Die Einrichtung von „{shop}“ laden, vorbereitet von 
 setup_load_it	Laden
 setup_copy_opened	Einrichtungskopie von {shop} geöffnet. Wählen Sie dafür eine PIN, nehmen Sie die Änderungen vor und speichern Sie sie dann unter Einstellungen → Sicherung als Datei.
 setup_copy_name	{shop} (Einrichtungskopie)
+setup_not_copy_open	Dies ist eine Einrichtungsdatei des Geschäfts, keine Einrichtungskopie. Um daraus ein Geschäft zu starten, tippen Sie auf Servermodus (oder auf Neuen Server erstellen, wenn dieses Gerät bereits ein Geschäft hat) und dann auf dem nächsten Bildschirm auf Einrichtungsdatei laden….
 setup_kind_unit	Einheit
 setup_kind_conversion	Einheitenumrechnung
 setup_kind_tax_rate	Steuersatz
@@ -2684,6 +2690,8 @@ setup_set_pay	Zahlungen
 setup_set_shop	Name und Logo des Geschäfts
 setup_set_screens	Bildschirme und Seitenleiste
 setup_set_other	weitere Einstellungen
+setup_set_print	Drucklayouts
+setup_print_only	Nur Druckeinstellungen
 pin_hint_old_or_new	Ihre Inhaber-PIN kam aus der Cloud zurück: Geben Sie sie ein oder wählen Sie eine neue
 msg_setup_photo_damaged	Ein Foto in der Einrichtungsdatei ist beschädigt. Fordern Sie die Datei erneut an.
 msg_setup_copy_no_tills	Eine Einrichtungskopie kann keine zusätzlichen Kassen haben.

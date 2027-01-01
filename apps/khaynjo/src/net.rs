@@ -196,6 +196,10 @@ pub enum RunningAction {
         delta_milli: i64,
         #[serde(default)]
         area: String,
+        /// The kitchen the till remembers, for a new line whose dish has no
+        /// menu station. An older till sends none.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        station_id: Option<String>,
     },
     /// Seat unsent cart lines onto a table as pending (pick-table / change).
     SeatPending {
@@ -337,6 +341,7 @@ mod running_action_reload_tests {
             product_id: "p".into(),
             delta_milli: -1000,
             area: String::new(),
+            station_id: None,
         }));
         assert!(running_action_skips_full_reload(&RunningAction::HoldLine {
             line_id: "l".into(),
@@ -1902,10 +1907,17 @@ pub fn apply_running_action(
             product_id,
             delta_milli,
             area,
+            station_id,
         } => {
-            let product = store
+            let mut product = store
                 .get_product(product_id)?
                 .ok_or_else(|| "Missing item".to_string())?;
+            if product.station_id.trim().is_empty()
+                && let Some(sid) = station_id.as_deref().map(str::trim).filter(|s| !s.is_empty())
+                && store.list_stations()?.iter().any(|s| s.id == sid)
+            {
+                product.station_id = sid.to_string();
+            }
             store.bump_pending_product(table_id, &product, *delta_milli, area, actor)?;
             Ok(RunningDone::none())
         }

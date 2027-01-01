@@ -199,7 +199,7 @@ sms_bill_default	{shop}ની મુલાકાત લેવા બદલ આ�
 sms_format_note	દુકાનના SMS ફોનથી ગ્રાહકના નંબર પર ટેક્સ્ટ મેસેજ તરીકે મોકલાય છે. તમારો પોતાનો ટેક્સ્ટ લખો અથવા આ જ રાખો; ઉમેરવા માટે ફીલ્ડ પર ટૅપ કરો.
 sms_format_ph	તમારો બિલ SMS ટેક્સ્ટ
 sms_count_line	દરેક બિલમાં {n} SMS વપરાય છે: {used} અક્ષર, એક SMS માં {per} સમાય છે.
-sms_no_gateway	હજી કોઈ SMS ફોન જોડાયો નથી. સેટિંગ્સ → SMS માં જોડો; પછી કાઉન્ટર SMS પસંદ કરી શકે.
+sms_no_gateway	હજી કોઈ SMS ફોન જોડાયો નથી. સેટિંગ્સ → {section} માં જોડો; પછી કાઉન્ટર SMS પસંદ કરી શકે.
 sms_format_reset_done	બિલ SMS ફરી તૈયાર ટેક્સ્ટ વાપરે છે
 sms_send_bill	SMS મોકલો
 sms_bill_waits	બિલ SMS રાહ જુએ છે: SMS ફોન જવાબ આપતો નથી
@@ -626,6 +626,7 @@ history_after_hours	કલાકો પછી
 history_hours_ph	કલાક (1–168, મૂળ 4)
 history_hours_save	કલાક સાચવો
 history_clear_now	ઇતિહાસ હમણાં સાફ કરો
+history_clear_confirm	આ આ દુકાનના દરેક વેચાણ, બિલ, KOT અને ખર્ચ કાઢી નાખે છે. મેનૂ, કર્મચારી, સેટિંગ્સ અને પાર્ટી રહે છે (ડેમો ગ્રાહકો પાર્ટીમાંથી દૂર કરો). આ કરવા માટે 10 સેકન્ડમાં ફરીથી ઇતિહાસ હમણાં સાફ કરો ટૅપ કરો.
 history_hours_saved	ઇતિહાસના કલાક સાચવ્યા
 rollup	રોલ-અપ
 save_brand	બ્રાન્ડ સાચવો
@@ -653,6 +654,10 @@ backup_auto_none	દરરોજ આપમેળે બેકઅપ — પહ�
 backup_copy_to	નકલો {dir} માં પણ જાય છે.
 backup_store_note	આ Microsoft Store ઍપ છે: તેને અનઇન્સ્ટૉલ કરવાથી આ દુકાન અને તેના બેકઅપ આ કમ્પ્યુટરમાંથી ડિલીટ થઈ જશે. બીજે ક્યાંક કૉપિ રાખવા માટે, "બેકઅપ એક ફોલ્ડરમાં પણ કૉપિ કરો…" વાપરો.
 backup_copy_btn	બેકઅપ એક ફોલ્ડરમાં પણ કૉપિ કરો…
+open_backups_folder	બૅકઅપ ફોલ્ડર ખોલો
+backup_created_at	બૅકઅપ બનાવ્યો: {path}
+server_removed_backup_kept	સર્વર દૂર કર્યું. તેનો પૂરો બૅકઅપ {path} માં રાખવામાં આવ્યો છે — બૅકઅપ પાછો લાવો તેને પાછું લાવે છે.
+remove_server_backup_failed	કંઈ દૂર થયું નથી: આ સર્વરનો બૅકઅપ રાખી શકાયો નથી ({error}).
 autostart_off	આ કમ્પ્યુટર સાથે શરૂ કરો
 autostart_on	આ કમ્પ્યુટર સાથે શરૂ થાય છે ✓ — બંધ કરવા દબાવો
 autostart_done_on	હવે કમ્પ્યુટર શરૂ થતાં જ એપ ખુલશે — વીજળી જાય પછી પણ દુકાનનું સર્વર ફરી ચાલુ થશે.
@@ -1335,6 +1340,7 @@ kot_copy_from	આમાંથી કૉપિ કરો
 kot_copy_from_help	તે પ્રકારની દરેક લાઇનનું કદ, જાડાઈ અને ગોઠવણી આમાં કૉપિ કરે છે. આ પ્રકાર પોતાનું બેનર, આઇટમ ઉપસર્ગ અને છેકો રાખે છે. રાખવા માટે KOT ફોર્મેટ સાચવો.
 msg_storage_not_ready	સ્ટોરેજ તૈયાર નથી
 msg_storage_restart	સ્ટોરેજ તૈયાર નથી — ઍપ ફરી શરૂ કરો
+msg_trading_history_cleared	વેપાર ઇતિહાસ સાફ થયો
 msg_staff_name_needed	કર્મચારીનું નામ કે લૉગિન આઈડી લખો, અથવા યાદીમાંથી પસંદ કરો
 msg_username_shared	એક જ લૉગિન આઈડી ઘણા લોકોનું છે — «ટીમ»માં લૉગિન સુધારો
 msg_several_named	“{name}” નામના ઘણા લોકો છે — યાદીમાંથી પસંદ કરો અથવા તેમનું લૉગિન આઈડી વાપરો
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Android પ્રિન્ટ સેવા ફ
 msg_area_order_saved	વિસ્તારોનો ક્રમ સાચવ્યો
 msg_at_most_custom_bill_lines	વધુમાં વધુ {n} કસ્ટમ બિલ લાઇન
 msg_at_most_custom_kot_lines	વધુમાં વધુ {n} કસ્ટમ KOT લાઇન
-msg_backup_created	બૅકઅપ બન્યો
 msg_bluetooth_address_must_be_six	Bluetooth સરનામું છ બાઇટનું હોવું જોઈએ (મળ્યું {s}) — bt:AA:BB:CC:DD:EE:FF વાપરો
 msg_bluetooth_printing_is_not_supported	આ સિસ્ટમ પર Bluetooth છાપકામ સપોર્ટેડ નથી
 msg_bluetooth_write_failed_for_pair	{mac} માટે Bluetooth લખાણ નિષ્ફળ — પ્રિન્ટર જોડો, અને Android “નજીકના ડિવાઇસ” માટે પરવાનગી માગે તો આપો અને ફરી છાપો
@@ -2608,7 +2613,7 @@ settings_side_menu_title	સાઇડબાર
 act_setup_loaded	સેટઅપ ફાઇલ લોડ થઈ
 act_setup_undone	સેટઅપ ઇમ્પોર્ટ પાછું લીધું
 setup_files_title	દુકાન સેટઅપ ફાઇલ
-setup_files_help	દુકાનમાં સાઇન ઇન કર્યા વિના તેનો સેટઅપ એક ડિવાઇસથી બીજા પર લઈ જાઓ: મેનુ, ભાવ, ફોટા, ટેબલ, સ્ટાફ (તેમના PIN ક્યારેય નહીં) અને સેટિંગ્સ. બિલ કે ચુકવણી ક્યારેય નહીં.
+setup_files_help	દુકાનમાં સાઇન ઇન કર્યા વિના તેનો સેટઅપ એક ડિવાઇસથી બીજા પર લઈ જાઓ: મેનુ, ભાવ, ફોટા, ટેબલ, સ્ટાફ (તેમના PIN ક્યારેય નહીં), સેટિંગ્સ અને દરેક પ્રિન્ટ લેઆઉટ સાથે બિલ, KOT અને WhatsApp ફોર્મેટ (પ્રિન્ટર પોતે ક્યારેય નહીં). બિલ કે ચુકવણી ક્યારેય નહીં.
 setup_save_btn	દુકાનનો સેટઅપ ફાઇલમાં સેવ કરો…
 setup_help_btn	સેટઅપ મદદ માટે કૉપી મોકલો…
 setup_load_btn	સેટઅપ ફાઇલ લોડ કરો…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	{who} એ તૈયાર કરેલો “{shop}” �
 setup_load_it	લોડ કરો
 setup_copy_opened	{shop} ની સેટઅપ કૉપી ખૂલી. તેના માટે PIN પસંદ કરો, ફેરફારો કરો, પછી સેટિંગ્સ → બેકઅપ માં તેમને ફાઇલમાં સેવ કરો.
 setup_copy_name	{shop} (સેટઅપ કૉપી)
+setup_not_copy_open	આ દુકાન સેટઅપ ફાઇલ છે, સેટઅપ કૉપી નથી. તેનાથી દુકાન શરૂ કરવા માટે «સર્વર» પર ટૅપ કરો (અથવા આ ઉપકરણ પર પહેલેથી દુકાન હોય તો «નવું સર્વર બનાવો»), પછી આગળની સ્ક્રીન પર «સેટઅપ ફાઇલ લોડ કરો…» પર ટૅપ કરો.
 setup_kind_unit	એકમ
 setup_kind_conversion	એકમ રૂપાંતર
 setup_kind_tax_rate	ટેક્સ દર
@@ -2684,6 +2690,8 @@ setup_set_pay	ચુકવણી
 setup_set_shop	દુકાનનું નામ અને લોગો
 setup_set_screens	સ્ક્રીન અને સાઇડબાર
 setup_set_other	બીજી સેટિંગ્સ
+setup_set_print	પ્રિન્ટ લેઆઉટ
+setup_print_only	ફક્ત પ્રિન્ટ સેટિંગ્સ
 pin_hint_old_or_new	તમારો માલિક PIN ક્લાઉડથી પાછો આવ્યો: તે નાખો, અથવા નવો પસંદ કરો
 msg_setup_photo_damaged	સેટઅપ ફાઇલનો એક ફોટો ખરાબ છે. ફાઇલ ફરીથી માંગો.
 msg_setup_copy_no_tills	સેટઅપ કૉપીમાં વધારાના ટિલ ન હોઈ શકે.

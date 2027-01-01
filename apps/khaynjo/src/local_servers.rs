@@ -334,6 +334,63 @@ pub fn ensure_unique_books_id_on_install(base: &Path, store: &Store) -> Result<b
     Ok(false)
 }
 
+/// Where a shop's last backup goes when the shop is removed: beside the
+/// `servers/` folder, so the removal (which deletes the shop's own folder,
+/// its `backups/` included) cannot take it too.
+pub fn removed_shops_dir(base: &Path) -> PathBuf {
+    base.join("removed-shops")
+}
+
+/// Before a shop is removed, keep one full backup of it (books, photos,
+/// attached files, printers) in [`removed_shops_dir`], so a removed shop can
+/// be brought back with Restore backup (owner, 2027-01-01: servers are
+/// removed and made again, and staff, printers and KOT format were lost).
+/// `open` is the shop's open books when it is the one on screen. Returns the
+/// file, or `None` when the books can't be opened at all (a damaged shop can
+/// still be removed; there is nothing readable to keep).
+pub fn keep_last_backup(
+    base: &Path,
+    server_id: &str,
+    open: Option<&Store>,
+) -> Result<Option<PathBuf>, String> {
+    let name = load_registry(base)?
+        .servers
+        .into_iter()
+        .find(|s| s.id == server_id)
+        .map(|s| s.name)
+        .unwrap_or_default();
+    let safe: String = name
+        .chars()
+        .map(|c| if c.is_alphanumeric() { c } else { '-' })
+        .collect::<String>()
+        .split('-')
+        .filter(|p| !p.is_empty())
+        .collect::<Vec<_>>()
+        .join("-");
+    let short: String = server_id.chars().take(8).collect();
+    let stem = if safe.is_empty() { short } else { format!("{safe}-{short}") };
+    let dest = removed_shops_dir(base).join(format!(
+        "{stem}-{}.sqlite3",
+        Local::now().format("%Y%m%d-%H%M%S")
+    ));
+    let opened;
+    let store = match open {
+        Some(s) => s,
+        None => {
+            let path = server_db_path(base, server_id);
+            match Store::open_path(&path) {
+                Ok(s) => {
+                    opened = s;
+                    &opened
+                }
+                Err(_) => return Ok(None),
+            }
+        }
+    };
+    store.backup_to(&dest)?;
+    Ok(Some(dest))
+}
+
 /// Drop a local server from the registry and delete its books directory.
 /// Caller must close any open `Store` on that path first (SQLite file lock),
 /// and must have passed [`assert_owner_may_delete`] (or equivalent) first.
@@ -572,6 +629,32 @@ mod tests {
         let list = list_local_servers(&base).unwrap();
         assert_eq!(tag_of(&list, &a.id), lan_a);
         assert_eq!(tag_of(&list, &b.id), "");
+        let _ = fs::remove_dir_all(base);
+    }
+
+    /// A removed shop leaves one full backup outside its own folder, and that
+    /// backup opens with the shop's name and Owner PIN (it can be restored).
+    #[test]
+    fn removing_a_shop_keeps_a_last_backup_outside_its_folder() {
+        let base = temp_base();
+        let (a, store_a) = create_local_server(&base, "Rajdhani Non-Veg").unwrap();
+        store_a.complete_owner_setup("1234").unwrap();
+        store_a.set_org_name("Rajdhani Non-Veg").unwrap();
+        drop(store_a);
+        let kept = keep_last_backup(&base, &a.id, None).unwrap().unwrap();
+        delete_local_server(&base, &a.id).unwrap();
+        assert!(!server_db_path(&base, &a.id).exists());
+        assert!(kept.is_file(), "{}", kept.display());
+        assert!(kept.starts_with(removed_shops_dir(&base)));
+        let name = kept.file_name().unwrap().to_string_lossy().into_owned();
+        assert!(name.starts_with("Rajdhani-Non-Veg-"), "{name}");
+        let back = Store::open_path(&kept).unwrap();
+        assert!(back.authenticate_owner_pin("1234").unwrap().is_some());
+        // A shop whose books can't be opened can still go, with nothing kept.
+        let (b, store_b) = create_local_server(&base, "Broken").unwrap();
+        drop(store_b);
+        fs::write(server_db_path(&base, &b.id), b"not a database").unwrap();
+        assert!(keep_last_backup(&base, &b.id, None).unwrap().is_none());
         let _ = fs::remove_dir_all(base);
     }
 

@@ -199,7 +199,7 @@ sms_bill_default	Misaotra nitsidika an'i {shop}. Faktiora {bill_no}, totaliny {t
 sms_format_note	Alefa ho hafatra an-tsoratra avy amin'ny findain'ny SMS an'ny fivarotana mankany amin'ny laharan'ny mpanjifa. Soraty ny lahatsoratrao na tazony ity; tsindrio ny saha iray hanampiana azy.
 sms_format_ph	Ny lahatsoratry ny SMS faktiora
 sms_count_line	Mampiasa SMS {n} ny faktiora tsirairay: litera {used}, mahazaka {per} ny SMS iray.
-sms_no_gateway	Mbola tsy misy findain'ny SMS mifandray. Ampifandraiso ao amin'ny Fikirana → SMS; avy eo afaka manamarika SMS ny kaontera.
+sms_no_gateway	Mbola tsy misy findain'ny SMS mifandray. Ampifandraiso ao amin'ny Fikirana → {section}; avy eo afaka manamarika SMS ny kaontera.
 sms_format_reset_done	Mampiasa indray ny lahatsoratra efa vonona ny SMS faktiora
 sms_send_bill	Alefaso SMS
 sms_bill_waits	miandry ny SMS faktiora: tsy mamaly ny findain'ny SMS
@@ -626,6 +626,7 @@ history_after_hours	Aorian'ny ora fiasana
 history_hours_ph	Ora (1–168, default 4)
 history_hours_save	Tehirizo ny ora
 history_clear_now	Fafao ny tantara izao
+history_clear_confirm	Mamafa ny varotra, faktiora, KOT ary fandaniana rehetra ato amin'ity fivarotana ity izany. Mijanona ny karazan-tsakafo, ny mpiasa, ny fikirana ary ny mpifandray (fafao ao amin'ny Mpifandray ireo mpanjifa fanandramana). Tsindrio indray ny Fafao ny tantara izao ao anatin'ny 10 segondra raha hanao izany.
 history_hours_saved	Ora tantara voatahiry
 rollup	Ampirimo ho iray
 save_brand	Tehirizo ny marika
@@ -653,6 +654,10 @@ backup_auto_none	Voatahiry ho azy isan'andro — ny voalohany dia hanomboka veti
 backup_copy_to	Ny dika koa dia alefa any {dir}.
 backup_store_note	Ity no fampiharana Microsoft Store: rehefa esorina izy dia voafafa amin'ity solosaina ity ity fivarotana ity sy ny tahiriny. Raha hitahiry dika any an-kafa, ampiasao ny Kopia koa ny tahiry amin'ny lahatahiry…
 backup_copy_btn	Kopia koa ny tahiry amin'ny lahatahiry…
+open_backups_folder	Sokafy ny lahatahiry backup
+backup_created_at	Vita ny backup: {path}
+server_removed_backup_kept	Voaesotra ny Server. Nisy backup feno azy voatahiry ao amin'ny {path} — ny "Avereno ny backup" no mamerina azy.
+remove_server_backup_failed	Tsy nisy nesorina: tsy voatahiry ny backup an'ity Server ity ({error}).
 autostart_off	Atombohy amin'ity solosaina ity
 autostart_on	Manomboka amin'ity solosaina ity ✓ — kitiho raha hijanona
 autostart_done_on	Ity solosaina ity izao dia manokatra ny fampiharana rehefa manomboka — tafaverina ny mpizara fivarotana aorian'ny fahatapahan-jiro.
@@ -1335,6 +1340,7 @@ kot_copy_from	Adikao avy amin'ny
 kot_copy_from_help	Mandika ny haben'ny, ny hateviny ary ny filaharan'ny andalana tsirairay avy amin'io karazana io ho amin'ity. Mitazona ny sora-baventy, ny tovona entana ary ny tsipika fanafoanana azy ity karazana ity. Tehirizo ny endrika KOT mba hitazomana azy.
 msg_storage_not_ready	Tsy mbola vonona ny fitahirizana
 msg_storage_restart	Tsy mbola vonona ny fitahirizana — avereno alefa ny app
+msg_trading_history_cleared	Voafafa ny tantaran'ny varotra
 msg_staff_name_needed	Soraty ny anaran'ny mpiasa na ny anaran'ny mpampiasa, na misafidiana ao amin'ny lisitra
 msg_username_shared	Olona maromaro no mitovy anaran'ny mpampiasa — amboary ny fidirana ao amin'ny «Ekipa»
 msg_several_named	Olona maromaro no antsoina hoe "{name}" — misafidiana ao amin'ny lisitra na ampiasao ny anaran'ny mpampiasa azy
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Amin'ny Android ihany no misy ny serivisy fano
 msg_area_order_saved	Voatahiry ny filaharan'ny faritra
 msg_at_most_custom_bill_lines	Andalana manokana {n} farafahabetsany amin'ny faktiora
 msg_at_most_custom_kot_lines	Andalana manokana {n} farafahabetsany amin'ny KOT
-msg_backup_created	Voaforona ny kopia
 msg_bluetooth_address_must_be_six	Tsy maintsy byte enina ny adiresy Bluetooth (azo {s}) — ampiasao bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Tsy zakan'ity rafitra ity ny fanontana amin'ny Bluetooth
 msg_bluetooth_write_failed_for_pair	Tsy nahomby ny fanoratana Bluetooth ho an'i {mac} — ampifandraiso ny mpanonta, ary raha mangataka alalana “Fitaovana akaiky” ny Android, omeo izany dia avereno ny fanontana
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Bara sisiny
 act_setup_loaded	Voasokatra ny rakitra fanamboarana
 act_setup_undone	Nofoanana ny fanafarana fanamboarana
 setup_files_title	Rakitra fanamboarana ny fivarotana
-setup_files_help	Afindrao amin'ny fitaovana hafa ny fanamboarana ny fivarotana tsy mila miditra ao aminy: karazan-tsakafo, vidiny, sary, latabatra, mpiasa (tsy misy PIN-ny mihitsy) ary fikirana. Tsy misy faktiora na fandoavam-bola mihitsy.
+setup_files_help	Afindrao amin'ny fitaovana hafa ny fanamboarana ny fivarotana tsy mila miditra ao aminy: karazan-tsakafo, vidiny, sary, latabatra, mpiasa (tsy misy PIN-ny mihitsy), fikirana, ary ny endrika faktiora, KOT ary WhatsApp miaraka amin'ny fandrafetana fanontana tsirairay (tsy ny mpanonta mihitsy). Tsy misy faktiora na fandoavam-bola mihitsy.
 setup_save_btn	Tehirizo ho rakitra ny fanamboarana ny fivarotana…
 setup_help_btn	Alefaso dika hahazoana fanampiana amin'ny fanamboarana…
 setup_load_btn	Sokafy rakitra fanamboarana…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Hosokafana ve ny fanamboarana an'i “{shop}” nomanin'
 setup_load_it	Sokafy
 setup_copy_opened	Nosokafana ny dika fanamboarana an'i {shop}. Misafidiana PIN ho azy, ataovy ny fiovana, avy eo tehirizo ho rakitra ao amin'ny Fikirana → Kopia.
 setup_copy_name	{shop} (dika fanamboarana)
+setup_not_copy_open	Rakitra fanamboarana ny fivarotana ity fa tsy dika fanamboarana. Raha hanomboka fivarotana avy aminy, tsindrio ny Server (na Mametraha mpizara vaovao raha efa manana fivarotana ity fitaovana ity), avy eo ny Sokafy rakitra fanamboarana… eo amin'ny efijery manaraka.
 setup_kind_unit	Singa
 setup_kind_conversion	Fanovana singa
 setup_kind_tax_rate	Tahan-ketra
@@ -2684,6 +2690,8 @@ setup_set_pay	fandoavam-bola
 setup_set_shop	anarana sy logo fivarotana
 setup_set_screens	efijery sy tsipika sisiny
 setup_set_other	fikirana hafa
+setup_set_print	fandrafetana fanontana
+setup_print_only	Fikirana fanontana ihany
 pin_hint_old_or_new	Tafaverina avy amin'ny rahona ny PIN tomponao: ampidiro izy, na misafidiana vaovao
 msg_setup_photo_damaged	Simba ny sary iray ao amin'ny rakitra fanamboarana. Angataho indray ny rakitra.
 msg_setup_copy_no_tills	Tsy afaka manana kauntera fanampiny ny dika fanamboarana.

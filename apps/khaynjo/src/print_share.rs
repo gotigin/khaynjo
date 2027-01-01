@@ -954,7 +954,10 @@ impl KotSlipKind {
 /// Recovery / "print selected again" banner (not a stored kind field).
 pub const KOT_BANNER_REPRINT: &str = "*** REPRINT - SAME ORDER ***";
 pub const KOT_BANNER_DUPLICATE: &str = "Duplicate";
-pub const KOT_BANNER_MODIFIED: &str = "MODIFIED/UPDATED KOT";
+pub const KOT_BANNER_MODIFIED: &str = "MODIFIED KOT";
+/// The Modified banner before 1.0.14: two words for one thing. A shop that
+/// still has it untouched gets [`KOT_BANNER_MODIFIED`] instead.
+pub const KOT_BANNER_MODIFIED_OLD: &str = "MODIFIED/UPDATED KOT";
 pub const KOT_BANNER_CANCELLED: &str = "PARTIALLY SHIFTED/CANCELLED";
 pub const KOT_PREFIX_MODIFIED: &str = "[NEW] ";
 pub const KOT_PREFIX_CANCELLED: &str = "[CANCELLED] ";
@@ -1048,6 +1051,11 @@ pub struct KotKindStyles {
     /// after [`KotSlipFormat::kind_chrome_v`] ≥ 1.
     #[serde(default)]
     pub banner: String,
+    /// Print this kind's banner: its own Show / Hide. The Title's Hide only
+    /// ever hid the title line, and the banner printed on (a shop turned
+    /// Title off and still got "MODIFIED/UPDATED KOT" on paper).
+    #[serde(default = "default_true")]
+    pub show_banner: bool,
     /// Prepended to each dish name (`[CANCELLED] `, `[NEW] `, …). Qty stays plain.
     #[serde(default)]
     pub item_prefix: String,
@@ -1082,6 +1090,7 @@ impl Default for KotKindStyles {
             area: KotFieldStyle::bold_center(KOT_EM_LARGE),
             item_qty: KotFieldStyle::bold(KOT_EM_LARGE),
             banner: String::new(),
+            show_banner: true,
             item_prefix: String::new(),
             strike_items: false,
             strike_item_name: false,
@@ -1438,6 +1447,9 @@ impl KotSlipFormat {
         for kind in KotSlipKind::ALL {
             let styles = self.kind_styles.get_mut(kind);
             styles.banner = scrub_kot_text(&styles.banner, KOT_BANNER_MAX);
+            if styles.banner.trim() == KOT_BANNER_MODIFIED_OLD {
+                styles.banner = KOT_BANNER_MODIFIED.into();
+            }
             styles.item_prefix = scrub_kot_text(&styles.item_prefix, KOT_PREFIX_MAX);
             for field in KotStyleField::ALL {
                 let s = styles.get_mut(field);
@@ -1730,7 +1742,7 @@ impl KotSlipFormat {
             push_styled(&mut out, &styles.title, line, false);
         } else {
             let banner = styles.banner.trim();
-            if !banner.is_empty() {
+            if styles.show_banner && !banner.is_empty() {
                 push_styled(&mut out, &styles.title, banner, false);
             }
         }
@@ -1925,6 +1937,7 @@ impl KotSlipFormat {
                 if !from.banner.is_empty() {
                     to.banner = from.banner.clone();
                 }
+                to.show_banner = from.show_banner;
                 if !from.item_prefix.is_empty() {
                     to.item_prefix = from.item_prefix.clone();
                 }
@@ -4502,6 +4515,36 @@ mod kot_slip_format_tests {
         );
     }
 
+    /// The Modified banner is one word for one thing, a shop's untouched
+    /// old "MODIFIED/UPDATED KOT" becomes it, and Off hides it on paper and
+    /// in the preview while the Title keeps its own Show / Hide.
+    #[test]
+    fn modified_banner_is_one_word_and_has_its_own_off() {
+        assert_eq!(KOT_BANNER_MODIFIED, "MODIFIED KOT");
+        let mut fmt = KotSlipFormat::default();
+        fmt.kind_styles.modified.banner = KOT_BANNER_MODIFIED_OLD.into();
+        let fmt = fmt.clamped();
+        assert_eq!(fmt.kind_styles.modified.banner, KOT_BANNER_MODIFIED);
+        let on = strip_kot_style_marks(&fmt.render_sample_kind("Shop", KotSlipKind::Modified));
+        assert!(on.contains("MODIFIED KOT") && !on.contains("UPDATED"), "{on}");
+        let mut off = fmt.clone();
+        off.kind_styles.modified.show_banner = false;
+        let off = off.clamped();
+        let text = strip_kot_style_marks(&off.render_sample_kind("Shop", KotSlipKind::Modified));
+        assert!(!text.contains("MODIFIED KOT"), "{text}");
+        // Other kinds keep theirs; a typed banner of the shop's own stays.
+        let dup = strip_kot_style_marks(&off.render_sample_kind("Shop", KotSlipKind::Duplicate));
+        assert!(dup.contains(KOT_BANNER_DUPLICATE), "{dup}");
+        let mut own = KotSlipFormat::default();
+        own.kind_styles.modified.banner = "CHANGED".into();
+        assert_eq!(own.clamped().kind_styles.modified.banner, "CHANGED");
+        // An older save without the switch prints its banner.
+        let json = serde_json::to_string(&KotSlipFormat::default()).unwrap().replace("\"show_banner\":true,", "");
+        assert!(!json.contains("show_banner"));
+        let old: KotSlipFormat = serde_json::from_str(&json).unwrap();
+        assert!(old.kind_styles.modified.show_banner);
+    }
+
     #[test]
     fn cancelled_kind_defaults_prefix_banner_and_strike_mark() {
         let raw = KotSlipFormat::default().render_sample_kind("Shop", KotSlipKind::Cancelled);
@@ -5027,6 +5070,7 @@ mod kot_slip_format_tests {
                     area: KotFieldStyle::bold(KOT_EM_NORMAL),
                     item_qty: KotFieldStyle::regular(KOT_EM_NORMAL),
                     banner: String::new(),
+                    show_banner: true,
                     item_prefix: String::new(),
                     strike_items: false,
                     strike_item_name: false,

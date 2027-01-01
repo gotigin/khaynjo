@@ -199,7 +199,7 @@ sms_bill_default	Bedankt voor je bezoek aan {shop}. Rekening {bill_no}, totaal {
 sms_format_note	Wordt als sms verstuurd vanaf de sms-telefoon van de winkel naar het nummer van de klant. Schrijf je eigen tekst of houd deze; tik op een veld om het toe te voegen.
 sms_format_ph	Je tekst voor de rekening-sms
 sms_count_line	Elke rekening gebruikt {n} sms: {used} tekens, één sms bevat {per}.
-sms_no_gateway	Nog geen sms-telefoon gekoppeld. Koppel hem via Instellingen → SMS; dan kan de kassa sms aanvinken.
+sms_no_gateway	Nog geen sms-telefoon gekoppeld. Koppel hem via Instellingen → {section}; dan kan de kassa sms aanvinken.
 sms_format_reset_done	De rekening-sms gebruikt weer de kant-en-klare tekst
 sms_send_bill	Sms versturen
 sms_bill_waits	de rekening-sms wacht: de sms-telefoon antwoordt niet
@@ -626,6 +626,7 @@ history_after_hours	Na werktijd
 history_hours_ph	Uren (1–168, standaard 4)
 history_hours_save	Uren opslaan
 history_clear_now	Geschiedenis nu wissen
+history_clear_confirm	Dit verwijdert elke verkoop, rekening, KOT en kostenpost in deze winkel. Menu, personeel, instellingen en relaties blijven bestaan (verwijder demoklanten bij Relaties). Tik binnen 10 seconden opnieuw op Geschiedenis nu wissen om dit te doen.
 history_hours_saved	Geschiedenis uren opgeslagen
 rollup	Samenvatting
 save_brand	Merk opslaan
@@ -653,6 +654,10 @@ backup_auto_none	Elke dag automatisch een back-up — de eerste volgt zo.
 backup_copy_to	Kopieën gaan ook naar {dir}.
 backup_store_note	Dit is de Microsoft Store-app: als je die verwijdert, worden deze zaak en de back-ups ervan van deze computer gewist. Wil je ergens anders een kopie bewaren, gebruik dan Back-ups ook naar een map kopiëren…
 backup_copy_btn	Back-ups ook naar een map kopiëren…
+open_backups_folder	Back-upmap openen
+backup_created_at	Back-up gemaakt: {path}
+server_removed_backup_kept	Server verwijderd. Een volledige back-up ervan is bewaard in {path} — Back-up herstellen zet hem terug.
+remove_server_backup_failed	Er is niets verwijderd: er kon geen back-up van deze server worden bewaard ({error}).
 autostart_off	Starten met deze computer
 autostart_on	Start met deze computer ✓ — tik om te stoppen
 autostart_done_on	De app opent nu bij het opstarten van deze computer — de server is terug na een stroomstoring.
@@ -1335,6 +1340,7 @@ kot_copy_from	Kopiëren van
 kot_copy_from_help	Kopieert de grootte, dikte en uitlijning van elke regel van die soort naar deze. Deze soort houdt zijn eigen banner, artikelvoorvoegsel en doorhaling. Sla het KOT-formaat op om het te behouden.
 msg_storage_not_ready	Opslag niet gereed
 msg_storage_restart	Opslag niet gereed — start de app opnieuw
+msg_trading_history_cleared	Handelsgeschiedenis gewist
 msg_staff_name_needed	Typ de naam of gebruikersnaam van een medewerker, of kies uit de lijst
 msg_username_shared	Meerdere mensen hebben die gebruikersnaam — pas de logins aan bij «Team»
 msg_several_named	Meerdere mensen heten “{name}” — kies uit de lijst of gebruik hun gebruikersnaam
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	De Android-printservice is er alleen op Androi
 msg_area_order_saved	Volgorde van de zones opgeslagen
 msg_at_most_custom_bill_lines	Hoogstens {n} eigen rekeningregels
 msg_at_most_custom_kot_lines	Hoogstens {n} eigen KOT-regels
-msg_backup_created	Back-up gemaakt
 msg_bluetooth_address_must_be_six	Een Bluetooth-adres moet zes bytes zijn (kreeg {s}) — gebruik bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Printen via Bluetooth wordt op dit systeem niet ondersteund
 msg_bluetooth_write_failed_for_pair	Schrijven via Bluetooth naar {mac} mislukt — koppel de printer, en als Android vraagt om “Apparaten in de buurt” toe te staan, sta het toe en print opnieuw
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Zijbalk
 act_setup_loaded	Instellingsbestand geladen
 act_setup_undone	Instellingsimport ongedaan gemaakt
 setup_files_title	Instellingsbestand van de zaak
-setup_files_help	Zet de instellingen van een zaak over tussen apparaten zonder erop in te loggen: menu, prijzen, foto's, tafels, personeel (nooit hun pincodes) en instellingen. Nooit rekeningen of betalingen.
+setup_files_help	Zet de instellingen van een zaak over tussen apparaten zonder erop in te loggen: menu, prijzen, foto's, tafels, personeel (nooit hun pincodes), instellingen, en de rekening-, KOT- en WhatsApp-opmaak met elke printindeling (nooit de printers zelf). Nooit rekeningen of betalingen.
 setup_save_btn	Instellingen opslaan als bestand…
 setup_help_btn	Kopie sturen voor hulp bij instellen…
 setup_load_btn	Instellingsbestand laden…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	De instellingen van ‘{shop}’ laden, voorbereid door 
 setup_load_it	Laden
 setup_copy_opened	Instellingskopie van {shop} geopend. Kies er een pincode voor, breng de wijzigingen aan en sla ze dan op als bestand via Instellingen → Back-up.
 setup_copy_name	{shop} (instellingskopie)
+setup_not_copy_open	Dit is een instellingsbestand van de zaak, geen instellingskopie. Om er een zaak mee te starten, tik je op Servermodus (of Nieuwe server maken als dit apparaat al een zaak heeft) en daarna op Instellingsbestand laden… op het volgende scherm.
 setup_kind_unit	Eenheid
 setup_kind_conversion	Eenheidsomrekening
 setup_kind_tax_rate	Btw-tarief
@@ -2684,6 +2690,8 @@ setup_set_pay	betalingen
 setup_set_shop	naam en logo van de zaak
 setup_set_screens	schermen en zijbalk
 setup_set_other	overige instellingen
+setup_set_print	printindelingen
+setup_print_only	Alleen printinstellingen
 pin_hint_old_or_new	Uw eigenaarspincode kwam terug uit de cloud: voer die in of kies een nieuwe
 msg_setup_photo_damaged	Een foto in het instellingsbestand is beschadigd. Vraag het bestand opnieuw.
 msg_setup_copy_no_tills	Een instellingskopie kan geen extra kassa's hebben.

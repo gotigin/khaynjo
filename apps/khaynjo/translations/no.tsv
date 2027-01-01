@@ -199,7 +199,7 @@ sms_bill_default	Takk for besøket hos {shop}. Regning {bill_no}, totalt {total}
 sms_format_note	Sendes som tekstmelding fra butikkens SMS-telefon til kundens nummer. Skriv din egen tekst eller behold denne; trykk på et felt for å legge det til.
 sms_format_ph	Din regnings-SMS-tekst
 sms_count_line	Hver regning bruker {n} SMS: {used} tegn, én SMS rommer {per}.
-sms_no_gateway	Ingen SMS-telefon er paret ennå. Par den under Innstillinger → SMS; da kan kassen krysse av for SMS.
+sms_no_gateway	Ingen SMS-telefon er paret ennå. Par den under Innstillinger → {section}; da kan kassen krysse av for SMS.
 sms_format_reset_done	Regnings-SMS-en bruker igjen den ferdige teksten
 sms_send_bill	Send SMS
 sms_bill_waits	regnings-SMS-en venter: SMS-telefonen svarer ikke
@@ -626,6 +626,7 @@ history_after_hours	Etter timer
 history_hours_ph	Timer (1–168, standard 4)
 history_hours_save	Lagre timer
 history_clear_now	Tøm historikk nå
+history_clear_confirm	Dette sletter alt salg, alle regninger, KOT og utgifter i denne butikken. Meny, personale, innstillinger og parter beholdes (fjern demokunder under Parter). Trykk på Tøm historikk nå igjen innen 10 sekunder for å gjøre det.
 history_hours_saved	Historikktimer lagret
 rollup	Sammendrag
 save_brand	Lagre merkevaren
@@ -653,6 +654,10 @@ backup_auto_none	Sikkerhetskopieres automatisk hver dag — den første kjører 
 backup_copy_to	Kopier går også til {dir}.
 backup_store_note	Dette er Microsoft Store-appen: avinstallerer du den, slettes denne butikken og sikkerhetskopiene fra denne datamaskinen. For å ha en kopi et annet sted, bruk Kopier sikkerhetskopier også til en mappe…
 backup_copy_btn	Kopier sikkerhetskopier også til en mappe…
+open_backups_folder	Åpne mappen med sikkerhetskopier
+backup_created_at	Sikkerhetskopi opprettet: {path}
+server_removed_backup_kept	Serveren er fjernet. En full sikkerhetskopi av den er lagret i {path} — Gjenopprett sikkerhetskopi henter den tilbake.
+remove_server_backup_failed	Ingenting ble fjernet: kunne ikke lagre en sikkerhetskopi av denne serveren ({error}).
 autostart_off	Start med denne datamaskinen
 autostart_on	Starter med denne datamaskinen ✓ — trykk for å stoppe
 autostart_done_on	Denne datamaskinen åpner nå appen når den starter — butikkens server er tilbake etter et strømbrudd.
@@ -1335,6 +1340,7 @@ kot_copy_from	Kopier fra
 kot_copy_from_help	Kopierer størrelse, tykkelse og justering for hver linje fra den typen til denne. Denne typen beholder sitt eget banner, vareprefiks og gjennomstreking. Lagre KOT-format for å beholde det.
 msg_storage_not_ready	Lagringen er ikke klar
 msg_storage_restart	Lagringen er ikke klar — start appen på nytt
+msg_trading_history_cleared	Handelshistorikk tømt
 msg_staff_name_needed	Skriv navnet eller brukernavnet til en ansatt, eller velg fra listen
 msg_username_shared	Flere personer har det brukernavnet — rett innloggingene under «Lag»
 msg_several_named	Flere personer heter «{name}» — velg fra listen eller bruk brukernavnet deres
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Utskriftstjenesten til Android finnes bare på
 msg_area_order_saved	Rekkefølgen på sonene er lagret
 msg_at_most_custom_bill_lines	Høyst {n} egne regningslinjer
 msg_at_most_custom_kot_lines	Høyst {n} egne KOT-linjer
-msg_backup_created	Sikkerhetskopi opprettet
 msg_bluetooth_address_must_be_six	Bluetooth-adressen må være seks byte (fikk {s}) — bruk bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Bluetooth-utskrift støttes ikke på dette systemet
 msg_bluetooth_write_failed_for_pair	Bluetooth-skriving til {mac} mislyktes — par skriveren, og hvis Android ber deg tillate «Enheter i nærheten», tillat det og skriv ut på nytt
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Sidefelt
 act_setup_loaded	Oppsettfil lastet inn
 act_setup_undone	Oppsettimport angret
 setup_files_title	Butikkens oppsettfil
-setup_files_help	Flytt en butikks oppsett mellom enheter uten å logge inn: meny, priser, bilder, bord, personale (aldri deres PIN) og innstillinger. Aldri regninger eller betalinger.
+setup_files_help	Flytt en butikks oppsett mellom enheter uten å logge inn: meny, priser, bilder, bord, personale (aldri deres PIN), innstillinger og formatene for regning, KOT og WhatsApp med hvert utskriftsoppsett (aldri selve skriverne). Aldri regninger eller betalinger.
 setup_save_btn	Lagre butikkens oppsett som fil…
 setup_help_btn	Send en kopi for hjelp med oppsett…
 setup_load_btn	Last inn en oppsettfil…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Laste inn oppsettet til «{shop}» laget av {who}? Det g
 setup_load_it	Last inn
 setup_copy_opened	Oppsettkopi av {shop} åpnet. Velg en PIN for den, gjør endringene og lagre dem som fil i Innstillinger → Sikkerhetskopi.
 setup_copy_name	{shop} (oppsettkopi)
+setup_not_copy_open	Dette er butikkens oppsettfil, ikke en oppsettkopi. For å starte en butikk fra den, trykk på «Server» (eller «Opprett ny server» når enheten allerede har en butikk) og deretter på «Last inn en oppsettfil…» på neste skjerm.
 setup_kind_unit	Enhet
 setup_kind_conversion	Enhetsomregning
 setup_kind_tax_rate	Avgiftssats
@@ -2684,6 +2690,8 @@ setup_set_pay	betalinger
 setup_set_shop	butikknavn og logo
 setup_set_screens	skjermer og sidelinje
 setup_set_other	andre innstillinger
+setup_set_print	utskriftsoppsett
+setup_print_only	Bare utskriftsinnstillinger
 pin_hint_old_or_new	Eier-PIN-en din kom tilbake fra skyen: skriv den inn, eller velg en ny
 msg_setup_photo_damaged	Et bilde i oppsettfilen er skadet. Be om filen på nytt.
 msg_setup_copy_no_tills	En oppsettkopi kan ikke ha ekstra kasser.

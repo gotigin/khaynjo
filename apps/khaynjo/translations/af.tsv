@@ -199,7 +199,7 @@ sms_bill_default	Dankie vir jou besoek aan {shop}. Rekening {bill_no}, totaal {t
 sms_format_note	Word as 'n SMS van die winkel se SMS-foon na die klant se nommer gestuur. Skryf jou eie teks of hou hierdie een; tik 'n veld om dit by te voeg.
 sms_format_ph	Jou rekening-SMS-teks
 sms_count_line	Elke rekening gebruik {n} SMS: {used} karakters, een SMS hou {per}.
-sms_no_gateway	Nog geen SMS-foon gekoppel nie. Koppel dit in Instellings → SMS; dan kan die toonbank SMS merk.
+sms_no_gateway	Nog geen SMS-foon gekoppel nie. Koppel dit in Instellings → {section}; dan kan die toonbank SMS merk.
 sms_format_reset_done	Die rekening-SMS gebruik weer die klaargemaakte teks
 sms_send_bill	Stuur SMS
 sms_bill_waits	die rekening-SMS wag: die SMS-foon antwoord nie
@@ -626,6 +626,7 @@ history_after_hours	Na ure
 history_hours_ph	Ure (1–168, standaard 4)
 history_hours_save	Stoor ure
 history_clear_now	Skoon geskiedenis nou
+history_clear_confirm	Dit vee elke verkoop, faktuur, KOT en uitgawe in hierdie winkel uit. Menu, personeel, instellings en partye bly (verwyder demo-kliënte in Partye). Tik binne 10 sekondes weer op Skoon geskiedenis nou om dit te doen.
 history_hours_saved	Geskiedenis ure gestoor
 rollup	Opbou
 save_brand	Stoor merk
@@ -653,6 +654,10 @@ backup_auto_none	Word outomaties elke dag geback-up — die eerste een begin nou
 backup_copy_to	Kopieë gaan ook na {dir}.
 backup_store_note	Dit is die Microsoft Store-toep: as jy dit deïnstalleer, word hierdie winkel en sy back-ups van hierdie rekenaar verwyder. Om 'n kopie elders te hou, gebruik "Kopieer ook back-ups na 'n map…".
 backup_copy_btn	Kopieer ook back-ups na 'n map…
+open_backups_folder	Maak rugsteunmap oop
+backup_created_at	Rugsteun geskep: {path}
+server_removed_backup_kept	Bediener verwyder. 'n Volledige rugsteun daarvan is in {path} gehou — Herstel rugsteun bring dit terug.
+remove_server_backup_failed	Niks is verwyder nie: 'n rugsteun van hierdie bediener kon nie gehou word nie ({error}).
 autostart_off	Begin met hierdie rekenaar
 autostart_on	Begin met hierdie rekenaar ✓ — tik om te stop
 autostart_done_on	Hierdie rekenaar open nou die app wanneer dit begin — die winkel se server is terug na 'n stroomonderbreek.
@@ -1335,6 +1340,7 @@ kot_copy_from	Kopieer van
 kot_copy_from_help	Kopieer die grootte, gewig en belyning van elke reël van daardie soort na hierdie een. Hierdie soort behou sy eie banier, itemvoorvoegsel en deurhaal. Stoor KOT-formaat om dit te hou.
 msg_storage_not_ready	Berging is nie gereed nie
 msg_storage_restart	Berging is nie gereed nie — herbegin die app
+msg_trading_history_cleared	Handelsgeskiedenis skoongemaak
 msg_staff_name_needed	Tik 'n personeelnaam of gebruikersnaam, of kies uit die lys
 msg_username_shared	Verskeie mense deel daardie gebruikersnaam — maak die aanmeldings in Span reg
 msg_several_named	Verskeie mense heet “{name}” — kies uit die lys of gebruik hul gebruikersnaam
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Android se drukdiens is net op Android
 msg_area_order_saved	Volgorde van gebiede gestoor
 msg_at_most_custom_bill_lines	Hoogstens {n} eie rekeningreëls
 msg_at_most_custom_kot_lines	Hoogstens {n} eie KOT-reëls
-msg_backup_created	Back-up gemaak
 msg_bluetooth_address_must_be_six	Bluetooth-adres moet ses grepe wees (het {s} gekry) — gebruik bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Bluetooth-drukwerk word nie op hierdie stelsel ondersteun nie
 msg_bluetooth_write_failed_for_pair	Bluetooth-skryf het misluk vir {mac} — koppel die drukker, en as Android vra om “Toestelle naby” toe te laat, laat dit toe en druk weer
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Sybalk
 act_setup_loaded	Opstellingslêer gelaai
 act_setup_undone	Opstelling-invoer ongedaan gemaak
 setup_files_title	Winkel-opstellingslêer
-setup_files_help	Skuif ’n winkel se opstelling tussen toestelle sonder om daarby aan te meld: spyskaart, pryse, foto’s, tafels, personeel (nooit hul PIN’s nie) en instellings. Nooit rekeninge of betalings nie.
+setup_files_help	Skuif ’n winkel se opstelling tussen toestelle sonder om daarby aan te meld: spyskaart, pryse, foto’s, tafels, personeel (nooit hul PIN’s nie), instellings, en die rekening-, KOT- en WhatsApp-formate met elke drukuitleg (nooit die drukkers self nie). Nooit rekeninge of betalings nie.
 setup_save_btn	Stoor winkel-opstelling as ’n lêer…
 setup_help_btn	Stuur ’n kopie vir hulp met opstelling…
 setup_load_btn	Laai ’n opstellingslêer…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Laai die opstelling van “{shop}” wat deur {who} voor
 setup_load_it	Laai dit
 setup_copy_opened	Opstellingskopie van {shop} oopgemaak. Kies ’n PIN daarvoor, maak die veranderinge, en stoor dit dan as ’n lêer in Instellings → Back-up.
 setup_copy_name	{shop} (opstellingskopie)
+setup_not_copy_open	Dit is ’n winkel-opstellingslêer, nie ’n opstellingskopie nie. Om ’n winkel daarmee te begin, tik Bediener (of Skep nuwe bediener wanneer hierdie toestel reeds ’n winkel het) en dan Laai ’n opstellingslêer… op die volgende skerm.
 setup_kind_unit	Eenheid
 setup_kind_conversion	Eenheidsomskakeling
 setup_kind_tax_rate	Belastingkoers
@@ -2684,6 +2690,8 @@ setup_set_pay	betalings
 setup_set_shop	winkelnaam en logo
 setup_set_screens	skerms en sybalk
 setup_set_other	ander instellings
+setup_set_print	drukuitlegte
+setup_print_only	Slegs drukinstellings
 pin_hint_old_or_new	Jou eienaar-PIN het uit die wolk teruggekom: voer dit in, of kies ’n nuwe een
 msg_setup_photo_damaged	’n Foto in die opstellingslêer is beskadig. Vra weer vir die lêer.
 msg_setup_copy_no_tills	’n Opstellingskopie kan nie ekstra kasregisters hê nie.

@@ -199,7 +199,7 @@ sms_bill_default	Paldies, ka apmeklējāt {shop}. Rēķins {bill_no}, kopā {tot
 sms_format_note	Tiek sūtīts kā īsziņa no veikala SMS tālruņa uz klienta numuru. Uzrakstiet savu tekstu vai atstājiet šo; pieskarieties laukam, lai to pievienotu.
 sms_format_ph	Jūsu rēķina SMS teksts
 sms_count_line	Katrs rēķins izmanto {n} SMS: {used} rakstzīmes, vienā SMS ietilpst {per}.
-sms_no_gateway	Vēl nav sapārots neviens SMS tālrunis. Sapārojiet to sadaļā Iestatījumi → SMS; tad kase varēs atzīmēt SMS.
+sms_no_gateway	Vēl nav sapārots neviens SMS tālrunis. Sapārojiet to sadaļā Iestatījumi → {section}; tad kase varēs atzīmēt SMS.
 sms_format_reset_done	Rēķina SMS atkal izmanto gatavo tekstu
 sms_send_bill	Sūtīt SMS
 sms_bill_waits	rēķina SMS gaida: SMS tālrunis neatbild
@@ -626,6 +626,7 @@ history_after_hours	Pēc stundām
 history_hours_ph	Stundas (1–168, noklusējums 4)
 history_hours_save	Saglabāt stundas
 history_clear_now	Notīrīt vēsturi tagad
+history_clear_confirm	Tas dzēš katru pārdošanu, rēķinu, KOT un izdevumu šajā veikalā. Ēdienkarte, personāls, iestatījumi un puses paliek (demo klientus noņemiet sadaļā Puses). Lai to izdarītu, 10 sekunžu laikā vēlreiz pieskarieties Notīrīt vēsturi tagad.
 history_hours_saved	Vēstures stundas saglabātas
 rollup	Kopsavilkums
 save_brand	Saglabāt zīmolu
@@ -653,6 +654,10 @@ backup_auto_none	Dublējas automātiski katru dienu — pirmais notiks pēc brī
 backup_copy_to	Kopijas arī nonāk mapē {dir}.
 backup_store_note	Šī ir Microsoft Store lietotne: to atinstalējot, šis veikals un tā dublējumi tiek izdzēsti no šī datora. Lai glabātu kopiju citur, izmantojiet “Kopēt dublējumus arī mapē…”
 backup_copy_btn	Kopēt dublējumus arī mapē…
+open_backups_folder	Atvērt dublējumu mapi
+backup_created_at	Dublējums izveidots: {path}
+server_removed_backup_kept	Serveris noņemts. Tā pilns dublējums saglabāts mapē {path} — “Atjaunot dublējumu” to atgriež.
+remove_server_backup_failed	Nekas netika noņemts: šī servera dublējumu neizdevās saglabāt ({error}).
 autostart_off	Sākt kopā ar šo datoru
 autostart_on	Sākas kopā ar šo datoru ✓ — pieskarieties, lai apturētu
 autostart_done_on	Šis dators tagad atver lietotni, kad ieslēdzas — veikala serveris atgriežas pēc strāvas pārrāvuma.
@@ -1335,6 +1340,7 @@ kot_copy_from	Kopēt no
 kot_copy_from_help	Kopē katras rindas izmēru, biezumu un līdzinājumu no tā veida uz šo. Šis veids saglabā savu baneri, preces prefiksu un pārsvītrojumu. Lai paturētu, saglabājiet KOT formātu.
 msg_storage_not_ready	Krātuve nav gatava
 msg_storage_restart	Krātuve nav gatava — restartējiet lietotni
+msg_trading_history_cleared	Tirdzniecības vēsture notīrīta
 msg_staff_name_needed	Ierakstiet darbinieka vārdu vai lietotājvārdu, vai izvēlieties no saraksta
 msg_username_shared	Vairākiem cilvēkiem ir šis lietotājvārds — izlabojiet pieteikšanās datus sadaļā «Komanda»
 msg_several_named	Vairāki cilvēki ar vārdu “{name}” — izvēlieties no saraksta vai izmantojiet lietotājvārdu
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Android drukas pakalpojums ir pieejams tikai A
 msg_area_order_saved	Zonu secība saglabāta
 msg_at_most_custom_bill_lines	Ne vairāk kā {n} pielāgotas rēķina rindas
 msg_at_most_custom_kot_lines	Ne vairāk kā {n} pielāgotas KOT rindas
-msg_backup_created	Dublējums izveidots
 msg_bluetooth_address_must_be_six	Bluetooth adresei jābūt sešiem baitiem (saņemts {s}) — izmantojiet bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Bluetooth drukāšana šajā sistēmā netiek atbalstīta
 msg_bluetooth_write_failed_for_pair	Bluetooth rakstīšana neizdevās ierīcei {mac} — savienojiet printeri pārī un, ja Android prasa atļaut «Tuvumā esošās ierīces», atļaujiet un drukājiet vēlreiz
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Sānjosla
 act_setup_loaded	Iestatījumu fails ielādēts
 act_setup_undone	Iestatījumu importēšana atsaukta
 setup_files_title	Veikala iestatījumu fails
-setup_files_help	Pārnesiet veikala iestatījumus starp ierīcēm, nepiesakoties tajā: ēdienkarte, cenas, foto, galdi, personāls (nekad viņu PIN) un iestatījumi. Nekad rēķini vai maksājumi.
+setup_files_help	Pārnesiet veikala iestatījumus starp ierīcēm, nepiesakoties tajā: ēdienkarte, cenas, foto, galdi, personāls (nekad viņu PIN), iestatījumi un rēķina, KOT un WhatsApp formāti ar katru drukas izkārtojumu (nekad paši printeri). Nekad rēķini vai maksājumi.
 setup_save_btn	Saglabāt veikala iestatījumus kā failu…
 setup_help_btn	Nosūtīt kopiju palīdzībai ar iestatīšanu…
 setup_load_btn	Ielādēt iestatījumu failu…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Ielādēt veikala “{shop}” iestatījumus, ko sagatav
 setup_load_it	Ielādēt
 setup_copy_opened	Veikala {shop} iestatījumu kopija atvērta. Izvēlieties tai PIN, veiciet izmaiņas, tad saglabājiet tās kā failu sadaļā Iestatījumi → Dublējums.
 setup_copy_name	{shop} (iestatījumu kopija)
+setup_not_copy_open	Šis ir veikala iestatījumu fails, nevis iestatījumu kopija. Lai no tā palaistu veikalu, pieskarieties Serveris (vai Izveidot jaunu serveri, ja šajā ierīcē jau ir veikals), pēc tam nākamajā ekrānā Ielādēt iestatījumu failu….
 setup_kind_unit	Vienība
 setup_kind_conversion	Vienību pārrēķins
 setup_kind_tax_rate	Nodokļa likme
@@ -2684,6 +2690,8 @@ setup_set_pay	maksājumi
 setup_set_shop	veikala nosaukums un logo
 setup_set_screens	ekrāni un sānjosla
 setup_set_other	citi iestatījumi
+setup_set_print	drukas izkārtojumi
+setup_print_only	Tikai drukas iestatījumi
 pin_hint_old_or_new	Jūsu īpašnieka PIN atgriezās no mākoņa: ievadiet to vai izvēlieties jaunu
 msg_setup_photo_damaged	Foto iestatījumu failā ir bojāts. Palūdziet failu vēlreiz.
 msg_setup_copy_no_tills	Iestatījumu kopijai nevar būt papildu kases.

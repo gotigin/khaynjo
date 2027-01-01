@@ -293,4 +293,92 @@ mod kitchen_dropdown_tests {
         assert_eq!(shop.ticked(), [none.as_str()]);
         assert!(shop.st.kot_station_default.is_empty());
     }
+
+    /// A dish picked onto a table goes to the remembered kitchen, as on the
+    /// counter, and keeps it through every reload. It used to be written to
+    /// the order with no station: each new dish on a table went back to
+    /// "Kitchen (no station)" (seen at a shop on 1.0.13). A dish with its
+    /// own menu kitchen keeps that one, and − never moves a dish.
+    #[test]
+    fn a_dish_picked_onto_a_table_goes_to_the_remembered_kitchen() {
+        let mut shop = DeskShop::new();
+        shop.st.kot_station_default = shop.station("Grill");
+        let tid = shop.table_id.clone();
+        shop.st.load_table_cart(&tid).unwrap();
+        let (chaas, naan) = (shop.product("Chaas"), shop.product("Naan"));
+        shop.st.pick_onto_open_table(&chaas, "").unwrap();
+        shop.st.pick_onto_open_table(&naan, "").unwrap();
+        shop.st.kot_line_station.clear(); // as after a restart
+        shop.st.load_table_cart(&tid).unwrap();
+        assert_eq!(shop.kitchen_of("Chaas"), shop.station("Grill"));
+        assert_eq!(shop.kitchen_of("Naan"), shop.station("Tandoor"), "menu kitchen wins");
+        assert_eq!(shop.send_names(), ["Grill", "Tandoor"]);
+        // A second Chaas and a − keep the line where it is.
+        shop.st.pick_onto_open_table(&chaas, "").unwrap();
+        shop.st.bump_table_pending(&chaas.id, -1000, "").unwrap();
+        shop.st.load_table_cart(&tid).unwrap();
+        assert_eq!(shop.kitchen_of("Chaas"), shop.station("Grill"));
+        // With nothing remembered, no kitchen is made up.
+        shop.st.deselect_kot_station(&shop.station("Grill"));
+        let mut lassi = Product::new_basic(new_id(), "Lassi", Money::from_rupees(50));
+        lassi.station_id.clear();
+        shop.st.store.as_ref().unwrap().upsert_product(&lassi).unwrap();
+        shop.st.products = shop.st.store.as_ref().unwrap().list_products(false).unwrap();
+        shop.st.pick_onto_open_table(&lassi, "").unwrap();
+        shop.st.load_table_cart(&tid).unwrap();
+        assert_eq!(shop.kitchen_of("Lassi"), "");
+    }
+
+    /// A pick from an older till carries no kitchen and still reads; a
+    /// kitchen the shop does not have is not written on the order.
+    #[test]
+    fn a_pick_without_a_kitchen_or_with_an_unknown_one_reads() {
+        let shop = DeskShop::new();
+        let chaas = shop.product("Chaas");
+        let old = format!(
+            r#"{{"action":"bump_pending","table_id":"{}","product_id":"{}","delta_milli":1000}}"#,
+            shop.table_id, chaas.id
+        );
+        let action: net::RunningAction = serde_json::from_str(&old).unwrap();
+        let owner = shop.st.session.clone().unwrap();
+        let store = shop.st.store.as_ref().unwrap();
+        net::apply_running_action(store, &owner, None, &action).unwrap();
+        let bogus = net::RunningAction::BumpPending {
+            table_id: shop.table_id.clone(),
+            product_id: shop.product("Naan").id,
+            delta_milli: 1000,
+            area: String::new(),
+            station_id: Some("no-such-kitchen".into()),
+        };
+        net::apply_running_action(store, &owner, None, &bogus).unwrap();
+        let order = store.running_order(&shop.table_id).unwrap().unwrap();
+        let by_name = |n: &str| order.lines.iter().find(|l| l.name == n).unwrap().station_id.clone();
+        assert_eq!(by_name("Chaas"), "");
+        assert_eq!(by_name("Naan"), shop.station("Tandoor"));
+    }
+
+    /// "Next order (clear desk)" on a counter order not paid parks it in
+    /// Drafts: it used to throw it away with no word (an order vanished at
+    /// a shop test with no KOT, sale or draft). A table's desk just clears;
+    /// its dishes are on the table's order.
+    #[test]
+    fn next_order_keeps_an_unpaid_counter_order_in_drafts() {
+        let mut shop = DeskShop::new();
+        shop.punch(&["Chaas", "Naan"]);
+        let said = shop.st.next_order_keeping_unpaid().unwrap();
+        assert_eq!(said.as_deref(), Some(shop.st.t("drafts_parked").as_str()));
+        assert!(shop.st.cart.lines.is_empty());
+        let drafts = shop.st.store.as_ref().unwrap().list_open_counter_drafts().unwrap();
+        assert_eq!(drafts.len(), 1);
+        // An empty desk: nothing parked.
+        assert_eq!(shop.st.next_order_keeping_unpaid().unwrap(), None);
+        // A table: cleared, no draft, the dishes stay on its order.
+        shop.punch(&["Chaas"]);
+        shop.seat_and_open();
+        assert_eq!(shop.st.next_order_keeping_unpaid().unwrap(), None);
+        assert!(shop.st.cart.lines.is_empty());
+        assert_eq!(shop.st.store.as_ref().unwrap().list_open_counter_drafts().unwrap().len(), 1);
+        let tid = shop.table_id.clone();
+        assert!(shop.st.store.as_ref().unwrap().running_order(&tid).unwrap().is_some());
+    }
 }

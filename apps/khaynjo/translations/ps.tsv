@@ -199,7 +199,7 @@ sms_bill_default	د {shop} د لیدو مننه. بل {bill_no}، ټول {total}
 sms_format_note	د پلورنځي له SMS تلیفون څخه د پېرودونکي شمېرې ته د متني پیغام په توګه لېږل کېږي. خپل متن ولیکئ یا همدا وساتئ؛ د زیاتولو لپاره یوه برخه ووهئ.
 sms_format_ph	ستاسو د بل SMS متن
 sms_count_line	هر بل {n} SMS کاروي: {used} توري، یو SMS {per} نیسي.
-sms_no_gateway	تر اوسه هېڅ SMS تلیفون نه دی نښلول شوی. په ترتیبات ← SMS کې یې ونښلوئ؛ بیا کاونټر SMS ټاکلی شي.
+sms_no_gateway	تر اوسه هېڅ SMS تلیفون نه دی نښلول شوی. په ترتیبات ← {section} کې یې ونښلوئ؛ بیا کاونټر SMS ټاکلی شي.
 sms_format_reset_done	د بل SMS بیا چمتو متن کاروي
 sms_send_bill	SMS ولېږئ
 sms_bill_waits	د بل SMS انتظار باسي: SMS تلیفون ځواب نه ورکوي
@@ -626,6 +626,7 @@ history_after_hours	ساعت وروسته
 history_hours_ph	ساعتونه (1-168، ډیفالټ 4)
 history_hours_save	ساعتونه خوندي کړئ
 history_clear_now	اوس تاریخ پاک کړئ
+history_clear_confirm	دا په دې هټۍ کې هر خرڅلاو، بل، KOT او لګښت ړنګوي. مینو، کارکوونکي، ترتیبات او اړخونه پاتې کیږي (د ازمایښت پیرودونکي په اړخونه کې لرې کړئ). د دې کولو لپاره په 10 ثانیو کې بیا اوس تاریخ پاک کړئ کېکاږئ.
 history_hours_saved	د تاریخ ساعتونه خوندي شوي
 rollup	رول پورته کول
 save_brand	نښه خوندي کړئ
@@ -653,6 +654,10 @@ backup_auto_none	هره ورځ په اتوماتيک ډول بیک اپ کیږي
 backup_copy_to	کاپي هم {dir} ته ځي.
 backup_store_note	دا د Microsoft Store اپلیکیشن دی: که یې لرې کړئ، دا دوکان او د هغه بیک اپونه له دې کمپیوټر څخه پاکېږي. د دې لپاره چې بل ځای کې کاپي وساتئ، یو فولډر ته بیک اپ هم کاپي کړئ ... وکاروئ.
 backup_copy_btn	یو فولډر ته بیک اپ هم کاپي کړئ ...
+open_backups_folder	د بیک اپ فولډر پرانیزئ
+backup_created_at	بیک اپ جوړ شو: {path}
+server_removed_backup_kept	سرور لرې شو. د هغه بشپړ بیک اپ په {path} کې وساتل شو — "بیک اپ بحال کړئ" یې بیرته راولي.
+remove_server_backup_failed	هېڅ لرې نه شو: د دې سرور بیک اپ نه شو ساتل کېدای ({error}).
 autostart_off	د دې کمپیوټر سره پیل کړئ
 autostart_on	د دې کمپیوټر سره پیل کیږي ✓ — د ودرولو لپاره ټایپ کړئ
 autostart_done_on	کیشن خلاصوي کله چې پیل شي - د پلورنځي سرور د بریښنا قطع کیدو وروسته بیرته راځي.
@@ -1335,6 +1340,7 @@ kot_copy_from	له دې څخه کاپي
 kot_copy_from_help	د هغه ډول د هرې کرښې اندازه، پنډوالی او ترتیب دې ډول ته کاپي کوي. دا ډول خپل بینر، د توکي مختاړی او کرښه وهل ساتي. د ساتلو لپاره د KOT بڼه خوندي کړئ.
 msg_storage_not_ready	ډیټابیس چمتو نه دی
 msg_storage_restart	ډیټابیس چمتو نه دی — اپ بیا پیل کړئ
+msg_trading_history_cleared	د سوداګرۍ تاریخ پاک شو
 msg_staff_name_needed	د کارکوونکي نوم یا کارن نوم ولیکئ، یا له لیست څخه یو غوره کړئ
 msg_username_shared	څو کسان یو کارن نوم لري — په «ټیم» کې ننوتنې سمې کړئ
 msg_several_named	د "{name}" په نوم څو کسان دي — له لیست څخه غوره کړئ یا د هغوی کارن نوم وکاروئ
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	د Android چاپ خدمت یوازې په And
 msg_area_order_saved	د سیمو ترتیب خوندي شو
 msg_at_most_custom_bill_lines	په بل کې تر ټولو ډېر {n} ځانګړې کرښې
 msg_at_most_custom_kot_lines	په KOT کې تر ټولو ډېر {n} ځانګړې کرښې
-msg_backup_created	بیک اپ جوړ شو
 msg_bluetooth_address_must_be_six	د Bluetooth پته باید شپږ بایټه وي ({s} ترلاسه شو) — bt:AA:BB:CC:DD:EE:FF وکاروئ
 msg_bluetooth_printing_is_not_supported	په دې سیسټم کې د Bluetooth چاپ نه ملاتړ کېږي
 msg_bluetooth_write_failed_for_pair	د {mac} لپاره د Bluetooth لیکل ناکام شو — چاپګر جوړه کړئ، او که Android د "Nearby devices" اجازه وغوښته، اجازه ورکړئ او بیا چاپ کړئ
@@ -2608,7 +2613,7 @@ settings_side_menu_title	اړخ پټه
 act_setup_loaded	د تنظیم فایل پورته شو
 act_setup_undone	د تنظیم راوړل بېرته واخیستل شول
 setup_files_title	د هټۍ د تنظیم فایل
-setup_files_help	د هټۍ تنظیم له یوې وسیلې بلې ته یوسئ پرته له دې چې ورته ننوځئ: مینو، بیې، انځورونه، میزونه، کارکوونکي (هېڅکله یې PIN نه) او ترتیبات. هېڅکله بلونه یا تادیات نه.
+setup_files_help	د هټۍ تنظیم له یوې وسیلې بلې ته یوسئ پرته له دې چې ورته ننوځئ: مینو، بیې، انځورونه، میزونه، کارکوونکي (هېڅکله یې PIN نه)، ترتیبات، او د بل، KOT او WhatsApp بڼې د هر چاپي ترتیب سره (هېڅکله پخپله چاپګرونه نه). هېڅکله بلونه یا تادیات نه.
 setup_save_btn	د هټۍ تنظیم د فایل په توګه خوندي کړئ…
 setup_help_btn	د تنظیم د مرستې لپاره یوه کاپي ولېږئ…
 setup_load_btn	د تنظیم فایل پورته کړئ…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	د “{shop}” تنظیم چې {who} چمتو کړی پ
 setup_load_it	پورته یې کړئ
 setup_copy_opened	د {shop} د تنظیم کاپي پرانیستل شوه. ورته یو PIN وټاکئ، بدلونونه وکړئ، بیا یې په ترتیبات → بیک اپ کې د فایل په توګه خوندي کړئ.
 setup_copy_name	{shop} (د تنظیم کاپي)
+setup_not_copy_open	دا د هټۍ د تنظیم فایل دی، د تنظیم کاپي نه ده. له دې څخه د هټۍ د پیلولو لپاره سرور (یا کله چې په دې وسیله کې دمخه هټۍ وي، نوی سرور جوړ کړئ) کېکاږئ، بیا په بله پرده کې د تنظیم فایل پورته کړئ… کېکاږئ.
 setup_kind_unit	واحد
 setup_kind_conversion	د واحد اړونه
 setup_kind_tax_rate	د مالیې نرخ
@@ -2684,6 +2690,8 @@ setup_set_pay	تادیات
 setup_set_shop	د هټۍ نوم او لوګو
 setup_set_screens	پردې او اړخ پټه
 setup_set_other	نور ترتیبات
+setup_set_print	د چاپ ترتیبونه
+setup_print_only	یوازې د چاپ ترتیبات
 pin_hint_old_or_new	ستاسو د مالک PIN له کلاوډ څخه بېرته راغی: ولیکئ یې، یا نوی وټاکئ
 msg_setup_photo_damaged	د تنظیم په فایل کې یو انځور خراب دی. فایل بیا وغواړئ.
 msg_setup_copy_no_tills	د تنظیم کاپي اضافي ټیلونه نه شي لرلی.

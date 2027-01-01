@@ -199,7 +199,7 @@ sms_bill_default	Gràcies per visitar {shop}. Tiquet {bill_no}, total {total}, {
 sms_format_note	S'envia com a missatge de text des del telèfon SMS de la botiga al número del client. Escriu el teu text o mantén aquest; toca un camp per afegir-lo.
 sms_format_ph	El text del SMS del tiquet
 sms_count_line	Cada tiquet fa servir {n} SMS: {used} caràcters, un SMS en cap {per}.
-sms_no_gateway	Encara no hi ha cap telèfon SMS aparellat. Aparella'l a Configuració → SMS; després el taulell podrà marcar SMS.
+sms_no_gateway	Encara no hi ha cap telèfon SMS aparellat. Aparella'l a Configuració → {section}; després el taulell podrà marcar SMS.
 sms_format_reset_done	El SMS del tiquet torna a fer servir el text preparat
 sms_send_bill	Envia SMS
 sms_bill_waits	el SMS del tiquet espera: el telèfon SMS no respon
@@ -626,6 +626,7 @@ history_after_hours	Al cap d'hores
 history_hours_ph	Hores (1–168, per defecte 4)
 history_hours_save	Desa les hores
 history_clear_now	Neteja l'historial ara
+history_clear_confirm	Això esborra totes les vendes, comptes, KOT i despeses d'aquesta botiga. El menú, el personal, la configuració i les parts es mantenen (elimineu els clients de demostració a Parts). Torneu a tocar «Neteja l'historial ara» abans de 10 segons per fer-ho.
 history_hours_saved	Hores de l'historial desades
 rollup	Acumulat
 save_brand	Desa la marca
@@ -653,6 +654,10 @@ backup_auto_none	Còpia automàtica cada dia — la primera es farà d'aquí a u
 backup_copy_to	Les còpies també van a {dir}.
 backup_store_note	Aquesta és l'app de Microsoft Store: si la desinstal·leu, s'esborraran aquesta botiga i les seves còpies d'aquest ordinador. Per guardar una còpia en un altre lloc, feu servir «Copia també les còpies a una carpeta…».
 backup_copy_btn	Copia també les còpies a una carpeta…
+open_backups_folder	Obre la carpeta de còpies
+backup_created_at	Còpia creada: {path}
+server_removed_backup_kept	S'ha eliminat el servidor. Se n'ha desat una còpia completa a {path} — «Restaura la còpia» el torna a posar.
+remove_server_backup_failed	No s'ha eliminat res: no s'ha pogut desar una còpia d'aquest servidor ({error}).
 autostart_off	Inicia amb aquest ordinador
 autostart_on	S'inicia amb aquest ordinador ✓ — toqueu per aturar
 autostart_done_on	Aquest ordinador ara obre l'app en arrencar — el servidor de la botiga torna després d'una tallada de corrent.
@@ -1335,6 +1340,7 @@ kot_copy_from	Copia de
 kot_copy_from_help	Copia la mida, el gruix i l'alineació de cada línia d'aquest tipus a aquest. Aquest tipus conserva el seu bàner, el prefix d'article i el ratllat. Desa el format KOT per conservar-ho.
 msg_storage_not_ready	Emmagatzematge no disponible
 msg_storage_restart	Emmagatzematge no disponible — reinicieu l'app
+msg_trading_history_cleared	Historial comercial esborrat
 msg_staff_name_needed	Escriviu el nom o el nom d'usuari d'algú del personal, o trieu-lo de la llista
 msg_username_shared	Diverses persones comparteixen aquest nom d'usuari — corregiu els inicis de sessió a Equip
 msg_several_named	Hi ha diverses persones que es diuen «{name}» — trieu-ne una de la llista o feu servir el seu nom d'usuari
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	El servei d'impressió d'Android només existe
 msg_area_order_saved	Ordre de les zones desat
 msg_at_most_custom_bill_lines	Com a màxim {n} línies pròpies al compte
 msg_at_most_custom_kot_lines	Com a màxim {n} línies pròpies al KOT
-msg_backup_created	Còpia de seguretat creada
 msg_bluetooth_address_must_be_six	L'adreça Bluetooth ha de tenir sis bytes (s'ha rebut {s}) — feu servir bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	La impressió per Bluetooth no és compatible amb aquest sistema
 msg_bluetooth_write_failed_for_pair	Ha fallat l'escriptura per Bluetooth a {mac} — aparelleu la impressora i, si Android demana permetre «Dispositius propers», permeteu-ho i torneu a imprimir
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Barra lateral
 act_setup_loaded	Fitxer de configuració carregat
 act_setup_undone	Importació de configuració desfeta
 setup_files_title	Fitxer de configuració de la botiga
-setup_files_help	Passa la configuració d'una botiga d'un dispositiu a un altre sense iniciar-hi la sessió: menú, preus, fotos, taules, personal (mai els seus PIN) i ajustos. Mai comptes ni pagaments.
+setup_files_help	Passa la configuració d'una botiga d'un dispositiu a un altre sense iniciar-hi la sessió: menú, preus, fotos, taules, personal (mai els seus PIN), ajustos, i els formats del compte, KOT i WhatsApp amb cada disseny d'impressió (mai les impressores). Mai comptes ni pagaments.
 setup_save_btn	Desa la configuració de la botiga com a fitxer…
 setup_help_btn	Envia una còpia per rebre ajuda amb la configuració…
 setup_load_btn	Carrega un fitxer de configuració…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Vols carregar la configuració de «{shop}» preparada p
 setup_load_it	Carrega-la
 setup_copy_opened	S'ha obert la còpia de configuració de {shop}. Tria-hi un PIN, fes els canvis i desa'ls com a fitxer a Ajustos → Còpia.
 setup_copy_name	{shop} (còpia de configuració)
+setup_not_copy_open	Això és un fitxer de configuració de la botiga, no una còpia de configuració. Per començar una botiga a partir d'aquest fitxer, toca Servidor (o Crea un servidor nou si aquest dispositiu ja té una botiga) i després Carrega un fitxer de configuració… a la pantalla següent.
 setup_kind_unit	Unitat
 setup_kind_conversion	Conversió d'unitats
 setup_kind_tax_rate	Tipus d'impost
@@ -2684,6 +2690,8 @@ setup_set_pay	pagaments
 setup_set_shop	nom i logotip de la botiga
 setup_set_screens	pantalles i barra lateral
 setup_set_other	altres ajustos
+setup_set_print	dissenys d'impressió
+setup_print_only	Només ajustos d'impressió
 pin_hint_old_or_new	El teu PIN de propietari ha tornat del núvol: introdueix-lo o tria'n un de nou
 msg_setup_photo_damaged	Una foto del fitxer de configuració està malmesa. Demana el fitxer de nou.
 msg_setup_copy_no_tills	Una còpia de configuració no pot tenir caixes addicionals.

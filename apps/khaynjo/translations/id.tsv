@@ -199,7 +199,7 @@ sms_bill_default	Terima kasih telah berkunjung ke {shop}. Tagihan {bill_no}, tot
 sms_format_note	Dikirim sebagai pesan teks dari ponsel SMS toko ke nomor pelanggan. Tulis teks Anda sendiri atau pakai yang ini; ketuk kolom untuk menambahkannya.
 sms_format_ph	Teks SMS tagihan Anda
 sms_count_line	Setiap tagihan memakai {n} SMS: {used} karakter, satu SMS memuat {per}.
-sms_no_gateway	Belum ada ponsel SMS yang dipasangkan. Pasangkan di Setelan → SMS; lalu kasir bisa mencentang SMS.
+sms_no_gateway	Belum ada ponsel SMS yang dipasangkan. Pasangkan di Setelan → {section}; lalu kasir bisa mencentang SMS.
 sms_format_reset_done	SMS tagihan kembali memakai teks siap pakai
 sms_send_bill	Kirim SMS
 sms_bill_waits	SMS tagihan menunggu: ponsel SMS tidak menjawab
@@ -626,6 +626,7 @@ history_after_hours	Setelah jam operasional
 history_hours_ph	Jam (1–168, default 4)
 history_hours_save	Simpan jam
 history_clear_now	Hapus riwayat sekarang
+history_clear_confirm	Ini menghapus setiap penjualan, tagihan, KOT, dan biaya di toko ini. Menu, staf, pengaturan, dan pihak tetap ada (hapus pelanggan contoh di Pihak). Ketuk Hapus riwayat sekarang lagi dalam 10 detik untuk melakukannya.
 history_hours_saved	Jam riwayat disimpan
 rollup	Gabungan
 save_brand	Simpan merek
@@ -653,6 +654,10 @@ backup_auto_none	Dicadangkan otomatis setiap hari — yang pertama segera berjal
 backup_copy_to	Salinan juga ke {dir}.
 backup_store_note	Ini adalah aplikasi Microsoft Store: menghapus instalasinya akan menghapus toko ini beserta cadangannya dari komputer ini. Untuk menyimpan salinan di tempat lain, gunakan "Salin cadangan juga ke folder…"
 backup_copy_btn	Salin cadangan juga ke folder…
+open_backups_folder	Buka folder cadangan
+backup_created_at	Cadangan dibuat: {path}
+server_removed_backup_kept	Server dihapus. Cadangan lengkapnya disimpan di {path} — Pulihkan cadangan akan mengembalikannya.
+remove_server_backup_failed	Tidak ada yang dihapus: cadangan server ini tidak dapat disimpan ({error}).
 autostart_off	Mulai bersama komputer ini
 autostart_on	Mulai bersama komputer ini ✓ — ketuk untuk berhenti
 autostart_done_on	Aplikasi kini terbuka saat komputer menyala — server kembali setelah listrik padam.
@@ -1335,6 +1340,7 @@ kot_copy_from	Salin dari
 kot_copy_from_help	Menyalin ukuran, ketebalan, dan perataan setiap baris dari jenis itu ke jenis ini. Jenis ini tetap memakai banner, awalan item, dan coretannya sendiri. Simpan format KOT untuk mempertahankannya.
 msg_storage_not_ready	Penyimpanan belum siap
 msg_storage_restart	Penyimpanan belum siap — mulai ulang aplikasi
+msg_trading_history_cleared	Riwayat transaksi dihapus
 msg_staff_name_needed	Ketik nama staf atau nama pengguna, atau pilih dari daftar
 msg_username_shared	Beberapa orang memakai nama pengguna yang sama — perbaiki login di «Tim»
 msg_several_named	Ada beberapa orang bernama "{name}" — pilih dari daftar atau pakai nama penggunanya
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Layanan cetak Android hanya ada di Android
 msg_area_order_saved	Urutan area disimpan
 msg_at_most_custom_bill_lines	Paling banyak {n} baris tagihan khusus
 msg_at_most_custom_kot_lines	Paling banyak {n} baris KOT khusus
-msg_backup_created	Cadangan dibuat
 msg_bluetooth_address_must_be_six	Alamat Bluetooth harus enam byte (diterima {s}) — gunakan bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Pencetakan Bluetooth tidak didukung di sistem ini
 msg_bluetooth_write_failed_for_pair	Gagal mengirim lewat Bluetooth ke {mac} — pasangkan printer, dan jika Android meminta izin «Perangkat di sekitar», izinkan lalu cetak lagi
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Bilah sisi
 act_setup_loaded	File pengaturan dimuat
 act_setup_undone	Impor pengaturan dibatalkan
 setup_files_title	File pengaturan toko
-setup_files_help	Pindahkan pengaturan toko antarperangkat tanpa masuk ke toko itu: menu, harga, foto, meja, staf (tanpa PIN mereka) dan pengaturan. Tidak pernah tagihan atau pembayaran.
+setup_files_help	Pindahkan pengaturan toko antarperangkat tanpa masuk ke toko itu: menu, harga, foto, meja, staf (tanpa PIN mereka), pengaturan, serta format tagihan, KOT, dan WhatsApp beserta setiap tata letak cetaknya (tanpa printernya sendiri). Tidak pernah tagihan atau pembayaran.
 setup_save_btn	Simpan pengaturan toko sebagai file…
 setup_help_btn	Kirim salinan untuk bantuan pengaturan…
 setup_load_btn	Muat file pengaturan…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Muat pengaturan “{shop}” yang disiapkan oleh {who}? 
 setup_load_it	Muat
 setup_copy_opened	Salinan pengaturan {shop} dibuka. Pilih PIN untuknya, lakukan perubahan, lalu simpan sebagai file di Pengaturan → Cadangan.
 setup_copy_name	{shop} (salinan pengaturan)
+setup_not_copy_open	Ini file pengaturan toko, bukan salinan pengaturan. Untuk memulai toko dari file ini, ketuk Mode server (atau Buat server baru jika perangkat ini sudah punya toko), lalu Muat file pengaturan… di layar berikutnya.
 setup_kind_unit	Satuan
 setup_kind_conversion	Konversi satuan
 setup_kind_tax_rate	Tarif pajak
@@ -2684,6 +2690,8 @@ setup_set_pay	pembayaran
 setup_set_shop	nama dan logo toko
 setup_set_screens	layar dan bilah samping
 setup_set_other	pengaturan lain
+setup_set_print	tata letak cetak
+setup_print_only	Hanya pengaturan cetak
 pin_hint_old_or_new	PIN Pemilik Anda kembali dari cloud: masukkan, atau pilih yang baru
 msg_setup_photo_damaged	Sebuah foto di file pengaturan rusak. Minta file itu lagi.
 msg_setup_copy_no_tills	Salinan pengaturan tidak boleh punya kasir tambahan.

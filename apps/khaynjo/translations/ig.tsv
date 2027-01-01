@@ -199,7 +199,7 @@ sms_bill_default	Daalụ maka ileta {shop}. Ụgwọ {bill_no}, ngụkọta {tot
 sms_format_note	A na-eziga ya dị ka ozi ederede site na ekwentị SMS nke ụlọ ahịa gaa na nọmba onye ahịa. Dee ederede nke gị ma ọ bụ debe nke a; pịa ubi iji tinye ya.
 sms_format_ph	Ederede SMS ụgwọ gị
 sms_count_line	Ụgwọ ọ bụla na-eji SMS {n}: mkpụrụedemede {used}, otu SMS na-ejide {per}.
-sms_no_gateway	Ọ dịbeghị ekwentị SMS ejikọrọ. Jikọọ ya na Ntọala → SMS; mgbe ahụ kaụnta nwere ike ịhọrọ SMS.
+sms_no_gateway	Ọ dịbeghị ekwentị SMS ejikọrọ. Jikọọ ya na Ntọala → {section}; mgbe ahụ kaụnta nwere ike ịhọrọ SMS.
 sms_format_reset_done	SMS ụgwọ na-ejizi ederede a kwadebere ọzọ
 sms_send_bill	Ziga SMS
 sms_bill_waits	SMS ụgwọ na-eche: ekwentị SMS anaghị aza
@@ -626,6 +626,7 @@ history_after_hours	Mgbe awa gasịrị
 history_hours_ph	Awa (1–168, ndabara 4)
 history_hours_save	Chekwaa awa
 history_clear_now	Hichapụ akụkọ ugbu a
+history_clear_confirm	Nke a na-ehichapụ ahịa ọ bụla, akwụkwọ ụgwọ, KOT na mmefu niile n'ụlọ ahịa a. Ndepụta nri, ndị ọrụ, ntọala na ndị mmekọ ga-anọgide (wepụ ndị ahịa ngosi na Ndị mmekọ). Pịa Hichapụ akụkọ ugbu a ọzọ n'ime sekọnd 10 iji mee ya.
 history_hours_saved	Echekwara awa akụkọ
 rollup	Nchịkọta
 save_brand	Chekwaa akara
@@ -653,6 +654,10 @@ backup_auto_none	A na-echekwa kwa ụbọchị n'onwe ya — nke mbụ na-amalit
 backup_copy_to	Oyiri na-aga kwa na {dir}.
 backup_store_note	Nke a bụ ngwa Microsoft Store: iwepụ ya ga-ehichapụ ụlọ ahịa a na nchekwa ya na kọmputa a. Iji debe otu mbipụta n'ebe ọzọ, jiri "Detuo nchekwa kwa n'ime folda…"
 backup_copy_btn	Detuo nchekwa kwa n'ime folda…
+open_backups_folder	Mepee folda nchekwa
+backup_created_at	Emepụtara nchekwa: {path}
+server_removed_backup_kept	E wepụla Sava. Edobere nchekwa ya zuru oke na {path} — Weghachi nchekwa na-eweghachi ya.
+remove_server_backup_failed	Ọ dịghị ihe e wepụrụ: enweghị ike idobe nchekwa nke Sava a ({error}).
 autostart_off	Malite na kọmputa a
 autostart_on	Na-amalite na kọmputa a ✓ — kpatụ ka ị kwụsị
 autostart_done_on	Kọmputa a na-emepe ngwa ugbu a mgbe ọ malitere — sava ụlọ ahịa na-alaghachi mgbe ọkụ kwụsịrị.
@@ -1335,6 +1340,7 @@ kot_copy_from	Detuo site na
 kot_copy_from_help	Ọ na-edetuo nha, ọkpụrụkpụ na nhazi nke ahịrị ọ bụla site n'ụdị ahụ banye n'nke a. Ụdị a na-edebe banner ya, prefix ihe na ọkara ya. Chekwaa usoro KOT ka ọ dịrị.
 msg_storage_not_ready	Nchekwa adịbeghị njikere
 msg_storage_restart	Nchekwa adịbeghị njikere — malitegharịa ngwa ahụ
+msg_trading_history_cleared	Ehichapụla akụkọ azụmahịa
 msg_staff_name_needed	Dee aha onye ọrụ ma ọ bụ aha njirimara, ma ọ bụ họrọ site na ndepụta
 msg_username_shared	Ọtụtụ mmadụ na-eji otu aha njirimara ahụ — dozie nbanye ha na «Otu»
 msg_several_named	Ọtụtụ mmadụ aha ha bụ “{name}” — họrọ site na ndepụta ma ọ bụ jiri aha njirimara ha
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Ọrụ mbipụta Android dị naanị na Andr
 msg_area_order_saved	Echekwala usoro mpaghara
 msg_at_most_custom_bill_lines	Ahịrị ụgwọ ahaziri ahazi agaghị agafe {n}
 msg_at_most_custom_kot_lines	Ahịrị KOT ahaziri ahazi agaghị agafe {n}
-msg_backup_created	Emepụtala nchekwa
 msg_bluetooth_address_must_be_six	Adreesị Bluetooth ga-abụrịrị baịt isii (enwetara {s}) — jiri bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Sistemụ a anaghị akwado mbipụta Bluetooth
 msg_bluetooth_write_failed_for_pair	Ide Bluetooth dara maka {mac} — jikọọ igwe mbipụta ahụ, ma ọ bụrụ na Android rịọ ka ikwe “Ngwaọrụ ndị dị nso”, kwe ya ma bipụta ọzọ
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Mmanya akụkụ
 act_setup_loaded	Ebugoro faịlụ nhazi
 act_setup_undone	Emegharịrị mbubata nhazi
 setup_files_title	Faịlụ nhazi ụlọ ahịa
-setup_files_help	Bufee nhazi ụlọ ahịa site n'otu ngwaọrụ gaa na nke ọzọ n'abanyeghị na ya: ndepụta nri, ọnụahịa, foto, tebụl, ndị ọrụ (ọ bụghị PIN ha) na ntọala. Ọ dịghị mgbe ọ na-ebu akwụkwọ ụgwọ ma ọ bụ ịkwụ ụgwọ.
+setup_files_help	Bufee nhazi ụlọ ahịa site n'otu ngwaọrụ gaa na nke ọzọ n'abanyeghị na ya: ndepụta nri, ọnụahịa, foto, tebụl, ndị ọrụ (ọ bụghị PIN ha), ntọala, na ụdị akwụkwọ ụgwọ, KOT na WhatsApp ya na nhazi mbipụta ọ bụla (ọ bụghị igwe mbipụta n'onwe ha). Ọ dịghị mgbe ọ na-ebu akwụkwọ ụgwọ ma ọ bụ ịkwụ ụgwọ.
 setup_save_btn	Chekwaa nhazi ụlọ ahịa dịka faịlụ…
 setup_help_btn	Zipu otu nnomi maka enyemaka nhazi…
 setup_load_btn	Bulite faịlụ nhazi…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Bulite nhazi nke “{shop}” nke {who} kwadoro? Ọ na-
 setup_load_it	Bulite ya
 setup_copy_opened	E meghere nnomi nhazi nke {shop}. Họrọ PIN maka ya, mee mgbanwe ndị ahụ, wee chekwaa ha dịka faịlụ na Ntọala → Nchekwa.
 setup_copy_name	{shop} (nnomi nhazi)
+setup_not_copy_open	Nke a bụ faịlụ nhazi ụlọ ahịa, ọ bụghị nnomi nhazi. Iji malite ụlọ ahịa site na ya, pịa "Sava" (ma ọ bụ "Mepụta sava ọhụrụ" ma ọ bụrụ na ngwaọrụ a nweelarị ụlọ ahịa), wee pịa "Bulite faịlụ nhazi…" na ihuenyo na-esote.
 setup_kind_unit	Nkeji
 setup_kind_conversion	Ntụgharị nkeji
 setup_kind_tax_rate	Ọnụego ụtụ
@@ -2684,6 +2690,8 @@ setup_set_pay	ịkwụ ụgwọ
 setup_set_shop	aha na logo ụlọ ahịa
 setup_set_screens	ihuenyo na ogwe akụkụ
 setup_set_other	ntọala ndị ọzọ
+setup_set_print	nhazi mbipụta
+setup_print_only	Naanị ntọala mbipụta
 pin_hint_old_or_new	PIN Onye nwe gị si na igwe ojii lọghachi: tinye ya, ma ọ bụ họrọ nke ọhụrụ
 msg_setup_photo_damaged	Otu foto dị na faịlụ nhazi mebiri emebi. Rịọ maka faịlụ ahụ ọzọ.
 msg_setup_copy_no_tills	Nnomi nhazi enweghị ike inwe igbe ego ndị ọzọ.

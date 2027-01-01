@@ -199,7 +199,7 @@ sms_bill_default	Kiitos käynnistä, {shop}. Lasku {bill_no}, yhteensä {total},
 sms_format_note	Lähetetään tekstiviestinä myymälän SMS-puhelimesta asiakkaan numeroon. Kirjoita oma tekstisi tai pidä tämä; lisää kenttä napauttamalla sitä.
 sms_format_ph	Laskun tekstiviestin teksti
 sms_count_line	Jokainen lasku vie {n} tekstiviestiä: {used} merkkiä, yhteen viestiin mahtuu {per}.
-sms_no_gateway	SMS-puhelinta ei ole vielä yhdistetty. Yhdistä se kohdassa Asetukset → SMS; sitten kassa voi valita SMS:n.
+sms_no_gateway	SMS-puhelinta ei ole vielä yhdistetty. Yhdistä se kohdassa Asetukset → {section}; sitten kassa voi valita SMS:n.
 sms_format_reset_done	Laskun tekstiviesti käyttää taas valmista tekstiä
 sms_send_bill	Lähetä SMS
 sms_bill_waits	laskun tekstiviesti odottaa: SMS-puhelin ei vastaa
@@ -626,6 +626,7 @@ history_after_hours	Tuntien jälkeen
 history_hours_ph	Tunteja (1–168, oletus 4)
 history_hours_save	Tallenna tunnit
 history_clear_now	Tyhjennä historia nyt
+history_clear_confirm	Tämä poistaa kaikki tämän myymälän myynnit, laskut, KOT:t ja kulut. Ruokalista, henkilöstö, asetukset ja osapuolet säilyvät (poista esittelyasiakkaat kohdassa Osapuolet). Tee se napauttamalla Tyhjennä historia nyt uudelleen 10 sekunnin kuluessa.
 history_hours_saved	Historian tunnit tallennettu
 rollup	Yhteenveto
 save_brand	Tallenna merkki
@@ -653,6 +654,10 @@ backup_auto_none	Varmuuskopioidaan automaattisesti joka päivä — ensimmäinen
 backup_copy_to	Kopiot menevät myös kansioon {dir}.
 backup_store_note	Tämä on Microsoft Store -sovellus: sen poistaminen poistaa tämän myymälän ja sen varmuuskopiot tältä tietokoneelta. Jos haluat säilyttää kopion muualla, käytä toimintoa ”Kopioi varmuuskopiot myös kansioon…”.
 backup_copy_btn	Kopioi varmuuskopiot myös kansioon…
+open_backups_folder	Avaa varmuuskopiokansio
+backup_created_at	Varmuuskopio luotu: {path}
+server_removed_backup_kept	Palvelin poistettu. Sen täydellinen varmuuskopio säilytettiin kohteessa {path} — Palauta varmuuskopio tuo sen takaisin.
+remove_server_backup_failed	Mitään ei poistettu: tämän palvelimen varmuuskopiota ei voitu säilyttää ({error}).
 autostart_off	Käynnistä tämän tietokoneen kanssa
 autostart_on	Käynnistyy tämän tietokoneen kanssa ✓ — napauta pysäyttääksesi
 autostart_done_on	Tämä tietokone avaa nyt sovelluksen käynnistyessään — liikkeen palvelin palaa sähkökatkon jälkeen.
@@ -1335,6 +1340,7 @@ kot_copy_from	Kopioi lajista
 kot_copy_from_help	Kopioi kunkin rivin koon, paksuuden ja tasauksen siitä lajista tähän. Tämä laji säilyttää oman bannerinsa, tuote-etuliitteensä ja yliviivauksensa. Tallenna KOT-muoto, jotta muutos säilyy.
 msg_storage_not_ready	Tallennustila ei ole valmis
 msg_storage_restart	Tallennustila ei ole valmis — käynnistä sovellus uudelleen
+msg_trading_history_cleared	Kauppahistoria tyhjennetty
 msg_staff_name_needed	Kirjoita työntekijän nimi tai käyttäjänimi tai valitse luettelosta
 msg_username_shared	Usealla henkilöllä on sama käyttäjänimi — korjaa kirjautumistiedot kohdassa «Tiimi»
 msg_several_named	Useita henkilöitä nimeltä ”{name}” — valitse luettelosta tai käytä käyttäjänimeä
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Androidin tulostuspalvelu on vain Androidissa
 msg_area_order_saved	Alueiden järjestys tallennettu
 msg_at_most_custom_bill_lines	Enintään {n} omaa laskun riviä
 msg_at_most_custom_kot_lines	Enintään {n} omaa KOT-riviä
-msg_backup_created	Varmuuskopio luotu
 msg_bluetooth_address_must_be_six	Bluetooth-osoitteen on oltava kuusi tavua (saatiin {s}) — käytä muotoa bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Bluetooth-tulostusta ei tueta tässä järjestelmässä
 msg_bluetooth_write_failed_for_pair	Bluetooth-kirjoitus epäonnistui laitteelle {mac} — parita tulostin, ja jos Android pyytää sallimaan ”Lähellä olevat laitteet”, salli se ja tulosta uudelleen
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Sivupalkki
 act_setup_loaded	Asetustiedosto ladattu
 act_setup_undone	Asetusten tuonti peruttu
 setup_files_title	Kaupan asetustiedosto
-setup_files_help	Siirrä kaupan asetukset laitteelta toiselle kirjautumatta siihen: ruokalista, hinnat, kuvat, pöydät, henkilöstö (ei koskaan heidän PIN-koodejaan) ja asetukset. Ei koskaan laskuja tai maksuja.
+setup_files_help	Siirrä kaupan asetukset laitteelta toiselle kirjautumatta siihen: ruokalista, hinnat, kuvat, pöydät, henkilöstö (ei koskaan heidän PIN-koodejaan), asetukset sekä laskun, KOT:n ja WhatsAppin muodot kunkin tulostusasettelun kanssa (ei koskaan itse tulostimia). Ei koskaan laskuja tai maksuja.
 setup_save_btn	Tallenna kaupan asetukset tiedostoksi…
 setup_help_btn	Lähetä kopio asetusapua varten…
 setup_load_btn	Lataa asetustiedosto…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Ladataanko kaupan ”{shop}” asetukset, jotka {who} on
 setup_load_it	Lataa
 setup_copy_opened	Kaupan {shop} asetuskopio avattu. Valitse sille PIN, tee muutokset ja tallenna ne tiedostoksi kohdassa Asetukset → Varmuuskopio.
 setup_copy_name	{shop} (asetuskopio)
+setup_not_copy_open	Tämä on kaupan asetustiedosto, ei asetuskopio. Aloittaaksesi kaupan siitä napauta Palvelin (tai Luo uusi palvelin, jos tällä laitteella on jo kauppa) ja sitten Lataa asetustiedosto… seuraavassa näytössä.
 setup_kind_unit	Yksikkö
 setup_kind_conversion	Yksikkömuunnos
 setup_kind_tax_rate	Verokanta
@@ -2684,6 +2690,8 @@ setup_set_pay	maksut
 setup_set_shop	kaupan nimi ja logo
 setup_set_screens	näkymät ja sivupalkki
 setup_set_other	muut asetukset
+setup_set_print	tulostusasettelut
+setup_print_only	Vain tulostusasetukset
 pin_hint_old_or_new	Omistajan PIN palasi pilvestä: syötä se tai valitse uusi
 msg_setup_photo_damaged	Asetustiedoston kuva on vioittunut. Pyydä tiedosto uudelleen.
 msg_setup_copy_no_tills	Asetuskopiolla ei voi olla lisäkassoja.

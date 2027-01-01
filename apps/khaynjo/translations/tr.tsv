@@ -199,7 +199,7 @@ sms_bill_default	{shop} ziyaretiniz için teşekkürler. Hesap {bill_no}, toplam
 sms_format_note	Mağazanın SMS telefonundan müşterinin numarasına kısa mesaj olarak gönderilir. Kendi metninizi yazın veya bunu bırakın; eklemek için bir alana dokunun.
 sms_format_ph	Hesap SMS metniniz
 sms_count_line	Her hesap {n} SMS kullanır: {used} karakter, bir SMS {per} alır.
-sms_no_gateway	Henüz eşlenmiş SMS telefonu yok. Ayarlar → SMS bölümünden eşleyin; sonra kasa SMS'i işaretleyebilir.
+sms_no_gateway	Henüz eşlenmiş SMS telefonu yok. Ayarlar → {section} bölümünden eşleyin; sonra kasa SMS'i işaretleyebilir.
 sms_format_reset_done	Hesap SMS'i yine hazır metni kullanıyor
 sms_send_bill	SMS gönder
 sms_bill_waits	hesap SMS'i bekliyor: SMS telefonu yanıt vermiyor
@@ -626,6 +626,7 @@ history_after_hours	Saatler dışında
 history_hours_ph	Saatler (1–168, varsayılan 4)
 history_hours_save	Saatleri kaydet
 history_clear_now	Geçmişi şimdi temizle
+history_clear_confirm	Bu, bu dükkandaki tüm satışları, adisyonları, KOT'ları ve giderleri siler. Menü, personel, ayarlar ve taraflar kalır (demo müşterileri Taraflar bölümünden kaldırın). Bunu yapmak için 10 saniye içinde Geçmişi şimdi temizle düğmesine tekrar dokunun.
 history_hours_saved	Geçmiş saatleri kaydet
 rollup	Özet
 save_brand	Markayı kaydet
@@ -653,6 +654,10 @@ backup_auto_none	Her gün otomatik yedek — ilki birazdan alınır.
 backup_copy_to	Kopyalar {dir} konumuna da gider.
 backup_store_note	Bu Microsoft Store uygulamasıdır: kaldırırsanız bu dükkan ve yedekleri bu bilgisayardan silinir. Başka bir yerde kopya tutmak için Yedekleri bir klasöre de kopyala… seçeneğini kullanın.
 backup_copy_btn	Yedekleri bir klasöre de kopyala…
+open_backups_folder	Yedekler klasörünü aç
+backup_created_at	Yedek oluşturuldu: {path}
+server_removed_backup_kept	Sunucu kaldırıldı. Tam yedeği {path} konumunda saklandı — Yedeği geri yükle onu geri getirir.
+remove_server_backup_failed	Hiçbir şey kaldırılmadı: bu sunucunun yedeği saklanamadı ({error}).
 autostart_off	Bu bilgisayarla birlikte başlat
 autostart_on	Bu bilgisayarla başlıyor ✓ — durdurmak için dokunun
 autostart_done_on	Uygulama artık bilgisayar açılınca başlar — elektrik kesintisinden sonra sunucu geri gelir.
@@ -1335,6 +1340,7 @@ kot_copy_from	Şuradan kopyala
 kot_copy_from_help	O türdeki her satırın boyutunu, kalınlığını ve hizalamasını bu türe kopyalar. Bu tür kendi başlığını, ürün önekini ve üstü çizgisini korur. Korumak için KOT biçimini kaydedin.
 msg_storage_not_ready	Veritabanı hazır değil
 msg_storage_restart	Veritabanı hazır değil — uygulamayı yeniden başlatın
+msg_trading_history_cleared	İşlem geçmişi temizlendi
 msg_staff_name_needed	Personel adı veya kullanıcı adı yazın ya da listeden seçin
 msg_username_shared	Bu kullanıcı adını birden fazla kişi kullanıyor — «Ekip» bölümündeki girişleri düzeltin
 msg_several_named	«{name}» adında birden fazla kişi var — listeden seçin ya da kullanıcı adını kullanın
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Android yazdırma hizmeti yalnızca Android'de
 msg_area_order_saved	Bölüm sırası kaydedildi
 msg_at_most_custom_bill_lines	En fazla {n} özel hesap satırı
 msg_at_most_custom_kot_lines	En fazla {n} özel KOT satırı
-msg_backup_created	Yedek oluşturuldu
 msg_bluetooth_address_must_be_six	Bluetooth adresi altı bayt olmalı (gelen: {s}) — bt:AA:BB:CC:DD:EE:FF biçimini kullanın
 msg_bluetooth_printing_is_not_supported	Bu sistemde Bluetooth ile yazdırma desteklenmiyor
 msg_bluetooth_write_failed_for_pair	{mac} için Bluetooth yazma başarısız — yazıcıyı eşleştirin; Android «Yakındaki cihazlar» iznini sorarsa izin verip yeniden yazdırın
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Kenar çubuğu
 act_setup_loaded	Kurulum dosyası yüklendi
 act_setup_undone	Kurulum içe aktarması geri alındı
 setup_files_title	Mağaza kurulum dosyası
-setup_files_help	Bir mağazanın kurulumunu, mağazada oturum açmadan cihazlar arasında taşıyın: menü, fiyatlar, fotoğraflar, masalar, personel (PIN'leri asla) ve ayarlar. Hesaplar veya ödemeler asla taşınmaz.
+setup_files_help	Bir mağazanın kurulumunu, mağazada oturum açmadan cihazlar arasında taşıyın: menü, fiyatlar, fotoğraflar, masalar, personel (PIN'leri asla), ayarlar ve her baskı düzeniyle birlikte hesap, KOT ve WhatsApp biçimleri (yazıcıların kendisi asla). Hesaplar veya ödemeler asla taşınmaz.
 setup_save_btn	Mağaza kurulumunu dosya olarak kaydet…
 setup_help_btn	Kurulum yardımı için kopya gönder…
 setup_load_btn	Kurulum dosyası yükle…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	{who} tarafından hazırlanan “{shop}” kurulumu yük
 setup_load_it	Yükle
 setup_copy_opened	{shop} kurulum kopyası açıldı. Bunun için bir PIN seçin, değişiklikleri yapın, sonra bunları Ayarlar → Yedek bölümünde dosya olarak kaydedin.
 setup_copy_name	{shop} (kurulum kopyası)
+setup_not_copy_open	Bu bir mağaza kurulum dosyası, kurulum kopyası değil. Bununla mağaza başlatmak için Sunucu düğmesine (bu cihazda zaten bir mağaza varsa Yeni sunucu oluştur düğmesine), ardından sonraki ekranda Kurulum dosyası yükle… düğmesine dokunun.
 setup_kind_unit	Birim
 setup_kind_conversion	Birim dönüşümü
 setup_kind_tax_rate	Vergi oranı
@@ -2684,6 +2690,8 @@ setup_set_pay	ödemeler
 setup_set_shop	mağaza adı ve logosu
 setup_set_screens	ekranlar ve kenar çubuğu
 setup_set_other	diğer ayarlar
+setup_set_print	baskı düzenleri
+setup_print_only	Yalnızca baskı ayarları
 pin_hint_old_or_new	Sahip PIN'iniz buluttan geri geldi: girin veya yeni bir tane seçin
 msg_setup_photo_damaged	Kurulum dosyasındaki bir fotoğraf bozuk. Dosyayı yeniden isteyin.
 msg_setup_copy_no_tills	Kurulum kopyasında ek kasa olamaz.

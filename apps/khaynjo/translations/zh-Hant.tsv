@@ -199,7 +199,7 @@ sms_bill_default	感謝光臨 {shop}。帳單 {bill_no}，合計 {total}，{date
 sms_format_note	從店內的 SMS 手機以簡訊傳送到顧客的號碼。可寫自己的內容或保留這段；點一下欄位即可加入。
 sms_format_ph	你的帳單簡訊內容
 sms_count_line	每張帳單使用 {n} 則簡訊：{used} 個字元，一則簡訊可容納 {per} 個。
-sms_no_gateway	尚未配對 SMS 手機。請在 設定 → SMS 中配對；之後櫃台就能勾選簡訊。
+sms_no_gateway	尚未配對 SMS 手機。請在 設定 → {section} 中配對；之後櫃台就能勾選簡訊。
 sms_format_reset_done	帳單簡訊已改回使用預設內容
 sms_send_bill	傳送簡訊
 sms_bill_waits	帳單簡訊等待中：SMS 手機沒有回應
@@ -626,6 +626,7 @@ history_after_hours	營業結束後
 history_hours_ph	時長（1–168，默認 4）
 history_hours_save	保存時長
 history_clear_now	立即清除歷史
+history_clear_confirm	這會刪除此店的所有銷售、帳單、KOT 和費用。菜單、員工、設定和往來方會保留（請在往來方中移除示範客戶）。請在 10 秒內再次點按立即清除歷史以執行。
 history_hours_saved	歷史時長已保存
 rollup	彙總
 save_brand	保存品牌
@@ -653,6 +654,10 @@ backup_auto_none	每天自動備份 — 第一次馬上開始。
 backup_copy_to	副本也會存到 {dir}。
 backup_store_note	這是 Microsoft Store 版應用程式：解除安裝後，這台電腦上的這家店及其備份都會被刪除。若要在別處保留一份副本，請使用「同時把備份複製到文件夾…」。
 backup_copy_btn	同時把備份複製到文件夾…
+open_backups_folder	打開備份文件夾
+backup_created_at	已創建備份：{path}
+server_removed_backup_kept	服務器已移除。其完整備份已保存在 {path} — 「恢復備份」可將其找回。
+remove_server_backup_failed	未移除任何內容：無法保存此服務器的備份（{error}）。
 autostart_off	隨電腦啟動
 autostart_on	隨電腦啟動 ✓ — 點按停止
 autostart_done_on	現在電腦開機就會打開應用 — 停電後店鋪服務器也會恢復。
@@ -1335,6 +1340,7 @@ kot_copy_from	複製自
 kot_copy_from_help	將該種類每一行的大小、粗細與對齊方式複製到此種類。此種類保留自己的橫幅、品項前綴與刪除線。儲存 KOT 格式即可保留。
 msg_storage_not_ready	儲存尚未就緒
 msg_storage_restart	儲存尚未就緒 — 請重新啟動應用
+msg_trading_history_cleared	交易歷史已清除
 msg_staff_name_needed	請輸入員工姓名或使用者名稱，或從列表中選擇
 msg_username_shared	有多人共用該使用者名稱 — 請在「團隊」中修正登入資訊
 msg_several_named	有多人名為「{name}」 — 請從列表中選擇，或使用其使用者名稱
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Android 列印服務只在 Android 上提供
 msg_area_order_saved	區域順序已儲存
 msg_at_most_custom_bill_lines	自訂帳單行最多 {n} 行
 msg_at_most_custom_kot_lines	自訂 KOT 行最多 {n} 行
-msg_backup_created	備份已建立
 msg_bluetooth_address_must_be_six	Bluetooth 位址必須是六個位元組（收到 {s}）— 請使用 bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	此系統不支援 Bluetooth 列印
 msg_bluetooth_write_failed_for_pair	{mac} 的 Bluetooth 寫入失敗 — 請配對打印機；若 Android 要求允許「附近的裝置」，請允許後再列印
@@ -2608,7 +2613,7 @@ settings_side_menu_title	側邊欄
 act_setup_loaded	已載入設置檔案
 act_setup_undone	已撤銷設置匯入
 setup_files_title	店鋪設置檔案
-setup_files_help	無需登入即可在設備之間轉移店鋪的設置：菜單、價格、照片、桌臺、員工（絕不含他們的 PIN）和設置。絕不包含帳單或付款。
+setup_files_help	無需登入即可在設備之間轉移店鋪的設置：菜單、價格、照片、桌臺、員工（絕不含他們的 PIN）、設置，以及帳單、KOT 和 WhatsApp 格式及各自的打印版式（絕不含打印機本身）。絕不包含帳單或付款。
 setup_save_btn	將店鋪設置存為檔案…
 setup_help_btn	發送副本以獲得設置協助…
 setup_load_btn	載入設置檔案…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	要載入由 {who} 準備的「{shop}」設置嗎？它�
 setup_load_it	載入
 setup_copy_opened	已開啟 {shop} 的設置副本。請為它選擇一個 PIN，完成變更，然後在 設置 → 備份 中存為檔案。
 setup_copy_name	{shop}（設置副本）
+setup_not_copy_open	這是店鋪設置檔案，不是設置副本。如要用它開設店鋪，請點按「服務器」（或在此裝置已有店鋪時點按「創建新服務器」），然後在下一個畫面點按「載入設置檔案…」。
 setup_kind_unit	單位
 setup_kind_conversion	單位換算
 setup_kind_tax_rate	稅率
@@ -2684,6 +2690,8 @@ setup_set_pay	付款
 setup_set_shop	店名和標誌
 setup_set_screens	畫面和側邊欄
 setup_set_other	其他設置
+setup_set_print	打印版式
+setup_print_only	僅打印設置
 pin_hint_old_or_new	您的店主 PIN 已從雲端恢復：請輸入它，或選擇新的 PIN
 msg_setup_photo_damaged	設置檔案中的一張照片已損壞。請重新索取檔案。
 msg_setup_copy_no_tills	設置副本不能有額外櫃檯。

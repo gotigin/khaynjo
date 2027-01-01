@@ -199,7 +199,7 @@ sms_bill_default	Köszönjük, hogy meglátogatta: {shop}. Számla {bill_no}, ö
 sms_format_note	Szöveges üzenetként megy az üzlet SMS-telefonjáról a vendég számára. Írja meg a saját szövegét, vagy hagyja ezt; koppintson egy mezőre a hozzáadáshoz.
 sms_format_ph	A számla SMS szövege
 sms_count_line	Minden számla {n} SMS-t használ: {used} karakter, egy SMS-be {per} fér.
-sms_no_gateway	Még nincs párosított SMS-telefon. Párosítsa a Beállítások → SMS alatt; utána a pult bejelölheti az SMS-t.
+sms_no_gateway	Még nincs párosított SMS-telefon. Párosítsa a Beállítások → {section} alatt; utána a pult bejelölheti az SMS-t.
 sms_format_reset_done	A számla SMS újra a kész szöveget használja
 sms_send_bill	SMS küldése
 sms_bill_waits	a számla SMS vár: az SMS-telefon nem válaszol
@@ -626,6 +626,7 @@ history_after_hours	Órák után
 history_hours_ph	Óra (1–168, alapértelmezett 4)
 history_hours_save	Óraszám mentése
 history_clear_now	Törölje az előzményeket most
+history_clear_confirm	Ez törli a bolt minden eladását, számláját, KOT-ját és költségét. A menü, a személyzet, a beállítások és a felek megmaradnak (a bemutató ügyfeleket a Felek képernyőn törölje). Ehhez 10 másodpercen belül koppintson újra a „Törölje az előzményeket most” gombra.
 history_hours_saved	Előzményórák mentve
 rollup	Összesítés
 save_brand	Mentse a márkát
@@ -653,6 +654,10 @@ backup_auto_none	Automatikus biztonsági mentés minden nap – az első pillana
 backup_copy_to	A másolatok a {dir} címre is mennek.
 backup_store_note	Ez a Microsoft Store-alkalmazás: eltávolításakor ez az üzlet és a biztonsági másolatai törlődnek erről a számítógépről. Ha máshol is szeretne másolatot tartani, használja a „Másoljon biztonsági másolatot egy mappába is…” lehetőséget.
 backup_copy_btn	Másoljon biztonsági másolatot egy mappába is…
+open_backups_folder	Biztonsági másolatok mappájának megnyitása
+backup_created_at	Biztonsági másolat létrehozva: {path}
+server_removed_backup_kept	A szerver eszköz eltávolítva. Teljes biztonsági másolata itt maradt: {path} — a «Biztonsági másolat visszaállítása» visszahozza.
+remove_server_backup_failed	Semmi sem lett eltávolítva: nem sikerült biztonsági másolatot menteni erről a szerver eszközről ({error}).
 autostart_off	Kezdje ezzel a számítógéppel
 autostart_on	Ezzel a számítógéppel kezdődik ✓ – érintse meg a leállításhoz
 autostart_done_on	Ez a számítógép most megnyitja az alkalmazást, amikor elindul – az üzlet szervere áramszünet után újra működik.
@@ -1335,6 +1340,7 @@ kot_copy_from	Másolás innen
 kot_copy_from_help	Átmásolja annak a fajtának minden sora méretét, vastagságát és igazítását ebbe. Ez a fajta megtartja saját szalagcímét, tételelőtagját és áthúzását. A megtartáshoz mentse a KOT formátumot.
 msg_storage_not_ready	A tárhely nem áll készen
 msg_storage_restart	A tárhely nem áll készen — indítsa újra az alkalmazást
+msg_trading_history_cleared	Kereskedési előzmények törölve
 msg_staff_name_needed	Írja be egy munkatárs nevét vagy felhasználónevét, vagy válasszon a listából
 msg_username_shared	Többen is ezt a felhasználónevet használják — javítsa a bejelentkezési adatokat itt: «Csapat»
 msg_several_named	Több „{name}” nevű személy is van — válasszon a listából, vagy használja a felhasználónevét
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Az Android nyomtatási szolgáltatás csak And
 msg_area_order_saved	A területek sorrendje mentve
 msg_at_most_custom_bill_lines	Legfeljebb {n} egyéni számlasor
 msg_at_most_custom_kot_lines	Legfeljebb {n} egyéni KOT-sor
-msg_backup_created	Biztonsági mentés elkészült
 msg_bluetooth_address_must_be_six	A Bluetooth-címnek hat bájtosnak kell lennie (kapott: {s}) — használja ezt: bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	A Bluetooth-nyomtatás ezen a rendszeren nem támogatott
 msg_bluetooth_write_failed_for_pair	A Bluetooth-írás sikertelen: {mac} — párosítsa a nyomtatót, és ha az Android a «Közeli eszközök» engedélyezését kéri, engedélyezze, majd nyomtasson újra
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Oldalsáv
 act_setup_loaded	Beállítási fájl betöltve
 act_setup_undone	Beállítás-importálás visszavonva
 setup_files_title	Bolt beállítási fájlja
-setup_files_help	Egy bolt beállításainak átvitele eszközök között, a boltba való bejelentkezés nélkül: menü, árak, fotók, asztalok, személyzet (PIN-kódjaik soha) és beállítások. Számlák és fizetések soha.
+setup_files_help	Egy bolt beállításainak átvitele eszközök között, a boltba való bejelentkezés nélkül: menü, árak, fotók, asztalok, személyzet (PIN-kódjaik soha), beállítások, valamint a számla-, KOT- és WhatsApp-formátumok az egyes nyomtatási elrendezésekkel (maguk a nyomtatók soha). Számlák és fizetések soha.
 setup_save_btn	Bolt beállításainak mentése fájlba…
 setup_help_btn	Másolat küldése beállítási segítséghez…
 setup_load_btn	Beállítási fájl betöltése…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Betölti „{shop}” beállításait, amelyeket {who} k
 setup_load_it	Betöltés
 setup_copy_opened	{shop} beállítási másolata megnyitva. Válasszon hozzá PIN-kódot, végezze el a módosításokat, majd mentse őket fájlba itt: Beállítások → Biztonsági mentés.
 setup_copy_name	{shop} (beállítási másolat)
+setup_not_copy_open	Ez egy bolt beállítási fájlja, nem beállítási másolat. Ha boltot szeretne indítani belőle, koppintson a Szerver eszköz gombra (vagy az Új szerver létrehozása gombra, ha ezen az eszközön már van bolt), majd a következő képernyőn a Beállítási fájl betöltése… gombra.
 setup_kind_unit	Mértékegység
 setup_kind_conversion	Mértékegység-átváltás
 setup_kind_tax_rate	Adókulcs
@@ -2684,6 +2690,8 @@ setup_set_pay	fizetések
 setup_set_shop	bolt neve és logója
 setup_set_screens	képernyők és oldalsáv
 setup_set_other	egyéb beállítások
+setup_set_print	nyomtatási elrendezések
+setup_print_only	Csak a nyomtatási beállítások
 pin_hint_old_or_new	A tulajdonosi PIN-kódja visszajött a felhőből: adja meg, vagy válasszon újat
 msg_setup_photo_damaged	A beállítási fájl egyik fotója sérült. Kérje el újra a fájlt.
 msg_setup_copy_no_tills	A beállítási másolatnak nem lehetnek további kasszái.

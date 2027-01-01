@@ -873,6 +873,39 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
     /// Chrome for the current screen. After an unlock, the landing then
     /// runs as a tap on its nav item would (`unlocked_home_from`): Day
     /// close loads its figures, Books its overview, a Settings section opens.
+    /// Each password box with an eye: masked or shown as picked, and the
+    /// eye's face to match (same faces as the PIN's eye).
+    fn paint_password_eyes(&mut self, cx: &mut Cx) {
+        let shown = passwords_shown().lock().unwrap().clone();
+        for (field, eye, key) in PASSWORD_EYES {
+            let show = shown.contains(key);
+            self.ui.text_input(cx, field).set_is_password(cx, !show);
+            self.ui.button(cx, eye).set_text(cx, eye_glyph(show));
+        }
+    }
+
+    /// Settings → Country & tax → Payment methods: each chip shows whether
+    /// that way to pay is on. Painted by the full chrome pass and again
+    /// right after a tap: Settings takes a short pass that skipped these,
+    /// so a tapped UPI or Credit didn't look picked (seen at a shop).
+    /// Never locks app_state (the caller passes what is on), so it is safe
+    /// under a live guard; not named paint_* for the lock-guard scan.
+    fn pay_method_chip_faces(&mut self, cx: &mut Cx, on: [bool; 4]) {
+        // Cash is always on (cannot turn off).
+        self.paint_choice_pair(cx, ids!(pay_m_cash), ids!(pay_m_cash_on), true);
+        for ((idle, chip_on), shown) in [
+            (ids!(pay_m_upi), ids!(pay_m_upi_on)),
+            (ids!(pay_m_card), ids!(pay_m_card_on)),
+            (ids!(pay_m_credit), ids!(pay_m_credit_on)),
+            (ids!(pay_m_split), ids!(pay_m_split_on)),
+        ]
+        .into_iter()
+        .zip(on)
+        {
+            self.paint_choice_pair(cx, idle, chip_on, shown);
+        }
+    }
+
     fn sync_chrome(&mut self, cx: &mut Cx) {
         // Dishes still on a removed shelf photo become the shop's own photo,
         // once per books per run, however the books were opened.
@@ -980,7 +1013,13 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         // Still switch screens + shell so the user can leave the busy page.
         let heavy_job = heavy_books_job();
         let pair_busy = client_pair_busy().load(std::sync::atomic::Ordering::SeqCst);
-        if heavy_job || pair_busy {
+        // Find printers holds back only the screens that show its lists:
+        // Settings and the Printers sheet. The Order screen and the rest
+        // paint as usual while it looks (it used to freeze them all).
+        let printer_busy = printer_job_busy()
+            && (app_state().lock().unwrap().screen == Screen::Settings
+                || self.ui.modal(cx, ids!(printers_modal)).is_open());
+        if heavy_job || pair_busy || printer_busy {
             if heavy_job {
                 self.paint_import_progress_chrome(cx);
                 self.paint_role_open_busy_chrome(cx);
@@ -1502,6 +1541,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         self.ui
             .button(cx, ids!(pin_reveal))
             .set_text(cx, pin_reveal_glyph);
+        self.paint_password_eyes(cx);
         self.ui.button(cx, ids!(pin_ok)).set_text(
             cx,
             &{
@@ -1776,22 +1816,8 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 ids!(tax_invoice_off_btn_on),
                 !show_tax_invoice,
             );
-            let pay_en = |key: &str| {
-                st.store
-                    .as_ref()
-                    .and_then(|s| s.pay_method_enabled(key).ok())
-                    .unwrap_or(true)
-            };
-            // Cash is always on (cannot turn off).
-            self.paint_choice_pair(cx, ids!(pay_m_cash), ids!(pay_m_cash_on), true);
-            for (idle, on, key) in [
-                (ids!(pay_m_upi), ids!(pay_m_upi_on), "upi"),
-                (ids!(pay_m_card), ids!(pay_m_card_on), "card"),
-                (ids!(pay_m_credit), ids!(pay_m_credit_on), "credit"),
-                (ids!(pay_m_split), ids!(pay_m_split_on), "split"),
-            ] {
-                self.paint_choice_pair(cx, idle, on, pay_en(key));
-            }
+            let pay_on = pay_methods_on(&st);
+            self.pay_method_chip_faces(cx, pay_on);
             let has_lines = !st.cart.is_empty();
             self.ui.view(cx, ids!(cart_ticket_card)).set_visible(cx, has_lines);
             self.ui.view(cx, ids!(send_stack)).set_visible(cx, has_lines);

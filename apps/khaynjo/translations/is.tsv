@@ -199,7 +199,7 @@ sms_bill_default	Takk fyrir komuna til {shop}. Reikningur {bill_no}, samtals {to
 sms_format_note	Sent sem textaskilaboð úr SMS-síma verslunarinnar í númer viðskiptavinarins. Skrifaðu þinn eigin texta eða haltu þessum; ýttu á reit til að bæta honum við.
 sms_format_ph	SMS-texti reikningsins
 sms_count_line	Hver reikningur notar {n} SMS: {used} stafir, eitt SMS rúmar {per}.
-sms_no_gateway	Enginn SMS-sími er paraður enn. Paraðu hann í Stillingar → SMS; þá getur afgreiðslan hakað við SMS.
+sms_no_gateway	Enginn SMS-sími er paraður enn. Paraðu hann í Stillingar → {section}; þá getur afgreiðslan hakað við SMS.
 sms_format_reset_done	SMS reikningsins notar aftur tilbúna textann
 sms_send_bill	Senda SMS
 sms_bill_waits	SMS reikningsins bíður: SMS-síminn svarar ekki
@@ -626,6 +626,7 @@ history_after_hours	Eftir klst
 history_hours_ph	Klukkutímar (1–168, sjálfgefið 4)
 history_hours_save	Sparaðu tíma
 history_clear_now	Hreinsaðu sögu núna
+history_clear_confirm	Þetta eyðir allri sölu, reikningum, KOT og kostnaði í þessari verslun. Matseðill, starfsfólk, stillingar og aðilar haldast (fjarlægðu prufuviðskiptavini í Aðilar). Ýttu aftur á Hreinsaðu sögu núna innan 10 sekúndna til að framkvæma það.
 history_hours_saved	Sagatímar vistaðir
 rollup	Samantekt
 save_brand	Vista vörumerki
@@ -653,6 +654,10 @@ backup_auto_none	Tekið afrit sjálfkrafa á hverjum degi - sá fyrsti keyrir ef
 backup_copy_to	Afrit fara einnig á {dir}.
 backup_store_note	Þetta er Microsoft Store-forritið: ef þú fjarlægir það eyðast þessi verslun og afrit hennar af þessari tölvu. Til að geyma afrit annars staðar skaltu nota „Afritaðu líka afrit í möppu...“
 backup_copy_btn	Afritaðu líka afrit í möppu...
+open_backups_folder	Opna möppu öryggisafrita
+backup_created_at	Öryggisafrit búið til: {path}
+server_removed_backup_kept	Miðlara tækið var fjarlægt. Fullt öryggisafrit af því var geymt í {path} — „Endurheimta öryggisafrit“ færir það aftur.
+remove_server_backup_failed	Ekkert var fjarlægt: ekki tókst að geyma öryggisafrit af þessu miðlara tæki ({error}).
 autostart_off	Byrjaðu á þessari tölvu
 autostart_on	Byrjar með þessari tölvu ✓ — pikkaðu á til að hætta
 autostart_done_on	Þessi tölva opnar nú appið þegar það ræsir — netþjónn búðarinnar er kominn aftur eftir rafmagnsleysi.
@@ -1335,6 +1340,7 @@ kot_copy_from	Afrita frá
 kot_copy_from_help	Afritar stærð, þykkt og jöfnun hverrar línu úr þeirri gerð yfir í þessa. Þessi gerð heldur eigin borða, vöruforskeyti og yfirstrikun. Vistaðu KOT-snið til að halda því.
 msg_storage_not_ready	Gagnageymslan er ekki tilbúin
 msg_storage_restart	Gagnageymslan er ekki tilbúin — endurræstu appið
+msg_trading_history_cleared	Viðskiptasaga hreinsuð
 msg_staff_name_needed	Sláðu inn nafn starfsmanns eða notandanafn, eða veldu af listanum
 msg_username_shared	Nokkrir nota þetta notandanafn — lagaðu innskráningar undir «Lið»
 msg_several_named	Nokkrir heita „{name}“ — veldu af listanum eða notaðu notandanafnið
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Prentþjónusta Android er aðeins til á Andr
 msg_area_order_saved	Röð svæða vistuð
 msg_at_most_custom_bill_lines	Í mesta lagi {n} sérsniðnar reikningslínur
 msg_at_most_custom_kot_lines	Í mesta lagi {n} sérsniðnar KOT-línur
-msg_backup_created	Afrit búið til
 msg_bluetooth_address_must_be_six	Bluetooth-vistfang verður að vera sex bæti (fékk {s}) — notaðu bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Bluetooth-prentun er ekki studd á þessu kerfi
 msg_bluetooth_write_failed_for_pair	Bluetooth-sending til {mac} mistókst — paraðu prentarann, og ef Android biður um að leyfa „Tæki í nágrenninu“, leyfðu það og prentaðu aftur
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Hliðarstika
 act_setup_loaded	Uppsetningarskrá hlaðið inn
 act_setup_undone	Innflutningur uppsetningar afturkallaður
 setup_files_title	Uppsetningarskrá verslunar
-setup_files_help	Færðu uppsetningu verslunar á milli tækja án þess að skrá þig inn í hana: matseðill, verð, myndir, borð, starfsfólk (aldrei PIN þess) og stillingar. Aldrei reikningar eða greiðslur.
+setup_files_help	Færðu uppsetningu verslunar á milli tækja án þess að skrá þig inn í hana: matseðill, verð, myndir, borð, starfsfólk (aldrei PIN þess), stillingar og snið reikninga, KOT og WhatsApp ásamt hverri prentuppsetningu (aldrei prentararnir sjálfir). Aldrei reikningar eða greiðslur.
 setup_save_btn	Vista uppsetningu verslunar sem skrá…
 setup_help_btn	Senda afrit til að fá aðstoð við uppsetningu…
 setup_load_btn	Hlaða inn uppsetningarskrá…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Hlaða inn uppsetningu „{shop}“ sem {who} útbjó? H
 setup_load_it	Hlaða inn
 setup_copy_opened	Uppsetningarafrit af {shop} opnað. Veldu PIN fyrir það, gerðu breytingarnar og vistaðu þær svo sem skrá í Stillingar → Afritun.
 setup_copy_name	{shop} (uppsetningarafrit)
+setup_not_copy_open	Þetta er uppsetningarskrá verslunar, ekki uppsetningarafrit. Til að ræsa verslun úr henni skaltu ýta á Miðlara tæki (eða Búðu til nýjan netþjón ef þetta tæki er þegar með verslun) og svo á Hlaða inn uppsetningarskrá… á næsta skjá.
 setup_kind_unit	Eining
 setup_kind_conversion	Umreikningur eininga
 setup_kind_tax_rate	Skatthlutfall
@@ -2684,6 +2690,8 @@ setup_set_pay	greiðslur
 setup_set_shop	heiti og merki verslunar
 setup_set_screens	skjáir og hliðarstika
 setup_set_other	aðrar stillingar
+setup_set_print	prentuppsetningar
+setup_print_only	Aðeins prentstillingar
 pin_hint_old_or_new	PIN eiganda kom aftur úr skýinu: sláðu það inn eða veldu nýtt
 msg_setup_photo_damaged	Mynd í uppsetningarskránni er skemmd. Biddu um skrána aftur.
 msg_setup_copy_no_tills	Uppsetningarafrit getur ekki haft fleiri kassa.

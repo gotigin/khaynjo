@@ -199,7 +199,7 @@ sms_bill_default	Añaychayki {shop} watukamusqaykimanta. Cuenta {bill_no}, llapa
 sms_format_note	Tiendap SMS telefonon manta rantiqpa yupayninman qillqa willakuy hina kachakun. Qampa qillqaykita qillqay utaq kayta waqaychay; yapanaykipaq huk kitita ñit'iy.
 sms_format_ph	Cuentaykip SMS qillqan
 sms_count_line	Sapa cuenta {n} SMS-ta llamk'achin: {used} siq'i, huk SMS-pi {per} haykun.
-sms_no_gateway	Manaraq SMS telefono tinkisqachu. Churanakuykunapi → SMS tinkiy; chaymanta caja SMS akllanman.
+sms_no_gateway	Manaraq SMS telefono tinkisqachu. Churanakuykunapi → {section} tinkiy; chaymanta caja SMS akllanman.
 sms_format_reset_done	Cuentap SMS-nin wakichisqa qillqata yapamanta llamk'achin
 sms_send_bill	SMS kachay
 sms_bill_waits	cuentap SMS-nin suyachkan: SMS telefono mana kutichinchu
@@ -626,6 +626,7 @@ history_after_hours	Horas nisqamanta qhipaman
 history_hours_ph	Horas (1–168, ñawpaqmanta 4) .
 history_hours_save	Horakunata waqaychay
 history_clear_now	Kunanqa historiata ch’uyanchay
+history_clear_confirm	Kayqa kay tiendapi llapan qhatuyta, facturata, KOT-ta, qullqi lluqsisqatapas pichan. Menú nisqa, personal, allichanakuna, rantinakuqkunapas qhepallanmi (demo rantiqkunata Rantinakuqkunapi hurquy). Chayta ruranaykipaq 10 segundo ukhupi Kunanqa historiata ch’uyanchay nisqata yapamanta ñit'iy.
 history_hours_saved	Historia pachakuna waqaychasqa
 rollup	Resumen rollo nisqa
 save_brand	Marka waqaychay
@@ -653,6 +654,10 @@ backup_auto_none	Sapa p'unchaw kikillanmanta waqaychasqa — ñawpaq kaq huk rat
 backup_copy_to	Copiakunapas {dir} nisqamanmi rin.
 backup_store_note	Kayqa Microsoft Store app: chaytaqa qichuptiyki, kay tiendapas copia de seguridadninkunapas kay computadoramanta chinkanqa. Huk cheqapi copiata waqaychanaykipaq, Hinallataq huk carpetaman copia de seguridadkunata copiay... nisqata llamk'achiy.
 backup_copy_btn	Hinallataq huk carpetaman copia de seguridadkunata copiay...
+open_backups_folder	Copia de seguridadkunap carpetanta kichay
+backup_created_at	Copia de seguridad ruwasqa: {path}
+server_removed_backup_kept	Servidor nisqa aparatoqa qichusqa. Llapan copia de seguridadninqa {path} nisqapi waqaychasqa — "Waqaychasqa waqaychasqata kutichiy" kutichimun.
+remove_server_backup_failed	Manam imapas qichusqachu: kay servidor nisqa aparatopa copia de seguridadninta mana waqaychayta atikurqanchu ({error}).
 autostart_off	Kay computadorawan qallariy
 autostart_on	Kay computadorawan qallarikun ✓ — ñit’iy sayachinaykipaq
 autostart_done_on	Kay computadora kunan kichan appta qallariptin — tiendapa servidornin kutimun huk kallpa kuchusqamanta.
@@ -1335,6 +1340,7 @@ kot_copy_from	Kaymanta copiay
 kot_copy_from_help	Chay laya sapa siq'ip hatun kayninta, rakhu kayninta, churakuyninta kayman copian. Kay laya kikin bannerninta, imap prefijonta, siq'isqanta waqaychan. Waqaychanapaq KOT formatota waqaychay.
 msg_storage_not_ready	Waqaychana manaraq listochu
 msg_storage_restart	Waqaychana manaraq listochu — appta wakmanta qallarichiy
+msg_trading_history_cleared	Qhatuy historia pichasqa
 msg_staff_name_needed	Llamk’aqpa sutinta utaq usuario sutinta qillqay, utaq listamanta akllay
 msg_username_shared	Achka runakunam chay usuario sutiyuq kanku — «Equipo» kaqpi yaykunakunata allichay
 msg_several_named	Achka runakunam “{name}” sutiyuq — listamanta akllay utaq usuario sutinta llamk’achiy
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Android imprimiy serviciuqa Android-llapim kan
 msg_area_order_saved	Areakunapa ordenninqa waqaychasqañam
 msg_at_most_custom_bill_lines	Aswanqa {n} factura sapaq siqikunalla
 msg_at_most_custom_kot_lines	Aswanqa {n} KOT sapaq siqikunalla
-msg_backup_created	Copia de seguridad ruwasqañam
 msg_bluetooth_address_must_be_six	Bluetooth direccionqa suqta byteyuqmi kanan (chaskisqa {s}) — bt:AA:BB:CC:DD:EE:FF llamk’achiy
 msg_bluetooth_printing_is_not_supported	Bluetoothwan imprimiyqa manam kay sistemapi atikunchu
 msg_bluetooth_write_failed_for_pair	Bluetoothwan qillqayqa mana atikurqanchu {mac} kaqpaq — impresorata tinkuchiy, Android «Qayllapi kaq aparatokuna» nisqata saqiyta mañakuptinqa, saqiy hinaspa wakmanta imprimiy
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Lado barra
 act_setup_loaded	Configuración archivo churasqaña
 act_setup_undone	Configuración apamusqa deshacesqaña
 setup_files_title	Tiendaq configuración archivon
-setup_files_help	Tiendaq configuracionninta huk dispositivomanta hukman apay mana yaykuspa: menú, chanikuna, fotokuna, mesakuna, personal (mana hayk'aqpas PIN-ninkuna) ajustekunapas. Mana hayk'aqpas facturakuna nitaq pagokuna.
+setup_files_help	Tiendaq configuracionninta huk dispositivomanta hukman apay mana yaykuspa: menú, chanikuna, fotokuna, mesakuna, personal (mana hayk'aqpas PIN-ninkuna), ajustekuna, factura, KOT, WhatsApp formatokunapas sapa imprimiy churaywan (mana hayk'aqpas impresorakuna kikinkuna). Mana hayk'aqpas facturakuna nitaq pagokuna.
 setup_save_btn	Tiendaq configuracionninta archivo hina waqaychay…
 setup_help_btn	Configuración yanapakuypaq huk copiata apachiy…
 setup_load_btn	Configuración archivota churay…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	{who}-pa wakichisqan “{shop}”-pa configuracionninta 
 setup_load_it	Churay
 setup_copy_opened	{shop}-pa configuración copian kichasqa. Paypaq huk PIN-ta akllay, tikraykunata ruway, chaymanta archivo hina waqaychay Ajustes → Copia de seguridad nisqapi.
 setup_copy_name	{shop} (configuración copia)
+setup_not_copy_open	Kayqa tiendaq configuración archivonmi, manam configuración copiachu. Chaywan tienda qallarinapaq, Servidor nisqa aparato (icha Musuq sirwiqta paqarichiy, kay aparatopi ña tienda kaptinqa) ñit'iy, chaymanta qatiq pantallapi Configuración archivota churay… ñit'iy.
 setup_kind_unit	Unidad
 setup_kind_conversion	Unidad tikray
 setup_kind_tax_rate	Impuesto tasa
@@ -2684,6 +2690,8 @@ setup_set_pay	pagokuna
 setup_set_shop	tiendaq sutin logonpas
 setup_set_screens	pantallakuna barra lateralpas
 setup_set_other	huk ajustekuna
+setup_set_print	imprimiy churaykuna
+setup_print_only	Imprimiy ajustekunalla
 pin_hint_old_or_new	Dueño PIN-niyki phuyumanta kutimurqan: qillqay, utaq musuqta akllay
 msg_setup_photo_damaged	Configuración archivopi huk foto waqllisqa. Archivota yapamanta mañakuy.
 msg_setup_copy_no_tills	Configuración copiaqa mana yapa cajakunayuq kanmanchu.

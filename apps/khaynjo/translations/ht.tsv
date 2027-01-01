@@ -199,7 +199,7 @@ sms_bill_default	Mèsi paske ou vizite {shop}. Fakti {bill_no}, total {total}, {
 sms_format_note	Li voye kòm mesaj tèks soti nan telefòn SMS magazen an pou nimewo kliyan an. Ekri pwòp tèks ou oswa kenbe sa a; tape yon chan pou ajoute l.
 sms_format_ph	Tèks SMS fakti ou
 sms_count_line	Chak fakti itilize {n} SMS: {used} karaktè, yon SMS kenbe {per}.
-sms_no_gateway	Poko gen okenn telefòn SMS ki konekte. Konekte l nan Paramèt → SMS; apre sa kontwa a ka make SMS.
+sms_no_gateway	Poko gen okenn telefòn SMS ki konekte. Konekte l nan Paramèt → {section}; apre sa kontwa a ka make SMS.
 sms_format_reset_done	SMS fakti a itilize tèks ki pare a ankò
 sms_send_bill	Voye SMS
 sms_bill_waits	SMS fakti a ap tann: telefòn SMS la pa reponn
@@ -626,6 +626,7 @@ history_after_hours	Apre kèk èdtan
 history_hours_ph	Èdtan (1–168, default 4)
 history_hours_save	Anrejistre èdtan
 history_clear_now	Efase istwa kounye a
+history_clear_confirm	Sa efase chak vant, kont, KOT ak depans nan boutik sa a. Meni, anplwaye, paramèt ak patnè yo rete (retire kliyan demo yo nan Patnè). Tape Efase istwa kounye a ankò nan 10 segonn pou fè li.
 history_hours_saved	Èdtan istwa anrejistre
 rollup	Rezime
 save_brand	Anrejistre mak
@@ -653,6 +654,10 @@ backup_auto_none	Sovgad otomatik chak jou — premye a ap fèt nan yon moman.
 backup_copy_to	Kopi yo ale tou nan {dir}.
 backup_store_note	Sa a se aplikasyon Microsoft Store la: si ou dezenstale l, li efase boutik sa a ak sovgad li yo sou òdinatè sa a. Pou kenbe yon kopi yon lòt kote, sèvi ak "Kopye sovgad nan yon dosye tou…"
 backup_copy_btn	Kopye sovgad nan yon dosye tou…
+open_backups_folder	Louvri dosye sovgad yo
+backup_created_at	Sovgad kreye: {path}
+server_removed_backup_kept	Sèvè a retire. Yon sovgad konplè li kenbe nan {path} — "Retabli sovgad" fè l tounen.
+remove_server_backup_failed	Anyen pa retire: nou pa t kapab kenbe yon sovgad sèvè sa a ({error}).
 autostart_off	Kòmanse ak òdinatè sa a
 autostart_on	Kòmanse ak òdinatè sa a ✓ — peze pou sispann
 autostart_done_on	Òdinatè sa a louvri aplikasyon an lè li kòmanse — sèvè boutik la tounen apre yon koupay kouran.
@@ -1335,6 +1340,7 @@ kot_copy_from	Kopye soti nan
 kot_copy_from_help	Li kopye gwosè, epesè ak aliyman chak liy soti nan kalite sa a nan sa a. Kalite sa a kenbe pwòp banyè li, prefiks atik li ak bawotaj li. Sove fòma KOT la pou kenbe l.
 msg_storage_not_ready	Estokaj la poko pare
 msg_storage_restart	Estokaj la poko pare — rekòmanse aplikasyon an
+msg_trading_history_cleared	Istwa komès la efase
 msg_staff_name_needed	Ekri non yon anplwaye oswa non itilizatè li, oswa chwazi nan lis la
 msg_username_shared	Plizyè moun gen menm non itilizatè sa a — korije koneksyon yo nan «Ekip»
 msg_several_named	Plizyè moun rele "{name}" — chwazi nan lis la oswa sèvi ak non itilizatè yo
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Sèvis enpresyon Android la egziste sèlman so
 msg_area_order_saved	Lòd zòn yo anrejistre
 msg_at_most_custom_bill_lines	Pi plis {n} liy pèsonalize sou kont lan
 msg_at_most_custom_kot_lines	Pi plis {n} liy pèsonalize sou KOT la
-msg_backup_created	Sovgad la fèt
 msg_bluetooth_address_must_be_six	Adrès Bluetooth la dwe gen sis okte (li gen {s}) — sèvi ak bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Enpresyon Bluetooth pa disponib sou sistèm sa a
 msg_bluetooth_write_failed_for_pair	Ekriti Bluetooth echwe pou {mac} — makonnen enprimant lan, epi si Android mande pou pèmèt "Aparèy ki toupre", pèmèt li epi enprime ankò
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Ba sou kote
 act_setup_loaded	Fichye konfigirasyon chaje
 act_setup_undone	Enpòtasyon konfigirasyon anile
 setup_files_title	Fichye konfigirasyon boutik
-setup_files_help	Deplase konfigirasyon yon boutik soti sou yon aparèy ale sou yon lòt san ou pa konekte ladan l: meni, pri, foto, tab, anplwaye (jamè PIN yo) ak paramèt. Jamè bòdwo oswa peman.
+setup_files_help	Deplase konfigirasyon yon boutik soti sou yon aparèy ale sou yon lòt san ou pa konekte ladan l: meni, pri, foto, tab, anplwaye (jamè PIN yo), paramèt, ak fòma bòdwo, KOT ak WhatsApp avèk chak mizanpaj enpresyon (jamè enprimant yo menm). Jamè bòdwo oswa peman.
 setup_save_btn	Sove konfigirasyon boutik la kòm fichye…
 setup_help_btn	Voye yon kopi pou èd konfigirasyon…
 setup_load_btn	Chaje yon fichye konfigirasyon…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Chaje konfigirasyon “{shop}” {who} prepare a? Li fè
 setup_load_it	Chaje l
 setup_copy_opened	Kopi konfigirasyon {shop} louvri. Chwazi yon PIN pou li, fè chanjman yo, apre sa sove yo kòm fichye nan Paramèt → Sovgad.
 setup_copy_name	{shop} (kopi konfigirasyon)
+setup_not_copy_open	Sa a se yon fichye konfigirasyon boutik, se pa yon kopi konfigirasyon. Pou w kòmanse yon boutik avè l, tape Sèvè (oswa Kreye nouvo sèvè si aparèy sa a gen yon boutik deja), apre sa Chaje yon fichye konfigirasyon… sou pwochen ekran an.
 setup_kind_unit	Inite
 setup_kind_conversion	Konvèsyon inite
 setup_kind_tax_rate	To taks
@@ -2684,6 +2690,8 @@ setup_set_pay	peman
 setup_set_shop	non ak logo boutik
 setup_set_screens	ekran ak ba kote
 setup_set_other	lòt paramèt
+setup_set_print	mizanpaj enpresyon
+setup_print_only	Sèlman paramèt enpresyon
 pin_hint_old_or_new	PIN pwopriyetè ou a tounen soti nan nwaj la: antre l, oswa chwazi yon nouvo
 msg_setup_photo_damaged	Yon foto nan fichye konfigirasyon an domaje. Mande fichye a ankò.
 msg_setup_copy_no_tills	Yon kopi konfigirasyon pa ka gen lòt kes.

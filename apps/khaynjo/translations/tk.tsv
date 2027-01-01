@@ -199,7 +199,7 @@ sms_bill_default	{shop} gelendigiňiz üçin sag boluň. Hasap {bill_no}, jemi {
 sms_format_note	Dükanyň SMS telefonyndan müşderiň belgisine tekst habary hökmünde iberilýär. Öz tekstiňizi ýazyň ýa-da şuny goýuň; goşmak üçin meýdança basyň.
 sms_format_ph	Hasabyň SMS teksti
 sms_count_line	Her hasap {n} SMS ulanýar: {used} nyşan, bir SMS-e {per} sygýar.
-sms_no_gateway	Entek hiç bir SMS telefony jübütlenmedi. Ony Sazlamalar → SMS bölüminde jübütläň; soň kassa SMS-i belläp biler.
+sms_no_gateway	Entek hiç bir SMS telefony jübütlenmedi. Ony Sazlamalar → {section} bölüminde jübütläň; soň kassa SMS-i belläp biler.
 sms_format_reset_done	Hasabyň SMS-i ýene taýýar teksti ulanýar
 sms_send_bill	SMS iber
 sms_bill_waits	hasabyň SMS-i garaşýar: SMS telefony jogap bermeýär
@@ -626,6 +626,7 @@ history_after_hours	Birnäçe sagatdan soň
 history_hours_ph	Sagatlar (1–168, başlangyç 4)
 history_hours_save	Sagady tygşytlaň
 history_clear_now	Taryhy arassala
+history_clear_confirm	Bu dükandaky ähli satuwy, hasaby, KOT-y we çykdajyny öçürýär. Menýu, işgärler, sazlamalar we taraplar galýar (demo müşderileri Taraplar bölüminde aýyryň). Muny etmek üçin 10 sekundyň içinde «Taryhy arassala» düwmesine ýene basyň.
 history_hours_saved	Taryh sagatlary ýatda saklandy
 rollup	Gysgaça mazmun
 save_brand	Markany ýazdyryň
@@ -653,6 +654,10 @@ backup_auto_none	Her gün awtomatiki ätiýaçlandyrylýar - birinjisi bir salym
 backup_copy_to	Göçürmeler {dir}-a gidýär.
 backup_store_note	Bu Microsoft Store programmasy: ony aýyrsaňyz, bu dükan we onuň ätiýaçlyk nusgalary bu kompýuterden pozular. Nusgany başga ýerde saklamak üçin Şeýle hem ätiýaçlyk nusgalaryny bukja göçüriň ... ulanyň.
 backup_copy_btn	Şeýle hem ätiýaçlyk nusgalaryny bukja göçüriň ...
+open_backups_folder	Ätiýaçlyk nusgalar bukjasyny açyň
+backup_created_at	Ätiýaçlyk nusga döredildi: {path}
+server_removed_backup_kept	Serwer enjamy aýryldy. Onuň doly ätiýaçlyk nusgasy şu ýerde saklandy: {path} — «Ätiýaçlyk nusgasyny dikelt» ony yzyna getirýär.
+remove_server_backup_failed	Hiç zat aýrylmady: bu serwer enjamynyň ätiýaçlyk nusgasyny saklap bolmady ({error}).
 autostart_off	Bu kompýuterden başlaň
 autostart_on	Bu kompýuterden başlaýar ✓ - durmak üçin basyň
 autostart_done_on	Bu kompýuter indi programmany işe başlanda açýar - dükanyň serweri elektrik togy kesilenden soň gaýdyp gelýär.
@@ -1335,6 +1340,7 @@ kot_copy_from	Şundan göçür
 kot_copy_from_help	Şol görnüşiň her setiriniň ölçegini, galyňlygyny we deňleşdirilişini şu görnüşe göçürýär. Bu görnüş öz bannerini, haryt prefiksini we üstüni çyzmagyny saklaýar. Saklamak üçin KOT formatyny ýatda saklaň.
 msg_storage_not_ready	Maglumat bazasy taýýar däl
 msg_storage_restart	Maglumat bazasy taýýar däl — programmany täzeden açyň
+msg_trading_history_cleared	Söwda taryhy arassalandy
 msg_staff_name_needed	Işgäriň adyny ýa-da ulanyjy adyny ýazyň ýa-da sanawdan saýlaň
 msg_username_shared	Bu ulanyjy adyny birnäçe adam ulanýar — «Topar» bölüminde girişleri düzediň
 msg_several_named	«{name}» atly birnäçe adam bar — sanawdan saýlaň ýa-da ulanyjy adyny ulanyň
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Android çap hyzmaty diňe Android-de bar
 msg_area_order_saved	Zolaklaryň tertibi saklandy
 msg_at_most_custom_bill_lines	Hasapda iň köp {n} sany öz setiriňiz
 msg_at_most_custom_kot_lines	KOT-da iň köp {n} sany öz setiriňiz
-msg_backup_created	Ätiýaçlyk nusga döredildi
 msg_bluetooth_address_must_be_six	Bluetooth salgysy alty baýt bolmaly ({s} alyndy) — bt:AA:BB:CC:DD:EE:FF ulanyň
 msg_bluetooth_printing_is_not_supported	Bu ulgamda Bluetooth arkaly çap etmek goldanmaýar
 msg_bluetooth_write_failed_for_pair	{mac} üçin Bluetooth ýazgysy şowsuz boldy — çap edijini jübütläň, Android «Golaýdaky enjamlar» rugsadyny sorasa, rugsat beriň we täzeden çap ediň
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Gapdal panel
 act_setup_loaded	Sazlama faýly ýüklendi
 act_setup_undone	Sazlama importy yza gaýtaryldy
 setup_files_title	Dükanyň sazlama faýly
-setup_files_help	Dükana girmezden onuň sazlamasyny enjamlaryň arasynda geçiriň: menýu, bahalar, suratlar, stollar, işgärler (olaryň PIN-leri hiç haçan däl) we sazlamalar. Hasaplar ýa-da tölegler hiç haçan däl.
+setup_files_help	Dükana girmezden onuň sazlamasyny enjamlaryň arasynda geçiriň: menýu, bahalar, suratlar, stollar, işgärler (olaryň PIN-leri hiç haçan däl), sazlamalar, şeýle hem her çap ýerleşişi bilen hasap, KOT we WhatsApp görnüşleri (printerleriň özi hiç haçan däl). Hasaplar ýa-da tölegler hiç haçan däl.
 setup_save_btn	Dükanyň sazlamasyny faýl edip saklaň…
 setup_help_btn	Sazlama kömegi üçin nusga iberiň…
 setup_load_btn	Sazlama faýlyny ýükläň…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	{who} tarapyndan taýýarlanan “{shop}” sazlamasy ý
 setup_load_it	Ýükle
 setup_copy_opened	{shop} dükanynyň sazlama nusgasy açyldy. Onuň üçin PIN saýlaň, üýtgeşmeleri giriziň, soňra olary Sazlamalar → Ätiýaçlyk bölüminde faýl edip saklaň.
 setup_copy_name	{shop} (sazlama nusgasy)
+setup_not_copy_open	Bu dükanyň sazlama faýly, sazlama nusgasy däl. Ondan dükan açmak üçin Serwer enjamy düwmesine (ýa-da bu enjamda eýýäm dükan bar bolsa, Täze serwer dörediň düwmesine), soňra indiki ekranda Sazlama faýlyny ýükläň… düwmesine basyň.
 setup_kind_unit	Birlik
 setup_kind_conversion	Birlik öwrülişi
 setup_kind_tax_rate	Salgyt stawkasy
@@ -2684,6 +2690,8 @@ setup_set_pay	tölegler
 setup_set_shop	dükanyň ady we logotipi
 setup_set_screens	ekranlar we gapdal panel
 setup_set_other	beýleki sazlamalar
+setup_set_print	çap ýerleşişleri
+setup_print_only	Diňe çap sazlamalary
 pin_hint_old_or_new	Eýesiniň PIN-i bulutdan gaýdyp geldi: ony giriziň ýa-da täzesini saýlaň
 msg_setup_photo_damaged	Sazlama faýlyndaky bir surat zaýalanypdyr. Faýly täzeden soraň.
 msg_setup_copy_no_tills	Sazlama nusgasynda goşmaça kassalar bolup bilmeýär.

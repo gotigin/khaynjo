@@ -1008,12 +1008,17 @@ impl AppState {
             .clone()
             .ok_or_else(|| "Open a table first".to_string())?;
         let area = self.current_area();
+        // A dish new on the table goes to the remembered kitchen, as on the
+        // counter: it used to be written with no station, and every dish
+        // on a table went back to "Kitchen (no station)".
+        let station_id = (delta_milli > 0).then(|| self.remembered_kot_station()).filter(|s| !s.is_empty());
         self.table_action(
             net::RunningAction::BumpPending {
                 table_id,
                 product_id: product_id.to_string(),
                 delta_milli,
                 area,
+                station_id,
             },
             "",
             done,
@@ -2154,6 +2159,22 @@ impl AppState {
         self.persist_kot_station_prefs();
     }
 
+    /// The kitchen a new dish with no menu station goes to: the one last
+    /// ticked in the Order dropdown, while the shop still has it and this
+    /// person may send there; "" for none.
+    fn remembered_kot_station(&self) -> String {
+        let default = self.kot_station_default.trim().to_string();
+        if default.is_empty() || !self.stations.iter().any(|s| s.id == default) {
+            return String::new();
+        }
+        if let Some(session) = self.session.as_ref()
+            && !session.effective_features().allows_kot_station(&default)
+        {
+            return String::new();
+        }
+        default
+    }
+
     /// Put the remembered kitchen — the one the waiter last ticked — on
     /// desk punches that still have none (menu station, Hold, and a pick
     /// already made for that dish are left alone). Seated table lines keep
@@ -2161,14 +2182,10 @@ impl AppState {
     /// from the default after Don't use made the next Send print paper.
     /// Runs when a dish is added; Send itself never re-routes a dish.
     fn apply_remembered_kot_to_unassigned(&mut self) {
-        let default = self.kot_station_default.trim().to_string();
-        if default.is_empty() || !self.stations.iter().any(|s| s.id == default) {
+        let default = self.remembered_kot_station();
+        if default.is_empty() {
             return;
         }
-        if let Some(session) = self.session.as_ref()
-            && !session.effective_features().allows_kot_station(&default) {
-                return;
-            }
         let products = self.products.clone();
         let picked = &self.kot_line_station;
         for line in self
@@ -2930,6 +2947,24 @@ impl AppState {
 
     /// Reset the order desk for the next order: empty cart, no table or
     /// customer attached. Called after a bill is paid / a KOT is sent.
+    /// "Next order (clear desk)": a counter order with dishes on it is not
+    /// paid (a paid one leaves the desk by itself), so it is parked in
+    /// Drafts, never thrown away. The button wiped it with no word: at a
+    /// shop test an order whose KOT had gone nowhere vanished this way,
+    /// with no KOT, no sale and no draft. A table's dishes are on its
+    /// order already, so that desk just clears. What to say, if anything;
+    /// an Err leaves the desk as it was.
+    fn next_order_keeping_unpaid(&mut self) -> Result<Option<String>, String> {
+        let kept = if self.selected_table_id.is_none() && !self.cart.lines.is_empty() {
+            self.park_counter_desk()?;
+            Some(self.t("drafts_parked"))
+        } else {
+            None
+        };
+        self.clear_order_desk();
+        Ok(kept)
+    }
+
     fn clear_order_desk(&mut self) {
         self.cart.clear();
         self.drop_till_redeem();
@@ -2967,6 +3002,8 @@ impl AppState {
         }
         if who.is_none() {
             self.pending_cloud_link = None;
+            // A password shown for typing is hidden again for the next person.
+            passwords_shown().lock().unwrap().clear();
         }
         self.session = who;
         self.lock_epoch = self.lock_epoch.wrapping_add(1);

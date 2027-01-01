@@ -508,7 +508,10 @@ impl App {
                             cx,
                             &plain_display_text(&format!("Backup: {}", path.display())),
                         );
-                        self.set_status(cx, "Backup created");
+                        // Where it is, not only that it is (owner, 2027-01-01).
+                        let msg = app_t("backup_created_at")
+                            .replace("{path}", &path.display().to_string());
+                        self.set_status(cx, msg);
                     }
                     Err(e) => self.set_status(cx, e),
                 }

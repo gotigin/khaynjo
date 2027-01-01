@@ -199,7 +199,7 @@ sms_bill_default	Khublei ba phi wan sha {shop}. Bill {bill_no}, baroh {total}, {
 sms_format_note	Phah kum ka message text na ka phone SMS jong ka dukan sha ka number jong u nongthied. Thoh ia ka text jong phi lane bat ia kane; nion ia ka field ban bud ia ka.
 sms_format_ph	Ka text SMS bill jong phi
 sms_count_line	Man la ka bill ka pyndonkam {n} SMS: {used} dak, ka SMS kawei ka kynthup {per}.
-sms_no_gateway	Ym pat don phone SMS ba la pyniasoh. Pyniasoh ia ka ha Settings → SMS; nangta ka counter ka lah ban jied SMS.
+sms_no_gateway	Ym pat don phone SMS ba la pyniasoh. Pyniasoh ia ka ha Settings → {section}; nangta ka counter ka lah ban jied SMS.
 sms_format_reset_done	Ka SMS bill ka pyndonkam pat ia ka text ba la pynkhreh
 sms_send_bill	Phah SMS
 sms_bill_waits	ka SMS bill ka dang ap: ka phone SMS ym jubab
@@ -626,6 +626,7 @@ history_after_hours	Hadien ki kynta
 history_hours_ph	Ki kynta (1-168, ka jingpynkylla 4)
 history_hours_save	Pynduna ia ki kynta
 history_clear_now	Pynkhuid ia ka histori mynta
+history_clear_confirm	Kane kan pynduh ia baroh ki jingdie, ki bill, KOT bad ki jingsep ha kane ka dukan. Ka Menu, ki nongtrei, ki jingpynbeit bad ki party kin sah (pynduh ia ki nongthied nmuna ha Ki party). Nion biang ia Pynkhuid ia ka histori mynta hapdeng 10 sekhon ban leh ia kane.
 history_hours_saved	Ka histori la pynim
 rollup	Ka jingpynkylla
 save_brand	Pynsah ia ka kyrteng
@@ -653,6 +654,10 @@ backup_auto_none	La backup hi dalade man la ka sngi — kaba nyngkong ka iaid ha
 backup_copy_to	Ki kopi ruh ki leit sha ka {dir}.
 backup_store_note	Kane ka dei ka app Microsoft Store: lada uninstall ia, kan pynduh ia kane ka dukan bad ki backup jong ka na kane ka computer. Ban buh ia ka copy ha kawei pat ka jaka, pyndonkam ia "Kumjuh ruh copy ia ki jingpynkylla sha ka folder..."
 backup_copy_btn	Kumjuh ruh copy ia ki jingpynkylla sha ka folder...
+open_backups_folder	Plie ia ka folder jong ki backup
+backup_created_at	La pynlong ia ka backup: {path}
+server_removed_backup_kept	La weng noh ia ka tiar shakri. Ka backup baphylla jong ka la buh ha {path} — Pynphai biang ia ka backup ka pynwan biang ia ka.
+remove_server_backup_failed	Ym don kano kano ba la weng: ym lah ban buh ia ka backup jong kane ka tiar shakri ({error}).
 autostart_off	Sdang da kane ka kompiwtor .
 autostart_on	Sdang da kane ka kompiwtor ✓ — tap ban sangeh .
 autostart_done_on	Kane ka kompiwtor mynta ka plie ia ka app ynda ka la sdang — ka server jong ka dukan ka la wan biang hadien ba la pynduh bording.
@@ -1335,6 +1340,7 @@ kot_copy_from	Kopi na
 kot_copy_from_help	Kopi ia ka jingkhraw, ka jingkhlaw bad ka jingpynlong jong kawei pa kawei ka laiñ na kata ka jait sha kane. Kane ka jait ka bat ia la ka banner, ka prefix jong ka jingkhaii bad ka strike. Pynneh ia ka KOT format ban bat ia ka.
 msg_storage_not_ready	Ki kot jong ka dukan kim pat khreh
 msg_storage_restart	Ki kot jong ka dukan kim pat khreh — khang bad plie biang ia ka app
+msg_trading_history_cleared	La pynkhuid ia ka histori jong ka khaii
 msg_staff_name_needed	Thoh ia ka kyrteng nongtrei ne ka kyrteng nongpyndonkam, lane jied na ka list
 msg_username_shared	Bun ngut ki don kajuh ka kyrteng nongpyndonkam — pynbeit ia ki kyrteng rung ha «Ka kynhun»
 msg_several_named	Don bun ngut kiba kyrteng "{name}" — jied na ka list lane pyndonkam ia ka kyrteng nongpyndonkam jong ki
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Ka service pynmih Android ka don tang ha Andro
 msg_area_order_saved	La pynsah ia ka rukom thaw jong ki jaka
 msg_at_most_custom_bill_lines	Palat eh {n} ki lain bill jong phi hi
 msg_at_most_custom_kot_lines	Palat eh {n} ki lain KOT jong phi hi
-msg_backup_created	La shna ia ka backup
 msg_bluetooth_address_must_be_six	Ka address Bluetooth ka dei ban long hynriew byte (la ioh {s}) — pyndonkam ia bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Ka jingpynmih da Bluetooth ym trei ha kane ka system
 msg_bluetooth_write_failed_for_pair	Ym lah ban phah da Bluetooth sha {mac} — pyniasoh ia u printer, bad lada Android ka kylli ban ailad ia «Ki tiar ba jan», ai ia ka bad pynmih biang
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Sidebar
 act_setup_loaded	La pynrung ia ka file setup
 act_setup_undone	La pynkylla ia ka jingpynrung setup
 setup_files_title	Ka file setup jong ka dukan
-setup_files_help	Pynleit ia ka setup jong ka dukan na kawei ka tiar sha kawei pat khlem da sign in: menu, ki dor, ki dur, ki miej bam, ki nongtrei (ym ju ki PIN jong ki) bad ki jingpynbeit. Ym ju ki bill ne ki jingsiew.
+setup_files_help	Pynleit ia ka setup jong ka dukan na kawei ka tiar sha kawei pat khlem da sign in: menu, ki dor, ki dur, ki miej bam, ki nongtrei (ym ju ki PIN jong ki), ki jingpynbeit, bad ki rukom bill, KOT bad WhatsApp lem bad man la ka rukom print (ym ju ki printer hi). Ym ju ki bill ne ki jingsiew.
 setup_save_btn	Pynsah ia ka setup jong ka dukan kum ka file…
 setup_help_btn	Phah ia ka kopi na ka bynta ka jingiarap setup…
 setup_load_btn	Pynrung ia ka file setup…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Pynrung ia ka setup jong “{shop}” ba la pynkhreh da 
 setup_load_it	Pynrung
 setup_copy_opened	La plie ia ka kopi setup jong {shop}. Jied ia ka PIN na ka bynta jong ka, pynkylla ia kiba donkam, nangta pynsah ia ki kum ka file ha Ki jingpynbeit → Ka jingpynneh.
 setup_copy_name	{shop} (kopi setup)
+setup_not_copy_open	Kane ka long ka file setup jong ka dukan, ym dei ka kopi setup. Ban sdang ia ka dukan na ka, nion «Ka tiar shakri» (lane «Pynlong ia ka server ba thymmai» lada ka tiar kane ka don lypa ka dukan), nangta nion «Pynrung ia ka file setup…» ha ka skrin ba bud.
 setup_kind_unit	Unit
 setup_kind_conversion	Jingkylla unit
 setup_kind_tax_rate	Rit khajna
@@ -2684,6 +2690,8 @@ setup_set_pay	ki jingsiew
 setup_set_shop	kyrteng bad logo dukan
 setup_set_screens	ki screen bad sidebar
 setup_set_other	kiwei pat ki jingpynbeit
+setup_set_print	ki rukom print
+setup_print_only	Tang ki jingpynbeit print
 pin_hint_old_or_new	Ka PIN Trai jong phi ka la wan biang na ka cloud: pynrung ia ka, ne jied ia kaba thymmai
 msg_setup_photo_damaged	Ka dur ha ka file setup ka la jot. Kylli biang ia ka file.
 msg_setup_copy_no_tills	Ka kopi setup kam lah ban don ki till ba kham bun.

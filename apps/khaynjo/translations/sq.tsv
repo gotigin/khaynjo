@@ -199,7 +199,7 @@ sms_bill_default	Faleminderit që vizituat {shop}. Fatura {bill_no}, gjithsej {t
 sms_format_note	Dërgohet si mesazh teksti nga telefoni SMS i dyqanit te numri i klientit. Shkruani tekstin tuaj ose mbajeni këtë; prekni një fushë për ta shtuar.
 sms_format_ph	Teksti i SMS-it të faturës
 sms_count_line	Çdo faturë përdor {n} SMS: {used} karaktere, një SMS mban {per}.
-sms_no_gateway	Ende nuk është çiftuar asnjë telefon SMS. Çiftojeni te Cilësimet → SMS; pastaj arka mund të shënojë SMS.
+sms_no_gateway	Ende nuk është çiftuar asnjë telefon SMS. Çiftojeni te Cilësimet → {section}; pastaj arka mund të shënojë SMS.
 sms_format_reset_done	SMS-i i faturës përdor sërish tekstin e gatshëm
 sms_send_bill	Dërgo SMS
 sms_bill_waits	SMS-i i faturës pret: telefoni SMS nuk përgjigjet
@@ -626,6 +626,7 @@ history_after_hours	Pas orëve
 history_hours_ph	Orë (1–168, parazgjedhja 4)
 history_hours_save	Ruaj orët
 history_clear_now	Pastro historinë tani
+history_clear_confirm	Kjo fshin çdo shitje, faturë, KOT dhe shpenzim në këtë dyqan. Menuja, stafi, cilësimet dhe palët mbeten (hiqni klientët demo te Palët). Prekni përsëri Pastro historinë tani brenda 10 sekondave për ta bërë.
 history_hours_saved	Orët e historisë u ruajtën
 rollup	Përmbledhje
 save_brand	Ruaj markën
@@ -653,6 +654,10 @@ backup_auto_none	Kopje rezervë automatike çdo ditë — e para nis pas pak.
 backup_copy_to	Kopjet shkojnë edhe te {dir}.
 backup_store_note	Ky është aplikacioni i Microsoft Store: çinstalimi i tij fshin këtë dyqan dhe kopjet e tij rezervë nga ky kompjuter. Për të mbajtur një kopje diku tjetër, përdorni Kopjo kopjet rezervë edhe në një dosje…
 backup_copy_btn	Kopjo kopjet rezervë edhe në një dosje…
+open_backups_folder	Hap dosjen e kopjeve rezervë
+backup_created_at	Kopja rezervë u krijua: {path}
+server_removed_backup_kept	Serveri u hoq. Një kopje rezervë e plotë e tij u ruajt në {path} — Rikthe kopjen rezervë e sjell përsëri.
+remove_server_backup_failed	Nuk u hoq asgjë: nuk u ruajt dot një kopje rezervë e këtij serveri ({error}).
 autostart_off	Fillo me këtë kompjuter
 autostart_on	Niset me këtë kompjuter ✓ — prekni për ta ndalur
 autostart_done_on	Ky kompjuter tani e hap aplikacionin kur niset — serveri i dyqanit kthehet pas një ndërprerjeje rryme.
@@ -1335,6 +1340,7 @@ kot_copy_from	Kopjo nga
 kot_copy_from_help	Kopjon madhësinë, trashësinë dhe shtrirjen e çdo rreshti nga ai lloj në këtë. Ky lloj mban banerin, parashtesën e artikullit dhe vijëzimin e vet. Ruani formatin KOT për ta mbajtur.
 msg_storage_not_ready	Baza e të dhënave nuk është gati
 msg_storage_restart	Baza e të dhënave nuk është gati — rinisni aplikacionin
+msg_trading_history_cleared	Historiku i tregtimit u pastrua
 msg_staff_name_needed	Shkruani emrin ose emrin e përdoruesit të punonjësit, ose zgjidhni nga lista
 msg_username_shared	Disa persona kanë të njëjtin emër përdoruesi — rregulloni hyrjet te «Ekipi»
 msg_several_named	Disa persona quhen “{name}” — zgjidhni nga lista ose përdorni emrin e tyre të përdoruesit
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Shërbimi i shtypjes së Android ekziston vet�
 msg_area_order_saved	Renditja e zonave u ruajt
 msg_at_most_custom_bill_lines	Të shumtën {n} rreshta të personalizuar në faturë
 msg_at_most_custom_kot_lines	Të shumtën {n} rreshta të personalizuar në KOT
-msg_backup_created	Kopja rezervë u krijua
 msg_bluetooth_address_must_be_six	Adresa Bluetooth duhet të ketë gjashtë bajte (u mor {s}) — përdorni bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Shtypja me Bluetooth nuk mbështetet në këtë sistem
 msg_bluetooth_write_failed_for_pair	Shkrimi me Bluetooth te {mac} dështoi — çiftoni printerin dhe, nëse Android kërkon të lejojë “Pajisjet në afërsi”, lejojeni dhe shtypni përsëri
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Shiriti anësor
 act_setup_loaded	Skedari i konfigurimit u ngarkua
 act_setup_undone	Importi i konfigurimit u zhbë
 setup_files_title	Skedari i konfigurimit të dyqanit
-setup_files_help	Kaloni konfigurimin e një dyqani mes pajisjeve pa hyrë në të: menuja, çmimet, fotot, tavolinat, stafi (kurrë PIN-et e tyre) dhe cilësimet. Kurrë fatura apo pagesa.
+setup_files_help	Kaloni konfigurimin e një dyqani mes pajisjeve pa hyrë në të: menuja, çmimet, fotot, tavolinat, stafi (kurrë PIN-et e tyre), cilësimet dhe formatet e faturës, KOT-it dhe WhatsApp-it me çdo paraqitje shtypi (kurrë vetë printerët). Kurrë fatura apo pagesa.
 setup_save_btn	Ruaj konfigurimin e dyqanit si skedar…
 setup_help_btn	Dërgo një kopje për ndihmë me konfigurimin…
 setup_load_btn	Ngarko një skedar konfigurimi…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Të ngarkohet konfigurimi i “{shop}” përgatitur nga
 setup_load_it	Ngarkoje
 setup_copy_opened	Kopja e konfigurimit të {shop} u hap. Zgjidhni një PIN për të, bëni ndryshimet, pastaj ruajini si skedar te Cilësimet → Kopja rezervë.
 setup_copy_name	{shop} (kopje konfigurimi)
+setup_not_copy_open	Ky është një skedar konfigurimi i dyqanit, jo një kopje konfigurimi. Për të nisur një dyqan prej tij, prekni Serveri (ose Krijo server të ri kur kjo pajisje ka tashmë një dyqan), pastaj Ngarko një skedar konfigurimi… në ekranin tjetër.
 setup_kind_unit	Njësi
 setup_kind_conversion	Konvertim njësie
 setup_kind_tax_rate	Normë tatimore
@@ -2684,6 +2690,8 @@ setup_set_pay	pagesat
 setup_set_shop	emri dhe logoja e dyqanit
 setup_set_screens	ekranet dhe shiriti anësor
 setup_set_other	cilësime të tjera
+setup_set_print	paraqitjet e shtypit
+setup_print_only	Vetëm cilësimet e shtypit
 pin_hint_old_or_new	PIN-i juaj i pronarit u kthye nga reja: vendoseni, ose zgjidhni një të ri
 msg_setup_photo_damaged	Një foto në skedarin e konfigurimit është e dëmtuar. Kërkoni skedarin përsëri.
 msg_setup_copy_no_tills	Një kopje konfigurimi nuk mund të ketë kasa shtesë.

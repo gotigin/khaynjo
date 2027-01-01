@@ -6574,9 +6574,13 @@ script_mod! {
                                                     width: Fill height: Fit
                                                     flow: Down spacing: 8
                                                     cloud_restore_email := FieldInput{empty_text: "Email"}
-                                                    cloud_restore_password := FieldInput{
-                                                        empty_text: "Password"
-                                                        is_password: true
+                                                    // Its eye shows what was typed (the header eye only hides money).
+                                                    View{width: Fill height: Fit flow: Right spacing: 8 align: Align{y: 0.5}
+                                                        cloud_restore_password := FieldInput{
+                                                            empty_text: "Password"
+                                                            is_password: true
+                                                        }
+                                                        cloud_restore_password_eye := EyeIconBtn{}
                                                     }
                                                     cloud_restore_sign_in := StackPrimaryBtn{text: "Sign in"}
                                                     cloud_restore_forgot := QuietFitBtn{text: "Forgot password?"}
@@ -6950,9 +6954,13 @@ script_mod! {
                                         flow: Down spacing: 12
                                         lock_cloud_name := FieldInput{empty_text: "Name (optional)"}
                                         lock_cloud_email := FieldInput{empty_text: "Email"}
-                                        lock_cloud_password := FieldInput{
-                                            empty_text: "Password"
-                                            is_password: true
+                                        // Its eye shows what was typed (the header eye only hides money).
+                                        View{width: Fill height: Fit flow: Right spacing: 8 align: Align{y: 0.5}
+                                            lock_cloud_password := FieldInput{
+                                                empty_text: "Password"
+                                                is_password: true
+                                            }
+                                            lock_cloud_password_eye := EyeIconBtn{}
                                         }
                                     }
                                     lock_cloud_ok := StackPrimaryBtn{text: "Continue"}
@@ -7010,9 +7018,13 @@ script_mod! {
                                         }
                                     }
                                     lock_login_id := FieldInput{empty_text: "Username"}
-                                    lock_login_password := FieldInput{
-                                        empty_text: "Password"
-                                        is_password: true
+                                    // Its eye shows what was typed (the header eye only hides money).
+                                    View{width: Fill height: Fit flow: Right spacing: 8 align: Align{y: 0.5}
+                                        lock_login_password := FieldInput{
+                                            empty_text: "Password"
+                                            is_password: true
+                                        }
+                                        lock_login_password_eye := EyeIconBtn{}
                                     }
                                     lock_login_ok := StackPrimaryBtn{text: "Unlock with login"}
                                     // Client: reach Find / pick among Servers without unlocking.
@@ -12786,7 +12798,22 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                     // same style.
                                     kot_title_pieces := View{width: Fill height: Fit flow: Down spacing: 8 visible: false
                                         kot_title_input := FieldInput{width: Fill empty_text: "Title"}
-                                        kot_banner_input := FieldInput{width: Fill empty_text: "Kind banner"}
+                                        // The banner has its own name and its own On / Off: it
+                                        // printed on when the Title was set to Hide.
+                                        View{width: Fill height: Fit flow: Down spacing: 4
+                                            h_kot_banner := WrapLabel{body: "Kind banner" font_color: #x260B08 font_size: 14.}
+                                            kot_banner_input := FieldInput{width: Fill empty_text: "Kind banner"}
+                                            View{width: Fill height: Fit flow: Right spacing: 6
+                                                View{width: Fill height: Fit flow: Overlay
+                                                    kot_banner_on := SegBtn{text: "On"}
+                                                    kot_banner_on_on := SegBtnOn{text: "On" visible: false}
+                                                }
+                                                View{width: Fill height: Fit flow: Overlay
+                                                    kot_banner_off := SegBtn{text: "Off"}
+                                                    kot_banner_off_on := SegBtnOn{text: "Off" visible: false}
+                                                }
+                                            }
+                                        }
                                     }
                                     // Item / Qty: switches, one row per column, the kitchen note last.
                                     kot_item_pieces := View{width: Fill height: Fit flow: Down spacing: 10 visible: false
@@ -13341,9 +13368,13 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             flow: Down spacing: 14
                                             settings_cloud_name := FieldInput{empty_text: "Name (optional)"}
                                             settings_cloud_email := FieldInput{empty_text: "Email"}
-                                            settings_cloud_password := FieldInput{
-                                                empty_text: "Password"
-                                                is_password: true
+                                            // Its eye shows what was typed (the header eye only hides money).
+                                            View{width: Fill height: Fit flow: Right spacing: 8 align: Align{y: 0.5}
+                                                settings_cloud_password := FieldInput{
+                                                    empty_text: "Password"
+                                                    is_password: true
+                                                }
+                                                settings_cloud_password_eye := EyeIconBtn{}
                                             }
                                         }
                                         settings_cloud_ok := StackPrimaryBtn{text: "Continue"}
@@ -13445,6 +13476,7 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                         setup_review_yes := FoundServerRow{text: " " visible: false}
                                         ActionStack{
                                             setup_apply_btn := StackPrimaryBtn{text: "Apply"}
+                                            setup_review_print_only := StackSecondaryBtn{text: "Only print settings"}
                                             setup_review_cancel := StackLightBtn{text: "Cancel"}
                                         }
                                     }
@@ -13468,6 +13500,13 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                     backup_progress := WrapLabel{visible: false body: "" font_color: #x260B08 font_size: 15.}
                                 }
                                 backup_path_label := WrapLabel{body: "" font_color: #x260B08}
+                                // Windows / Linux: the manual backup sits in the shop's own
+                                // folder, which Remove server deletes: show the folder and
+                                // save a copy anywhere (Android uses backup_copy_btn).
+                                ActionStack{
+                                    backup_open_folder := NavBtn{text: "Open backups folder"}
+                                    backup_save_copy_btn := NavBtn{text: "Save a backup copy…"}
+                                }
                                 h_restore_help := WrapLabel{
                                     width: Fill
                                     body: ""

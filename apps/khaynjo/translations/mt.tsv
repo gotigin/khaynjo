@@ -199,7 +199,7 @@ sms_bill_default	Grazzi talli żort {shop}. Kont {bill_no}, total {total}, {date
 sms_format_note	Jintbagħat bħala messaġġ tat-test mit-telefon SMS tal-ħanut lin-numru tal-klijent. Ikteb it-test tiegħek jew żomm dan; agħfas qasam biex iżżidu.
 sms_format_ph	It-test tal-SMS tal-kont tiegħek
 sms_count_line	Kull kont juża {n} SMS: {used} karattru, SMS wieħed jesa' {per}.
-sms_no_gateway	Għad m'hemm l-ebda telefon SMS imqabbad. Qabbdu f'Settings → SMS; imbagħad il-kaxxa tista' timmarka SMS.
+sms_no_gateway	Għad m'hemm l-ebda telefon SMS imqabbad. Qabbdu f'Settings → {section}; imbagħad il-kaxxa tista' timmarka SMS.
 sms_format_reset_done	L-SMS tal-kont reġa' juża t-test lest
 sms_send_bill	Ibgħat SMS
 sms_bill_waits	l-SMS tal-kont qed jistenna: it-telefon SMS mhux qed iwieġeb
@@ -626,6 +626,7 @@ history_after_hours	Wara sigħat
 history_hours_ph	Sigħat (1–168, default 4)
 history_hours_save	Iffranka sigħat
 history_clear_now	Storja ċara issa
+history_clear_confirm	Dan iħassar kull bejgħ, kont, KOT u spiża f'dan il-ħanut. Il-menu, il-persunal, l-issettjar u l-partijiet jibqgħu (neħħi l-klijenti demo f'Partijiet). Erġa' agħfas Storja ċara issa fi żmien 10 sekondi biex tagħmlu.
 history_hours_saved	Sigħat tal-istorja salvati
 rollup	Arja mtellgħa
 save_brand	Salva marka
@@ -653,6 +654,10 @@ backup_auto_none	Backup awtomatikament kuljum - l-ewwel waħda taħdem f'mument.
 backup_copy_to	Kopji jmorru wkoll għal {dir}.
 backup_store_note	Din hija l-app tal-Microsoft Store: jekk tneħħiha, dan il-ħanut u l-backups tiegħu jitħassru minn dan il-kompjuter. Biex iżżomm kopja x'imkien ieħor, uża Ikkopja wkoll backups f'folder...
 backup_copy_btn	Ikkopja wkoll backups f'folder...
+open_backups_folder	Iftaħ il-folder tal-backups
+backup_created_at	Backup maħluq: {path}
+server_removed_backup_kept	Is-server tneħħa. Backup sħiħ tiegħu nżamm f'{path} — "Irrestawra l-backup" iġibu lura.
+remove_server_backup_failed	Xejn ma tneħħa: ma setax jinżamm backup ta' dan is-server ({error}).
 autostart_off	Ibda b'dan il-kompjuter
 autostart_on	Jibda b'dan il-kompjuter ✓ — tektek biex tieqaf
 autostart_done_on	Dan il-kompjuter issa jiftaħ l-app meta tibda — is-server tal-ħanut huwa lura wara qtugħ tad-dawl.
@@ -1335,6 +1340,7 @@ kot_copy_from	Ikkopja minn
 kot_copy_from_help	Jikkopja d-daqs, il-ħxuna u l-allinjament ta' kull linja minn dak it-tip għal dan. Dan it-tip iżomm il-banner, il-prefiss tal-oġġett u l-ingassar tiegħu. Issejvja l-format KOT biex iżżommu.
 msg_storage_not_ready	Il-bażi tad-dejta mhix lesta
 msg_storage_restart	Il-bażi tad-dejta mhix lesta — erġa' ibda l-app
+msg_trading_history_cleared	L-istorja tal-kummerċ tħassret
 msg_staff_name_needed	Ikteb l-isem jew l-isem tal-utent ta' membru tal-persunal, jew agħżel mil-lista
 msg_username_shared	Diversi persuni għandhom l-istess isem tal-utent — irranġa d-dħul tagħhom f'«Tim»
 msg_several_named	Diversi persuni jismu “{name}” — agħżel mil-lista jew uża l-isem tal-utent tagħhom
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Is-servizz tal-istampar ta' Android jeżisti b
 msg_area_order_saved	L-ordni taż-żoni ġiet salvata
 msg_at_most_custom_bill_lines	L-iktar {n} linji personalizzati fil-kont
 msg_at_most_custom_kot_lines	L-iktar {n} linji personalizzati fil-KOT
-msg_backup_created	Il-backup inħoloq
 msg_bluetooth_address_must_be_six	L-indirizz Bluetooth irid ikun sitt bytes (wasal {s}) — uża bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	L-istampar bil-Bluetooth mhux appoġġjat fuq din is-sistema
 msg_bluetooth_write_failed_for_pair	Il-kitba bil-Bluetooth fuq {mac} falliet — qabbad l-istampatur, u jekk Android jitlob li tippermetti “Apparat fil-qrib”, ippermettih u erġa' stampa
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Bar tal-ġenb
 act_setup_loaded	Fajl tat-twaqqif mgħobbi
 act_setup_undone	Importazzjoni tat-twaqqif imħassra
 setup_files_title	Fajl tat-twaqqif tal-ħanut
-setup_files_help	Ċaqlaq it-twaqqif ta' ħanut minn apparat għal ieħor mingħajr ma tidħol fih: menu, prezzijiet, ritratti, mwejjed, persunal (qatt il-PINs tagħhom) u għażliet. Qatt kontijiet jew ħlasijiet.
+setup_files_help	Ċaqlaq it-twaqqif ta' ħanut minn apparat għal ieħor mingħajr ma tidħol fih: menu, prezzijiet, ritratti, mwejjed, persunal (qatt il-PINs tagħhom), għażliet, u l-formati tal-kont, tal-KOT u tal-WhatsApp b'kull tqassim tal-istampar (qatt l-istampaturi nfushom). Qatt kontijiet jew ħlasijiet.
 setup_save_btn	Issejvja t-twaqqif tal-ħanut bħala fajl…
 setup_help_btn	Ibgħat kopja għall-għajnuna fit-twaqqif…
 setup_load_btn	Tella' fajl tat-twaqqif…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Ittella' t-twaqqif ta' “{shop}” ippreparat minn {who
 setup_load_it	Tellgħu
 setup_copy_opened	Kopja tat-twaqqif ta' {shop} miftuħa. Agħżel PIN għaliha, agħmel il-bidliet, imbagħad issejvjahom bħala fajl f'Għażliet → Backup.
 setup_copy_name	{shop} (kopja tat-twaqqif)
+setup_not_copy_open	Dan huwa fajl tat-twaqqif tal-ħanut, mhux kopja tat-twaqqif. Biex tibda ħanut minnu, agħfas Server (jew Oħloq server ġdid meta dan l-apparat diġà għandu ħanut), imbagħad Tella' fajl tat-twaqqif… fl-iskrin li jmiss.
 setup_kind_unit	Unità
 setup_kind_conversion	Konverżjoni tal-unità
 setup_kind_tax_rate	Rata tat-taxxa
@@ -2684,6 +2690,8 @@ setup_set_pay	ħlasijiet
 setup_set_shop	isem u logo tal-ħanut
 setup_set_screens	skrins u sidebar
 setup_set_other	għażliet oħra
+setup_set_print	tqassim tal-istampar
+setup_print_only	Għażliet tal-istampar biss
 pin_hint_old_or_new	Il-PIN tas-Sid tiegħek reġa' lura mill-cloud: daħħlu, jew agħżel wieħed ġdid
 msg_setup_photo_damaged	Ritratt fil-fajl tat-twaqqif huwa bil-ħsara. Itlob il-fajl mill-ġdid.
 msg_setup_copy_no_tills	Kopja tat-twaqqif ma jistax ikollha kaxxi żejda.

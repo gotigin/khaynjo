@@ -199,7 +199,7 @@ sms_bill_default	Tak for besøget hos {shop}. Regning {bill_no}, i alt {total}, 
 sms_format_note	Sendes som sms fra butikkens SMS-telefon til kundens nummer. Skriv din egen tekst eller behold denne; tryk på et felt for at tilføje det.
 sms_format_ph	Din regnings-sms-tekst
 sms_count_line	Hver regning bruger {n} sms: {used} tegn, én sms rummer {per}.
-sms_no_gateway	Ingen SMS-telefon er parret endnu. Par den under Indstillinger → SMS; så kan kassen sætte flueben ved SMS.
+sms_no_gateway	Ingen SMS-telefon er parret endnu. Par den under Indstillinger → {section}; så kan kassen sætte flueben ved SMS.
 sms_format_reset_done	Regnings-sms'en bruger igen den færdige tekst
 sms_send_bill	Send SMS
 sms_bill_waits	regnings-sms'en venter: SMS-telefonen svarer ikke
@@ -626,6 +626,7 @@ history_after_hours	Efter timer
 history_hours_ph	Timer (1–168, standard 4)
 history_hours_save	Gem timer
 history_clear_now	Ryd historik nu
+history_clear_confirm	Dette sletter alt salg, alle bonner, KOT og udgifter i denne butik. Menu, personale, indstillinger og parter bevares (fjern demokunder under Parter). Tryk på Ryd historik nu igen inden for 10 sekunder for at gøre det.
 history_hours_saved	Historiktimer gemt
 rollup	Opsummering
 save_brand	Gem brand
@@ -653,6 +654,10 @@ backup_auto_none	Sikkerhedskopieres automatisk hver dag — den første kører o
 backup_copy_to	Kopier går også til {dir}.
 backup_store_note	Dette er Microsoft Store-appen: Hvis du afinstallerer den, slettes denne butik og dens sikkerhedskopier fra denne computer. Brug "Kopiér også sikkerhedskopier til en mappe…" for at gemme en kopi et andet sted.
 backup_copy_btn	Kopiér også sikkerhedskopier til en mappe…
+open_backups_folder	Åbn mappen med sikkerhedskopier
+backup_created_at	Sikkerhedskopi oprettet: {path}
+server_removed_backup_kept	Server fjernet. En fuld sikkerhedskopi af den er gemt i {path} — Gendan sikkerhedskopi henter den tilbage.
+remove_server_backup_failed	Intet blev fjernet: der kunne ikke gemmes en sikkerhedskopi af denne server ({error}).
 autostart_off	Start med denne computer
 autostart_on	Starter med denne computer ✓ — tryk for at stoppe
 autostart_done_on	Denne computer åbner nu appen når den starter — butikkens server er tilbage efter et strømsvigt.
@@ -1335,6 +1340,7 @@ kot_copy_from	Kopiér fra
 kot_copy_from_help	Kopierer størrelse, tykkelse og justering for hver linje fra den type til denne. Denne type beholder sit eget banner, varepræfiks og gennemstregning. Gem KOT-format for at beholde det.
 msg_storage_not_ready	Lagring ikke klar
 msg_storage_restart	Lagring ikke klar — genstart appen
+msg_trading_history_cleared	Handelshistorik ryddet
 msg_staff_name_needed	Skriv en medarbejders navn eller brugernavn, eller vælg på listen
 msg_username_shared	Flere personer har det brugernavn — ret logins under «Team»
 msg_several_named	Flere personer hedder “{name}” — vælg på listen, eller brug deres brugernavn
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Android-udskrivningstjenesten findes kun på A
 msg_area_order_saved	Rækkefølgen af områder er gemt
 msg_at_most_custom_bill_lines	Højst {n} egne linjer på regningen
 msg_at_most_custom_kot_lines	Højst {n} egne linjer på KOT
-msg_backup_created	Sikkerhedskopi oprettet
 msg_bluetooth_address_must_be_six	Bluetooth-adressen skal være seks bytes (fik {s}) — brug bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Bluetooth-udskrivning understøttes ikke på dette system
 msg_bluetooth_write_failed_for_pair	Bluetooth-skrivning mislykkedes for {mac} — par printeren, og hvis Android beder om at tillade “Enheder i nærheden”, så tillad det og udskriv igen
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Sidebjælke
 act_setup_loaded	Opsætningsfil indlæst
 act_setup_undone	Opsætningsimport fortrudt
 setup_files_title	Butikkens opsætningsfil
-setup_files_help	Flyt en butiks opsætning mellem enheder uden at logge ind på den: menu, priser, fotos, borde, personale (aldrig deres PIN) og indstillinger. Aldrig regninger eller betalinger.
+setup_files_help	Flyt en butiks opsætning mellem enheder uden at logge ind på den: menu, priser, fotos, borde, personale (aldrig deres PIN), indstillinger samt formater for regning, KOT og WhatsApp med hvert printlayout (aldrig selve printerne). Aldrig regninger eller betalinger.
 setup_save_btn	Gem butikkens opsætning som fil…
 setup_help_btn	Send en kopi for at få hjælp til opsætning…
 setup_load_btn	Indlæs en opsætningsfil…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Indlæs opsætningen af “{shop}” forberedt af {who}?
 setup_load_it	Indlæs den
 setup_copy_opened	Opsætningskopi af {shop} åbnet. Vælg en PIN til den, lav ændringerne, og gem dem så som fil under Indstillinger → Sikkerhedskopi.
 setup_copy_name	{shop} (opsætningskopi)
+setup_not_copy_open	Dette er butikkens opsætningsfil, ikke en opsætningskopi. For at starte en butik fra den skal du trykke på »Server« (eller »Opret ny server«, når enheden allerede har en butik) og derefter på »Indlæs en opsætningsfil…« på næste skærm.
 setup_kind_unit	Enhed
 setup_kind_conversion	Enhedsomregning
 setup_kind_tax_rate	Momssats
@@ -2684,6 +2690,8 @@ setup_set_pay	betalinger
 setup_set_shop	butiksnavn og logo
 setup_set_screens	skærme og sidepanel
 setup_set_other	andre indstillinger
+setup_set_print	printlayouts
+setup_print_only	Kun printindstillinger
 pin_hint_old_or_new	Din Ejer-PIN kom tilbage fra skyen: indtast den, eller vælg en ny
 msg_setup_photo_damaged	Et foto i opsætningsfilen er beskadiget. Bed om filen igen.
 msg_setup_copy_no_tills	En opsætningskopi kan ikke have ekstra kasser.

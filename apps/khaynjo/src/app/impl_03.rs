@@ -2352,6 +2352,16 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
                 }),
             );
         }
+        {
+            // Android saves a copy with backup_copy_btn and has no folder to open.
+            let desktop = !cfg!(target_os = "android");
+            let open = self.ui.button(cx, ids!(backup_open_folder));
+            open.set_visible(cx, desktop);
+            open.set_text(cx, &s("open_backups_folder"));
+            let copy = self.ui.button(cx, ids!(backup_save_copy_btn));
+            copy.set_visible(cx, desktop);
+            copy.set_text(cx, &s("save_backup_copy"));
+        }
         self.ui.button(cx, ids!(autostart_btn)).set_text(
             cx,
             &s(if startup::is_on() { "autostart_on" } else { "autostart_off" }),

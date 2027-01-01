@@ -199,7 +199,7 @@ sms_bill_default	{shop} i rawn tlawh avangin ka lawm e. Bill {bill_no}, a vaiin 
 sms_format_note	Dawr SMS phone atangin customer number-ah text message angin thawn a ni. I text ngei ziak rawh emaw hei hi vawng rawh; belh turin field hmet rawh.
 sms_format_ph	I bill SMS text
 sms_count_line	Bill tinin SMS {n} a hmang: hawrawp {used}, SMS pakhatin {per} a pai.
-sms_no_gateway	SMS phone engmah inzawm a la awm lo. Settings → SMS-ah zawm rawh; chumi hnuah counter-in SMS a thlang thei ang.
+sms_no_gateway	SMS phone engmah inzawm a la awm lo. Settings → {section}-ah zawm rawh; chumi hnuah counter-in SMS a thlang thei ang.
 sms_format_reset_done	Bill SMS-in text buatsaih sa a hmang leh ta
 sms_send_bill	SMS thawn rawh
 sms_bill_waits	bill SMS a nghak: SMS phone-in a chhang lo
@@ -626,6 +626,7 @@ history_after_hours	Darkar hnuah
 history_hours_ph	Darkar (1–168, dan 4)
 history_hours_save	Darkar dah tha
 history_clear_now	History tunah thianghlim
+history_clear_confirm	Hei hian he dawr a zuar zawng zawng, bill, KOT leh sum sen zawng zawng a paih vek ang. Menu, hnathawk, remkhawh leh lehkha mi te chu a awm reng ang (entirna leitu te chu Lehkha mi-ah paih rawh). Ti tur chuan second 10 chhungin History tunah thianghlim hi nem leh rawh.
 history_hours_saved	History darkar dah tha a ni
 rollup	Khawm
 save_brand	Hmingchhiar dah tha
@@ -653,6 +654,10 @@ backup_auto_none	Ni tin mahniin backup — a hmasa chu rei lo teah a kal ang.
 backup_copy_to	Copy te chu {dir} ah pawh a kal.
 backup_store_note	Hei hi Microsoft Store app a ni: uninstall i nih chuan he dawr leh a backup-te hi he computer ata hian a paih vek ang. Hmun dangah copy dah i duh chuan, "Backup te folder ah copy pawh…" hi hmang rawh.
 backup_copy_btn	Backup te folder ah copy pawh…
+open_backups_folder	Backup folder hawng rawh
+backup_created_at	Backup siam a ni: {path}
+server_removed_backup_kept	Server paih a ni. A backup famkim chu {path} ah dah a ni — Backup kir leh hian a hawn kir leh ang.
+remove_server_backup_failed	Engmah paih a ni lo: he server backup hi dah theih a ni lo ({error}).
 autostart_off	He computer nen tan
 autostart_on	He computer nen a tan ✓ — khawih la, tih turin
 autostart_done_on	He computer hian a tan hunah app a hawng tawh — electric tih hnuah dawr server a kir leh.
@@ -1335,6 +1340,7 @@ kot_copy_from	Hei atang hian copy rawh
 kot_copy_from_help	Chu kind atanga line tinte size, thickness leh alignment hi heta copy a ni. He kind hian a banner, item prefix leh strike a vawng tlat. Vawn tlat nan KOT format save rawh.
 msg_storage_not_ready	Data dahna a la inpeih lo
 msg_storage_restart	Data dahna a la inpeih lo — app tan leh rawh
+msg_trading_history_cleared	Sumdawnna history thianghlim a ni
 msg_staff_name_needed	Hnathawk hming emaw hmangtu hming ziak rawh, a nih loh leh list atangin thlang rawh
 msg_username_shared	Mi pakhat aia tamin hmangtu hming inang an hmang — «Pawl»-ah login siam ṭha rawh
 msg_several_named	"{name}" tih hming pu mi pakhat aia tam an awm — list atangin thlang rawh, a nih loh leh an hmangtu hming hmang rawh
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Android print service hi Android-ah chauh a aw
 msg_area_order_saved	Hmun indawt dan dah tha a ni
 msg_at_most_custom_bill_lines	Bill-ah mahni siam tlar {n} aia tam a awm thei lo
 msg_at_most_custom_kot_lines	KOT-ah mahni siam tlar {n} aia tam a awm thei lo
-msg_backup_created	Backup siam a ni
 msg_bluetooth_address_must_be_six	Bluetooth address hi byte paruk a ni tur a ni ({s} a ni) — bt:AA:BB:CC:DD:EE:FF hmang rawh
 msg_bluetooth_printing_is_not_supported	He system-ah hian Bluetooth hmanga print theih a ni lo
 msg_bluetooth_write_failed_for_pair	{mac} atan Bluetooth ziak a hlawhchham — print na chu pair la, Android-in "Nearby devices" phal turin a zawh chuan phal la, print leh rawh
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Sidebar
 act_setup_loaded	Remna file lak luh a ni
 act_setup_undone	Remna import ti lo leh a ni
 setup_files_title	Dawr remna file
-setup_files_help	Dawr remna chu lut lovin device pakhat aṭanga pakhatah sawn rawh: menu, man, thlalak, dawhkan, hnathawk (an PIN erawh chu ni ngai lo) leh remkhawh. Bill emaw pawisa pek emaw chu ni ngai lo.
+setup_files_help	Dawr remna chu lut lovin device pakhat aṭanga pakhatah sawn rawh: menu, man, thlalak, dawhkan, hnathawk (an PIN erawh chu ni ngai lo), remkhawh, leh bill, KOT leh WhatsApp rem dan print rem dan tinreng nen (printer ngei erawh chu ni ngai lo). Bill emaw pawisa pek emaw chu ni ngai lo.
 setup_save_btn	Dawr remna file angin dah ṭha…
 setup_help_btn	Remna ṭanpuina atan copy thawn…
 setup_load_btn	Remna file lak luh…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	{who} siam “{shop}” remna lak luh em? He dawr tharah
 setup_load_it	Lak luh rawh
 setup_copy_opened	{shop} remna copy hawn a ni. A tan PIN thlang la, danglamna siam la, chu chu Remkhawh → Backup-ah file angin dah ṭha rawh.
 setup_copy_name	{shop} (remna copy)
+setup_not_copy_open	Hei hi dawr remna file a ni a, remna copy a ni lo. Hei atanga dawr ṭan turin «Server» hmet la (emaw, he device-ah dawr a awm tawh chuan «Server thar siam»), a dawttu screen-ah «Remna file lak luh…» hmet rawh.
 setup_kind_unit	Unit
 setup_kind_conversion	Unit inthlakna
 setup_kind_tax_rate	Chhiah rate
@@ -2684,6 +2690,8 @@ setup_set_pay	pawisa pek
 setup_set_shop	dawr hming leh logo
 setup_set_screens	screen leh sidebar
 setup_set_other	remkhawh dang
+setup_set_print	print rem dan
+setup_print_only	Print remkhawh chauh
 pin_hint_old_or_new	I Neitu PIN cloud aṭangin a lo kîr leh: ziak rawh, a nih loh pawhin a thar thlang rawh
 msg_setup_photo_damaged	Remna file-a thlalak pakhat a chhia. File chu dil leh rawh.
 msg_setup_copy_no_tills	Remna copy hian till dang a nei thei lo.

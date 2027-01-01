@@ -199,7 +199,7 @@ sms_bill_default	Ačiū, kad apsilankėte {shop}. Sąskaita {bill_no}, iš viso 
 sms_format_note	Siunčiama kaip SMS žinutė iš parduotuvės SMS telefono kliento numeriu. Parašykite savo tekstą arba palikite šį; bakstelėkite lauką, kad jį pridėtumėte.
 sms_format_ph	Jūsų sąskaitos SMS tekstas
 sms_count_line	Kiekviena sąskaita užima {n} SMS: {used} simbolių, vienoje SMS telpa {per}.
-sms_no_gateway	Dar nesusietas joks SMS telefonas. Susiekite jį Nustatymai → SMS; tada kasa galės pažymėti SMS.
+sms_no_gateway	Dar nesusietas joks SMS telefonas. Susiekite jį Nustatymai → {section}; tada kasa galės pažymėti SMS.
 sms_format_reset_done	Sąskaitos SMS vėl naudoja paruoštą tekstą
 sms_send_bill	Siųsti SMS
 sms_bill_waits	sąskaitos SMS laukia: SMS telefonas neatsako
@@ -626,6 +626,7 @@ history_after_hours	Po valandų
 history_hours_ph	Valandos (1–168, numatyta 4)
 history_hours_save	Išsaugoti valandas
 history_clear_now	Išvalyti istoriją dabar
+history_clear_confirm	Tai ištrina visus šios parduotuvės pardavimus, sąskaitas, KOT ir išlaidas. Meniu, personalas, nustatymai ir šalys lieka (demonstracinius klientus pašalinkite skiltyje Šalys). Norėdami tai atlikti, per 10 sekundžių dar kartą bakstelėkite Išvalyti istoriją dabar.
 history_hours_saved	Istorijos valandos išsaugotos
 rollup	Suvestinė
 save_brand	Išsaugoti prekės ženklą
@@ -653,6 +654,10 @@ backup_auto_none	Automatinė atsarginė kopija kasdien — pirmoji netrukus pale
 backup_copy_to	Kopijos taip pat eina į {dir}.
 backup_store_note	Tai „Microsoft Store“ programėlė: ją pašalinus, ši parduotuvė ir jos atsarginės kopijos ištrinamos iš šio kompiuterio. Kad kopija būtų laikoma kitur, naudokite „Atsargines kopijas kopijuoti ir į aplanką…“
 backup_copy_btn	Atsargines kopijas kopijuoti ir į aplanką…
+open_backups_folder	Atidaryti atsarginių kopijų aplanką
+backup_created_at	Atsarginė kopija sukurta: {path}
+server_removed_backup_kept	Serveris pašalintas. Visa jo atsarginė kopija išsaugota {path} — „Atkurti iš atsarginės kopijos“ jį sugrąžins.
+remove_server_backup_failed	Niekas nepašalinta: nepavyko išsaugoti šio serverio atsarginės kopijos ({error}).
 autostart_off	Pradėti su šiuo kompiuteriu
 autostart_on	Paleidžiama su šiuo kompiuteriu ✓ — bakstelėkite, kad sustabdytumėte
 autostart_done_on	Šis kompiuteris dabar atidaro programą paleidžiant — parduotuvės serveris grįžta po elektros dingimo.
@@ -1335,6 +1340,7 @@ kot_copy_from	Kopijuoti iš
 kot_copy_from_help	Nukopijuoja kiekvienos eilutės dydį, storį ir lygiavimą iš tos rūšies į šią. Ši rūšis išlaiko savo reklaminę juostą, prekės priešdėlį ir perbraukimą. Kad išliktų, išsaugokite KOT formatą.
 msg_storage_not_ready	Saugykla neparengta
 msg_storage_restart	Saugykla neparengta — paleiskite programą iš naujo
+msg_trading_history_cleared	Prekybos istorija išvalyta
 msg_staff_name_needed	Įveskite darbuotojo vardą arba naudotojo vardą, arba pasirinkite iš sąrašo
 msg_username_shared	Keli žmonės turi tą patį naudotojo vardą — pataisykite prisijungimus skiltyje «Komanda»
 msg_several_named	Keli žmonės vardu „{name}“ — pasirinkite iš sąrašo arba naudokite naudotojo vardą
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Android spausdinimo paslauga yra tik Android s
 msg_area_order_saved	Zonų tvarka išsaugota
 msg_at_most_custom_bill_lines	Ne daugiau kaip {n} savų sąskaitos eilučių
 msg_at_most_custom_kot_lines	Ne daugiau kaip {n} savų KOT eilučių
-msg_backup_created	Atsarginė kopija sukurta
 msg_bluetooth_address_must_be_six	Bluetooth adresas turi būti šešių baitų (gauta {s}) — naudokite bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Bluetooth spausdinimas šioje sistemoje nepalaikomas
 msg_bluetooth_write_failed_for_pair	Nepavyko įrašyti per Bluetooth į {mac} — susiekite spausdintuvą, o jei Android prašo leisti „Įrenginiai netoliese“, leiskite ir spausdinkite dar kartą
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Šoninė juosta
 act_setup_loaded	Sąrankos failas įkeltas
 act_setup_undone	Sąrankos importas anuliuotas
 setup_files_title	Parduotuvės sąrankos failas
-setup_files_help	Perkelkite parduotuvės sąranką tarp įrenginių neprisijungę prie jos: meniu, kainas, nuotraukas, stalus, personalą (niekada jų PIN) ir nustatymus. Niekada sąskaitų ar mokėjimų.
+setup_files_help	Perkelkite parduotuvės sąranką tarp įrenginių neprisijungę prie jos: meniu, kainas, nuotraukas, stalus, personalą (niekada jų PIN), nustatymus ir sąskaitos, KOT bei WhatsApp formatus su kiekvienu spausdinimo išdėstymu (niekada pačių spausdintuvų). Niekada sąskaitų ar mokėjimų.
 setup_save_btn	Išsaugoti parduotuvės sąranką kaip failą…
 setup_help_btn	Siųsti kopiją pagalbai su sąranka…
 setup_load_btn	Įkelti sąrankos failą…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Įkelti „{shop}“ sąranką, kurią paruošė {who}? 
 setup_load_it	Įkelti
 setup_copy_opened	Atidaryta parduotuvės {shop} sąrankos kopija. Pasirinkite jai PIN, atlikite pakeitimus, tada išsaugokite juos kaip failą skiltyje Nustatymai → Atsarginė kopija.
 setup_copy_name	{shop} (sąrankos kopija)
+setup_not_copy_open	Tai parduotuvės sąrankos failas, o ne sąrankos kopija. Norėdami iš jo paleisti parduotuvę, palieskite Serveris (arba Sukurti naują serverį, kai šiame įrenginyje jau yra parduotuvė), tada Įkelti sąrankos failą… kitame ekrane.
 setup_kind_unit	Vienetas
 setup_kind_conversion	Vienetų perskaičiavimas
 setup_kind_tax_rate	Mokesčio tarifas
@@ -2684,6 +2690,8 @@ setup_set_pay	mokėjimai
 setup_set_shop	parduotuvės pavadinimas ir logotipas
 setup_set_screens	ekranai ir šoninė juosta
 setup_set_other	kiti nustatymai
+setup_set_print	spausdinimo išdėstymai
+setup_print_only	Tik spausdinimo nustatymai
 pin_hint_old_or_new	Jūsų savininko PIN grįžo iš debesies: įveskite jį arba pasirinkite naują
 msg_setup_photo_damaged	Sąrankos faile yra sugadinta nuotrauka. Paprašykite failo dar kartą.
 msg_setup_copy_no_tills	Sąrankos kopija negali turėti papildomų kasų.

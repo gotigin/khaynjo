@@ -199,7 +199,7 @@ sms_bill_default	{shop}-এ আসার জন্য ধন্যবাদ। �
 sms_format_note	দোকানের SMS ফোন থেকে গ্রাহকের নম্বরে টেক্সট মেসেজ হিসেবে পাঠানো হয়। নিজের লেখা লিখুন বা এটিই রাখুন; যোগ করতে একটি ঘর ট্যাপ করুন।
 sms_format_ph	আপনার বিল SMS লেখা
 sms_count_line	প্রতিটি বিলে {n}টি SMS লাগে: {used}টি অক্ষর, একটি SMS-এ {per}টি ধরে।
-sms_no_gateway	এখনো কোনো SMS ফোন জোড়া হয়নি। সেটিংস → SMS-এ জোড়া দিন; তারপর কাউন্টার SMS বেছে নিতে পারবে।
+sms_no_gateway	এখনো কোনো SMS ফোন জোড়া হয়নি। সেটিংস → {section}-এ জোড়া দিন; তারপর কাউন্টার SMS বেছে নিতে পারবে।
 sms_format_reset_done	বিল SMS আবার তৈরি লেখা ব্যবহার করছে
 sms_send_bill	SMS পাঠান
 sms_bill_waits	বিল SMS অপেক্ষায়: SMS ফোন সাড়া দিচ্ছে না
@@ -626,6 +626,7 @@ history_after_hours	কয়েক ঘণ্টা পরে
 history_hours_ph	ঘণ্টা (১–১৬৮, আগে থেকে ৪)
 history_hours_save	ঘণ্টা রাখুন
 history_clear_now	এখনই ইতিহাস মুছুন
+history_clear_confirm	এটি এই দোকানের প্রতিটি বিক্রি, বিল, KOT এবং খরচ মুছে দেয়। মেনু, কর্মী, সেটিংস এবং পার্টি থেকে যায় (ডেমো গ্রাহকদের পার্টি-তে সরান)। এটি করতে ১০ সেকেন্ডের মধ্যে আবার এখনই ইতিহাস মুছুন ট্যাপ করুন।
 history_hours_saved	ইতিহাসের ঘণ্টা রাখা হলো
 rollup	রোল-আপ
 save_brand	ব্র্যান্ড সেভ করুন
@@ -653,6 +654,10 @@ backup_auto_none	প্রতিদিন স্বয়ংক্রিয় �
 backup_copy_to	কপি {dir}-এও যায়।
 backup_store_note	এটি Microsoft Store অ্যাপ: এটি আনইনস্টল করলে এই দোকান ও এর ব্যাকআপগুলো এই কম্পিউটার থেকে মুছে যাবে। অন্য কোথাও একটি কপি রাখতে "ব্যাকআপ একটি ফোল্ডারেও কপি করুন…" ব্যবহার করুন।
 backup_copy_btn	ব্যাকআপ একটি ফোল্ডারেও কপি করুন…
+open_backups_folder	ব্যাকআপ ফোল্ডার খুলুন
+backup_created_at	ব্যাকআপ তৈরি হয়েছে: {path}
+server_removed_backup_kept	সার্ভার সরানো হয়েছে। এর একটি পূর্ণ ব্যাকআপ {path}-এ রাখা হয়েছে — ব্যাকআপ ফিরিয়ে আনুন এটিকে ফিরিয়ে আনে।
+remove_server_backup_failed	কিছুই সরানো হয়নি: এই সার্ভারের ব্যাকআপ রাখা যায়নি ({error})।
 autostart_off	এই কম্পিউটারের সাথে চালু করুন
 autostart_on	এই কম্পিউটারের সাথে চালু হয় ✓ — বন্ধ করতে চাপুন
 autostart_done_on	এখন থেকে কম্পিউটার চালু হলেই অ্যাপ খুলবে — বিদ্যুৎ গেলেও দোকানের সার্ভার আবার চালু হবে।
@@ -1335,6 +1340,7 @@ kot_copy_from	এখান থেকে কপি করুন
 kot_copy_from_help	সেই ধরনের প্রতিটি লাইনের আকার, পুরুত্ব ও সারিবিন্যাস এতে কপি করে। এই ধরন নিজের ব্যানার, আইটেম উপসর্গ ও কাটা দাগ রাখে। রাখতে KOT ফরম্যাট সংরক্ষণ করুন।
 msg_storage_not_ready	স্টোরেজ প্রস্তুত নয়
 msg_storage_restart	স্টোরেজ প্রস্তুত নয় — অ্যাপটি আবার চালু করুন
+msg_trading_history_cleared	লেনদেনের ইতিহাস মুছে ফেলা হয়েছে
 msg_staff_name_needed	কর্মীর নাম বা লগইন আইডি লিখুন, অথবা তালিকা থেকে বাছুন
 msg_username_shared	কয়েকজনের একই লগইন আইডি — «দল»-এ লগইন ঠিক করুন
 msg_several_named	“{name}” নামে কয়েকজন আছেন — তালিকা থেকে বাছুন বা তাঁর লগইন আইডি দিন
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Android প্রিন্ট সার্ভ�
 msg_area_order_saved	এলাকার ক্রম সেভ হয়েছে
 msg_at_most_custom_bill_lines	সর্বোচ্চ {n}টি নিজস্ব বিলের লাইন
 msg_at_most_custom_kot_lines	সর্বোচ্চ {n}টি নিজস্ব KOT লাইন
-msg_backup_created	ব্যাকআপ তৈরি হয়েছে
 msg_bluetooth_address_must_be_six	Bluetooth ঠিকানা ছয় বাইটের হতে হবে (পাওয়া গেছে {s}) — bt:AA:BB:CC:DD:EE:FF ব্যবহার করুন
 msg_bluetooth_printing_is_not_supported	এই সিস্টেমে Bluetooth প্রিন্টিং সমর্থিত নয়
 msg_bluetooth_write_failed_for_pair	{mac}-এ Bluetooth লেখা ব্যর্থ — প্রিন্টারটি জোড়া লাগান, আর Android "কাছাকাছি থাকা ডিভাইস" অনুমতি চাইলে অনুমতি দিয়ে আবার প্রিন্ট করুন
@@ -2608,7 +2613,7 @@ settings_side_menu_title	সাইডবার
 act_setup_loaded	সেটআপ ফাইল লোড হয়েছে
 act_setup_undone	সেটআপ ইমপোর্ট ফিরিয়ে নেওয়া হয়েছে
 setup_files_title	দোকানের সেটআপ ফাইল
-setup_files_help	দোকানে সাইন ইন না করেই তার সেটআপ এক ডিভাইস থেকে অন্যটিতে নিন: মেনু, দাম, ছবি, টেবিল, কর্মী (তাদের PIN কখনও নয়) আর সেটিংস। বিল বা পেমেন্ট কখনও নয়।
+setup_files_help	দোকানে সাইন ইন না করেই তার সেটআপ এক ডিভাইস থেকে অন্যটিতে নিন: মেনু, দাম, ছবি, টেবিল, কর্মী (তাদের PIN কখনও নয়), সেটিংস, আর প্রতিটি প্রিন্ট লেআউটসহ বিল, KOT ও WhatsApp-এর ফরম্যাট (প্রিন্টার নিজে কখনও নয়)। বিল বা পেমেন্ট কখনও নয়।
 setup_save_btn	দোকানের সেটআপ ফাইলে সেভ করুন…
 setup_help_btn	সেটআপে সাহায্যের জন্য কপি পাঠান…
 setup_load_btn	সেটআপ ফাইল লোড করুন…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	{who}-এর তৈরি “{shop}”-এর সেট�
 setup_load_it	লোড করুন
 setup_copy_opened	{shop}-এর সেটআপ কপি খোলা হয়েছে। এর জন্য একটি PIN বেছে নিন, পরিবর্তন করুন, তারপর সেটিংস → ব্যাকআপ-এ সেগুলো ফাইলে সেভ করুন।
 setup_copy_name	{shop} (সেটআপ কপি)
+setup_not_copy_open	এটি দোকানের সেটআপ ফাইল, সেটআপ কপি নয়। এটি দিয়ে দোকান চালু করতে সার্ভার (অথবা এই ডিভাইসে আগে থেকেই দোকান থাকলে নতুন সার্ভার তৈরি করুন) ট্যাপ করুন, তারপর পরের স্ক্রিনে সেটআপ ফাইল লোড করুন… ট্যাপ করুন।
 setup_kind_unit	একক
 setup_kind_conversion	একক রূপান্তর
 setup_kind_tax_rate	ট্যাক্সের হার
@@ -2684,6 +2690,8 @@ setup_set_pay	পেমেন্ট
 setup_set_shop	দোকানের নাম ও লোগো
 setup_set_screens	স্ক্রিন ও সাইডবার
 setup_set_other	অন্যান্য সেটিংস
+setup_set_print	প্রিন্ট লেআউট
+setup_print_only	শুধু প্রিন্ট সেটিংস
 pin_hint_old_or_new	আপনার মালিক PIN ক্লাউড থেকে ফিরে এসেছে: সেটি দিন, অথবা নতুন একটি বেছে নিন
 msg_setup_photo_damaged	সেটআপ ফাইলের একটি ছবি নষ্ট। ফাইলটি আবার চেয়ে নিন।
 msg_setup_copy_no_tills	সেটআপ কপিতে অতিরিক্ত টিল থাকতে পারে না।

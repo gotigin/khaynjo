@@ -199,7 +199,7 @@ sms_bill_default	Asante kwa kutembelea {shop}. Bili {bill_no}, jumla {total}, {d
 sms_format_note	Hutumwa kama ujumbe mfupi kutoka simu ya SMS ya duka kwenda namba ya mteja. Andika maandishi yako au acha haya; gusa sehemu ili kuiongeza.
 sms_format_ph	Maandishi ya SMS ya bili yako
 sms_count_line	Kila bili hutumia SMS {n}: herufi {used}, SMS moja hubeba {per}.
-sms_no_gateway	Bado hakuna simu ya SMS iliyounganishwa. Iunganishe kwenye Mipangilio → SMS; kisha kaunta inaweza kuweka alama SMS.
+sms_no_gateway	Bado hakuna simu ya SMS iliyounganishwa. Iunganishe kwenye Mipangilio → {section}; kisha kaunta inaweza kuweka alama SMS.
 sms_format_reset_done	SMS ya bili inatumia tena maandishi yaliyoandaliwa
 sms_send_bill	Tuma SMS
 sms_bill_waits	SMS ya bili inasubiri: simu ya SMS haijibu
@@ -626,6 +626,7 @@ history_after_hours	Baada ya masaa
 history_hours_ph	Masaa (1–168, default 4)
 history_hours_save	Hifadhi masaa
 history_clear_now	Safisha historia sasa
+history_clear_confirm	Hii inafuta kila mauzo, bili, KOT na gharama katika duka hili. Menyu, wafanyakazi, mipangilio na wahusika vinabaki (ondoa wateja wa majaribio katika Wahusika). Gusa Safisha historia sasa tena ndani ya sekunde 10 ili kufanya hivyo.
 history_hours_saved	Masaa ya historia yaliyohifadhiwa
 rollup	Muhtasari
 save_brand	Hifadhi chapa
@@ -653,6 +654,10 @@ backup_auto_none	Hifadhi ya akiba kila siku kiotomatiki — ya kwanza itafanyika
 backup_copy_to	Nakala pia zinaenda {dir}.
 backup_store_note	Hii ni programu ya Microsoft Store: ukiiondoa, duka hili na hifadhi zake zitafutwa kwenye kompyuta hii. Ili kuweka nakala mahali pengine, tumia Nakili hifadhi pia kwenye folda…
 backup_copy_btn	Nakili hifadhi pia kwenye folda…
+open_backups_folder	Fungua folda ya hifadhi
+backup_created_at	Hifadhi imeundwa: {path}
+server_removed_backup_kept	Seva imeondolewa. Hifadhi yake kamili imewekwa katika {path} — "Rejesha hifadhi" huirudisha.
+remove_server_backup_failed	Hakuna kilichoondolewa: hifadhi ya seva hii haikuweza kuwekwa ({error}).
 autostart_off	Anza pamoja na kompyuta hii
 autostart_on	Huanza pamoja na kompyuta hii ✓ — gusa kusimamisha
 autostart_done_on	Programu sasa hufunguka kompyuta ikiwashwa — seva inarudi baada ya umeme kukatika.
@@ -1335,6 +1340,7 @@ kot_copy_from	Nakili kutoka
 kot_copy_from_help	Inanakili ukubwa, unene na mpangilio wa kila mstari kutoka aina hiyo kwenda hii. Aina hii inabaki na bango lake, kiambishi cha bidhaa na mstari wa kufuta. Hifadhi muundo wa KOT ili kuubakiza.
 msg_storage_not_ready	Hifadhi haiko tayari
 msg_storage_restart	Hifadhi haiko tayari — anzisha programu upya
+msg_trading_history_cleared	Historia ya biashara imefutwa
 msg_staff_name_needed	Andika jina la mfanyakazi au kitambulisho cha kuingia, au chagua kwenye orodha
 msg_username_shared	Watu kadhaa wanatumia kitambulisho hicho cha kuingia — rekebisha vitambulisho kwenye «Timu»
 msg_several_named	Watu kadhaa wanaitwa “{name}” — chagua kwenye orodha au tumia kitambulisho chao cha kuingia
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Huduma ya kuchapisha ya Android iko kwenye And
 msg_area_order_saved	Mpangilio wa maeneo umehifadhiwa
 msg_at_most_custom_bill_lines	Mistari maalum ya bili isizidi {n}
 msg_at_most_custom_kot_lines	Mistari maalum ya KOT isizidi {n}
-msg_backup_created	Nakala ya akiba imeundwa
 msg_bluetooth_address_must_be_six	Anwani ya Bluetooth lazima iwe baiti sita (imepokea {s}) — tumia bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Kuchapisha kwa Bluetooth hakutumiki kwenye mfumo huu
 msg_bluetooth_write_failed_for_pair	Kuandika kwa Bluetooth kumeshindwa kwa {mac} — oanisha printa, na Android ikiomba kuruhusu “Vifaa vilivyo karibu”, ruhusu kisha uchapishe tena
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Upau wa pembeni
 act_setup_loaded	Faili ya usanidi imepakiwa
 act_setup_undone	Uingizaji wa usanidi umetenduliwa
 setup_files_title	Faili ya usanidi wa duka
-setup_files_help	Hamisha usanidi wa duka kati ya vifaa bila kuingia kwenye duka: menyu, bei, picha, meza, wafanyakazi (kamwe si PIN zao) na mipangilio. Kamwe si bili wala malipo.
+setup_files_help	Hamisha usanidi wa duka kati ya vifaa bila kuingia kwenye duka: menyu, bei, picha, meza, wafanyakazi (kamwe si PIN zao), mipangilio, na miundo ya bili, KOT na WhatsApp pamoja na kila mpangilio wa uchapishaji (kamwe si printa zenyewe). Kamwe si bili wala malipo.
 setup_save_btn	Hifadhi usanidi wa duka kama faili…
 setup_help_btn	Tuma nakala kwa msaada wa usanidi…
 setup_load_btn	Pakia faili ya usanidi…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Pakia usanidi wa “{shop}” ulioandaliwa na {who}? Una
 setup_load_it	Pakia
 setup_copy_opened	Nakala ya usanidi ya {shop} imefunguliwa. Chagua PIN yake, fanya mabadiliko, kisha yahifadhi kama faili katika Mipangilio → Hifadhi nakala.
 setup_copy_name	{shop} (nakala ya usanidi)
+setup_not_copy_open	Hii ni faili ya usanidi wa duka, si nakala ya usanidi. Ili kuanzisha duka kutoka kwayo, gusa Seva (au Tengeneza seva mpya wakati kifaa hiki tayari kina duka), kisha Pakia faili ya usanidi… kwenye skrini inayofuata.
 setup_kind_unit	Kipimo
 setup_kind_conversion	Ubadilishaji wa vipimo
 setup_kind_tax_rate	Kiwango cha kodi
@@ -2684,6 +2690,8 @@ setup_set_pay	malipo
 setup_set_shop	jina na nembo ya duka
 setup_set_screens	skrini na upau wa pembeni
 setup_set_other	mipangilio mingine
+setup_set_print	mipangilio ya uchapishaji
+setup_print_only	Mipangilio ya uchapishaji tu
 pin_hint_old_or_new	PIN yako ya Mmiliki imerudi kutoka kwenye wingu: iweke, au chagua mpya
 msg_setup_photo_damaged	Picha katika faili ya usanidi imeharibika. Omba faili tena.
 msg_setup_copy_no_tills	Nakala ya usanidi haiwezi kuwa na kaunta za ziada.

@@ -199,7 +199,7 @@ sms_bill_default	Aguyje rejúre haguére {shop}-pe. Kuénta {bill_no}, opavave {
 sms_format_note	Oñemondo marandu jehaipyre ramo ñemuha SMS pumbyrýgui ojoguávape número-pe. Ehai nde jehaipyre térã eñongatu kóva; epoko peteĩ kora embojoapy hag̃ua.
 sms_format_ph	Nde kuénta SMS jehaipyre
 sms_count_line	Peteĩteĩ kuénta oipuru {n} SMS: {used} tai, peteĩ SMS-pe oike {per}.
-sms_no_gateway	Ndaipóri gueteri SMS pumbyry ojoajúva. Embojoaju Ñemboheko → SMS-pe; upéi caja ikatu oiporavo SMS.
+sms_no_gateway	Ndaipóri gueteri SMS pumbyry ojoajúva. Embojoaju Ñemboheko → {section}-pe; upéi caja ikatu oiporavo SMS.
 sms_format_reset_done	Kuénta SMS oipuru jey jehaipyre oĩmbáva
 sms_send_bill	Emondo SMS
 sms_bill_waits	kuénta SMS oha'arõ: SMS pumbyry ndombohováiri
@@ -626,6 +626,7 @@ history_after_hours	Aravo rire
 history_hours_ph	Aravo (1–168, por defecto 4) .
 history_hours_save	Oñongatu aravo
 history_clear_now	Tembiasa hesakãva ko'ágã
+history_clear_confirm	Kóva ombogue opa ñemu, factura, KOT ha pirapire osẽva ko tendapegua. Menú rehegua, mba’apoharakuéra, ñemboheko ha ñemu irũnguéra opyta (emboguete umi ojoguáva techaukarã Ñemu irũnguéra-pe). Ejopy jey Tembiasa hesakãva ko'ágã 10 aravo’ive mboyve ejapo hag̃ua.
 history_hours_saved	Tembiasakue aravo oñeñongatu
 rollup	Rollo-pe ojejapóva
 save_brand	Oñongatu marca
@@ -653,6 +654,10 @@ backup_auto_none	Ojejapo copia de seguridad ijeheguiete ára ha ára — peteĩh
 backup_copy_to	Umi kópia oho avei {dir}-pe.
 backup_store_note	Kóva ha'e aplicación Microsoft Store pegua: reipe'áramo, oñembogue ko tenda ha ikopia kuéra ko computadora-gui. Reñongatu hag̃ua peteĩ kopia ambue hendápe, eipuru "Avei ekopia umi copia de seguridad peteĩ carpeta-pe..."
 backup_copy_btn	Avei ekopia umi copia de seguridad peteĩ carpeta-pe...
+open_backups_folder	Embojuruja jekopytyjoja carpeta
+backup_created_at	Jekopytyjoja ojejapo: {path}
+server_removed_backup_kept	Servidor tembipuru oñembogue. Peteĩ jekopytyjoja henyhẽva oñeñongatu {path}-pe — "Emoĩjey jekopytyjoja" ogueru jey chupe.
+remove_server_backup_failed	Mba'eve ndoñemboguéi: ndaikatúi oñeñongatu peteĩ jekopytyjoja ko servidor tembipuru rehegua ({error}).
 autostart_off	Eñepyrũ ko komputadóragui
 autostart_on	Oñepyrũ ko komputadóra rupive ✓ — epoko ejoko hag̃ua
 autostart_done_on	Ko komputadóra ko’áĝa oipe’a pe app oñepyrũvo — pe tenda servidor oĩ jey peteĩ corte de energía rire.
@@ -1335,6 +1340,7 @@ kot_copy_from	Kopia ko'águi
 kot_copy_from_help	Okopia peteĩteĩ línea tuichakue, ipohyikue ha iñembohysýi upe tipo-gui ko'ápe. Ko tipo oñongatu ijehegui banner, prefijo ha tachado. Eñongatu formato KOT reñongatu hag̃ua.
 msg_storage_not_ready	Aranduka ndojepe’ái gueteri
 msg_storage_restart	Aranduka ndojepe’ái gueteri — emoñepyrũ jey pe app
+msg_trading_history_cleared	Ñemu tembiasakue oñemopotĩma
 msg_staff_name_needed	Ehai mba’apohára réra térã puruhára réra, térã eiporavo listagui
 msg_username_shared	Heta tapicha oguereko upe puruhára réra — emyatyrõ jeike «Equipo rehegua»-pe
 msg_several_named	Heta tapicha hérava “{name}” — eiporavo listagui térã eipuru ipuruhára réra
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Android impresión servicio oĩ Android-pe añ
 msg_area_order_saved	Área-kuéra ñemohenda oñeñongatúma
 msg_at_most_custom_bill_lines	Hetavéramo {n} línea ijehegui factura-pe
 msg_at_most_custom_kot_lines	Hetavéramo {n} línea ijehegui KOT-pe
-msg_backup_created	Copia de seguridad ojejapóma
 msg_bluetooth_address_must_be_six	Bluetooth rape oguerekova’erã poteĩ byte (ojehupyty {s}) — eiporu bt:AA:BB:CC:DD:EE:FF
 msg_bluetooth_printing_is_not_supported	Bluetooth impresión ndojeporúi ko sistema-pe
 msg_bluetooth_write_failed_for_pair	Bluetooth jehai {mac}-pe ndoikói — embojoaju impresora, ha Android ojeruréramo emoneĩ "Dispositivo ag̃uigua", emoneĩ ha eimprimi jey
@@ -2608,7 +2613,7 @@ settings_side_menu_title	Barra lateral
 act_setup_loaded	Ñemboheko archivo ojehupíma
 act_setup_undone	Ñemboheko jeguerahauka oñembyaipáma
 setup_files_title	Ñemuha ñemboheko archivo
-setup_files_help	Egueraha ñemuha ñemboheko peteĩ tembipuru’ígui ambuépe reike’ỹre: menú, repy, ta’anga, mesa, mba’apoharakuéra (araka’eve hikuái PIN) ha ñemboheko. Araka’eve factura ni pago.
+setup_files_help	Egueraha ñemuha ñemboheko peteĩ tembipuru’ígui ambuépe reike’ỹre: menú, repy, ta’anga, mesa, mba’apoharakuéra (araka’eve hikuái PIN), ñemboheko, ha factura, KOT ha WhatsApp jeguatarã opavave ñemohenda imprimirã ndive (araka’eve impresora-kuéra voi). Araka’eve factura ni pago.
 setup_save_btn	Eñongatu ñemuha ñemboheko archivo-ramo…
 setup_help_btn	Emondo peteĩ copia ñemboheko pytyvõrã…
 setup_load_btn	Ehupi peteĩ ñemboheko archivo…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	Rehupisépa “{shop}” ñemboheko {who} ombosako’iva
 setup_load_it	Ehupi
 setup_copy_opened	{shop} ñemboheko copia ojepe’áma. Eiporavo peteĩ PIN chupe g̃uarã, ejapo ñemoambue, upéi eñongatu archivo-ramo Ñemboheko → Jekopytyjoja-pe.
 setup_copy_name	{shop} (ñemboheko copia)
+setup_not_copy_open	Kóva ha’e ñemuha ñemboheko archivo, ndaha’éi ñemboheko copia. Eñepyrũ hag̃ua ñemuha chugui, ejopy Servidor tembipuru (térã Ejapo servidor pyahu ko mba’e’oka oguerekóramo peteĩ ñemuha), upéi Ehupi peteĩ ñemboheko archivo… mba’erechaha oúvape.
 setup_kind_unit	Unidad
 setup_kind_conversion	Unidad ñemoambue
 setup_kind_tax_rate	Impuesto tasa
@@ -2684,6 +2690,8 @@ setup_set_pay	pago
 setup_set_shop	ñemuha réra ha logo
 setup_set_screens	pantalla ha barra lateral
 setup_set_other	ambue ñemboheko
+setup_set_print	ñemohenda imprimirã
+setup_print_only	Ñemboheko imprimirã añoite
 pin_hint_old_or_new	Nde PIN Jára oúma jey arai-gui: emoinge térã eiporavo peteĩ pyahu
 msg_setup_photo_damaged	Peteĩ ta’anga ñemboheko archivo-pe oñembyai. Ejerure jey archivo.
 msg_setup_copy_no_tills	Ñemboheko copia ndaikatúi oguereko caja más.

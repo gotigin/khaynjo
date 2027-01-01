@@ -199,7 +199,7 @@ sms_bill_default	{shop} اچڻ لاءِ مهرباني. بل {bill_no}، ڪل {t
 sms_format_note	دڪان جي SMS فون مان گراهڪ جي نمبر تي ٽيڪسٽ پيغام طور موڪليو وڃي ٿو. پنهنجو ٽيڪسٽ لکو يا اهو ئي رکو؛ شامل ڪرڻ لاءِ ڪنهن فيلڊ کي دٻايو.
 sms_format_ph	توهان جو بل SMS ٽيڪسٽ
 sms_count_line	هر بل ۾ {n} SMS لڳن ٿا: {used} اکر، هڪ SMS ۾ {per} اچن ٿا.
-sms_no_gateway	اڃا ڪو SMS فون ڳنڍيل ناهي. سيٽنگز ← SMS ۾ ڳنڍيو؛ پوءِ ڪائونٽر SMS چونڊي سگهي ٿو.
+sms_no_gateway	اڃا ڪو SMS فون ڳنڍيل ناهي. سيٽنگز ← {section} ۾ ڳنڍيو؛ پوءِ ڪائونٽر SMS چونڊي سگهي ٿو.
 sms_format_reset_done	بل SMS وري تيار ٽيڪسٽ استعمال ڪري ٿو
 sms_send_bill	SMS موڪليو
 sms_bill_waits	بل SMS انتظار ۾ آهي: SMS فون جواب نٿو ڏئي
@@ -626,6 +626,7 @@ history_after_hours	ڪلاڪن کان پوءِ
 history_hours_ph	ڪلاڪ (1–168، ڊيفالٽ 4)
 history_hours_save	ڪلاڪ محفوظ ڪريو
 history_clear_now	هاڻي تاريخ صاف ڪريو
+history_clear_confirm	هي هن دڪان جي هر وڪري، بل، KOT ۽ خرچ ختم ڪري ٿو. مينيو، عملو، سيٽنگون ۽ ڌريون رهنديون (ڊيمو گراهڪ ڌريون ۾ هٽايو). ائين ڪرڻ لاءِ 10 سيڪنڊن اندر ٻيهر هاڻي تاريخ صاف ڪريو دٻايو.
 history_hours_saved	تاريخ جا ڪلاڪ محفوظ ٿيا
 rollup	رول-اپ
 save_brand	برانڊ محفوظ ڪريو
@@ -653,6 +654,10 @@ backup_auto_none	هر ڏينهن پاڻمرادو بيڪ اپ ٿيو — پهر�
 backup_copy_to	ڪاپيون پڻ {dir} ڏانهن وڃن ٿيون.
 backup_store_note	هي Microsoft Store واري ايپ آهي: ان کي هٽائڻ سان هي دڪان ۽ ان جا بيڪ اپ هن ڪمپيوٽر مان ختم ٿي ويندا. ڪنهن ٻي جاءِ تي ڪاپي رکڻ لاءِ ڪاپيون بيڪ اپ پڻ هڪ فولڊر ڏانهن... استعمال ڪريو.
 backup_copy_btn	ڪاپيون بيڪ اپ پڻ هڪ فولڊر ڏانهن...
+open_backups_folder	بيڪ اپ فولڊر کوليو
+backup_created_at	بيڪ اپ ٺهي ويو: {path}
+server_removed_backup_kept	سرور هٽايو ويو. ان جو مڪمل بيڪ اپ {path} ۾ رکيو ويو آهي — بيڪ اپ بحال ڪريو ان کي واپس آڻي ٿو.
+remove_server_backup_failed	ڪجهه به نه هٽايو ويو: هن سرور جو بيڪ اپ رکي نه سگهيو ({error}).
 autostart_off	هن ڪمپيوٽر سان شروع ڪريو
 autostart_on	هن ڪمپيوٽر سان شروع ٿئي ٿو ✓ — بند ڪرڻ لاءِ ٽيپ ڪريو
 autostart_done_on	هي ڪمپيوٽر هاڻي ايپ کوليندو آهي جڏهن اهو شروع ٿئي ٿو — دوڪان جو سرور بجلي بند ٿيڻ کان پوءِ واپس آيو آهي.
@@ -1335,6 +1340,7 @@ kot_copy_from	هتان ڪاپي ڪريو
 kot_copy_from_help	انهي قسم جي هر سٽ جي ماپ، ٿولهه ۽ ترتيب هن ۾ ڪاپي ڪري ٿو. هي قسم پنهنجو بينر، شيءِ جو اڳياڙي ۽ ڪٽ ليڪ رکي ٿو. رکڻ لاءِ KOT فارميٽ محفوظ ڪريو.
 msg_storage_not_ready	اسٽوريج تيار ناهي
 msg_storage_restart	اسٽوريج تيار ناهي — ايپ ٻيهر شروع ڪريو
+msg_trading_history_cleared	واپار جي تاريخ صاف ٿي وئي
 msg_staff_name_needed	اسٽاف جو نالو يا يوزرنيم لکو، يا لسٽ مان چونڊيو
 msg_username_shared	ڪيترن ماڻهن جو ساڳيو يوزرنيم آهي — «ٽيم» ۾ لاگ ان درست ڪريو
 msg_several_named	“{name}” نالي جا ڪيترائي ماڻهو آهن — لسٽ مان چونڊيو يا سندن يوزرنيم استعمال ڪريو
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Android ڇپائي سروس رڳو Android ت�
 msg_area_order_saved	علائقن جي ترتيب محفوظ ٿي وئي
 msg_at_most_custom_bill_lines	وڌ ۾ وڌ {n} پنهنجون بل لائينون
 msg_at_most_custom_kot_lines	وڌ ۾ وڌ {n} پنهنجون KOT لائينون
-msg_backup_created	بيڪ اپ ٺهي ويو
 msg_bluetooth_address_must_be_six	Bluetooth پتو ڇهن بائيٽن جو هجڻ گهرجي (مليو {s}) — bt:AA:BB:CC:DD:EE:FF استعمال ڪريو
 msg_bluetooth_printing_is_not_supported	هن سسٽم تي Bluetooth ڇپائي نٿي هلي
 msg_bluetooth_write_failed_for_pair	{mac} ڏانهن Bluetooth ذريعي موڪلڻ ناڪام — پرنٽر ڳنڍيو، ۽ جيڪڏهن Android «ويجهي ڊوائيسز» جي اجازت گهري ته اجازت ڏيو ۽ ٻيهر ڇاپيو
@@ -2608,7 +2613,7 @@ settings_side_menu_title	سائيڊبار
 act_setup_loaded	سيٽ اپ فائل لوڊ ٿي
 act_setup_undone	سيٽ اپ امپورٽ واپس ٿي
 setup_files_title	دڪان جي سيٽ اپ فائل
-setup_files_help	دڪان ۾ سائن ان ڪرڻ کان سواءِ ان جو سيٽ اپ هڪ ڊوائيس کان ٻئي ڏانهن منتقل ڪريو: مينيو، قيمتون، تصويرون، ٽيبلون، عملو (انهن جا PIN ڪڏهن به نه) ۽ سيٽنگون. بل يا ادائگيون ڪڏهن به نه.
+setup_files_help	دڪان ۾ سائن ان ڪرڻ کان سواءِ ان جو سيٽ اپ هڪ ڊوائيس کان ٻئي ڏانهن منتقل ڪريو: مينيو، قيمتون، تصويرون، ٽيبلون، عملو (انهن جا PIN ڪڏهن به نه)، سيٽنگون، ۽ هر ڇپائي جي ترتيب سان بل، KOT ۽ WhatsApp جا فارميٽ (پرنٽر پاڻ ڪڏهن به نه). بل يا ادائگيون ڪڏهن به نه.
 setup_save_btn	دڪان جو سيٽ اپ فائل طور محفوظ ڪريو…
 setup_help_btn	سيٽ اپ ۾ مدد لاءِ ڪاپي موڪليو…
 setup_load_btn	سيٽ اپ فائل لوڊ ڪريو…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	{who} جو تيار ڪيل “{shop}” جو سيٽ اپ
 setup_load_it	لوڊ ڪريو
 setup_copy_opened	{shop} جي سيٽ اپ ڪاپي کلي وئي. ان لاءِ PIN چونڊيو، تبديليون ڪريو، پوءِ انهن کي سيٽنگون → بيڪ اپ ۾ فائل طور محفوظ ڪريو.
 setup_copy_name	{shop} (سيٽ اپ ڪاپي)
+setup_not_copy_open	هي دڪان جي سيٽ اپ فائل آهي، سيٽ اپ ڪاپي ناهي. ان مان دڪان شروع ڪرڻ لاءِ Server (يا جيڪڏهن هن ڊوائيس تي اڳ ۾ ئي دڪان آهي ته نئون سرور ٺاهيو) تي ٽيپ ڪريو، پوءِ ايندڙ اسڪرين تي سيٽ اپ فائل لوڊ ڪريو… تي ٽيپ ڪريو.
 setup_kind_unit	يونٽ
 setup_kind_conversion	يونٽ بدلائڻ
 setup_kind_tax_rate	ٽيڪس جي شرح
@@ -2684,6 +2690,8 @@ setup_set_pay	ادائگيون
 setup_set_shop	دڪان جو نالو ۽ لوگو
 setup_set_screens	اسڪرينون ۽ سائيڊبار
 setup_set_other	ٻيون سيٽنگون
+setup_set_print	ڇپائي جون ترتيبون
+setup_print_only	رڳو ڇپائي جون سيٽنگون
 pin_hint_old_or_new	توهان جو مالڪ وارو PIN ڪلائوڊ مان واپس آيو: اهو داخل ڪريو، يا نئون چونڊيو
 msg_setup_photo_damaged	سيٽ اپ فائل ۾ هڪ تصوير خراب آهي. فائل ٻيهر گهرو.
 msg_setup_copy_no_tills	سيٽ اپ ڪاپي ۾ اضافي ڪائونٽر نٿا ٿي سگهن.

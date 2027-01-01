@@ -199,7 +199,7 @@ sms_bill_default	{shop} লৈ অহাৰ বাবে ধন্যবাদ�
 sms_format_note	দোকানৰ SMS ফোনৰ পৰা গ্ৰাহকৰ নম্বৰলৈ পাঠ বাৰ্তা হিচাপে পঠিওৱা হয়। নিজৰ পাঠ লিখক বা এইটোৱেই ৰাখক; যোগ কৰিবলৈ এটা ফিল্ড টিপক।
 sms_format_ph	আপোনাৰ বিল SMS পাঠ
 sms_count_line	প্ৰতিটো বিলত {n} টা SMS লাগে: {used} টা আখৰ, এটা SMS ত {per} টা ধৰে।
-sms_no_gateway	এতিয়ালৈকে কোনো SMS ফোন যোৰা হোৱা নাই। ছেটিংছ → SMS ত যোৰা কৰক; তাৰ পিছত কাউণ্টাৰে SMS বাছিব পাৰিব।
+sms_no_gateway	এতিয়ালৈকে কোনো SMS ফোন যোৰা হোৱা নাই। ছেটিংছ → {section} ত যোৰা কৰক; তাৰ পিছত কাউণ্টাৰে SMS বাছিব পাৰিব।
 sms_format_reset_done	বিল SMS এ আকৌ সাজু পাঠ ব্যৱহাৰ কৰে
 sms_send_bill	SMS পঠিয়াওক
 sms_bill_waits	বিল SMS অপেক্ষাত: SMS ফোনে উত্তৰ দিয়া নাই
@@ -626,6 +626,7 @@ history_after_hours	ঘণ্টাৰ পিছত
 history_hours_ph	ঘণ্টা (1–168, পূৰ্বনিৰ্ধাৰিত 4)
 history_hours_save	ঘণ্টা সাঁচক
 history_clear_now	ইতিহাস এতিয়াই মচক
+history_clear_confirm	এইটোৱে এই দোকানৰ প্ৰতিটো বিক্ৰী, বিল, KOT আৰু খৰচ মচি পেলাব। মেনু, কৰ্মচাৰী, ছেটিংছ আৰু পাৰ্টিসমূহ থাকিব (ডেমো গ্ৰাহক পাৰ্টিত আঁতৰাওক)। কৰিবলৈ ১০ ছেকেণ্ডৰ ভিতৰত পুনৰ "ইতিহাস এতিয়াই মচক" টিপক।
 history_hours_saved	ইতিহাসৰ ঘণ্টা সাঁচা হ’ল
 rollup	ৰোল-আপ
 save_brand	ব্ৰেণ্ড সংৰক্ষণ কৰক
@@ -653,6 +654,10 @@ backup_auto_none	প্ৰতিদিনে স্বয়ংক্ৰিয�
 backup_copy_to	প্ৰতিলিপি {dir}লৈও যায়।
 backup_store_note	এইটো Microsoft Store এপ: ইয়াক আনইনষ্টল কৰিলে এই দোকান আৰু ইয়াৰ বেকআপবোৰ এই কম্পিউটাৰৰ পৰা মচি যাব। আন ঠাইত এটা কপি ৰাখিবলৈ "বেকআপ এটা ফ'ল্ডাৰলৈও কপি কৰক…" ব্যৱহাৰ কৰক।
 backup_copy_btn	বেকআপ এটা ফ'ল্ডাৰলৈও কপি কৰক…
+open_backups_folder	বেকআপ ফ'ল্ডাৰ খোলক
+backup_created_at	বেকআপ বনোৱা হ'ল: {path}
+server_removed_backup_kept	চাৰ্ভাৰ আঁতৰোৱা হ'ল। ইয়াৰ এটা সম্পূৰ্ণ বেকআপ {path} ত ৰখা হৈছে — «বেকআপ পুনৰুদ্ধাৰ কৰক»এ ইয়াক ঘূৰাই আনে।
+remove_server_backup_failed	একো আঁতৰোৱা হোৱা নাই: এই চাৰ্ভাৰৰ বেকআপ ৰাখিব পৰা নগ'ল ({error})।
 autostart_off	এই কম্পিউটাৰৰ সৈতে আৰম্ভ কৰক
 autostart_on	এই কম্পিউটাৰৰ সৈতে আৰম্ভ হয় ✓ — বন্ধ কৰিবলৈ টিপক
 autostart_done_on	এতিয়াৰ পৰা কম্পিউটাৰ আৰম্ভ হ'লেই এপ খোল খাব — বিদ্যুৎ গ'লেও দোকানৰ চাৰ্ভাৰ পুনৰ চলিব।
@@ -1335,6 +1340,7 @@ kot_copy_from	ইয়াৰ পৰা কপি কৰক
 kot_copy_from_help	সেই প্ৰকাৰৰ প্ৰতিটো শাৰীৰ আকাৰ, ওজন আৰু সজ্জা ইয়ালৈ কপি কৰে। এই প্ৰকাৰে নিজৰ বেনাৰ, বস্তুৰ উপসৰ্গ আৰু কাটি দিয়া ৰাখে। ৰাখিবলৈ KOT ফৰ্মেট সাঁচক।
 msg_storage_not_ready	ষ্ট'ৰেজ সাজু নহয়
 msg_storage_restart	ষ্ট'ৰেজ সাজু নহয় — এপটো পুনৰ আৰম্ভ কৰক
+msg_trading_history_cleared	ব্যৱসায়ৰ ইতিহাস মচা হ'ল
 msg_staff_name_needed	কৰ্মচাৰীৰ নাম বা লগইন আইডি লিখক, নহয় তালিকাৰ পৰা বাছক
 msg_username_shared	কেইবাজনৰো একেটা লগইন আইডি — «দল»ত লগইন ঠিক কৰক
 msg_several_named	“{name}” নামৰ কেইবাজনো আছে — তালিকাৰ পৰা বাছক বা তেওঁৰ লগইন আইডি দিয়ক
@@ -1557,7 +1563,6 @@ msg_android_print_service_is_only	Android প্ৰিণ্ট সেৱা ক
 msg_area_order_saved	অঞ্চলৰ ক্ৰম সংৰক্ষণ কৰা হ'ল
 msg_at_most_custom_bill_lines	বিলত সৰ্বাধিক {n}টা নিজা শাৰী
 msg_at_most_custom_kot_lines	KOT-ত সৰ্বাধিক {n}টা নিজা শাৰী
-msg_backup_created	বেকআপ সৃষ্টি কৰা হ'ল
 msg_bluetooth_address_must_be_six	Bluetooth ঠিকনা ছটা বাইটৰ হ'ব লাগিব (পোৱা গ'ল {s}) — bt:AA:BB:CC:DD:EE:FF ব্যৱহাৰ কৰক
 msg_bluetooth_printing_is_not_supported	এই ছিষ্টেমত Bluetooth-ৰে ছপা সমৰ্থিত নহয়
 msg_bluetooth_write_failed_for_pair	{mac}-লৈ Bluetooth লিখা বিফল হ'ল — প্ৰিণ্টাৰটো যোৰ কৰক, আৰু Android-এ “নিকটৱৰ্তী ডিভাইচ”ৰ অনুমতি বিচাৰিলে অনুমতি দি পুনৰ ছপা কৰক
@@ -2608,7 +2613,7 @@ settings_side_menu_title	ছাইডবাৰ
 act_setup_loaded	ছেটআপ ফাইল ল'ড হ'ল
 act_setup_undone	ছেটআপ আমদানি পূৰ্বৱত কৰা হ'ল
 setup_files_title	দোকানৰ ছেটআপ ফাইল
-setup_files_help	দোকানত ছাইন ইন নকৰাকৈয়ে ডিভাইচৰ মাজত দোকানৰ ছেটআপ লৈ যাওক: মেনু, দাম, ফটো, মেজ, কৰ্মচাৰী (তেওঁলোকৰ PIN কেতিয়াও নহয়) আৰু ছেটিংছ। বিল বা পৰিশোধ কেতিয়াও নহয়।
+setup_files_help	দোকানত ছাইন ইন নকৰাকৈয়ে ডিভাইচৰ মাজত দোকানৰ ছেটআপ লৈ যাওক: মেনু, দাম, ফটো, মেজ, কৰ্মচাৰী (তেওঁলোকৰ PIN কেতিয়াও নহয়), ছেটিংছ, আৰু প্ৰতিটো প্ৰিণ্ট লেআউটৰ সৈতে বিল, KOT আৰু WhatsApp ফৰ্মেট (প্ৰিণ্টাৰ নিজে কেতিয়াও নহয়)। বিল বা পৰিশোধ কেতিয়াও নহয়।
 setup_save_btn	দোকানৰ ছেটআপ ফাইল হিচাপে ছেভ কৰক…
 setup_help_btn	ছেটআপত সহায়ৰ বাবে এটা কপি পঠিয়াওক…
 setup_load_btn	এটা ছেটআপ ফাইল ল'ড কৰক…
@@ -2646,6 +2651,7 @@ setup_first_summary_one	{who}য়ে সাজু কৰা “{shop}”ৰ �
 setup_load_it	ল'ড কৰক
 setup_copy_opened	{shop}ৰ ছেটআপ কপি খোলা হ'ল। ইয়াৰ বাবে এটা PIN বাছক, সলনিবোৰ কৰক, তাৰ পিছত ছেটিংছ → বেকআপত সেইবোৰ ফাইল হিচাপে ছেভ কৰক।
 setup_copy_name	{shop} (ছেটআপ কপি)
+setup_not_copy_open	এইটো দোকানৰ ছেটআপ ফাইল, ছেটআপ কপি নহয়। ইয়াৰ পৰা দোকান আৰম্ভ কৰিবলৈ চাৰ্ভাৰ (বা এই ডিভাইচত ইতিমধ্যে দোকান থাকিলে নতুন চাৰ্ভাৰ বনাওক) টিপক, তাৰ পিছত পৰৱৰ্তী স্ক্ৰীণত এটা ছেটআপ ফাইল ল'ড কৰক… টিপক।
 setup_kind_unit	একক
 setup_kind_conversion	একক ৰূপান্তৰ
 setup_kind_tax_rate	কৰৰ হাৰ
@@ -2684,6 +2690,8 @@ setup_set_pay	পৰিশোধ
 setup_set_shop	দোকানৰ নাম আৰু ল'গ'
 setup_set_screens	স্ক্ৰীণ আৰু ছাইডবাৰ
 setup_set_other	অন্য ছেটিংছ
+setup_set_print	প্ৰিণ্ট লেআউট
+setup_print_only	কেৱল প্ৰিণ্ট ছেটিংছ
 pin_hint_old_or_new	আপোনাৰ মালিকৰ PIN ক্লাউডৰ পৰা ঘূৰি আহিছে: সেইটো দিয়ক, বা নতুন এটা বাছক
 msg_setup_photo_damaged	ছেটআপ ফাইলৰ এটা ফটো নষ্ট হৈছে। ফাইলটো আকৌ বিচাৰক।
 msg_setup_copy_no_tills	ছেটআপ কপিত অতিৰিক্ত টিল থাকিব নোৱাৰে।
