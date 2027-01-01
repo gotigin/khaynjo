@@ -6574,9 +6574,13 @@ script_mod! {
                                                     width: Fill height: Fit
                                                     flow: Down spacing: 8
                                                     cloud_restore_email := FieldInput{empty_text: "Email"}
-                                                    cloud_restore_password := FieldInput{
-                                                        empty_text: "Password"
-                                                        is_password: true
+                                                    // Its eye shows what was typed (the header eye only hides money).
+                                                    View{width: Fill height: Fit flow: Right spacing: 8 align: Align{y: 0.5}
+                                                        cloud_restore_password := FieldInput{
+                                                            empty_text: "Password"
+                                                            is_password: true
+                                                        }
+                                                        cloud_restore_password_eye := EyeIconBtn{}
                                                     }
                                                     cloud_restore_sign_in := StackPrimaryBtn{text: "Sign in"}
                                                     cloud_restore_forgot := QuietFitBtn{text: "Forgot password?"}
@@ -6950,9 +6954,13 @@ script_mod! {
                                         flow: Down spacing: 12
                                         lock_cloud_name := FieldInput{empty_text: "Name (optional)"}
                                         lock_cloud_email := FieldInput{empty_text: "Email"}
-                                        lock_cloud_password := FieldInput{
-                                            empty_text: "Password"
-                                            is_password: true
+                                        // Its eye shows what was typed (the header eye only hides money).
+                                        View{width: Fill height: Fit flow: Right spacing: 8 align: Align{y: 0.5}
+                                            lock_cloud_password := FieldInput{
+                                                empty_text: "Password"
+                                                is_password: true
+                                            }
+                                            lock_cloud_password_eye := EyeIconBtn{}
                                         }
                                     }
                                     lock_cloud_ok := StackPrimaryBtn{text: "Continue"}
@@ -7010,9 +7018,13 @@ script_mod! {
                                         }
                                     }
                                     lock_login_id := FieldInput{empty_text: "Username"}
-                                    lock_login_password := FieldInput{
-                                        empty_text: "Password"
-                                        is_password: true
+                                    // Its eye shows what was typed (the header eye only hides money).
+                                    View{width: Fill height: Fit flow: Right spacing: 8 align: Align{y: 0.5}
+                                        lock_login_password := FieldInput{
+                                            empty_text: "Password"
+                                            is_password: true
+                                        }
+                                        lock_login_password_eye := EyeIconBtn{}
                                     }
                                     lock_login_ok := StackPrimaryBtn{text: "Unlock with login"}
                                     // Client: reach Find / pick among Servers without unlocking.
@@ -13356,9 +13368,13 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             flow: Down spacing: 14
                                             settings_cloud_name := FieldInput{empty_text: "Name (optional)"}
                                             settings_cloud_email := FieldInput{empty_text: "Email"}
-                                            settings_cloud_password := FieldInput{
-                                                empty_text: "Password"
-                                                is_password: true
+                                            // Its eye shows what was typed (the header eye only hides money).
+                                            View{width: Fill height: Fit flow: Right spacing: 8 align: Align{y: 0.5}
+                                                settings_cloud_password := FieldInput{
+                                                    empty_text: "Password"
+                                                    is_password: true
+                                                }
+                                                settings_cloud_password_eye := EyeIconBtn{}
                                             }
                                         }
                                         settings_cloud_ok := StackPrimaryBtn{text: "Continue"}

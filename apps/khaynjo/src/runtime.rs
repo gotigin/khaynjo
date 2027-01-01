@@ -2561,3 +2561,18 @@ fn line_action_reveal_frame() -> &'static Mutex<Option<(NextFrame, u8)>> {
 fn printer_job_busy() -> bool {
     printer_add_busy().load(std::sync::atomic::Ordering::SeqCst) || print_share::is_finding_printers()
 }
+
+/// Password boxes with their own eye: (box, eye). A tap shows what was
+/// typed, another hides it again; a lock hides them all (`set_session`).
+const PASSWORD_EYES: [(&[LiveId], &[LiveId], &str); 4] = [
+    (ids!(lock_cloud_password), ids!(lock_cloud_password_eye), "lock_cloud_password"),
+    (ids!(lock_login_password), ids!(lock_login_password_eye), "lock_login_password"),
+    (ids!(cloud_restore_password), ids!(cloud_restore_password_eye), "cloud_restore_password"),
+    (ids!(settings_cloud_password), ids!(settings_cloud_password_eye), "settings_cloud_password"),
+];
+
+/// Which of [`PASSWORD_EYES`] show their text now.
+fn passwords_shown() -> &'static Mutex<std::collections::HashSet<&'static str>> {
+    static SHOWN: OnceLock<Mutex<std::collections::HashSet<&'static str>>> = OnceLock::new();
+    SHOWN.get_or_init(|| Mutex::new(std::collections::HashSet::new()))
+}

@@ -1384,6 +1384,17 @@ impl MatchEvent for App {
                 .button(cx, ids!(pin_reveal))
                 .set_text(cx, eye_glyph(show));
         }
+        for (_, eye, key) in PASSWORD_EYES {
+            if self.ui.button(cx, eye).clicked(actions) {
+                {
+                    let mut shown = passwords_shown().lock().unwrap();
+                    if !shown.remove(key) {
+                        shown.insert(key);
+                    }
+                }
+                self.paint_password_eyes(cx);
+            }
+        }
         // Soft-keyboard Done / physical Enter on the PIN field = Unlock.
         if self.ui.text_input(cx, ids!(lock_pin_input)).returned(actions).is_some()
             || self.ui.button(cx, ids!(pin_ok)).clicked(actions)

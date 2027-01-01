@@ -3002,6 +3002,8 @@ impl AppState {
         }
         if who.is_none() {
             self.pending_cloud_link = None;
+            // A password shown for typing is hidden again for the next person.
+            passwords_shown().lock().unwrap().clear();
         }
         self.session = who;
         self.lock_epoch = self.lock_epoch.wrapping_add(1);

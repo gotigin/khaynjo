@@ -873,6 +873,17 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
     /// Chrome for the current screen. After an unlock, the landing then
     /// runs as a tap on its nav item would (`unlocked_home_from`): Day
     /// close loads its figures, Books its overview, a Settings section opens.
+    /// Each password box with an eye: masked or shown as picked, and the
+    /// eye's face to match (same faces as the PIN's eye).
+    fn paint_password_eyes(&mut self, cx: &mut Cx) {
+        let shown = passwords_shown().lock().unwrap().clone();
+        for (field, eye, key) in PASSWORD_EYES {
+            let show = shown.contains(key);
+            self.ui.text_input(cx, field).set_is_password(cx, !show);
+            self.ui.button(cx, eye).set_text(cx, eye_glyph(show));
+        }
+    }
+
     fn sync_chrome(&mut self, cx: &mut Cx) {
         // Dishes still on a removed shelf photo become the shop's own photo,
         // once per books per run, however the books were opened.
@@ -1508,6 +1519,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         self.ui
             .button(cx, ids!(pin_reveal))
             .set_text(cx, pin_reveal_glyph);
+        self.paint_password_eyes(cx);
         self.ui.button(cx, ids!(pin_ok)).set_text(
             cx,
             &{
