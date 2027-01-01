@@ -49,6 +49,11 @@ impl BusinessDayMode {
     }
 }
 
+/// The longest automatic clearing time: 100 years, in hours. There is no
+/// other limit (owner, 2027-01-02); this only stops a huge number from
+/// overflowing the date sum.
+pub const HISTORY_MAX_HOURS: u32 = 876_000;
+
 /// When trading history is purged.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum HistoryRetention {
@@ -61,7 +66,7 @@ impl HistoryRetention {
     pub fn parse(mode: &str, hours: u32) -> Self {
         match mode.trim().to_ascii_lowercase().as_str() {
             "on_day_close" | "day_close" => Self::OnDayClose,
-            "after_hours" | "hours" => Self::AfterHours(hours.clamp(1, 168)),
+            "after_hours" | "hours" => Self::AfterHours(hours.clamp(1, HISTORY_MAX_HOURS)),
             _ => Self::Off,
         }
     }
@@ -77,7 +82,7 @@ impl HistoryRetention {
     pub fn hours(self) -> u32 {
         match self {
             Self::AfterHours(h) => h,
-            _ => 12,
+            _ => 24,
         }
     }
 }

@@ -4,7 +4,7 @@ Read this first; update it when you stop. Rules for this note are in
 [`AGENTS.md`](../AGENTS.md). Keep it short: current state only, history is in git.
 No costs, margins or profit here (see AGENTS.md, Confidential).
 
-Last updated: 2027-01-02 00:05 IST, by Claude (shop bugs for 1.0.14, branch claude/project-thread-d70ecr).
+Last updated: 2027-01-02 01:35 IST, by Claude (automatic history clearing 3m, branch claude/project-thread-d70ecr).
 Claude has taken over from Cursor; Cursor has stopped.
 
 ## Where things stand
@@ -115,7 +115,7 @@ Claude has taken over from Cursor; Cursor has stopped.
 | Claude | `claude/project-thread-y0vhxz` | GST number at checkout: Paddle hides "Add GST number" inside the order summary on the payment screen, folded shut on phones (seen in Paddle sandbox, all countries). Site hint on /shop and /account (and onsite jobs) now names those steps, 110 languages | PR open into `pre-production`; live only after a site deploy (owner yes) |
 | Claude | `claude/project-thread-c5dxnj` | After 1.0.12: everyday-screen bug hunt, PR 124 (Sales amend/void/refund messages, silent saves, category other name in setup files, faster big setup files, supplier payment message, red refusals). Checked fine: counter, table, UPI, credit, split pay, day close, expense, buy on account, supplier pay, reports, stock, backup and restore | PR 124 open into `pre-production` |
 | Claude | `claude/project-thread-v4zmof` | Menu screen cards: nothing cut at the bottom (action across the full card, photo about two fifths of the card, 16 px gap between rows, soft cream no-photo plate also on Add dishes); Drafts: first card no longer cut, 2/3/4 col now sets the card width. Checked with the Rajdhani setup at desktop, tablet, phone and in Malayalam | PR open into `pre-production` |
-| Claude | `claude/project-thread-d70ecr` | Bugs found at Rajdhani for 1.0.14 (full list in the PR): 3e Order screen froze while Find printers ran and Next order wiped an unpaid order (now only printer lists wait, Next order parks it in Drafts), 3b kitchen station remembered on table and Client orders, 2 username without password, 3c one-word MODIFIED KOT banner with its own Show/Hide, 3h eye on password boxes, 3j SMS hint wording, 1 new shop keeps a picked setup file, 6 payment chips repaint, 3f backup path + Open folder + Save a copy + last backup kept on Remove server, 3 Clear history two taps + no pause without a cloud copy, 4 setup copy message, 5 MSI uninstall warns when the Store app shares the shop and stays quiet in a silent uninstall (not run on Windows yet). 3g done too: the shop setup file carries the print layouts (never printers) and the review has "Only print settings". All in PR 134. Item 7 is the owner's money decision: untouched | PR into `pre-production` |
+| Claude | `claude/project-thread-d70ecr` | Automatic history clearing for 1.0.14 (3m): every 24 h or a custom time in hours/days/months (no 168 h limit), Also delete from the cloud and Keep customer balances (both on by default; shops that already auto-cleared keep cloud off until they tick it), never clears open orders, unfinished KOTs or (when kept) balances; cloud deletes exactly what was cleared here, retried until taken. Older cloud history a shop cleared only locally before 1.0.14 is NOT covered (the cloud clears by id only; needs a cloud change + deploy). Next: 3l (Kitchen stations printer list does not scroll). | PR into `pre-production` |
 Add a row before you start; remove it once the PR is merged.
 
 ## Next

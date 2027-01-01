@@ -13549,8 +13549,47 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                         history_after_hours_on := SegBtnOn{text: "After hours" visible: false}
                                     }
                                 }
-                                history_hours_input := FieldInput{empty_text: "Hours (1–168, default 4)"}
-                                history_hours_save := StackPrimaryBtn{text: "Save hours"}
+                                // After hours: how long, in hours, days or months (no upper
+                                // limit, owner 2027-01-02). Shown on the chip's tap; saved
+                                // only by Start clearing, tapped twice.
+                                history_hours_box := View{
+                                    width: Fill height: Fit
+                                    flow: Down spacing: 6
+                                    visible: false
+                                    history_hours_input := FieldInput{empty_text: "24"}
+                                    View{
+                                        width: Fill height: Fit
+                                        flow: Right spacing: 6
+                                        View{width: Fill height: Fit flow: Overlay
+                                            history_unit_h := SegBtn{text: "Hours"}
+                                            history_unit_h_on := SegBtnOn{text: "Hours" visible: false}
+                                        }
+                                        View{width: Fill height: Fit flow: Overlay
+                                            history_unit_d := SegBtn{text: "Days"}
+                                            history_unit_d_on := SegBtnOn{text: "Days" visible: false}
+                                        }
+                                        View{width: Fill height: Fit flow: Overlay
+                                            history_unit_m := SegBtn{text: "Months"}
+                                            history_unit_m_on := SegBtnOn{text: "Months" visible: false}
+                                        }
+                                    }
+                                    history_hours_save := StackPrimaryBtn{text: "Start clearing"}
+                                }
+                                // What automatic clearing deletes (both on by default).
+                                history_options := View{
+                                    width: Fill height: Fit
+                                    flow: Down spacing: 6
+                                    visible: false
+                                    View{width: Fill height: Fit flow: Overlay
+                                        history_cloud := SegBtn{text: "Also delete from the cloud"}
+                                        history_cloud_on := SegBtnOn{text: "✓ Also delete from the cloud" visible: false}
+                                    }
+                                    View{width: Fill height: Fit flow: Overlay
+                                        history_keep := SegBtn{text: "Keep customer balances"}
+                                        history_keep_on := SegBtnOn{text: "✓ Keep customer balances" visible: false}
+                                    }
+                                    history_options_note := WrapLabel{width: Fill body: " " font_color: #x6B4A3F font_size: 12.}
+                                }
                                 View{
                                     width: Fill height: Fit
                                     flow: Right spacing: 0

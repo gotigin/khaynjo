@@ -4257,22 +4257,25 @@ impl App {
     }
 
     fn paint_history_retention_chrome(&mut self, cx: &mut Cx) {
-        let (mode, hours) = {
+        let (mode, hours, cloud, keep, has_cloud, lang) = {
             let st = app_state().lock().unwrap();
-            let retention = st
-                .store
-                .as_ref()
+            let s = st.store.as_ref();
+            let retention = s
                 .and_then(|s| s.history_retention().ok())
                 .unwrap_or(business_day::HistoryRetention::Off);
-            (retention, retention.hours())
+            (
+                retention,
+                retention.hours(),
+                s.and_then(|s| s.history_clear_cloud().ok()).flatten(),
+                s.and_then(|s| s.history_keep_balances().ok()).unwrap_or(true),
+                s.and_then(|s| s.has_cloud_copy().ok()).unwrap_or(false),
+                st.locale.language.clone(),
+            )
         };
+        let t = |k: &str| locale::t(&lang, k);
         use business_day::HistoryRetention;
-        self.paint_choice_pair(
-            cx,
-            ids!(history_off),
-            ids!(history_off_on),
-            matches!(mode, HistoryRetention::Off),
-        );
+        let open = history_hours_open();
+        self.paint_choice_pair(cx, ids!(history_off), ids!(history_off_on), matches!(mode, HistoryRetention::Off) && !open);
         self.paint_choice_pair(
             cx,
             ids!(history_day_close),
@@ -4283,23 +4286,51 @@ impl App {
             cx,
             ids!(history_after_hours),
             ids!(history_after_hours_on),
-            matches!(mode, HistoryRetention::AfterHours(_)),
+            matches!(mode, HistoryRetention::AfterHours(_)) || open,
         );
-        let hours_visible = matches!(mode, HistoryRetention::AfterHours(_));
-        self.ui
-            .widget(cx, ids!(history_hours_input))
-            .set_visible(cx, hours_visible);
-        self.ui
-            .button(cx, ids!(history_hours_save))
-            .set_visible(cx, hours_visible);
+        let hours_visible = matches!(mode, HistoryRetention::AfterHours(_)) || open;
+        self.ui.widget(cx, ids!(history_hours_box)).set_visible(cx, hours_visible);
         if hours_visible {
             let cur = self.ui.text_input(cx, ids!(history_hours_input)).text();
             if cur.trim().is_empty() {
-                self.ui
-                    .text_input(cx, ids!(history_hours_input))
-                    .set_text(cx, &hours.to_string());
+                // The saved time in its largest whole unit.
+                let (n, unit) = history_amount_of(hours);
+                set_history_unit(unit);
+                self.ui.text_input(cx, ids!(history_hours_input)).set_text(cx, &n.to_string());
             }
         }
+        let unit = history_unit();
+        for (i, idle, on, key) in [
+            (0u8, ids!(history_unit_h), ids!(history_unit_h_on), "history_unit_hours"),
+            (1, ids!(history_unit_d), ids!(history_unit_d_on), "history_unit_days"),
+            (2, ids!(history_unit_m), ids!(history_unit_m_on), "history_unit_months"),
+        ] {
+            self.paint_choice_pair(cx, idle, on, unit == i);
+            self.ui.button(cx, idle).set_text(cx, &t(key));
+            self.ui.button(cx, on).set_text(cx, &t(key));
+        }
+        self.ui.button(cx, ids!(history_hours_save)).set_text(cx, &t("history_start_clearing"));
+        let options = !matches!(mode, HistoryRetention::Off) || open;
+        self.ui.widget(cx, ids!(history_options)).set_visible(cx, options);
+        let cloud_on = cloud == Some(true);
+        self.paint_choice_pair(cx, ids!(history_cloud), ids!(history_cloud_on), cloud_on);
+        self.paint_choice_pair(cx, ids!(history_keep), ids!(history_keep_on), keep);
+        let cloud_text = t("history_also_cloud");
+        self.ui.button(cx, ids!(history_cloud)).set_text(cx, &cloud_text);
+        self.ui.button(cx, ids!(history_cloud_on)).set_text(cx, &format!("✓ {cloud_text}"));
+        let keep_text = t("history_keep_balances");
+        self.ui.button(cx, ids!(history_keep)).set_text(cx, &keep_text);
+        self.ui.button(cx, ids!(history_keep_on)).set_text(cx, &format!("✓ {keep_text}"));
+        // A shop that cleared before the cloud option: say the cloud keeps
+        // its bills until the owner ticks it.
+        let note = if cloud.is_none() && !matches!(mode, HistoryRetention::Off) && has_cloud {
+            t("history_cloud_ask")
+        } else if keep {
+            t("history_keep_note")
+        } else {
+            t("history_no_keep_note")
+        };
+        self.ui.widget(cx, ids!(history_options_note)).set_text(cx, &plain_display_text(&note));
         self.paint_cloud_wipe_policy_chrome(cx);
     }
 

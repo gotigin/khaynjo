@@ -10171,44 +10171,92 @@ impl MatchEvent for App {
         for (chip, chip_on, mode) in [
             (ids!(history_off), ids!(history_off_on), "off"),
             (ids!(history_day_close), ids!(history_day_close_on), "on_day_close"),
-            (ids!(history_after_hours), ids!(history_after_hours_on), "after_hours"),
         ] {
             if self.choice_chip_clicked(cx, actions, chip, chip_on) {
-                let hours_text = self.ui.text_input(cx, ids!(history_hours_input)).text();
-                let hours = hours_text.trim().parse::<u32>().unwrap_or(4).clamp(1, 168);
+                set_history_hours_open(false);
                 let result = {
                     let mut st = app_state().lock().unwrap();
-                    st.books_op(BooksOp::SetHistoryRetention {
-                        mode: mode.into(),
-                        hours,
-                    })
+                    st.books_op(BooksOp::SetHistoryRetention { mode: mode.into(), hours: 24 })
                 };
                 match result {
-                    Ok(msg) => {
-                        self.set_status(cx, msg);
-                        self.paint_history_retention_chrome(cx);
-                    }
+                    Ok(msg) => self.set_status(cx, msg),
                     Err(e) => self.set_status(cx, e),
                 }
+                self.paint_history_retention_chrome(cx);
+            }
+        }
+        // After hours only opens the time: nothing is cleared before Start
+        // clearing is tapped twice (it used to save 4 hours at once).
+        if self.choice_chip_clicked(cx, actions, ids!(history_after_hours), ids!(history_after_hours_on)) {
+            set_history_hours_open(true);
+            self.paint_history_retention_chrome(cx);
+        }
+        for (i, idle, on) in [
+            (0u8, ids!(history_unit_h), ids!(history_unit_h_on)),
+            (1, ids!(history_unit_d), ids!(history_unit_d_on)),
+            (2, ids!(history_unit_m), ids!(history_unit_m_on)),
+        ] {
+            if self.choice_chip_clicked(cx, actions, idle, on) {
+                set_history_unit(i);
+                self.paint_history_retention_chrome(cx);
             }
         }
         if self.ui.button(cx, ids!(history_hours_save)).clicked(actions) {
-            let hours_text = self.ui.text_input(cx, ids!(history_hours_input)).text();
-            let hours = hours_text.trim().parse::<u32>().unwrap_or(4).clamp(1, 168);
-            let result = {
-                let mut st = app_state().lock().unwrap();
-                st.books_op(BooksOp::SetHistoryRetention {
-                    mode: "after_hours".into(),
-                    hours,
-                })
-            };
-            match result {
-                Ok(_) => {
-                    let msg = app_t("history_hours_saved");
-                    self.set_status(cx, msg);
-                    self.paint_history_retention_chrome(cx);
+            let typed = self.ui.text_input(cx, ids!(history_hours_input)).text();
+            let hours = history_typed_hours(&typed, history_unit());
+            if !history_hours_confirmed() {
+                let (n, unit) = history_amount_of(hours);
+                let unit_word = app_t(["history_unit_hours", "history_unit_days", "history_unit_months"][unit as usize]);
+                let cloud = {
+                    let st = app_state().lock().unwrap();
+                    st.store.as_ref().is_some_and(|s| {
+                        s.history_clear_cloud().ok().flatten() != Some(false) && s.has_cloud_copy().unwrap_or(false)
+                    })
+                };
+                let msg = app_t(if cloud { "history_start_confirm_cloud" } else { "history_start_confirm" })
+                    .replace("{n}", &n.to_string())
+                    .replace("{unit}", &unit_word.to_lowercase());
+                self.set_status(cx, msg);
+            } else {
+                let result = {
+                    let mut st = app_state().lock().unwrap();
+                    st.books_op(BooksOp::SetHistoryRetention { mode: "after_hours".into(), hours })
+                };
+                match result {
+                    Ok(_) => {
+                        set_history_hours_open(false);
+                        self.set_status(cx, app_t("history_hours_saved"));
+                    }
+                    Err(e) => self.set_status(cx, e),
                 }
-                Err(e) => self.set_status(cx, e),
+                self.paint_history_retention_chrome(cx);
+            }
+        }
+        for (idle, on, cloud) in [
+            (ids!(history_cloud), ids!(history_cloud_on), true),
+            (ids!(history_keep), ids!(history_keep_on), false),
+        ] {
+            if self.choice_chip_clicked(cx, actions, idle, on) {
+                let result = {
+                    let mut st = app_state().lock().unwrap();
+                    let now_on = st.store.as_ref().is_some_and(|s| {
+                        if cloud {
+                            s.history_clear_cloud().ok().flatten() == Some(true)
+                        } else {
+                            s.history_keep_balances().unwrap_or(true)
+                        }
+                    });
+                    st.books_op(if cloud {
+                        BooksOp::SetHistoryClearCloud { on: !now_on }
+                    } else {
+                        BooksOp::SetHistoryKeepBalances { on: !now_on }
+                    })
+                };
+                match result {
+                    Ok(msg) => self.set_status(cx, msg),
+                    Err(e) => self.set_status(cx, e),
+                }
+                self.paint_history_retention_chrome(cx);
             }
         }
         if self.ui.button(cx, ids!(cloud_wipe_pause)).clicked(actions)

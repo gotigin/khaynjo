@@ -479,6 +479,14 @@ pub enum BooksOp {
         mode: String,
         hours: u32,
     },
+    /// Automatic clearing also deletes from the cloud copy.
+    SetHistoryClearCloud {
+        on: bool,
+    },
+    /// Automatic clearing keeps what customers owe (and supplier dues).
+    SetHistoryKeepBalances {
+        on: bool,
+    },
     /// Wipe sales / KOTs / ledgers; keep catalogue, staff, printers, settings.
     /// Intentional Backup wipe. `cloud_confirm` must be `DELETE CLOUD` when policy is delete_cloud.
     ClearTradingHistory {
@@ -589,6 +597,7 @@ impl BooksOp {
             Self::SetContentWidth { .. } => "Change the content width",
             Self::PrintTestPage { .. } => "Print a test page",
             Self::SetHistoryRetention { .. } => "Change history clearing",
+            Self::SetHistoryClearCloud { .. } | Self::SetHistoryKeepBalances { .. } => "Change history clearing",
             Self::ClearTradingHistory { .. } => "Clear trading history",
             Self::LogExpense { .. } => "Log expenses",
             Self::SaveBackupCopy => "Save a backup copy",
@@ -714,6 +723,7 @@ impl BooksOp {
             Self::SetContentWidth { mm, kot: false } => format!("Bill content width {mm} mm"),
             Self::PrintTestPage { .. } => "Test page sent".into(),
             Self::SetHistoryRetention { .. } => "History clearing saved".into(),
+            Self::SetHistoryClearCloud { .. } | Self::SetHistoryKeepBalances { .. } => "History clearing saved".into(),
             Self::ClearTradingHistory { .. } => "Trading history cleared — setup kept".into(),
             Self::LogExpense { .. } => "Expense logged".into(),
             Self::SaveBackupCopy => "Backup saved on the shop device".into(),
@@ -1704,6 +1714,26 @@ impl Store {
                 }
                 let retention = crate::business_day::HistoryRetention::parse(&mode, hours);
                 self.set_history_retention(retention)?;
+                // A new choice deletes from the cloud too unless the owner
+                // turns it off (owner, 2027-01-02). A shop that cleared before
+                // this option keeps its answer until it picks again.
+                if retention != crate::business_day::HistoryRetention::Off && self.history_clear_cloud()?.is_none() {
+                    self.set_history_clear_cloud(true)?;
+                }
+                Ok("History clearing saved".into())
+            }
+            BooksOp::SetHistoryClearCloud { on } => {
+                if !actor.is_owner() && !actor.role.is_admin() && !actor.can_access_backup() {
+                    return Err("Not allowed to change history clearing".into());
+                }
+                self.set_history_clear_cloud(on)?;
+                Ok("History clearing saved".into())
+            }
+            BooksOp::SetHistoryKeepBalances { on } => {
+                if !actor.is_owner() && !actor.role.is_admin() && !actor.can_access_backup() {
+                    return Err("Not allowed to change history clearing".into());
+                }
+                self.set_history_keep_balances(on)?;
                 Ok("History clearing saved".into())
             }
             BooksOp::ClearTradingHistory { cloud_confirm } => {
