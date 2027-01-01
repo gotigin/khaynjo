@@ -1632,6 +1632,16 @@ impl App {
 
         // First-run Owner PIN setup (Server shop UX).
         if !owner_setup_complete {
+            // A setup file picked for this new shop and not loaded yet goes
+            // in first: saving the PIN without "Load it" used to drop it
+            // silently, and the shop opened empty with every sidebar item
+            // (seen at a shop). If it can't load, the PIN waits and the
+            // refusal says why.
+            let waiting = setup_ui().lock().unwrap().fresh.is_some();
+            if waiting && !self.apply_fresh_setup(cx) {
+                self.paint_setup_files(cx);
+                return;
+            }
             let result = (|| -> Result<(Option<PendingCloudLink>, Option<std::path::PathBuf>), String> {
                 let mut st = app_state().lock().unwrap();
                 let store = st.store.as_ref().ok_or_else(|| "Storage not ready".to_string())?;

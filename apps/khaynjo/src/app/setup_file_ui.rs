@@ -447,7 +447,7 @@ impl App {
             changed = true;
         }
         if self.ui.button(cx, ids!(lock_setup_apply)).clicked(actions) {
-            self.apply_fresh_setup(cx);
+            let _ = self.apply_fresh_setup(cx);
             changed = true;
         }
         if self.ui.button(cx, ids!(setup_review_yes)).clicked(actions) {
@@ -574,7 +574,12 @@ impl App {
                         .and_then(|s| s.plan_setup(&file, &std::collections::HashMap::new(), true))
                 };
                 match planned {
-                    Ok(plan) => setup_ui().lock().unwrap().fresh = Some((file, plan)),
+                    Ok(plan) => {
+                        setup_ui().lock().unwrap().fresh = Some((file, plan));
+                        // A refusal of an earlier pick stayed under Save.
+                        app_state().lock().unwrap().status.clear();
+                        self.ui.widget(cx, ids!(pin_status)).set_text(cx, " ");
+                    }
                     Err(e) => self.show_refusal(cx, e),
                 }
             }
@@ -695,9 +700,11 @@ impl App {
     }
 
     /// First run: the whole prepared setup into this new shop. The Owner's
-    /// tap on "Load it" is their yes for everything in it.
-    fn apply_fresh_setup(&mut self, cx: &mut Cx) {
-        let Some((file, plan)) = setup_ui().lock().unwrap().fresh.take() else { return };
+    /// tap on "Load it" is their yes for everything in it; so is saving the
+    /// Owner PIN with the file still waiting (`try_unlock`). True when it
+    /// loaded, or none was waiting.
+    fn apply_fresh_setup(&mut self, cx: &mut Cx) -> bool {
+        let Some((file, plan)) = setup_ui().lock().unwrap().fresh.take() else { return true };
         let result = {
             let mut st = app_state().lock().unwrap();
             let outcome = (|| -> Result<usize, String> {
@@ -725,8 +732,12 @@ impl App {
             Ok(n) => {
                 self.show_ok(cx, app_t(if n == 1 { "setup_applied_one" } else { "setup_applied" }).replace("{n}", &n.to_string()));
                 self.sync_chrome(cx);
+                true
             }
-            Err(e) => self.show_refusal(cx, e),
+            Err(e) => {
+                self.show_refusal(cx, e);
+                false
+            }
         }
     }
 
