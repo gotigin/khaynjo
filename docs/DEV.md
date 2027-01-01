@@ -1557,6 +1557,8 @@ Dev and prod stay separate (debug suffix on id + install folder).
 
 If app files are already gone but data remains, re-running uninstall still offers to remove leftover data.
 
+MSI only (`scripts/msi-uninstall-data.js`): when the Microsoft Store build of the app is installed for the same Windows user (a `%LOCALAPPDATA%\Packages\<Publisher>.<Label>…_<hash>` folder, e.g. KhaynjoPinjo), the dialog says in red that the Store app uses this same shop and that ticking a box deletes it there too. A silent uninstall (`msiexec /x … /qn`, UILevel 2) shows no dialog and keeps all data.
+
 **Explicit env wrappers** (no flag to remember — use these from the repo):
 
 | | Development | Production |

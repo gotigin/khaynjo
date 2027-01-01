@@ -40,7 +40,11 @@ function PromptDeleteBooksData() {
             return;
         }
 
-        var choice = promptWipeCheckboxes(shell, fso, dir);
+        // The Microsoft Store build (MSIX) of this app uses this same folder
+        // when it exists (store_package.rs), so the shop here is also the
+        // Store app's shop: say so in the dialog (2027-01-01).
+        var storeApp = storeAppName(shell, fso);
+        var choice = promptWipeCheckboxes(shell, fso, dir, storeApp);
         var delRecords = choice.delRecords;
         var delSetup = choice.delSetup;
         var delUi = choice.delUi;
@@ -149,10 +153,35 @@ function PromptDeleteBooksData() {
     }
 }
 
+// The Microsoft Store copy of this app, when one is installed for this
+// Windows user: a package folder named like "<Publisher>.<Label>…_<hash>"
+// (any Store name that starts with the label, e.g. a longer Store-only
+// name). Returns the package name shown to the person, or "".
+function storeAppName(shell, fso) {
+    try {
+        var root = shell.ExpandEnvironmentStrings("%LOCALAPPDATA%") + "\\Packages";
+        if (!fso.FolderExists(root)) {
+            return "";
+        }
+        var want = ".__APP_LABEL__".toLowerCase();
+        var e = new Enumerator(fso.GetFolder(root).SubFolders);
+        for (; !e.atEnd(); e.moveNext()) {
+            var name = String(e.item().Name);
+            var low = name.toLowerCase();
+            var at = low.indexOf(want);
+            var cut = low.lastIndexOf("_");
+            if (at > 0 && cut > at) {
+                return name.substring(at + 1, cut);
+            }
+        }
+    } catch (eStore) {}
+    return "";
+}
+
 // One checkbox dialog (records / shop setup / screen prefs). Written as a
 // temp .hta and shown with mshta — same process model as shell.Popup from
 // this Immediate CA; returns {delRecords, delSetup, delUi}.
-function promptWipeCheckboxes(shell, fso, dir) {
+function promptWipeCheckboxes(shell, fso, dir, storeApp) {
     var empty = { delRecords: false, delSetup: false, delUi: false };
     try {
         var tmp = shell.ExpandEnvironmentStrings("%TEMP%");
@@ -188,6 +217,12 @@ function promptWipeCheckboxes(shell, fso, dir) {
             "<p><b>Choose what to remove from this computer.</b><br/>" +
             dirHtml +
             "<br/>Nothing is deleted until you confirm. Leave all unchecked to keep everything.</p>" +
+            (storeApp
+                ? "<p style='color:#9b1c1c'><b>" +
+                  String(storeApp).replace(/&/g, "&amp;").replace(/</g, "&lt;") +
+                  " from the Microsoft Store is also on this computer and uses this same shop.</b> " +
+                  "Ticking a box below deletes it there too. To keep using the shop in that app, leave all unchecked.</p>"
+                : "") +
             "<label><input type='checkbox' id='r'/> Business records &#8212; sales, payments, day books (shop setup stays)</label>" +
             "<label><input type='checkbox' id='s'/> Shop setup &#8212; products, rates, staff, brand, empty books (also clears records)</label>" +
             "<label><input type='checkbox' id='u'/> Screen preferences &#8212; sidebar, amounts, window size, language</label>" +

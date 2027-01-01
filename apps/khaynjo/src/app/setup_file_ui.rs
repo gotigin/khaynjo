@@ -779,6 +779,12 @@ impl App {
         if role_open_busy().load(std::sync::atomic::Ordering::SeqCst) {
             return;
         }
+        // A normal shop setup file, not a copy for editing: say what to do
+        // with it, not only that it is the wrong kind (2027-01-01).
+        if file.kind != setup_file::SetupKind::Copy {
+            self.set_status(cx, app_t("setup_not_copy_open"));
+            return;
+        }
         let Some(base) = app_state().lock().unwrap().data_base.clone() else {
             self.set_status(cx, "Storage not ready");
             return;

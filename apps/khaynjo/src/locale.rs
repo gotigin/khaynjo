@@ -1346,6 +1346,7 @@ fn en(key: &str) -> String {
         "setup_load_it" => "Load it",
         "setup_copy_opened" => "Setup copy of {shop} opened. Choose a PIN for it, make the changes, then save them as a file in Settings → Backup.",
         "setup_copy_name" => "{shop} (setup copy)",
+        "setup_not_copy_open" => "This is a shop setup file, not a setup copy. To start a shop from it, tap Server (or Create new server when this device already has a shop), then Load a setup file… on the next screen.",
         "setup_kind_unit" => "Unit",
         "setup_kind_conversion" => "Unit conversion",
         "setup_kind_tax_rate" => "Tax rate",

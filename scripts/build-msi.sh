@@ -183,7 +183,9 @@ emit_tree() {
   printf '    <CustomAction Id="PostInstallPin" BinaryKey="PostInstallJs" JScriptCall="PostInstallPin" Execute="immediate" Return="ignore"/>\n'
   printf '    <CustomAction Id="PostInstallLaunch" BinaryKey="PostInstallJs" JScriptCall="PostInstallLaunch" Execute="immediate" Return="ignore"/>\n'
   printf '    <InstallExecuteSequence>\n'
-  printf '      <Custom Action="PromptDeleteBooksData" Before="RemoveFiles">REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE</Custom>\n'
+  # UILevel 2 = silent (msiexec /x /qn, fleet tools): no dialog can be
+  # answered there, so it is not shown and the data stays.
+  printf '      <Custom Action="PromptDeleteBooksData" Before="RemoveFiles">REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE AND UILevel &lt;&gt; 2</Custom>\n'
   # After files + Start/Desktop shortcuts exist: pin taskbar only.
   # Return=ignore so pin never fails setup. Launch is Finish-checkbox only.
   printf '      <Custom Action="PostInstallPin" After="InstallFinalize">NOT REMOVE AND UILevel &gt; 4</Custom>\n'
