@@ -18,7 +18,9 @@ Menu (dishes with prices, photos, other names, recipes, stock tracking on or
 off), categories, kitchen stations, tax rates, units and unit conversions,
 areas and tables, offers, staff (name, role, rights; never a PIN) and the
 shop's settings (bill format, the WhatsApp bill format and bill SMS text, kitchen tickets, payments, shop name and logo,
-screens and sidebar). An agent's setup file may also carry customers; a copy
+screens and sidebar), and each print layout from Settings → Printers (its look,
+paper size and how it is sent; owner, 2027-01-01) without the printer itself.
+An agent's setup file may also carry customers; a copy
 sent out from a shop never does.
 
 ## Three kinds of file
@@ -61,6 +63,13 @@ review below instead.
 An agent's Setup file can also be loaded into a running shop: it gets the
 same review.
 
+**Only print settings** on the review ticks just the bill, KOT, WhatsApp and
+SMS formats, the bill logo and stamp, and the print layouts, and leaves the
+rest unticked: a shop can keep its formats in a file and bring them back after
+its printers change. Loading a layout replaces the one with the same id or
+adds it; printers and kitchen routes here are never touched. Undo removes a
+layout the file added unless a route now uses it.
+
 ## How the review decides
 
 - **Matching.** A record is matched by its id (a copy sent from this shop),
@@ -99,7 +108,7 @@ PINs"); setup files never carry them.
 
 ## What stays on the device by design
 
-Printers and print routes, paired tills and LAN sessions, the device's role
+Printers and print routes (the layouts travel, see above), paired tills and LAN sessions, the device's role
 (Server or Client), the app language, sign-in, screen layout per device,
 unsent outboxes, the sync position, and table live state. Staff sign-in
 passwords stay on the device too.

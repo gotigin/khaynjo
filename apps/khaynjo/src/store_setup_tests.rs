@@ -527,3 +527,68 @@ fn the_whatsapp_bill_format_and_bill_sms_travel_with_the_setup() {
     assert!(!other.whatsapp_bill_format_own(), "it follows the bill");
     assert_eq!(other.sms_bill_text_own(), "");
 }
+
+/// Bill, KOT and print layouts travel in the setup file; the printers
+/// themselves never do, and loading keeps the printers already here
+/// (owner, 2027-01-01).
+#[test]
+fn print_layouts_move_with_the_setup_but_printers_stay() {
+    use crate::print_share::{self as ps, DevicePrinters, NamedPrinter};
+    let from = books("print-from");
+    from.meta_set_for_test("bill_footer", Some("Thank you, visit again"));
+    let base = ps::printers_dir_for_books(from.db_path());
+    let mut printers = DevicePrinters::default();
+    printers.printers.push(serde_json::from_value::<NamedPrinter>(serde_json::json!({"id": "p-old", "label": "Old RP80", "target": "RP80_Printer"})).unwrap());
+    let mut small = printers.formats.iter().find(|f| f.id == ps::FORMAT_KOT).unwrap().clone();
+    small.id = "kot-small".into();
+    small.label = "Small KOT".into();
+    small.em = 17.0;
+    printers.formats.push(small);
+    ps::write_device_printers(&base, &printers).unwrap();
+
+    let file = round_trip(&from.export_setup(SetupKind::Setup, "Owner").unwrap());
+    let text = serde_json::to_string(&file.records).unwrap();
+    assert!(text.contains("Small KOT"));
+    assert!(!text.contains("RP80_Printer") && !text.contains("Old RP80"), "a real printer went into the file");
+
+    let to = books("print-to");
+    let to_base = ps::printers_dir_for_books(to.db_path());
+    let mut here = DevicePrinters::default();
+    here.printers.push(serde_json::from_value::<NamedPrinter>(serde_json::json!({"id": "p-new", "label": "New Epson", "target": "EPSON"})).unwrap());
+    ps::write_device_printers(&to_base, &here).unwrap();
+
+    let p = plan(&to, &file, false);
+    let layout = p
+        .changes
+        .iter()
+        .find(|c| p.records[c.record].label == "print_format.kot-small")
+        .expect("the print layout is offered");
+    assert!(layout.ticked && !layout.sensitive);
+    let o = owner(&to);
+    let (import, _) = to.apply_setup(&file, &p, &p.ticked_keys(), false, &o).unwrap();
+    let after = ps::load_device_printers(&to_base);
+    assert!(after.formats.iter().any(|f| f.id == "kot-small" && f.em == 17.0));
+    assert_eq!(after.printers.len(), 1);
+    assert_eq!(after.printers[0].label, "New Epson");
+    assert_eq!(to.bill_footer().unwrap(), "Thank you, visit again");
+
+    to.undo_setup_import(&import, &o).unwrap();
+    let undone = ps::load_device_printers(&to_base);
+    assert!(!undone.formats.iter().any(|f| f.id == "kot-small"));
+    assert_eq!(undone.printers[0].label, "New Epson");
+}
+
+/// A setup file from before print layouts were carried still loads.
+#[test]
+fn an_older_setup_file_without_print_layouts_still_loads() {
+    let from = books("print-old");
+    from.meta_set_for_test("bill_footer", Some("Old footer"));
+    let mut file = from.export_setup(SetupKind::Setup, "Owner").unwrap();
+    file.records.retain(|r| !r.id.starts_with("print_format."));
+    let file = round_trip(&file);
+    let to = books("print-old-to");
+    let p = plan(&to, &file, false);
+    let o = owner(&to);
+    to.apply_setup(&file, &p, &p.ticked_keys(), false, &o).unwrap();
+    assert_eq!(to.bill_footer().unwrap(), "Old footer");
+}

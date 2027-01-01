@@ -799,6 +799,9 @@ impl Store {
             };
             out.push(((*key).to_string(), [("value".to_string(), value)].into_iter().collect()));
         }
+        for (key, value) in self.print_format_rows() {
+            out.push((key, [("value".to_string(), value)].into_iter().collect()));
+        }
         Ok(out)
     }
 
@@ -886,7 +889,7 @@ impl Store {
         for &i in &order {
             let rec = &file.records[i];
             if rec.kind == SETTING {
-                if !SETTING_KEYS.contains(&rec.id.as_str()) {
+                if !is_setting_key(&rec.id) {
                     continue;
                 }
                 rec_index.insert(i, plan.records.len());
@@ -1256,6 +1259,8 @@ impl Store {
         let mut recipes_touched: Vec<String> = Vec::new();
         let import_id = new_id();
         let now = chrono::Utc::now().to_rfc3339();
+        // Print layouts go to the printers file once the books have committed.
+        let mut formats_out: Vec<(String, String)> = Vec::new();
 
         let result = self.in_transaction(|| {
             // A new shop's starter rows go first (their names are free then),
@@ -1306,6 +1311,20 @@ impl Store {
                 let raw = rec.fields.get(field).cloned().unwrap_or_else(|| new.clone());
                 let Some(value) = map_value(&pr.kind, field, &raw, refs, &map) else { continue };
                 if pr.kind == SETTING {
+                    if print_format_id(here).is_some() {
+                        let old = self.print_format_value(here);
+                        let stored = Value::from(text_value(&value));
+                        formats_out.push((here.clone(), text_value(&value)));
+                        written.push(Written {
+                            kind: SETTING.into(),
+                            table: "printers".into(),
+                            id: here.clone(),
+                            field: "value".into(),
+                            old,
+                            new: stored,
+                        });
+                        continue;
+                    }
                     let old = self.meta_get(here)?.map(Value::from).unwrap_or(Value::from(""));
                     let stored = if SETTING_PHOTOS.contains(&here.as_str()) {
                         Value::from(self.write_setup_photo(file, PhotoDir::Brand, here, value.as_str().unwrap_or(""))?)
@@ -1437,6 +1456,7 @@ impl Store {
             Ok(written.len())
         });
         let n = result?;
+        self.write_print_formats(&formats_out)?;
         let who = if file.prepared_by.trim().is_empty() { "-" } else { file.prepared_by.trim() };
         self.audit(actor, "setup.import", &format!("{} · {who} · {n}", file.file_id))?;
         Ok((import_id, n))
@@ -1706,6 +1726,13 @@ impl Store {
             for w in written.iter().rev() {
                 let changed_again = |now: &Value| !same(now, &w.new);
                 match (w.table.as_str(), w.field.as_str()) {
+                    ("printers", _) => {
+                        if changed_again(&self.print_format_value(&w.id)) {
+                            report.kept.push(w.id.clone());
+                            continue;
+                        }
+                        self.write_print_formats(&[(w.id.clone(), w.old.as_str().unwrap_or("").to_string())])?;
+                    }
                     ("meta", _) => {
                         let now = self.meta_get(&w.id)?.map(Value::from).unwrap_or(Value::from(""));
                         if changed_again(&now) {
@@ -1878,6 +1905,13 @@ impl Store {
                 self.meta_set(&rec.id, &text_value(v))?;
             }
         }
+        let formats: Vec<(String, String)> = file
+            .records
+            .iter()
+            .filter(|r| r.kind == SETTING && print_format_id(&r.id).is_some())
+            .filter_map(|r| r.fields.get("value").map(|v| (r.id.clone(), text_value(v))))
+            .collect();
+        self.write_print_formats(&formats)?;
         std::fs::write(self.setup_copy_base_path(), file.to_bytes()?).map_err(|e| e.to_string())?;
         self.meta_set("setup_copy_of", &file.shop_id)?;
         self.meta_set("setup_copy_name", &file.shop_name)?;
@@ -2008,3 +2042,72 @@ fn map_value(
 #[cfg(test)]
 #[path = "store_setup_tests.rs"]
 mod tests;
+
+/// A print layout (Settings → Bill & KOT format, each printer's config) goes
+/// in a setup file as the setting `print_format.<id>`: its look and send
+/// path, never a real printer (owner, 2027-01-01: printers change, the
+/// formats stay). They live in the shop's printers file, not in `meta`.
+const PRINT_FORMAT_PREFIX: &str = "print_format.";
+
+fn print_format_id(key: &str) -> Option<&str> {
+    key.strip_prefix(PRINT_FORMAT_PREFIX).filter(|id| !id.trim().is_empty())
+}
+
+/// A setting a setup file may carry.
+fn is_setting_key(key: &str) -> bool {
+    SETTING_KEYS.contains(&key) || print_format_id(key).is_some()
+}
+
+impl Store {
+    fn printers_here(&self) -> crate::print_share::DevicePrinters {
+        crate::print_share::load_device_printers(&crate::print_share::printers_dir_for_books(self.db_path()))
+    }
+
+    /// `print_format.<id>` settings as this shop has them.
+    fn print_format_rows(&self) -> Vec<(String, Value)> {
+        self.printers_here()
+            .formats
+            .iter()
+            .filter_map(|f| serde_json::to_string(f).ok().map(|j| (format!("{PRINT_FORMAT_PREFIX}{}", f.id), Value::from(j))))
+            .collect()
+    }
+
+    /// The value of a `print_format.<id>` setting here ("" when missing).
+    fn print_format_value(&self, key: &str) -> Value {
+        let id = print_format_id(key).unwrap_or("");
+        self.print_format_rows()
+            .into_iter()
+            .find(|(k, _)| print_format_id(k) == Some(id))
+            .map(|(_, v)| v)
+            .unwrap_or(Value::from(""))
+    }
+
+    /// Write print layouts (key, JSON) into this shop's printers file: same
+    /// id replaced, a new one added, printers and routes kept. An empty
+    /// value (undo of one this file added) removes it unless it is built in
+    /// or a route uses it.
+    fn write_print_formats(&self, items: &[(String, String)]) -> Result<(), String> {
+        if items.is_empty() {
+            return Ok(());
+        }
+        let base = crate::print_share::printers_dir_for_books(self.db_path());
+        let mut printers = crate::print_share::load_device_printers(&base);
+        for (key, json) in items {
+            let Some(id) = print_format_id(key) else { continue };
+            if json.trim().is_empty() {
+                let used = printers.routes.bill_format == id || printers.routes.kot_format.values().any(|f| f == id);
+                if !used && !crate::print_share::is_builtin_format(id) {
+                    printers.formats.retain(|f| f.id != id);
+                }
+                continue;
+            }
+            let Ok(mut f) = serde_json::from_str::<crate::print_share::PrintFormat>(json) else { continue };
+            f.id = id.to_string();
+            match printers.formats.iter_mut().find(|x| x.id == f.id) {
+                Some(slot) => *slot = f,
+                None => printers.formats.push(f),
+            }
+        }
+        crate::print_share::save_device_printers(&base, &printers)
+    }
+}

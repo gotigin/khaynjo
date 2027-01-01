@@ -13476,6 +13476,7 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                         setup_review_yes := FoundServerRow{text: " " visible: false}
                                         ActionStack{
                                             setup_apply_btn := StackPrimaryBtn{text: "Apply"}
+                                            setup_review_print_only := StackSecondaryBtn{text: "Only print settings"}
                                             setup_review_cancel := StackLightBtn{text: "Cancel"}
                                         }
                                     }

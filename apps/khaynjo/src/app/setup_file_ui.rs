@@ -70,10 +70,21 @@ fn setup_kind_word(st: &AppState, kind: &str) -> String {
     }
 }
 
+/// A setting that only decides how a bill, KOT, WhatsApp bill or SMS bill
+/// looks or prints (the "Only print settings" choice when loading).
+fn is_print_setting(key: &str) -> bool {
+    key.starts_with("print_format.")
+        || key.starts_with("bill_")
+        || key.starts_with("kot_")
+        || ["whatsapp_slip_format", "sms_bill_text", "standard_print_em", "print_stamp_key"].contains(&key)
+}
+
 /// The shown name of a field (a setting: its group).
 fn setup_field_word(st: &AppState, kind: &str, field: &str) -> String {
     if kind == "setting" {
-        let group = if field.starts_with("bill_") || field == "whatsapp_slip_format" || field == "sms_bill_text" {
+        let group = if field.starts_with("print_format.") || field == "standard_print_em" {
+            "print"
+        } else if field.starts_with("bill_") || field == "whatsapp_slip_format" || field == "sms_bill_text" {
             "bill"
         } else if field.starts_with("kot_") {
             "kot"
@@ -145,6 +156,26 @@ fn setup_value_text(st: &AppState, field: &str, v: &serde_json::Value) -> String
     }
 }
 
+/// The label of a print layout change (`print_format.<id>`), from the
+/// file's value or, failing that, the layout's id.
+fn setup_print_layout_name(c: &store::setup::SetupChange, key: &str) -> Option<String> {
+    let id = key.strip_prefix("print_format.")?;
+    if c.kind != "setting" {
+        return None;
+    }
+    let from = |v: &serde_json::Value| {
+        v.as_str()
+            .and_then(|s| serde_json::from_str::<serde_json::Value>(s).ok())
+            .and_then(|j| j.get("label").and_then(|l| l.as_str()).map(|l| l.trim().to_string()))
+            .filter(|l| !l.is_empty())
+    };
+    let name = match &c.action {
+        store::setup::ChangeAction::Field { new, old, .. } => from(new).or_else(|| from(old)),
+        _ => None,
+    };
+    Some(name.unwrap_or_else(|| id.to_string()))
+}
+
 /// The review's rows: first what to choose, then every change.
 fn setup_review_rows(st: &AppState, review: &SetupReview) -> (Vec<String>, Vec<SetupRowAct>) {
     use store::setup::{ChangeAction, RecordChoice};
@@ -154,7 +185,10 @@ fn setup_review_rows(st: &AppState, review: &SetupReview) -> (Vec<String>, Vec<S
         let Some(rec) = review.plan.records.get(c.record) else { continue };
         let kind = setup_kind_word(st, &c.kind);
         // A setting's name is the app's own key: its group is shown instead.
-        let head = if c.kind == "setting" {
+        let head = if let Some(name) = setup_print_layout_name(c, &rec.label) {
+            // A print layout is named by its own label (a name the owner typed).
+            format!("{kind} · {}: {name}", setup_field_word(st, "setting", &rec.label))
+        } else if c.kind == "setting" {
             format!("{kind} · {}", setup_field_word(st, "setting", &rec.label))
         } else {
             format!("{kind} · {}", rec.label)
@@ -277,6 +311,7 @@ impl App {
             (ids!(setup_load_btn), "setup_load_btn"),
             (ids!(setup_undo_btn), "setup_undo_btn"),
             (ids!(setup_review_cancel), "cancel"),
+            (ids!(setup_review_print_only), "setup_print_only"),
             (ids!(lock_setup_load), "setup_load_btn"),
             (ids!(lock_setup_apply), "setup_load_it"),
             (ids!(lock_setup_skip), "cancel"),
@@ -458,6 +493,22 @@ impl App {
         }
         if self.ui.button(cx, ids!(setup_apply_btn)).clicked(actions) {
             self.apply_setup_review(cx);
+            changed = true;
+        }
+        if self.ui.button(cx, ids!(setup_review_print_only)).clicked(actions) {
+            // Only the bill, KOT, WhatsApp and SMS formats and the print
+            // layouts: everything else in the file is left unticked.
+            if let Some(r) = setup_ui().lock().unwrap().review.as_mut() {
+                let keep: Vec<String> = r
+                    .plan
+                    .changes
+                    .iter()
+                    .filter(|c| !c.sensitive && c.kind == "setting")
+                    .filter(|c| r.plan.records.get(c.record).is_some_and(|rec| is_print_setting(&rec.label)))
+                    .map(|c| c.key.clone())
+                    .collect();
+                r.ticked = keep.into_iter().collect();
+            }
             changed = true;
         }
         let tapped = {
