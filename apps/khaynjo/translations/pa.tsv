@@ -653,6 +653,10 @@ backup_auto_none	ਹਰ ਰੋਜ਼ ਆਪਣੇ-ਆਪ ਬੈਕਅੱਪ — 
 backup_copy_to	ਕਾਪੀਆਂ {dir} ਵਿੱਚ ਵੀ ਜਾਂਦੀਆਂ ਹਨ।
 backup_store_note	ਇਹ Microsoft Store ਵਾਲੀ ਐਪ ਹੈ: ਇਸਨੂੰ ਅਣਇੰਸਟਾਲ ਕਰਨ ਨਾਲ ਇਹ ਦੁਕਾਨ ਅਤੇ ਇਸਦੇ ਬੈਕਅੱਪ ਇਸ ਕੰਪਿਊਟਰ ਤੋਂ ਮਿਟ ਜਾਂਦੇ ਹਨ। ਕਿਤੇ ਹੋਰ ਕਾਪੀ ਰੱਖਣ ਲਈ, ਬੈਕਅੱਪ ਇੱਕ ਫੋਲਡਰ ਵਿੱਚ ਵੀ ਕਾਪੀ ਕਰੋ… ਵਰਤੋ।
 backup_copy_btn	ਬੈਕਅੱਪ ਇੱਕ ਫੋਲਡਰ ਵਿੱਚ ਵੀ ਕਾਪੀ ਕਰੋ…
+open_backups_folder	ਬੈਕਅਪ ਫੋਲਡਰ ਖੋਲ੍ਹੋ
+backup_created_at	ਬੈਕਅਪ ਬਣਾਇਆ ਗਿਆ: {path}
+server_removed_backup_kept	ਸਰਵਰ ਹਟਾ ਦਿੱਤਾ ਗਿਆ। ਇਸਦਾ ਪੂਰਾ ਬੈਕਅਪ {path} ਵਿੱਚ ਰੱਖਿਆ ਗਿਆ ਹੈ — «ਬੈਕਅਪ ਵਾਪਸ ਲਿਆਓ» ਇਸਨੂੰ ਵਾਪਸ ਲੈ ਆਉਂਦਾ ਹੈ।
+remove_server_backup_failed	ਕੁਝ ਵੀ ਨਹੀਂ ਹਟਾਇਆ ਗਿਆ: ਇਸ ਸਰਵਰ ਦਾ ਬੈਕਅਪ ਨਹੀਂ ਰੱਖਿਆ ਜਾ ਸਕਿਆ ({error})।
 autostart_off	ਇਸ ਕੰਪਿਊਟਰ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ
 autostart_on	ਇਸ ਕੰਪਿਊਟਰ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ ✓ — ਬੰਦ ਕਰਨ ਲਈ ਦਬਾਓ
 autostart_done_on	ਹੁਣ ਕੰਪਿਊਟਰ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹੀ ਐਪ ਖੁੱਲ੍ਹੇਗੀ — ਬਿਜਲੀ ਜਾਣ ਤੋਂ ਬਾਅਦ ਵੀ ਦੁਕਾਨ ਦਾ ਸਰਵਰ ਮੁੜ ਚੱਲੇਗਾ।
@@ -1557,7 +1561,6 @@ msg_android_print_service_is_only	Android ਪ੍ਰਿੰਟ ਸੇਵਾ ਸਿ
 msg_area_order_saved	ਖੇਤਰਾਂ ਦਾ ਕ੍ਰਮ ਸੇਵ ਹੋ ਗਿਆ
 msg_at_most_custom_bill_lines	ਵੱਧ ਤੋਂ ਵੱਧ {n} ਆਪਣੀਆਂ ਬਿੱਲ ਲਾਈਨਾਂ
 msg_at_most_custom_kot_lines	ਵੱਧ ਤੋਂ ਵੱਧ {n} ਆਪਣੀਆਂ KOT ਲਾਈਨਾਂ
-msg_backup_created	ਬੈਕਅਪ ਬਣ ਗਿਆ
 msg_bluetooth_address_must_be_six	Bluetooth ਪਤਾ ਛੇ ਬਾਈਟ ਦਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ (ਮਿਲਿਆ {s}) — bt:AA:BB:CC:DD:EE:FF ਵਰਤੋ
 msg_bluetooth_printing_is_not_supported	ਇਸ ਸਿਸਟਮ 'ਤੇ Bluetooth ਛਪਾਈ ਨਹੀਂ ਚੱਲਦੀ
 msg_bluetooth_write_failed_for_pair	{mac} ਲਈ Bluetooth ਲਿਖਣਾ ਨਾਕਾਮ — ਪ੍ਰਿੰਟਰ ਜੋੜੋ, ਅਤੇ ਜੇ Android “ਨੇੜਲੇ ਡਿਵਾਈਸ” ਦੀ ਇਜਾਜ਼ਤ ਮੰਗੇ ਤਾਂ ਇਜਾਜ਼ਤ ਦਿਓ ਅਤੇ ਫਿਰ ਛਾਪੋ

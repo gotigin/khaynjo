@@ -653,6 +653,10 @@ backup_auto_none	ಪ್ರತಿದಿನ ಸ್ವಯಂ ಬ್ಯಾಕಪ್ 
 backup_copy_to	ಪ್ರತಿಗಳು {dir} ಗೂ ಹೋಗುತ್ತವೆ.
 backup_store_note	ಇದು Microsoft Store ಆ್ಯಪ್: ಇದನ್ನು ಅನ್‌ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದರೆ ಈ ಅಂಗಡಿ ಮತ್ತು ಅದರ ಬ್ಯಾಕಪ್‌ಗಳು ಈ ಕಂಪ್ಯೂಟರ್‌ನಿಂದ ಅಳಿಸಿಹೋಗುತ್ತವೆ. ಬೇರೆಡೆ ಒಂದು ನಕಲು ಇಟ್ಟುಕೊಳ್ಳಲು, "ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ಒಂದು ಫೋಲ್ಡರ್‌ಗೂ ನಕಲಿಸಿ…" ಬಳಸಿ.
 backup_copy_btn	ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ಒಂದು ಫೋಲ್ಡರ್‌ಗೂ ನಕಲಿಸಿ…
+open_backups_folder	ಬ್ಯಾಕಪ್ ಫೋಲ್ಡರ್ ತೆರೆಯಿರಿ
+backup_created_at	ಬ್ಯಾಕಪ್ ರಚಿಸಲಾಗಿದೆ: {path}
+server_removed_backup_kept	ಸರ್ವರ್ ತೆಗೆದುಹಾಕಲಾಗಿದೆ. ಅದರ ಪೂರ್ಣ ಬ್ಯಾಕಪ್ ಅನ್ನು {path} ನಲ್ಲಿ ಇರಿಸಲಾಗಿದೆ — ಬ್ಯಾಕಪ್ ಮರುಸ್ಥಾಪಿಸಿ ಅದನ್ನು ಮರಳಿ ತರುತ್ತದೆ.
+remove_server_backup_failed	ಏನನ್ನೂ ತೆಗೆದುಹಾಕಲಾಗಿಲ್ಲ: ಈ ಸರ್ವರ್‌ನ ಬ್ಯಾಕಪ್ ಇರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ ({error}).
 autostart_off	ಈ ಕಂಪ್ಯೂಟರ್‌ನೊಂದಿಗೆ ಆರಂಭಿಸಿ
 autostart_on	ಈ ಕಂಪ್ಯೂಟರ್‌ನೊಂದಿಗೆ ಆರಂಭವಾಗುತ್ತದೆ ✓ — ನಿಲ್ಲಿಸಲು ಒತ್ತಿ
 autostart_done_on	ಇನ್ನು ಕಂಪ್ಯೂಟರ್ ಆರಂಭವಾದಾಗ ಆಪ್ ತೆರೆಯುತ್ತದೆ — ವಿದ್ಯುತ್ ಹೋದ ನಂತರವೂ ಅಂಗಡಿ ಸರ್ವರ್ ಮತ್ತೆ ಓಡುತ್ತದೆ.
@@ -1557,7 +1561,6 @@ msg_android_print_service_is_only	Android ಮುದ್ರಣ ಸೇವೆ Androi
 msg_area_order_saved	ಪ್ರದೇಶಗಳ ಕ್ರಮ ಉಳಿಸಲಾಗಿದೆ
 msg_at_most_custom_bill_lines	ಗರಿಷ್ಠ {n} ಕಸ್ಟಮ್ ಬಿಲ್ ಸಾಲುಗಳು
 msg_at_most_custom_kot_lines	ಗರಿಷ್ಠ {n} ಕಸ್ಟಮ್ KOT ಸಾಲುಗಳು
-msg_backup_created	ಬ್ಯಾಕಪ್ ರಚಿಸಲಾಗಿದೆ
 msg_bluetooth_address_must_be_six	Bluetooth ವಿಳಾಸ ಆರು ಬೈಟ್‌ಗಳಾಗಿರಬೇಕು (ಸಿಕ್ಕಿದ್ದು {s}) — bt:AA:BB:CC:DD:EE:FF ಬಳಸಿ
 msg_bluetooth_printing_is_not_supported	ಈ ಸಿಸ್ಟಮ್‌ನಲ್ಲಿ Bluetooth ಮುದ್ರಣ ಬೆಂಬಲಿತವಿಲ್ಲ
 msg_bluetooth_write_failed_for_pair	{mac} ಗೆ Bluetooth ಬರೆಯುವಿಕೆ ವಿಫಲವಾಯಿತು — ಪ್ರಿಂಟರ್ ಜೋಡಿಸಿ, Android "ಹತ್ತಿರದ ಸಾಧನಗಳು" ಅನುಮತಿ ಕೇಳಿದರೆ ಅನುಮತಿಸಿ ಮತ್ತೆ ಮುದ್ರಿಸಿ

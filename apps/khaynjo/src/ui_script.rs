@@ -13499,6 +13499,13 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                     backup_progress := WrapLabel{visible: false body: "" font_color: #x260B08 font_size: 15.}
                                 }
                                 backup_path_label := WrapLabel{body: "" font_color: #x260B08}
+                                // Windows / Linux: the manual backup sits in the shop's own
+                                // folder, which Remove server deletes: show the folder and
+                                // save a copy anywhere (Android uses backup_copy_btn).
+                                ActionStack{
+                                    backup_open_folder := NavBtn{text: "Open backups folder"}
+                                    backup_save_copy_btn := NavBtn{text: "Save a backup copy…"}
+                                }
                                 h_restore_help := WrapLabel{
                                     width: Fill
                                     body: ""

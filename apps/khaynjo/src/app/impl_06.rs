@@ -661,6 +661,19 @@ impl App {
                 }
             }
         }
+        // One full backup outside the shop's folder first: the removal
+        // deletes the folder, the shop's own backups included. No backup, no
+        // removal (a shop whose books can't be opened at all still goes).
+        let kept = {
+            let st = app_state().lock().unwrap();
+            let open = st
+                .store
+                .as_ref()
+                .filter(|s| s.db_path() == target.as_path());
+            local_servers::keep_last_backup(&base, server_id, open).map_err(|e| {
+                st.t("remove_server_backup_failed").replace("{error}", &e)
+            })?
+        };
         let clearing = {
             let st = app_state().lock().unwrap();
             st.store
@@ -707,6 +720,12 @@ impl App {
             }
         }
         self.sync_chrome(cx);
+        if let Some(file) = kept {
+            let file = store_package::where_kept(&file).path;
+            let msg = app_t("server_removed_backup_kept")
+                .replace("{path}", &file.display().to_string());
+            self.set_status(cx, msg);
+        }
         Ok(())
     }
 

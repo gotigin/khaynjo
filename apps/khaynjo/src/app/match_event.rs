@@ -1269,6 +1269,23 @@ impl MatchEvent for App {
             self.set_status(cx, msg);
             self.sync_chrome(cx);
         }
+        if self.ui.button(cx, ids!(backup_save_copy_btn)).clicked(actions) {
+            self.save_backup_copy(cx);
+        }
+        if self.ui.button(cx, ids!(backup_open_folder)).clicked(actions) {
+            let dir = {
+                let st = app_state().lock().unwrap();
+                st.store.as_ref().map(|s| s.auto_backup_dir())
+            };
+            if let Some(dir) = dir {
+                let _ = std::fs::create_dir_all(&dir);
+                // The Store (MSIX) build: the folder Explorer can really see.
+                let dir = store_package::where_kept(&dir).path;
+                if let Err(e) = open_folder(&dir) {
+                    self.set_status(cx, format!("{} {e}", dir.display()).trim().to_string());
+                }
+            }
+        }
         if self.ui.button(cx, ids!(backup_copy_btn)).clicked(actions) {
             if cfg!(target_os = "android") {
                 self.save_backup_copy(cx);

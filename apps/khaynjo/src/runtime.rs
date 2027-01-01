@@ -2578,6 +2578,40 @@ fn passwords_shown() -> &'static Mutex<std::collections::HashSet<&'static str>> 
 }
 
 /// UPI, Card, Credit, Split: on in Settings → Payment methods?
+/// Open a folder in the computer's file manager (Settings → Backup → Open
+/// backups folder). Explorer on Windows, the desktop's own one on Linux.
+fn open_folder(dir: &std::path::Path) -> Result<(), String> {
+    #[cfg(target_os = "windows")]
+    {
+        std::process::Command::new("explorer.exe")
+            .arg(dir)
+            .spawn()
+            .map_err(|e| e.to_string())?;
+        return Ok(());
+    }
+    #[cfg(target_os = "macos")]
+    {
+        std::process::Command::new("open")
+            .arg(dir)
+            .spawn()
+            .map_err(|e| e.to_string())?;
+        return Ok(());
+    }
+    #[cfg(all(unix, not(target_os = "macos"), not(target_os = "android")))]
+    {
+        std::process::Command::new("xdg-open")
+            .arg(dir)
+            .spawn()
+            .map_err(|e| e.to_string())?;
+        return Ok(());
+    }
+    #[allow(unreachable_code)]
+    {
+        let _ = dir;
+        Err(String::new())
+    }
+}
+
 fn pay_methods_on(st: &AppState) -> [bool; 4] {
     ["upi", "card", "credit", "split"].map(|key| {
         st.store
