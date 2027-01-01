@@ -49,6 +49,26 @@ value here, only where it lives. No costs or margins (AGENTS.md, Confidential).
 
 ## Log
 
+### 2026-12-30 — site: the 1.0.13 update for the Windows installer (Claude, owner approved "yes pelase" 04:12 UTC and allowed the deploy 04:18 UTC)
+
+- Site: khaynjo.com deployed from `main` b16b535f (PR 130, release 1.0.13)
+  at about 04:22 UTC (cache-bust `v=20261230042227-b16b535f`). The site's
+  own code is the same as the 2026-12-29 17:21 UTC deploy (no change under
+  `sites/` since 82e92ad8); only the update file changed.
+- Update file: kind `msi` only (`update-offer/msi` of
+  `local/release-1.0.13-code12-954b20a4-2026-12-29/`, published 18:12 UTC).
+  `/updates/latest.json` offers 1.0.13 to copies installed from our Windows
+  file; Play and Microsoft Store are left out until 1.0.13 is live in each.
+  When a store goes live, deploy again with `android-msi`,
+  `msstore-msi` or `android-msstore-msi` from the same folder.
+- Checked after: `latest.json` is byte-identical to the signed file and its
+  `.sig` verifies with the app's public key;
+  `/updates/1.0.13/Khaynjo-1.0.13.msi` answers 200 with 107108352 bytes and
+  SHA-256 e2dc2484…; `/`, `/shop`, `/account`, `/privacy`, `/terms`,
+  `/agent-job` and `/cancellation` answer 200.
+- Undo: Firebase console → Hosting → Release history → roll back to the
+  2026-12-29 17:21 UTC release (update file with `latest: {}`).
+
 ### 2026-12-29 — site: Microsoft Store buttons open KhaynjoPinjo (Claude, owner approved "yes and yes" 17:07 UTC)
 
 - KhaynjoPinjo 1.0.12 published on the Microsoft Store (company account,
