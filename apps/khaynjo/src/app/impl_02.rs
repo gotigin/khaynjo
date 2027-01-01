@@ -884,6 +884,26 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         }
     }
 
+    /// Settings → Country & tax → Payment methods: each chip shows whether
+    /// that way to pay is on. Painted by the full chrome pass and again
+    /// right after a tap: Settings takes a short pass that skipped these,
+    /// so a tapped UPI or Credit didn't look picked (seen at a shop).
+    fn paint_pay_method_chips(&mut self, cx: &mut Cx, on: [bool; 4]) {
+        // Cash is always on (cannot turn off).
+        self.paint_choice_pair(cx, ids!(pay_m_cash), ids!(pay_m_cash_on), true);
+        for ((idle, chip_on), shown) in [
+            (ids!(pay_m_upi), ids!(pay_m_upi_on)),
+            (ids!(pay_m_card), ids!(pay_m_card_on)),
+            (ids!(pay_m_credit), ids!(pay_m_credit_on)),
+            (ids!(pay_m_split), ids!(pay_m_split_on)),
+        ]
+        .into_iter()
+        .zip(on)
+        {
+            self.paint_choice_pair(cx, idle, chip_on, shown);
+        }
+    }
+
     fn sync_chrome(&mut self, cx: &mut Cx) {
         // Dishes still on a removed shelf photo become the shop's own photo,
         // once per books per run, however the books were opened.
@@ -1794,22 +1814,8 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 ids!(tax_invoice_off_btn_on),
                 !show_tax_invoice,
             );
-            let pay_en = |key: &str| {
-                st.store
-                    .as_ref()
-                    .and_then(|s| s.pay_method_enabled(key).ok())
-                    .unwrap_or(true)
-            };
-            // Cash is always on (cannot turn off).
-            self.paint_choice_pair(cx, ids!(pay_m_cash), ids!(pay_m_cash_on), true);
-            for (idle, on, key) in [
-                (ids!(pay_m_upi), ids!(pay_m_upi_on), "upi"),
-                (ids!(pay_m_card), ids!(pay_m_card_on), "card"),
-                (ids!(pay_m_credit), ids!(pay_m_credit_on), "credit"),
-                (ids!(pay_m_split), ids!(pay_m_split_on), "split"),
-            ] {
-                self.paint_choice_pair(cx, idle, on, pay_en(key));
-            }
+            let pay_on = pay_methods_on(&st);
+            self.paint_pay_method_chips(cx, pay_on);
             let has_lines = !st.cart.is_empty();
             self.ui.view(cx, ids!(cart_ticket_card)).set_visible(cx, has_lines);
             self.ui.view(cx, ids!(send_stack)).set_visible(cx, has_lines);

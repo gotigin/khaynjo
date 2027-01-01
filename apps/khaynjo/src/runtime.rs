@@ -2576,3 +2576,13 @@ fn passwords_shown() -> &'static Mutex<std::collections::HashSet<&'static str>> 
     static SHOWN: OnceLock<Mutex<std::collections::HashSet<&'static str>>> = OnceLock::new();
     SHOWN.get_or_init(|| Mutex::new(std::collections::HashSet::new()))
 }
+
+/// UPI, Card, Credit, Split: on in Settings → Payment methods?
+fn pay_methods_on(st: &AppState) -> [bool; 4] {
+    ["upi", "card", "credit", "split"].map(|key| {
+        st.store
+            .as_ref()
+            .and_then(|s| s.pay_method_enabled(key).ok())
+            .unwrap_or(true)
+    })
+}
