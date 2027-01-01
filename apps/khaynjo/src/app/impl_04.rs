@@ -4905,6 +4905,19 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         if title_open {
             set_box(self, cx, ids!(kot_title_input), s("kot_title_ph"), &draft.title);
             set_box(self, cx, ids!(kot_banner_input), s("kot_banner"), &kind_chrome.banner);
+            self.ui
+                .widget(cx, ids!(h_kot_banner))
+                .set_text(cx, &plain_display_text(&s("kot_banner")));
+            let shown = kind_chrome.show_banner;
+            for (idle, on, key, selected) in [
+                (ids!(kot_banner_on), ids!(kot_banner_on_on), "bill_item_piece_on", shown),
+                (ids!(kot_banner_off), ids!(kot_banner_off_on), "bill_item_piece_off", !shown),
+            ] {
+                let t = s(key);
+                self.ui.button(cx, idle).set_text(cx, &t);
+                self.ui.button(cx, on).set_text(cx, &t);
+                self.paint_choice_pair(cx, idle, on, selected);
+            }
         }
         if item_open {
             for (id, key) in [

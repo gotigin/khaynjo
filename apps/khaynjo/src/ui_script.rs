@@ -12786,7 +12786,22 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                     // same style.
                                     kot_title_pieces := View{width: Fill height: Fit flow: Down spacing: 8 visible: false
                                         kot_title_input := FieldInput{width: Fill empty_text: "Title"}
-                                        kot_banner_input := FieldInput{width: Fill empty_text: "Kind banner"}
+                                        // The banner has its own name and its own On / Off: it
+                                        // printed on when the Title was set to Hide.
+                                        View{width: Fill height: Fit flow: Down spacing: 4
+                                            h_kot_banner := WrapLabel{body: "Kind banner" font_color: #x260B08 font_size: 14.}
+                                            kot_banner_input := FieldInput{width: Fill empty_text: "Kind banner"}
+                                            View{width: Fill height: Fit flow: Right spacing: 6
+                                                View{width: Fill height: Fit flow: Overlay
+                                                    kot_banner_on := SegBtn{text: "On"}
+                                                    kot_banner_on_on := SegBtnOn{text: "On" visible: false}
+                                                }
+                                                View{width: Fill height: Fit flow: Overlay
+                                                    kot_banner_off := SegBtn{text: "Off"}
+                                                    kot_banner_off_on := SegBtnOn{text: "Off" visible: false}
+                                                }
+                                            }
+                                        }
                                     }
                                     // Item / Qty: switches, one row per column, the kitchen note last.
                                     kot_item_pieces := View{width: Fill height: Fit flow: Down spacing: 10 visible: false

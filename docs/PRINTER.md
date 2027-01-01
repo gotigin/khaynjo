@@ -668,8 +668,10 @@ hardcoded template of one shop's paper.
   second name for what its row already names.
 - A kind for each ticket, with its own field styles and chrome: **Original**,
   **Duplicate**, **Modified**, **Cancelled**. Per kind the owner sets:
-  - **Kind banner** (editable; product defaults include
-    `PARTIALLY SHIFTED/CANCELLED` and `MODIFIED/UPDATED KOT`).
+  - **Kind banner** (editable, with its own On / Off under Title; the
+    Title's Hide never hides it. Product defaults include
+    `PARTIALLY SHIFTED/CANCELLED` and `MODIFIED KOT`; an untouched old
+    `MODIFIED/UPDATED KOT` becomes `MODIFIED KOT`).
   - **Item prefix** on dish names (defaults `[CANCELLED] ` / `[NEW] `; blank =
     plain name). Qty stays unprefixed.
   - **Item columns** (Item, Qty): width, start and end space, alignment —

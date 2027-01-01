@@ -6760,6 +6760,17 @@ impl MatchEvent for App {
                     slip_changed = true;
                 }
             }
+            for (idle, on, shown) in [
+                (ids!(kot_banner_on), ids!(kot_banner_on_on), true),
+                (ids!(kot_banner_off), ids!(kot_banner_off_on), false),
+            ] {
+                if self.choice_chip_clicked(cx, actions, idle, on) {
+                    let mut st = app_state().lock().unwrap();
+                    let kind = st.kot_edit_kind;
+                    st.kot_slip_draft.kind_styles.get_mut(kind).show_banner = shown;
+                    slip_changed = true;
+                }
+            }
             for (idle, on, header) in [
                 (ids!(kot_item_header_on), ids!(kot_item_header_on_on), true),
                 (ids!(kot_item_header_off), ids!(kot_item_header_off_on), false),
