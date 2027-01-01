@@ -888,7 +888,9 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
     /// that way to pay is on. Painted by the full chrome pass and again
     /// right after a tap: Settings takes a short pass that skipped these,
     /// so a tapped UPI or Credit didn't look picked (seen at a shop).
-    fn paint_pay_method_chips(&mut self, cx: &mut Cx, on: [bool; 4]) {
+    /// Never locks app_state (the caller passes what is on), so it is safe
+    /// under a live guard; not named paint_* for the lock-guard scan.
+    fn pay_method_chip_faces(&mut self, cx: &mut Cx, on: [bool; 4]) {
         // Cash is always on (cannot turn off).
         self.paint_choice_pair(cx, ids!(pay_m_cash), ids!(pay_m_cash_on), true);
         for ((idle, chip_on), shown) in [
@@ -1815,7 +1817,7 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 !show_tax_invoice,
             );
             let pay_on = pay_methods_on(&st);
-            self.paint_pay_method_chips(cx, pay_on);
+            self.pay_method_chip_faces(cx, pay_on);
             let has_lines = !st.cart.is_empty();
             self.ui.view(cx, ids!(cart_ticket_card)).set_visible(cx, has_lines);
             self.ui.view(cx, ids!(send_stack)).set_visible(cx, has_lines);

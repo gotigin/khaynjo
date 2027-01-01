@@ -6082,7 +6082,7 @@ impl MatchEvent for App {
                 }
                 self.sync_chrome(cx);
                 let on = pay_methods_on(&app_state().lock().unwrap());
-                self.paint_pay_method_chips(cx, on);
+                self.pay_method_chip_faces(cx, on);
             }
         }
         if self.ui.button(cx, ids!(fiscal_save)).clicked(actions) {
