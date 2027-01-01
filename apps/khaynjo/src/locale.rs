@@ -809,7 +809,7 @@ fn en(key: &str) -> String {
         "sms_format_note" => "Sent as a text message from the shop's SMS phone to the customer's number. Write your own text or keep this one; tap a field to add it.",
         "sms_format_ph" => "Your bill SMS text",
         "sms_count_line" => "Each bill uses {n} SMS: {used} characters, one SMS holds {per}.",
-        "sms_no_gateway" => "No SMS phone is paired yet. Pair it in Settings → SMS; then the counter can tick SMS.",
+        "sms_no_gateway" => "No SMS phone is paired yet. Pair it in Settings → {section}; then the counter can tick SMS.",
         "sms_format_reset_done" => "The bill SMS uses the ready-made text again",
         "sms_send_bill" => "Send SMS",
         "sms_bill_waits" => "the bill SMS waits: the SMS phone is not answering",

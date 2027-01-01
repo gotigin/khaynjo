@@ -461,7 +461,7 @@ const ENGLISH_ONLY_MESSAGES: &[(&str, usize)] = &[
     ("net.rs", 25),
     ("receipt_raster.rs", 1),
     ("smoke_script.rs", 13),
-    ("store.rs", 17),
+    ("store.rs", 16),
     ("store_counter_drafts.rs", 2),
     ("store_ops.rs", 1),
     ("store_recipes.rs", 3),

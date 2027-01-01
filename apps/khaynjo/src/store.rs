@@ -11863,12 +11863,7 @@ impl Store {
         if login_id.is_empty() {
             return Err("Username required".into());
         }
-        if !login_id
-            .chars()
-            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_' || c == '.' || c == '-')
-        {
-            return Err("Username: letters, digits, . _ - only".into());
-        }
+        check_login_chars(&login_id)?;
         self.assert_login_id_free(&login_id, None)?;
         let id = new_id();
         self.conn
@@ -12206,12 +12201,7 @@ impl Store {
         if login_id.is_empty() {
             return Err("Username required".into());
         }
-        if !login_id
-            .chars()
-            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_' || c == '.' || c == '-')
-        {
-            return Err("Username: letters, digits, . _ - only".into());
-        }
+        check_login_chars(&login_id)?;
         self.assert_login_id_free(&login_id, Some(staff_id))?;
         // Password left blank: the username alone changes and any password
         // stays as it is. The password is optional (as on Add); a manager
@@ -20249,5 +20239,17 @@ mod redeem_on_bill_tests {
         store.amend_sale(&sale.id, &c.to_sale_draft().unwrap(), PayMethod::Cash, "price", &owner).unwrap();
         assert_eq!(store.loyalty_points(&guest.id).unwrap(), 51);
         let _ = std::fs::remove_file(path);
+    }
+}
+
+/// A username is lowercase letters, digits and `. _ -` (Add and Save alike).
+fn check_login_chars(login_id: &str) -> Result<(), String> {
+    if login_id
+        .chars()
+        .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_' || c == '.' || c == '-')
+    {
+        Ok(())
+    } else {
+        Err("Username: letters, digits, . _ - only".into())
     }
 }

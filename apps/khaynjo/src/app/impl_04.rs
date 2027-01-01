@@ -3413,7 +3413,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         if !paired {
             self.ui
                 .widget(cx, ids!(sms_no_gateway))
-                .set_text(cx, &plain_display_text(&s("sms_no_gateway")));
+                .set_text(cx, &plain_display_text(&s("sms_no_gateway").replace("{section}", &s("settings_sec_sms"))));
         }
         for (id, key) in [
             (ids!(sms_field_shop), "kot_show_shop"),
