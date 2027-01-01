@@ -120,6 +120,8 @@ const els = {
   gate: $("auth-gate"),
   session: $("auth-session"),
   status: $("auth-status"),
+  checking: $("auth-checking"),
+  cloudLoading: $("cloud-loading"),
   error: $("auth-error"),
   ok: $("auth-ok"),
   email: $("auth-email"),
@@ -551,6 +553,7 @@ function paintPasswordCard(user) {
 }
 
 function paintCloudPlaceholders() {
+  if (els.cloudLoading) els.cloudLoading.hidden = true;
   if (els.cloudUser) els.cloudUser.textContent = "—";
   if (els.cardShops) els.cardShops.hidden = true;
   if (els.cardCloudPlans) els.cardCloudPlans.hidden = true;
@@ -1604,6 +1607,9 @@ async function readCloudAccount(user) {
   void sendKeptConfirms(user).then((confirmed) => {
     if (confirmed && auth.currentUser?.uid === user.uid) void syncCloudAccount(user);
   });
+  // The shop and plan cards stay hidden until the account is read: say so,
+  // or the signed-in page looks empty for that moment.
+  if (els.cloudLoading && els.cardShops?.hidden) els.cloudLoading.hidden = false;
   try {
     const idToken = await user.getIdToken();
     const meRes = await fetch(`${CLOUD_API_BASE}/v1/me`, {
@@ -1618,6 +1624,7 @@ async function readCloudAccount(user) {
     // /v1/me first: it makes a new person's account. The rest only read it,
     // so they go together, not one after another.
     await Promise.all([paintShops(idToken), paintBillingPlans(user, idToken)]);
+    if (els.cloudLoading) els.cloudLoading.hidden = true;
     void paintOnsite(
       user,
       (accountShops || []).map((r) => ({
@@ -1627,6 +1634,7 @@ async function readCloudAccount(user) {
     );
     if (auto?.action === "start") await autoCheckout(user, auto.line);
   } catch (err) {
+    if (els.cloudLoading) els.cloudLoading.hidden = true;
     if (els.cloudUser) els.cloudUser.textContent = T("acct_unavailable", "Unavailable");
     if (els.cardShops) els.cardShops.hidden = true;
     if (els.cardCloudPlans) els.cardCloudPlans.hidden = true;
@@ -1667,6 +1675,10 @@ function paintSessionText(user) {
 }
 
 function renderSession(user) {
+  // The first answer from sign-in (or its time-out) ends "Checking…": only
+  // now is it known which view to show.
+  if (els.checking) els.checking.hidden = true;
+  if (els.status) els.status.hidden = false;
   if (user) {
     els.gate.hidden = true;
     els.session.hidden = false;
